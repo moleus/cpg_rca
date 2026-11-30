@@ -1,0 +1,44 @@
+name: Can a healthy restart mimic an incorrect OpenSearch result?
+on:
+  workflow_dispatch:
+  push:
+    branches: ['exp/rca-opensearch-sort', 'exp/rca-dec01-*']
+    paths:
+      - '.github/workflows/rca-opensearch-restart.yml'
+      - 'experiments/unsigned-sort/restart_control.py'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['2.18.0', '3.10.1']
+    env:
+      VERSION: ${{ matrix.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start single-node test container
+        run: |
+          mkdir -p result
+          docker run -d --name rca-os -p 127.0.0.1::9200 \
+            -e discovery.type=single-node -e DISABLE_SECURITY_PLUGIN=true \
+            -e DISABLE_INSTALL_DEMO_CONFIG=true -e 'OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m' \
+            "opensearchproject/opensearch:$VERSION"
+          docker inspect --format '{{.Image}}' rca-os > result/image-id.txt
+          port=$(docker port rca-os 9200/tcp | cut -d: -f2)
+          echo "PORT=$port" >> "$GITHUB_ENV"
+          curl --retry 60 --retry-delay 2 --retry-all-errors --max-time 5 -fsS \
+            "http://127.0.0.1:$port/_cluster/health?wait_for_status=yellow&timeout=2s" > result/readiness.json
+      - name: Compare positive and negative restarts at fixed load
+        run: python3 experiments/unsigned-sort/restart_control.py "$VERSION" "$PORT" result/paired.json
+      - name: Collect OpenSearch log
+        if: always()
+        run: docker logs rca-os > result/opensearch.log 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: restart-control-${{ matrix.version }}
+          path: result
