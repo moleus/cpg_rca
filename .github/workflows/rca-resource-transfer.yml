@@ -1,0 +1,21 @@
+name: Test resource evidence on 452 held-out Cloud-OpsBench cases
+on:
+  push:
+    branches: [rca/cloudops-external]
+    paths: ['experiments/cloudops-external/resource_transfer.py','.github/workflows/rca-resource-transfer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 experiments/cloudops-external/resource_transfer.py transfer.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: resource-transfer
+          path: transfer.json
