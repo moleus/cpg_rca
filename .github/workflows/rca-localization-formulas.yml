@@ -1,0 +1,33 @@
+name: RCA compare five localization formulas
+on:
+  workflow_dispatch:
+  push:
+    branches: ['exp/rca-opensearch-sort', 'exp/rca-dec01-*']
+    paths:
+      - '.github/workflows/rca-localization-formulas.yml'
+      - 'experiments/unsigned-sort/spectrum.rb'
+      - 'experiments/unsigned-sort/compare-localizers.rb'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned upstream method and run both cohorts
+        working-directory: experiments/unsigned-sort
+        run: |
+          mkdir -p result
+          curl -fsSLo "$RUNNER_TEMP/MultiValueMode.java" \
+            https://raw.githubusercontent.com/opensearch-project/OpenSearch/8f41a7a09efd4fc25dfb52f8fa392a1bb930c260/server/src/main/java/org/opensearch/search/MultiValueMode.java
+          ruby spectrum.rb --emit-events=result/finite-events.json "$RUNNER_TEMP/MultiValueMode.java" >result/finite-coverage.json
+          ruby spectrum.rb --novel-lengths --emit-events=result/random-events.json "$RUNNER_TEMP/MultiValueMode.java" >result/random-coverage.json
+          ruby compare-localizers.rb result/finite-events.json result/random-events.json >result/formulas.json
+          ruby -v >result/runtime.txt
+          java -version >>result/runtime.txt 2>&1
+          jq -c '.cohorts[] | {cohort,size,failures,tests:[.tests[]|select(.telemetry=="line+edge+sign")|{formula,rank,null_unique_first,adjusted_for_sites_p}]}' result/formulas.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rca-opensearch-five-formulas
+          path: experiments/unsigned-sort/result
