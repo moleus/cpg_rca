@@ -43,6 +43,8 @@ def extract_window(data, start, end):
     # Both ends must lie within the window; avoid cross-boundary observations.
     spans = {}
     duplicates = 0
+    missing_method = 0
+    missing_parent = 0
     for trace, span, parent, service, method, operation, ts, duration, status in data:
         if not service or ts is None or duration is None or duration < 0:
             continue
@@ -53,26 +55,37 @@ def extract_window(data, start, end):
             duplicates += 1
             continue
         spans[key] = (parent, service, method or operation or "unknown", ts, duration, status)
+        missing_method += not bool(method)
+        missing_parent += not bool(parent)
     children = defaultdict(list)
     for (trace, _), (parent, service, _, ts, duration, status) in spans.items():
         if (trace, parent) in spans:
             children[trace, parent].append((ts, ts + duration, status))
     observations = defaultdict(lambda: {"duration": [], "self_duration": [], "errors": 0,
-                                         "leaf_errors": 0, "observed_status": 0})
+                                         "leaf_errors": 0, "observed_status": 0,
+                                         "status_hist": Counter()})
     for key, (_, service, op, ts, duration, status) in spans.items():
         obs = observations[service, op]
         obs["duration"].append(duration)
         child_spans = children.get(key, [])
         covered = union_duration([(a,b) for a,b,_ in child_spans], ts, ts + duration)
         obs["self_duration"].append(duration - covered)
+        obs["status_hist"]["null" if status is None else str(status)] += 1
         if status is not None:
             obs["observed_status"] += 1
             if int(status) != 0:
                 obs["errors"] += 1
                 if not any(code is not None and int(code) != 0 for _, _, code in child_spans):
                     obs["leaf_errors"] += 1
+    service_spans = Counter()
+    statuses = Counter()
+    for (svc, _), obs in observations.items():
+        service_spans[svc] += len(obs["duration"])
+        statuses.update(obs["status_hist"])
     return observations, {"spans":len(spans), "duplicates":duplicates,
-                          "linked":sum(map(len,children.values()))}
+                          "linked":sum(map(len,children.values())),
+                          "services":dict(service_spans),"status_hist":dict(statuses),
+                          "missing_method":missing_method,"missing_parent":missing_parent}
 
 
 def p90(values):
@@ -85,6 +98,12 @@ def signal_scores(before, after):
         pre = before.get((svc, op))
         if not pre:
             continue
+        m,n = pre["observed_status"], post["observed_status"]
+        if min(m,n) >= 5:
+            keys = (pre["status_hist"].keys() | post["status_hist"].keys()) - {"null"}
+            tv = sum(abs(pre["status_hist"][v]/m-post["status_hist"][v]/n) for v in keys)/2
+            if tv > scores["status_shift"].get(svc,0):
+                scores["status_shift"][svc] = tv
         for key in ("errors", "leaf_errors"):
             m, n = pre["observed_status"], post["observed_status"]
             if min(m,n) < 5:
@@ -129,7 +148,7 @@ def analyze(case, path, offset, profile):
     before, pre = extract_window(zip(*columns),split-width,split)
     after, post = extract_window(zip(*columns),split,split+width)
     scores = signal_scores(before,after)
-    for k in ("errors","leaf_errors","duration","self_duration"):
+    for k in ("errors","leaf_errors","status_shift","duration","self_duration"):
         scores.setdefault(k,{})
     scores["trace_fused"] = fuse([scores["leaf_errors"],scores["self_duration"]])
     if profile:
@@ -169,20 +188,42 @@ def main():
     with ThreadPoolExecutor(4) as pool:
         for c, path in zip(cases,pool.map(download,cases)):
             digest = sha256(path.read_bytes()).hexdigest()
-            for offset in (0,60):
+            for offset in (-300,0,60):
                 r = analyze(c,path,offset,features.get(c["case"]) if offset==0 else None)
                 r["sha256"] = digest
                 rows.append(r)
             print(c["case"],file=sys.stderr,flush=True)
     summary = {}
-    for offset in (0,60):
+    for offset in (-300,0,60):
         subset = [r for r in rows if r["offset"]==offset]
         for name in subset[0]["ranks"]:
             ranks = [r["ranks"][name] for r in subset]
             summary[f"{offset}/{name}"] = {"cases":len(ranks),"top1":ranks.count(1),
                                            "top3":sum(0<(x or 0)<=3 for x in ranks),
                                            "found":sum(x is not None for x in ranks)}
-    result = {"dataset":args.dataset,"revision":args.revision,"cases":rows,"summary":summary}
+    audit = {}
+    for offset in (-300,0,60):
+        subset = [r for r in rows if r["offset"]==offset]
+        services, status = Counter(), Counter()
+        totals = Counter()
+        names_matching_logs = Counter()
+        for row in subset:
+            label = row["label"]
+            totals["label_both_windows"] += all(label in row[side]["services"] for side in ("before","after"))
+            for side in ("before","after"):
+                w = row[side]
+                services.update(w["services"])
+                status.update(w["status_hist"])
+                for key in ("spans","duplicates","linked","missing_method","missing_parent"):
+                    totals[key] += w[key]
+                if row["case"] in features:
+                    log_services = set().union(*features[row["case"]]["logs"].values())
+                    for service,spans in w["services"].items():
+                        names_matching_logs["exact" if service in log_services else "different"] += spans
+        audit[offset] = {"coverage":dict(totals),"services":dict(services),
+                         "status":dict(status),"names_match_log_evidence":dict(names_matching_logs)}
+    print("COVERAGE",json.dumps(audit,sort_keys=True))
+    result = {"dataset":args.dataset,"revision":args.revision,"cases":rows,"summary":summary,"audit":audit}
     args.output.write_text(json.dumps(result,sort_keys=True,indent=2))
     print(json.dumps(summary,sort_keys=True))
 
