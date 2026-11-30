@@ -1,3 +1,4 @@
+from itertools import permutations
 import unittest
 
 from eval.rca_rank import SIGNALS, fuse, log_scores, profiles, rank_bounds, ranked
@@ -22,6 +23,15 @@ class RankTests(unittest.TestCase):
     def test_silence_requires_baseline_support_and_does_not_drop_service(self):
         rows = profiles([("large", "ok", 100), ("small", "ok", 1)], [])
         self.assertEqual(log_scores(rows)["volume_drop"], {"large": 1, "small": 0})
+
+    def test_fusion_is_invariant_to_channel_order(self):
+        # a ranks (1, 7, 2), while b ranks (7, 2, 1).
+        channels = [{service: 7 - pos for pos, service in enumerate(order)}
+                    for order in ("acdefgb", "cbdefga", "bacdefg")]
+        expected = fuse(channels)
+        self.assertEqual(expected["a"], expected["b"])
+        for order in permutations(channels):
+            self.assertEqual(fuse(order), expected)
 
     def test_ties_and_absent_evidence(self):
         fused = fuse([{"b": 3, "a": 3, "c": 2, "d": 0}])
