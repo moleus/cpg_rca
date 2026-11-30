@@ -1,0 +1,29 @@
+name: Find pandas files from original bug reports
+on:
+  push:
+    branches: [rca/groupby-evidence]
+    paths: ['eval/issue_file_retrieval.py','eval/groupby_cases.json','.github/workflows/rca-before-fix.yml']
+permissions:
+  contents: read
+jobs:
+  locate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          git init -q upstream
+          git -C upstream remote add origin https://github.com/pandas-dev/pandas.git
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 eval/issue_file_retrieval.py eval/groupby_cases.json upstream evidence ${{ matrix.shard }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: issue-retrieval-${{ matrix.shard }}
+          path: evidence
