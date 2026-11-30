@@ -1,0 +1,36 @@
+name: Original BARO detector and localization on 18 RCAEval incidents
+on:
+  push:
+    branches: [rca/metrics-evidence-735]
+    paths: ['eval/baro_original.py', '.github/workflows/rca-baro-original.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [RE1-OB, RE1-SS, RE1-TT, RE2-OB, RE2-SS, RE2-TT, RE3-OB, RE3-SS, RE3-TT]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: phamquiluan/baro
+          ref: e35f4ec1095e5cac891d52de9ad18a5b32a37ec8
+          path: upstream
+          persist-credentials: false
+      - run: python3 -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 scikit-learn==1.6.1 pyarrow==20.0.0 matplotlib==3.10.3 requests==2.32.4 tqdm==4.67.1
+      - run: PYTHONPATH="$PWD/upstream" python3 -m eval.baro_original "${{ matrix.dataset }}" results.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-baro-${{ matrix.dataset }}
+          path: results.json
