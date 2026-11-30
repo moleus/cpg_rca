@@ -59,7 +59,7 @@ def log_scores(rows):
 
 def fuse(channels, k=60):
     """Reciprocal rank fusion, using shared ranks for ties and omitting zero votes."""
-    combined = defaultdict(float)
+    votes = defaultdict(list)
     for scores in channels:
         ordered = sorted(((s, v) for s, v in scores.items() if v > 0),
                          key=lambda item: (-item[1], item[0]))
@@ -67,9 +67,9 @@ def fuse(channels, k=60):
         for position, (service, score) in enumerate(ordered, 1):
             if score != previous:
                 rank = position
-            combined[service] += 1 / (k + rank)
+            votes[service].append(1 / (k + rank))
             previous = score
-    return dict(combined)
+    return {service: math.fsum(terms) for service, terms in votes.items()}
 
 
 def ranked(scores):
