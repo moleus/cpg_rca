@@ -101,6 +101,7 @@ def main():
     expected = {"RE1": 125, "RE2": 90, "RE3": 30}[args.dataset[:3]]
     if len(cases) != expected or len({c["case"] for c in cases}) != expected:
         raise ValueError(f"Unexpected cohort size for {args.dataset}: {len(cases)}")
+    args.cache = args.cache / args.revision
     args.cache.mkdir(parents=True, exist_ok=True)
     args.out.mkdir(parents=True, exist_ok=True)
     rows = []

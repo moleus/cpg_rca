@@ -73,7 +73,7 @@ def ranking_frame(frame, when):
 def localize(frame, when, ref):
     windows = ranking_frame(frame, when)
     if windows is None:
-        return {}, {}
+        return {}, {}, {}
     before, after, times = windows
     service_ks = {}
     for c in before.columns:
@@ -87,13 +87,23 @@ def localize(frame, when, ref):
     # per segment. Fill only within each segment, after selecting observed columns.
     dense = pd.concat([before.ffill().bfill(), after.ffill().bfill()])
     dense["time"] = times
-    result = ref(dense, inject_time=when, dataset="rcaeval")
-    robust = {}
-    for metric, score in result["scores"].items():
-        if "_" in metric and np.isfinite(score):
-            service = metric.split("_",1)[0]
-            robust[service] = max(score, robust.get(service, -np.inf))
-    return ks, robust
+    def max_by_service(data):
+        result = ref(data, inject_time=when, dataset="rcaeval")
+        best = {}
+        for metric, score in result["scores"].items():
+            if "_" in metric and np.isfinite(score):
+                service = metric.split("_",1)[0]
+                best[service] = max(score, best.get(service, -np.inf))
+        return best
+
+    positive = max_by_service(dense)
+    # RobustScaler centers on the median. Negating the same measurements
+    # captures drops with the same IQR and per-segment column filtering.
+    reflected = -dense
+    reflected["time"] = times
+    negative = max_by_service(reflected)
+    absolute = {s:max(v, negative[s]) for s,v in positive.items()}
+    return ks, positive, absolute
 
 
 def measure(table, case, ref):
@@ -112,9 +122,9 @@ def measure(table, case, ref):
                   "censored" if when+HORIZON > end else "timely")
         if when is not None and when+HORIZON <= end and when not in scores:
             scores[when] = localize(frame, when, ref)
-        ks,robust = scores.get(when, ({},{}))
+        ks,robust,symmetric = scores.get(when, ({},{},{}))
         arms[name] = {"delay":delay, "status":status,
-                      "ks_rank":rank(ks,label), "baro_rank":rank(robust,label),
+                      "absolute_rank":rank(symmetric,label), "ks_rank":rank(ks,label), "baro_rank":rank(robust,label),
                       "ks_candidates":len(ks), "baro_candidates":len(robust)}
     return {"case":case["case"], "fault":case["fault"], "label":label,
             "observation_lead_s":int(truth-frame.time.min()), "arms":arms}
@@ -139,6 +149,7 @@ def main():
     expected = {"RE1":125,"RE2":90,"RE3":30}[args.dataset[:3]]
     if len(cases) != expected:
         raise ValueError(f"{len(cases)} cases, expected {expected}")
+    args.cache = args.cache / args.revision
     args.cache.mkdir(parents=True,exist_ok=True)
     rows = []
     with ThreadPoolExecutor(max_workers=3) as pool:
@@ -150,7 +161,7 @@ def main():
         timely = [r for r in arms if r["status"]=="timely"]
         summary[name] = {"status":dict(Counter(r["status"] for r in arms)),
                          "median_delay_timely":float(np.median([r["delay"] for r in timely])) if timely else None}
-        for key in ("ks_rank","baro_rank"):
+        for key in ("ks_rank","baro_rank","absolute_rank"):
             summary[name][key] = [sum(0 < (r[key] or 99999) <= k for r in timely) for k in (1,3)]
     result = {"dataset":args.dataset,"revision":args.revision,"cases":len(cases),
               "summary":summary,"rows":rows}
