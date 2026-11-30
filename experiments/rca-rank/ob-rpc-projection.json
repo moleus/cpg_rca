@@ -1,0 +1,328 @@
+{
+  "adservice": {
+    "anchors": [],
+    "targets": []
+  },
+  "cartservice": {
+    "anchors": [],
+    "targets": []
+  },
+  "checkoutservice": {
+    "anchors": [
+      {
+        "call_id": "30064773434",
+        "method_node_id": "107374182770",
+        "prefix": "payment went through transaction_id",
+        "routes": [
+          {
+            "caller": "main.checkoutService.chargeCard",
+            "cfg_distance": 2,
+            "entrypoint": "main.checkoutService.PlaceOrder",
+            "flow": "PlaceOrder.flow.json",
+            "guards": [
+              {
+                "branch": "FALSE",
+                "condition": "if err != nil",
+                "line": "253"
+              }
+            ],
+            "log_line": "256",
+            "logger_method": "main.checkoutService.PlaceOrder",
+            "method_hops": 1,
+            "preceding_line": "252",
+            "rpc": "github.com/GoogleCloudPlatform/microservices-demo/src/checkoutservice/genproto.PaymentServiceClient.Charge",
+            "rpc_line": "370",
+            "target": "paymentservice"
+          }
+        ]
+      },
+      {
+        "call_id": "30064773457",
+        "method_node_id": "107374182770",
+        "prefix": "failed to send order confirmation to",
+        "routes": [
+          {
+            "caller": "main.checkoutService.sendOrderConfirmation",
+            "cfg_distance": 2,
+            "entrypoint": "main.checkoutService.PlaceOrder",
+            "flow": "PlaceOrder.flow.json",
+            "guards": [
+              {
+                "branch": "TRUE",
+                "condition": "if err != nil",
+                "line": "273"
+              }
+            ],
+            "log_line": "274",
+            "logger_method": "main.checkoutService.PlaceOrder",
+            "method_hops": 1,
+            "preceding_line": "273",
+            "rpc": "github.com/GoogleCloudPlatform/microservices-demo/src/checkoutservice/genproto.EmailServiceClient.SendOrderConfirmation",
+            "rpc_line": "380",
+            "target": "emailservice"
+          }
+        ]
+      },
+      {
+        "call_id": "30064773460",
+        "method_node_id": "107374182770",
+        "prefix": "order confirmation email sent to",
+        "routes": [
+          {
+            "caller": "main.checkoutService.sendOrderConfirmation",
+            "cfg_distance": 2,
+            "entrypoint": "main.checkoutService.PlaceOrder",
+            "flow": "PlaceOrder.flow.json",
+            "guards": [
+              {
+                "branch": "FALSE",
+                "condition": "if err != nil",
+                "line": "273"
+              }
+            ],
+            "log_line": "276",
+            "logger_method": "main.checkoutService.PlaceOrder",
+            "method_hops": 1,
+            "preceding_line": "273",
+            "rpc": "github.com/GoogleCloudPlatform/microservices-demo/src/checkoutservice/genproto.EmailServiceClient.SendOrderConfirmation",
+            "rpc_line": "380",
+            "target": "emailservice"
+          }
+        ]
+      }
+    ],
+    "targets": [
+      "cartservice",
+      "currencyservice",
+      "emailservice",
+      "paymentservice",
+      "productcatalogservice",
+      "shippingservice"
+    ]
+  },
+  "currencyservice": {
+    "anchors": [],
+    "targets": []
+  },
+  "emailservice": {
+    "anchors": [],
+    "targets": []
+  },
+  "frontend": {
+    "anchors": [
+      {
+        "call_id": "30064773359",
+        "method_node_id": "107374182765",
+        "prefix": "env platform is either empty or invalid",
+        "routes": [
+          {
+            "caller": "main.frontendServer.getCart",
+            "cfg_distance": 6,
+            "entrypoint": "main.frontendServer.homeHandler",
+            "flow": "homeHandler.flow.json",
+            "guards": [
+              {
+                "branch": "FALSE",
+                "condition": "if err != nil",
+                "line": "73"
+              },
+              {
+                "branch": "next iteration",
+                "condition": "ps := make([]productView, len(products))",
+                "line": "82"
+              },
+              {
+                "branch": "TRUE",
+                "condition": "if env == \\\"\\\" || stringinSlice(validEnvs, env) == false",
+                "line": "95"
+              }
+            ],
+            "log_line": "96",
+            "logger_method": "main.frontendServer.homeHandler",
+            "method_hops": 1,
+            "preceding_line": "72",
+            "rpc": "github.com/GoogleCloudPlatform/microservices-demo/src/frontend/genproto.CartServiceClient.GetCart",
+            "rpc_line": "58",
+            "target": "cartservice"
+          },
+          {
+            "caller": "main.frontendServer.convertCurrency",
+            "cfg_distance": 6,
+            "entrypoint": "main.frontendServer.homeHandler",
+            "flow": "homeHandler.flow.json",
+            "guards": [
+              {
+                "branch": "FALSE",
+                "condition": "if err != nil",
+                "line": "85"
+              },
+              {
+                "branch": "next iteration",
+                "condition": "ps[i] = productView{p, price}",
+                "line": "89"
+              },
+              {
+                "branch": "TRUE",
+                "condition": "if env == \\\"\\\" || stringinSlice(validEnvs, env) == false",
+                "line": "95"
+              }
+            ],
+            "log_line": "96",
+            "logger_method": "main.frontendServer.homeHandler",
+            "method_hops": 1,
+            "preceding_line": "84",
+            "rpc": "github.com/GoogleCloudPlatform/microservices-demo/src/frontend/genproto.CurrencyServiceClient.Convert",
+            "rpc_line": "81",
+            "target": "currencyservice"
+          }
+        ]
+      },
+      {
+        "call_id": "30064773463",
+        "method_node_id": "107374182767",
+        "prefix": "failed to get product recommendations",
+        "routes": [
+          {
+            "caller": "main.frontendServer.getRecommendations",
+            "cfg_distance": 2,
+            "entrypoint": "main.frontendServer.productHandler",
+            "flow": "productHandler.flow.json",
+            "guards": [
+              {
+                "branch": "TRUE",
+                "condition": "if err != nil",
+                "line": "179"
+              }
+            ],
+            "log_line": "180",
+            "logger_method": "main.frontendServer.productHandler",
+            "method_hops": 1,
+            "preceding_line": "178",
+            "rpc": "github.com/GoogleCloudPlatform/microservices-demo/src/frontend/genproto.RecommendationServiceClient.ListRecommendations",
+            "rpc_line": "100",
+            "target": "recommendationservice"
+          },
+          {
+            "caller": "main.frontendServer.getProduct",
+            "cfg_distance": 2,
+            "entrypoint": "main.frontendServer.productHandler",
+            "flow": "productHandler.flow.json",
+            "guards": [
+              {
+                "branch": "TRUE",
+                "condition": "if err != nil",
+                "line": "179"
+              }
+            ],
+            "log_line": "180",
+            "logger_method": "main.frontendServer.productHandler",
+            "method_hops": 2,
+            "preceding_line": "178",
+            "rpc": "github.com/GoogleCloudPlatform/microservices-demo/src/frontend/genproto.ProductCatalogServiceClient.GetProduct",
+            "rpc_line": "52",
+            "target": "productcatalogservice"
+          }
+        ]
+      },
+      {
+        "call_id": "30064773570",
+        "method_node_id": "107374182770",
+        "prefix": "failed to get product recommendations",
+        "routes": [
+          {
+            "caller": "main.frontendServer.getRecommendations",
+            "cfg_distance": 2,
+            "entrypoint": "main.frontendServer.viewCartHandler",
+            "flow": "viewCartHandler.flow.json",
+            "guards": [
+              {
+                "branch": "TRUE",
+                "condition": "if err != nil",
+                "line": "267"
+              }
+            ],
+            "log_line": "268",
+            "logger_method": "main.frontendServer.viewCartHandler",
+            "method_hops": 1,
+            "preceding_line": "266",
+            "rpc": "github.com/GoogleCloudPlatform/microservices-demo/src/frontend/genproto.RecommendationServiceClient.ListRecommendations",
+            "rpc_line": "100",
+            "target": "recommendationservice"
+          },
+          {
+            "caller": "main.frontendServer.getProduct",
+            "cfg_distance": 2,
+            "entrypoint": "main.frontendServer.viewCartHandler",
+            "flow": "viewCartHandler.flow.json",
+            "guards": [
+              {
+                "branch": "TRUE",
+                "condition": "if err != nil",
+                "line": "267"
+              }
+            ],
+            "log_line": "268",
+            "logger_method": "main.frontendServer.viewCartHandler",
+            "method_hops": 2,
+            "preceding_line": "266",
+            "rpc": "github.com/GoogleCloudPlatform/microservices-demo/src/frontend/genproto.ProductCatalogServiceClient.GetProduct",
+            "rpc_line": "52",
+            "target": "productcatalogservice"
+          }
+        ]
+      },
+      {
+        "call_id": "30064773889",
+        "method_node_id": "107374182777",
+        "prefix": "failed to retrieve ads",
+        "routes": [
+          {
+            "caller": "main.frontendServer.getAd",
+            "cfg_distance": 2,
+            "entrypoint": "main.frontendServer.chooseAd",
+            "flow": "chooseAd.flow.json",
+            "guards": [
+              {
+                "branch": "TRUE",
+                "condition": "if err != nil",
+                "line": "529"
+              }
+            ],
+            "log_line": "530",
+            "logger_method": "main.frontendServer.chooseAd",
+            "method_hops": 1,
+            "preceding_line": "528",
+            "rpc": "github.com/GoogleCloudPlatform/microservices-demo/src/frontend/genproto.AdServiceClient.GetAds",
+            "rpc_line": "123",
+            "target": "adservice"
+          }
+        ]
+      }
+    ],
+    "targets": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "shippingservice"
+    ]
+  },
+  "paymentservice": {
+    "anchors": [],
+    "targets": []
+  },
+  "productcatalogservice": {
+    "anchors": [],
+    "targets": []
+  },
+  "recommendationservice": {
+    "anchors": [],
+    "targets": []
+  },
+  "shippingservice": {
+    "anchors": [],
+    "targets": []
+  }
+}
