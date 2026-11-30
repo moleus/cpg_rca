@@ -1,0 +1,19 @@
+name: Test compact RCA template evidence
+on:
+  push:
+    branches: [rca/template-evidence]
+  pull_request:
+    paths:
+      - eval/rca_rank.py
+      - tests/test_rca_template_evidence.py
+      - .github/workflows/rca-template-evidence.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_rca_*.py' -v
