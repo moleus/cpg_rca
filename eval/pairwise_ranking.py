@@ -16,7 +16,9 @@ from .rrf_audit import pair, summary
 
 def train_arrays(rows, mode, shuffle=False):
     rng=random.Random(261201)
-    x=[];y=[];weights=[]
+    x=[]
+    y=[]
+    weights=[]
     for r in rows:
         n=len(r["services"])
         if not n:
@@ -35,7 +37,8 @@ def train_arrays(rows, mode, shuffle=False):
             for idx,positive in enumerate(mask):
                 if not positive:
                     delta=target-r["x"][idx]
-                    x.extend((delta,-delta)); y.extend((True,False))
+                    x.extend((delta,-delta))
+                    y.extend((True,False))
                     weights.extend((.5/(n-1),)*2)
     return np.array(x),np.array(y),np.array(weights)
 
@@ -77,14 +80,21 @@ def fit_fold(train,test,mode,family,shuffle):
 
 def study(rows,key):
     all_predictions=defaultdict(dict)
-    for held in sorted({r[key] for r in rows}):
-        train=[r for r in rows if r[key]!=held]
-        test=[r for r in rows if r[key]==held]
+    keys=("system","suite") if key=="joint" else (key,)
+    folds=sorted({tuple(r[k] for k in keys) for r in rows})
+    for held in folds:
+        train=[r for r in rows if all(r[k]!=v for k,v in zip(keys,held))]
+        test=[r for r in rows if all(r[k]==v for k,v in zip(keys,held))]
         for mode,family,shuffle in (("point","linear",False),("point","tree",False),
                                     ("pairs","linear",False),("pairs","tree",False),
                                     ("pairs","tree",True)):
             name=mode+"_"+family+("_label_control" if shuffle else "")
             all_predictions[name].update(fit_fold(train,test,mode,family,shuffle))
+        # Same pair learner, removing entire channels or preserving only rank positions.
+        for name,cols in (("metrics_only",(0,1)),("no_trace",(0,1,2,3)),("ranks_only",(1,3,5))):
+            projected=lambda cases:[{**r,"x":r["x"][:,cols]} for r in cases]
+            all_predictions["pairs_tree_"+name].update(
+                fit_fold(projected(train),projected(test),"pairs","tree",False))
     metrics={r["case"]:r["fixed"]["metrics"] for r in rows}
     return dict(n=len(rows),baseline=summary(metrics),
                 methods={m:summary(v) for m,v in all_predictions.items()},
@@ -95,13 +105,14 @@ def study(rows,key):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("inputs",type=Path);parser.add_argument("output",type=Path)
+    parser.add_argument("inputs",type=Path)
+    parser.add_argument("output",type=Path)
     args=parser.parse_args()
     reports={}
     with threadpool_limits(limits=1):
         for offset in (0,60):
             rows=load_data(args.inputs,offset)
-            for key in ("system","suite"):
+            for key in ("system","suite","joint"):
                 report=study(rows,key)
                 reports[f"{offset}/{key}"]=report
                 print("RCA_PAIRWISE",json.dumps(dict(offset=offset,protocol=key,**report)),flush=True)
