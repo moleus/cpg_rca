@@ -10,6 +10,7 @@ import urllib.request
 from pathlib import Path
 
 from cloudops_replay import REF, git_sha, keep_signal
+from two_probe import PROBE_TYPES
 
 BASE = f"https://raw.githubusercontent.com/LLM4Ops/Cloud-OpsBench/{REF}"
 BROAD_PROBES = {"pods", "endpoints"}
@@ -49,6 +50,22 @@ def get_broad_responses(cache):
     return result
 
 
+def two_probe_responses(cache, namespace):
+    results = {}
+    for key, body in cache.items():
+        tool, _, encoded = key.partition(":")
+        if tool in {"GetAlerts", "GetErrorLogs"}:
+            results[key] = body
+        if tool != "GetResources":
+            continue
+        args = json.loads(encoded)
+        if args == {
+            "resource_type": args.get("resource_type"), "name": "", "namespace": namespace,
+        } and args["resource_type"] in PROBE_TYPES:
+            results[key] = body
+    return results
+
+
 def emit(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -64,18 +81,26 @@ def fetch_case(scope, versions, output, local, audit_train):
         "ref": REF, "scope": scope, "alert_sha": versions["alert_sha"],
         "milestone_sha": versions["milestone_sha"], "alert": alert, "milestone": milestone,
     })
-    if scope.startswith("boutique/codedefect/"):
-        metadata = get(f"{prefix}/metadata.json", versions["meta_sha"], local)
+    boutique = scope.startswith("boutique/codedefect/")
+    cache = None
+    if boutique or audit_train:
         cache = get(f"{prefix}/tool_cache.json", versions["cache_sha"], local)
+    if boutique:
+        metadata = get(f"{prefix}/metadata.json", versions["meta_sha"], local)
         emit(output / "inputs" / f"case-{id_}.json", {
             "id": id_, "ref": REF, "meta_sha": versions["meta_sha"], "cache_sha": versions["cache_sha"],
             "meta": metadata, "signals": {key: value for key, value in cache.items() if keep_signal(key)},
         })
     elif audit_train:
-        cache = get(f"{prefix}/tool_cache.json", versions["cache_sha"], local)
         emit(output / "action-probes" / folder / f"case-{id_}.json", {
             "ref": REF, "scope": scope, "cache_sha": versions["cache_sha"],
             "responses": get_broad_responses(cache),
+        })
+    if audit_train:
+        namespace = "boutique" if boutique else "train-ticket"
+        emit(output / "two-probe-inputs" / folder / f"case-{id_}.json", {
+            "ref": REF, "scope": scope, "cache_sha": versions["cache_sha"],
+            "responses": two_probe_responses(cache, namespace),
         })
 
 
