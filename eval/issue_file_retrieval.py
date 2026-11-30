@@ -94,9 +94,13 @@ def imports(sources):
 
 
 def expand(scores, edges):
-    # Bound expansion to the first ten positive seeds; include all ties at the cutoff.
-    ranked=sorted((v for v in scores.values() if v>0), reverse=True)
-    threshold=ranked[min(9,len(ranked)-1)] if ranked else math.inf
+    # Keep whole tie groups, enforcing the ten-seed budget.
+    positive=sorted((v for v in scores.values() if v>0), reverse=True)
+    threshold=math.inf
+    for v,n in sorted(Counter(positive).items(),reverse=True):
+        if sum(x>=v for x in positive)>10:
+            break
+        threshold=v
     updated=scores.copy()
     for p,s in scores.items():
         neighbors=edges.get(p,set())
@@ -109,8 +113,16 @@ def expand(scores, edges):
 def evaluate(scores,targets,sizes):
     ranks={p:sum(v>=scores[p] for v in scores.values()) if scores.get(p,0)>0 else None for p in targets}
     first=min((v for v in ranks.values() if v is not None),default=None)
-    top=sorted(scores,key=lambda p:(-scores[p],p))[:5]
+    ordered=sorted((p for p,v in scores.items() if v>0),key=lambda p:(-scores[p],p))
+    top=[p for p in ordered[:5] if sum(v>=scores[p] for v in scores.values())<=5]
     return {"first_gold_worst_tie":first,"ranks":ranks,"five_files":top,"bytes_in_five":sum(sizes[p] for p in top)}
+
+
+def strip_locations(query):
+    # Remove file paths and traceback frames, retaining user-facing API names.
+    query=re.sub(r'(?im)^.*(?:File "[^"]+\.py"|Traceback \(most recent call last\)).*$'," ",query)
+    return re.sub(r'(?:[\w.-]+/)+[\w.-]+\.(?:pyx?|pxd|h|c)\b', " ", query)
+
 
 
 def main():
@@ -144,7 +156,7 @@ def main():
         if len(gold)==0:
             print("No modified existing production file",case,flush=True)
         methods={}
-        for name,q in (("title",title),("report",title+" "+body)):
+        for name,q in (("title",title),("report",title+" "+body),("without_paths",strip_locations(title+" "+body))):
             scores=bm25(q,content)
             for variant,arm in (("paths",bm25(q,path_tokens)),("text",scores),
                                 ("imports",expand(scores,edges)),("shuffled",expand(scores,shuffled))):
@@ -154,6 +166,7 @@ def main():
              "unparsed_python":unsupported,"methods":methods}
         (args.output/f"{case['issue']}.json").write_text(json.dumps(row,indent=2))
         print("RCA_FILE_RESULT",json.dumps({**case,"files":len(paths),"n_gold":len(gold),
+                                           "gold_paths":gold,"mentioned_gold_paths":[p for p in gold if p in body],
                                            "ranks":{k:v["first_gold_worst_tie"] for k,v in methods.items()}}),flush=True)
 
 
