@@ -1,0 +1,39 @@
+name: RCA template and restart evidence on RE2 and RE3
+on:
+  push:
+    branches: [rca/log-template-transfer]
+    paths: ['eval/log_transfer.py', 'eval/log_mix.py', 'eval/lifecycle.py', '.github/workflows/rca-log-transfer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    outputs:
+      revision: ${{ steps.dataset.outputs.revision }}
+    steps:
+      - id: dataset
+        run: |
+          revision=$(curl -fsSL --retry 4 https://huggingface.co/api/datasets/phamquiluan/RCAEval | jq -er .sha)
+          [[ "$revision" =~ ^[a-f0-9]{40}$ ]]
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          echo "Dataset revision $revision"
+  evaluate:
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        dataset: [RE2-OB, RE2-SS, RE2-TT, RE3-OB, RE3-SS, RE3-TT]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install 'pyarrow==20.0.0' 'numpy==2.2.6'
+      - run: python3 -m eval.log_transfer --dataset "${{ matrix.dataset }}" --revision "${{ needs.source.outputs.revision }}" --cache /tmp/trace-cache --output log-transfer.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: log-${{ matrix.dataset }}
+          path: log-transfer.json
