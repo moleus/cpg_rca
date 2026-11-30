@@ -1,0 +1,45 @@
+name: Certify the continuous RRF parameter
+on:
+  push:
+    branches: [rca/continuous-rrf]
+  pull_request:
+    paths: ['research/continuous_rrf/**','.github/workflows/continuous-rrf.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 46535343875
+          github-token: ${{ github.token }}
+          pattern: offline-*
+          path: inputs
+      - name: Restore six verified feature sets
+        run: |
+          mkdir data
+          for p in inputs/offline-*; do
+            name=$(basename "$p")
+            cp "$p/features.json.gz" "data/${name#offline-}.json.gz"
+          done
+      - run: python3 -m pip install sympy==1.14.0
+      - name: Recompute endpoint classification
+        run: |
+          python3 research/continuous_rrf/certificate.py data > result.json
+          diff -u research/continuous_rrf/results.json result.json
+      - name: Check independent isolators and recompute every interval from ranks
+        run: python3 research/continuous_rrf/verify_sympy.py data
+      - name: Recompute production log and scoped graph ceilings
+        run: |
+          cd research/continuous_rrf
+          python3 product_limits.py product-ranks.jsonl /tmp/product-limits.json
+          diff -u product-limits.json /tmp/product-limits.json
+          curl -fsSL https://raw.githubusercontent.com/moleus/cpg_rca/78010a904e43d7837993eae5f6e3a41fc86035a5/experiments/rca-rank/re3-profiles.jsonl -o /tmp/anchor.jsonl
+          python3 verify_product.py /tmp/anchor.jsonl

@@ -1,0 +1,559 @@
+{
+  "cli_logs/-60": {
+    "profiles": 90,
+    "label_without_evidence": 0,
+    "comparisons": 1145,
+    "distinct_polynomials": 654,
+    "positive_crossings": 47,
+    "evaluated_atoms": 96,
+    "k60": {
+      "top1": 44,
+      "top3": 65
+    },
+    "maxima": {
+      "top1": {
+        "maximum": 44,
+        "intervals": [
+          {
+            "left": {
+              "polynomial_ascending": [
+                -291,
+                -189,
+                -25,
+                1
+              ],
+              "isolating": [
+                "269115707911/8589934592",
+                "1076462831645/34359738368"
+              ],
+              "approx": 31.329191745157004
+            },
+            "right": "+inf",
+            "left_closed": false,
+            "right_closed": false,
+            "witness": "32",
+            "recomputed": {
+              "top1": 44,
+              "top3": 65
+            }
+          }
+        ]
+      },
+      "top3": {
+        "maximum": 65,
+        "intervals": [
+          {
+            "left": {
+              "polynomial_ascending": [
+                -41,
+                2,
+                1
+              ],
+              "isolating": [
+                "47079204115/8589934592",
+                "188316816461/34359738368"
+              ],
+              "approx": 5.480740698418231
+            },
+            "right": "+inf",
+            "left_closed": false,
+            "right_closed": false,
+            "witness": "6",
+            "recomputed": {
+              "top1": 41,
+              "top3": 65
+            }
+          }
+        ]
+      }
+    },
+    "k025": {
+      "top1": 31,
+      "top3": 62
+    }
+  },
+  "cli_logs/0": {
+    "profiles": 90,
+    "label_without_evidence": 0,
+    "comparisons": 1147,
+    "distinct_polynomials": 617,
+    "positive_crossings": 44,
+    "evaluated_atoms": 90,
+    "k60": {
+      "top1": 45,
+      "top3": 68
+    },
+    "maxima": {
+      "top1": {
+        "maximum": 45,
+        "intervals": [
+          {
+            "left": {
+              "polynomial_ascending": [
+                -200,
+                -136,
+                -19,
+                1
+              ],
+              "isolating": [
+                "426185452345/17179869184",
+                "852370904691/34359738368"
+              ],
+              "approx": 24.807258296365035
+            },
+            "right": "+inf",
+            "left_closed": false,
+            "right_closed": false,
+            "witness": "25",
+            "recomputed": {
+              "top1": 45,
+              "top3": 68
+            }
+          }
+        ]
+      },
+      "top3": {
+        "maximum": 68,
+        "intervals": [
+          {
+            "left": {
+              "polynomial_ascending": [
+                -41,
+                2,
+                1
+              ],
+              "isolating": [
+                "47079204115/8589934592",
+                "188316816461/34359738368"
+              ],
+              "approx": 5.480740698418231
+            },
+            "right": "+inf",
+            "left_closed": false,
+            "right_closed": false,
+            "witness": "6",
+            "recomputed": {
+              "top1": 41,
+              "top3": 68
+            }
+          }
+        ]
+      }
+    },
+    "k025": {
+      "top1": 33,
+      "top3": 64
+    }
+  },
+  "cli_logs/60": {
+    "profiles": 90,
+    "label_without_evidence": 0,
+    "comparisons": 1144,
+    "distinct_polynomials": 395,
+    "positive_crossings": 25,
+    "evaluated_atoms": 52,
+    "k60": {
+      "top1": 23,
+      "top3": 67
+    },
+    "maxima": {
+      "top1": {
+        "maximum": 23,
+        "intervals": [
+          {
+            "left": {
+              "polynomial_ascending": [
+                -11,
+                -2,
+                1
+              ],
+              "isolating": [
+                "19173170443/4294967296",
+                "153385363545/34359738368"
+              ],
+              "approx": 4.464101615143591
+            },
+            "right": "+inf",
+            "left_closed": false,
+            "right_closed": false,
+            "witness": "5",
+            "recomputed": {
+              "top1": 23,
+              "top3": 65
+            }
+          }
+        ]
+      },
+      "top3": {
+        "maximum": 67,
+        "intervals": [
+          {
+            "left": {
+              "polynomial_ascending": [
+                -7,
+                2,
+                1
+              ],
+              "isolating": [
+                "62824277631/34359738368",
+                "490814669/268435456"
+              ],
+              "approx": 1.8284271247539436
+            },
+            "right": {
+              "polynomial_ascending": [
+                -9,
+                2,
+                1
+              ],
+              "isolating": [
+                "37147647341/17179869184",
+                "74295294683/34359738368"
+              ],
+              "approx": 2.162277660172549
+            },
+            "left_closed": false,
+            "right_closed": false,
+            "witness": "2",
+            "recomputed": {
+              "top1": 20,
+              "top3": 67
+            }
+          },
+          {
+            "left": {
+              "polynomial_ascending": [
+                -69,
+                2,
+                1
+              ],
+              "isolating": [
+                "126557228889/17179869184",
+                "253114457779/34359738368"
+              ],
+              "approx": 7.366600265333545
+            },
+            "right": "+inf",
+            "left_closed": false,
+            "right_closed": false,
+            "witness": "8",
+            "recomputed": {
+              "top1": 23,
+              "top3": 67
+            }
+          }
+        ]
+      }
+    },
+    "k025": {
+      "top1": 22,
+      "top3": 64
+    }
+  },
+  "cli_logs/pooled": {
+    "profiles": 270,
+    "label_without_evidence": 0,
+    "comparisons": 3436,
+    "distinct_polynomials": 1175,
+    "positive_crossings": 84,
+    "evaluated_atoms": 170,
+    "k60": {
+      "top1": 112,
+      "top3": 200
+    },
+    "maxima": {
+      "top1": {
+        "maximum": 112,
+        "intervals": [
+          {
+            "left": {
+              "polynomial_ascending": [
+                -291,
+                -189,
+                -25,
+                1
+              ],
+              "isolating": [
+                "269115707911/8589934592",
+                "1076462831645/34359738368"
+              ],
+              "approx": 31.329191745157004
+            },
+            "right": "+inf",
+            "left_closed": false,
+            "right_closed": false,
+            "witness": "32",
+            "recomputed": {
+              "top1": 112,
+              "top3": 200
+            }
+          }
+        ]
+      },
+      "top3": {
+        "maximum": 200,
+        "intervals": [
+          {
+            "left": {
+              "polynomial_ascending": [
+                -69,
+                2,
+                1
+              ],
+              "isolating": [
+                "126557228889/17179869184",
+                "253114457779/34359738368"
+              ],
+              "approx": 7.366600265333545
+            },
+            "right": "+inf",
+            "left_closed": false,
+            "right_closed": false,
+            "witness": "8",
+            "recomputed": {
+              "top1": 108,
+              "top3": 200
+            }
+          }
+        ]
+      }
+    },
+    "k025": {
+      "top1": 86,
+      "top3": 190
+    }
+  },
+  "cli_logs_scoped_rpc/-60": {
+    "profiles": 30,
+    "label_without_evidence": 0,
+    "comparisons": 236,
+    "distinct_polynomials": 96,
+    "positive_crossings": 1,
+    "evaluated_atoms": 4,
+    "k60": {
+      "top1": 25,
+      "top3": 29
+    },
+    "maxima": {
+      "top1": {
+        "maximum": 26,
+        "intervals": [
+          {
+            "left": "0",
+            "right": {
+              "polynomial_ascending": [
+                -1,
+                2,
+                1
+              ],
+              "isolating": [
+                "14232269631/34359738368",
+                "222379213/536870912"
+              ],
+              "approx": 0.41421356236969586
+            },
+            "left_closed": true,
+            "right_closed": false,
+            "witness": "1/10",
+            "recomputed": {
+              "top1": 26,
+              "top3": 29
+            }
+          }
+        ]
+      },
+      "top3": {
+        "maximum": 29,
+        "intervals": [
+          {
+            "left": "0",
+            "right": "+inf",
+            "left_closed": true,
+            "right_closed": false,
+            "witness": "1",
+            "recomputed": {
+              "top1": 25,
+              "top3": 29
+            }
+          }
+        ]
+      }
+    },
+    "k025": {
+      "top1": 26,
+      "top3": 29
+    }
+  },
+  "cli_logs_scoped_rpc/0": {
+    "profiles": 30,
+    "label_without_evidence": 0,
+    "comparisons": 239,
+    "distinct_polynomials": 78,
+    "positive_crossings": 0,
+    "evaluated_atoms": 2,
+    "k60": {
+      "top1": 25,
+      "top3": 30
+    },
+    "maxima": {
+      "top1": {
+        "maximum": 25,
+        "intervals": [
+          {
+            "left": "0",
+            "right": "+inf",
+            "left_closed": true,
+            "right_closed": false,
+            "witness": "1",
+            "recomputed": {
+              "top1": 25,
+              "top3": 30
+            }
+          }
+        ]
+      },
+      "top3": {
+        "maximum": 30,
+        "intervals": [
+          {
+            "left": "0",
+            "right": "+inf",
+            "left_closed": true,
+            "right_closed": false,
+            "witness": "1",
+            "recomputed": {
+              "top1": 25,
+              "top3": 30
+            }
+          }
+        ]
+      }
+    },
+    "k025": {
+      "top1": 25,
+      "top3": 30
+    }
+  },
+  "cli_logs_scoped_rpc/60": {
+    "profiles": 30,
+    "label_without_evidence": 0,
+    "comparisons": 238,
+    "distinct_polynomials": 53,
+    "positive_crossings": 2,
+    "evaluated_atoms": 6,
+    "k60": {
+      "top1": 20,
+      "top3": 30
+    },
+    "maxima": {
+      "top1": {
+        "maximum": 24,
+        "intervals": [
+          {
+            "left": "0",
+            "right": {
+              "polynomial_ascending": [
+                -2,
+                2,
+                1
+              ],
+              "isolating": [
+                "6288268555/8589934592",
+                "25153074221/34359738368"
+              ],
+              "approx": 0.7320508075790713
+            },
+            "left_closed": true,
+            "right_closed": false,
+            "witness": "1/10",
+            "recomputed": {
+              "top1": 24,
+              "top3": 30
+            }
+          }
+        ]
+      },
+      "top3": {
+        "maximum": 30,
+        "intervals": [
+          {
+            "left": "0",
+            "right": "+inf",
+            "left_closed": true,
+            "right_closed": false,
+            "witness": "1",
+            "recomputed": {
+              "top1": 21,
+              "top3": 30
+            }
+          }
+        ]
+      }
+    },
+    "k025": {
+      "top1": 24,
+      "top3": 30
+    }
+  },
+  "cli_logs_scoped_rpc/pooled": {
+    "profiles": 90,
+    "label_without_evidence": 0,
+    "comparisons": 713,
+    "distinct_polynomials": 137,
+    "positive_crossings": 3,
+    "evaluated_atoms": 8,
+    "k60": {
+      "top1": 70,
+      "top3": 89
+    },
+    "maxima": {
+      "top1": {
+        "maximum": 75,
+        "intervals": [
+          {
+            "left": "0",
+            "right": {
+              "polynomial_ascending": [
+                -1,
+                2,
+                1
+              ],
+              "isolating": [
+                "14232269631/34359738368",
+                "222379213/536870912"
+              ],
+              "approx": 0.41421356236969586
+            },
+            "left_closed": true,
+            "right_closed": false,
+            "witness": "1/10",
+            "recomputed": {
+              "top1": 75,
+              "top3": 89
+            }
+          }
+        ]
+      },
+      "top3": {
+        "maximum": 89,
+        "intervals": [
+          {
+            "left": "0",
+            "right": "+inf",
+            "left_closed": true,
+            "right_closed": false,
+            "witness": "1",
+            "recomputed": {
+              "top1": 71,
+              "top3": 89
+            }
+          }
+        ]
+      }
+    },
+    "k025": {
+      "top1": 75,
+      "top3": 89
+    }
+  }
+}

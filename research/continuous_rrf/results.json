@@ -1,0 +1,375 @@
+{
+  "offset0": {
+    "profiles": 360,
+    "label_without_evidence": 0,
+    "comparisons": 11128,
+    "distinct_polynomials": 4455,
+    "positive_crossings": 450,
+    "evaluated_atoms": 902,
+    "k60": {
+      "top1": 191,
+      "top3": 274
+    },
+    "maxima": {
+      "top1": {
+        "maximum": 251,
+        "intervals": [
+          {
+            "left": "0",
+            "right": {
+              "polynomial_ascending": [
+                -1,
+                2,
+                1
+              ],
+              "isolating": [
+                "14232269631/34359738368",
+                "222379213/536870912"
+              ],
+              "approx": 0.41421356236969586
+            },
+            "left_closed": true,
+            "right_closed": false,
+            "witness": "1/10",
+            "recomputed": {
+              "top1": 251,
+              "top3": 351
+            }
+          }
+        ]
+      },
+      "top3": {
+        "maximum": 351,
+        "intervals": [
+          {
+            "left": "0",
+            "right": {
+              "polynomial_ascending": [
+                -1,
+                13,
+                8,
+                1
+              ],
+              "isolating": [
+                "315947893/4294967296",
+                "2527583145/34359738368"
+              ],
+              "approx": 0.07356235130282585
+            },
+            "left_closed": false,
+            "right_closed": false,
+            "witness": "1/100",
+            "recomputed": {
+              "top1": 251,
+              "top3": 351
+            }
+          },
+          {
+            "left": {
+              "polynomial_ascending": [
+                -1,
+                11,
+                7,
+                1
+              ],
+              "isolating": [
+                "184963191/2147483648",
+                "2959411057/34359738368"
+              ],
+              "approx": 0.08613019764015917
+            },
+            "right": {
+              "polynomial_ascending": [
+                -1,
+                2,
+                1
+              ],
+              "isolating": [
+                "14232269631/34359738368",
+                "222379213/536870912"
+              ],
+              "approx": 0.41421356236969586
+            },
+            "left_closed": false,
+            "right_closed": false,
+            "witness": "1/10",
+            "recomputed": {
+              "top1": 251,
+              "top3": 351
+            }
+          }
+        ]
+      }
+    }
+  },
+  "offset60": {
+    "profiles": 360,
+    "label_without_evidence": 0,
+    "comparisons": 11127,
+    "distinct_polynomials": 5583,
+    "positive_crossings": 473,
+    "evaluated_atoms": 948,
+    "k60": {
+      "top1": 169,
+      "top3": 262
+    },
+    "maxima": {
+      "top1": {
+        "maximum": 225,
+        "intervals": [
+          {
+            "left": "0",
+            "right": {
+              "polynomial_ascending": [
+                -38,
+                125,
+                14,
+                1
+              ],
+              "isolating": [
+                "10105491069/34359738368",
+                "5052745535/17179869184"
+              ],
+              "approx": 0.29410849876876455
+            },
+            "left_closed": true,
+            "right_closed": false,
+            "witness": "1/10",
+            "recomputed": {
+              "top1": 225,
+              "top3": 321
+            }
+          },
+          {
+            "left": {
+              "polynomial_ascending": [
+                -8,
+                9,
+                6,
+                1
+              ],
+              "isolating": [
+                "2632333335/4294967296",
+                "21058666681/34359738368"
+              ],
+              "approx": 0.6128878647141391
+            },
+            "right": {
+              "polynomial_ascending": [
+                -2,
+                2,
+                1
+              ],
+              "isolating": [
+                "6288268555/8589934592",
+                "25153074221/34359738368"
+              ],
+              "approx": 0.7320508075790713
+            },
+            "left_closed": false,
+            "right_closed": false,
+            "witness": "7/10",
+            "recomputed": {
+              "top1": 225,
+              "top3": 316
+            }
+          }
+        ]
+      },
+      "top3": {
+        "maximum": 323,
+        "intervals": [
+          {
+            "left": {
+              "polynomial_ascending": [
+                -3,
+                13,
+                8,
+                1
+              ],
+              "isolating": [
+                "7023183791/34359738368",
+                "438948987/2147483648"
+              ],
+              "approx": 0.2044015503342962
+            },
+            "right": {
+              "polynomial_ascending": [
+                -80,
+                228,
+                120,
+                7
+              ],
+              "isolating": [
+                "1297175493/4294967296",
+                "10377403945/34359738368"
+              ],
+              "approx": 0.3020222049817676
+            },
+            "left_closed": false,
+            "right_closed": false,
+            "witness": "3/10",
+            "recomputed": {
+              "top1": 224,
+              "top3": 323
+            }
+          },
+          {
+            "left": {
+              "polynomial_ascending": [
+                74,
+                -215,
+                6,
+                1
+              ],
+              "isolating": [
+                "11948824933/34359738368",
+                "5974412467/17179869184"
+              ],
+              "approx": 0.34775657502177637
+            },
+            "right": {
+              "polynomial_ascending": [
+                -216,
+                404,
+                281,
+                40,
+                1
+              ],
+              "isolating": [
+                "7052632219/17179869184",
+                "14105264439/34359738368"
+              ],
+              "approx": 0.4105172247654991
+            },
+            "left_closed": false,
+            "right_closed": false,
+            "witness": "2/5",
+            "recomputed": {
+              "top1": 224,
+              "top3": 323
+            }
+          }
+        ]
+      }
+    }
+  },
+  "both": {
+    "profiles": 720,
+    "label_without_evidence": 0,
+    "comparisons": 22255,
+    "distinct_polynomials": 8469,
+    "positive_crossings": 840,
+    "evaluated_atoms": 1682,
+    "k60": {
+      "top1": 360,
+      "top3": 536
+    },
+    "maxima": {
+      "top1": {
+        "maximum": 476,
+        "intervals": [
+          {
+            "left": "0",
+            "right": {
+              "polynomial_ascending": [
+                -38,
+                125,
+                14,
+                1
+              ],
+              "isolating": [
+                "10105491069/34359738368",
+                "5052745535/17179869184"
+              ],
+              "approx": 0.29410849876876455
+            },
+            "left_closed": true,
+            "right_closed": false,
+            "witness": "1/10",
+            "recomputed": {
+              "top1": 476,
+              "top3": 672
+            }
+          }
+        ]
+      },
+      "top3": {
+        "maximum": 674,
+        "intervals": [
+          {
+            "left": {
+              "polynomial_ascending": [
+                -3,
+                13,
+                8,
+                1
+              ],
+              "isolating": [
+                "7023183791/34359738368",
+                "438948987/2147483648"
+              ],
+              "approx": 0.2044015503342962
+            },
+            "right": {
+              "polynomial_ascending": [
+                -80,
+                228,
+                120,
+                7
+              ],
+              "isolating": [
+                "1297175493/4294967296",
+                "10377403945/34359738368"
+              ],
+              "approx": 0.3020222049817676
+            },
+            "left_closed": false,
+            "right_closed": false,
+            "witness": "3/10",
+            "recomputed": {
+              "top1": 475,
+              "top3": 674
+            }
+          },
+          {
+            "left": {
+              "polynomial_ascending": [
+                74,
+                -215,
+                6,
+                1
+              ],
+              "isolating": [
+                "11948824933/34359738368",
+                "5974412467/17179869184"
+              ],
+              "approx": 0.34775657502177637
+            },
+            "right": {
+              "polynomial_ascending": [
+                -216,
+                404,
+                281,
+                40,
+                1
+              ],
+              "isolating": [
+                "7052632219/17179869184",
+                "14105264439/34359738368"
+              ],
+              "approx": 0.4105172247654991
+            },
+            "left_closed": false,
+            "right_closed": false,
+            "witness": "2/5",
+            "recomputed": {
+              "top1": 475,
+              "top3": 674
+            }
+          }
+        ]
+      }
+    }
+  }
+}
