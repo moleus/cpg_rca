@@ -1,0 +1,30 @@
+name: How many anonymized bug reports can import graphs resolve
+on:
+  push:
+    branches: [rca/groupby-evidence]
+    paths: ['eval/issue_graph_limit.py','.github/workflows/rca-graph-limit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          git init -q upstream
+          git -C upstream remote add origin https://github.com/pandas-dev/pandas.git
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 eval/issue_graph_limit.py eval/groupby_cases.json upstream evidence ${{ matrix.shard }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: graph-ceiling-${{ matrix.shard }}
+          path: evidence
