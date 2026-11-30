@@ -1,0 +1,57 @@
+name: RCA OpenSearch test before and after the zero fix
+on:
+  workflow_dispatch:
+  push:
+    branches: ['exp/rca-opensearch-sort', 'exp/rca-dec01-*']
+    paths:
+      - '.github/workflows/rca-opensearch-upstream-test.yml'
+      - 'experiments/unsigned-sort/zero-min-*.patch'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: opensearch-project/OpenSearch
+          ref: 8f41a7a09efd4fc25dfb52f8fa392a1bb930c260
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Confirm the exact failure on the upstream test fixture
+        working-directory: upstream
+        run: |
+          mkdir -p ../evidence
+          git apply ../experiments/unsigned-sort/zero-min-test.patch
+          if ./gradlew --max-workers=2 :server:test --tests org.opensearch.search.MultiValueModeTests.testMultiValuedUnsignedLongs \
+              -Dtests.seed=DEC012026 > ../evidence/before.log 2>&1; then
+            echo "Expected the added zero fixture to detect the wrong minimum."
+            exit 1
+          fi
+          cp server/build/test-results/test/TEST-org.opensearch.search.MultiValueModeTests.xml ../evidence/before.xml
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          suite = ET.parse('../evidence/before.xml')
+          errors = suite.findall('.//testcase/failure')
+          assert len(errors) == 1, len(errors)
+          message = errors[0].attrib['message'].lower()
+          assert 'min docid=0' in message and 'expected:<0> but was:<1>' in message, message
+          PY
+      - name: Apply the one-line fix and run every test in MultiValueModeTests
+        working-directory: upstream
+        run: |
+          git apply ../experiments/unsigned-sort/zero-min-fix.patch
+          ./gradlew --max-workers=2 :server:test --tests org.opensearch.search.MultiValueModeTests \
+            -Dtests.seed=DEC012026 > ../evidence/after.log 2>&1
+          cp server/build/test-results/test/TEST-org.opensearch.search.MultiValueModeTests.xml ../evidence/after.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: opensearch-upstream-zero-regression
+          path: evidence

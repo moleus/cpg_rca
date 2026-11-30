@@ -1,0 +1,11 @@
+--- a/server/src/main/java/org/opensearch/search/MultiValueMode.java
++++ b/server/src/main/java/org/opensearch/search/MultiValueMode.java
+@@ -507,7 +507,7 @@
+         protected long pick(SortedNumericUnsignedLongValues values) throws IOException {
+             final int count = values.docValueCount();
+             final long min = values.nextValue();
+-            if (count == 1 || min > 0) {
++            if (count == 1 || min >= 0) {
+                 return min;
+             }
+             for (int i = 1; i < count; ++i) {
