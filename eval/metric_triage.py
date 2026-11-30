@@ -55,7 +55,7 @@ def distances(before, after):
 
 def rank(scores, label):
     score = scores.get(label, 0)
-    return sum(v >= score for v in scores.values()) if score > 0 else None
+    return int(sum(v >= score for v in scores.values())) if score > 0 else None
 
 
 def analyze(table, boundary):
@@ -115,7 +115,7 @@ def main():
                 rows.append({"case": case["case"], "offset": offset, "label": label,
                              "fault": case["fault"], "services_with_metrics": len(evidence),
                              "label_has_metrics": label in evidence, "evidence": evidence,
-                             "schema": schema, "unparsed": skipped,
+                             "scores": channels, "schema": schema, "unparsed": skipped,
                              "ranks": {m: rank(s, label) for m,s in channels.items()}})
             if len(rows) % 30 == 0:
                 print(f"{args.dataset} processed {len(rows)//3}/{expected}", flush=True)
