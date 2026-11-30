@@ -56,6 +56,8 @@ def main():
         start=stamp()
         if restart:
             subprocess.run(["docker","restart","rca-os"],check=True,stdout=subprocess.DEVNULL)
+            binding=subprocess.check_output(["docker","port","rca-os","9200/tcp"],text=True).strip()
+            base="http://127.0.0.1:"+str(int(binding.rsplit(":",1)[1]))
             wait_ready()
         statuses=[]
         violated=[]
