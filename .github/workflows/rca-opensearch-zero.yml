@@ -1,0 +1,45 @@
+name: RCA OpenSearch zero minimum
+on:
+  workflow_dispatch:
+  push:
+    branches: ['exp/rca-opensearch-sort', 'exp/rca-dec01-*']
+    paths:
+      - '.github/workflows/rca-opensearch-zero.yml'
+      - 'experiments/unsigned-sort/zero-probe.rb'
+      - 'experiments/unsigned-sort/source-probe.rb'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['2.18.0', '2.19.0', '3.10.1']
+    env:
+      VERSION: ${{ matrix.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start single-node test container
+        run: |
+          mkdir -p result
+          docker run -d --name rca-os -p 127.0.0.1::9200 \
+            -e discovery.type=single-node -e DISABLE_SECURITY_PLUGIN=true \
+            -e DISABLE_INSTALL_DEMO_CONFIG=true -e 'OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m' \
+            "opensearchproject/opensearch:$VERSION"
+          docker inspect --format '{{.Image}}' rca-os > result/image-id.txt
+          port=$(docker port rca-os 9200/tcp | cut -d: -f2)
+          echo "PORT=$port" >> "$GITHUB_ENV"
+          curl --retry 60 --retry-delay 2 --retry-all-errors --max-time 5 -fsS \
+            "http://127.0.0.1:$port/_cluster/health?wait_for_status=yellow&timeout=2s" > result/readiness.json
+      - name: Verify the zero probe against the public Search API
+        run: ruby experiments/unsigned-sort/zero-probe.rb "$VERSION" "$PORT" "result/zero.json"
+      - name: Collect OpenSearch log
+        if: always()
+        run: docker logs rca-os > result/opensearch.log 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: opensearch-zero-${{ matrix.version }}
+          path: result
