@@ -1,0 +1,17 @@
+{
+  "source": "median of leave-one-recording-out RE3 thresholds from 30 recordings/system, q=0.99 over per-window service maximum, only minutes 5\u20138 of the other recordings; no RE2 observations",
+  "thresholds": {
+    "OB": {
+      "mix": 2.8150277420993053,
+      "volume": 5.119642798863762
+    },
+    "SS": {
+      "mix": 5.748977621401728,
+      "volume": 20.172430148412516
+    },
+    "TT": {
+      "mix": 5.207690505357118,
+      "volume": 17.2780997617497
+    }
+  }
+}

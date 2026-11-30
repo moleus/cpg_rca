@@ -1,0 +1,39 @@
+name: Online RCA alarms from templates on held-out RE2
+on:
+  push:
+    branches: [rca/log-template-transfer]
+    paths: ['eval/stream_transfer.py', 'eval/log_alert.py', 'experiments/rca-rank/re3-stream-calibration.json', '.github/workflows/rca-stream-transfer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    outputs:
+      revision: ${{ steps.dataset.outputs.revision }}
+    steps:
+      - id: dataset
+        run: |
+          revision=$(curl -fsSL --retry 4 https://huggingface.co/api/datasets/phamquiluan/RCAEval | jq -er .sha)
+          [[ "$revision" =~ ^[a-f0-9]{40}$ ]]
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          echo "Dataset revision $revision"
+  evaluate:
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        dataset: [RE2-OB, RE2-SS, RE2-TT]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install 'pyarrow==20.0.0' 'numpy==2.2.6' 'tiktoken==0.9.0'
+      - run: python3 -m eval.stream_transfer --dataset "${{ matrix.dataset }}" --revision "${{ needs.source.outputs.revision }}" --cache /tmp/trace-cache --calibration experiments/rca-rank/re3-stream-calibration.json --output stream.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stream-${{ matrix.dataset }}
+          path: stream.json
