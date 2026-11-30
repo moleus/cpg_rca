@@ -1,0 +1,47 @@
+name: RCA search unchanged source before OpenSearch fixes
+on:
+  workflow_dispatch:
+  push:
+    branches: ['exp/rca-opensearch-sort', 'exp/rca-dec01-*']
+    paths:
+      - '.github/workflows/rca-source-ranking.yml'
+      - 'experiments/source-ranking/rank.rb'
+      - 'experiments/source-ranking/cases.json'
+permissions:
+  contents: read
+jobs:
+  historical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        case: [unsigned-sort, stats-zero, missing-bucket, nested-count, streaming-buckets, star-tree-sum, zero-min]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Choose revision before reading the query answer
+        id: revision
+        env:
+          CASE_ID: ${{ matrix.case }}
+        run: |
+          echo "parent=$(jq -er --arg id "$CASE_ID" '.[] | select(.id==$id) | .parent' experiments/source-ranking/cases.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: opensearch-project/OpenSearch
+          ref: ${{ steps.revision.outputs.parent }}
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: server/src/main/java
+      - name: Search server Java files and their explicit imports
+        env:
+          CASE_ID: ${{ matrix.case }}
+        run: |
+          mkdir -p result
+          /usr/bin/time -v -o result/resources.txt ruby experiments/source-ranking/rank.rb \
+            experiments/source-ranking/cases.json upstream "$CASE_ID" source > "result/$CASE_ID.json"
+          jq -c '{id,files,methods:(.methods|map_values(.target_ranks))}' "result/$CASE_ID.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rca-source-rank-${{ matrix.case }}
+          path: result
