@@ -36,3 +36,10 @@ jobs:
           diff -u research/continuous_rrf/results.json result.json
       - name: Check independent isolators and recompute every interval from ranks
         run: python3 research/continuous_rrf/verify_sympy.py data
+      - name: Recompute production log and scoped graph ceilings
+        run: |
+          cd research/continuous_rrf
+          python3 product_limits.py product-ranks.jsonl /tmp/product-limits.json
+          diff -u product-limits.json /tmp/product-limits.json
+          curl -fsSL https://raw.githubusercontent.com/moleus/cpg_rca/78010a904e43d7837993eae5f6e3a41fc86035a5/experiments/rca-rank/re3-profiles.jsonl -o /tmp/anchor.jsonl
+          python3 verify_product.py /tmp/anchor.jsonl
