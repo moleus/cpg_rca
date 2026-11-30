@@ -1,0 +1,33 @@
+name: RCA alert-to-localization and BARO on 735 incidents
+on:
+  push:
+    branches: [rca/metrics-evidence-735]
+    paths: ['eval/alert_localization.py', '.github/workflows/rca-alert-study.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        dataset: [RE3-OB, RE3-TT, RE3-SS, RE1-OB, RE1-SS, RE1-TT, RE2-OB, RE2-SS, RE2-TT]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: phamquiluan/RCAEval
+          ref: 3c3e25f3f50a511beb777117b63ead4acb8fdf5a
+          path: reference
+          persist-credentials: false
+      - run: python3 -m pip install 'pyarrow==20.0.0' 'numpy==2.2.6' 'pandas==2.2.3' 'scikit-learn==1.6.1'
+      - run: python3 -m eval.alert_localization "${{ matrix.dataset }}" 8b6c06a7a15bcecdbf70b611a13b789c5925dc17 reference alert.json --cache /tmp/metric-cache
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: alert-${{ matrix.dataset }}
+          path: alert.json
