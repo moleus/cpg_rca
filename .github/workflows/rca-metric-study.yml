@@ -1,0 +1,39 @@
+name: RCA metric evidence on 735 incidents
+on:
+  push:
+    branches: [rca/metrics-evidence-735]
+    paths: ['eval/metric_triage.py', '.github/workflows/rca-metric-study.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    outputs:
+      revision: ${{ steps.dataset.outputs.revision }}
+    steps:
+      - id: dataset
+        run: |
+          revision=$(curl -fsSL --retry 4 https://huggingface.co/api/datasets/phamquiluan/RCAEval | jq -er .sha)
+          [[ "$revision" =~ ^[a-f0-9]{40}$ ]]
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          echo "Dataset revision $revision"
+  evaluate:
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        dataset: [RE3-OB, RE3-TT, RE3-SS, RE1-OB, RE1-SS, RE1-TT, RE2-OB, RE2-SS, RE2-TT]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install 'pyarrow==20.0.0' 'numpy==2.2.6'
+      - run: python3 -m eval.metric_triage "${{ matrix.dataset }}" "${{ needs.source.outputs.revision }}" --cache /tmp/metric-cache --out results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: metric-${{ matrix.dataset }}
+          path: results/${{ matrix.dataset }}.json
