@@ -72,13 +72,11 @@ def main():
     parser.add_argument("group",choices=GROUPS)
     parser.add_argument("output",type=Path)
     args=parser.parse_args()
-    tree=fetch(f"https://api.github.com/repos/LLM4Ops/Cloud-OpsBench/git/trees/{REF}?recursive=1")
-    if tree.get("truncated"):
-        raise ValueError("Incomplete tree")
-    pattern=re.compile(r"benchmark/boutique/("+args.group+r"/[0-9]+)/metadata\.json$")
-    scopes=sorted(m.group(1) for f in tree["tree"] if (m:=pattern.fullmatch(f["path"])))
-    if not scopes:
-        raise ValueError("No scopes")
+    # All numbered directories of these seven sources were verified contiguous
+    # at REF. Replaying a fixed manifest avoids unauthenticated API rate limits.
+    counts={"admission":58,"infrastructure":40,"performance":29,"runtime":45,
+            "scheduling":164,"service":54,"startup":62}
+    scopes=[f"{args.group}/{i}" for i in range(1,counts[args.group]+1)]
     with ThreadPoolExecutor(max_workers=8) as pool:
         rows=list(pool.map(measure,scopes))
     args.output.write_text(json.dumps(dict(commit=REF,keys=KEYS,rows=rows),indent=2))
