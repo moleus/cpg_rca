@@ -2,6 +2,7 @@ name: Transfer service ranking across held-out systems and suites
 on:
   push:
     branches: [rca/multisource-transfer]
+    paths: ['eval/runtime_fusion.py','eval/test_runtime_fusion.py','.github/workflows/rca-fusion-transfer.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -40,6 +41,7 @@ jobs:
           pattern: trace-*
           path: inputs
       - run: python3 -m pip install 'numpy==2.2.6' 'scikit-learn==1.6.1'
+      - run: python3 -m unittest eval.test_runtime_fusion
       - run: python3 -m eval.runtime_fusion inputs transfer.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

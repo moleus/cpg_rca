@@ -2,6 +2,8 @@
 from collections import Counter, defaultdict
 from pathlib import Path
 import argparse
+from fractions import Fraction
+from math import fsum
 import json
 import random
 
@@ -24,6 +26,35 @@ def features(sources):
         columns.extend(([source.get(s,0)/maximum if maximum else 0 for s in services],
                         [1/ranks[s] if s in ranks else 0 for s in services]))
     return services, np.array(columns, dtype=float).T
+
+
+def rank_fusion(sources):
+    totals = defaultdict(Fraction)
+    for channel in sources:
+        for service,value in channel.items():
+            rank = 1 + sum(other > value for other in channel.values())
+            totals[service] += Fraction(1,60+rank)
+    return dict(totals)
+
+
+def inspect_frontier(sources, band):
+    """Prioritize metric leaders; use secondary signals only inside the leading band."""
+    primary, *secondary = sources
+    services = set().union(*(s.keys() for s in sources))
+    if not primary:
+        return rank_fusion(secondary)
+    highest = max(primary.values())
+    extras = rank_fusion(secondary)
+    order = {}
+    for service in services:
+        metric = primary.get(service,0)
+        if metric>0 and metric>=highest-band:
+            order[service]=(2,extras.get(service,0),metric)
+        else:
+            order[service]=(1,metric,extras.get(service,0))
+    # Preserve ties when mapping lexicographic evidence to an ordinary score.
+    distinct = {v:i+1 for i,v in enumerate(sorted(set(order.values())))}
+    return {s:distinct[v] for s,v in order.items()}
 
 
 def ranks(scores, label):
@@ -63,10 +94,10 @@ def load_data(root, offset):
                        positive(trace["scores"]["self_duration"]) if trace else {}]
             services,x = features(sources)
             fixed = dict(zip(SOURCES,sources))
-            fixed["sum"] = dict(zip(services,x[:,::2].sum(axis=1)))
-            # Omit absent votes. RRF competition ranks match the ranking PR.
-            fixed["rrf"] = {s:sum(1/(60+1/v) for v in row[1::2] if v>0)
-                            for s,row in zip(services,x)}
+            fixed["sum"] = {s:fsum(observation[::2]) for s,observation in zip(services,x)}
+            fixed["rrf"] = rank_fusion(sources)
+            for band in (0.,.05,.10,.25):
+                fixed[f"frontier_{band:.2f}"] = inspect_frontier(sources,band)
             rows.append(dict(case=case,label=label,dataset=ds,system=ds.split("-")[1],
                              suite=ds.split("-")[0],fault=r["fault"],services=services,
                              x=x, fixed={k:ranks(v,label) for k,v in fixed.items()}))
@@ -98,6 +129,8 @@ def assess(rows, protocol):
                  and (protocol=="system" or r["suite"]!=suite)]
         test = [r for r in rows if r["system"]==system and r["suite"]==suite]
         best = max(SOURCES, key=lambda source:sum(r["fixed"][source]==1 for r in train))
+        bands = [f"frontier_{b:.2f}" for b in (0.,.05,.10,.25)]
+        best_band=max(bands,key=lambda m:sum(r["fixed"][m]==1 for r in train))
         model=fit(train)
         for r in test:
             values = model.decision_function(r["x"]) if len(r["services"]) else []
@@ -107,7 +140,7 @@ def assess(rows, protocol):
             rank=(int(sum(v>=scores[r["label"]] for v in values))
                   if r["label"] in scores else None)
             outputs[r["case"]] = {**r["fixed"],"learned":rank,"train_best":r["fixed"][best],
-                                  "chosen_single":best}
+                                  "chosen_single":best,"frontier_train":r["fixed"][best_band],"chosen_band":best_band}
     return outputs
 
 
@@ -115,7 +148,8 @@ def summarize(example, outputs):
     return {m:{"first":sum(outputs[r["case"]][m]==1 for r in example),
                "top3":sum(0<(outputs[r["case"]][m] or 0)<=3 for r in example),
                "found":sum(outputs[r["case"]][m] is not None for r in example)}
-            for m in (*SOURCES,"rrf","sum","learned","train_best")}
+            for m in (*SOURCES,"rrf","sum","learned","train_best","frontier_train",
+                      *(f"frontier_{b:.2f}" for b in (0.,.05,.10,.25)))}
 
 
 def paired_interval(rows, outputs):
