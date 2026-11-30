@@ -1,0 +1,49 @@
+name: RRF parameter, weight and duplicate-vote stress tests
+on:
+  push:
+    branches: [rca/multisource-transfer]
+    paths: ['eval/runtime_fusion.py','eval/rrf_audit.py','.github/workflows/rca-rrf-sensitivity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Confirm the exact three source runs have finished
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in 46529818517 46530328807 46529635329; do
+            gh run watch "$id" --repo "$GITHUB_REPOSITORY" --exit-status --interval 20
+          done
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 46529818517
+          github-token: ${{ github.token }}
+          pattern: metric-RE[23]-*
+          path: inputs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 46530328807
+          github-token: ${{ github.token }}
+          pattern: log-*
+          path: inputs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 46529635329
+          github-token: ${{ github.token }}
+          pattern: trace-*
+          path: inputs
+      - run: python3 -m pip install 'numpy==2.2.6' 'scikit-learn==1.6.1'
+      - run: python3 -m unittest eval.test_runtime_fusion
+      - run: python3 -m eval.rrf_audit inputs sensitivity.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rrf-sensitivity
+          path: sensitivity.json
