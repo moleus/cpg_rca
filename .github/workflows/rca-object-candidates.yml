@@ -1,0 +1,25 @@
+name: Expand service candidates to nodes and namespaces in 452 incidents
+on:
+  push:
+    branches: [rca/object-candidates]
+    paths: ['experiments/cloudops-external/object_candidates.py','.github/workflows/rca-object-candidates.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  objects:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [admission,infrastructure,performance,runtime,scheduling,service,startup]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 experiments/cloudops-external/object_candidates.py "${{ matrix.group }}" result.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: objects-${{ matrix.group }}
+          path: result.json
