@@ -1,0 +1,58 @@
+name: Independent Cloud-OpsBench replay
+
+on:
+  push:
+    branches: [rca/cloudops-external]
+  pull_request:
+    paths:
+      - 'experiments/cloudops-external/**'
+      - '.github/workflows/cloudops-external.yml'
+  workflow_dispatch:
+    inputs:
+      audit_train_cache:
+        description: Verify cached Train Ticket pod and endpoint observations (~500 MiB downloaded)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      AUDIT_TRAIN_CACHE: 'true'
+      DATA: /tmp/cloudops-inputs
+      RESULT: /tmp/cloudops-results
+      # In the standalone bundle, replace this directory with ".".
+      EXTERNAL_REPLAY_PATH: experiments/cloudops-external
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Fetch and verify the selected artifact files
+        shell: bash
+        run: |
+          preparation=(--output "$DATA")
+          if [[ "$AUDIT_TRAIN_CACHE" == "true" ]]; then
+            preparation+=(--audit-train-cache)
+          fi
+          python -B "$EXTERNAL_REPLAY_PATH/prepare_cloudops.py" "${preparation[@]}"
+      - name: Replay service rankings and next-probe selection
+        shell: bash
+        run: |
+          options=(--inputs "$DATA/action-inputs" --output "$RESULT")
+          if [[ "$AUDIT_TRAIN_CACHE" == "true" ]]; then
+            options+=(--probe-cache "$DATA/action-probes")
+          fi
+          python -B "$EXTERNAL_REPLAY_PATH/cloudops_replay.py" --inputs "$DATA/inputs" --output "$RESULT"
+          python -B "$EXTERNAL_REPLAY_PATH/first_probe.py" "${options[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cloudops-replay
+          path: /tmp/cloudops-results/
+          if-no-files-found: error
