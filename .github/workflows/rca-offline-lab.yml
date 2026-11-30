@@ -1,0 +1,31 @@
+name: Verify the offline RCA lab in WebKit and Chromium
+on:
+  push:
+    branches: [rca/offline-ranking-lab]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 46535343875
+          github-token: ${{ github.token }}
+          pattern: offline-*
+          path: inputs
+      - run: python3 experiments/rca-lab/build.py inputs lab.html
+      - run: pip install 'playwright==1.55.0' && python3 -m playwright install --with-deps chromium webkit
+      - run: python3 experiments/rca-lab/test_ui.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: offline-lab-and-screenshots
+          path: |
+            lab.html
+            *.png

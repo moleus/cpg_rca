@@ -1,0 +1,162 @@
+{
+  "compare (2.18.0)": [
+    [
+      {
+        "version": "2.18.0",
+        "restart": true,
+        "zero": false,
+        "statuses": [
+          200,
+          200,
+          200
+        ],
+        "shard_failures": 0,
+        "violations": [
+          false,
+          false,
+          false
+        ],
+        "server_log_lines": 184,
+        "error_lines": 1,
+        "startup_lines": 3
+      },
+      {
+        "version": "2.18.0",
+        "restart": false,
+        "zero": false,
+        "statuses": [
+          200,
+          200,
+          200
+        ],
+        "shard_failures": 0,
+        "violations": [
+          false,
+          false,
+          false
+        ],
+        "server_log_lines": 1,
+        "error_lines": 0,
+        "startup_lines": 0
+      },
+      {
+        "version": "2.18.0",
+        "restart": true,
+        "zero": true,
+        "statuses": [
+          200,
+          200,
+          200
+        ],
+        "shard_failures": 0,
+        "violations": [
+          false,
+          false,
+          false
+        ],
+        "server_log_lines": 161,
+        "error_lines": 0,
+        "startup_lines": 3
+      },
+      {
+        "version": "2.18.0",
+        "restart": false,
+        "zero": true,
+        "statuses": [
+          200,
+          200,
+          200
+        ],
+        "shard_failures": 0,
+        "violations": [
+          false,
+          false,
+          false
+        ],
+        "server_log_lines": 1,
+        "error_lines": 0,
+        "startup_lines": 0
+      }
+    ]
+  ],
+  "compare (3.10.1)": [
+    [
+      {
+        "version": "3.10.1",
+        "restart": true,
+        "zero": false,
+        "statuses": [
+          200,
+          200,
+          200
+        ],
+        "shard_failures": 0,
+        "violations": [
+          false,
+          false,
+          false
+        ],
+        "server_log_lines": 315,
+        "error_lines": 5,
+        "startup_lines": 6
+      },
+      {
+        "version": "3.10.1",
+        "restart": false,
+        "zero": false,
+        "statuses": [
+          200,
+          200,
+          200
+        ],
+        "shard_failures": 0,
+        "violations": [
+          false,
+          false,
+          false
+        ],
+        "server_log_lines": 1,
+        "error_lines": 0,
+        "startup_lines": 0
+      },
+      {
+        "version": "3.10.1",
+        "restart": true,
+        "zero": true,
+        "statuses": [
+          200,
+          200,
+          200
+        ],
+        "shard_failures": 0,
+        "violations": [
+          true,
+          true,
+          true
+        ],
+        "server_log_lines": 302,
+        "error_lines": 2,
+        "startup_lines": 6
+      },
+      {
+        "version": "3.10.1",
+        "restart": false,
+        "zero": true,
+        "statuses": [
+          200,
+          200,
+          200
+        ],
+        "shard_failures": 0,
+        "violations": [
+          true,
+          true,
+          true
+        ],
+        "server_log_lines": 1,
+        "error_lines": 0,
+        "startup_lines": 0
+      }
+    ]
+  ]
+}
