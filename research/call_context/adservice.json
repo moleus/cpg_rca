@@ -1,0 +1,136 @@
+{
+  "catalog": {
+    "30064771280": "get ads with context <*>",
+    "30064771291": "rpc failed <*>",
+    "30064771302": "ads <*>",
+    "30064771312": "port s is invalid use default port d <*>",
+    "30064771333": "exiting adserviceclient <*>"
+  },
+  "flow": {
+    "entrypoint_node_id": "107374182422",
+    "entrypoint_name": "main",
+    "entrypoint_full_name": "hipstershop.AdServiceClient.main:void(java.lang.String[])",
+    "cycle_warnings": [],
+    "max_depth_reached": false,
+    "methods": {
+      "hipstershop.AdServiceClient.main:void(java.lang.String[])": {
+        "method_node_id": "107374182422",
+        "start_node_id": "start@hipstershop.AdServiceClient.main:void(java.lang.String[])",
+        "return_node_ids": [
+          "return@hipstershop.AdServiceClient.main:void(java.lang.String[])"
+        ],
+        "nodes": [
+          {"node_id": "30064771322", "kind": "assignment", "code": "String contextKeys = getStringOrDefaultFromArgs(args, 0, \\\"camera\\\")", "call_node_ids": ["30064771322", "30064771323"], "callee_full_names": ["<operator>.assignment", "hipstershop.AdServiceClient.getStringOrDefaultFromArgs:java.lang.String(java.lang.String[],int,java.lang.String)"], "internal_callee_full_names": ["hipstershop.AdServiceClient.getStringOrDefaultFromArgs:java.lang.String(java.lang.String[],int,java.lang.String)"]},
+          {"node_id": "30064771324", "kind": "assignment", "code": "String host = getStringOrDefaultFromArgs(args, 1, \\\"localhost\\\")", "call_node_ids": ["30064771324", "30064771325"], "callee_full_names": ["<operator>.assignment", "hipstershop.AdServiceClient.getStringOrDefaultFromArgs:java.lang.String(java.lang.String[],int,java.lang.String)"], "internal_callee_full_names": ["hipstershop.AdServiceClient.getStringOrDefaultFromArgs:java.lang.String(java.lang.String[],int,java.lang.String)"]},
+          {"node_id": "30064771326", "kind": "assignment", "code": "int serverPort = getPortOrDefaultFromArgs(args)", "call_node_ids": ["30064771326", "30064771327"], "callee_full_names": ["<operator>.assignment", "hipstershop.AdServiceClient.getPortOrDefaultFromArgs:int(java.lang.String[])"], "internal_callee_full_names": ["hipstershop.AdServiceClient.getPortOrDefaultFromArgs:int(java.lang.String[])"]},
+          {"node_id": "30064771328", "kind": "assignment", "code": "AdServiceClient client = new AdServiceClient(host, serverPort)", "call_node_ids": ["30064771329", "30064771328"], "callee_full_names": ["<operator>.alloc", "<operator>.assignment"], "internal_callee_full_names": []},
+          {"node_id": "30064771330", "kind": "call", "code": "new AdServiceClient(host, serverPort)", "call_node_ids": ["30064771330"], "callee_full_names": ["hipstershop.AdServiceClient.<init>:void(java.lang.String,int)"], "internal_callee_full_names": []},
+          {"node_id": "30064771331", "kind": "call", "code": "client.getAds(contextKeys)", "call_node_ids": ["30064771331"], "callee_full_names": ["hipstershop.AdServiceClient.getAds:void(java.lang.String)"], "internal_callee_full_names": ["hipstershop.AdServiceClient.getAds:void(java.lang.String)"]},
+          {"node_id": "30064771332", "kind": "call", "code": "client.shutdown()", "call_node_ids": ["30064771332"], "callee_full_names": ["hipstershop.AdServiceClient.shutdown:void()"], "internal_callee_full_names": ["hipstershop.AdServiceClient.shutdown:void()"]},
+          {"node_id": "30064771333", "kind": "call", "code": "AdServiceClient.logger.info(\\\"Exiting AdServiceClient...\\\")", "call_node_ids": ["30064771333", "30064771334"], "callee_full_names": ["org.apache.logging.log4j.Logger.info:<unresolvedSignature>(1)", "<operator>.fieldAccess"], "internal_callee_full_names": []},
+          {"node_id": "return@hipstershop.AdServiceClient.main:void(java.lang.String[])", "kind": "return", "code": "RETURN", "call_node_ids": [], "callee_full_names": [], "internal_callee_full_names": []}
+        ],
+        "edges": [
+          {"source_id": "30064771328", "target_id": "30064771330", "condition": ""},
+          {"source_id": "30064771324", "target_id": "30064771326", "condition": ""},
+          {"source_id": "30064771332", "target_id": "30064771333", "condition": ""},
+          {"source_id": "30064771322", "target_id": "30064771324", "condition": ""},
+          {"source_id": "30064771331", "target_id": "30064771332", "condition": ""},
+          {"source_id": "30064771326", "target_id": "30064771328", "condition": ""},
+          {"source_id": "30064771330", "target_id": "30064771331", "condition": ""},
+          {"source_id": "30064771333", "target_id": "return@hipstershop.AdServiceClient.main:void(java.lang.String[])", "condition": ""},
+          {"source_id": "start@hipstershop.AdServiceClient.main:void(java.lang.String[])", "target_id": "30064771322", "condition": ""}
+        ]
+      },
+      "hipstershop.AdServiceClient.getStringOrDefaultFromArgs:java.lang.String(java.lang.String[],int,java.lang.String)": {
+        "method_node_id": "107374182421",
+        "start_node_id": "start@hipstershop.AdServiceClient.getStringOrDefaultFromArgs:java.lang.String(java.lang.String[],int,java.lang.String)",
+        "return_node_ids": [
+          "return@hipstershop.AdServiceClient.getStringOrDefaultFromArgs:java.lang.String(java.lang.String[],int,java.lang.String)"
+        ],
+        "nodes": [
+          {"node_id": "47244640273", "kind": "condition", "code": "if (index < args.length)", "call_node_ids": ["30064771318", "30064771319"], "callee_full_names": ["<operator>.lessThan", "<operator>.sizeOf"], "internal_callee_full_names": []},
+          {"node_id": "30064771317", "kind": "assignment", "code": "String s = defaultString", "call_node_ids": ["30064771317"], "callee_full_names": ["<operator>.assignment"], "internal_callee_full_names": []},
+          {"node_id": "30064771320", "kind": "assignment", "code": "s = args[index]", "call_node_ids": ["30064771321", "30064771320"], "callee_full_names": ["<operator>.indexAccess", "<operator>.assignment"], "internal_callee_full_names": []},
+          {"node_id": "return@hipstershop.AdServiceClient.getStringOrDefaultFromArgs:java.lang.String(java.lang.String[],int,java.lang.String)", "kind": "return", "code": "RETURN", "call_node_ids": [], "callee_full_names": [], "internal_callee_full_names": []}
+        ],
+        "edges": [
+          {"source_id": "30064771320", "target_id": "return@hipstershop.AdServiceClient.getStringOrDefaultFromArgs:java.lang.String(java.lang.String[],int,java.lang.String)", "condition": ""},
+          {"source_id": "30064771317", "target_id": "47244640273", "condition": ""},
+          {"source_id": "47244640273", "target_id": "30064771320", "condition": "TRUE"},
+          {"source_id": "47244640273", "target_id": "return@hipstershop.AdServiceClient.getStringOrDefaultFromArgs:java.lang.String(java.lang.String[],int,java.lang.String)", "condition": "FALSE"},
+          {"source_id": "start@hipstershop.AdServiceClient.getStringOrDefaultFromArgs:java.lang.String(java.lang.String[],int,java.lang.String)", "target_id": "30064771317", "condition": ""}
+        ]
+      },
+      "hipstershop.AdServiceClient.getPortOrDefaultFromArgs:int(java.lang.String[])": {
+        "method_node_id": "107374182420",
+        "start_node_id": "start@hipstershop.AdServiceClient.getPortOrDefaultFromArgs:int(java.lang.String[])",
+        "return_node_ids": [
+          "return@hipstershop.AdServiceClient.getPortOrDefaultFromArgs:int(java.lang.String[])"
+        ],
+        "nodes": [
+          {"node_id": "47244640270", "kind": "condition", "code": "if (2 < args.length)", "call_node_ids": ["30064771307", "30064771308"], "callee_full_names": ["<operator>.lessThan", "<operator>.sizeOf"], "internal_callee_full_names": []},
+          {"node_id": "30064771306", "kind": "assignment", "code": "int portNumber = 9555", "call_node_ids": ["30064771306"], "callee_full_names": ["<operator>.assignment"], "internal_callee_full_names": []},
+          {"node_id": "30064771309", "kind": "assignment", "code": "portNumber = Integer.parseInt(args[2])", "call_node_ids": ["30064771309", "30064771311", "30064771310"], "callee_full_names": ["<operator>.assignment", "<operator>.indexAccess", "java.lang.Integer.parseInt:int(java.lang.String)"], "internal_callee_full_names": []},
+          {"node_id": "30064771312", "kind": "call", "code": "AdServiceClient.logger.warn(String.format(\\\"Port %s is invalid, use default port %d.\\\", args[2], 9555))", "call_node_ids": ["30064771314", "30064771312", "30064771316", "30064771313", "30064771315"], "callee_full_names": ["java.lang.String.format:java.lang.String(java.lang.String,java.lang.Object[])", "org.apache.logging.log4j.Logger.warn:<unresolvedSignature>(1)", "<operator>.indexAccess", "<operator>.fieldAccess", "<operator>.arrayInitializer"], "internal_callee_full_names": []},
+          {"node_id": "return@hipstershop.AdServiceClient.getPortOrDefaultFromArgs:int(java.lang.String[])", "kind": "return", "code": "RETURN", "call_node_ids": [], "callee_full_names": [], "internal_callee_full_names": []}
+        ],
+        "edges": [
+          {"source_id": "30064771309", "target_id": "30064771312", "condition": ""},
+          {"source_id": "30064771309", "target_id": "return@hipstershop.AdServiceClient.getPortOrDefaultFromArgs:int(java.lang.String[])", "condition": ""},
+          {"source_id": "30064771312", "target_id": "return@hipstershop.AdServiceClient.getPortOrDefaultFromArgs:int(java.lang.String[])", "condition": ""},
+          {"source_id": "47244640270", "target_id": "30064771309", "condition": "TRUE"},
+          {"source_id": "47244640270", "target_id": "return@hipstershop.AdServiceClient.getPortOrDefaultFromArgs:int(java.lang.String[])", "condition": "FALSE"},
+          {"source_id": "30064771306", "target_id": "47244640270", "condition": ""},
+          {"source_id": "start@hipstershop.AdServiceClient.getPortOrDefaultFromArgs:int(java.lang.String[])", "target_id": "30064771306", "condition": ""}
+        ]
+      },
+      "hipstershop.AdServiceClient.getAds:void(java.lang.String)": {
+        "method_node_id": "107374182419",
+        "start_node_id": "start@hipstershop.AdServiceClient.getAds:void(java.lang.String)",
+        "return_node_ids": [
+          "return@hipstershop.AdServiceClient.getAds:void(java.lang.String)"
+        ],
+        "nodes": [
+          {"node_id": "30064771280", "kind": "call", "code": "AdServiceClient.logger.info(\\\"Get Ads with context \\\" + contextKey + \\\" ...\\\")", "call_node_ids": ["30064771283", "30064771280", "30064771281", "30064771282"], "callee_full_names": ["<operator>.addition", "org.apache.logging.log4j.Logger.info:<unresolvedSignature>(1)", "<operator>.fieldAccess"], "internal_callee_full_names": []},
+          {"node_id": "30064771284", "kind": "assignment", "code": "AdRequest request = AdRequest.newBuilder().addContextKeys(contextKey).build()", "call_node_ids": ["30064771284", "30064771285", "30064771286", "30064771287"], "callee_full_names": ["<operator>.assignment", "<unresolvedNamespace>.build:<unresolvedSignature>(0)", "<unresolvedNamespace>.addContextKeys:<unresolvedSignature>(1)", "hipstershop.Demo.AdRequest.newBuilder:<unresolvedSignature>(0)"], "internal_callee_full_names": []},
+          {"node_id": "30064771288", "kind": "assignment", "code": "response = blockingStub.getAds(request)", "call_node_ids": ["30064771290", "30064771289", "30064771288"], "callee_full_names": ["<operator>.fieldAccess", "<unresolvedNamespace>.hipstershop.AdServiceGrpc.AdServiceBlockingStub.getAds:<unresolvedSignature>(1)", "<operator>.assignment"], "internal_callee_full_names": []},
+          {"node_id": "30064771291", "kind": "call", "code": "AdServiceClient.logger.log(Level.WARN, \\\"RPC failed: \\\" + e.getStatus())", "call_node_ids": ["30064771293", "30064771294", "30064771291", "30064771295", "30064771292"], "callee_full_names": ["<operator>.fieldAccess", "<operator>.addition", "org.apache.logging.log4j.Logger.log:<unresolvedSignature>(2)", "<unresolvedNamespace>.getStatus:<unresolvedSignature>(0)"], "internal_callee_full_names": []},
+          {"node_id": "30064771296", "kind": "assignment", "code": "response.getAdsList()", "call_node_ids": ["30064771298", "30064771296", "30064771297"], "callee_full_names": ["hipstershop.Demo.AdResponse.getAdsList:<unresolvedSignature>(0)", "<operator>.assignment", "<unresolvedNamespace>.iterator:java.util.Iterator()"], "internal_callee_full_names": []},
+          {"node_id": "47244640269", "kind": "loop", "code": "FOR", "call_node_ids": ["30064771299"], "callee_full_names": ["java.util.Iterator.hasNext:boolean()"], "internal_callee_full_names": []},
+          {"node_id": "30064771300", "kind": "assignment", "code": "<empty>", "call_node_ids": ["30064771300", "30064771301"], "callee_full_names": ["<operator>.assignment", "java.util.Iterator.next:java.lang.Object()"], "internal_callee_full_names": []},
+          {"node_id": "30064771302", "kind": "call", "code": "AdServiceClient.logger.info(\\\"Ads: \\\" + ads.getText())", "call_node_ids": ["30064771305", "30064771304", "30064771303", "30064771302"], "callee_full_names": ["<unresolvedNamespace>.getText:<unresolvedSignature>(0)", "<operator>.addition", "<operator>.fieldAccess", "org.apache.logging.log4j.Logger.info:<unresolvedSignature>(1)"], "internal_callee_full_names": []},
+          {"node_id": "return@hipstershop.AdServiceClient.getAds:void(java.lang.String)", "kind": "return", "code": "RETURN", "call_node_ids": [], "callee_full_names": [], "internal_callee_full_names": []}
+        ],
+        "edges": [
+          {"source_id": "30064771284", "target_id": "30064771288", "condition": ""},
+          {"source_id": "47244640269", "target_id": "30064771300", "condition": "body"},
+          {"source_id": "47244640269", "target_id": "return@hipstershop.AdServiceClient.getAds:void(java.lang.String)", "condition": "exit: not (FOR)"},
+          {"source_id": "30064771288", "target_id": "30064771296", "condition": ""},
+          {"source_id": "30064771288", "target_id": "30064771291", "condition": ""},
+          {"source_id": "30064771300", "target_id": "30064771302", "condition": ""},
+          {"source_id": "30064771280", "target_id": "30064771284", "condition": ""},
+          {"source_id": "30064771291", "target_id": "return@hipstershop.AdServiceClient.getAds:void(java.lang.String)", "condition": ""},
+          {"source_id": "30064771302", "target_id": "47244640269", "condition": "next iteration"},
+          {"source_id": "30064771296", "target_id": "47244640269", "condition": "next iteration"},
+          {"source_id": "start@hipstershop.AdServiceClient.getAds:void(java.lang.String)", "target_id": "30064771280", "condition": ""}
+        ]
+      },
+      "hipstershop.AdServiceClient.shutdown:void()": {
+        "method_node_id": "107374182418",
+        "start_node_id": "start@hipstershop.AdServiceClient.shutdown:void()",
+        "return_node_ids": [
+          "return@hipstershop.AdServiceClient.shutdown:void()"
+        ],
+        "nodes": [
+          {"node_id": "30064771276", "kind": "call", "code": "this.channel.shutdown().awaitTermination(5, TimeUnit.SECONDS)", "call_node_ids": ["30064771279", "30064771277", "30064771276", "30064771278"], "callee_full_names": ["<operator>.fieldAccess", "io.grpc.ManagedChannel.shutdown:<unresolvedSignature>(0)", "<unresolvedNamespace>.awaitTermination:<unresolvedSignature>(2)"], "internal_callee_full_names": []},
+          {"node_id": "return@hipstershop.AdServiceClient.shutdown:void()", "kind": "return", "code": "RETURN", "call_node_ids": [], "callee_full_names": [], "internal_callee_full_names": []}
+        ],
+        "edges": [
+          {"source_id": "30064771276", "target_id": "return@hipstershop.AdServiceClient.shutdown:void()", "condition": ""},
+          {"source_id": "start@hipstershop.AdServiceClient.shutdown:void()", "target_id": "30064771276", "condition": ""}
+        ]
+      }
+    }
+  }
+}

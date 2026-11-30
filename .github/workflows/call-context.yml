@@ -1,0 +1,25 @@
+name: Call-site context
+on:
+  push:
+    paths:
+      - 'research/call_context/**'
+      - '.github/workflows/call-context.yml'
+      - 'src/offline/finite_state_machine.py'
+  pull_request:
+    paths:
+      - 'research/call_context/**'
+      - '.github/workflows/call-context.yml'
+      - 'src/offline/finite_state_machine.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s research/call_context -v
+      - run: python -m pip install networkx==3.6.1
+      - run: PYTHONPATH=. python research/call_context/compare_upstream.py
