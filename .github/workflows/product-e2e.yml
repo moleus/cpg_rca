@@ -1,16 +1,22 @@
 name: Source to incident ranking
 on:
   workflow_dispatch:
+    inputs:
+      graph_run:
+        description: Optional previous run ID to replay the same graph artifacts
+        required: false
   push:
     branches: [rca/incident-ranking]
     paths: ['research/product-e2e/**', '.github/workflows/product-e2e.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   discover:
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.list.outputs.matrix }}
+      graph_run: ${{ steps.source.outputs.id }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -21,6 +27,15 @@ jobs:
           ref: ce03d344011cb264b1916059f186865930b6f5ec
           path: boutique
           persist-credentials: false
+      - id: source
+        env:
+          REQUESTED: ${{ inputs.graph_run }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          id="$REQUESTED"
+          if [[ -z "$id" ]]; then id=$(sed -nE 's/^Graph-artifact-run: ([0-9]+)$/\1/p' <<< "$MESSAGE"); fi
+          [[ -z "$id" || "$id" =~ ^[0-9]+$ ]]
+          echo "id=$id" >> "$GITHUB_OUTPUT"
       - id: list
         run: |
           python3 -m pip install PyYAML==6.0.2
@@ -31,6 +46,7 @@ jobs:
           name: inventory
           path: inventory.json
   build:
+    if: needs.discover.outputs.graph_run == ''
     needs: discover
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -104,6 +120,8 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.discover.outputs.graph_run || github.run_id }}
           pattern: graphs-*
           path: downloaded
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
@@ -124,6 +142,9 @@ jobs:
               fi
             fi
           done
+          sudo apt-get -qq update
+          sudo apt-get install -y --no-install-recommends graphviz
+          gvpr -V
           python3 -m pip install pyarrow==18.1.0 pandas==2.2.3 networkx==3.4.2 pydot==4.0.1
           python3 -m unittest discover -s tests -p test_service_ranking.py -v
           python3 research/product-e2e/check.py benchmark data graphs paired.json --cpg cpg

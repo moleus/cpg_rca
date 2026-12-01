@@ -82,6 +82,13 @@ def benchmark(data, graphs, out, cpg=None):
                                                for row in evidence)
     out.write_text(json.dumps({"summary": summary, "cases": evidence}, ensure_ascii=False))
     print("E2E_PAIRED", json.dumps(summary), flush=True)
+    for row in evidence:
+        top = row["generated"]["candidates"][:3]
+        witness = next((w for c in top for w in c["rpc_witnesses"]), None)
+        short = {"case": row["case"], "events": row["events"], "logs_sha256": row["logs_sha256"],
+                 "ranks": [row[m]["strict_rank"] for m in ("logs", "generated")],
+                 "top": [c["service"] for c in top], "witness": witness}
+        print("E2E_CASE", json.dumps(short, separators=(",", ":")), flush=True)
 
 
 def retry(dot, out):
