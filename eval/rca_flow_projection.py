@@ -8,6 +8,7 @@ import re
 
 from src.online.trie_matcher import normalize_text
 from eval.rca_rank import ERROR, FRAME
+from eval.rca_registered_rpc import resolve
 
 RPC = re.compile(r"(?:[./])([A-Z]\w*?Service)(?:Client|Stub)\.([A-Za-z]\w*)$")
 PRINTF_LOG = re.compile(r'\.(?:Error|Warn|Info|Debug|Fatal|Panic)f\(\s*"([^"]*%)')
@@ -61,7 +62,7 @@ def preceding_calls(node_id, nodes, predecessors, adjacency, calls):
     return []
 
 
-def project(root):
+def project(root, *, registry=None, require_fsm=False):
     directories = {path.parent.name: path for path in sorted(root.glob("*/trie.json"))}
     canonical = {name.casefold(): name for name in directories}
     output = {}
@@ -76,15 +77,29 @@ def project(root):
         for artifact in sorted(trie.parent.glob("*.flow.json")):
             flow = json.loads(artifact.read_text())
             calls = defaultdict(list)
+            provider_evidence = {}
             for call in flow["external_calls"]:
                 name = call["callee_full_name"]
-                match = RPC.search(name)
-                target = canonical.get(match[1].casefold()) if match else None
+                if registry is None:
+                    match = RPC.search(name)
+                    target = canonical.get(match[1].casefold()) if match else None
+                else:
+                    resolved = resolve(name, registry)
+                    if not resolved:
+                        continue
+                    target, provider_evidence[name] = resolved
                 if target and target != service:
                     all_targets.add(target)
                     calls[call["caller_full_name"]].append((target, name, call.get("line", "")))
             if not calls:
                 continue
+            fsm_ids = None
+            if registry is not None or require_fsm:
+                saved = artifact.with_suffix("").with_suffix(".fsm.json")
+                if saved.is_file():
+                    fsm = json.loads(saved.read_bytes())
+                    if flow.get("entrypoint_node_id") is not None and fsm.get("entrypoint_node_id") == flow["entrypoint_node_id"]:
+                        fsm_ids = {str(t["log_call_node_id"]) for t in fsm["transitions"]}
             methods = flow["methods"]
             adjacency = {
                 method: {callee for node in body["nodes"]
@@ -106,6 +121,8 @@ def project(root):
                     if source in nodes and target in nodes:
                         predecessors[target].add((source, edge.get("condition") or ""))
                 for call_id, node in anchored:
+                    if require_fsm and (fsm_ids is None or call_id not in fsm_ids):
+                        continue
                     anchor = anchors[call_id]
                     formatter = PRINTF_LOG.search(node["code"].replace(r'\"', '"'))
                     if formatter:
@@ -120,6 +137,9 @@ def project(root):
                                  "cfg_distance": distance, "preceding_line": prev.get("line", ""),
                                  "guards": guards,
                                  "flow": artifact.name, "entrypoint": entry}
+                        if registry is not None:
+                            route["provider_registration"] = provider_evidence[rpc]
+                            route["in_saved_fsm"] = call_id in fsm_ids if fsm_ids is not None else None
                         anchor["routes"].append(route)
         projected = []
         for call_id, anchor in sorted(anchors.items()):

@@ -1,0 +1,68 @@
+name: Replay RPC registrations on saved FLOW
+on:
+  push:
+    branches: [rca/registered-rpc]
+  pull_request:
+    paths: ['eval/rca_registered_rpc.py','eval/rca_artifact_rank.py','eval/rca_flow_projection.py','research/*rpc*.py','tests/test_rca_registered_rpc.py','.github/workflows/registered-rpc.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HF_BASE: https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_rca_*.py' -v
+      - run: python3 -m pip install pyarrow==21.0.0
+      - name: Read immutable Joern FLOW, historical FSM and trie catalogs
+        run: |
+          curl -fsSL --retry 4 https://raw.githubusercontent.com/moleus/cpg_rca/cee96f1f3a6cb989fa188e04f67d7c2a1dff14be/experiments/saved-flow/online-boutique.tar.gz -o saved.tar.gz
+          echo 'd30adb3688068e61b0ca48eca8d672d58a3d97ccfa7812c711f72d6da412d3d2  saved.tar.gz' | sha256sum --check
+          tar -xzf saved.tar.gz
+      - name: Read public incident logs and score paired windows
+        run: |
+          python3 research/replay_registered_rpc.py ob-artifacts-master data RE3-OB --base-url "$HF_BASE" > report.json
+          cat report.json
+      - name: Compare registered providers with same-trace parent-child span links
+        run: |
+          python3 research/check_rpc_spans.py ob-artifacts-master data RE3-OB "$HF_BASE" > span-report.json
+          cat span-report.json
+      - name: Verify the fixed release's evidence and handoff packet
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+          import pyarrow.parquet as pq
+          from eval.rca_rank_benchmark import load_windows
+          report=json.loads(Path("report.json").read_text())
+          spans=json.loads(Path("span-report.json").read_text())
+          base=report["offsets"]["0"]["methods"]
+          assert [base["logs"]["top1"],base["registered_scoped"]["top1"],base["registered_scoped"]["top3"]]==[18,22,30]
+          assert [spans["static_pairs_observed"],spans["reversed_static_pairs_observed"],spans["static_pairs_with_operation_match"]]==[6,0,6]
+          case_id="re3ob_emailservice_f1_1"
+          case=next(r for r in pq.read_table("data/cases.parquet").to_pylist() if r["case"]==case_id)
+          before,after=load_windows(Path("data")/case_id/"logs.parquet",int(case["inject_time"]))
+          Path("incident.json").write_text(json.dumps({"before":before,"after":after}))
+          PYTHON
+          python3 -m eval.rca_artifact_rank ob-artifacts-master incident.json --require-fsm > packet.json
+          python3 - <<'PYTHON'
+          import json
+          with open("packet.json") as f:
+              top=json.load(f)["candidates"][0]
+          w=top["rpc_witnesses"][0]
+          assert top["service"]=="emailservice" and w["call_id"]=="30064773457"
+          assert w["provider_registration"]["node_id"]=="30064772396" and w["in_saved_fsm"]
+          assert (w["before"],w["after"])==(0,49)
+          PYTHON
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: registered-rpc-evidence
+          path: |
+            report.json
+            span-report.json
+            packet.json
