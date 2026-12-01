@@ -44,7 +44,12 @@ def main():
         parser.error("artifacts must contain per-service FLOW files and trie catalogs")
     if args.cpg_root and not args.cpg_root.is_dir():
         parser.error("--cpg-root must identify a directory")
-    registry = registrations(args.artifacts,args.cpg_root)
+    try:
+        registry = registrations(args.artifacts, args.cpg_root)
+    except FileNotFoundError as e:
+        if e.filename == "gvpr":
+            parser.error("Java CPG evidence requires Graphviz gvpr on PATH")
+        raise
     catalog = project(args.artifacts, registry=registry, require_fsm=args.require_fsm)
     data = json.loads(args.input.read_bytes())
     report = diagnose(catalog, data["before"], data["after"], args.limit)

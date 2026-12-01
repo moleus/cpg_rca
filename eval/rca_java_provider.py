@@ -2,6 +2,7 @@
 from collections import defaultdict
 import re
 import subprocess
+from typing import NamedTuple
 
 BASE = re.compile(r"(?:L)?(?:[\w$]+[./])*([A-Za-z_]\w*)Grpc[.$/]\1ImplBase;?")
 BUILDER = re.compile(r"^io\.grpc\.(?:[\w$]+\.)*[\w$]*ServerBuilder(?:[.$:]|$)")
@@ -17,6 +18,16 @@ E[$.label=="ARGUMENT" || $.label=="RECEIVER" || $.label=="AST"] {
   printf("E\t%s\t%s\t%s\n",$.tail.name,$.head.name,$.label);
 }
 '''
+
+
+class CPGNode(NamedTuple):
+    name: str
+    method: str
+    type_name: str
+    arg_index: str
+    line: str
+    label: str
+    full_name: str
 
 
 def registry_calls(dot_path, anchors):
@@ -35,19 +46,19 @@ def registry_calls(dot_path, anchors):
                 links[src,kind].append(dst)
         elif len(fields)==13 and fields[0]=="N":
             _,key,label,name,method,typ,index,full,sig,base,external,filename,lineno=fields
-            nodes[key]=(name,method,typ,index,lineno,label,full)
+            nodes[key]=CPGNode(name,method,typ,index,lineno,label,full)
             if label=="TYPE_DECL" and external=="false" and full:
                 signatures={m[1] for v in (sig,base) for m in [BASE.fullmatch(v)] if m}
                 if len(signatures)==1:
                     declared[full].append((next(iter(signatures)),key,filename,lineno))
     for method,anchor,flow in anchors:
         raw=nodes.get(str(anchor["node_id"]))
-        if raw is None or raw[4]!=str(anchor.get("line","")):
+        if raw is None or raw.line!=str(anchor.get("line","")):
             continue
         for key in anchor["call_node_ids"]:
             key=str(key)
             call=nodes.get(key)
-            if not call or call[5]!="CALL" or call[0]!="addService":
+            if not call or call.label!="CALL" or call.name!="addService":
                 continue
             # A different build may reuse the same numeric CPG ids. Require the physical
             # call, FLOW anchor, and named owning method on one unambiguous AST chain.
@@ -55,18 +66,20 @@ def registry_calls(dot_path, anchors):
             path=set()
             while current in nodes and current not in path:
                 path.add(current)
-                if nodes[current][5]=="METHOD" or len(parents[current])!=1:
+                if nodes[current].label=="METHOD" or len(parents[current])!=1:
                     break
                 current=parents[current][0]
-            if str(anchor["node_id"]) not in path or current not in nodes or nodes[current][5:]!=("METHOD",method):
+            owner=nodes.get(current)
+            if (str(anchor["node_id"]) not in path or owner is None
+                    or owner.label!="METHOD" or owner.full_name!=method):
                 continue
             receiver=[nodes[k] for k in links[key,"RECEIVER"] if k in nodes]
-            if len(receiver)!=1 or not (BUILDER.match(receiver[0][1]) or BUILDER.match(receiver[0][2])):
+            if len(receiver)!=1 or not (BUILDER.match(receiver[0].method) or BUILDER.match(receiver[0].type_name)):
                 continue
-            args=[nodes[k] for k in links[key,"ARGUMENT"] if k in nodes and nodes[k][3]=="1"]
-            if len(args)!=1 or len(declared[args[0][2]])!=1:
+            args=[nodes[k] for k in links[key,"ARGUMENT"] if k in nodes and nodes[k].arg_index=="1"]
+            if len(args)!=1 or len(declared[args[0].type_name])!=1:
                 continue
-            contract,type_id,filename,type_line=declared[args[0][2]][0]
-            yield contract,{"method":method,"node_id":key,"line":call[4],"flow":flow,
-                            "contract":contract,"language":"java","implementation":args[0][2],
+            contract,type_id,filename,type_line=declared[args[0].type_name][0]
+            yield contract,{"method":method,"node_id":key,"line":call.line,"flow":flow,
+                            "contract":contract,"language":"java","implementation":args[0].type_name,
                             "type_node_id":type_id,"type_file":filename,"type_line":type_line}

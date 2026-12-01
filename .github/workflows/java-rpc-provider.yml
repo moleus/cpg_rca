@@ -40,6 +40,24 @@ jobs:
         run: |
           python3 research/check_rpc_spans.py ob-artifacts-master data "$SUITE" "$HF_BASE" --cpg-root services > spans.json
           cat spans.json
+      - name: Check reported outcomes and independent missing directions
+        run: |
+          python3 - <<'PYTHON'
+          import json, os
+          x=json.load(open("ranking.json"))
+          metrics=x["offsets"]["0"]["methods"]
+          java=metrics["registered_scoped"]
+          expected={"RE2-OB":(14,34,46,.32793,21),"RE3-OB":(25,30,30,.90000,27)}
+          actual=(java["top1"],java["top3"],java["top5"],round(java["mrr"],5),
+                  x["offsets"]["0"]["componentwise_ceiling"]["single_winner_upper_bound"])
+          assert actual==expected[os.environ["SUITE"]],actual
+          if os.environ["SUITE"]=="RE3-OB":
+              spans=json.load(open("spans.json"))
+              assert len(spans["observed_missing_from_graph"])==3
+              assert spans["static_pairs_observed"]==6
+              edge=next(p for p in spans["pairs"] if (p["caller"],p["provider"])==("frontend","adservice"))
+              assert edge["linked_spans"]==0
+          PYTHON
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: java-provider-${{ matrix.dataset }}

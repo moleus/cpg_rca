@@ -1,4 +1,5 @@
 import json
+from shutil import which
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -6,6 +7,7 @@ import unittest
 from eval.rca_registered_rpc import registrations
 
 
+@unittest.skipUnless(which("gvpr"), "Graphviz is optional; the Java provider CI job installs it")
 class JavaProviderTests(unittest.TestCase):
     def setUp(self):
         tmp=TemporaryDirectory()
@@ -42,6 +44,10 @@ class JavaProviderTests(unittest.TestCase):
         registration=self.owners(self.dot)["Stock"]["opaque-004"]
         self.assertEqual((registration["node_id"],registration["type_node_id"]),("2","5"))
         self.assertEqual(registrations(self.root/"flow"),{})
+        self.flow.rename(self.flow.with_name("worker-z"))
+        self.cpg.rename(self.cpg.with_name("worker-z"))
+        renamed=registrations(self.root/"flow",self.root/"dot")
+        self.assertEqual(renamed,{"Stock":{"worker-z":registration}})
 
     def test_abstain_without_independent_type_receiver_or_matching_method(self):
         for old,new in [("StockImplBase","WrongImplBase"),("io.grpc.ServerBuilder","example.Builder"),
