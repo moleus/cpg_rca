@@ -1,0 +1,6 @@
+{
+  "zap":{"repo":"uber-go/zap","pr":854,"before":"2657839cd745a8964d0d9744bd2c4f5eae1d1eb3","after":"663c5906964479601729b7b0795c6469f3b99d42"},
+  "zerolog":{"repo":"rs/zerolog","pr":786,"before":"d4a3afdfaa852159e487c55d53f42b750079807d","after":"13073f1efa1d502bafc780de02dc480fb0831751"},
+  "cast":{"repo":"spf13/cast","pr":213,"before":"955c718bf6942f25dac9827d1215fd5af7b9348b","after":"487df0093482b2ca1c00cb3b92e30899c37038a1"},
+  "hugo":{"repo":"gohugoio/hugo","pr":9438,"before":"c05c99f0c552553914689cb6a29edb5ac8b4f88d","after":"ef7d14a2418e62e6a2fdde41c636f7c1b9300a02"}
+}
