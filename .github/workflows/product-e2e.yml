@@ -1,0 +1,136 @@
+name: Source to incident ranking
+on:
+  workflow_dispatch:
+  push:
+    branches: [rca/incident-ranking]
+    paths: ['research/product-e2e/**', '.github/workflows/product-e2e.yml']
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: GoogleCloudPlatform/microservices-demo
+          ref: ce03d344011cb264b1916059f186865930b6f5ec
+          path: boutique
+          persist-credentials: false
+      - id: list
+        run: |
+          python3 -m pip install PyYAML==6.0.2
+          echo "matrix=$(python3 research/product-e2e/discover.py boutique inventory.json)" >> "$GITHUB_OUTPUT"
+          cat inventory.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: inventory
+          path: inventory.json
+  build:
+    needs: discover
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: matrix.service != 'retryservice'
+        with:
+          repository: GoogleCloudPlatform/microservices-demo
+          ref: ce03d344011cb264b1916059f186865930b6f5ec
+          path: boutique
+          persist-credentials: false
+      - name: Parse source, export graph and run upstream builder
+        id: graph
+        continue-on-error: true
+        env:
+          SERVICE: ${{ matrix.service }}
+          LANGUAGE: ${{ matrix.language }}
+        run: |
+          python3 -m pip install networkx==3.4.2 pydot==4.0.1 pytest==8.3.5
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          curl -fsSL --retry 3 https://github.com/joernio/joern/releases/download/v4.0.478/joern-cli.zip -o /tmp/tools.zip
+          echo 'c051288a253b1f4342d4ed7c81011546b1d5d764c179296de38b204ed82c2505  /tmp/tools.zip' | sha256sum --check
+          unzip -q /tmp/tools.zip -d /tmp/joern
+          tool=$(dirname "$(find /tmp/joern -type f -name joern-parse -print -quit)")
+          src="boutique/src/$SERVICE"
+          if [[ "$SERVICE" == retryservice ]]; then src=services/retryservice/retry_service.py; fi
+          "$tool/joern-parse" "$src" --language "$LANGUAGE" --output /tmp/source.bin
+          "$tool/joern-export" /tmp/source.bin --repr all --format dot --out /tmp/exports
+          mkdir -p "/tmp/cpg/$SERVICE" result
+          mv /tmp/exports/*.dot "/tmp/cpg/$SERVICE/export.dot"
+          sha256sum "/tmp/cpg/$SERVICE/export.dot"
+          python3 builder.py --services-dir /tmp/cpg --output-dir generated --service "$SERVICE"
+          jq -e '.nodes > 0 and .entrypoints_ok > 0 and .entrypoints_error == 0' "generated/$SERVICE/summary.json"
+          test -s "generated/$SERVICE/trie.json"
+          find "generated/$SERVICE" -name '*.flow.json' -print -quit | grep .
+          find "generated/$SERVICE" -name '*.fsm.json' -print -quit | grep .
+          if [[ "$LANGUAGE" == JAVASRC ]]; then
+            cp "/tmp/cpg/$SERVICE/export.dot" "result/java.dot"
+          fi
+          echo "E2E_BUILD $(jq -c . "generated/$SERVICE/summary.json")"
+          if [[ "$SERVICE" == retryservice ]]; then
+            python3 research/product-e2e/check.py retry /tmp/cpg/retryservice/export.dot result/retry.json
+            python3 -m pytest -q tests/test_fsm_interprocedural.py
+          fi
+      - if: always()
+        run: |
+          mkdir -p result
+          echo '${{ steps.graph.outcome }}' > result/outcome.txt
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: graphs-${{ matrix.service }}
+          path: |
+            generated/
+            result/
+  rank:
+    if: always() && needs.discover.result == 'success'
+    needs: [discover, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: graphs-*
+          path: downloaded
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: inventory
+          path: inventory
+      - run: |
+          mkdir graphs cpg
+          for svc in $(jq -r '.jobs[].service' inventory/inventory.json); do
+            result="downloaded/graphs-$svc/result"
+            state=$(cat "$result/outcome.txt" 2>/dev/null || echo missing)
+            echo "E2E_STATUS $svc $state"
+            if [[ "$state" == success ]]; then
+              cp -R "downloaded/graphs-$svc/generated/$svc" graphs/
+              if [[ -f "$result/java.dot" ]]; then
+                mkdir -p "cpg/$svc"
+                cp "$result/java.dot" "cpg/$svc/export.dot"
+              fi
+            fi
+          done
+          python3 -m pip install pyarrow==18.1.0 pandas==2.2.3 networkx==3.4.2 pydot==4.0.1
+          python3 -m unittest discover -s tests -p test_service_ranking.py -v
+          python3 research/product-e2e/check.py benchmark data graphs paired.json --cpg cpg
+          test "$(cat downloaded/graphs-retryservice/result/outcome.txt)" = success
+          test -n "$(find graphs -name '*.flow.json' -print -quit)"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: paired-ranks-and-witnesses
+          path: paired.json
