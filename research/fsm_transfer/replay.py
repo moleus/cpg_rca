@@ -134,6 +134,13 @@ def main():
              first=sum(h==1 for h in ranks), top3=sum(h<=3 for h in ranks),
              mrr=round(sum(1/h for h in ranks)/len(rows),5))))
     args.output.write_text(json.dumps({'revision':REV, 'summary':summary, 'cases':rows}, indent=1) + '\n')
+    # Keep compact per-case audit evidence available in logs after artifacts expire.
+    for row in rows:
+        digest_row = dict(id=row['id'], offset=row['offset'], gold=row['gold'], sha256=row['sha256'],
+                          worst={k: bounds[1] if bounds else None for k,bounds in row['rank'].items()},
+                          weights={k: bounds[1] if bounds else None for k,bounds in row['weights'].items()},
+                          rivals=row['dominant_rivals'])
+        print('CASE ' + json.dumps(digest_row, separators=(',', ':')))
     print('TRANSFER ' + json.dumps(summary))
 
 
