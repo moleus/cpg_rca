@@ -6,6 +6,7 @@ import csv
 from itertools import permutations
 import json
 from pathlib import Path
+from random import Random
 import subprocess
 
 from eval.rca_flow_projection import graph_scores, project
@@ -57,9 +58,17 @@ def run(artifacts, data, suite, base):
     fsm=project(artifacts,registry=reg,require_fsm=True)
     names=sorted({target for s in strict.values() for target in s["targets"]})
     # All derangements of the actual provider set in this artifact (five providers).
-    if len(names)>7:
-        raise ValueError("This exhaustive negative-control experiment is capped at seven providers.")
-    shuffles=[dict(zip(names,p)) for p in permutations(names) if all(a!=b for a,b in zip(names,p))]
+    if len(names) <= 7:
+        orders=[p for p in permutations(names) if p and all(a!=b for a,b in zip(names,p))]
+    else:
+        rng=Random(42)
+        orders=set()
+        while len(orders)<128:
+            p=tuple(rng.sample(names,len(names)))
+            if all(a!=b for a,b in zip(names,p)):
+                orders.add(p)
+        orders=sorted(orders)
+    shuffles=[dict(zip(names,p)) for p in orders]
     cases,observed=input_cases(data,suite,base)
     counters=defaultdict(Counter)
     strata=defaultdict(Counter)

@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -50,6 +52,14 @@ class RegisteredRPCTests(unittest.TestCase):
                 graph=project(root,registry=owners,require_fsm=True)
                 self.assertEqual(diagnose(graph,[],after,3)["rpc_candidates"],expected)
             self.assertEqual(diagnose(graph,after,after,3)["rpc_candidates"],0)
+            incident=root/"input.json"
+            incident.write_text(json.dumps({"before":[],"after":after}))
+            cli=subprocess.check_output([sys.executable,"-m","eval.rca_artifact_rank",str(root),
+                                         str(incident),"--require-fsm"])
+            packet=json.loads(cli)
+            self.assertEqual(packet["graph"]["caller_provider_pairs"],1)
+            check=next(c for c in packet["candidates"] if c["service"]=="pod-blue")
+            self.assertIs(check["rpc_witnesses"][0]["in_saved_fsm"],True)
             service(root,"pod-red","another",[
                 node("copy","pb.RegisterStockLedgerServer(srv, x)",["pb.RegisterStockLedgerServer"])])
             self.assertIsNone(resolve(rpc,registrations(root)))

@@ -98,7 +98,7 @@ def project(root, *, registry=None, require_fsm=False):
                 saved = artifact.with_suffix("").with_suffix(".fsm.json")
                 if saved.is_file():
                     fsm = json.loads(saved.read_bytes())
-                    if fsm.get("entrypoint_node_id") == flow.get("entrypoint_node_id"):
+                    if flow.get("entrypoint_node_id") is not None and fsm.get("entrypoint_node_id") == flow["entrypoint_node_id"]:
                         fsm_ids = {str(t["log_call_node_id"]) for t in fsm["transitions"]}
             methods = flow["methods"]
             adjacency = {
