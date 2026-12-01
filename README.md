@@ -17,6 +17,7 @@
   - [FLOW](#flow)
   - [FSM](#fsm)
   - [Index and summary files](#index-and-summary-files)
+- [Ranking services from runtime logs](#ranking-services-from-runtime-logs)
 - [Core Modules](#core-modules)
 - [Notebook: interactive exploration](#notebook-interactive-exploration)
 - [Log observability coverage](#log-observability-coverage)
@@ -158,6 +159,24 @@ Optionally, `<entrypoint>.fsm.png` (Graphviz) when `--render-graphviz` is set.
 - `output/<service>/summary.json` — per-service totals: node/edge count of the raw CPG, template count, and entrypoint success/error counts.
 - `output/services_index.json` — top-level summary across all processed services.
 
+## Ranking services from runtime logs
+
+Given a known incident time, the runtime analyzer can produce a service shortlist for the next inspection. Pass the original event CSV and a window duration in seconds:
+
+```bash
+python runtime_analyzer.py --logs events.csv --inject-time 1731903974 \
+  --rank-window-sec 300 --rank-limit 3 --artifacts-dir output \
+  --output output/runtime_reports/service_ranking.json
+```
+
+The CSV takes one event per row, with timestamp, service and message. Existing column aliases and `--timestamp-unit` apply. Events from [T−W, T) form the baseline and events from [T, T+W) form the incident window. The boundary itself belongs to the incident window. The ranking reader processes CSV chunks and retains counters across them.
+
+Positive changes in errors and stack frames, and changes in log volume, each produce a service ranking. The fourth channel links an increasing error to a registered remote dependency when a saved logger prefix matches and its FLOW has a nearby typed RPC. The search covers six predecessor layers and up to three internal call steps. A physical logger can have several possible destinations. The default RRF score sums 1/(60+rank) over positive channels, sharing ranks at ties. A tie group that would cross the inspection limit is withheld and reported as `tied_at_budget`.
+
+Each candidate includes before/after counts and at most two static RPC witnesses with the caller, log ID and source line, provider registration and, when available, membership in a paired saved FSM. The graph reader uses the builder's per-service FLOW and trie files. Registration resolution supports generated Go/Python gRPC registration functions and the typed Node grpc-js registration form. With `--cpg-root services` it can also verify Java ServerBuilder registrations through the raw Joern receiver, implementation argument and generated gRPC base class; this optional path requires Graphviz `gvpr`. A contract registered by multiple services yields no remote vote. Without graph artifacts the three log channels still run.
+
+Use artifacts from the relevant deployment and align their top-level service directory names with the event service IDs. Scores represent inspection priority. An RPC witness identifies a static path worth checking; confirming which request traversed it requires runtime correlation. Chain analysis remains available through the existing invocation without `--rank-window-sec`.
+
 ## Core Modules
 
 | Module | Responsibility |
@@ -292,4 +311,3 @@ online-stage policy (`trie_matcher.normalize_text`) before matching. Matching
 raw events against the raw FSM instead collapses cpg_rca's recall to 0.25
 (every retry trace dies on the punctuation-bearing event) while leaving PRINS
 unchanged — a matching-layer artifact, not a model-quality difference.
-

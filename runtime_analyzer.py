@@ -532,8 +532,8 @@ def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("output/runtime_reports/incident_context.json"),
-        help="Single incident JSON output path",
+        default=None,
+        help="Single JSON output path (defaults under output/runtime_reports)",
     )
 
     parser.add_argument(
@@ -562,6 +562,10 @@ def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--bucket-column", default=None)
     parser.add_argument("--call-node-column", default=None)
 
+    parser.add_argument("--rank-window-sec", type=int, help="write a ranked service shortlist using two equal windows of this duration")
+    parser.add_argument("--rank-limit", type=int, default=3, help="maximum shortlisted services")
+    parser.add_argument("--cpg-root", type=Path, help="optional per-service raw export.dot directory for Java RPC registration evidence")
+
     parser.add_argument("--threshold", type=float, default=0.55)
     parser.add_argument("--time-gap-sec", type=float, default=30)
     parser.add_argument("--max-active-chains", type=int, default=128)
@@ -580,7 +584,15 @@ def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
         help="Print progress every N processed incident-window logs",
     )
     parser.add_argument("-v", "--verbose", action="store_true")
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.rank_window_sec is not None and (args.rank_window_sec < 1 or args.rank_limit < 1):
+        parser.error("--rank-window-sec and --rank-limit must be positive")
+    if args.cpg_root is not None and args.rank_window_sec is None:
+        parser.error("--cpg-root requires --rank-window-sec")
+    if args.output is None:
+        artifact = "service_ranking.json" if args.rank_window_sec is not None else "incident_context.json"
+        args.output = Path("output/runtime_reports") / artifact
+    return args
 
 
 def main(argv: Iterable[str] | None = None) -> int:
@@ -594,6 +606,20 @@ def main(argv: Iterable[str] | None = None) -> int:
 
     if not args.logs.is_file():
         raise FileNotFoundError(f"Runtime log CSV does not exist: {args.logs}")
+
+    if args.rank_window_sec is not None:
+        from src.online.service_ranking import rank_services
+
+        if args.cpg_root is not None and not args.cpg_root.is_dir():
+            raise FileNotFoundError(f"Raw CPG directory does not exist: {args.cpg_root}")
+        center = pd.to_datetime(args.inject_time, unit="s", utc=True)
+        with pd.read_csv(args.logs, dtype=str, chunksize=20_000, keep_default_na=False) as reader:
+            chunks = (prepare_logs(chunk, args) for chunk in reader)
+            context = rank_services(chunks, center, args.rank_window_sec,
+                                    args.artifacts_dir, args.rank_limit, args.cpg_root)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(context, ensure_ascii=False, indent=2), encoding="utf-8")
+        return 0
 
     catalogs = load_catalogs(args.artifacts_dir, args)
     all_logs = prepare_logs(pd.read_csv(args.logs, dtype=str), args)
