@@ -31,9 +31,14 @@ jobs:
           artifact=https://repo.maven.apache.org/maven2/org/jacoco
           curl -fsSL --retry 4 "$artifact/org.jacoco.agent/$JACOCO/org.jacoco.agent-$JACOCO-runtime.jar" -o coverage-result/jacocoagent.jar
           curl -fsSL --retry 4 "$artifact/org.jacoco.cli/$JACOCO/org.jacoco.cli-$JACOCO-nodeps.jar" -o coverage-result/jacococli.jar
+          cat > coverage-result/agent.policy <<'EOF'
+          grant codeBase "file:/coverage/jacocoagent.jar" {
+              permission java.net.SocketPermission "127.0.0.1:1024-", "accept";
+          };
+          EOF
           docker pull "$IMAGE"
           docker image inspect "$IMAGE" > coverage-result/image.json
-          docker run -d --name rca-os -p 127.0.0.1::9200 -e discovery.type=single-node -e DISABLE_SECURITY_PLUGIN=true -e DISABLE_INSTALL_DEMO_CONFIG=true -e 'OPENSEARCH_JAVA_OPTS=-Xms768m -Xmx768m -javaagent:/coverage/jacocoagent.jar=output=tcpserver,address=127.0.0.1,port=6300,includes=org.opensearch.*,dumponexit=false' -v "$PWD/coverage-result:/coverage" "$IMAGE"
+          docker run -d --name rca-os -p 127.0.0.1::9200 -e discovery.type=single-node -e DISABLE_SECURITY_PLUGIN=true -e DISABLE_INSTALL_DEMO_CONFIG=true -e 'OPENSEARCH_JAVA_OPTS=-Xms768m -Xmx768m -Djava.security.policy=/coverage/agent.policy -javaagent:/coverage/jacocoagent.jar=output=tcpserver,address=127.0.0.1,port=6300,includes=org.opensearch.*,dumponexit=false' -v "$PWD/coverage-result:/coverage" "$IMAGE"
           export PORT=$(docker port rca-os 9200/tcp | cut -d: -f2)
           curl --retry 60 --retry-delay 2 --retry-all-errors --max-time 5 -fsS "http://127.0.0.1:$PORT/_cluster/health?wait_for_status=yellow&timeout=2s"
           docker cp rca-os:/usr/share/opensearch/lib/opensearch-2.14.0.jar coverage-result/opensearch-2.14.0.jar
@@ -43,6 +48,7 @@ jobs:
         run: |
           if docker inspect rca-os >/dev/null 2>&1; then
             docker logs rca-os > coverage-result/server.log 2>&1
+            tail -n 40 coverage-result/server.log
             docker stop rca-os
           fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

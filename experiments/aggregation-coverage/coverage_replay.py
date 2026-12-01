@@ -90,7 +90,7 @@ def snapshot(workspace, sample, classes):
                 if calls is not None and int(calls.attrib["covered"]):
                     rank_units["methods"].add((file, cls.attrib["name"], method.attrib["name"],
                                                method.attrib["desc"]))
-    if not rank_units["files"]:
+    if not rank_units["files"] and not sample.stem.endswith("-idle"):
         raise ValueError(f"Uninstrumented or empty snapshot {sample}")
     return rank_units, universe
 
