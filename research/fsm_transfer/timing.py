@@ -31,9 +31,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('artifacts', type=Path)
     parser.add_argument('dataset', type=Path)
+    parser.add_argument('--cpg-root', type=Path, help='optional raw CPG directory with the PR #12 resolver')
     args = parser.parse_args()
     times = {}
-    registry, times['scan_server_registrations'] = measure(lambda: registrations(args.artifacts), 7)
+    def build_registry():
+        if args.cpg_root is not None:
+            return registrations(args.artifacts, cpg_root=args.cpg_root)
+        return registrations(args.artifacts)
+    registry, times['scan_server_registrations'] = measure(build_registry, 7)
     catalog, times['build_log_rpc_catalog'] = measure(lambda: project(args.artifacts, registry=registry), 7)
     if (args.dataset / 'cases.csv').is_file():
         with (args.dataset / 'cases.csv').open() as f:
@@ -59,7 +64,7 @@ def main():
                        if p.name.endswith(('.flow.json','.fsm.json')) or p.name=='trie.json')
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     print(json.dumps(dict(platform=platform.platform(), python=sys.version,clock='perf_counter',
-             graph_inputs_bytes=source_bytes, catalog_bytes=len(wire),
+             flow_fsm_trie_bytes=source_bytes, optional_cpg=args.cpg_root is not None, catalog_bytes=len(wire),
              gzip_bytes=len(gzip.compress(wire, mtime=0)), identical_packets=exact, stages=times, rss_mib_process=round(peak/(1024**2 if sys.platform=='darwin' else 1024),1),
              note='Sequential stages, warm OS cache; peak includes all 30 cases in memory. Upstream CPG creation excluded.'), indent=2))
 

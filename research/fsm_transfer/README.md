@@ -43,3 +43,5 @@ From the branch root, run the workflow **Source graph transfer**. Its rebuild jo
 On this fixture, 6,308,515 bytes of FLOW, FSM and trie JSON reduce to 4,676 bytes of registered scoped FLOW evidence, including references to both programs. Loading this JSON and evaluating the same 30 incidents produces exactly the same top-three candidate packets as building the catalog in memory from the graph. The compact representation answers this particular ranking query. Changing the graph query or moving to a different application version requires a matching build input. This measurement excludes the upstream cost of deriving CPG artifacts.
 
 The RE3 CI job records the stage timings and peak of the entire batch in result-timing.json.
+
+To repeat the optional Java-provider timing experiment, use the resolver from PR #12 on PYTHONPATH and pass --cpg-root pointing to its services directory. The 5,583-byte catalog preserved all 30 complete packets in the local run. The Java pass resolves a targeted registration using the matching raw CPG.
