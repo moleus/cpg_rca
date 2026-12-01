@@ -12,8 +12,8 @@ from eval.rca_registered_rpc import CLIENT, registrations, resolve
 from research.replay_registered_rpc import download
 
 
-def static_edges(artifacts):
-    registry=registrations(artifacts)
+def static_edges(artifacts,cpg_root=None):
+    registry=registrations(artifacts,cpg_root)
     result=defaultdict(set)
     for path in sorted(artifacts.glob("*/*.flow.json")):
         for call in json.loads(path.read_bytes())["external_calls"]:
@@ -44,8 +44,8 @@ def linked(rows):
                                               for x in (operation,method) if x}
 
 
-def run(artifacts,data,suite,base):
-    edges=static_edges(artifacts)
+def run(artifacts,data,suite,base,cpg_root=None):
+    edges=static_edges(artifacts,cpg_root)
     counts=Counter()
     cases_with=Counter()
     matches=Counter()
@@ -70,6 +70,8 @@ def run(artifacts,data,suite,base):
             cases_with.update(seen)
             totals["window_spans"]+=len(sample)
     return {"cases":len(cases),"window_spans":totals["window_spans"],
+            "observed_missing_from_graph":[{"caller":p[0],"provider":p[1],"linked_spans":counts[p]}
+                                           for p in sorted(counts) if p not in edges],
             "observed_directed_pairs":len(counts),"static_directed_pairs":len(edges),
             "static_pairs_observed":sum(bool(counts[p]) for p in edges),
             "reversed_static_pairs_observed":sum(bool(counts[b,a]) for a,b in edges),
@@ -85,5 +87,6 @@ if __name__=="__main__":
     p.add_argument("data",type=Path)
     p.add_argument("suite")
     p.add_argument("base_url")
+    p.add_argument("--cpg-root",type=Path)
     a=p.parse_args()
-    print(json.dumps(run(a.artifacts,a.data,a.suite,a.base_url),indent=2))
+    print(json.dumps(run(a.artifacts,a.data,a.suite,a.base_url,a.cpg_root),indent=2))

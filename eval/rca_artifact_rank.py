@@ -34,6 +34,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("artifacts", type=Path, help="directory with service FLOW/trie artifacts for this build")
     parser.add_argument("input", type=Path, help="JSON with before/after [service, message, count] rows")
+    parser.add_argument("--cpg-root", type=Path, help="per-service raw export.dot directories for typed Java providers; requires gvpr")
     parser.add_argument("--limit", type=int, default=3)
     parser.add_argument("--require-fsm", action="store_true", help="require the logger in a saved FSM transition")
     args = parser.parse_args()
@@ -41,7 +42,14 @@ def main():
         parser.error("--limit must be positive")
     if not any(args.artifacts.glob("*/*.flow.json")) or not any(args.artifacts.glob("*/trie.json")):
         parser.error("artifacts must contain per-service FLOW files and trie catalogs")
-    registry = registrations(args.artifacts)
+    if args.cpg_root and not args.cpg_root.is_dir():
+        parser.error("--cpg-root must identify a directory")
+    try:
+        registry = registrations(args.artifacts, args.cpg_root)
+    except FileNotFoundError as e:
+        if e.filename == "gvpr":
+            parser.error("Java CPG evidence requires Graphviz gvpr on PATH")
+        raise
     catalog = project(args.artifacts, registry=registry, require_fsm=args.require_fsm)
     data = json.loads(args.input.read_bytes())
     report = diagnose(catalog, data["before"], data["after"], args.limit)
