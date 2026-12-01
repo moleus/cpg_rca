@@ -8,6 +8,8 @@ import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
+import java.security.AccessController;
+import java.security.PrivilegedAction;
 import java.security.ProtectionDomain;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +23,7 @@ import jdk.internal.org.objectweb.asm.Opcodes;
 /** Counts method entries in the aggregation package and exports a resettable snapshot. */
 public final class MethodEntryAgent {
     private static final String PACKAGE = "org/opensearch/search/aggregations/";
+    private static final ClassLoader LOADER = MethodEntryAgent.class.getClassLoader();
     private static final int PORT = 6301;
     private static final List<String> METHODS = new ArrayList<>();
     private static final List<String> ERRORS = new ArrayList<>();
@@ -81,33 +84,37 @@ public final class MethodEntryAgent {
     private static final class Transformer implements ClassFileTransformer {
         @Override
         public byte[] transform(ClassLoader loader, String owner, Class<?> previous, ProtectionDomain domain, byte[] input) {
-            if (owner == null || !owner.startsWith(PACKAGE)) {
+            if (loader != LOADER || owner == null || !owner.startsWith(PACKAGE)) {
                 return null;
             }
             try {
-                ClassReader reader = new ClassReader(input);
-                ClassWriter writer = new ClassWriter(reader, ClassWriter.COMPUTE_MAXS);
-                reader.accept(new ClassVisitor(Opcodes.ASM8, writer) {
-                    @Override
-                    public MethodVisitor visitMethod(int access, String name, String descriptor, String signature, String[] errors) {
-                        MethodVisitor original = super.visitMethod(access, name, descriptor, signature, errors);
-                        return new MethodVisitor(Opcodes.ASM8, original) {
-                            @Override
-                            public void visitCode() {
-                                super.visitCode();
-                                super.visitLdcInsn(register(owner + "#" + name + descriptor));
-                                super.visitMethodInsn(Opcodes.INVOKESTATIC, "rca/MethodEntryAgent", "hit", "(I)V", false);
-                            }
-                        };
-                    }
-                }, 0);
-                return writer.toByteArray();
+                return AccessController.doPrivileged((PrivilegedAction<byte[]>) () -> instrument(owner, input));
             } catch (RuntimeException | LinkageError e) {
                 synchronized (METHODS) {
                     ERRORS.add(owner + " " + e);
                 }
                 return null;
             }
+        }
+
+        private byte[] instrument(String owner, byte[] input) {
+            ClassReader reader = new ClassReader(input);
+            ClassWriter writer = new ClassWriter(reader, ClassWriter.COMPUTE_MAXS);
+            reader.accept(new ClassVisitor(Opcodes.ASM8, writer) {
+                @Override
+                public MethodVisitor visitMethod(int access, String name, String descriptor, String signature, String[] errors) {
+                    MethodVisitor original = super.visitMethod(access, name, descriptor, signature, errors);
+                    return new MethodVisitor(Opcodes.ASM8, original) {
+                        @Override
+                        public void visitCode() {
+                            super.visitCode();
+                            super.visitLdcInsn(register(owner + "#" + name + descriptor));
+                            super.visitMethodInsn(Opcodes.INVOKESTATIC, "rca/MethodEntryAgent", "hit", "(I)V", false);
+                        }
+                    };
+                }
+            }, 0);
+            return writer.toByteArray();
         }
     }
 }

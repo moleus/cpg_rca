@@ -38,6 +38,7 @@ jobs:
           cat > method-result/agent.policy <<'EOF'
           grant codeBase "file:/measure/method-agent.jar" {
               permission java.net.SocketPermission "127.0.0.1:1024-", "accept";
+              permission java.lang.RuntimePermission "accessClassInPackage.jdk.internal.org.objectweb.asm";
           };
           EOF
           docker pull "$IMAGE"
