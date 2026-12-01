@@ -1,0 +1,42 @@
+name: Class evidence on published shortlists
+on:
+  push:
+    branches: [research/class-evidence-replay]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {repo: cassandra, head: 3e401819480988006d4f20b242c214b0de933ff2, groups: ca}
+          - {repo: hadoop, head: 907ef6c2858dc42d83cc228d13409830a7d7b163, groups: 'hd mr'}
+          - {repo: hbase, head: 83349f11935b2f177ec2a84a934a7f6d55e8a340, groups: hb}
+          - {repo: zookeeper, head: 2b86687b0b11b8e38e6dbbd3a031b894d4ff5d84, groups: zk}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - env:
+          REPO: ${{ matrix.repo }}
+          SNAPSHOT: ${{ matrix.head }}
+          GROUPS_INPUT: ${{ matrix.groups }}
+        run: |
+          curl -fsSL --retry 4 https://raw.githubusercontent.com/cocareleaserepo/COCA/c236b2e6e6f98d59cdae74e3ec255a18c069ac1f/data/data.zip -o cases.zip
+          test "$(git hash-object cases.zip)" = 208e6ef4be861ab78cc7e957fa2b31a729b8960e
+          unzip -q cases.zip -d corpus
+          git init -q --bare reference
+          git -C reference remote add origin "https://github.com/apache/$REPO.git"
+          git -C reference config remote.origin.promisor true
+          git -C reference config remote.origin.partialclonefilter blob:none
+          git -C reference fetch -q --filter=blob:none --no-tags origin "$SNAPSHOT":refs/heads/corpus
+          git -C reference symbolic-ref HEAD refs/heads/corpus
+          python research/class_study.py corpus/data reference $GROUPS_INPUT > study.jsonl
+          cat study.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: class-evidence-${{ matrix.repo }}
+          path: study.jsonl
