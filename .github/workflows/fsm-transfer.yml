@@ -44,6 +44,20 @@ jobs:
           for offset in 0 -300; do
             python -m research.fsm_transfer.replay --dataset "$DATASET" --cache /tmp/transfer --offset "$offset" --output "result-$offset.json"
           done
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: matrix.dataset == 'RE3-OB'
+        with:
+          ref: 9fbca217eaa5824c3e480b29bc9f457f66c4962b
+          path: provider
+          persist-credentials: false
+      - name: Verify that the compact catalog preserves complete candidate packets
+        if: matrix.dataset == 'RE3-OB'
+        run: |
+          curl -fsSL --retry 4 https://raw.githubusercontent.com/moleus/cpg_rca/cee96f1f3a6cb989fa188e04f67d7c2a1dff14be/experiments/saved-flow/online-boutique.tar.gz -o saved.tar.gz
+          echo 'd30adb3688068e61b0ca48eca8d672d58a3d97ccfa7812c711f72d6da412d3d2  saved.tar.gz' | sha256sum --check
+          tar -xzf saved.tar.gz
+          PYTHONPATH=provider python research/fsm_transfer/timing.py ob-artifacts-master /tmp/transfer > result-timing.json
+          python -c "import json; print('TIMING '+json.dumps(json.load(open('result-timing.json'))))"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: transfer-${{ matrix.dataset }}

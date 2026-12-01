@@ -35,8 +35,13 @@ def main():
     times = {}
     registry, times['scan_server_registrations'] = measure(lambda: registrations(args.artifacts), 7)
     catalog, times['build_log_rpc_catalog'] = measure(lambda: project(args.artifacts, registry=registry), 7)
-    with (args.dataset / 'cases.csv').open() as f:
-        cases = [c for c in csv.DictReader(f) if c['dataset']=='RE3-OB']
+    if (args.dataset / 'cases.csv').is_file():
+        with (args.dataset / 'cases.csv').open() as f:
+            cases = list(csv.DictReader(f))
+    else:
+        import pyarrow.parquet as pq
+        cases = pq.read_table(args.dataset / 'cases.parquet').to_pylist()
+    cases = [c for c in cases if c['dataset'] == 'RE3-OB']
     if len(cases) != 30:
         raise ValueError('expected complete RE3-OB')
     windows, times['load_30_window_pairs'] = measure(lambda: [
