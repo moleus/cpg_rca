@@ -1,0 +1,20 @@
+name: Synthetic responsive controls
+on:
+  push:
+    branches: [research/postcall-ui-smoke]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          google-chrome --version
+          google-chrome --headless=new --disable-gpu --user-data-dir="$(mktemp -d)" --window-size=1280,950 --virtual-time-budget=1500 --dump-dom "file://$PWD/qa/frame.html" > /tmp/qa-dump.html
+          for width in 390 1200; do
+            grep -o "<output>QA_OK $width [^<]*" /tmp/qa-dump.html
+          done

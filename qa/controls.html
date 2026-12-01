@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+*{box-sizing:border-box}html{background:#f7f5ed;color:#172f30;font:17px/1.53 "Atkinson Hyperlegible Next",system-ui,sans-serif}body{max-width:970px;margin:auto;padding:28px clamp(16px,5vw,62px) 65px}h1,h2,h3{line-height:1.13;text-wrap:balance}h1{font-family:Georgia,serif;font-size:clamp(2.5rem,7vw,4.7rem);margin:.35em 0;letter-spacing:-.04em}h2{font-size:clamp(1.45rem,3.8vw,2.1rem);margin-top:0}section{margin-top:2.5rem;border-top:2px solid #244941;padding-top:1.2rem}a{color:#075749;text-underline-offset:.18em}header small{font-weight:650}summary,label{cursor:pointer}details{padding:.75em 0;border-bottom:1px solid #c0c8b8}summary{font-weight:650}details p{margin-bottom:.2em}.trail{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.5em;list-style:none;padding:0}.trail li{padding:.85em;background:#e1eadc;border-left:3px solid #366b57;line-height:1.4}.trail strong{display:block;color:#154e40}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #bcc8bb;padding:.55em .45em}th:first-child,td:first-child{text-align:left}th{font-size:.85em}tr.key{background:#e1eadc}code{overflow-wrap:anywhere;font-size:.88em}fieldset{border:1px solid #adb9a7;padding:1em;border-radius:4px}legend{font-weight:650}input:checked+label{background:#195048;color:white}label{display:inline-block;padding:.28em .55em;border-radius:4px;margin-right:.65em}.panel{display:none;margin:.9em 0 0}.toggle-a:checked~.panel-a,.toggle-b:checked~.panel-b,.toggle-c:checked~.panel-c{display:block}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a35411}meter{width:6em;vertical-align:middle;accent-color:#316850}.note{font-size:.93em;color:#364f49}.hero{max-width:44em;font-size:1.16rem}.links{display:flex;flex-wrap:wrap;gap:.45em 1.3em}footer{margin-top:2.5em} @media(max-width:600px){body{padding:18px 14px}td,th{padding:.4em .25em}meter{display:none}.trail{grid-template-columns:1fr 1fr}.trail li{font-size:.95em}}
+</style><fieldset><legend>Choices</legend><input class="toggle-a" type="radio" name="suite" id="code" checked><label for="code">Choice</label><input class="toggle-b" type="radio" name="suite" id="infra"><label for="infra">Choice</label><div class="panel panel-a">Example</div><div class="panel panel-b">Example</div></fieldset><fieldset><legend>Choices</legend><input class="toggle-a" type="radio" name="ver" id="v13"><label for="v13">Choice</label><input class="toggle-b" type="radio" name="ver" id="v14" checked><label for="v14">Choice</label><input class="toggle-c" type="radio" name="ver" id="v15"><label for="v15">Choice</label><div class="panel panel-a">Example</div><div class="panel panel-b">Example</div><div class="panel panel-c">Example</div></fieldset><details><summary>Open</summary><p>Detail</p></details><script>
+onload=()=>{
+const checks=[];
+function ok(v,s){if(!v)throw Error(s); checks.push(s)}
+let groups=[...document.querySelectorAll("fieldset")];
+for(const [i,group] of groups.entries()){
+ let select=()=>group.querySelector("input:checked");
+ ok(select().id===["code","v14"][i],"initial-"+i);
+ for(const label of group.querySelectorAll("label")){
+  label.click();
+  const want=group.querySelector("#"+label.htmlFor);
+  let live=[...group.querySelectorAll(".panel")].filter(p=>getComputedStyle(p).display!=="none");
+  ok(select()===want && live.length===1 && live[0].matches("."+want.className.replace("toggle","panel")),"click-"+label.htmlFor);
+ }
+}
+let d=document.querySelector("details"),s=d.querySelector("summary");
+s.click();ok(d.open,"open");s.click();ok(!d.open,"closed");
+ok(document.documentElement.scrollWidth===innerWidth,"width");
+parent.postMessage("QA_OK "+innerWidth+" "+checks.join(" "),"*");
+}
+</script>
