@@ -36,6 +36,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pyarrow==21.0.0
+      - run: python -m unittest research.fsm_transfer.test_bounds
       - name: Replay incident and control windows
         env:
           DATASET: ${{ matrix.dataset }}

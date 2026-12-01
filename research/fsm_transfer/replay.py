@@ -26,34 +26,45 @@ def fetch(cache, name):
     return path
 
 
+def dominant_rivals(channels):
+    """For each service, find rivals at least as strong on every independent vote."""
+    votes = [fuse([c]) for c in channels]
+    services = set().union(*(v.keys() for v in votes))
+    return {s: sorted(t for t in services if t != s and
+                      all(v.get(t, 0) >= v.get(s, 0) for v in votes))
+            for s in services}
+
+
 def calculate(catalogs, before, after):
     logs = log_scores(profiles(before, after))
     direct = [logs[k] for k in SIGNALS]
     scores = {'logs': fuse(direct)}
     signals = {}
     weights = {}
+    rivals = {}
     for mode, catalog in catalogs.items():
         _, scoped, links = graph_scores(catalog, before, after)
         scores[mode] = fuse([*direct, scoped])
         if mode == 'registered_flow':
             vote = fuse([scoped])
+            rivals = dominant_rivals([*direct, scoped])
             for w in (0, 0.25, 0.5, 1, 2, 4):
                 weights[str(w)] = {s: scores['logs'].get(s, 0) + w * vote.get(s, 0)
                                    for s in scores['logs'].keys() | vote.keys()}
         signals[mode] = {svc: sorted({(x['symptom_service'], x['call_id']) for x in reasons})
                          for svc, reasons in links.items()}
-    return scores, signals, weights
+    return scores, signals, weights, rivals
 
 
 def assess(case, dataset, path, catalogs, offset):
     before, after = load_windows(path, int(case['inject_time']) + offset)
-    scores, links, weights = calculate(catalogs, before, after)
+    scores, links, weights, rivals = calculate(catalogs, before, after)
     label = case['root_cause_service']
     return {'id': case['case'], 'dataset': dataset, 'offset': offset, 'gold': label,
             'sha256': sha256(path.read_bytes()).hexdigest(),
             'counts': [sum(n for _, _, n in window) for window in (before, after)],
             'rank': {k: rank_bounds(s, label) for k, s in scores.items()},
-            'links': links, 'weights': {k: rank_bounds(s, label) for k,s in weights.items()}}
+            'links': links, 'dominant_rivals': rivals.get(label), 'weights': {k: rank_bounds(s, label) for k,s in weights.items()}}
 
 
 def summarize(rows, variants):
@@ -94,6 +105,10 @@ def main():
         paths = pool.map(lambda c: fetch(args.cache,c['case'] + '/logs.parquet'), cases)
         rows = [assess(c,args.dataset,path,catalog,args.offset) for c,path in zip(cases,paths)]
     summary = summarize(rows, catalog)
+    missing = sum(r['dominant_rivals'] is None for r in rows)
+    dominated = sum(bool(r['dominant_rivals']) for r in rows)
+    print('BOUND ' + json.dumps(dict(offset=args.offset, n=len(rows), missing=missing,
+          dominated=dominated, upper_unique_first=len(rows)-missing-dominated)))
     for w in rows[0]['weights']:
         ranks = [r['weights'][w][1] for r in rows if r['weights'][w]]
         print('WEIGHT ' + json.dumps(dict(offset=args.offset, weight=w, n=len(rows),
