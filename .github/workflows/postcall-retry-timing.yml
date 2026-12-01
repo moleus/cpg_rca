@@ -1,0 +1,57 @@
+name: Separate RetryService learning graph creation and extraction
+on:
+  push:
+    branches: [research/postcall-retry-stage-times]
+    paths: ['research/retry-timing/**','.github/workflows/postcall-retry-timing.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  times:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [prins,cpg,joern]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ch4t5ky/cpg_rca
+          ref: a8b8ab1e203583dc11d686ac53a4e0bba29af1c9
+          path: upstream
+          persist-credentials: false
+      - if: matrix.kind == 'prins'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: SNTSVV/PRINS
+          ref: a37935fa4c7f83c7f83e080576835074c565f633
+          path: upstream/eval/comparison/baselines/PRINS
+          persist-credentials: false
+      - if: matrix.kind == 'prins'
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_8_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_8_X64/bin" >> "$GITHUB_PATH"
+          python3 -m pip install pandas==2.2.3 numpy==2.2.6 natsort==8.4.0 graphviz==0.20.3 pysimpleautomata==0.5.0 func-timeout==4.3.5 pydot==1.4.2
+      - if: matrix.kind != 'prins'
+        run: python3 -m pip install networkx==3.4.2 pydot==4.0.1
+      - if: matrix.kind == 'joern'
+        run: |
+          url='https://github.com/joernio/joern/releases/download/v4.0.696/joern-cli-linux-x86_64.zip'
+          curl -fLsS --retry 3 "$url" -o /tmp/tools.zip
+          echo '1f5f97929f28685dc18b4b2e2834c805a370021d5af10e8be5ff3d12c66d622e  /tmp/tools.zip' | sha256sum --check
+          unzip -q /tmp/tools.zip -d /tmp/joern
+          dirname "$(find /tmp/joern -name joern-parse -type f | head -1)" > /tmp/joern-path
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+      - run: |
+          JOERN_DIR=/tmp/unused
+          if test -f /tmp/joern-path; then JOERN_DIR=$(cat /tmp/joern-path); fi
+          python3 research/retry-timing/native.py ${{ matrix.kind }} upstream result.json --joern "$JOERN_DIR"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: timing-${{ matrix.kind }}
+          path: result.json

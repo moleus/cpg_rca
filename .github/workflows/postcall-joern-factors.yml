@@ -1,0 +1,47 @@
+name: Freeze Joern version and file vs directory to verify RetryService acceptance
+on:
+  push:
+    branches: [research/postcall-retry-stage-times]
+    paths: ['research/retry-timing/diagnostics.py','.github/workflows/postcall-joern-factors.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['4.0.478','4.0.696']
+        input: [file,directory]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ch4t5ky/cpg_rca
+          ref: a8b8ab1e203583dc11d686ac53a4e0bba29af1c9
+          path: upstream
+          persist-credentials: false
+      - run: |
+          python3 -m pip install networkx==3.4.2 pydot==4.0.1
+          if [[ '${{ matrix.version }}' == '4.0.478' ]]; then
+            archive=joern-cli.zip
+            digest=c051288a253b1f4342d4ed7c81011546b1d5d764c179296de38b204ed82c2505
+          else
+            archive=joern-cli-linux-x86_64.zip
+            digest=1f5f97929f28685dc18b4b2e2834c805a370021d5af10e8be5ff3d12c66d622e
+          fi
+          curl -fLsS --retry 3 "https://github.com/joernio/joern/releases/download/v${{ matrix.version }}/$archive" -o /tmp/tools.zip
+          echo "$digest  /tmp/tools.zip" | sha256sum --check
+          unzip -q /tmp/tools.zip -d /tmp/joern
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          JOERN_DIR=$(dirname "$(find /tmp/joern -name joern-parse -type f | head -1)")
+          python3 research/retry-timing/diagnostics.py upstream "$JOERN_DIR" '${{ matrix.version }}' '${{ matrix.input }}' out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cell-${{ matrix.version }}-${{ matrix.input }}
+          path: out
