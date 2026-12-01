@@ -1,6 +1,5 @@
 """Evaluate source-derived log-to-RPC catalogs against paired windows from RCAEval."""
 import argparse
-from collections import Counter
 import csv
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
@@ -32,23 +31,29 @@ def calculate(catalogs, before, after):
     direct = [logs[k] for k in SIGNALS]
     scores = {'logs': fuse(direct)}
     signals = {}
+    weights = {}
     for mode, catalog in catalogs.items():
         _, scoped, links = graph_scores(catalog, before, after)
         scores[mode] = fuse([*direct, scoped])
+        if mode == 'registered_flow':
+            vote = fuse([scoped])
+            for w in (0, 0.25, 0.5, 1, 2, 4):
+                weights[str(w)] = {s: scores['logs'].get(s, 0) + w * vote.get(s, 0)
+                                   for s in scores['logs'].keys() | vote.keys()}
         signals[mode] = {svc: sorted({(x['symptom_service'], x['call_id']) for x in reasons})
                          for svc, reasons in links.items()}
-    return scores, signals
+    return scores, signals, weights
 
 
 def assess(case, dataset, path, catalogs, offset):
     before, after = load_windows(path, int(case['inject_time']) + offset)
-    scores, links = calculate(catalogs, before, after)
+    scores, links, weights = calculate(catalogs, before, after)
     label = case['root_cause_service']
     return {'id': case['case'], 'dataset': dataset, 'offset': offset, 'gold': label,
             'sha256': sha256(path.read_bytes()).hexdigest(),
             'counts': [sum(n for _, _, n in window) for window in (before, after)],
             'rank': {k: rank_bounds(s, label) for k, s in scores.items()},
-            'links': links}
+            'links': links, 'weights': {k: rank_bounds(s, label) for k,s in weights.items()}}
 
 
 def summarize(rows, variants):
@@ -89,6 +94,11 @@ def main():
         paths = pool.map(lambda c: fetch(args.cache,c['case'] + '/logs.parquet'), cases)
         rows = [assess(c,args.dataset,path,catalog,args.offset) for c,path in zip(cases,paths)]
     summary = summarize(rows, catalog)
+    for w in rows[0]['weights']:
+        ranks = [r['weights'][w][1] for r in rows if r['weights'][w]]
+        print('WEIGHT ' + json.dumps(dict(offset=args.offset, weight=w, n=len(rows),
+             first=sum(h==1 for h in ranks), top3=sum(h<=3 for h in ranks),
+             mrr=round(sum(1/h for h in ranks)/len(rows),5))))
     args.output.write_text(json.dumps({'revision':REV, 'summary':summary, 'cases':rows}, indent=1) + '\n')
     print('TRANSFER ' + json.dumps(summary))
 
