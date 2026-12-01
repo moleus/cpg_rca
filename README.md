@@ -169,13 +169,46 @@ python runtime_analyzer.py --logs events.csv --inject-time 1731903974 \
   --output output/runtime_reports/service_ranking.json
 ```
 
-The CSV takes one event per row, with timestamp, service and message. Existing column aliases and `--timestamp-unit` apply. Events from [T−W, T) form the baseline and events from [T, T+W) form the incident window. The boundary itself belongs to the incident window. The ranking reader processes CSV chunks and retains counters across them.
+### What enters the ranker
 
-Positive changes in errors and stack frames, and changes in log volume, each produce a service ranking. The fourth channel links an increasing error to a registered remote dependency when a saved logger prefix matches and its FLOW has a nearby typed RPC. The search covers six predecessor layers and up to three internal call steps. A physical logger can have several possible destinations. The default RRF score sums 1/(60+rank) over positive channels, sharing ranks at ties. A tie group that would cross the inspection limit is withheld and reported as `tied_at_budget`.
+```mermaid
+flowchart TD
+    Code["Application sources for the deployment"] --> Joern["Joern exports one CPG per service"]
+    Joern --> Builder["builder.py reads export.dot"]
+    Builder --> Trie["trie.json: log sites and templates"]
+    Builder --> Flow["*.flow.json: methods, calls, branches"]
+    Builder --> FSM["*.fsm.json: log transitions"]
+    Trie --> Index["Index possible log site → RPC → provider"]
+    Flow --> Index
+    Joern -. optional Java registration evidence .-> Index
+    FSM -. annotate whether the log site appears on a transition .-> Index
+    CSV["Application containers emit timestamp, service, message"] --> Windows["CSV reader: equal windows around alert T"]
+    Windows --> LogVotes["Three lists: change in errors, stacks, event volume"]
+    Windows --> Match["Increased error or stack-bearing message"]
+    Index --> Match
+    Match --> RPC["Fourth list: possible remote services"]
+    RPC --> Rank["Combine positions across lists"]
+    LogVotes --> Rank
+    Rank --> Answer["Prioritized services, counts and source locations"]
+```
 
-Each candidate includes before/after counts and at most two static RPC witnesses with the caller, log ID and source line, provider registration and, when available, membership in a paired saved FSM. The graph reader uses the builder's per-service FLOW and trie files. Registration resolution supports generated Go/Python gRPC registration functions and the typed Node grpc-js registration form. With `--cpg-root services` it can also verify Java ServerBuilder registrations through the raw Joern receiver, implementation argument and generated gRPC base class; this optional path requires Graphviz `gvpr`. A contract registered by multiple services yields no remote vote. Without graph artifacts the three log channels still run.
+The left and right windows are [T−W, T) and [T, T+W). Supply the alert time as Unix seconds using the existing `--inject-time` option. The CSV accepts one event per row and uses the existing column aliases and `--timestamp-unit`. Service IDs must match the corresponding artifact directories. A service can receive a remote vote even if it emitted no logs. With an empty artifact directory only the three log lists contribute.
 
-Use artifacts from the relevant deployment and align their top-level service directory names with the event service IDs. Scores represent inspection priority. An RPC witness identifies a static path worth checking; confirming which request traversed it requires runtime correlation. Chain analysis remains available through the existing invocation without `--rank-window-sec`.
+### How one remote vote is justified
+
+```mermaid
+flowchart LR
+    L["Error in checkout PlaceOrder"] --> S["Match the message prefix to a logger CALL"]
+    S --> B["Trace preceding FLOW edges through the error branch"]
+    B --> C["Client calls SendOrderConfirmation"]
+    C --> I["EmailService contract"]
+    P["Server startup registers EmailService"] --> I
+    I --> E["Consider emailservice; show both source locations"]
+```
+
+The graph search considers six predecessor layers and up to three internal call steps. A remote vote requires a typed client and a unique provider registration. Supported forms include generated Go and Python registrations and typed Node grpc-js registrations. For Java, `--cpg-root services` reads receiver, argument and generated superclass details from matching raw CPGs using Graphviz `gvpr`. The ranker matches normalized static prefixes to messages. FSM membership is metadata for the reader. A trace ID and span relationship would be needed to confirm that an individual request actually traversed that RPC.
+
+The ranker sums `1/(60+rank)` for positive channels, sharing ranks at ties. A tie group that crosses the requested cutoff is withheld and reported as `tied_at_budget`. Each returned service includes before/after counts and up to two RPC witnesses. The original chain-analysis mode remains available when the ranking option is omitted.
 
 ## Core Modules
 
