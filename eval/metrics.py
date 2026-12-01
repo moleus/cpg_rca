@@ -13,7 +13,9 @@ Input format
 ------------
 A JSON file mapping incident_id -> {"prediction": [...], "ground_truth": [...]}
 (or --predictions-dir/--ground-truth-dir for two directories of one JSON
-file per incident instead -- see load_pair_dirs()).
+file per incident). Directory mode scores all ground-truth incidents.
+Missing predictions score zero. Predictions without ground truth are
+listed separately and are excluded from the metrics.
 
 Usage
 -----
@@ -86,14 +88,28 @@ def aggregate(per_bug: dict[str, dict[str, Any]], ks: list[int]) -> dict[str, An
     return agg
 
 
-def load_pair_dirs(predictions_dir: Path, ground_truth_dir: Path) -> dict[str, dict[str, list[str]]]:
+def load_pair_dirs(
+    predictions_dir: Path,
+    ground_truth_dir: Path,
+    *,
+    diagnostics: dict[str, list[str]] | None = None,
+) -> dict[str, dict[str, list[str]]]:
+    for directory in (predictions_dir, ground_truth_dir):
+        if not directory.is_dir():
+            raise ValueError(f"Input directory does not exist: {directory}")
+
+    prediction_files = {path.stem: path for path in predictions_dir.glob("*.json") if path.is_file()}
+    truth_files = sorted(path for path in ground_truth_dir.glob("*.json") if path.is_file())
+    if diagnostics is not None:
+        truth_ids = {path.stem for path in truth_files}
+        diagnostics["missing_prediction_ids"] = sorted(truth_ids - prediction_files.keys())
+        diagnostics["orphan_prediction_ids"] = sorted(prediction_files.keys() - truth_ids)
+
     results: dict[str, dict[str, list[str]]] = {}
-    for pred_file in sorted(predictions_dir.glob("*.json")):
-        incident_id = pred_file.stem
-        gt_file = ground_truth_dir / f"{incident_id}.json"
-        if not gt_file.is_file():
-            continue
-        prediction = json.loads(pred_file.read_text())["return"]["potential_root_cause"]
+    for gt_file in truth_files:
+        incident_id = gt_file.stem
+        pred_file = prediction_files.get(incident_id)
+        prediction = json.loads(pred_file.read_text())["return"]["potential_root_cause"] if pred_file else []
         ground_truth = json.loads(gt_file.read_text())["return"]["real_root_cause"]
         results[incident_id] = {"prediction": prediction, "ground_truth": ground_truth}
     return results
@@ -125,21 +141,36 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     ks = [int(k) for k in args.ks.split(",")]
 
+    diagnostics = None
     if args.input:
         results = load_json_input(args.input)
     elif args.predictions_dir and args.ground_truth_dir:
-        results = load_pair_dirs(args.predictions_dir, args.ground_truth_dir)
+        diagnostics = {}
+        try:
+            results = load_pair_dirs(args.predictions_dir, args.ground_truth_dir, diagnostics=diagnostics)
+        except ValueError as error:
+            print(error, file=sys.stderr)
+            return 1
     else:
         print("Provide either --input or both --predictions-dir and --ground-truth-dir", file=sys.stderr)
         return 1
 
     if not results:
-        print("No matched bug_id pairs found.", file=sys.stderr)
+        print("No ground-truth incidents found.", file=sys.stderr)
         return 1
 
     report = run(results, ks)
+    if diagnostics is not None:
+        report["aggregate"]["missing_prediction_count"] = len(diagnostics["missing_prediction_ids"])
+        orphan_ids = diagnostics["orphan_prediction_ids"]
+        report["diagnostics"] = {**diagnostics, "orphan_prediction_count": len(orphan_ids)}
 
     print(f"Evaluated {report['aggregate']['bug_count']} bugs")
+    if diagnostics is not None:
+        print(f"  Missing predictions: {report['aggregate']['missing_prediction_count']}")
+        print(f"  Orphan predictions : {len(orphan_ids)}")
+        if orphan_ids:
+            print(f"  Orphan IDs         : {', '.join(orphan_ids)}")
     print(f"  MRR            : {report['aggregate']['mrr']:.3f}")
     for k in ks:
         print(f"  AC@{k}          : {report['aggregate'][f'ac@{k}']:.3f}")
