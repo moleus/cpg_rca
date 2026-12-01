@@ -37,7 +37,7 @@ def main():
     with (comp/"reports/full/per_execution.csv").open() as f:
         truth={r["case_id"]:r["decision"]=="accepted" for r in csv.DictReader(f) if r["method"]==name}
     assert qs.keys()==truth.keys() and len(qs)==86
-    if args.method=="cpg":
+    if args.method in {"cpg","joern"}:
         from eval.comparison.run import build_cpg_rca
     rows=[]
     for i in range(3 if args.method=="prins" else 2):
@@ -67,6 +67,15 @@ def main():
                 dots=list(dest.rglob("*.dot"))
                 assert len(dots)==1
                 sample={"source_to_cpg_s":parse,"cpg_to_dot_s":export,"cpg_bytes":binary.stat().st_size,"dot_bytes":dots[0].stat().st_size}
+                extracted=work/"fsm"
+                extracted.mkdir()
+                try:
+                    m,payload,elapsed,g=build_cpg_rca(dots[0],extracted)
+                    decisions={c:m.check(v)[0] for c,v in qs.items()}
+                    sample.update(fresh_dot_to_fsm_s=elapsed,nodes=len(g),edges=g.number_of_edges(),
+                                  agreed=sum(decisions[c]==truth[c] for c in qs),accepted=sum(decisions.values()))
+                except (ValueError,RuntimeError,KeyError,IndexError,StopIteration) as error:
+                    sample["extraction_error"]=f"{type(error).__name__}: {error}"
                 rows.append(sample)
                 print("STAGE_SAMPLE",json.dumps(sample),flush=True)
                 continue

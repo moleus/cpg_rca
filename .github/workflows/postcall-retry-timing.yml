@@ -36,7 +36,7 @@ jobs:
           echo "JAVA_HOME=$JAVA_HOME_8_X64" >> "$GITHUB_ENV"
           echo "$JAVA_HOME_8_X64/bin" >> "$GITHUB_PATH"
           python3 -m pip install pandas==2.2.3 numpy==2.2.6 natsort==8.4.0 graphviz==0.20.3 pysimpleautomata==0.5.0 func-timeout==4.3.5 pydot==1.4.2
-      - if: matrix.kind == 'cpg'
+      - if: matrix.kind != 'prins'
         run: python3 -m pip install networkx==3.4.2 pydot==4.0.1
       - if: matrix.kind == 'joern'
         run: |
