@@ -35,6 +35,21 @@ def dominant_rivals(channels):
             for s in services}
 
 
+def alternatives(channels):
+    """Combine the same positive signals with two fixed, label-free scaling rules."""
+    percentile, strongest = {}, {}
+    for channel in channels:
+        ordered = sorted((v for v in channel.values() if v > 0), reverse=True)
+        for service, value in channel.items():
+            if value <= 0:
+                continue
+            # Ties share one percentile, the maximum receives one vote.
+            vote = 1 - ordered.index(value) / len(ordered)
+            percentile[service] = percentile.get(service, 0) + vote
+            strongest[service] = max(strongest.get(service, 0), value / ordered[0])
+    return percentile, strongest
+
+
 def calculate(catalogs, before, after):
     logs = log_scores(profiles(before, after))
     direct = [logs[k] for k in SIGNALS]
@@ -43,9 +58,12 @@ def calculate(catalogs, before, after):
     weights = {}
     rivals = {}
     for mode, catalog in catalogs.items():
-        _, scoped, links = graph_scores(catalog, before, after)
+        broad, scoped, links = graph_scores(catalog, before, after)
         scores[mode] = fuse([*direct, scoped])
         if mode == 'registered_flow':
+            signals['all_registered'] = {k: [] for k in broad}
+            scores['all_registered'] = fuse([*direct, broad])
+            scores['percentile_sum'], scores['max_normalized'] = alternatives([*direct, scoped])
             vote = fuse([scoped])
             rivals = dominant_rivals([*direct, scoped])
             for w in (0, 0.25, 0.5, 1, 2, 4):
@@ -67,17 +85,18 @@ def assess(case, dataset, path, catalogs, offset):
             'links': links, 'dominant_rivals': rivals.get(label), 'weights': {k: rank_bounds(s, label) for k,s in weights.items()}}
 
 
-def summarize(rows, variants):
+def summarize(rows):
     summary = {}
-    for method in ['logs', *variants]:
+    for method in rows[0]['rank']:
         n = len(rows)
         ranks = [r['rank'][method][1] for r in rows if r['rank'][method]]
-        active = [r for r in rows if r['links'].get(method)]
+        route_key = 'registered_flow' if method in ('percentile_sum','max_normalized') else method
+        active = [r for r in rows if r['links'].get(route_key)]
         def reciprocal(row, key):
             rank = row['rank'][key]
             return 1 / rank[1] if rank else 0
         delta = [reciprocal(r, method) - reciprocal(r, 'logs') for r in rows]
-        summary[method] = dict(n=n, active=len(active), gold_rpc=sum(r['gold'] in r['links'][method] for r in active),
+        summary[method] = dict(n=n, active=len(active), gold_rpc=sum(r['gold'] in r['links'][route_key] for r in active),
                                candidates_with_gold=len(ranks), first=sum(h == 1 for h in ranks),
                                top3=sum(h <= 3 for h in ranks), mrr=round(sum(1/h for h in ranks)/n,5),
                                better=sum(d>0 for d in delta), worse=sum(d<0 for d in delta))
@@ -104,7 +123,7 @@ def main():
     with ThreadPoolExecutor(4) as pool:
         paths = pool.map(lambda c: fetch(args.cache,c['case'] + '/logs.parquet'), cases)
         rows = [assess(c,args.dataset,path,catalog,args.offset) for c,path in zip(cases,paths)]
-    summary = summarize(rows, catalog)
+    summary = summarize(rows)
     missing = sum(r['dominant_rivals'] is None for r in rows)
     dominated = sum(bool(r['dominant_rivals']) for r in rows)
     print('BOUND ' + json.dumps(dict(offset=args.offset, n=len(rows), missing=missing,
