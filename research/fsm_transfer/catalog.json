@@ -1,0 +1,809 @@
+{
+ "counts": {
+  "flow_files": 254,
+  "rebuilt_transitions": 466,
+  "saved_transitions": 186
+ },
+ "inputs_digest": "a27cff60295b48f50b6b8eca781837afb0447509edf15aa69f1fd9d2264de58f",
+ "variants": {
+  "old_flow": {
+   "adservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "cartservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "checkoutservice": {
+    "anchors": [
+     {
+      "call_id": "30064773434",
+      "prefix": "payment went through transaction_id",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "paymentservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773457",
+      "prefix": "failed to send order confirmation to",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "emailservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773460",
+      "prefix": "order confirmation email sent to",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "emailservice"
+       }
+      ]
+     }
+    ],
+    "targets": [
+     "cartservice",
+     "currencyservice",
+     "emailservice",
+     "paymentservice",
+     "productcatalogservice",
+     "shippingservice"
+    ]
+   },
+   "currencyservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "emailservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "frontend": {
+    "anchors": [
+     {
+      "call_id": "30064773359",
+      "prefix": "env platform is either empty or invalid",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "cartservice"
+       },
+       {
+        "method_hops": 1,
+        "target": "currencyservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773463",
+      "prefix": "failed to get product recommendations",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "recommendationservice"
+       },
+       {
+        "method_hops": 2,
+        "target": "productcatalogservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773570",
+      "prefix": "failed to get product recommendations",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "recommendationservice"
+       },
+       {
+        "method_hops": 2,
+        "target": "productcatalogservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773889",
+      "prefix": "failed to retrieve ads",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "adservice"
+       }
+      ]
+     }
+    ],
+    "targets": [
+     "adservice",
+     "cartservice",
+     "checkoutservice",
+     "currencyservice",
+     "productcatalogservice",
+     "recommendationservice",
+     "shippingservice"
+    ]
+   },
+   "paymentservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "productcatalogservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "recommendationservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "shippingservice": {
+    "anchors": [],
+    "targets": []
+   }
+  },
+  "rebuilt_direct": {
+   "adservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "cartservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "checkoutservice": {
+    "anchors": [
+     {
+      "call_id": "30064773434",
+      "prefix": "payment went through transaction_id",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "productcatalogservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "shippingservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773457",
+      "prefix": "failed to send order confirmation to",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "emailservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "shippingservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773460",
+      "prefix": "order confirmation email sent to",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "emailservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "shippingservice"
+       }
+      ]
+     }
+    ],
+    "targets": []
+   },
+   "currencyservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "emailservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "frontend": {
+    "anchors": [
+     {
+      "call_id": "30064773359",
+      "prefix": "env platform is either empty or invalid",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "productcatalogservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773367",
+      "prefix": "detected google metadata server",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "productcatalogservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773463",
+      "prefix": "failed to get product recommendations",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "productcatalogservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773570",
+      "prefix": "failed to get product recommendations",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "productcatalogservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773632",
+      "prefix": "view user cart",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "productcatalogservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "shippingservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064774791",
+      "prefix": "requesting packaging info from url",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "productcatalogservice"
+       }
+      ]
+     }
+    ],
+    "targets": []
+   },
+   "paymentservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "productcatalogservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "recommendationservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "shippingservice": {
+    "anchors": [],
+    "targets": []
+   }
+  },
+  "rebuilt_local": {
+   "adservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "cartservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "checkoutservice": {
+    "anchors": [
+     {
+      "call_id": "30064773434",
+      "prefix": "payment went through transaction_id",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "productcatalogservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "shippingservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773457",
+      "prefix": "failed to send order confirmation to",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "emailservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "shippingservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773460",
+      "prefix": "order confirmation email sent to",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "emailservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "shippingservice"
+       }
+      ]
+     }
+    ],
+    "targets": []
+   },
+   "currencyservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "emailservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "frontend": {
+    "anchors": [
+     {
+      "call_id": "30064773359",
+      "prefix": "env platform is either empty or invalid",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "productcatalogservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773367",
+      "prefix": "detected google metadata server",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "productcatalogservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773463",
+      "prefix": "failed to get product recommendations",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "productcatalogservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773570",
+      "prefix": "failed to get product recommendations",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "productcatalogservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773632",
+      "prefix": "view user cart",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "productcatalogservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "shippingservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064774791",
+      "prefix": "requesting packaging info from url",
+      "routes": [
+       {
+        "method_hops": 0,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 0,
+        "target": "productcatalogservice"
+       }
+      ]
+     }
+    ],
+    "targets": []
+   },
+   "paymentservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "productcatalogservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "recommendationservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "shippingservice": {
+    "anchors": [],
+    "targets": []
+   }
+  },
+  "registered_flow": {
+   "adservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "cartservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "checkoutservice": {
+    "anchors": [
+     {
+      "call_id": "30064773457",
+      "prefix": "failed to send order confirmation to",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "emailservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773460",
+      "prefix": "order confirmation email sent to",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "emailservice"
+       }
+      ]
+     }
+    ],
+    "targets": [
+     "currencyservice",
+     "emailservice",
+     "productcatalogservice",
+     "shippingservice"
+    ]
+   },
+   "currencyservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "emailservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "frontend": {
+    "anchors": [
+     {
+      "call_id": "30064773359",
+      "prefix": "env platform is either empty or invalid",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "currencyservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773463",
+      "prefix": "failed to get product recommendations",
+      "routes": [
+       {
+        "method_hops": 2,
+        "target": "productcatalogservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773570",
+      "prefix": "failed to get product recommendations",
+      "routes": [
+       {
+        "method_hops": 2,
+        "target": "productcatalogservice"
+       }
+      ]
+     }
+    ],
+    "targets": [
+     "checkoutservice",
+     "currencyservice",
+     "productcatalogservice",
+     "shippingservice"
+    ]
+   },
+   "paymentservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "productcatalogservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "recommendationservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "shippingservice": {
+    "anchors": [],
+    "targets": []
+   }
+  },
+  "saved_direct": {
+   "adservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "cartservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "checkoutservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "currencyservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "emailservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "frontend": {
+    "anchors": [],
+    "targets": []
+   },
+   "paymentservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "productcatalogservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "recommendationservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "shippingservice": {
+    "anchors": [],
+    "targets": []
+   }
+  },
+  "saved_local": {
+   "adservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "cartservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "checkoutservice": {
+    "anchors": [
+     {
+      "call_id": "30064773457",
+      "prefix": "failed to send order confirmation to",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "emailservice"
+       },
+       {
+        "method_hops": 1,
+        "target": "shippingservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773460",
+      "prefix": "order confirmation email sent to",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "emailservice"
+       },
+       {
+        "method_hops": 1,
+        "target": "shippingservice"
+       }
+      ]
+     }
+    ],
+    "targets": []
+   },
+   "currencyservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "emailservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "frontend": {
+    "anchors": [
+     {
+      "call_id": "30064773359",
+      "prefix": "env platform is either empty or invalid",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 1,
+        "target": "productcatalogservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773367",
+      "prefix": "detected google metadata server",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 1,
+        "target": "productcatalogservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773463",
+      "prefix": "failed to get product recommendations",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 1,
+        "target": "productcatalogservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773471",
+      "prefix": "failed to obtain product s packaging info",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 1,
+        "target": "productcatalogservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773570",
+      "prefix": "failed to get product recommendations",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "currencyservice"
+       }
+      ]
+     },
+     {
+      "call_id": "30064773632",
+      "prefix": "view user cart",
+      "routes": [
+       {
+        "method_hops": 1,
+        "target": "currencyservice"
+       },
+       {
+        "method_hops": 1,
+        "target": "productcatalogservice"
+       },
+       {
+        "method_hops": 1,
+        "target": "shippingservice"
+       }
+      ]
+     }
+    ],
+    "targets": []
+   },
+   "paymentservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "productcatalogservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "recommendationservice": {
+    "anchors": [],
+    "targets": []
+   },
+   "shippingservice": {
+    "anchors": [],
+    "targets": []
+   }
+  }
+ }
+}
