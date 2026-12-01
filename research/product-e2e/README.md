@@ -15,3 +15,16 @@ python3 -m pytest -q tests/test_fsm_interprocedural.py
 ```
 
 [Workload commit](https://github.com/GoogleCloudPlatform/microservices-demo/tree/ce03d344011cb264b1916059f186865930b6f5ec) · [Incident data](https://huggingface.co/datasets/phamquiluan/RCAEval/tree/8b6c06a7a15bcecdbf70b611a13b789c5925dc17) · [Joern release](https://github.com/joernio/joern/releases/tag/v4.0.478)
+
+## Observed results
+
+The all-deployment [source build](https://github.com/moleus/cpg_rca/actions/runs/46637117629) produced CPGs for 11 deployments. The upstream builder emitted FLOW/FSM for ten of them, with 256 entrypoints and 282 templates. The deployment manifest also references redis-cart, whose application source is absent here. Cartservice yielded 2,500 CPG nodes but zero entrypoints. Loadgenerator yielded two entrypoints and zero templates. The rank step initially lacked Graphviz. After installing it, the [completed paired run](https://github.com/moleus/cpg_rca/actions/runs/46638278668) reused the same graph artifacts.
+
+| Strict measure on RE3-OB | Logs | Logs + generated graphs | Gained / lost |
+|---|---:|---:|---:|
+| Top 1 | 18/30 | 25/30 | 7 / 0 |
+| Top 3 | 27/30 | 30/30 | 3 / 0 |
+
+All seven Top-1 gains come from three service/fault combinations. All three Top-3 gains come from emailservice F4. The per-case sign test gives two-sided p=0.015625 for Top-1. Flipping all repetitions from the same service/fault combination together gives p=0.25 for Top-1 and p=1 for Top-3. Transfer to a new application remains unmeasured.
+
+RetryService reproduced 86/86 upstream decisions on a newly generated graph. It accepted 40/40 valid train, 40/40 valid test and 1/6 invalid traces. Twelve upstream regression tests passed.
