@@ -1,0 +1,41 @@
+name: Replay four historical Go defects and retain native logs
+on:
+  push:
+    branches: [research/postcall-go-bug-corpus]
+    paths: ['experiments/bug-corpus/**','.github/workflows/postcall-bug-corpus.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  corpus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: zap, repo: uber-go/zap, ref: 663c5906964479601729b7b0795c6469f3b99d42, go: '1.23.12'}
+          - {name: zerolog, repo: rs/zerolog, ref: 13073f1efa1d502bafc780de02dc480fb0831751, go: '1.24.9'}
+          - {name: cast, repo: spf13/cast, ref: 487df0093482b2ca1c00cb3b92e30899c37038a1, go: '1.23.12'}
+          - {name: hugo, repo: gohugoio/hugo, ref: ef7d14a2418e62e6a2fdde41c636f7c1b9300a02, go: '1.17.13'}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: ${{ matrix.repo }}
+          ref: ${{ matrix.ref }}
+          path: upstream
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+          cache: false
+      - run: python3 experiments/bug-corpus/run.py ${{ matrix.name }} upstream evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: bug-corpus-${{ matrix.name }}
+          path: evidence
