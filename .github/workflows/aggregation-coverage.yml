@@ -1,0 +1,58 @@
+name: Aggregation-count regression JVM coverage
+on:
+  push:
+    branches: [research/aggregation-count-spectrum]
+    paths: ['experiments/aggregation-coverage/coverage_replay.py', '.github/workflows/aggregation-coverage.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  spectrum:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: opensearch-project/OpenSearch
+          ref: aaa555453f4713d652b52436874e11ba258d8f03
+          path: release
+          persist-credentials: false
+      - name: Replay on instrumented OpenSearch 2.14.0
+        env:
+          JACOCO: 0.8.12
+          IMAGE: opensearchproject/opensearch:2.14.0
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          mkdir coverage-result
+          chmod a+w coverage-result
+          artifact=https://repo.maven.apache.org/maven2/org/jacoco
+          curl -fsSL --retry 4 "$artifact/org.jacoco.agent/$JACOCO/org.jacoco.agent-$JACOCO-runtime.jar" -o coverage-result/jacocoagent.jar
+          curl -fsSL --retry 4 "$artifact/org.jacoco.cli/$JACOCO/org.jacoco.cli-$JACOCO-nodeps.jar" -o coverage-result/jacococli.jar
+          docker pull "$IMAGE"
+          docker image inspect "$IMAGE" > coverage-result/image.json
+          docker run -d --name rca-os -p 127.0.0.1::9200 -e discovery.type=single-node +            -e DISABLE_SECURITY_PLUGIN=true -e DISABLE_INSTALL_DEMO_CONFIG=true +            -e 'OPENSEARCH_JAVA_OPTS=-Xms768m -Xmx768m -javaagent:/coverage/jacocoagent.jar=output=tcpserver,address=127.0.0.1,port=6300,includes=org.opensearch.*,dumponexit=false' +            -v "$PWD/coverage-result:/coverage" "$IMAGE"
+          export PORT=$(docker port rca-os 9200/tcp | cut -d: -f2)
+          curl --retry 60 --retry-delay 2 --retry-all-errors --max-time 5 -fsS "http://127.0.0.1:$PORT/_cluster/health?wait_for_status=yellow&timeout=2s"
+          docker cp rca-os:/usr/share/opensearch/lib/opensearch-2.14.0.jar coverage-result/opensearch-2.14.0.jar
+          python3 experiments/aggregation-coverage/coverage_replay.py coverage-result release
+      - name: Preserve server logs
+        if: always()
+        run: |
+          if docker inspect rca-os >/dev/null 2>&1; then
+            docker logs rca-os > coverage-result/server.log 2>&1
+            docker stop rca-os
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: aggregation-count-jvm-coverage
+          path: |
+            result.json
+            query-window.log
+            coverage-result/*.exec
+            coverage-result/spectrum.json
+            coverage-result/server.log
+            coverage-result/image.json
