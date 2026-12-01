@@ -1,0 +1,48 @@
+name: Aggregation count evidence
+on:
+  push:
+    branches: [research/aggregation-count-evidence]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime:
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['2.13.0','2.14.0','2.15.0']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - env:
+          VERSION: ${{ matrix.version }}
+        run: |
+          docker run -d --name rca-os -p 127.0.0.1::9200 -e discovery.type=single-node -e DISABLE_SECURITY_PLUGIN=true -e DISABLE_INSTALL_DEMO_CONFIG=true -e 'OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m' "opensearchproject/opensearch:$VERSION"
+          export PORT=$(docker port rca-os 9200/tcp | cut -d: -f2)
+          curl --retry 60 --retry-delay 2 --retry-all-errors --max-time 5 -fsS "http://127.0.0.1:$PORT/_cluster/health?wait_for_status=yellow&timeout=2s"
+          python experiments/aggregation-count/probe.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: count-${{ matrix.version }}
+          path: |
+            result.json
+            query-window.log
+  file-ranking:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: opensearch-project/OpenSearch
+          ref: ecf3c3d8b137a82af199698df00c6013ba4349cd
+          path: original
+          persist-credentials: false
+      - run: |
+          ruby experiments/source-ranking/rank.rb experiments/aggregation-count/cases.json original aggregation-count source > ranks.json
+          python -c "import json; d=json.load(open('ranks.json')); print('RANK '+json.dumps({'files':d['files'],'ranks':{k:v['target_ranks'] for k,v in d['methods'].items()}}))"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: count-source-ranks
+          path: ranks.json
