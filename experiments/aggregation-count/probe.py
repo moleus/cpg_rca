@@ -49,6 +49,11 @@ def main():
     Path('result.json').write_text(json.dumps(result,indent=2))
     print('COUNT ' + json.dumps({k:v if k!='tests' else [(t['mode'],t['sibling'],t['observed'],t['correct']) for t in v]
                                 for k,v in result.items()}))
+    failures = [(t['mode'], t['sibling']) for t in rows if not t['correct']]
+    expected_failures = [('breadth_first', True)] if version == '2.14.0' else []
+    if failures != expected_failures:
+        raise AssertionError(f'Unexpected behavioral change on {version}: {failures}')
+
 
 
 if __name__ == '__main__':

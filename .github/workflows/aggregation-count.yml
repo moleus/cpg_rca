@@ -23,6 +23,7 @@ jobs:
           curl --retry 60 --retry-delay 2 --retry-all-errors --max-time 5 -fsS "http://127.0.0.1:$PORT/_cluster/health?wait_for_status=yellow&timeout=2s"
           python experiments/aggregation-count/probe.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
         with:
           name: count-${{ matrix.version }}
           path: |
