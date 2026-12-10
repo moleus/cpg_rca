@@ -230,8 +230,8 @@ def summarize(results):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
-    parser.add_argument("--warmup-cycles", type=int, default=100)
-    parser.add_argument("--measured-cycles", type=int, default=300)
+    parser.add_argument("--warmup-cycles", type=int, default=1500)
+    parser.add_argument("--measured-cycles", type=int, default=3000)
     args = parser.parse_args()
     if args.warmup_cycles < 1 or args.measured_cycles < 1:
         parser.error("Cycle counts must be positive")

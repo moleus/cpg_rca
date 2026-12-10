@@ -53,7 +53,9 @@ The overhead job uses one compiled **suspect** `server.jar` for all modes. Using
 | 2 | Method-entry | Call sites | No agent |
 | 3 | Call sites | No agent | Method-entry |
 
-All nine JVMs run in sequence on one Actions runner. Each gets the same image, 768 MiB initial and maximum heap, new index, 100 warmup cycles, and 300 measured cycles. A cycle contains all four queries. One HTTP client uses a persistent connection. Request caching is disabled. Every reply must preserve the suspect fixture result.
+All nine JVMs run in sequence on one Actions runner. Each gets the same image, 768 MiB initial and maximum heap, new index, 1,500 warmup cycles, and 3,000 measured cycles. A cycle contains all four queries. One HTTP client uses a persistent connection. Request caching is disabled. Every reply must preserve the suspect fixture result.
+
+The first run used 100 warmup cycles and 300 measured cycles. Its timed windows lasted only 1.7–1.8 seconds. CPU differences changed sign between repeats. The longer run addresses this observed measurement limit. The pilot data are retained. The ranking formulas and replay protocol are unchanged.
 
 The job records every client latency, p50, p95, throughput, server CPU time, RSS, peak RSS, startup time, and snapshot time and size. Linux `/proc` provides CPU time for the OpenSearch JVM, excluding the separate Performance Analyzer JVM and snapshot client. CPU still includes server background work. The snapshot and reset run outside the query timer. Every mode has a pause of at least two seconds after warmup.
 
