@@ -14,8 +14,10 @@ def main():
     for module in list_experiments():
         if module.META["id"] in wanted or "all" in wanted:
             for dataset in module.META["datasets"]:
-                pairs.append({"exp": module.META["id"], "dataset": dataset})
-                datasets.add(dataset)
+                extra = [name for name in module.META.get("extra", []) if name != dataset]
+                pairs.append({"exp": module.META["id"], "dataset": dataset, "extra": " ".join(extra),
+                              "artifacts": bool(module.META.get("artifacts"))})
+                datasets.update([dataset, *extra])
     print("pairs=" + json.dumps(pairs))
     print("datasets=" + json.dumps(sorted(datasets)))
 

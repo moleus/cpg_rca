@@ -80,6 +80,28 @@ class Context:
     has_traces: bool
     seed: int = 20261211
     notes: dict = field(default_factory=dict)
+    artifacts: Path | None = None  # static artifacts of builder.py, when META["artifacts"] is true
+
+
+def open_dataset(ctx: "Context", dataset: str | None = None):
+    """Return (index, views) of a dataset in the same store root. views() yields fault-window CaseViews."""
+    root = ctx.store.parent / (dataset or ctx.dataset)
+    index = json.loads((root / "index.json").read_text())
+
+    def views(shift: float = 0.0):
+        for cid in index["cases"]:
+            yield CaseView(root / cid, cid, index["dataset"], index["system"], index["candidates"], shift,
+                           index["has_logs"], index["has_traces"])
+    return index, views
+
+
+def load_truth(ctx: "Context", dataset: str | None = None) -> dict:
+    """Labels {cid: {service, fault, case, repetition}}. For custom() only: training folds and scoring.
+
+    A custom experiment that reads labels must state its split (for example leave-one-system-out)
+    in the result and must never fit on a case that it scores.
+    """
+    return json.loads((ctx.store.parent / (dataset or ctx.dataset) / "truth.json").read_text())
 
 
 def outcome(scores: dict, candidates: list[str], truth: str) -> dict:
@@ -181,12 +203,12 @@ def list_experiments() -> list:
 
 
 def run(prefix: str, dataset: str, store: Path, output: Path, limit: int | None = None,
-        control: bool = True) -> dict:
+        control: bool = True, artifacts: Path | None = None) -> dict:
     module = load_experiment(prefix)
     root = store / dataset
     index = json.loads((root / "index.json").read_text())
     ctx = Context(dataset=dataset, system=index["system"], store=root, candidates=index["candidates"],
-                  has_logs=index["has_logs"], has_traces=index["has_traces"])
+                  has_logs=index["has_logs"], has_traces=index["has_traces"], artifacts=artifacts)
     started = time.time()
     result = {"experiment": module.META, "dataset": dataset, "revision": index["revision"],
               "candidates": len(index["candidates"])}
@@ -252,8 +274,9 @@ def main(argv=None):
     parser.add_argument("--store", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--artifacts", type=Path)
     args = parser.parse_args(argv)
-    result = run(args.exp, args.dataset, args.store, args.out, args.limit)
+    result = run(args.exp, args.dataset, args.store, args.out, args.limit, artifacts=args.artifacts)
     for name, entry in result.get("summary", {}).items():
         print(f"{name:34s} top1={entry['top1']:.3f} top3={entry['top3']:.3f} mrr={entry['mrr']:.3f} err={entry['errors']}")
     if result.get("errors"):
