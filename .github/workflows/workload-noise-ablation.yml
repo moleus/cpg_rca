@@ -2,9 +2,21 @@ name: Workload noise ablation
 on:
   push:
     branches: [research/workload-noise-ablation]
+    paths:
+      - '.github/workflows/workload-noise-ablation.yml'
+      - 'research/workload_noise_ablation.py'
+      - 'research/graph_controls.py'
+      - 'research/edge_transition_ablation.py'
+      - 'research/fsm_transfer/replay.py'
+      - 'eval/rca_rank.py'
+      - 'tests/test_graph_controls.py'
+      - 'tests/test_workload_noise_controls.py'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: workload-noise-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   replay:
     runs-on: ubuntu-24.04
@@ -21,6 +33,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pyarrow==21.0.0
+      - run: python -m unittest discover -s tests -p 'test_graph_controls.py' -v
+      - run: python -m unittest discover -s tests -p 'test_workload_noise_controls.py' -v
       - run: python -m research.workload_noise_ablation --self-test
       - run: |
           curl -fsSL --retry 4 https://raw.githubusercontent.com/moleus/cpg_rca/cee96f1f3a6cb989fa188e04f67d7c2a1dff14be/experiments/saved-flow/online-boutique.tar.gz -o saved.tar.gz
