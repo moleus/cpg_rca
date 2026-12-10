@@ -1,0 +1,126 @@
+name: Aggregation call sites and probe overhead
+on:
+  push:
+    branches: [research/aggregation-count-spectrum]
+    paths:
+      - 'experiments/aggregation-coverage/CallSiteAgent.java'
+      - 'experiments/aggregation-coverage/MethodEntryAgent.java'
+      - 'experiments/aggregation-coverage/coverage_replay.py'
+      - 'experiments/aggregation-coverage/method_entry_replay.py'
+      - 'experiments/aggregation-count/probe.py'
+      - 'experiments/aggregation-coverage/call_site_*.py'
+      - 'experiments/aggregation-coverage/prepare_call_sites.sh'
+      - 'experiments/aggregation-coverage/verify_call_site_agent.py'
+      - 'experiments/aggregation-coverage/fixtures/**'
+      - 'tests/test_aggregation_call_sites.py'
+      - 'tests/test_aggregation_overhead.py'
+      - '.github/workflows/aggregation-call-sites.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aggregation-call-sites-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  IMAGE: opensearchproject/opensearch@sha256:466a49f379bb8889af29d615475e69b7b990898c6987d28470cd7105df9046ff
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check ranking and measurement rules
+        run: python3 -m unittest discover -s tests -p 'test_aggregation_*.py' -v
+      - name: Verify transformed bytecode and counter behavior
+        run: python3 experiments/aggregation-coverage/verify_call_site_agent.py --java "${JAVA_HOME_17_X64}/bin/java"
+  replay:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [suspect, fixed]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: opensearch-project/OpenSearch
+          ref: aaa555453f4713d652b52436874e11ba258d8f03
+          path: release
+          persist-credentials: false
+      - name: Build from the same image and source revision
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: bash experiments/aggregation-coverage/prepare_call_sites.sh callsite-result release "$VARIANT"
+      - name: Replay all four query shapes
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          docker run -d --name rca-os -p 127.0.0.1::9200 \
+            -e discovery.type=single-node -e DISABLE_SECURITY_PLUGIN=true -e DISABLE_INSTALL_DEMO_CONFIG=true \
+            -e 'OPENSEARCH_JAVA_OPTS=-Xms768m -Xmx768m --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -Djava.security.policy=/measure/agent.policy -javaagent:/measure/callsite-agent.jar' \
+            -v "$PWD/callsite-result:/measure:ro" \
+            -v "$PWD/callsite-result/server.jar:/usr/share/opensearch/lib/opensearch-2.14.0.jar:ro" "$IMAGE"
+          export PORT=$(docker port rca-os 9200/tcp | cut -d: -f2)
+          curl --retry 60 --retry-delay 2 --retry-all-errors --max-time 5 -fsS "http://127.0.0.1:$PORT/_cluster/health?wait_for_status=yellow&timeout=2s"
+          python3 experiments/aggregation-coverage/call_site_replay.py callsite-result "$VARIANT" --source release
+      - name: Preserve server logs
+        if: always()
+        run: |
+          if docker inspect rca-os >/dev/null 2>&1; then
+            docker logs rca-os > callsite-result/server.log 2>&1
+            tail -n 40 callsite-result/server.log
+            docker rm -f rca-os
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: aggregation-call-sites-${{ matrix.variant }}
+          path: |
+            result.json
+            query-window.log
+            callsite-result/callsite-results.json
+            callsite-result/*.snapshot.tsv
+            callsite-result/server.log
+            callsite-result/image.json
+            callsite-result/production.patch
+            callsite-result/source-revision.txt
+          retention-days: 30
+  overhead:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: opensearch-project/OpenSearch
+          ref: aaa555453f4713d652b52436874e11ba258d8f03
+          path: release
+          persist-credentials: false
+      - name: Build one suspect server JAR for every probe mode
+        run: bash experiments/aggregation-coverage/prepare_call_sites.sh overhead-result release suspect
+      - name: Measure nine fresh JVMs on this runner
+        run: python3 experiments/aggregation-coverage/call_site_overhead.py overhead-result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: aggregation-probe-overhead
+          path: |
+            overhead-result/overhead-results.json
+            overhead-result/r*/measurement.json
+            overhead-result/r*/result.json
+            overhead-result/r*/timed.snapshot.tsv
+            overhead-result/r*/server.log
+            overhead-result/image.json
+            overhead-result/production.patch
+            overhead-result/source-revision.txt
+          retention-days: 30

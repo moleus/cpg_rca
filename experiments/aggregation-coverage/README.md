@@ -35,3 +35,7 @@ On Linux with Docker, Java 17 and Python 3.11 or newer, check out the experiment
 
 - [JaCoCo workflow](../../.github/workflows/aggregation-coverage.yml)
 - [Method-entry workflow](../../.github/workflows/aggregation-method-entry.yml)
+
+## Call sites and overhead
+
+The [call-site experiment](CALL_SITES.md) adds invocation counters across the same aggregation package. It separates detection of the patched call path from blind ranking on suspect counts. A separate job compares no-agent, original method-entry, and call-site modes on the same suspect server JAR.
