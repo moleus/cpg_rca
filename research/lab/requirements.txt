@@ -1,0 +1,9 @@
+pandas==2.2.3
+numpy==2.3.5
+pyarrow==21.0.0
+networkx==3.6.1
+drain3==0.9.11
+jsonpickle==1.5.1
+cachetools==4.2.1
+scipy>=1.14,<2
+scikit-learn>=1.5,<2

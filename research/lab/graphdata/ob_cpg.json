@@ -1,0 +1,9 @@
+{
+ "system": "ob",
+ "source": "Typed client calls in saved Joern FLOW artifacts of Online Boutique (experiments/rca-rank/ob-rpc-projection.json on branch research/workload-noise-ablation). No telemetry was used.",
+ "known_gaps": ["recommendationservice -> productcatalogservice (Python client outside the selected FLOW)", "cartservice -> redis (datastore, not an RPC contract)"],
+ "edges": {
+  "frontend": ["adservice", "cartservice", "checkoutservice", "currencyservice", "productcatalogservice", "recommendationservice", "shippingservice"],
+  "checkoutservice": ["cartservice", "currencyservice", "emailservice", "paymentservice", "productcatalogservice", "shippingservice"]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "system": "ob",
+ "source": "Architecture table in the Online Boutique README (GoogleCloudPlatform/microservices-demo). Reference only: written by people, not derived by this project.",
+ "edges": {
+  "frontend": ["adservice", "cartservice", "checkoutservice", "currencyservice", "productcatalogservice", "recommendationservice", "shippingservice"],
+  "checkoutservice": ["cartservice", "currencyservice", "emailservice", "paymentservice", "productcatalogservice", "shippingservice"],
+  "recommendationservice": ["productcatalogservice"],
+  "cartservice": ["redis"]
+ }
+}
