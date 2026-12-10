@@ -1,0 +1,34 @@
+name: Edge and transition ablation
+on:
+  push:
+    branches: [research/edge-transition-ablation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [RE3-OB, RE2-OB]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install pyarrow==21.0.0
+      - run: python -m research.edge_transition_ablation --self-test
+      - run: |
+          curl -fsSL --retry 4 https://raw.githubusercontent.com/moleus/cpg_rca/cee96f1f3a6cb989fa188e04f67d7c2a1dff14be/experiments/saved-flow/online-boutique.tar.gz -o saved.tar.gz
+          echo 'd30adb3688068e61b0ca48eca8d672d58a3d97ccfa7812c711f72d6da412d3d2  saved.tar.gz' | sha256sum --check
+          tar -xzf saved.tar.gz
+      - run: python -m research.edge_transition_ablation --artifacts ob-artifacts-master --cache /tmp/edge-data --dataset ${{ matrix.dataset }} --output result.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: edge-${{ matrix.dataset }}
+          path: result.json
