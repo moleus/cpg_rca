@@ -241,7 +241,14 @@ class LogFlowExtractor:
         max_context_states: int = 50_000,
         max_output_states: int = 50_000,
         max_output_transitions: int = 100_000,
+        resolve_root_returns: bool = False,
     ) -> None:
+        # resolve_root_returns=True (opt-in): when a callee returns into the
+        # entrypoint method and that method then returns, the request ends
+        # (RETURN_SEGMENT). By default such a return is looked up as a call site
+        # of the entrypoint, which does not exist, so the state is INCOMPLETE and
+        # "a log in a callee, then the end of the request" is never accepted.
+        self.resolve_root_returns = resolve_root_returns
         self.templates_by_call: Dict[str, LogTemplateWithMethod] = {}
         for template in templates:
             call_id = str(template.call_node_id)
@@ -626,7 +633,8 @@ class _Explorer:
                             f"after:{method_name}:{call_node_id}:{target_id}",
                             target_id,
                             depth + 1,
-                            is_root=False,
+                            is_root=(self._x.resolve_root_returns
+                                     and caller_name == self._flow.entrypoint_full_name),
                             source_is_log=False,
                         )
                         for sub in continuation.values():

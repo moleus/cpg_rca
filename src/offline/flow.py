@@ -228,7 +228,14 @@ class EntrypointFlow:
         max_depth: int = -1,
         max_loop_unroll: int = 1,
         max_paths: int = 256,
+        prune_unreachable: bool = True,
     ) -> None:
+        # prune_unreachable=False (opt-in) keeps units that the CFG cannot reach
+        # from the method start. In Joern 4.0.478 Python CFGs an `except`
+        # handler is entered only from the end of the try body; when that end is
+        # a `return`, the handler is unreachable and would be removed. Use it
+        # together with src/offline/exception_flow.py, which adds the edges.
+        self._prune = prune_unreachable
         self._G = graph
         self._max_depth = max_depth
         self._max_loop_unroll = max_loop_unroll
@@ -682,7 +689,8 @@ class EntrypointFlow:
                 queue.extend(raw_cfg.successors(current))
 
         self._merge_returns(graph)
-        self._prune_unreachable(graph)
+        if self._prune:
+            self._prune_unreachable(graph)
 
         return graph
 

@@ -1,9 +1,12 @@
-"""Known defects of the CPG -> template/FSM pipeline on Python (found by the e21 lab).
+"""Python defects of the CPG -> template/FSM pipeline (found by the e21 lab) and their opt-in fixes.
 
-Each test states the expected behaviour and is marked expectedFailure, so it
-documents the defect without breaking CI. Remove the marker when fixed.
-Shapes are copied from a Joern 4.0.478 PYTHONSRC export of
-research/lab/mutation/subjects/shopflow.py (lines 87 and 64-72).
+Each test asserts the DEFAULT behaviour (the defect, documented) and the
+behaviour with the opt-in fix:
+- build_templates_from_cpg(python_block_args=True)   ".format(...)" log templates;
+- src/offline/exception_flow.with_exception_paths    `raise` is an exceptional exit and
+  every call in a try body can reach the handlers (also across methods).
+Shapes follow a Joern 4.0.478 PYTHONSRC export of
+research/lab/mutation/subjects/shopflow.py.
 """
 
 import sys
@@ -14,6 +17,7 @@ import networkx as nx
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from src.offline.exception_flow import base_call_id, exception_templates, with_exception_paths  # noqa: E402
 from src.offline.finite_state_machine import LogFlowExtractor  # noqa: E402
 from src.offline.flow import (  # noqa: E402
     EntrypointFlowResult, SemanticFlowGraph, SemanticUnit, SemanticUnitKind,
@@ -57,42 +61,164 @@ def format_log_cpg():
     return g
 
 
+class RootReturnAfterCalleeLog(unittest.TestCase):
+    def graphs(self):
+        root = method("root", [unit("u", code="f()", callee="f", internal=True),
+                               unit("ret", kind=SemanticUnitKind.RETURN)], [("start@root", "u"), ("u", "ret")])
+        f = method("f", [unit("X", log=True), unit("fret", kind=SemanticUnitKind.RETURN)],
+                   [("start@f", "X"), ("X", "fret")])
+        return {"root": root, "f": f}
+
+    def test_default_mode_never_ends_after_a_callee_log(self):
+        self.assertFalse(accepts(machine(self.graphs(), "root", "X", fixed=False), "X"))
+
+    def test_resolve_root_returns_ends_the_request(self):
+        self.assertTrue(accepts(machine(self.graphs(), "root", "X", fixed=True), "X"))
+
+
 class FormatArgumentTemplate(unittest.TestCase):
-    @unittest.expectedFailure
-    def test_format_argument_gives_its_own_template(self):
+    def test_default_mode_takes_the_template_of_another_log_call(self):
         # Defect: src/offline/log.py:_arg_nodes skips BLOCK children, so the
-        # literal "cart total {}" is never reached. The template then comes from
-        # reaching definitions of the receiver: 'coupon applied <*>' on shopflow.
+        # literal "cart total {}" is never reached.
         templates = {t.call_node_id: t.raw_template for t in build_templates_from_cpg(format_log_cpg())}
+        self.assertEqual(templates.get("20"), "coupon applied <*>")
+
+    def test_fixed_mode_gives_the_format_string_template(self):
+        templates = {t.call_node_id: t.raw_template
+                     for t in build_templates_from_cpg(format_log_cpg(), python_block_args=True)}
         self.assertEqual(templates.get("20"), "cart total <*>")
+        self.assertEqual(templates.get("10"), "coupon applied <*>")
 
 
-def unit(node, kind=SemanticUnitKind.CALL, code="", callee=None, log=False):
+# ── exception paths ────────────────────────────────────────────────────────
+
+
+def try_cpg(method_id, try_id, body, handler, outside=()):
+    """AST: METHOD -> TRY -> BLOCK(body units) and TRY -> CATCH -> BLOCK(handler units)."""
+    g = nx.MultiDiGraph()
+    g.add_node(method_id, label=q("METHOD"))
+    g.add_node(try_id, label=q("CONTROL_STRUCTURE"), CONTROL_STRUCTURE_TYPE=q("TRY"))
+    g.add_node(try_id + "b", label=q("BLOCK"), ORDER=q("1"))
+    g.add_node(try_id + "c", label=q("CONTROL_STRUCTURE"), CONTROL_STRUCTURE_TYPE=q("CATCH"))
+    g.add_node(try_id + "cb", label=q("BLOCK"))
+    for a, b in [(method_id, try_id), (try_id, try_id + "b"), (try_id, try_id + "c"), (try_id + "c", try_id + "cb")]:
+        g.add_edge(a, b, label=q("AST"))
+    for unit_id in body:
+        g.add_node(unit_id, label=q("CALL"))
+        g.add_edge(try_id + "b", unit_id, label=q("AST"))
+    for unit_id in handler:
+        g.add_node(unit_id, label=q("CALL"))
+        g.add_edge(try_id + "cb", unit_id, label=q("AST"))
+    for unit_id in outside:
+        g.add_node(unit_id, label=q("CALL"))
+        g.add_edge(method_id, unit_id, label=q("AST"))
+    return g
+
+
+def unit(node, kind=SemanticUnitKind.CALL, code="", callee=None, log=False, internal=False):
     return SemanticUnit(node_id=node, kind=kind, code=code or node, line="1",
                         call_node_ids=[node] if log else [],
-                        callee_full_names=[callee] if callee else [], internal_callee_full_names=[])
+                        callee_full_names=[callee] if callee else [],
+                        internal_callee_full_names=[callee] if internal else [])
 
 
-class RaiseFallsThrough(unittest.TestCase):
-    @unittest.expectedFailure
-    def test_log_after_raise_is_unreachable(self):
-        # Joern 4.0.478 PYTHONSRC gives `raise X` a CFG edge to the next
-        # statement (shopflow line 71 -> loop head at line 63). FLOW keeps it as an
-        # ordinary CALL, so the FSM accepts logs that can never follow a raise and
-        # has no path to the handler. Expected: `raise` ends the path (an
-        # exceptional exit), so the word [A, B] is rejected.
-        g = SemanticFlowGraph("method:root", "root", "start:root")
-        g.nodes = {"A": unit("A", log=True), "R": unit("R", code="raise ValueError()", callee="<operator>.raise"),
-                   "B": unit("B", log=True), "ret": unit("ret", kind=SemanticUnitKind.RETURN)}
-        g.return_node_ids = {"ret"}
-        for edge in [("start:root", "A"), ("A", "R"), ("R", "B"), ("B", "ret")]:
-            g.add_edge(*edge)
-        flow = EntrypointFlowResult("method:root", "root", "root", semantic_graphs={"root": g})
-        fsm = LogFlowExtractor([LogTemplateWithMethod(c, "m", "method:m", c, [c], 1) for c in "AB"]).extract(flow)
-        states = set(fsm.start_states)
-        for symbol in "AB":
-            states = {t.target for t in fsm.transitions if t.source in states and t.log_call_node_id == symbol}
-        self.assertFalse(states & fsm.terminals)
+def method(name, units, edges):
+    g = SemanticFlowGraph(f"method:{name}", name, f"start@{name}")
+    g.nodes = {u.node_id: u for u in units}
+    g.return_node_ids = {u.node_id for u in units if u.kind == SemanticUnitKind.RETURN}
+    for edge in edges:
+        g.add_edge(*edge)
+    return g
+
+
+def machine(graphs, root, logs, cpg=None, fixed=None):
+    """fixed (default: cpg given) = the opt-in fixes: exception paths and resolve_root_returns."""
+    fixed = cpg is not None if fixed is None else fixed
+    flow = EntrypointFlowResult("method:root", "root", root, semantic_graphs=graphs)
+    templates = [LogTemplateWithMethod(c, "m", "method:m", c, [c], 1) for c in logs]
+    if cpg is not None:
+        flow = with_exception_paths(flow, cpg)
+        templates = exception_templates(templates)
+    return LogFlowExtractor(templates, resolve_root_returns=fixed).extract(flow)
+
+
+def accepts(fsm, word):
+    states = set(fsm.start_states)
+    for symbol in word:
+        states = {t.target for t in fsm.transitions
+                  if t.source in states and base_call_id(t.log_call_node_id) == symbol}
+    return bool(states & fsm.terminals)
+
+
+RAISE = dict(kind=SemanticUnitKind.CALL, code="raise ValueError()", callee="<operator>.raise")
+
+
+def one_method():
+    # A ; try: R=raise ; B ; except: H ; C   -- edges as Joern exports them
+    units = [unit("A", log=True), unit("R", **RAISE), unit("B", log=True), unit("H", log=True),
+             unit("C", log=True), unit("ret", kind=SemanticUnitKind.RETURN)]
+    edges = [("start@root", "A"), ("A", "R"), ("R", "B"), ("B", "H"), ("B", "C"), ("H", "C"), ("C", "ret")]
+    return {"root": method("root", units, edges)}, try_cpg("m", "t", ["R", "B"], ["H"], ["A", "C", "ret"])
+
+
+class RaiseIsAnExceptionalExit(unittest.TestCase):
+    def test_default_mode_falls_through_after_raise(self):
+        graphs, _ = one_method()
+        fsm = machine(graphs, "root", "ABHC")
+        self.assertTrue(accepts(fsm, "ABC"))   # defect: B runs after the raise
+        self.assertFalse(accepts(fsm, "AHC"))  # defect: the raise cannot reach the handler
+
+    def test_fixed_mode_goes_from_raise_to_the_handler(self):
+        graphs, cpg = one_method()
+        fsm = machine(graphs, "root", "ABHC", cpg)
+        self.assertTrue(accepts(fsm, "AHC"))
+        self.assertFalse(accepts(fsm, "ABC"))
+        self.assertFalse(accepts(fsm, "ABHC"))
+
+
+def two_methods():
+    # caller: A ; try: f() ; B ; except: H ; C      f: X ; raise ; Y
+    caller = method("root", [unit("A", log=True), unit("u", code="f()", callee="f", internal=True),
+                             unit("B", log=True), unit("H", log=True), unit("C", log=True),
+                             unit("ret", kind=SemanticUnitKind.RETURN)],
+                    [("start@root", "A"), ("A", "u"), ("u", "B"), ("B", "H"), ("B", "C"), ("H", "C"),
+                     ("C", "ret")])
+    callee = method("f", [unit("X", log=True), unit("R", **RAISE), unit("Y", log=True),
+                          unit("fret", kind=SemanticUnitKind.RETURN)],
+                    [("start@f", "X"), ("X", "R"), ("R", "Y"), ("Y", "fret")])
+    cpg = try_cpg("m", "t", ["u", "B"], ["H"], ["A", "C", "ret"])
+    cpg.add_node("mf", label=q("METHOD"))
+    for node in ("X", "R", "Y", "fret"):
+        cpg.add_node(node, label=q("CALL"))
+        cpg.add_edge("mf", node, label=q("AST"))
+    return {"root": caller, "f": callee}, cpg
+
+
+class ExceptionCrossesMethods(unittest.TestCase):
+    def test_default_mode_returns_normally_from_a_raising_callee(self):
+        graphs, _ = two_methods()
+        fsm = machine(graphs, "root", "ABHCXY")
+        self.assertTrue(accepts(fsm, "AXYBC"))
+        self.assertFalse(accepts(fsm, "AXHC"))
+
+    def test_fixed_mode_continues_in_the_callers_handler(self):
+        graphs, cpg = two_methods()
+        fsm = machine(graphs, "root", "ABHCXY", cpg)
+        self.assertTrue(accepts(fsm, "AXHC"))
+        self.assertFalse(accepts(fsm, "AXYBC"))
+        self.assertFalse(accepts(fsm, "AXBC"))
+
+    def test_fixed_mode_uncaught_raise_ends_the_request(self):
+        # root: A ; f()   (no try)  ->  the request may end right after X
+        root = method("root", [unit("A", log=True), unit("u", code="f()", callee="f", internal=True),
+                               unit("C", log=True), unit("ret", kind=SemanticUnitKind.RETURN)],
+                      [("start@root", "A"), ("A", "u"), ("u", "C"), ("C", "ret")])
+        graphs, cpg = two_methods()
+        graphs["root"] = root
+        fsm = machine(graphs, "root", "ACXY", cpg)
+        self.assertTrue(accepts(fsm, "AX"))
+        self.assertFalse(accepts(fsm, "AXC"))
+        self.assertFalse(accepts(fsm, "AXYC"))
 
 
 if __name__ == "__main__":

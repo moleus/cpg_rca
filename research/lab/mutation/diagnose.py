@@ -212,8 +212,8 @@ def diagnose(program, model, healthy, variant="legacy") -> dict:
             "examples": {f"{k[0]}:{k[1]}": v for k, v in examples.items()}}
 
 
-def render(result: dict) -> str:
-    out = ["### Team FSM vs healthy run: causes", "",
+def render(result: dict, mode: str = "team") -> str:
+    out = [f"### FSM ({mode} mode) vs healthy run: causes", "",
            f"Healthy requests fully accepted: {result['accepted']['trie']}/{result['requests']} with the "
            f"team template matcher, {result['accepted']['oracle']}/{result['requests']} with the true log "
            f"site of each record (oracle). Requests rejected with oracle sites have an FSM structure cause; "
@@ -238,15 +238,16 @@ def main(argv=None) -> int:
     parser.add_argument("--dot", type=Path, required=True)
     parser.add_argument("--healthy", type=Path, required=True, help="healthy.json of an experiment run")
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--mode", choices=("team", "fixed"), default="team")
     args = parser.parse_args(argv)
     from research.lab.mutation.code_model import CodeModel
     from research.lab.mutation.experiment import ROOT, SUBJECTS
     from research.lab.mutation.mutate import Program
     spec = SUBJECTS[args.subject]
     program = Program((ROOT / spec["source"]).read_text(), spec["targets"], spec["module_constants"])
-    model = CodeModel(args.dot, program.stmt_line)
+    model = CodeModel(args.dot, program.stmt_line, mode=args.mode)
     result = diagnose(program, model, json.loads(args.healthy.read_text()))
-    text = render(result)
+    text = render(result, args.mode)
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / "fsm_diagnosis.json").write_text(json.dumps(result, indent=1))

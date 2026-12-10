@@ -91,9 +91,14 @@ def serialize_trie_node(node) -> dict:
         },
     }
 
-def build_log_trie(graph: nx.MultiDiGraph, output_dir: Path, max_ddg_depth: int = 5):
-    """Строит лог-шаблоны и Trie, сохраняет визуализацию (trie.png) и данные (trie.json)."""
-    templates = cpg_parser.build_templates_from_cpg(graph, max_ddg_depth=max_ddg_depth)
+def build_log_trie(graph: nx.MultiDiGraph, output_dir: Path, max_ddg_depth: int = 5,
+                   python_block_args: bool = False):
+    """Строит лог-шаблоны и Trie, сохраняет визуализацию (trie.png) и данные (trie.json).
+
+    python_block_args=True: opt-in fix for Python "...{}".format(x) log arguments
+    (see src/offline/log.py:_arg_nodes)."""
+    templates = cpg_parser.build_templates_from_cpg(
+        graph, max_ddg_depth=max_ddg_depth, python_block_args=python_block_args)
     root = cpg_parser.build_trie(templates)
 
     trie_json_path = output_dir / "trie.json"

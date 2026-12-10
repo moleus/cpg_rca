@@ -166,10 +166,27 @@ def _normalize_code(s: str) -> str:
     return s.strip().strip('"').strip()
 
 
-def _arg_nodes(G: nx.MultiDiGraph, call_nid) -> List:
+def _arg_nodes(G: nx.MultiDiGraph, call_nid, block_args: bool = False) -> List:
+    """Argument nodes of a call, ordered by ARGUMENT_INDEX.
+
+    block_args=True (opt-in): an argument that Joern lowered into a BLOCK, as
+    for Python `log.info("x {}".format(v))` (`tmp = "x {}"; tmp.format(v)`),
+    is replaced by the string literals inside that BLOCK. Without it the
+    BLOCK is skipped and the template comes from reaching definitions of the
+    receiver, which are literals of other log calls.
+    """
     args = []
     for v in _ast_children(G, call_nid):
         lbl = _label(G, v)
+        if block_args and lbl == "BLOCK":
+            idx = G.nodes[v].get("ARGUMENT_INDEX", 999999)
+            try:
+                idx = int(str(idx).strip('"'))
+            except Exception:
+                idx = 999999
+            if idx >= 1:
+                args.extend((idx, n) for n in _block_literals(G, v))
+            continue
         if lbl in {"METHOD", "TYPE_REF", "NAMESPACE_BLOCK", "BLOCK"}:
             continue
 
@@ -182,7 +199,28 @@ def _arg_nodes(G: nx.MultiDiGraph, call_nid) -> List:
         args.append((idx, v))
 
     args.sort(key=lambda x: x[0])
+    if block_args and any(_label(G, v) == "LITERAL" and i >= 1 for i, v in args):
+        # The format string is known: do not start from the receiver, whose
+        # reaching definitions lead to the literals of other log calls.
+        args = [(i, v) for i, v in args if i >= 1]
     return [v for _, v in args]
+
+
+def _block_literals(G: nx.MultiDiGraph, block_nid) -> List:
+    """String literals inside a lowered argument BLOCK, in AST order (breadth first)."""
+    found, queue = [], deque([block_nid])
+    while queue:
+        nid = queue.popleft()
+        children = sorted(
+            _ast_children(G, nid),
+            key=lambda v: int(str(G.nodes[v].get("ORDER", G.nodes[v].get("ARGUMENT_INDEX", 0))).strip('"') or 0),
+        )
+        for v in children:
+            if _label(G, v) == "LITERAL" and _code(G, v)[:1] in ("'", '"', "\\"):
+                found.append(v)
+            else:
+                queue.append(v)
+    return found[:1]
 
 
 def _tokenize(s: str) -> List[str]:
@@ -437,6 +475,7 @@ class LogTemplateWithMethod:
 def build_templates_from_cpg(
     G: nx.MultiDiGraph,
     max_ddg_depth: int = 5,
+    python_block_args: bool = False,
 ) -> List[LogTemplateWithMethod]:
     """Build templates and track which method each log belongs to"""
     templates: List[LogTemplateWithMethod] = []
@@ -454,7 +493,7 @@ def build_templates_from_cpg(
             method_name = "unknown"
             method_node_id = "unknown"
 
-        args = _arg_nodes(G, nid)
+        args = _arg_nodes(G, nid, block_args=python_block_args)
         if not args:
             continue
 

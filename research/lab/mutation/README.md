@@ -125,6 +125,48 @@ retryservice with a fresh DOT, shopflow) and uploads `out/` as artifact
 `runs.jsonl` (all faulty logs), `healthy.json`, `meta.json` (CPG/FSM facts,
 timings).
 
+## Team mode vs fixed mode (round 3)
+
+With the pipeline as it is ("team" mode) the shopflow FSM fully accepts only
+8/70 healthy requests, so "FSM order vs log sites + FLOW region" was not a fair
+test of the FSM. The experiment now builds the code model twice from the same
+DOT; model methods are named `team:<method>` and `fixed:<method>`. All fixes
+are opt-in; the defaults of the team code do not change.
+
+| fix | location | what it does |
+|---|---|---|
+| `.format(...)` log templates | `src/offline/log.py`: `build_templates_from_cpg(python_block_args=True)`, `_arg_nodes(block_args=True)`, `_block_literals`; pass-through `builder.build_log_trie(python_block_args=True)` | An argument that Joern lowered into a BLOCK (`tmp = "x {}"; tmp.format(v)`) is replaced by the string literal inside it, and the receiver is not used as a start node when that literal exists. |
+| handlers that the CFG cannot reach | `src/offline/flow.py`: `EntrypointFlow(prune_unreachable=False)` | Keeps FLOW units that are unreachable from the method start. In Joern's Python CFG a handler is entered only from the end of the try body; if that end is a `return`, the handler was pruned. |
+| `raise` and try/except edges | new `src/offline/exception_flow.py`: `with_exception_paths(flow, graph)`, `exception_templates`, `base_call_id` | Rewrites the FLOW result before `LogFlowExtractor`. Each method that can raise gets an exceptional-exit copy `m#exc` (its log labels are `<id>#exc`). `raise` loses its fall-through edge and goes to the handlers of the innermost try whose body contains it, otherwise out of the method. The Joern edge "end of try body → handler" is removed; every call in a try body can reach the handlers (internal calls through a twin unit that calls `callee#exc`). An uncaught exception continues in the caller's handler; a synthetic `root#request` accepts a normal or an exceptional end of the request. Exception types are not matched. |
+| request end after a callee log | `src/offline/finite_state_machine.py`: `LogFlowExtractor(resolve_root_returns=True)` | Found while testing the fixes: "a log in a callee, then the request ends" was never accepted, because the return into the entrypoint was looked up as a call site of the entrypoint (the state became INCOMPLETE). Not applied to the call-site-context extractor (M2c). |
+
+The adapter (`code_model.py`, `mode="fixed"`) only switches these options on and
+strips `#exc` from FSM labels during replay. The FLOW region (supergraph) uses
+the default FLOW in both modes, so `M2f_flow` differs between the modes only by
+the templates. Tests: `tests/test_team_python_defects.py` asserts the default
+behaviour (the defect) and the fixed behaviour for each fix.
+
+Local check on the Actions DOT: fixed mode accepts 70/70 healthy shopflow
+requests (team 8/70) and maps 442/442 records to exactly one site (team 367).
+Precision: 12 of 130 healthy sequences with one event deleted or two adjacent
+events swapped are accepted (some of them are valid words); RetryService
+accepts 1/6 of the labelled invalid traces in both modes.
+
+New methods (both modes where a model is needed):
+- `M1u_text_unpaired`: no paired healthy run of the same request. The first
+  template or template bigram (with begin/end markers) that never occurs in the
+  healthy runs of the OTHER requests; M1s line-interval region.
+- `M2u_flow_unpaired`: the same anomaly position, CPG log sites, FLOW region.
+  `M5 - M2u` is what the FSM adds as a detector with the same region model.
+- `M5_fsm_reject`: only the automaton, no healthy run. Per faulty request, the
+  first event that no FSM of the bank accepts (or the end, if the request ends
+  in a non-terminal state) gives the last matching site and the diverging sites
+  (the rejected event's sites, or the sites the FSM expected next).
+- Detection table: share of visible mutants where some faulty request is
+  flagged, and false alarms on healthy requests: FSM "flagged" (faulty request
+  rejected while its healthy run is accepted), FSM "rejected" (no healthy run
+  used), and the unpaired text detector (leave the request out).
+
 ## Why the team FSM rejects healthy shopflow requests (diagnose.py)
 
 `diagnose.py` replays every healthy request twice: with the team template

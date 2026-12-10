@@ -21,6 +21,12 @@ Methods
 - M3_fsm_perm    M2 with a label-permuted FSM (negative control for the FSM order).
 - M3b_site_perm  M2f with every log site moved to the code place of another log
                  site (negative control for the code anchoring, like graphs.relabel).
+- M1u_text_unpaired  no paired healthy run: the first template or bigram never seen in
+                 the healthy runs of OTHER requests; M1s line-interval region.
+- M2u_flow_unpaired  same anomaly position, CPG sites, FLOW region (no FSM).
+- M5_fsm_reject  only the automaton: the first event the FSM rejects in the faulty run.
+- Model methods are named '<mode>:<method>', mode 'team' (pipeline as it is) or 'fixed'
+  (opt-in Python fixes, see README).
 - M4_sbfl        Ochiai over per-request line coverage of the faulty run, with
                  "request log differs from the healthy run" as the failing verdict.
                  Needs instrumentation; production logs do not have it (upper bound).
@@ -332,26 +338,168 @@ def m4_sbfl(healthy, faulty, program) -> dict:
             "info": {"failing_requests": total_failed}}
 
 
-METHODS = ("M0_random", "M1_text_bag", "M1s_text_seq", "M2f_flow", "M2_fsm",
-           "M2c_fsm_ctx", "M3_fsm_perm", "M3b_site_perm", "M4_sbfl")
+# ── unpaired methods: no healthy run of the SAME request ───────────────────
+#
+# In production there is no paired healthy replay of a request. M1u/M2u learn
+# what is normal from the healthy runs of OTHER requests (leave the request
+# out); M5 uses only the automaton.
+
+BEGIN, END = "<begin>", "<end>"
+_CORPUS: dict = {}
 
 
-def localize_all(mid, healthy, faulty, program, index, model, perm_seed=7) -> dict:
+def _items(templates: list[str]) -> set:
+    seq = [BEGIN] + templates + [END]
+    return set(templates) | {(a, b) for a, b in zip(seq, seq[1:])}
+
+
+def _corpus(healthy):
+    key = id(healthy)
+    if key not in _CORPUS:
+        own = {rid: _items([mask(message_of(e)) for e in seq]) for rid, seq in sequences(healthy).items()}
+        count = Counter(item for items in own.values() for item in items)
+        _CORPUS.clear()
+        _CORPUS[key] = (own, count)
+    return _CORPUS[key]
+
+
+def unpaired_anomaly(healthy, rid: str, events: list[str]):
+    """First position whose template or bigram never occurs in the healthy runs of other requests.
+
+    Returns None (no anomaly) or i in [0, len(events)]; i == len(events) means an unseen end.
+    """
+    own, count = _corpus(healthy)
+    mine = own.get(rid, set())
+
+    def seen(item):
+        return count.get(item, 0) - (item in mine) > 0
+
+    templates = [mask(message_of(e)) for e in events]
+    previous = BEGIN
+    for i, template in enumerate(templates):
+        if not seen(template) or not seen((previous, template)):
+            return i
+        previous = template
+    if not seen((previous, END)):
+        return len(templates)
+    return None
+
+
+def m1u_text_unpaired(healthy, faulty, index: SourceIndex) -> dict:
+    groups: Counter = Counter()
+    for rid, events in sequences(faulty).items():
+        i = unpaired_anomaly(healthy, rid, events)
+        if i is None:
+            continue
+        last = tuple(index.sites(message_of(events[i - 1]))) if i > 0 else ()
+        targets = tuple(index.sites(message_of(events[i]))) if i < len(events) else ()
+        if last or targets:
+            groups[(last, targets)] += 1
+    scores = rrf([(n, _interval_region(index, last, targets)) for (last, targets), n in groups.items()])
+    return {"lines": scores, "detected": bool(scores), "info": {"anomaly_groups": len(groups)}}
+
+
+def m2u_flow_unpaired(healthy, faulty, model) -> dict:
+    groups: Counter = Counter()
+    for rid, events in sequences(faulty).items():
+        i = unpaired_anomaly(healthy, rid, events)
+        if i is None:
+            continue
+        last = model.candidates(message_of(events[i - 1])) if i > 0 else frozenset()
+        targets = model.candidates(message_of(events[i])) if i < len(events) else frozenset()
+        if last or targets:
+            groups[(tuple(sorted(last)), tuple(sorted(targets)))] += 1
+    scores = rrf([(n, model.region(set(last), set(targets))) for (last, targets), n in groups.items()])
+    return {"lines": scores, "detected": bool(scores), "info": {"anomaly_groups": len(groups)}}
+
+
+@lru_cache(maxsize=200_000)
+def fsm_verdict(model, variant, events: tuple):
+    """Full replay through the best FSM of the bank: (accepted, steps, reject index, fsm)."""
+    cands = cand_seq(model, events)
+    best = None
+    for fsm in model.bank(variant):
+        steps, accepted, reject = fsm.replay(cands, project=False, restart=False)
+        key = (accepted, len(steps), fsm.name)
+        if best is None or key > best[0]:
+            best = (key, accepted, steps, reject, fsm)
+    if best is None:
+        return False, [], 0, None
+    return best[1], best[2], best[3], best[4]
+
+
+def m5_fsm_reject(faulty, model, variant="legacy") -> dict:
+    """Only the automaton: per faulty request, the first event the FSM rejects defines the region."""
+    groups: Counter = Counter()
+    rejected = 0
+    faulty_seqs = sequences(faulty)
+    for rid in sorted(set(faulty_seqs) | set(faulty.get("results", {}))):
+        events = faulty_seqs.get(rid, [])
+        accepted, steps, reject, fsm = fsm_verdict(model, variant, tuple(events))
+        if accepted or fsm is None:
+            continue
+        rejected += 1
+        last, states = (set(steps[-1][1]), steps[-1][2]) if steps else (set(), fsm.starts)
+        expected = fsm.allowed(states)
+        if reject is None:  # the request ended in a non-terminal state: an expected log is missing
+            targets = expected
+        else:
+            targets = set(model.candidates(message_of(events[reject]))) or expected
+        if last or targets:
+            groups[(tuple(sorted(last)), tuple(sorted(targets)))] += 1
+    scores = rrf([(n, model.region(set(last), set(targets))) for (last, targets), n in groups.items()])
+    return {"lines": scores, "detected": bool(scores),
+            "info": {"rejected_requests": rejected, "groups": len(groups)}}
+
+
+def detection(healthy, faulty, model=None, variant="legacy") -> dict:
+    """Per mutant: requests flagged without a paired healthy run (FSM and unpaired text)."""
+    hs, fs = sequences(healthy), sequences(faulty)
+    out = {"text_unpaired_flagged": sum(unpaired_anomaly(healthy, rid, ev) is not None for rid, ev in fs.items())}
+    if model is not None:
+        out["fsm_rejected"] = sum(not fsm_verdict(model, variant, tuple(fs.get(rid, [])))[0]
+                                  for rid in set(hs) | set(fs))
+        out["fsm_flagged"] = sum(
+            1 for rid in set(hs) | set(fs)
+            if strictly_accepted(model, variant, tuple(hs.get(rid, [])))
+            and not strictly_accepted(model, variant, tuple(fs.get(rid, []))))
+    return out
+
+
+def false_alarms(healthy, model=None, variant="legacy") -> dict:
+    seqs = sequences(healthy)
+    out = {"requests": len(seqs),
+           "text_unpaired": sum(unpaired_anomaly(healthy, rid, ev) is not None for rid, ev in seqs.items())}
+    if model is not None:
+        out["fsm"] = sum(not strictly_accepted(model, variant, tuple(ev)) for ev in seqs.values())
+    return out
+
+
+TEXT_METHODS = ("M0_random", "M1_text_bag", "M1s_text_seq", "M1u_text_unpaired", "M4_sbfl")
+MODEL_METHODS = ("M2f_flow", "M2_fsm", "M2c_fsm_ctx", "M3_fsm_perm", "M3b_site_perm",
+                 "M2u_flow_unpaired", "M5_fsm_reject")
+
+
+def localize_all(mid, healthy, faulty, program, index, models, perm_seed=7) -> dict:
+    """models: {mode: CodeModel}; model methods are named '<mode>:<method>'."""
     jobs = {
         "M0_random": lambda: m0_random(mid, program),
         "M1_text_bag": lambda: m1_text_bag(healthy, faulty, index),
         "M1s_text_seq": lambda: m1s_text_seq(healthy, faulty, index),
+        "M1u_text_unpaired": lambda: m1u_text_unpaired(healthy, faulty, index),
         "M4_sbfl": lambda: m4_sbfl(healthy, faulty, program),
     }
-    if model is not None:
+    for mode, model in (models or {}).items():
         jobs.update({
-            "M2f_flow": lambda: m2_fsm(healthy, faulty, model, None),
-            "M2_fsm": lambda: m2_fsm(healthy, faulty, model, "legacy"),
-            "M3_fsm_perm": lambda: m2_fsm(healthy, faulty, model, f"permuted:{perm_seed}"),
-            "M3b_site_perm": lambda: m2_fsm(healthy, faulty, model, None, site_seed=perm_seed),
+            f"{mode}:M2f_flow": lambda m=model: m2_fsm(healthy, faulty, m, None),
+            f"{mode}:M2_fsm": lambda m=model: m2_fsm(healthy, faulty, m, "legacy"),
+            f"{mode}:M3_fsm_perm": lambda m=model: m2_fsm(healthy, faulty, m, f"permuted:{perm_seed}"),
+            f"{mode}:M3b_site_perm": lambda m=model: m2_fsm(healthy, faulty, m, None, site_seed=perm_seed),
+            f"{mode}:M2u_flow_unpaired": lambda m=model: m2u_flow_unpaired(healthy, faulty, m),
+            f"{mode}:M5_fsm_reject": lambda m=model: m5_fsm_reject(faulty, m),
         })
         if model.bank("callsite"):  # empty when the build failed or hit its time limit
-            jobs["M2c_fsm_ctx"] = lambda: m2_fsm(healthy, faulty, model, "callsite")
+            jobs[f"{mode}:M2c_fsm_ctx"] = lambda m=model: m2_fsm(healthy, faulty, m, "callsite")
     out = {}
     for name, job in jobs.items():
         started = time.perf_counter()

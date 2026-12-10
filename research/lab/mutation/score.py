@@ -23,10 +23,21 @@ import numpy as np
 BOOT = 2000
 SEED = 0
 REFERENCE = "M1s_text_seq"
-PAIRS = [("M2_fsm", "M1s_text_seq"), ("M2f_flow", "M1s_text_seq"), ("M2_fsm", "M2f_flow"),
-         ("M2_fsm", "M3_fsm_perm"), ("M2f_flow", "M3b_site_perm"), ("M2c_fsm_ctx", "M2_fsm"),
-         ("M1s_text_seq", "M1_text_bag"),
-         ("M4_sbfl", "M2_fsm")]
+PAIRS = [
+    # does the code graph help (paired healthy run available)?
+    ("team:M2f_flow", "M1s_text_seq"), ("fixed:M2f_flow", "M1s_text_seq"),
+    # does the FSM order help once the automaton is correct?
+    ("fixed:M2_fsm", "fixed:M2f_flow"), ("fixed:M2_fsm", "fixed:M3_fsm_perm"), ("fixed:M2_fsm", "team:M2_fsm"),
+    ("team:M2_fsm", "team:M2f_flow"), ("fixed:M2c_fsm_ctx", "fixed:M2_fsm"),
+    # controls
+    ("fixed:M2f_flow", "fixed:M3b_site_perm"),
+    # no paired healthy run (production setting)
+    ("fixed:M5_fsm_reject", "M1u_text_unpaired"), ("fixed:M5_fsm_reject", "fixed:M2u_flow_unpaired"),
+    ("fixed:M2u_flow_unpaired", "M1u_text_unpaired"), ("fixed:M5_fsm_reject", "team:M5_fsm_reject"),
+    ("M1s_text_seq", "M1_text_bag"), ("M4_sbfl", "fixed:M2_fsm"),
+]
+OPERATOR_METHODS = ("M1s_text_seq", "M1u_text_unpaired", "team:M2f_flow", "fixed:M2f_flow", "fixed:M2_fsm",
+                    "fixed:M3_fsm_perm", "fixed:M5_fsm_reject", "M4_sbfl")
 
 
 def tie_rank(scores: dict, items: list, truth) -> tuple[float, int, int]:
@@ -174,19 +185,17 @@ def render(summary: dict) -> str:
            f"{summary['mutants']} mutants.", ""]
     code = summary.get("code_model") or {}
     if not code.get("available"):
-        out += [f"Code model: NOT available (DOT: {code.get('dot')}); M2*/M3* are not run.", ""]
-    else:
-        legacy = code.get("fsm_legacy", {})
-        out += [f"Code model: {code.get('cpg_nodes')} CPG nodes, {code.get('templates')} log templates, "
-                f"{len(code.get('flow_methods', []))} FLOW methods, {code.get('resolved_internal_calls')} "
-                f"resolved internal calls, {len(legacy)} FSMs with transitions "
-                f"(largest {max((v['transitions'] for v in legacy.values()), default=0)} transitions); "
-                f"call-site FSMs: {code.get('fsm_callsite')}.", ""]
-    healthy = summary.get("healthy_fsm") or {}
-    if healthy:
-        out += [f"Healthy run vs team FSM: {healthy.get('accepted')}/{healthy.get('requests')} requests "
-                f"fully accepted; {healthy.get('records_matched')}/{healthy.get('records')} log records "
-                f"matched to a CPG log site ({healthy.get('records_unique_site')} to exactly one).", ""]
+        out += [f"Code model: NOT available (DOT: {code.get('dot')}); model methods are not run.", ""]
+    healthy_by_mode = summary.get("healthy_fsm") or {}
+    for mode, info in (code.get("modes") or {}).items():
+        legacy = info.get("fsm_legacy", {})
+        h = healthy_by_mode.get(mode, {})
+        out += [f"Mode `{mode}`: {info.get('templates')} log templates, {len(legacy)} FSMs "
+                f"(largest {max((v['transitions'] for v in legacy.values()), default=0)} transitions), "
+                f"call-site FSMs built in {info.get('fsm_callsite', {}).get('build_seconds')} s. Healthy run: "
+                f"{h.get('accepted')}/{h.get('requests')} requests fully accepted; {h.get('records_matched')}/"
+                f"{h.get('records')} log records matched to a CPG log site, {h.get('records_unique_site')} to "
+                f"exactly one; call-site-context FSM accepts {h.get('callsite_accepted')}/{h.get('requests')}.", ""]
     out += ["### Visibility of faults in logs", "",
             "| group | visible | silent, not executed | silent, wrong output | silent, same output | crash/timeout |",
             "|---|---|---|---|---|---|"]
@@ -208,7 +217,7 @@ def render(summary: dict) -> str:
             for pair, m in block["paired"].items():
                 out.append(f"| {pair} | {_fmt(m['fn_top1'])} | {_fmt(m['fn_top5'])} | {_fmt(m['exam'])} |")
         if block["by_operator"]:
-            methods = list(block["methods"])
+            methods = [m for m in OPERATOR_METHODS if m in block["methods"]]
             out += ["", "Per operator: fn Top-1 / EXAM", "",
                     "| operator | n | " + " | ".join(methods) + " |", "|---|---|" + "---|" * len(methods)]
             for operator, per in block["by_operator"].items():

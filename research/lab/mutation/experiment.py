@@ -31,7 +31,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from research.lab.mutation.mutate import Program, generate
-from research.lab.mutation.localize import SourceIndex, healthy_acceptance, fsm_flags, localize_all
+from research.lab.mutation.localize import (SourceIndex, detection, false_alarms, healthy_acceptance,
+                                            localize_all)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -113,6 +114,8 @@ def main(argv=None) -> int:
     parser.add_argument("--timeout", type=float, default=10.0, help="seconds per program run")
     parser.add_argument("--limit", type=int, help="run only this many mutants (smoke test)")
     parser.add_argument("--max-per-operator", type=int)
+    parser.add_argument("--modes", default="team,fixed",
+                        help="code-model modes: 'team' (pipeline as it is), 'fixed' (opt-in Python fixes)")
     parser.add_argument("--callsite-seconds", type=int, default=120,
                         help="time limit for building the call-site-context FSMs (M2c)")
     args = parser.parse_args(argv)
@@ -133,14 +136,21 @@ def main(argv=None) -> int:
     (out / "healthy.json").write_text(json.dumps(healthy))
 
     dot = args.dot or (ROOT / spec["dot"] if spec["dot"] else None)
-    model = None
+    models = {}
     code_model_info = {"dot": str(dot) if dot else None, "available": False}
     if dot is not None and Path(dot).is_file():
         from research.lab.mutation.code_model import CodeModel
-        model = CodeModel(Path(dot), program.stmt_line)
-        code_model_info = {"dot": str(dot), "available": True, **model.describe()}
-        code_model_info["fsm_callsite"] = build_callsite_bank(model, args.callsite_seconds)
-    healthy_fsm = healthy_acceptance(healthy, model) if model else None
+        code_model_info = {"dot": str(dot), "available": True, "modes": {}}
+        for mode in [m for m in args.modes.split(",") if m]:
+            models[mode] = CodeModel(Path(dot), program.stmt_line, mode=mode)
+            info = models[mode].describe()
+            info["fsm_callsite"] = build_callsite_bank(models[mode], args.callsite_seconds)
+            code_model_info["modes"][mode] = info
+    model = models.get("team") or next(iter(models.values()), None)
+    healthy_fsm = {mode: {**healthy_acceptance(healthy, m), "false_alarms": false_alarms(healthy, m),
+                          "callsite_accepted": healthy_acceptance(healthy, m, "callsite")["accepted"]}
+                   for mode, m in models.items()}
+    text_false_alarms = false_alarms(healthy)
     index = SourceIndex(program)
 
     mutants = spread(generate(program, args.subject, max_per_operator=args.max_per_operator), args.limit)
@@ -170,11 +180,12 @@ def main(argv=None) -> int:
                                    "records": payload["records"], "results": payload["results"]}) + "\n")
             if not visible:
                 continue
-            methods = localize_all(mutant.mid, healthy, payload, program, index, model)
+            methods = localize_all(mutant.mid, healthy, payload, program, index, models)
             for name, result in methods.items():
                 method_seconds[name] = method_seconds.get(name, 0.0) + result["info"]["seconds"]
-            if model is not None:
-                outcomes[-1]["fsm_flags"] = fsm_flags(healthy, payload, model)
+            outcomes[-1]["detection"] = {"text": detection(healthy, payload)}
+            for mode, m in models.items():
+                outcomes[-1]["detection"][mode] = detection(healthy, payload, m)
             rankings.write(json.dumps({"mid": mutant.mid, "methods": {
                 name: {"lines": {str(k): v for k, v in r["lines"].items()}, "detected": r["detected"],
                        "info": r["info"]} for name, r in methods.items()}}) + "\n")
@@ -198,18 +209,32 @@ def main(argv=None) -> int:
 
     from research.lab.mutation.score import score_dir
     summary = score_dir(out)
-    flagged = [o for o in outcomes if o.get("fsm_flags", {}).get("requests_flagged")]
-    visible_n = sum(o["visible"] for o in outcomes)
-    extra = (f"\nHealthy-run statement coverage: {meta['healthy_line_coverage']}/{len(program.universe)}. "
-             f"Visible mutants flagged by the team FSM alone (some faulty request not accepted while its "
-             f"healthy run is accepted): {len(flagged)}/{visible_n}. "
-             f"Run time: {meta['total_seconds']} s (setup and all program runs: {meta['run_seconds']} s); "
-             f"localization seconds per method: {meta['method_seconds']}.\n")
-    if model is not None:
+    visible = [o for o in outcomes if o["visible"]]
+    n_req = text_false_alarms["requests"]
+    lines = ["", "### Detection without a paired healthy run of the same request", "",
+             "Detected = at least one faulty request is flagged. FSM: the request is not fully accepted "
+             "while its healthy run is accepted (column 'flagged'), or simply not accepted (column 'rejected', "
+             "no healthy run used). Text: a template or bigram never seen in the healthy runs of other "
+             "requests. False alarms: healthy requests flagged (leave the request out for text).", "",
+             "| detector | visible mutants detected | false alarms on healthy requests |", "|---|---|---|",
+             f"| M1u text unpaired | {sum(o['detection']['text']['text_unpaired_flagged'] > 0 for o in visible)}"
+             f"/{len(visible)} | {text_false_alarms['text_unpaired']}/{n_req} |"]
+    for mode in models:
+        fa = healthy_fsm[mode]["false_alarms"]["fsm"]
+        lines.append(f"| FSM {mode}, flagged | {sum(o['detection'][mode]['fsm_flagged'] > 0 for o in visible)}"
+                     f"/{len(visible)} | {fa}/{n_req} |")
+        lines.append(f"| FSM {mode}, rejected | {sum(o['detection'][mode]['fsm_rejected'] > 0 for o in visible)}"
+                     f"/{len(visible)} | {fa}/{n_req} |")
+    extra = "\n".join(lines) + (
+        f"\n\nHealthy-run statement coverage: {meta['healthy_line_coverage']}/{len(program.universe)}. "
+        f"Run time: {meta['total_seconds']} s (setup and all program runs: {meta['run_seconds']} s); "
+        f"localization seconds per method: {meta['method_seconds']}.\n")
+    if models:
         from research.lab.mutation.diagnose import diagnose, render as render_diagnosis
-        diagnosis = diagnose(program, model, healthy)
-        (out / "fsm_diagnosis.json").write_text(json.dumps(diagnosis, indent=1))
-        extra += "\n" + render_diagnosis(diagnosis)
+        for mode, m in models.items():
+            diagnosis = diagnose(program, m, healthy)
+            (out / f"fsm_diagnosis_{mode}.json").write_text(json.dumps(diagnosis, indent=1))
+            extra += "\n" + render_diagnosis(diagnosis, mode)
     (out / "summary.md").write_text((out / "summary.md").read_text() + extra)
     print((out / "summary.md").read_text())
     del summary

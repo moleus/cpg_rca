@@ -38,6 +38,7 @@ if str(ROOT) not in sys.path:
 
 from builder import build_log_trie, load_cpg  # noqa: E402
 from src.offline.finite_state_machine import LogFlowExtractor, StaticLogFSM  # noqa: E402
+from src.offline.exception_flow import base_call_id, exception_templates, with_exception_paths  # noqa: E402
 from src.offline.flow import EntrypointFlow  # noqa: E402
 from src.online.trie_matcher import ServiceTrieMatcher  # noqa: E402
 
@@ -60,8 +61,9 @@ class FsmIndex:
         self.terminals = frozenset(fsm.terminals)
         self.out: dict[str, list[tuple[str, str]]] = {}
         for t in fsm.transitions:
-            self.out.setdefault(t.source_segment_id, []).append((str(t.log_call_node_id), t.target_segment_id))
-        self.alphabet = frozenset(str(t.log_call_node_id) for t in fsm.transitions)
+            self.out.setdefault(t.source_segment_id, []).append((base_call_id(t.log_call_node_id),
+                                                                  t.target_segment_id))
+        self.alphabet = frozenset(base_call_id(t.log_call_node_id) for t in fsm.transitions)
 
     def advance(self, states, cands):
         nxt, used = set(), set()
@@ -115,17 +117,35 @@ def permuted_fsm(fsm: StaticLogFSM, seed: int) -> StaticLogFSM:
 class CodeModel:
     """FSM bank, template matcher and FLOW supergraph for one program."""
 
-    def __init__(self, dot_path: Path, stmt_line: dict[int, int], *, flow_max_depth: int = 5):
+    MODES = ("team", "fixed")
+
+    def __init__(self, dot_path: Path, stmt_line: dict[int, int], *, flow_max_depth: int = 5,
+                 mode: str = "team"):
+        """mode='team': the team pipeline as it is. mode='fixed': the opt-in Python fixes
+        (build_log_trie(python_block_args=True) and with_exception_paths for the FSM)."""
+        if mode not in self.MODES:
+            raise ValueError(mode)
+        self.mode = mode
         self.stmt_line = stmt_line
         self.graph = load_cpg(Path(dot_path), dot_parser="joern")
         with tempfile.TemporaryDirectory() as tmp:
-            self.templates, _ = build_log_trie(self.graph, Path(tmp))
+            self.templates, _ = build_log_trie(self.graph, Path(tmp), python_block_args=mode == "fixed")
             self.matcher = ServiceTrieMatcher(Path(tmp) / "trie.json")
         self.flow_builder = EntrypointFlow(self.graph, max_depth=flow_max_depth, max_paths=50)
         self.flows = {}
         for node_id in sorted(self.flow_builder.all_entrypoints()):
             flow = self.flow_builder.build(node_id)
             self.flows.setdefault(flow.entrypoint_full_name, flow)
+        # The FSM is extracted from these flows; the FLOW region (supergraph) uses
+        # the original flows in both modes, so M2f differs between modes only by templates.
+        self.fsm_flows = self.flows
+        if mode == "fixed":
+            keep = EntrypointFlow(self.graph, max_depth=flow_max_depth, max_paths=50, prune_unreachable=False)
+            self.fsm_flows = {}
+            for node_id in sorted(keep.all_entrypoints()):
+                flow = keep.build(node_id)
+                if flow.entrypoint_full_name in self.flows and flow.entrypoint_full_name not in self.fsm_flows:
+                    self.fsm_flows[flow.entrypoint_full_name] = with_exception_paths(flow, self.graph)
         self.methods = {}
         for flow in self.flows.values():
             for name, graph in flow.semantic_graphs.items():
@@ -147,8 +167,11 @@ class CodeModel:
                       for i, f in enumerate(self.bank("legacy"))]
         else:
             options = {"callsite_context": True} if variant == "callsite" else {}
-            extractor = LogFlowExtractor(self.templates, **options)
-            for name, flow in sorted(self.flows.items()):
+            if self.mode == "fixed":
+                options["resolve_root_returns"] = True
+            templates = exception_templates(self.templates) if self.mode == "fixed" else self.templates
+            extractor = LogFlowExtractor(templates, **options)
+            for name, flow in sorted(self.fsm_flows.items()):
                 try:
                     fsm = extractor.extract(flow)
                 except Exception as error:  # noqa: BLE001 - report, do not hide
@@ -282,6 +305,7 @@ class CodeModel:
     def describe(self) -> dict:
         legacy = self.bank("legacy")
         return {
+            "mode": self.mode,
             "cpg_nodes": self.graph.number_of_nodes(),
             "templates": len(self.templates),
             "entrypoint_flows": sorted(self.flows),

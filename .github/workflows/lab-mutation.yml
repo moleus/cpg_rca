@@ -32,7 +32,7 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install -q -r eval/requirements-test.txt
       - name: Unit tests of the lab
-        run: python -m pytest -q -rx tests/test_lab_mutation.py tests/test_team_python_defects.py
+        run: python -m pytest -q -rx tests/test_lab_mutation.py tests/test_team_python_defects.py tests/test_fsm_interprocedural.py tests/test_fsm_callsite_context.py tests/test_format_templates.py
       - name: Install Joern (pinned release and digest)
         run: |
           set -euo pipefail
