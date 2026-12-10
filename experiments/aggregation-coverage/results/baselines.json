@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "description": "Public baseline evidence for the call-site experiment. The values come from the original PR 13 artifacts.",
+  "source_revision": "aaa555453f4713d652b52436874e11ba258d8f03",
+  "image_id": "sha256:bf1e1cd1fa30bd1da8596bff12630f5e67648dfb7720a52c773c495db1f0135a",
+  "runs": {
+    "coverage": {
+      "id": 46624162669,
+      "url": "https://github.com/moleus/cpg_rca/actions/runs/46624162669",
+      "head_sha": "9dc3dbcc1746d1f6cfed20b52d2fef83cb9c30b4"
+    },
+    "method_entry": {
+      "id": 46625967289,
+      "url": "https://github.com/moleus/cpg_rca/actions/runs/46625967289",
+      "head_sha": "56aa48df84dd31bfd70b0bbe5c5fa07fad875639"
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15475021130,
+      "name": "aggregation-count-jvm-coverage",
+      "run_id": 46624162669,
+      "archive_sha256": "451ae7ec35ef286ef8c993e3e7290d06a792670670fbb97408fb71521e1ed018",
+      "archive_bytes": 197294,
+      "report_path": "coverage-result/spectrum.json",
+      "report_sha256": "823bd850a1dc853607aa65b635d3605bb68f6f783ad438350cb03c94fd772f4e"
+    },
+    {
+      "id": 15475187697,
+      "name": "aggregation-method-entries-suspect",
+      "run_id": 46625967289,
+      "archive_sha256": "29ce8556c08fcb84dba3697b317230282a31a1988a720a3e0c32dfeef9abebab",
+      "archive_bytes": 78153,
+      "report_path": "method-result/method-results.json",
+      "report_sha256": "acb9a54c80b5f4253ad88e5a1e1cf1b354b4ddbe75513876624f3a45a000f46c"
+    },
+    {
+      "id": 15474637211,
+      "name": "aggregation-method-entries-fixed",
+      "run_id": 46625967289,
+      "archive_sha256": "75f5474278ac2777ebcc97757b9c1ba319844db196c9e29b1193a63b5b6fee7e",
+      "archive_bytes": 77479,
+      "report_path": "method-result/method-results.json",
+      "report_sha256": "11f40b6d4b179318def7af051fe74079b4356f79e5c1f2a099cc825959a7a7e2"
+    }
+  ],
+  "targets": {
+    "files": {
+      "processor": "org/opensearch/search/aggregations/BucketCollectorProcessor.java",
+      "deferrer": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector.java"
+    },
+    "methods": {
+      "processor": "org/opensearch/search/aggregations/BucketCollectorProcessor#processPostCollection(Lorg/apache/lucene/search/Collector;)V",
+      "multi_bucket": "org/opensearch/search/aggregations/MultiBucketCollector#postCollection()V",
+      "post_collection": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#postCollection()V",
+      "finish_leaf": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#finishLeaf()V"
+    }
+  },
+  "variant_order": ["breadth", "breadth_min", "depth", "depth_min"],
+  "round_orders": [
+    [0, 1, 2, 3],
+    [3, 2, 1, 0],
+    [1, 3, 0, 2]
+  ],
+  "rank_definition": "Each interval is [best, worst] within a complete tie. Null means no positive score.",
+  "verification": {
+    "archive_digests_match_api_records": true,
+    "method_entry_ranks_recomputed_from_raw_counters": true,
+    "method_entry_report_matches_all_recomputed_rounds": true,
+    "jacoco_exec_hashes_verified": 15,
+    "jacoco_rank_values": "Copied from the original spectrum.json. The raw .exec files were not decoded again.",
+    "method_entry_file_rollup": "Recomputed for this comparison. Use the maximum method score per outer binary owner. Remove the nested-class suffix after $ and append .java."
+  },
+  "coverage": {
+    "scope": "JaCoCo probes org.opensearch.*. The report reads the main server JAR.",
+    "source_candidates": 4153,
+    "jar_source_file_entries": 3776,
+    "full_source_bm25_ranks": {
+      "processor": [415, 415],
+      "deferrer": [338, 338]
+    },
+    "restricted_bm25_rule": "Keep scores, IDF, and length normalization from the full source corpus. Restrict results to failure-hit files.",
+    "ochiai_rule": "With one failing query, squared line Ochiai is 1/(1+ep). Take the maximum line score per file.",
+    "rounds": [
+      {"round":1,"failure_hit_file_candidates":301,"restricted_bm25_ranks":{"processor":[75,75],"deferrer":[66,66]},"raw_line_ochiai":{"file_candidates":301,"ranks":{"processor":[2,33],"deferrer":[2,33]}},"idle_removed_line_ochiai":{"file_candidates":null,"idle_hit_lines":246,"ranks":{"processor":[2,33],"deferrer":[2,33]}}},
+      {"round":2,"failure_hit_file_candidates":306,"restricted_bm25_ranks":{"processor":[75,75],"deferrer":[66,66]},"raw_line_ochiai":{"file_candidates":306,"ranks":{"processor":[11,42],"deferrer":[11,42]}},"idle_removed_line_ochiai":{"file_candidates":null,"idle_hit_lines":20,"ranks":{"processor":[11,42],"deferrer":[11,42]}}},
+      {"round":3,"failure_hit_file_candidates":306,"restricted_bm25_ranks":{"processor":[75,75],"deferrer":[66,66]},"raw_line_ochiai":{"file_candidates":306,"ranks":{"processor":[2,44],"deferrer":[2,44]}},"idle_removed_line_ochiai":{"file_candidates":null,"idle_hit_lines":296,"ranks":{"processor":[2,33],"deferrer":[2,33]}}}
+    ]
+  },
+  "method_entry": {
+    "scope": "All methods with bytecode in server org.opensearch.search.aggregations.* classes in the server class loader.",
+    "absolute_rule": "abs((breadth_min-breadth)-(depth_min-depth))",
+    "ratio_rule": "max(r,1/r)-1; r=((breadth_min+1)*(depth+1))/((breadth+1)*(depth_min+1))",
+    "suspect": [
+      {"round":1,"registered_methods":[5094,5094,5094,5094],"observed_method_candidates":483,"idle_observed_methods":0,"entry_counts":{"processor":[1,1,1,1],"multi_bucket":[0,1,0,1],"post_collection":[1,2,0,0],"finish_leaf":[2,3,0,0]},"total_entries_per_query":[3392,4588,4011,4230],"absolute":{"positive_methods":24,"ranks":{"processor":null,"multi_bucket":null,"post_collection":[8,24],"finish_leaf":[8,24]}},"ratios":{"positive_methods":29,"ranks":{"processor":null,"multi_bucket":null,"post_collection":[6,11],"finish_leaf":[14,18]}},"file_ratio_rollup":{"observed_file_candidates":62,"positive_files":11,"ranks":{"processor":null,"deferrer":[4,5]}}},
+      {"round":2,"registered_methods":[5094,5094,5094,5094],"observed_method_candidates":483,"idle_observed_methods":0,"entry_counts":{"processor":[1,1,1,1],"multi_bucket":[0,1,0,1],"post_collection":[1,2,0,0],"finish_leaf":[2,3,0,0]},"total_entries_per_query":[3392,4588,4011,4230],"absolute":{"positive_methods":24,"ranks":{"processor":null,"multi_bucket":null,"post_collection":[8,24],"finish_leaf":[8,24]}},"ratios":{"positive_methods":29,"ranks":{"processor":null,"multi_bucket":null,"post_collection":[6,11],"finish_leaf":[14,18]}},"file_ratio_rollup":{"observed_file_candidates":62,"positive_files":11,"ranks":{"processor":null,"deferrer":[4,5]}}},
+      {"round":3,"registered_methods":[5094,5094,5094,5094],"observed_method_candidates":483,"idle_observed_methods":0,"entry_counts":{"processor":[1,1,1,1],"multi_bucket":[0,1,0,1],"post_collection":[1,2,0,0],"finish_leaf":[2,3,0,0]},"total_entries_per_query":[3392,4588,4011,4230],"absolute":{"positive_methods":24,"ranks":{"processor":null,"multi_bucket":null,"post_collection":[8,24],"finish_leaf":[8,24]}},"ratios":{"positive_methods":29,"ranks":{"processor":null,"multi_bucket":null,"post_collection":[6,11],"finish_leaf":[14,18]}},"file_ratio_rollup":{"observed_file_candidates":62,"positive_files":11,"ranks":{"processor":null,"deferrer":[4,5]}}}
+    ],
+    "fixed": [
+      {"round":1,"registered_methods":[5094,5094,5094,5094],"observed_method_candidates":482,"idle_observed_methods":0,"entry_counts":{"processor":[1,1,1,1],"multi_bucket":[0,0,0,0],"post_collection":[1,1,0,0],"finish_leaf":[2,2,0,0]},"total_entries_per_query":[3392,3602,4011,4221],"absolute":{"positive_methods":0,"ranks":{"processor":null,"multi_bucket":null,"post_collection":null,"finish_leaf":null}},"ratios":{"positive_methods":5,"ranks":{"processor":null,"multi_bucket":null,"post_collection":null,"finish_leaf":null}},"file_ratio_rollup":{"observed_file_candidates":62,"positive_files":4,"ranks":{"processor":null,"deferrer":null}}},
+      {"round":2,"registered_methods":[5094,5094,5094,5094],"observed_method_candidates":482,"idle_observed_methods":0,"entry_counts":{"processor":[1,1,1,1],"multi_bucket":[0,0,0,0],"post_collection":[1,1,0,0],"finish_leaf":[2,2,0,0]},"total_entries_per_query":[3392,3602,4011,4221],"absolute":{"positive_methods":0,"ranks":{"processor":null,"multi_bucket":null,"post_collection":null,"finish_leaf":null}},"ratios":{"positive_methods":5,"ranks":{"processor":null,"multi_bucket":null,"post_collection":null,"finish_leaf":null}},"file_ratio_rollup":{"observed_file_candidates":62,"positive_files":4,"ranks":{"processor":null,"deferrer":null}}},
+      {"round":3,"registered_methods":[5094,5094,5094,5094],"observed_method_candidates":482,"idle_observed_methods":0,"entry_counts":{"processor":[1,1,1,1],"multi_bucket":[0,0,0,0],"post_collection":[1,1,0,0],"finish_leaf":[2,2,0,0]},"total_entries_per_query":[3392,3602,4011,4221],"absolute":{"positive_methods":0,"ranks":{"processor":null,"multi_bucket":null,"post_collection":null,"finish_leaf":null}},"ratios":{"positive_methods":5,"ranks":{"processor":null,"multi_bucket":null,"post_collection":null,"finish_leaf":null}},"file_ratio_rollup":{"observed_file_candidates":62,"positive_files":4,"ranks":{"processor":null,"deferrer":null}}}
+    ]
+  },
+  "limits": [
+    "File ranks and method ranks use different candidate sets. Compare them only with the stated units and denominators.",
+    "The idle-removed Ochiai candidate count is not stored in the old report. It is null here. The failure-hit file count is the pre-removal universe.",
+    "Three rounds repeat four query shapes from one historical defect. They are not three independent incidents.",
+    "The fixed control applies both production-file changes together. It does not isolate either change.",
+    "These baseline runs have no no-agent performance control. They do not measure probe overhead."
+  ]
+}

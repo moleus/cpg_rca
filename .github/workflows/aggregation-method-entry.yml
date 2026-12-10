@@ -1,0 +1,78 @@
+name: Aggregation-count regression method entries
+on:
+  push:
+    branches: [research/aggregation-count-spectrum]
+    paths: ['experiments/aggregation-coverage/MethodEntryAgent.java', 'experiments/aggregation-coverage/method_entry_replay.py', '.github/workflows/aggregation-method-entry.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  method-entries:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [suspect, fixed]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: opensearch-project/OpenSearch
+          ref: aaa555453f4713d652b52436874e11ba258d8f03
+          path: release
+          persist-credentials: false
+      - name: Replay on instrumented OpenSearch 2.14.0
+        env:
+          IMAGE: opensearchproject/opensearch@sha256:466a49f379bb8889af29d615475e69b7b990898c6987d28470cd7105df9046ff
+          PATCH: 9b2ebbdb49621f25ff4bcb7736ce8ce2d281395a
+          VARIANT: ${{ matrix.variant }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          mkdir -p method-result/agent method-result/compiled
+          "${JAVA_HOME_17_X64}/bin/javac" --add-exports java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -d method-result/agent experiments/aggregation-coverage/MethodEntryAgent.java
+          printf 'Premain-Class: rca.MethodEntryAgent\n' > method-result/manifest
+          jar cfm method-result/method-agent.jar method-result/manifest -C method-result/agent .
+          cat > method-result/agent.policy <<'EOF'
+          grant codeBase "file:/measure/method-agent.jar" {
+              permission java.net.SocketPermission "127.0.0.1:1024-", "accept";
+              permission java.lang.RuntimePermission "accessClassInPackage.jdk.internal.org.objectweb.asm";
+          };
+          EOF
+          docker pull "$IMAGE"
+          docker create --name rca-os-image "$IMAGE"
+          docker cp rca-os-image:/usr/share/opensearch/lib method-result/lib
+          docker rm rca-os-image
+          processor=server/src/main/java/org/opensearch/search/aggregations/BucketCollectorProcessor.java
+          deferrer=server/src/main/java/org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector.java
+          if [[ "$VARIANT" == "fixed" ]]; then
+            curl -fsSL --retry 4 "https://github.com/opensearch-project/OpenSearch/commit/$PATCH.patch" -o method-result/fix.patch
+            git -C release apply --include="$processor" --include="$deferrer" "$PWD/method-result/fix.patch"
+            diff -u <(printf '%s\n' "$processor" "$deferrer") <(git -C release diff --name-only)
+          fi
+          javac --release 11 -proc:none -cp 'method-result/lib/*' -d method-result/compiled "release/$processor" "release/$deferrer"
+          cp method-result/lib/opensearch-2.14.0.jar method-result/server.jar
+          jar uf method-result/server.jar -C method-result/compiled .
+          docker run -d --name rca-os -p 127.0.0.1::9200 -e discovery.type=single-node -e DISABLE_SECURITY_PLUGIN=true -e DISABLE_INSTALL_DEMO_CONFIG=true -e 'OPENSEARCH_JAVA_OPTS=-Xms768m -Xmx768m --add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED -Djava.security.policy=/measure/agent.policy -javaagent:/measure/method-agent.jar' -v "$PWD/method-result:/measure:ro" -v "$PWD/method-result/server.jar:/usr/share/opensearch/lib/opensearch-2.14.0.jar:ro" "$IMAGE"
+          export PORT=$(docker port rca-os 9200/tcp | cut -d: -f2)
+          curl --retry 60 --retry-delay 2 --retry-all-errors --max-time 5 -fsS "http://127.0.0.1:$PORT/_cluster/health?wait_for_status=yellow&timeout=2s"
+          python3 experiments/aggregation-coverage/method_entry_replay.py method-result "$VARIANT"
+      - name: Preserve server logs
+        if: always()
+        run: |
+          if docker inspect rca-os >/dev/null 2>&1; then
+            docker logs rca-os > method-result/server.log 2>&1
+            tail -n 40 method-result/server.log
+            docker stop rca-os
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: aggregation-method-entries-${{ matrix.variant }}
+          path: |
+            result.json
+            query-window.log
+            method-result/method-results.json
+            method-result/server.log

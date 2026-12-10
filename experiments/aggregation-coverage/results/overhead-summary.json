@@ -1,0 +1,863 @@
+{
+  "run_url": "https://github.com/moleus/cpg_rca/actions/runs/48569034648",
+  "run_id": 48569034648,
+  "commit": "1ea59f3e3c6dc96425c30cf566d013417f9300f6",
+  "artifact_id": 16415863173,
+  "artifact_sha256": "a7cf1457d70800e0291912d96fae13272ca537f229c84429a3af8796e808077f",
+  "report": "overhead-extended.json.gz",
+  "report_sha256": "f2e247de26a561e3f0527b3c757d5fbcca4238726fbf28e933db37007a579b2d",
+  "server_jar_sha256": "601d243b3721aaabc77b1175e7b5d3b9a40081fc80d2b50cfcbc1d0379af1a91",
+  "source_revision": "aaa555453f4713d652b52436874e11ba258d8f03",
+  "mode_orders": [
+    [
+      "none",
+      "method-entry",
+      "call-sites"
+    ],
+    [
+      "method-entry",
+      "call-sites",
+      "none"
+    ],
+    [
+      "call-sites",
+      "none",
+      "method-entry"
+    ]
+  ],
+  "warmup_cycles": 1500,
+  "measured_cycles": 3000,
+  "requests_per_cycle": 4,
+  "measured_requests": 108000,
+  "summary": {
+    "method-entry": {
+      "client_p50_ms": {
+        "paired_percent": [
+          4.070358842286925,
+          6.984771853641147,
+          5.077476794847491
+        ],
+        "valid_pairs": 3,
+        "median_percent": 5.077476794847491,
+        "min_percent": 4.070358842286925,
+        "max_percent": 6.984771853641147
+      },
+      "client_p95_ms": {
+        "paired_percent": [
+          1.714063266108834,
+          13.35358993890634,
+          11.292428905843588
+        ],
+        "valid_pairs": 3,
+        "median_percent": 11.292428905843588,
+        "min_percent": 1.714063266108834,
+        "max_percent": 13.35358993890634
+      },
+      "server_cpu_us_per_request": {
+        "paired_percent": [
+          4.948216340621481,
+          6.615214994487251,
+          13.04347826086949
+        ],
+        "valid_pairs": 3,
+        "median_percent": 6.615214994487251,
+        "min_percent": 4.948216340621481,
+        "max_percent": 13.04347826086949
+      },
+      "wall_seconds": {
+        "paired_percent": [
+          3.489376834293667,
+          9.076789451727564,
+          7.754033225067736
+        ],
+        "valid_pairs": 3,
+        "median_percent": 7.754033225067736,
+        "min_percent": 3.489376834293667,
+        "max_percent": 9.076789451727564
+      },
+      "rss_delta_bytes": {
+        "paired": [
+          21131264,
+          -782336,
+          52068352
+        ],
+        "median": 21131264
+      }
+    },
+    "call-sites": {
+      "client_p50_ms": {
+        "paired_percent": [
+          5.772754806977964,
+          13.311870624789446,
+          2.577192650123128
+        ],
+        "valid_pairs": 3,
+        "median_percent": 5.772754806977964,
+        "min_percent": 2.577192650123128,
+        "max_percent": 13.311870624789446
+      },
+      "client_p95_ms": {
+        "paired_percent": [
+          8.92754193225105,
+          15.87998665204211,
+          14.103276183457591
+        ],
+        "valid_pairs": 3,
+        "median_percent": 14.103276183457591,
+        "min_percent": 8.92754193225105,
+        "max_percent": 15.87998665204211
+      },
+      "server_cpu_us_per_request": {
+        "paired_percent": [
+          13.463751438435011,
+          13.120176405733242,
+          16.247139588100712
+        ],
+        "valid_pairs": 3,
+        "median_percent": 13.463751438435011,
+        "min_percent": 13.120176405733242,
+        "max_percent": 16.247139588100712
+      },
+      "wall_seconds": {
+        "paired_percent": [
+          6.861711001438242,
+          12.89097401504482,
+          5.06898200685133
+        ],
+        "valid_pairs": 3,
+        "median_percent": 6.861711001438242,
+        "min_percent": 5.06898200685133,
+        "max_percent": 12.89097401504482
+      },
+      "rss_delta_bytes": {
+        "paired": [
+          20893696,
+          -5824512,
+          20787200
+        ],
+        "median": 20787200
+      }
+    }
+  },
+  "limits": [
+    "One small fixture and one runner. These data are not a production estimate.",
+    "Three fresh JVMs per mode. Warmup can leave JIT and GC variance.",
+    "CPU includes server background work. It excludes the separate snapshot JVM.",
+    "A zero baseline CPU tick delta gives a null ratio, due to limited clock resolution.",
+    "Snapshot time includes docker exec and the client JVM. It is outside query timing.",
+    "RSS includes JVM heap, JIT code, and other memory. Negative deltas can be noise.",
+    "Within-block p50 falls by 12\u201328% from first to last quarter. These are fixed-warmup data, not verified steady-state overhead."
+  ],
+  "runs": [
+    {
+      "round": 1,
+      "mode": "none",
+      "query_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "startup_seconds": 8.947116872999999,
+      "requests": 12000,
+      "wall_seconds": 6.653933296000005,
+      "pre_measure_seconds": 2.0001078800000016,
+      "requests_per_second": 1803.444589264784,
+      "client_p50_ms": 0.524966,
+      "client_p95_ms": 0.742388,
+      "server_cpu_seconds": 8.689999999999998,
+      "server_cpu_us_per_request": 724.1666666666665,
+      "memory_before": {
+        "cpu_seconds": 34.07,
+        "rss_bytes": 1163759616,
+        "peak_rss_bytes": 1175568384
+      },
+      "memory_after": {
+        "cpu_seconds": 42.76,
+        "rss_bytes": 1217265664,
+        "peak_rss_bytes": 1217265664
+      },
+      "snapshots": [],
+      "latency_summary_by_variant": {
+        "0": {
+          "p50_ms": 0.51834,
+          "p95_ms": 0.730344
+        },
+        "1": {
+          "p50_ms": 0.53859,
+          "p95_ms": 0.762272
+        },
+        "2": {
+          "p50_ms": 0.514712,
+          "p95_ms": 0.727926
+        },
+        "3": {
+          "p50_ms": 0.530055,
+          "p95_ms": 0.750281
+        }
+      },
+      "docker_image": "sha256:bf1e1cd1fa30bd1da8596bff12630f5e67648dfb7720a52c773c495db1f0135a",
+      "fixture_sha256": "8312294c958da28c02068cba59ccf7e114a5ac6253271b6bc9cb941e29c980f4"
+    },
+    {
+      "round": 1,
+      "mode": "method-entry",
+      "query_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "startup_seconds": 9.207239306999995,
+      "requests": 12000,
+      "wall_seconds": 6.886114102999983,
+      "pre_measure_seconds": 2.0001305539999805,
+      "requests_per_second": 1742.6374034046455,
+      "client_p50_ms": 0.546334,
+      "client_p95_ms": 0.755113,
+      "server_cpu_seconds": 9.120000000000005,
+      "server_cpu_us_per_request": 760.0000000000003,
+      "memory_before": {
+        "cpu_seconds": 36.15,
+        "rss_bytes": 1173000192,
+        "peak_rss_bytes": 1173000192
+      },
+      "memory_after": {
+        "cpu_seconds": 45.27,
+        "rss_bytes": 1238396928,
+        "peak_rss_bytes": 1238396928
+      },
+      "snapshots": [
+        {
+          "seconds": 0.11766847800001301,
+          "bytes": 81880,
+          "registered": 5094,
+          "observed": 483,
+          "events": 48663000
+        },
+        {
+          "seconds": 0.11005859400000872,
+          "bytes": 17,
+          "registered": 5094,
+          "observed": 0,
+          "events": 0
+        },
+        {
+          "seconds": 0.0814141310000025,
+          "bytes": 17,
+          "registered": 5094,
+          "observed": 0,
+          "events": 0
+        }
+      ],
+      "latency_summary_by_variant": {
+        "0": {
+          "p50_ms": 0.53685,
+          "p95_ms": 0.739928
+        },
+        "1": {
+          "p50_ms": 0.562293,
+          "p95_ms": 0.775466
+        },
+        "2": {
+          "p50_ms": 0.535966,
+          "p95_ms": 0.741289
+        },
+        "3": {
+          "p50_ms": 0.551967,
+          "p95_ms": 0.758595
+        }
+      },
+      "docker_image": "sha256:bf1e1cd1fa30bd1da8596bff12630f5e67648dfb7720a52c773c495db1f0135a",
+      "fixture_sha256": "7196c75cbe06af338dc3c3ed8d751209f4707d43cb5a8946f7df37ba6f117a7b"
+    },
+    {
+      "round": 1,
+      "mode": "call-sites",
+      "query_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "startup_seconds": 9.153504028000015,
+      "requests": 12000,
+      "wall_seconds": 7.110506968999999,
+      "pre_measure_seconds": 2.000152839000009,
+      "requests_per_second": 1687.6433779359118,
+      "client_p50_ms": 0.555271,
+      "client_p95_ms": 0.808665,
+      "server_cpu_seconds": 9.86,
+      "server_cpu_us_per_request": 821.6666666666666,
+      "memory_before": {
+        "cpu_seconds": 35.24,
+        "rss_bytes": 1176358912,
+        "peak_rss_bytes": 1181630464
+      },
+      "memory_after": {
+        "cpu_seconds": 45.1,
+        "rss_bytes": 1238159360,
+        "peak_rss_bytes": 1238159360
+      },
+      "snapshots": [
+        {
+          "seconds": 0.12742523099998948,
+          "bytes": 521757,
+          "registered": 16760,
+          "observed": 1218,
+          "events": 95250000
+        },
+        {
+          "seconds": 0.08507213400000069,
+          "bytes": 20,
+          "registered": 16760,
+          "observed": 0,
+          "events": 0
+        },
+        {
+          "seconds": 0.07561190000001261,
+          "bytes": 20,
+          "registered": 16760,
+          "observed": 0,
+          "events": 0
+        }
+      ],
+      "latency_summary_by_variant": {
+        "0": {
+          "p50_ms": 0.542718,
+          "p95_ms": 0.797117
+        },
+        "1": {
+          "p50_ms": 0.577071,
+          "p95_ms": 0.834609
+        },
+        "2": {
+          "p50_ms": 0.538567,
+          "p95_ms": 0.783703
+        },
+        "3": {
+          "p50_ms": 0.557858,
+          "p95_ms": 0.812859
+        }
+      },
+      "docker_image": "sha256:bf1e1cd1fa30bd1da8596bff12630f5e67648dfb7720a52c773c495db1f0135a",
+      "fixture_sha256": "8312294c958da28c02068cba59ccf7e114a5ac6253271b6bc9cb941e29c980f4"
+    },
+    {
+      "round": 2,
+      "mode": "method-entry",
+      "query_order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "startup_seconds": 9.167306064999991,
+      "requests": 12000,
+      "wall_seconds": 7.001036529999993,
+      "pre_measure_seconds": 2.0000743949999844,
+      "requests_per_second": 1714.031907786662,
+      "client_p50_ms": 0.542998,
+      "client_p95_ms": 0.805061,
+      "server_cpu_seconds": 9.669999999999995,
+      "server_cpu_us_per_request": 805.8333333333329,
+      "memory_before": {
+        "cpu_seconds": 34.09,
+        "rss_bytes": 1171001344,
+        "peak_rss_bytes": 1171001344
+      },
+      "memory_after": {
+        "cpu_seconds": 43.76,
+        "rss_bytes": 1229197312,
+        "peak_rss_bytes": 1229197312
+      },
+      "snapshots": [
+        {
+          "seconds": 0.11292242800001873,
+          "bytes": 81880,
+          "registered": 5094,
+          "observed": 483,
+          "events": 48663000
+        },
+        {
+          "seconds": 0.10477919799998858,
+          "bytes": 17,
+          "registered": 5094,
+          "observed": 0,
+          "events": 0
+        },
+        {
+          "seconds": 0.07890733799999339,
+          "bytes": 17,
+          "registered": 5094,
+          "observed": 0,
+          "events": 0
+        }
+      ],
+      "latency_summary_by_variant": {
+        "0": {
+          "p50_ms": 0.533451,
+          "p95_ms": 0.795614
+        },
+        "1": {
+          "p50_ms": 0.558939,
+          "p95_ms": 0.820106
+        },
+        "2": {
+          "p50_ms": 0.528166,
+          "p95_ms": 0.783835
+        },
+        "3": {
+          "p50_ms": 0.54914,
+          "p95_ms": 0.808683
+        }
+      },
+      "docker_image": "sha256:bf1e1cd1fa30bd1da8596bff12630f5e67648dfb7720a52c773c495db1f0135a",
+      "fixture_sha256": "d48165d27807b463cfeed6854521c520704b4ea186cdcb7a1ec94eb8637a21ef"
+    },
+    {
+      "round": 2,
+      "mode": "call-sites",
+      "query_order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "startup_seconds": 9.196185184,
+      "requests": 12000,
+      "wall_seconds": 7.245847965999985,
+      "pre_measure_seconds": 2.000101027999989,
+      "requests_per_second": 1656.1208648467555,
+      "client_p50_ms": 0.575111,
+      "client_p95_ms": 0.823004,
+      "server_cpu_seconds": 10.260000000000005,
+      "server_cpu_us_per_request": 855.0000000000005,
+      "memory_before": {
+        "cpu_seconds": 35.55,
+        "rss_bytes": 1174470656,
+        "peak_rss_bytes": 1174470656
+      },
+      "memory_after": {
+        "cpu_seconds": 45.81,
+        "rss_bytes": 1224155136,
+        "peak_rss_bytes": 1224486912
+      },
+      "snapshots": [
+        {
+          "seconds": 0.12791301799998678,
+          "bytes": 521757,
+          "registered": 16760,
+          "observed": 1218,
+          "events": 95250000
+        },
+        {
+          "seconds": 0.08029225699999643,
+          "bytes": 20,
+          "registered": 16760,
+          "observed": 0,
+          "events": 0
+        },
+        {
+          "seconds": 0.0804124070000114,
+          "bytes": 20,
+          "registered": 16760,
+          "observed": 0,
+          "events": 0
+        }
+      ],
+      "latency_summary_by_variant": {
+        "0": {
+          "p50_ms": 0.564525,
+          "p95_ms": 0.808441
+        },
+        "1": {
+          "p50_ms": 0.597061,
+          "p95_ms": 0.855865
+        },
+        "2": {
+          "p50_ms": 0.559074,
+          "p95_ms": 0.798316
+        },
+        "3": {
+          "p50_ms": 0.57755,
+          "p95_ms": 0.824721
+        }
+      },
+      "docker_image": "sha256:bf1e1cd1fa30bd1da8596bff12630f5e67648dfb7720a52c773c495db1f0135a",
+      "fixture_sha256": "f8f4b5a6a14bf12a6004a3e96fb72dc6bdaf1f78c1e0b8b4f86f16f3db91af65"
+    },
+    {
+      "round": 2,
+      "mode": "none",
+      "query_order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "startup_seconds": 9.158410233999973,
+      "requests": 12000,
+      "wall_seconds": 6.418447559000015,
+      "pre_measure_seconds": 2.000103050000007,
+      "requests_per_second": 1869.6109751918864,
+      "client_p50_ms": 0.507547,
+      "client_p95_ms": 0.710221,
+      "server_cpu_seconds": 9.07,
+      "server_cpu_us_per_request": 755.8333333333334,
+      "memory_before": {
+        "cpu_seconds": 34.49,
+        "rss_bytes": 1177153536,
+        "peak_rss_bytes": 1183498240
+      },
+      "memory_after": {
+        "cpu_seconds": 43.56,
+        "rss_bytes": 1229979648,
+        "peak_rss_bytes": 1229979648
+      },
+      "snapshots": [],
+      "latency_summary_by_variant": {
+        "0": {
+          "p50_ms": 0.501716,
+          "p95_ms": 0.699881
+        },
+        "1": {
+          "p50_ms": 0.517866,
+          "p95_ms": 0.726034
+        },
+        "2": {
+          "p50_ms": 0.498142,
+          "p95_ms": 0.69605
+        },
+        "3": {
+          "p50_ms": 0.511586,
+          "p95_ms": 0.716386
+        }
+      },
+      "docker_image": "sha256:bf1e1cd1fa30bd1da8596bff12630f5e67648dfb7720a52c773c495db1f0135a",
+      "fixture_sha256": "202f12c8b79b01d883135e69cdbbfde4f341514445d489c904ecee06260c1125"
+    },
+    {
+      "round": 3,
+      "mode": "call-sites",
+      "query_order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "startup_seconds": 9.205470246999994,
+      "requests": 12000,
+      "wall_seconds": 6.97389906899997,
+      "pre_measure_seconds": 2.000101915000016,
+      "requests_per_second": 1720.7017023435003,
+      "client_p50_ms": 0.541505,
+      "client_p95_ms": 0.842283,
+      "server_cpu_seconds": 10.160000000000004,
+      "server_cpu_us_per_request": 846.666666666667,
+      "memory_before": {
+        "cpu_seconds": 36.29,
+        "rss_bytes": 1189322752,
+        "peak_rss_bytes": 1200312320
+      },
+      "memory_after": {
+        "cpu_seconds": 46.45,
+        "rss_bytes": 1233113088,
+        "peak_rss_bytes": 1233113088
+      },
+      "snapshots": [
+        {
+          "seconds": 0.13134708399996953,
+          "bytes": 521757,
+          "registered": 16760,
+          "observed": 1218,
+          "events": 95250000
+        },
+        {
+          "seconds": 0.08922249600004761,
+          "bytes": 20,
+          "registered": 16760,
+          "observed": 0,
+          "events": 0
+        },
+        {
+          "seconds": 0.08710203999999067,
+          "bytes": 20,
+          "registered": 16760,
+          "observed": 0,
+          "events": 0
+        }
+      ],
+      "latency_summary_by_variant": {
+        "0": {
+          "p50_ms": 0.532384,
+          "p95_ms": 0.82795
+        },
+        "1": {
+          "p50_ms": 0.56272,
+          "p95_ms": 0.876327
+        },
+        "2": {
+          "p50_ms": 0.523728,
+          "p95_ms": 0.824344
+        },
+        "3": {
+          "p50_ms": 0.545413,
+          "p95_ms": 0.848757
+        }
+      },
+      "docker_image": "sha256:bf1e1cd1fa30bd1da8596bff12630f5e67648dfb7720a52c773c495db1f0135a",
+      "fixture_sha256": "8312294c958da28c02068cba59ccf7e114a5ac6253271b6bc9cb941e29c980f4"
+    },
+    {
+      "round": 3,
+      "mode": "none",
+      "query_order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "startup_seconds": 8.19734914999998,
+      "requests": 12000,
+      "wall_seconds": 6.63744802299999,
+      "pre_measure_seconds": 2.0000997289999987,
+      "requests_per_second": 1807.923762026877,
+      "client_p50_ms": 0.5279,
+      "client_p95_ms": 0.738176,
+      "server_cpu_seconds": 8.740000000000002,
+      "server_cpu_us_per_request": 728.3333333333335,
+      "memory_before": {
+        "cpu_seconds": 34.22,
+        "rss_bytes": 1179803648,
+        "peak_rss_bytes": 1184432128
+      },
+      "memory_after": {
+        "cpu_seconds": 42.96,
+        "rss_bytes": 1212325888,
+        "peak_rss_bytes": 1212325888
+      },
+      "snapshots": [],
+      "latency_summary_by_variant": {
+        "0": {
+          "p50_ms": 0.521419,
+          "p95_ms": 0.726413
+        },
+        "1": {
+          "p50_ms": 0.541479,
+          "p95_ms": 0.749535
+        },
+        "2": {
+          "p50_ms": 0.514257,
+          "p95_ms": 0.71499
+        },
+        "3": {
+          "p50_ms": 0.535214,
+          "p95_ms": 0.746491
+        }
+      },
+      "docker_image": "sha256:bf1e1cd1fa30bd1da8596bff12630f5e67648dfb7720a52c773c495db1f0135a",
+      "fixture_sha256": "8312294c958da28c02068cba59ccf7e114a5ac6253271b6bc9cb941e29c980f4"
+    },
+    {
+      "round": 3,
+      "mode": "method-entry",
+      "query_order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "startup_seconds": 9.195381836000024,
+      "requests": 12000,
+      "wall_seconds": 7.152117948000011,
+      "pre_measure_seconds": 2.0000876770000104,
+      "requests_per_second": 1677.8246789617933,
+      "client_p50_ms": 0.554704,
+      "client_p95_ms": 0.821534,
+      "server_cpu_seconds": 9.879999999999995,
+      "server_cpu_us_per_request": 823.333333333333,
+      "memory_before": {
+        "cpu_seconds": 34.53,
+        "rss_bytes": 1187782656,
+        "peak_rss_bytes": 1190408192
+      },
+      "memory_after": {
+        "cpu_seconds": 44.41,
+        "rss_bytes": 1264394240,
+        "peak_rss_bytes": 1267044352
+      },
+      "snapshots": [
+        {
+          "seconds": 0.085005050999996,
+          "bytes": 81880,
+          "registered": 5094,
+          "observed": 483,
+          "events": 48663000
+        },
+        {
+          "seconds": 0.07952402400002256,
+          "bytes": 17,
+          "registered": 5094,
+          "observed": 0,
+          "events": 0
+        },
+        {
+          "seconds": 0.07350204400000848,
+          "bytes": 17,
+          "registered": 5094,
+          "observed": 0,
+          "events": 0
+        }
+      ],
+      "latency_summary_by_variant": {
+        "0": {
+          "p50_ms": 0.545057,
+          "p95_ms": 0.810327
+        },
+        "1": {
+          "p50_ms": 0.57086,
+          "p95_ms": 0.840156
+        },
+        "2": {
+          "p50_ms": 0.539626,
+          "p95_ms": 0.803653
+        },
+        "3": {
+          "p50_ms": 0.563046,
+          "p95_ms": 0.833515
+        }
+      },
+      "docker_image": "sha256:bf1e1cd1fa30bd1da8596bff12630f5e67648dfb7720a52c773c495db1f0135a",
+      "fixture_sha256": "8c04249358988bb7e1917826b309580d10e106fedcb13f5ba6138b77bc483b7a"
+    }
+  ],
+  "quarter_drift": [
+    {
+      "round": 1,
+      "mode": "none",
+      "quarter_p50_ms": [
+        0.581297,
+        0.554043,
+        0.502852,
+        0.460063
+      ],
+      "last_vs_first_percent": -20.855775963061905
+    },
+    {
+      "round": 1,
+      "mode": "method-entry",
+      "quarter_p50_ms": [
+        0.61443,
+        0.53086,
+        0.541551,
+        0.491573
+      ],
+      "last_vs_first_percent": -19.995280178376717
+    },
+    {
+      "round": 1,
+      "mode": "call-sites",
+      "quarter_p50_ms": [
+        0.634548,
+        0.579365,
+        0.527371,
+        0.510082
+      ],
+      "last_vs_first_percent": -19.614906988911784
+    },
+    {
+      "round": 2,
+      "mode": "method-entry",
+      "quarter_p50_ms": [
+        0.613132,
+        0.554876,
+        0.535525,
+        0.500714
+      ],
+      "last_vs_first_percent": -18.33504041544073
+    },
+    {
+      "round": 2,
+      "mode": "call-sites",
+      "quarter_p50_ms": [
+        0.614091,
+        0.587416,
+        0.54406,
+        0.537829
+      ],
+      "last_vs_first_percent": -12.418680618996214
+    },
+    {
+      "round": 2,
+      "mode": "none",
+      "quarter_p50_ms": [
+        0.602034,
+        0.497772,
+        0.467474,
+        0.457776
+      ],
+      "last_vs_first_percent": -23.96176960105243
+    },
+    {
+      "round": 3,
+      "mode": "call-sites",
+      "quarter_p50_ms": [
+        0.66021,
+        0.547658,
+        0.519958,
+        0.47229
+      ],
+      "last_vs_first_percent": -28.463670650247643
+    },
+    {
+      "round": 3,
+      "mode": "none",
+      "quarter_p50_ms": [
+        0.61221,
+        0.558899,
+        0.510859,
+        0.465091
+      ],
+      "last_vs_first_percent": -24.030806422632768
+    },
+    {
+      "round": 3,
+      "mode": "method-entry",
+      "quarter_p50_ms": [
+        0.618574,
+        0.559586,
+        0.518157,
+        0.523416
+      ],
+      "last_vs_first_percent": -15.383446442947813
+    }
+  ],
+  "verification_checks": "Recomputed all raw latency percentiles, CPU deltas/ticks, paired percentages, event totals, reset controls, fixture semantics/hashes, and snapshot sizes.",
+  "counter_checks_against_replay": [
+    {
+      "run": "r1-method-entry",
+      "exact_counters_matched": 483
+    },
+    {
+      "run": "r2-method-entry",
+      "exact_counters_matched": 483
+    },
+    {
+      "run": "r3-method-entry",
+      "exact_counters_matched": 483
+    },
+    {
+      "run": "r1-call-sites",
+      "exact_counters_matched": 1218
+    },
+    {
+      "run": "r2-call-sites",
+      "exact_counters_matched": 1218
+    },
+    {
+      "run": "r3-call-sites",
+      "exact_counters_matched": 1218
+    }
+  ]
+}

@@ -1,0 +1,837 @@
+{
+  "run": 48567821812,
+  "head_sha": "9b1d712e1b9eeb98e4fe5c924066f8a576bf3fae",
+  "verification": "All 30 TSV hashes, counts, metadata, scores, projected scores, evaluations, and full top ties match. Scores were recalculated without importing the experiment ranker.",
+  "dispatch": [
+    {
+      "caller": "org/opensearch/search/aggregations/BucketCollectorProcessor#processPostCollection(Lorg/apache/lucene/search/Collector;)V",
+      "opcode": "INVOKEINTERFACE",
+      "declared_callee": "java/util/Queue#isEmpty()Z",
+      "suspect": [
+        4,
+        6,
+        4,
+        6
+      ],
+      "fixed": [
+        4,
+        6,
+        4,
+        6
+      ]
+    },
+    {
+      "caller": "org/opensearch/search/aggregations/BucketCollectorProcessor#processPostCollection(Lorg/apache/lucene/search/Collector;)V",
+      "opcode": "INVOKEINTERFACE",
+      "declared_callee": "java/util/Queue#offer(Ljava/lang/Object;)Z",
+      "suspect": [
+        3,
+        5,
+        3,
+        5
+      ],
+      "fixed": [
+        3,
+        5,
+        3,
+        5
+      ]
+    },
+    {
+      "caller": "org/opensearch/search/aggregations/BucketCollectorProcessor#processPostCollection(Lorg/apache/lucene/search/Collector;)V",
+      "opcode": "INVOKEINTERFACE",
+      "declared_callee": "java/util/Queue#poll()Ljava/lang/Object;",
+      "suspect": [
+        3,
+        5,
+        3,
+        5
+      ],
+      "fixed": [
+        3,
+        5,
+        3,
+        5
+      ]
+    },
+    {
+      "caller": "org/opensearch/search/aggregations/BucketCollectorProcessor#processPostCollection(Lorg/apache/lucene/search/Collector;)V",
+      "opcode": "INVOKESPECIAL",
+      "declared_callee": "java/util/LinkedList#<init>()V",
+      "suspect": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "fixed": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "caller": "org/opensearch/search/aggregations/BucketCollectorProcessor#processPostCollection(Lorg/apache/lucene/search/Collector;)V",
+      "opcode": "INVOKEVIRTUAL",
+      "declared_callee": "org/apache/lucene/search/MultiCollector#getCollectors()[Lorg/apache/lucene/search/Collector;",
+      "suspect": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "fixed": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "caller": "org/opensearch/search/aggregations/BucketCollectorProcessor#processPostCollection(Lorg/apache/lucene/search/Collector;)V",
+      "opcode": "INVOKEVIRTUAL",
+      "declared_callee": "org/opensearch/search/aggregations/Aggregator#buildTopLevel()Lorg/opensearch/search/aggregations/InternalAggregation;",
+      "suspect": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "fixed": [
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "caller": "org/opensearch/search/aggregations/BucketCollectorProcessor#processPostCollection(Lorg/apache/lucene/search/Collector;)V",
+      "opcode": "INVOKEVIRTUAL",
+      "declared_callee": "org/opensearch/search/aggregations/BucketCollector#postCollection()V",
+      "suspect": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "fixed": [
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "caller": "org/opensearch/search/aggregations/BucketCollectorProcessor#processPostCollection(Lorg/apache/lucene/search/Collector;)V",
+      "opcode": "INVOKEVIRTUAL",
+      "declared_callee": "org/opensearch/search/aggregations/MultiBucketCollector#getCollectors()[Lorg/opensearch/search/aggregations/BucketCollector;",
+      "suspect": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "fixed": [
+        0,
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "reports": {
+    "suspect": {
+      "sources": {
+        "file": "callsite-suspect.json.gz",
+        "report_sha256": "9d5d1113f10d7ab6263aa56ec7d2a170957d8f86dfcf8fda1a7419c303aca126",
+        "server_jar_sha256": "b17ef6576a9402a17c96e553422c0f93479da9f79d916f510fa017eda6d9a66e",
+        "source_revision": "aaa555453f4713d652b52436874e11ba258d8f03",
+        "image_id": "sha256:bf1e1cd1fa30bd1da8596bff12630f5e67648dfb7720a52c773c495db1f0135a",
+        "fixture_correct": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      "registered_callsites": 16760,
+      "query_call_attempts": [
+        7260,
+        9910,
+        7078,
+        7502
+      ],
+      "rankings": {
+        "absolute": {
+          "sites": {
+            "candidates": 1218,
+            "positive_candidates": 48
+          },
+          "callers": {
+            "candidates": 365,
+            "positive_candidates": 18,
+            "evaluation_only": {
+              "org/opensearch/search/aggregations/BucketCollectorProcessor#processPostCollection(Lorg/apache/lucene/search/Collector;)V": {
+                "observed": true,
+                "score": "0",
+                "rank": null
+              },
+              "org/opensearch/search/aggregations/MultiBucketCollector#postCollection()V": {
+                "observed": true,
+                "score": "0",
+                "rank": null
+              },
+              "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#postCollection()V": {
+                "observed": true,
+                "score": "1",
+                "rank": [
+                  7,
+                  18
+                ]
+              },
+              "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#finishLeaf()V": {
+                "observed": true,
+                "score": "1",
+                "rank": [
+                  7,
+                  18
+                ]
+              }
+            }
+          },
+          "files": {
+            "candidates": 62,
+            "positive_candidates": 8,
+            "evaluation_only": {
+              "org/opensearch/search/aggregations/BucketCollectorProcessor.java": {
+                "observed": true,
+                "score": "0",
+                "rank": null
+              },
+              "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector.java": {
+                "observed": true,
+                "score": "226",
+                "rank": [
+                  1,
+                  1
+                ]
+              }
+            }
+          }
+        },
+        "ratios": {
+          "sites": {
+            "candidates": 1218,
+            "positive_candidates": 57
+          },
+          "callers": {
+            "candidates": 365,
+            "positive_candidates": 21,
+            "evaluation_only": {
+              "org/opensearch/search/aggregations/BucketCollectorProcessor#processPostCollection(Lorg/apache/lucene/search/Collector;)V": {
+                "observed": true,
+                "score": "0",
+                "rank": null
+              },
+              "org/opensearch/search/aggregations/MultiBucketCollector#postCollection()V": {
+                "observed": true,
+                "score": "0",
+                "rank": null
+              },
+              "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#postCollection()V": {
+                "observed": true,
+                "score": "1/2",
+                "rank": [
+                  5,
+                  10
+                ]
+              },
+              "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#finishLeaf()V": {
+                "observed": true,
+                "score": "1/2",
+                "rank": [
+                  5,
+                  10
+                ]
+              }
+            }
+          },
+          "files": {
+            "candidates": 62,
+            "positive_candidates": 11,
+            "evaluation_only": {
+              "org/opensearch/search/aggregations/BucketCollectorProcessor.java": {
+                "observed": true,
+                "score": "0",
+                "rank": null
+              },
+              "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector.java": {
+                "observed": true,
+                "score": "226/227",
+                "rank": [
+                  1,
+                  1
+                ]
+              }
+            }
+          }
+        }
+      },
+      "all_rounds_same": true,
+      "idle_sites_each_round": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fixed": {
+      "sources": {
+        "file": "callsite-fixed.json.gz",
+        "report_sha256": "6895a3983683002bf9ecfac3bcd65350f609f1234682d20b3f7ad1a9e8f57482",
+        "server_jar_sha256": "2642bcb5a3c219c8f74be1b90529b489eb4cff720c675374ca60c65b06d26014",
+        "source_revision": "aaa555453f4713d652b52436874e11ba258d8f03",
+        "image_id": "sha256:bf1e1cd1fa30bd1da8596bff12630f5e67648dfb7720a52c773c495db1f0135a",
+        "fixture_correct": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "registered_callsites": 16764,
+      "query_call_attempts": [
+        7260,
+        7675,
+        7078,
+        7493
+      ],
+      "rankings": {
+        "absolute": {
+          "sites": {
+            "candidates": 1217,
+            "positive_candidates": 0
+          },
+          "callers": {
+            "candidates": 364,
+            "positive_candidates": 0,
+            "evaluation_only": {
+              "org/opensearch/search/aggregations/BucketCollectorProcessor#processPostCollection(Lorg/apache/lucene/search/Collector;)V": {
+                "observed": true,
+                "score": "0",
+                "rank": null
+              },
+              "org/opensearch/search/aggregations/MultiBucketCollector#postCollection()V": {
+                "observed": false,
+                "score": null,
+                "rank": null
+              },
+              "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#postCollection()V": {
+                "observed": true,
+                "score": "0",
+                "rank": null
+              },
+              "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#finishLeaf()V": {
+                "observed": true,
+                "score": "0",
+                "rank": null
+              }
+            }
+          },
+          "files": {
+            "candidates": 62,
+            "positive_candidates": 0,
+            "evaluation_only": {
+              "org/opensearch/search/aggregations/BucketCollectorProcessor.java": {
+                "observed": true,
+                "score": "0",
+                "rank": null
+              },
+              "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector.java": {
+                "observed": true,
+                "score": "0",
+                "rank": null
+              }
+            }
+          }
+        },
+        "ratios": {
+          "sites": {
+            "candidates": 1217,
+            "positive_candidates": 9
+          },
+          "callers": {
+            "candidates": 364,
+            "positive_candidates": 3,
+            "evaluation_only": {
+              "org/opensearch/search/aggregations/BucketCollectorProcessor#processPostCollection(Lorg/apache/lucene/search/Collector;)V": {
+                "observed": true,
+                "score": "0",
+                "rank": null
+              },
+              "org/opensearch/search/aggregations/MultiBucketCollector#postCollection()V": {
+                "observed": false,
+                "score": null,
+                "rank": null
+              },
+              "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#postCollection()V": {
+                "observed": true,
+                "score": "0",
+                "rank": null
+              },
+              "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#finishLeaf()V": {
+                "observed": true,
+                "score": "0",
+                "rank": null
+              }
+            }
+          },
+          "files": {
+            "candidates": 62,
+            "positive_candidates": 3,
+            "evaluation_only": {
+              "org/opensearch/search/aggregations/BucketCollectorProcessor.java": {
+                "observed": true,
+                "score": "0",
+                "rank": null
+              },
+              "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector.java": {
+                "observed": true,
+                "score": "0",
+                "rank": null
+              }
+            }
+          }
+        }
+      },
+      "all_rounds_same": true,
+      "idle_sites_each_round": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "suspect_file_max_sites": {
+    "absolute": [
+      {
+        "site": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#prepareSelectedBuckets([J)V@24",
+        "metadata": {
+          "caller": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#prepareSelectedBuckets([J)V",
+          "source": "BestBucketsDeferringCollector.java",
+          "line": 208,
+          "ordinal": 24,
+          "opcode": "INVOKEVIRTUAL",
+          "callee": "org/apache/lucene/util/packed/PackedLongValues$Iterator#next()J"
+        },
+        "score": "226",
+        "rank": [
+          1,
+          3
+        ],
+        "counts": [
+          226,
+          452,
+          0,
+          0
+        ]
+      },
+      {
+        "site": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#prepareSelectedBuckets([J)V@25",
+        "metadata": {
+          "caller": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#prepareSelectedBuckets([J)V",
+          "source": "BestBucketsDeferringCollector.java",
+          "line": 209,
+          "ordinal": 25,
+          "opcode": "INVOKEVIRTUAL",
+          "callee": "org/apache/lucene/util/packed/PackedLongValues$Iterator#next()J"
+        },
+        "score": "226",
+        "rank": [
+          1,
+          3
+        ],
+        "counts": [
+          226,
+          452,
+          0,
+          0
+        ]
+      },
+      {
+        "site": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#prepareSelectedBuckets([J)V@26",
+        "metadata": {
+          "caller": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#prepareSelectedBuckets([J)V",
+          "source": "BestBucketsDeferringCollector.java",
+          "line": 210,
+          "ordinal": 26,
+          "opcode": "INVOKEVIRTUAL",
+          "callee": "org/opensearch/common/util/LongHash#find(J)J"
+        },
+        "score": "226",
+        "rank": [
+          1,
+          3
+        ],
+        "counts": [
+          226,
+          452,
+          0,
+          0
+        ]
+      }
+    ],
+    "ratios": [
+      {
+        "site": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#prepareSelectedBuckets([J)V@24",
+        "metadata": {
+          "caller": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#prepareSelectedBuckets([J)V",
+          "source": "BestBucketsDeferringCollector.java",
+          "line": 208,
+          "ordinal": 24,
+          "opcode": "INVOKEVIRTUAL",
+          "callee": "org/apache/lucene/util/packed/PackedLongValues$Iterator#next()J"
+        },
+        "score": "226/227",
+        "rank": [
+          1,
+          3
+        ],
+        "counts": [
+          226,
+          452,
+          0,
+          0
+        ]
+      },
+      {
+        "site": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#prepareSelectedBuckets([J)V@25",
+        "metadata": {
+          "caller": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#prepareSelectedBuckets([J)V",
+          "source": "BestBucketsDeferringCollector.java",
+          "line": 209,
+          "ordinal": 25,
+          "opcode": "INVOKEVIRTUAL",
+          "callee": "org/apache/lucene/util/packed/PackedLongValues$Iterator#next()J"
+        },
+        "score": "226/227",
+        "rank": [
+          1,
+          3
+        ],
+        "counts": [
+          226,
+          452,
+          0,
+          0
+        ]
+      },
+      {
+        "site": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#prepareSelectedBuckets([J)V@26",
+        "metadata": {
+          "caller": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#prepareSelectedBuckets([J)V",
+          "source": "BestBucketsDeferringCollector.java",
+          "line": 210,
+          "ordinal": 26,
+          "opcode": "INVOKEVIRTUAL",
+          "callee": "org/opensearch/common/util/LongHash#find(J)J"
+        },
+        "score": "226/227",
+        "rank": [
+          1,
+          3
+        ],
+        "counts": [
+          226,
+          452,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "suspect_prepareSelectedBuckets_caller_ranks": {
+    "absolute": {
+      "score": "226",
+      "rank": [
+        1,
+        1
+      ]
+    },
+    "ratios": {
+      "score": "226/227",
+      "rank": [
+        1,
+        1
+      ]
+    }
+  },
+  "suspect_positive_sites_in_patched_methods": [
+    {
+      "site": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#finishLeaf()V@1",
+      "metadata": {
+        "caller": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#finishLeaf()V",
+        "source": "BestBucketsDeferringCollector.java",
+        "line": 126,
+        "ordinal": 1,
+        "opcode": "INVOKEVIRTUAL",
+        "callee": "org/apache/lucene/util/packed/PackedLongValues$Builder#build()Lorg/apache/lucene/util/packed/PackedLongValues;"
+      },
+      "counts": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "scores": {
+        "absolute": "1",
+        "ratios": "1/2"
+      },
+      "ranks": {
+        "absolute": [
+          15,
+          48
+        ],
+        "ratios": [
+          11,
+          32
+        ]
+      }
+    },
+    {
+      "site": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#finishLeaf()V@2",
+      "metadata": {
+        "caller": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#finishLeaf()V",
+        "source": "BestBucketsDeferringCollector.java",
+        "line": 126,
+        "ordinal": 2,
+        "opcode": "INVOKEVIRTUAL",
+        "callee": "org/apache/lucene/util/packed/PackedLongValues$Builder#build()Lorg/apache/lucene/util/packed/PackedLongValues;"
+      },
+      "counts": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "scores": {
+        "absolute": "1",
+        "ratios": "1/2"
+      },
+      "ranks": {
+        "absolute": [
+          15,
+          48
+        ],
+        "ratios": [
+          11,
+          32
+        ]
+      }
+    },
+    {
+      "site": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#finishLeaf()V@3",
+      "metadata": {
+        "caller": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#finishLeaf()V",
+        "source": "BestBucketsDeferringCollector.java",
+        "line": 126,
+        "ordinal": 3,
+        "opcode": "INVOKESPECIAL",
+        "callee": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector$Entry#<init>(Lorg/apache/lucene/index/LeafReaderContext;Lorg/apache/lucene/util/packed/PackedLongValues;Lorg/apache/lucene/util/packed/PackedLongValues;)V"
+      },
+      "counts": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "scores": {
+        "absolute": "1",
+        "ratios": "1/2"
+      },
+      "ranks": {
+        "absolute": [
+          15,
+          48
+        ],
+        "ratios": [
+          11,
+          32
+        ]
+      }
+    },
+    {
+      "site": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#finishLeaf()V@4",
+      "metadata": {
+        "caller": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#finishLeaf()V",
+        "source": "BestBucketsDeferringCollector.java",
+        "line": 126,
+        "ordinal": 4,
+        "opcode": "INVOKEINTERFACE",
+        "callee": "java/util/List#add(Ljava/lang/Object;)Z"
+      },
+      "counts": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "scores": {
+        "absolute": "1",
+        "ratios": "1/2"
+      },
+      "ranks": {
+        "absolute": [
+          15,
+          48
+        ],
+        "ratios": [
+          11,
+          32
+        ]
+      }
+    },
+    {
+      "site": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#postCollection()V@0",
+      "metadata": {
+        "caller": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#postCollection()V",
+        "source": "BestBucketsDeferringCollector.java",
+        "line": 164,
+        "ordinal": 0,
+        "opcode": "INVOKEVIRTUAL",
+        "callee": "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#finishLeaf()V"
+      },
+      "counts": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "scores": {
+        "absolute": "1",
+        "ratios": "1/2"
+      },
+      "ranks": {
+        "absolute": [
+          15,
+          48
+        ],
+        "ratios": [
+          11,
+          32
+        ]
+      }
+    }
+  ],
+  "candidate_scope_comparison": {
+    "old_method_entry_methods": 483,
+    "new_callers": 365,
+    "shared_callers": 365,
+    "caller_scope_is_subset": true,
+    "file_candidates_equal": true,
+    "old_file_candidates": 62,
+    "new_file_candidates": 62,
+    "method_entry_ratio_on_shared_callers": {
+      "org/opensearch/search/aggregations/BucketCollectorProcessor#processPostCollection(Lorg/apache/lucene/search/Collector;)V": {
+        "entry_score": "0",
+        "entry_rank": null,
+        "entry_counts": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "org/opensearch/search/aggregations/MultiBucketCollector#postCollection()V": {
+        "entry_score": "0",
+        "entry_rank": null,
+        "entry_counts": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#postCollection()V": {
+        "entry_score": "1/2",
+        "entry_rank": [
+          4,
+          9
+        ],
+        "entry_counts": [
+          1,
+          2,
+          0,
+          0
+        ]
+      },
+      "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#finishLeaf()V": {
+        "entry_score": "1/3",
+        "entry_rank": [
+          12,
+          15
+        ],
+        "entry_counts": [
+          2,
+          3,
+          0,
+          0
+        ]
+      },
+      "org/opensearch/search/aggregations/bucket/BestBucketsDeferringCollector#prepareSelectedBuckets([J)V": {
+        "entry_score": "0",
+        "entry_rank": null,
+        "entry_counts": [
+          1,
+          1,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "artifacts": {
+    "callsite-suspect.json.gz": {
+      "sha256": "f526eee64a19c3987f402e170a849d79f4d166776910278b3f123c5c26da5b03",
+      "uncompressed_sha256": "9d5d1113f10d7ab6263aa56ec7d2a170957d8f86dfcf8fda1a7419c303aca126",
+      "uncompressed_bytes": 6758422,
+      "compressed_bytes": 263055
+    },
+    "callsite-fixed.json.gz": {
+      "sha256": "9246483afa9a6360d36114cbde96b71bb22b1d945c3e8ed1f447c67bbd3b38bd",
+      "uncompressed_sha256": "6895a3983683002bf9ecfac3bcd65350f609f1234682d20b3f7ad1a9e8f57482",
+      "uncompressed_bytes": 6703819,
+      "compressed_bytes": 259830
+    },
+    "method-entry-suspect.json.gz": {
+      "sha256": "fcfcf0fcb7cb15f698221021fa40f3afad0d8cecba6665e9be1021bb81e97192",
+      "uncompressed_sha256": "acb9a54c80b5f4253ad88e5a1e1cf1b354b4ddbe75513876624f3a45a000f46c",
+      "uncompressed_bytes": 990540,
+      "compressed_bytes": 68374
+    },
+    "coverage-spectrum.json.gz": {
+      "sha256": "ba76bfc8f4004d7ad03ebe562b03f1f4d4aa229c60220e1e324f33999f31d9df",
+      "uncompressed_sha256": "823bd850a1dc853607aa65b635d3605bb68f6f783ad438350cb03c94fd772f4e",
+      "uncompressed_bytes": 25075,
+      "compressed_bytes": 2741
+    }
+  },
+  "run_url": "https://github.com/moleus/cpg_rca/actions/runs/48567821812",
+  "artifact_provenance": [
+    {
+      "name": "aggregation-call-sites-suspect",
+      "id": 16416063115,
+      "sha256": "35f73e60e2493d3f081bd7f596ad6b4f61d2b35c0ceeae574d001afa313194a1"
+    },
+    {
+      "name": "aggregation-call-sites-fixed",
+      "id": 16416426735,
+      "sha256": "075b979802969058493c1674fbb9237d979ab575bbd4eee1d888e05d32ef0760"
+    },
+    {
+      "name": "aggregation-probe-overhead",
+      "id": 16415217898,
+      "sha256": "2699dd9fa2ef8b93afde73c0b84233643c7576050a5a8130fa2a0b7b02f7deb0"
+    }
+  ]
+}
