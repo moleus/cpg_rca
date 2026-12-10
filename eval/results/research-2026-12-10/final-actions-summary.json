@@ -1,0 +1,1143 @@
+{
+  "run_id": 48546515279,
+  "url": "https://github.com/moleus/cpg_rca/actions/runs/48546515279",
+  "tested_public_commit": "e7841a6066c4b6249ecc2e7e74a1873b54f1e341",
+  "equivalent_local_commit": "4433365f8e86eb34f26144a72eb445f020088445",
+  "exact_source_tree": "2941f82c4b78c2d15e5001f2511efbdc174c8a4f",
+  "cohorts": {
+    "re3": {
+      "evaluation_windows": 60,
+      "calibration_windows": 30,
+      "optional_case_summaries_present_on_one_side": [
+        {
+          "case_id": "case_0001",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0002",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0003",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0004",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0005",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0006",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0007",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0008",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0009",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0010",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0011",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0012",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0013",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0014",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0015",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0016",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0017",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0018",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0019",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0020",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0021",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0022",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0023",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0024",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0025",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0026",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0027",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0028",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0029",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0030",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0031",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0032",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0033",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0034",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0035",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0036",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0037",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0038",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0039",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0040",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0041",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0042",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0043",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0044",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0045",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0046",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0047",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0048",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0049",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0050",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0051",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0052",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0053",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0054",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0055",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0056",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0057",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0058",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0059",
+          "present_in": "local"
+        },
+        {
+          "case_id": "case_0060",
+          "present_in": "local"
+        }
+      ],
+      "primary_measures": [
+        {
+          "aggregate_rss_sampled_peak_bytes": 40087552,
+          "command": [
+            "python",
+            "-m",
+            "eval.ranking.run_blind",
+            "--inputs",
+            "run/blind",
+            "--calibration",
+            "run/calibration",
+            "--artifacts",
+            "run/artifacts",
+            "--output",
+            "run/predictions-1.json"
+          ],
+          "cpu_measurement": "waited_children",
+          "cpu_system_sec": 0.058677,
+          "cpu_user_sec": 11.802292,
+          "max_aggregate_rss_bytes": 536870912.0,
+          "returncode": 0,
+          "sample_interval_sec": 0.05,
+          "sampled_cpu_system_sec": 0.05,
+          "sampled_cpu_user_sec": 11.78,
+          "schema_version": 1,
+          "status": "ok",
+          "timeout_sec": 240.0,
+          "wall_sec": 11.885824044999993
+        },
+        {
+          "aggregate_rss_sampled_peak_bytes": 41091072,
+          "command": [
+            "python",
+            "-m",
+            "eval.ranking.run_blind",
+            "--inputs",
+            "run/blind",
+            "--calibration",
+            "run/calibration",
+            "--artifacts",
+            "run/artifacts",
+            "--output",
+            "run/predictions-2.json"
+          ],
+          "cpu_measurement": "waited_children",
+          "cpu_system_sec": 0.061902,
+          "cpu_user_sec": 11.854349,
+          "max_aggregate_rss_bytes": 536870912.0,
+          "returncode": 0,
+          "sample_interval_sec": 0.05,
+          "sampled_cpu_system_sec": 0.05,
+          "sampled_cpu_user_sec": 11.83,
+          "schema_version": 1,
+          "status": "ok",
+          "timeout_sec": 240.0,
+          "wall_sec": 11.950379886999997
+        },
+        {
+          "aggregate_rss_sampled_peak_bytes": 40235008,
+          "command": [
+            "python",
+            "-m",
+            "eval.ranking.run_blind",
+            "--inputs",
+            "run/blind",
+            "--calibration",
+            "run/calibration",
+            "--artifacts",
+            "run/artifacts",
+            "--output",
+            "run/predictions-3.json"
+          ],
+          "cpu_measurement": "waited_children",
+          "cpu_system_sec": 0.062105,
+          "cpu_user_sec": 11.885618,
+          "max_aggregate_rss_bytes": 536870912.0,
+          "returncode": 0,
+          "sample_interval_sec": 0.05,
+          "sampled_cpu_system_sec": 0.05,
+          "sampled_cpu_user_sec": 11.85,
+          "schema_version": 1,
+          "status": "ok",
+          "timeout_sec": 240.0,
+          "wall_sec": 11.968490954000004
+        }
+      ],
+      "primary_median_wall_seconds": 11.950379886999997,
+      "primary_max_sampled_rss_bytes": 41091072,
+      "primary_logical_sha256": "70f488b67116a293e8f50a9d7d9708505ba561d8468c605d25255982f3f8853d",
+      "primary_scores": {
+        "error_count": {
+          "ac1_ties": 0.0,
+          "ac3_ties": 0.76,
+          "mrr_ties": 0.4105963203463203,
+          "alarm_recall": 1.0,
+          "control_false_alarms": 0,
+          "missing_predictions": 0
+        },
+        "error_rate_excess": {
+          "ac1_ties": 0.4,
+          "ac3_ties": 0.8333333333333334,
+          "mrr_ties": 0.639702438214343,
+          "alarm_recall": 1.0,
+          "control_false_alarms": 0,
+          "missing_predictions": 0
+        },
+        "new_error_rate": {
+          "ac1_ties": 0.403030303030303,
+          "ac3_ties": 0.7024242424242424,
+          "mrr_ties": 0.5913580638637457,
+          "alarm_recall": 0.9666666666666667,
+          "control_false_alarms": 0,
+          "missing_predictions": 0
+        },
+        "volume_change": {
+          "ac1_ties": 0.6,
+          "ac3_ties": 0.7,
+          "mrr_ties": 0.6825224466891133,
+          "alarm_recall": 0.5,
+          "control_false_alarms": 0,
+          "missing_predictions": 0
+        },
+        "text_jsd": {
+          "ac1_ties": 0.06666666666666667,
+          "ac3_ties": 0.7,
+          "mrr_ties": 0.4380952380952381,
+          "alarm_recall": 0.16666666666666666,
+          "control_false_alarms": 1,
+          "missing_predictions": 0
+        },
+        "text_change": {
+          "ac1_ties": 0.5,
+          "ac3_ties": 0.7,
+          "mrr_ties": 0.6566666666666666,
+          "alarm_recall": 0.7,
+          "control_false_alarms": 0,
+          "missing_predictions": 0
+        },
+        "code_jsd": {
+          "ac1_ties": 0.7,
+          "ac3_ties": 0.9,
+          "mrr_ties": 0.8122222222222222,
+          "alarm_recall": 0.8,
+          "control_false_alarms": 0,
+          "missing_predictions": 0
+        },
+        "code_change": {
+          "ac1_ties": 0.7,
+          "ac3_ties": 0.8,
+          "mrr_ties": 0.7722222222222223,
+          "alarm_recall": 0.7666666666666667,
+          "control_false_alarms": 0,
+          "missing_predictions": 0
+        }
+      },
+      "drain_measure": {
+        "aggregate_rss_sampled_peak_bytes": 57147392,
+        "command": [
+          "python",
+          "-m",
+          "eval.ranking.run_drain_baseline",
+          "--inputs",
+          "run/blind",
+          "--calibration",
+          "run/calibration",
+          "--output",
+          "run/drain-predictions.json"
+        ],
+        "cpu_measurement": "waited_children",
+        "cpu_system_sec": 0.090672,
+        "cpu_user_sec": 20.106556,
+        "max_aggregate_rss_bytes": 536870912.0,
+        "returncode": 0,
+        "sample_interval_sec": 0.05,
+        "sampled_cpu_system_sec": 0.07,
+        "sampled_cpu_user_sec": 20.08,
+        "schema_version": 1,
+        "status": "ok",
+        "timeout_sec": 300.0,
+        "wall_sec": 20.220637942999986
+      },
+      "drain_scores": {
+        "drain_jsd": {
+          "ac1_ties": 0.7666666666666667,
+          "ac3_ties": 0.9333333333333333,
+          "mrr_ties": 0.8611111111111112,
+          "alarm_recall": 0.9,
+          "control_false_alarms": 0,
+          "missing_predictions": 0
+        },
+        "drain_change": {
+          "ac1_ties": 0.7,
+          "ac3_ties": 0.7666666666666667,
+          "mrr_ties": 0.7706349206349207,
+          "alarm_recall": 0.8333333333333334,
+          "control_false_alarms": 0,
+          "missing_predictions": 0
+        }
+      },
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 2,
+        "tests": 305,
+        "reported_cases_including_subtests": 367,
+        "passed": 303,
+        "subtests_passed": 62
+      },
+      "artifact_files": [
+        {
+          "path": "builder.log",
+          "bytes": 41807,
+          "sha256": "310cfdecbc3495bbdfa9df8500491e0165aa260104adc6c345d3bf82b74cb5da"
+        },
+        {
+          "path": "dependency-versions.txt",
+          "bytes": 400,
+          "sha256": "4205cf5b441b6eaf532722dacd4bc0d4e9c4e38ef23e367ff0d54cc1896b952f"
+        },
+        {
+          "path": "run/answers.json",
+          "bytes": 13830,
+          "sha256": "81527d2e43f0fe0934f996683e8656ac047170975d8a98b2390018ef10aab107"
+        },
+        {
+          "path": "run/calibration-validation.json",
+          "bytes": 14119,
+          "sha256": "67b6bdb922a41743be6cd57debb93c3bfd91f30b605055edd863dcc31baba2b5"
+        },
+        {
+          "path": "run/drain-predictions.json",
+          "bytes": 6489057,
+          "sha256": "84d280ad8e9f74f96b8f31f2bf6570b0ab9141edd199b33316d3e32d9224978b"
+        },
+        {
+          "path": "run/drain-scores.json",
+          "bytes": 28395,
+          "sha256": "ded492e053d20933c2b99c2eae3cccaf6a48fba66bcb09942bb1b5ae02ab6b1d"
+        },
+        {
+          "path": "run/measure-1.json",
+          "bytes": 644,
+          "sha256": "f25ad57404197e9325389d53277b68223e79508979481405b3c13ad90060765c"
+        },
+        {
+          "path": "run/measure-1.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "run/measure-1.stdout.log",
+          "bytes": 327,
+          "sha256": "85685e097f7cfe7ce3643053580f9366a2fc6fdc8c4630105668b96915ef2347"
+        },
+        {
+          "path": "run/measure-2.json",
+          "bytes": 644,
+          "sha256": "d3716dcfebb2637511a7c36d1372b0a8cc5eff8cd499f2c1a8913e2f05eea05e"
+        },
+        {
+          "path": "run/measure-2.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "run/measure-2.stdout.log",
+          "bytes": 327,
+          "sha256": "7c15157f068d209db303def25baf8d64f4f1b98e01d260783f5d81b158ae08a9"
+        },
+        {
+          "path": "run/measure-3.json",
+          "bytes": 644,
+          "sha256": "3f0bc1b482ed384d0d9ebaa7b5594abed5f4f3cc7ea126ca930708bf50d6eb53"
+        },
+        {
+          "path": "run/measure-3.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "run/measure-3.stdout.log",
+          "bytes": 327,
+          "sha256": "8ebcafb9ff7d1e4d44b085f804c46de11c12e8eb88d23875eed2ee1d0aa70993"
+        },
+        {
+          "path": "run/measure-drain.json",
+          "bytes": 617,
+          "sha256": "73b0f9b46dfef28ae95fa41a19af643147236df6317175288714faedc203adbd"
+        },
+        {
+          "path": "run/measure-drain.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "run/measure-drain.stdout.log",
+          "bytes": 301,
+          "sha256": "a7d1b72f7fcf58fa80e5f2919405417a1981309f096f00e5550883c9da3d245c"
+        },
+        {
+          "path": "run/predictions-1.json",
+          "bytes": 4447447,
+          "sha256": "c3fef01214f445518cce6517837ef714a097f833fe13f33eb2946c028be64c3c"
+        },
+        {
+          "path": "run/predictions-2.json",
+          "bytes": 4447446,
+          "sha256": "dc9a6729ef62916d56db5126d8871b3897572beb8aa47b2e0ac1f07e0b3d598e"
+        },
+        {
+          "path": "run/predictions-3.json",
+          "bytes": 4447447,
+          "sha256": "78298eb281a333c1d7f048d957054f46779195b23261f3753f0a68ef916ba59d"
+        },
+        {
+          "path": "run/repeat-comparison.json",
+          "bytes": 975,
+          "sha256": "f84e71112cb31ba7d6c3be5baa22e44afb11e8e136be7a39c87c67d9a81f7e7e"
+        },
+        {
+          "path": "run/scores-2.json",
+          "bytes": 108218,
+          "sha256": "59dc9a6d8eea05ca92ad2adbb0c5ad2c5cad7ab4932f34a30e790200823fba28"
+        },
+        {
+          "path": "run/scores-3.json",
+          "bytes": 108218,
+          "sha256": "9b88a0442b1cfc7150d99b238e58e34f3d9fa05a57e3a464fd315d69ed0a0d68"
+        },
+        {
+          "path": "run/scores.json",
+          "bytes": 108218,
+          "sha256": "ec3cc063a24816592fe387b4f4969ecca2e4c3d4844d686455a5c7a04420c1db"
+        },
+        {
+          "path": "run/validation.json",
+          "bytes": 29373,
+          "sha256": "8b0f097c6a249a2e5a41cdec4e8ec8d23137ddf93e8a598388a4b87712c0968c"
+        },
+        {
+          "path": "test-results.xml",
+          "bytes": 40559,
+          "sha256": "3c5b2df982cd64ad1b96a214e41b50a186d400596eea4c7ffcf08bfb49f42952"
+        }
+      ]
+    },
+    "re2": {
+      "evaluation_windows": 180,
+      "calibration_windows": 90,
+      "optional_case_summaries_present_on_one_side": [],
+      "primary_measures": [
+        {
+          "aggregate_rss_sampled_peak_bytes": 70316032,
+          "command": [
+            "python",
+            "-m",
+            "eval.ranking.run_blind",
+            "--inputs",
+            "run/blind",
+            "--calibration",
+            "run/calibration",
+            "--artifacts",
+            "run/artifacts",
+            "--output",
+            "run/predictions-1.json"
+          ],
+          "cpu_measurement": "waited_children",
+          "cpu_system_sec": 0.17888199999999999,
+          "cpu_user_sec": 37.380415,
+          "max_aggregate_rss_bytes": 536870912.0,
+          "returncode": 0,
+          "sample_interval_sec": 0.05,
+          "sampled_cpu_system_sec": 0.17,
+          "sampled_cpu_user_sec": 37.36,
+          "schema_version": 1,
+          "status": "ok",
+          "timeout_sec": 240.0,
+          "wall_sec": 37.597361209
+        },
+        {
+          "aggregate_rss_sampled_peak_bytes": 70488064,
+          "command": [
+            "python",
+            "-m",
+            "eval.ranking.run_blind",
+            "--inputs",
+            "run/blind",
+            "--calibration",
+            "run/calibration",
+            "--artifacts",
+            "run/artifacts",
+            "--output",
+            "run/predictions-2.json"
+          ],
+          "cpu_measurement": "waited_children",
+          "cpu_system_sec": 0.199019,
+          "cpu_user_sec": 37.290719,
+          "max_aggregate_rss_bytes": 536870912.0,
+          "returncode": 0,
+          "sample_interval_sec": 0.05,
+          "sampled_cpu_system_sec": 0.19,
+          "sampled_cpu_user_sec": 37.29,
+          "schema_version": 1,
+          "status": "ok",
+          "timeout_sec": 240.0,
+          "wall_sec": 37.537255654000006
+        },
+        {
+          "aggregate_rss_sampled_peak_bytes": 70762496,
+          "command": [
+            "python",
+            "-m",
+            "eval.ranking.run_blind",
+            "--inputs",
+            "run/blind",
+            "--calibration",
+            "run/calibration",
+            "--artifacts",
+            "run/artifacts",
+            "--output",
+            "run/predictions-3.json"
+          ],
+          "cpu_measurement": "waited_children",
+          "cpu_system_sec": 0.159247,
+          "cpu_user_sec": 37.738991,
+          "max_aggregate_rss_bytes": 536870912.0,
+          "returncode": 0,
+          "sample_interval_sec": 0.05,
+          "sampled_cpu_system_sec": 0.15,
+          "sampled_cpu_user_sec": 37.71,
+          "schema_version": 1,
+          "status": "ok",
+          "timeout_sec": 240.0,
+          "wall_sec": 37.925009044999996
+        }
+      ],
+      "primary_median_wall_seconds": 37.597361209,
+      "primary_max_sampled_rss_bytes": 70762496,
+      "primary_logical_sha256": "0b283f736208fa09953838df08f0c6fd68750718a0c53473fa887df7e7c8bf3a",
+      "primary_scores": {
+        "error_count": {
+          "ac1_ties": 0.08434343434343435,
+          "ac3_ties": 0.31636363636363635,
+          "mrr_ties": 0.2856548384275657,
+          "alarm_recall": 0.13333333333333333,
+          "control_false_alarms": 0,
+          "missing_predictions": 0
+        },
+        "error_rate_excess": {
+          "ac1_ties": 0.10404040404040404,
+          "ac3_ties": 0.2948372615039282,
+          "mrr_ties": 0.2706825426034781,
+          "alarm_recall": 0.23333333333333334,
+          "control_false_alarms": 7,
+          "missing_predictions": 0
+        },
+        "new_error_rate": {
+          "ac1_ties": 0.10101010101010101,
+          "ac3_ties": 0.29759820426487094,
+          "mrr_ties": 0.28884961244641383,
+          "alarm_recall": 0.13333333333333333,
+          "control_false_alarms": 0,
+          "missing_predictions": 0
+        },
+        "volume_change": {
+          "ac1_ties": 0.2111111111111111,
+          "ac3_ties": 0.45555555555555555,
+          "mrr_ties": 0.37681580353802574,
+          "alarm_recall": 0.17777777777777778,
+          "control_false_alarms": 3,
+          "missing_predictions": 0
+        },
+        "text_jsd": {
+          "ac1_ties": 0.2,
+          "ac3_ties": 0.37777777777777777,
+          "mrr_ties": 0.33274290524290523,
+          "alarm_recall": 0.044444444444444446,
+          "control_false_alarms": 0,
+          "missing_predictions": 0
+        },
+        "text_change": {
+          "ac1_ties": 0.2,
+          "ac3_ties": 0.4111111111111111,
+          "mrr_ties": 0.37474694030249583,
+          "alarm_recall": 0.3,
+          "control_false_alarms": 2,
+          "missing_predictions": 0
+        },
+        "code_jsd": {
+          "ac1_ties": 0.011111111111111112,
+          "ac3_ties": 0.05555555555555555,
+          "mrr_ties": 0.1678595908060194,
+          "alarm_recall": 0.022222222222222223,
+          "control_false_alarms": 1,
+          "missing_predictions": 0
+        },
+        "code_change": {
+          "ac1_ties": 0.08888888888888889,
+          "ac3_ties": 0.45555555555555555,
+          "mrr_ties": 0.31340224333279887,
+          "alarm_recall": 0.15555555555555556,
+          "control_false_alarms": 4,
+          "missing_predictions": 0
+        }
+      },
+      "drain_measure": {
+        "aggregate_rss_sampled_peak_bytes": 125300736,
+        "command": [
+          "python",
+          "-m",
+          "eval.ranking.run_drain_baseline",
+          "--inputs",
+          "run/blind",
+          "--calibration",
+          "run/calibration",
+          "--output",
+          "run/drain-predictions.json"
+        ],
+        "cpu_measurement": "waited_children",
+        "cpu_system_sec": 0.40309,
+        "cpu_user_sec": 84.063654,
+        "max_aggregate_rss_bytes": 536870912.0,
+        "returncode": 0,
+        "sample_interval_sec": 0.05,
+        "sampled_cpu_system_sec": 0.39,
+        "sampled_cpu_user_sec": 84.02,
+        "schema_version": 1,
+        "status": "ok",
+        "timeout_sec": 300.0,
+        "wall_sec": 84.47815619299999
+      },
+      "drain_scores": {
+        "drain_jsd": {
+          "ac1_ties": 0.2222222222222222,
+          "ac3_ties": 0.24444444444444444,
+          "mrr_ties": 0.33309982096093205,
+          "alarm_recall": 0.1111111111111111,
+          "control_false_alarms": 2,
+          "missing_predictions": 0
+        },
+        "drain_change": {
+          "ac1_ties": 0.24444444444444444,
+          "ac3_ties": 0.4666666666666667,
+          "mrr_ties": 0.4058956228956229,
+          "alarm_recall": 0.18888888888888888,
+          "control_false_alarms": 3,
+          "missing_predictions": 0
+        }
+      },
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 2,
+        "tests": 305,
+        "reported_cases_including_subtests": 367,
+        "passed": 303,
+        "subtests_passed": 62
+      },
+      "artifact_files": [
+        {
+          "path": "builder.log",
+          "bytes": 41807,
+          "sha256": "cf74a5aff20dacd04617ea237622571030f780eef675605212aa99091cbb47cc"
+        },
+        {
+          "path": "dependency-versions.txt",
+          "bytes": 400,
+          "sha256": "4205cf5b441b6eaf532722dacd4bc0d4e9c4e38ef23e367ff0d54cc1896b952f"
+        },
+        {
+          "path": "run/answers.json",
+          "bytes": 44850,
+          "sha256": "325956bf278e6bc0d6e79401e16d31ac07b634ae21209cf07e11808e0aafaf3c"
+        },
+        {
+          "path": "run/calibration-validation.json",
+          "bytes": 42787,
+          "sha256": "d660ba41a5a42e4c6fc8af492a9742014b63d7596faef7e0fad30d32c44eab41"
+        },
+        {
+          "path": "run/drain-predictions.json",
+          "bytes": 19276532,
+          "sha256": "448fc0d54a1a907b252c887301cf6bf4f9ee0f438a3e32c4275fa239115c2851"
+        },
+        {
+          "path": "run/drain-scores.json",
+          "bytes": 80792,
+          "sha256": "8f8fd8a7c3d1dec47cfec3d9d20208d9a61e14bd6121bfb26def1aaa01679c1b"
+        },
+        {
+          "path": "run/measure-1.json",
+          "bytes": 649,
+          "sha256": "1c92c1e910066dcefa523cc32545a6b38b3814376a63ebb0f09bcd2e1594fd9e"
+        },
+        {
+          "path": "run/measure-1.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "run/measure-1.stdout.log",
+          "bytes": 328,
+          "sha256": "204952ec41713661f84b8e64156d658626cceae72e7abffce2e49ab7d7058dbb"
+        },
+        {
+          "path": "run/measure-2.json",
+          "bytes": 644,
+          "sha256": "0afe1e27323ffe37486ac5308039ee5a307ec0e83420cbc9be908c84a50a3e13"
+        },
+        {
+          "path": "run/measure-2.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "run/measure-2.stdout.log",
+          "bytes": 323,
+          "sha256": "9b5404bd14ea96503b74406414151f16ba22867a63d8d60e8eb62066e34dc6df"
+        },
+        {
+          "path": "run/measure-3.json",
+          "bytes": 644,
+          "sha256": "49c50449fd3eeef446ff38f758e41c55d285e95d0a63217977c749ba2d0a0b1e"
+        },
+        {
+          "path": "run/measure-3.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "run/measure-3.stdout.log",
+          "bytes": 329,
+          "sha256": "95e72ff7d096fa3dd9e53c5f9289a0e3ebb3f2ee546c9e2fabc871f109514e14"
+        },
+        {
+          "path": "run/measure-drain.json",
+          "bytes": 616,
+          "sha256": "969ab9d6cc18985140c109b86eaf95e8325e4a0a12421a5573233c64b0237373"
+        },
+        {
+          "path": "run/measure-drain.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "run/measure-drain.stdout.log",
+          "bytes": 297,
+          "sha256": "4dc199a1d23721454967b2590143643cc8ac84ad3fc4080ffe7035c9ffd8788e"
+        },
+        {
+          "path": "run/measure-metrics.json",
+          "bytes": 708,
+          "sha256": "29a4265915a7e5f74f3925d5a729350d01d71eb360d193cbf9839d0e3981c639"
+        },
+        {
+          "path": "run/measure-metrics.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "run/measure-metrics.stdout.log",
+          "bytes": 462,
+          "sha256": "56b961f0fa883dd184dce611e76f7c8f1fec523302457da7ad67f343784e7a49"
+        },
+        {
+          "path": "run/metrics/evaluation.json",
+          "bytes": 83271,
+          "sha256": "949c334242e1c292905fb55f79f268ee4ceaefa788b41efbc3782a5642b4fdd2"
+        },
+        {
+          "path": "run/metrics/metric-evidence.jsonl.gz",
+          "bytes": 944639,
+          "sha256": "7d2b5855a1bd53a02bb0c214e37aac446504e9b2ce39a925f81689c9950804e7"
+        },
+        {
+          "path": "run/metrics/predictions.json",
+          "bytes": 2688083,
+          "sha256": "55fd70cdfdfc1bb104d9bc5e81954a925ce0646d5f31796be6ce5f2c6de537d4"
+        },
+        {
+          "path": "run/metrics/run.json",
+          "bytes": 404,
+          "sha256": "d333ce3aadef650b21915b135d5a789c8a027a6c8073d57f83df2620ba7e99f4"
+        },
+        {
+          "path": "run/metrics-sensitivity/comparison.json",
+          "bytes": 30186,
+          "sha256": "495a29719d02307bd59823366b0c5330b136aba2c75d79044223b024556340a3"
+        },
+        {
+          "path": "run/metrics-sensitivity/evaluation.json",
+          "bytes": 83537,
+          "sha256": "92ebaa21c1a4f5db81bbb53f6bc9a34a13ea310e52f72ab98f9c0cc1e10b2447"
+        },
+        {
+          "path": "run/metrics-sensitivity/predictions.json",
+          "bytes": 2780651,
+          "sha256": "f02c04a01d3e856a6b862fb083d9527c366fdaf1a5830f741d936640c60e6d3f"
+        },
+        {
+          "path": "run/predictions-1.json",
+          "bytes": 13278119,
+          "sha256": "efebb2094b32519ae29de6261331052af895425b510b90c2b2128903c3cbbeb8"
+        },
+        {
+          "path": "run/predictions-2.json",
+          "bytes": 13278103,
+          "sha256": "e34a1e1641518f0447eb198c7612381f78c74773742a02082874aa1123d4be5c"
+        },
+        {
+          "path": "run/predictions-3.json",
+          "bytes": 13278132,
+          "sha256": "56c7e0328ebfa805dc235c887badab3e7a61a47d16f84e858f305d8bca13dfcc"
+        },
+        {
+          "path": "run/repeat-comparison.json",
+          "bytes": 975,
+          "sha256": "7e2f8fce4a4837c8984bb25fcf6465d2787a9b3c5617a4d89c530f09a80dd1e7"
+        },
+        {
+          "path": "run/scores-2.json",
+          "bytes": 316499,
+          "sha256": "089b7fc761dc3885230019a700bd97750a0bb325acf331640ea5bd96041bd42a"
+        },
+        {
+          "path": "run/scores-3.json",
+          "bytes": 316499,
+          "sha256": "fec169420f7fcd4131f3b54f02f74004b0392139b20f074dce4015514dc20f4d"
+        },
+        {
+          "path": "run/scores.json",
+          "bytes": 316499,
+          "sha256": "4521070e15f532f32d5fcc0aac0046232027e91bfa618cc2bb5105043a4e049b"
+        },
+        {
+          "path": "run/validation.json",
+          "bytes": 88661,
+          "sha256": "be2bae701ace2c3c0bea23ce6a86320ff6e784b1193ad4b9abb85d7c364f5570"
+        },
+        {
+          "path": "test-results.xml",
+          "bytes": 40559,
+          "sha256": "28d47af87aa33c7e34852027ddfe1200d72c692a6e9651c3c5904aa6837b281a"
+        }
+      ],
+      "metrics": {
+        "fault_windows": {
+          "n": 90,
+          "top1_count": 75,
+          "top1": 0.8333333333333334,
+          "top3_count": 90,
+          "top3": 1.0,
+          "mrr": 0.9037037037037037
+        },
+        "alarm": {
+          "rule": "max_score strictly greater than max of 90 separate calibration scores",
+          "threshold": 555555.5555555555,
+          "fault_alerts": 41,
+          "fault_total": 90,
+          "control_alerts": 1,
+          "control_total": 90,
+          "fault_completed_cases": 90,
+          "fault_unknown_cases": 0,
+          "control_completed_cases": 90,
+          "control_unknown_cases": 0,
+          "alarm_recall": 0.45555555555555555,
+          "alarm_recall_bounds": {
+            "low": 0.45555555555555555,
+            "high": 0.45555555555555555
+          },
+          "control_false_alarm_rate": 0.011111111111111112,
+          "control_false_alarm_rate_completed": 0.011111111111111112,
+          "control_false_alarm_rate_bounds": {
+            "low": 0.011111111111111112,
+            "high": 0.011111111111111112
+          },
+          "calibration_expected_cases": 90,
+          "calibration_completed_cases": 90,
+          "calibration_missing_predictions": 0,
+          "calibration_failed_predictions": 0,
+          "calibration_nonfinite_predictions": 0
+        },
+        "missing_predictions": 0
+      },
+      "metrics-sensitivity": {
+        "fault_windows": {
+          "n": 90,
+          "top1_count": 81,
+          "top1": 0.9,
+          "top3_count": 89,
+          "top3": 0.9888888888888889,
+          "mrr": 0.9407407407407408
+        },
+        "alarm": {
+          "rule": "max_score strictly greater than max of 90 separate calibration scores",
+          "threshold": 1843.5589277009096,
+          "fault_alerts": 56,
+          "fault_total": 90,
+          "control_alerts": 0,
+          "control_total": 90,
+          "fault_completed_cases": 90,
+          "fault_unknown_cases": 0,
+          "control_completed_cases": 90,
+          "control_unknown_cases": 0,
+          "alarm_recall": 0.6222222222222222,
+          "alarm_recall_bounds": {
+            "low": 0.6222222222222222,
+            "high": 0.6222222222222222
+          },
+          "control_false_alarm_rate": 0.0,
+          "control_false_alarm_rate_completed": 0.0,
+          "control_false_alarm_rate_bounds": {
+            "low": 0.0,
+            "high": 0.0
+          },
+          "calibration_expected_cases": 90,
+          "calibration_completed_cases": 90,
+          "calibration_missing_predictions": 0,
+          "calibration_failed_predictions": 0,
+          "calibration_nonfinite_predictions": 0
+        },
+        "missing_predictions": 0
+      },
+      "metrics_measure": {
+        "aggregate_rss_sampled_peak_bytes": 206094336,
+        "command": [
+          "python",
+          "-m",
+          "eval.ranking.metric_baseline",
+          "run",
+          "--manifest",
+          "eval/ranking/dataset-manifest-re2-metrics.json",
+          "--protocol",
+          "eval/ranking/metrics-protocol.json",
+          "--data-root",
+          "run/metrics-source",
+          "--output",
+          "run/metrics"
+        ],
+        "cpu_measurement": "waited_children",
+        "cpu_system_sec": 0.122734,
+        "cpu_user_sec": 4.642411,
+        "max_aggregate_rss_bytes": 536870912.0,
+        "returncode": 0,
+        "sample_interval_sec": 0.05,
+        "sampled_cpu_system_sec": 0.12,
+        "sampled_cpu_user_sec": 4.64,
+        "schema_version": 1,
+        "status": "ok",
+        "timeout_sec": 180.0,
+        "wall_sec": 4.305569828999978
+      }
+    }
+  },
+  "checks": {
+    "re3_tested_source_commit_matches": true,
+    "re3_primary_payload_matches_with_optional_summary_policy": true,
+    "re3_three_complete_equal_repeats": true,
+    "re3_primary_aggregate_matches": true,
+    "re3_full_drain_payload_matches": true,
+    "re3_all_primary_commands_completed": true,
+    "re3_tests_passed": true,
+    "re2_tested_source_commit_matches": true,
+    "re2_primary_payload_matches_with_optional_summary_policy": true,
+    "re2_three_complete_equal_repeats": true,
+    "re2_primary_aggregate_matches": true,
+    "re2_full_drain_payload_matches": true,
+    "re2_all_primary_commands_completed": true,
+    "re2_tests_passed": true,
+    "metrics_all_predictions_match": true,
+    "metrics_fault_metrics_match": true,
+    "metrics_original_alarm_fields_match": true,
+    "metrics-sensitivity_all_predictions_match": true,
+    "metrics-sensitivity_fault_metrics_match": true,
+    "metrics-sensitivity_original_alarm_fields_match": true,
+    "re3_drain_measure_completed": true,
+    "re2_drain_measure_completed": true,
+    "re2_metrics_measure_completed": true
+  },
+  "comparison_exclusions": [
+    "provenance",
+    "wall_seconds",
+    "cpu_seconds",
+    "training_seconds",
+    "matching_seconds"
+  ],
+  "case_summary_policy": "Optional diagnostic case summaries are compared when present on both sides. A one-sided summary is recorded and excluded. All predictions, scores, ranks, row counts, input hashes, calibration records and model integrity fields remain in the comparison.",
+  "measurement_scope": "Each measurement wraps the full child command, including imports, input reading and final JSON export. Source download, packet preparation and static artifact building are outside the ranking measurements.",
+  "measurement_limits": "RSS is a sampled process-tree peak at 50 ms intervals. It is a lower bound on the instantaneous peak. Primary methods have three fresh processes. Drain and metric controls have one process each. Jobs use ubuntu-24.04 and Python 3.12; physical CPU details were not captured.",
+  "all_checks_passed": true
+}

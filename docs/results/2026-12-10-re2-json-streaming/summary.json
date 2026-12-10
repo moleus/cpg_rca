@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "experiment": "RE2 full-command JSON writer ABBA comparison",
+  "order": [
+    "a1",
+    "b1",
+    "b2",
+    "a2"
+  ],
+  "sources": {
+    "A": {
+      "directory": "/workspace/scratch/8b6a281c6c00/ranking-json-baseline",
+      "commit": "40dc847aca9d867e36b5041f4913770d7ab39b09",
+      "runner_sha256": "7ce9078666ba2034ce46eb932ccffe20bc9169e6b53788c5e35d0731e5a587a5",
+      "measure_command_sha256": "6dd0312f009024bd9c9140e17fe90c669e21337411c502d0577e6922a13801a2",
+      "algorithm_sha256": "26821ae0451da4eb28eb329309aaf1c55110d2bfab0d7065f67253762f5280d4",
+      "matcher_sha256": "ec5ff27d90f5ba6acca39c2c18a6c6fe155ddd1353a3f0a91eee23eabeb2a867"
+    },
+    "B": {
+      "directory": "/workspace/scratch/8b6a281c6c00/review-fix-work",
+      "commit": "8167b85379c66f5f7dee1e956c2de1a6621b5fda",
+      "runner_sha256": "f2bea2162b343b8a1a48782a36bbc21929fc62b9d6357708538ebeede77756b1",
+      "measure_command_sha256": "6dd0312f009024bd9c9140e17fe90c669e21337411c502d0577e6922a13801a2",
+      "algorithm_sha256": "26821ae0451da4eb28eb329309aaf1c55110d2bfab0d7065f67253762f5280d4",
+      "matcher_sha256": "ec5ff27d90f5ba6acca39c2c18a6c6fe155ddd1353a3f0a91eee23eabeb2a867"
+    }
+  },
+  "environment": {
+    "PYTHONHASHSEED": "0"
+  },
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cache_policy": "No cache flush. Each command uses a fresh process. File system page cache is shared.",
+  "evaluation_manifest_sha256": "cebf00cf2a54a9d497371b3bf4e8c5183a4fbf1da541c39d36d44e4f5c430851",
+  "calibration_manifest_sha256": "af435b34c559d48513d83691d76ca400cee50da00694b551a2a56c8dc7f1003f",
+  "measurement": {
+    "scope": "Fresh full RE2 ranking processes, including imports and final JSON output; sampled process-tree RSS.",
+    "sample_interval_seconds": 0.05,
+    "timeout_seconds": 240,
+    "rss_limit_mib": 512
+  },
+  "runs": [
+    {
+      "run": "a1",
+      "variant": "A",
+      "wall_seconds": 42.981587470000704,
+      "sampled_process_tree_peak_rss_bytes": 114503680,
+      "sampled_process_tree_peak_rss_mib": 109.19921875,
+      "internal_pre_serialization_wall_seconds": 42.358088381000016,
+      "internal_pre_serialization_peak_rss_bytes": 63557632,
+      "prediction_bytes": 13278127,
+      "predictions_sha256": "cac8782b839409bd2dbb597516bc7e11152641e73397a968983ca07520a12efc",
+      "logical_sha256": "0b283f736208fa09953838df08f0c6fd68750718a0c53473fa887df7e7c8bf3a",
+      "resources_sha256": "58cd1c70f62ab81bf31d0de566b8d8ec08e782356d9132b4a3db820c670bfa59"
+    },
+    {
+      "run": "b1",
+      "variant": "B",
+      "wall_seconds": 41.902286399999866,
+      "sampled_process_tree_peak_rss_bytes": 63606784,
+      "sampled_process_tree_peak_rss_mib": 60.66015625,
+      "internal_pre_serialization_wall_seconds": 41.50141876499947,
+      "internal_pre_serialization_peak_rss_bytes": 63373312,
+      "prediction_bytes": 13278123,
+      "predictions_sha256": "fc88cd6d4aef9cd22d3e42851670375d45b7d2239d0720db022f33fa9d4c61a1",
+      "logical_sha256": "0b283f736208fa09953838df08f0c6fd68750718a0c53473fa887df7e7c8bf3a",
+      "resources_sha256": "9f47fea89c9b5fbedce887a7b0d6c4ca383af8852febc6049fa2085719fed68d"
+    },
+    {
+      "run": "b2",
+      "variant": "B",
+      "wall_seconds": 40.7895821889997,
+      "sampled_process_tree_peak_rss_bytes": 63873024,
+      "sampled_process_tree_peak_rss_mib": 60.9140625,
+      "internal_pre_serialization_wall_seconds": 40.33316631699927,
+      "internal_pre_serialization_peak_rss_bytes": 63483904,
+      "prediction_bytes": 13278121,
+      "predictions_sha256": "25ac50b38dec9d837d1c135e29005f91f0d6fc0bf377217c52c13040412490c9",
+      "logical_sha256": "0b283f736208fa09953838df08f0c6fd68750718a0c53473fa887df7e7c8bf3a",
+      "resources_sha256": "3727b15b9a18b9aa324e6e356761f5c6a77075a0fc2b2d2ca3976e4f4443734f"
+    },
+    {
+      "run": "a2",
+      "variant": "A",
+      "wall_seconds": 40.90240409300077,
+      "sampled_process_tree_peak_rss_bytes": 126169088,
+      "sampled_process_tree_peak_rss_mib": 120.32421875,
+      "internal_pre_serialization_wall_seconds": 40.36965356499968,
+      "internal_pre_serialization_peak_rss_bytes": 63299584,
+      "prediction_bytes": 13278123,
+      "predictions_sha256": "a754f4db15bbf3dea8ad3014941c78e987028771aa5bc1e229e47620e4430f93",
+      "logical_sha256": "0b283f736208fa09953838df08f0c6fd68750718a0c53473fa887df7e7c8bf3a",
+      "resources_sha256": "15bde089d14445149db5a6d6b829f8053839535713b4211a68162555aa3311a7"
+    }
+  ],
+  "aggregate": {
+    "A": {
+      "runs": 2,
+      "median_full_wall_seconds": 41.94199578150074,
+      "median_sampled_peak_rss_bytes": 120336384.0,
+      "min_sampled_peak_rss_bytes": 114503680,
+      "max_sampled_peak_rss_bytes": 126169088
+    },
+    "B": {
+      "runs": 2,
+      "median_full_wall_seconds": 41.345934294499784,
+      "median_sampled_peak_rss_bytes": 63739904.0,
+      "min_sampled_peak_rss_bytes": 63606784,
+      "max_sampled_peak_rss_bytes": 63873024
+    }
+  },
+  "observed_change": {
+    "median_rss_reduction_bytes": 56596480.0,
+    "median_rss_reduction_fraction": 0.47031893529391744,
+    "median_wall_change_seconds": -0.5960614870009522,
+    "every_candidate_peak_below_every_baseline_peak": true
+  },
+  "parity": {
+    "full_logical_payloads_equal": true,
+    "evaluation_cases_per_run": 180,
+    "methods_per_case": 8,
+    "calibration_cases_per_run": 90,
+    "all_case_method_records_equal": true,
+    "calibration_maxima_equal": true,
+    "all_runs_completed": true,
+    "excluded_from_logical_comparison": [
+      "provenance",
+      "wall_seconds"
+    ],
+    "exact_bytes_on_same_payload": true,
+    "same_payload_source": "predictions-a1.json",
+    "same_payload_bytes": 13278127,
+    "same_payload_sha256": "cac8782b839409bd2dbb597516bc7e11152641e73397a968983ca07520a12efc",
+    "same_payload_streamed_sha256": "cac8782b839409bd2dbb597516bc7e11152641e73397a968983ca07520a12efc",
+    "same_payload_legacy_sha256": "cac8782b839409bd2dbb597516bc7e11152641e73397a968983ca07520a12efc"
+  },
+  "limits": [
+    "Two runs per variant on one machine; descriptive medians, not an inferential benchmark.",
+    "ABBA reduces simple order bias but does not remove shared page-cache or host-load effects.",
+    "RSS is a sampled process-tree peak at 50 ms intervals, not a continuous exact peak.",
+    "The internal RSS/time marks are taken before final JSON serialization; they are not full-command measures.",
+    "The payload and match cache still remain in memory. This change only avoids building the complete JSON text at once.",
+    "No ranking formula, input selection, calibration rule, protocol, or main workflow was changed."
+  ]
+}

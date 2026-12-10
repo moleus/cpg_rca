@@ -1,0 +1,25 @@
+{
+  "file": "local-research-history.bundle",
+  "bytes": 3430056,
+  "sha256": "5a84fe6bad4d1fdb8fc2536d556165e70fc941b9da58b80cf2a10faaf6218a74",
+  "scope": "Local task commit history, including original protocol commits and separate fix branches. Public repository content only.",
+  "snapshot_head": "dbab1a9dee9ac0d480f4d993505c4c9375a2ea31",
+  "requires_public_commits": [
+    "859f306e7ff0067e5622bded4cc8ba57a1f6ea4a",
+    "a8b8ab1e203583dc11d686ac53a4e0bba29af1c9"
+  ],
+  "heads": [
+    "aad2f5bb2ddc71aa8c2fdae2adf008ae80a726a5 refs/heads/experiment/blind-ranking-packets",
+    "91ea5a804850d446f09fb854cff600777d2e8f5c refs/heads/experiment/drain-ranking-baseline",
+    "5a63252bba27e7f9d694e4e4e44a5d5bffac6f94 refs/heads/fix/agent-selection-v2",
+    "24df5005b04d81d2cdf84c401c0c78ef98d0dab7 refs/heads/fix/comparison-shared-matcher",
+    "7de9b3cf163ee828a9a94759c21150de90a0afcd refs/heads/fix/interprocedural-contract-2026-12-10",
+    "dbab1a9dee9ac0d480f4d993505c4c9375a2ea31 refs/heads/research/rca-ranking-2026-12-10",
+    "c2f4c891db5e34db3a7b3af339632260e797e484 refs/heads/research/rca-ranking-data",
+    "82802b1025cbfb2e7e39a9b98396386e78c555bb refs/heads/review/agent-evidence",
+    "97095c5f0144eda575af7024762944028d32fe4a refs/heads/review/agent-score-completion",
+    "23e54065e4925ef29188487d947a52566bc73e1a refs/heads/review/ranking-evaluation-fixes",
+    "a7fde0ea681053c03b7e07f55fa6da7e5ac050e0 refs/heads/review/ranking-json-stream"
+  ],
+  "note": "The GitHub branch is published as content-identical snapshots. This bundle retains local commit IDs used in protocols and provenance. Local commit timestamps do not constitute external preregistration."
+}

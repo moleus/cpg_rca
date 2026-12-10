@@ -1,0 +1,317 @@
+{
+  "run_id": 48543589304,
+  "workflow_conclusion": "failure",
+  "failure": "RE2 metric sensitivity primary file hash includes changed code metadata",
+  "files": [
+    {
+      "path": "re3/builder.log",
+      "bytes": 41807,
+      "sha256": "07d54f428fd1f78c11e58272e7a8018f3e36e5bd8ab066d6d880992e565a1f3b"
+    },
+    {
+      "path": "re3/dependency-versions.txt",
+      "bytes": 400,
+      "sha256": "4205cf5b441b6eaf532722dacd4bc0d4e9c4e38ef23e367ff0d54cc1896b952f"
+    },
+    {
+      "path": "re3/run/answers.json",
+      "bytes": 13830,
+      "sha256": "81527d2e43f0fe0934f996683e8656ac047170975d8a98b2390018ef10aab107"
+    },
+    {
+      "path": "re3/run/calibration-validation.json",
+      "bytes": 14119,
+      "sha256": "67b6bdb922a41743be6cd57debb93c3bfd91f30b605055edd863dcc31baba2b5"
+    },
+    {
+      "path": "re3/run/drain-predictions.json",
+      "bytes": 6489082,
+      "sha256": "e39c24dc5381822c099b6e8a9a2c3247fd0f832e4f7e41d9e88267617a6563cc"
+    },
+    {
+      "path": "re3/run/drain-scores.json",
+      "bytes": 28395,
+      "sha256": "343a51ef3ce1237fad627763904927ad99e3c3b6ed9cd107b6b76bd93faef4a4"
+    },
+    {
+      "path": "re3/run/measure-1.json",
+      "bytes": 640,
+      "sha256": "d5ab2a26f607fe8cde4b6065dafd9b19917932d44213280c95a2b7fd229f4028"
+    },
+    {
+      "path": "re3/run/measure-1.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "re3/run/measure-1.stdout.log",
+      "bytes": 327,
+      "sha256": "7c19fc6aa857ac47c7d518bd4f7f0e031a7491733557023a6b125e5ab19914aa"
+    },
+    {
+      "path": "re3/run/measure-2.json",
+      "bytes": 641,
+      "sha256": "f3f83a74f171afd212c29811e1fcb47f74537903df7e90cfeda13e71de5d5cc6"
+    },
+    {
+      "path": "re3/run/measure-2.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "re3/run/measure-2.stdout.log",
+      "bytes": 327,
+      "sha256": "04cf72b4b891c6d5a1427b1cd0fe8c3835ae5921006106447a7d233dbb259335"
+    },
+    {
+      "path": "re3/run/measure-3.json",
+      "bytes": 641,
+      "sha256": "20378fe777c4f5cddecf280913e6dda80c20b8126eb33697ef8da0652fa03567"
+    },
+    {
+      "path": "re3/run/measure-3.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "re3/run/measure-3.stdout.log",
+      "bytes": 326,
+      "sha256": "79991f20caaee60db182835bda0c74c9659a2302d7535fcadfc15dec68b6204b"
+    },
+    {
+      "path": "re3/run/measure-drain.json",
+      "bytes": 617,
+      "sha256": "9bc82cd06b94ce5e7fb5178eff644a4a5964d6801bab4299904ffa09c66723a1"
+    },
+    {
+      "path": "re3/run/measure-drain.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "re3/run/measure-drain.stdout.log",
+      "bytes": 301,
+      "sha256": "6b89422402b9e0757a355563d697fbd5713557a89bf4d95676b0e46bdf6b675c"
+    },
+    {
+      "path": "re3/run/predictions-1.json",
+      "bytes": 4447455,
+      "sha256": "bda20155ba9b69327074e5587f73aadb70ed351664eb8320f4d08ad62d7ba0d3"
+    },
+    {
+      "path": "re3/run/predictions-2.json",
+      "bytes": 4447457,
+      "sha256": "b3997505ab253e5afae0a67ced48c61cf07c92ab6d958fe02d780a12ccb79d17"
+    },
+    {
+      "path": "re3/run/predictions-3.json",
+      "bytes": 4447459,
+      "sha256": "64315f83b70632bcf44405a5c3672d424b9e83bfd48770b1e92cdbf0a05a485e"
+    },
+    {
+      "path": "re3/run/repeat-comparison.json",
+      "bytes": 975,
+      "sha256": "94e97929cfa7297900e211a2d4dcc44d35a3a8896c1e83cff7a414fe857629b3"
+    },
+    {
+      "path": "re3/run/scores-2.json",
+      "bytes": 108218,
+      "sha256": "7748c87e72fefaaddbdd566216bf1f998a2918d8a0bc8c0384188a27641c86b5"
+    },
+    {
+      "path": "re3/run/scores-3.json",
+      "bytes": 108218,
+      "sha256": "5d2bff4bdb23fd2689c20b72f5827988743e1bb894e52eaaf4f6aa53b849cf7d"
+    },
+    {
+      "path": "re3/run/scores.json",
+      "bytes": 108218,
+      "sha256": "d1d518a096757209135b5dd26404695f7931284eff79ec46df55d7c298c8528f"
+    },
+    {
+      "path": "re3/run/validation.json",
+      "bytes": 29373,
+      "sha256": "8b0f097c6a249a2e5a41cdec4e8ec8d23137ddf93e8a598388a4b87712c0968c"
+    },
+    {
+      "path": "re3/test-results.xml",
+      "bytes": 39618,
+      "sha256": "146f0e50ec0ad226fbd6cdf33416f04d6fc0e1411f8d4bc43d8d1caa95aeb326"
+    },
+    {
+      "path": "re2/builder.log",
+      "bytes": 41807,
+      "sha256": "a344ba7fab9020982373a054ddda8abe6693b97001e9752808f067729b84d31f"
+    },
+    {
+      "path": "re2/dependency-versions.txt",
+      "bytes": 400,
+      "sha256": "4205cf5b441b6eaf532722dacd4bc0d4e9c4e38ef23e367ff0d54cc1896b952f"
+    },
+    {
+      "path": "re2/run/answers.json",
+      "bytes": 44850,
+      "sha256": "325956bf278e6bc0d6e79401e16d31ac07b634ae21209cf07e11808e0aafaf3c"
+    },
+    {
+      "path": "re2/run/calibration-validation.json",
+      "bytes": 42787,
+      "sha256": "d660ba41a5a42e4c6fc8af492a9742014b63d7596faef7e0fad30d32c44eab41"
+    },
+    {
+      "path": "re2/run/drain-predictions.json",
+      "bytes": 19276798,
+      "sha256": "3b405b6551df87829f1057ffe917ad7869639e6832a84aef66096c7cc4ad93b5"
+    },
+    {
+      "path": "re2/run/drain-scores.json",
+      "bytes": 80792,
+      "sha256": "5ec3c31ea471ce502861d2c0b3f6bb69a3e46a1a42f176117a27d99a848714c8"
+    },
+    {
+      "path": "re2/run/measure-1.json",
+      "bytes": 655,
+      "sha256": "df30f601cd40e453b66d101b40b8245efdb9e8b3c51685c8b6a87561ac13a97f"
+    },
+    {
+      "path": "re2/run/measure-1.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "re2/run/measure-1.stdout.log",
+      "bytes": 329,
+      "sha256": "545440e61d0ed97382eb2cfa981615a9dbd1e3468945d6f3851155f1568cf7db"
+    },
+    {
+      "path": "re2/run/measure-2.json",
+      "bytes": 645,
+      "sha256": "86acec4ebe1263084bb80f6aab95c1f2a42cbe5dc7084aebbad1cc6568b4fde9"
+    },
+    {
+      "path": "re2/run/measure-2.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "re2/run/measure-2.stdout.log",
+      "bytes": 328,
+      "sha256": "9f388f3d92d060e265d6103b9f0ec82b4ed012b4eae1b1957eede0463ec230e2"
+    },
+    {
+      "path": "re2/run/measure-3.json",
+      "bytes": 644,
+      "sha256": "ba3117856a3134a48b5efaf1851f37432937f91658fc4360d80844757162ada7"
+    },
+    {
+      "path": "re2/run/measure-3.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "re2/run/measure-3.stdout.log",
+      "bytes": 328,
+      "sha256": "70258e28897cb61fe92f5f787d9fe071620e396060cb2a9d9aee86e51a2b6183"
+    },
+    {
+      "path": "re2/run/measure-drain.json",
+      "bytes": 616,
+      "sha256": "bb554a163223c453af1b372adb2a3b1055ed90ce389317e5b3a4bb5049a175d8"
+    },
+    {
+      "path": "re2/run/measure-drain.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "re2/run/measure-drain.stdout.log",
+      "bytes": 297,
+      "sha256": "054cb5760cbcaeb1a8d5a8403b7074124f40b012c617b6afc165a13ade510128"
+    },
+    {
+      "path": "re2/run/measure-metrics.json",
+      "bytes": 708,
+      "sha256": "e026cd402040db56a998b7c20425f45770a08e913840c3908f7abb6727d65066"
+    },
+    {
+      "path": "re2/run/measure-metrics.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "re2/run/measure-metrics.stdout.log",
+      "bytes": 461,
+      "sha256": "a18fea315d996109492c789377b972a95f4565322a05167645814996a534929c"
+    },
+    {
+      "path": "re2/run/metrics/evaluation.json",
+      "bytes": 83271,
+      "sha256": "f30336677eac27a3836ae8efa2b2df2bbe701ca3500fba75ae4b8d3ab27c7736"
+    },
+    {
+      "path": "re2/run/metrics/metric-evidence.jsonl.gz",
+      "bytes": 944639,
+      "sha256": "7d2b5855a1bd53a02bb0c214e37aac446504e9b2ce39a925f81689c9950804e7"
+    },
+    {
+      "path": "re2/run/metrics/predictions.json",
+      "bytes": 2688083,
+      "sha256": "fb023b87d5a0c546669a700fc5e717d58660a34425466811900bca72902c47cf"
+    },
+    {
+      "path": "re2/run/metrics/run.json",
+      "bytes": 403,
+      "sha256": "ec0502d633bc9555174d81d778a0d418b2750dda8f7e0f28f3f33fec845ac238"
+    },
+    {
+      "path": "re2/run/predictions-1.json",
+      "bytes": 13278136,
+      "sha256": "3ef4f1ec3411dffd256195d9e840f9213b5988369137910ffc02c9b6c2b02ba0"
+    },
+    {
+      "path": "re2/run/predictions-2.json",
+      "bytes": 13278133,
+      "sha256": "081d5a87dbd94744d09d73c3a433b3a0dde0f2695bd8886f70d7d3ea32a3c109"
+    },
+    {
+      "path": "re2/run/predictions-3.json",
+      "bytes": 13278112,
+      "sha256": "90c2674259b7cac75f94e84dc6cd28a3c915f4a965b02ff6621485ed112f09f3"
+    },
+    {
+      "path": "re2/run/repeat-comparison.json",
+      "bytes": 975,
+      "sha256": "1eb94652b2f9451cc19265c28d86c6b69e6ff6e6fde52b406f415d725e51631c"
+    },
+    {
+      "path": "re2/run/scores-2.json",
+      "bytes": 316499,
+      "sha256": "ac2a0c0f28054a9e1b5b254c57aaf22f485c91eb6e1640571a4158475a14b00a"
+    },
+    {
+      "path": "re2/run/scores-3.json",
+      "bytes": 316499,
+      "sha256": "b13025ec05d4ca629bb02a8bcd65e75f75fb5ceeadc46e734dd9021e495bb7f7"
+    },
+    {
+      "path": "re2/run/scores.json",
+      "bytes": 316499,
+      "sha256": "6c88c10c857da43d8d2ae594833e66154937fead5b547b4e8041bfe4ee9ca343"
+    },
+    {
+      "path": "re2/run/validation.json",
+      "bytes": 88661,
+      "sha256": "be2bae701ace2c3c0bea23ce6a86320ff6e784b1193ad4b9abb85d7c364f5570"
+    },
+    {
+      "path": "re2/test-results.xml",
+      "bytes": 39619,
+      "sha256": "69e7dff58f168dc8bf64d3c133cabc04c2e6a91027bed5345fdc304e06a84243"
+    }
+  ],
+  "archive": {
+    "file": "actions-replay-1-evidence.tar.xz",
+    "bytes": 2730032,
+    "sha256": "fba36ee4b7838bc06042a687be896d117656de5598c469144eba0b5b8fec515c"
+  }
+}

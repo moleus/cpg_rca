@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "experiment": "RE2 full-command JSON writer ABBA comparison",
+  "baseline_commit": "40dc847aca9d867e36b5041f4913770d7ab39b09",
+  "candidate_commit": "8167b85",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 8010,
+      "sha256": "46460435aec41421039a737fa1b33f52f1246331aa6f5d18562c52083505a2d7"
+    },
+    {
+      "path": "execution.json",
+      "bytes": 6355,
+      "sha256": "06f3f320f7894b7dbb968d3c83f2eeeb83c696822edb396cbe99999b45b19dd1"
+    },
+    {
+      "path": "resources-a1.json",
+      "bytes": 855,
+      "sha256": "58cd1c70f62ab81bf31d0de566b8d8ec08e782356d9132b4a3db820c670bfa59"
+    },
+    {
+      "path": "resources-a1.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "resources-a1.stdout.log",
+      "bytes": 329,
+      "sha256": "f6177a22283315cd406b337fafb6b46b7b91fe7e2485c2a17b5dce132189cb01"
+    },
+    {
+      "path": "resources-a2.json",
+      "bytes": 854,
+      "sha256": "15bde089d14445149db5a6d6b829f8053839535713b4211a68162555aa3311a7"
+    },
+    {
+      "path": "resources-a2.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "resources-a2.stdout.log",
+      "bytes": 328,
+      "sha256": "3bb8e7e5745eb8880bd5adeb9ff83206863d88dc2165d0089a4cdb8d82f3245f"
+    },
+    {
+      "path": "resources-b1.json",
+      "bytes": 854,
+      "sha256": "9f47fea89c9b5fbedce887a7b0d6c4ca383af8852febc6049fa2085719fed68d"
+    },
+    {
+      "path": "resources-b1.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "resources-b1.stdout.log",
+      "bytes": 328,
+      "sha256": "519f20a79b1632f05b9fcb3c128eeb303738f087156ec3b832d68a99fe8c5b98"
+    },
+    {
+      "path": "resources-b2.json",
+      "bytes": 851,
+      "sha256": "3727b15b9a18b9aa324e6e356761f5c6a77075a0fc2b2d2ca3976e4f4443734f"
+    },
+    {
+      "path": "resources-b2.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "resources-b2.stdout.log",
+      "bytes": 328,
+      "sha256": "259089a5e708e2a4039e9ed1fe2a36f7fb2d18f56bff806263b87c03beb93140"
+    },
+    {
+      "path": "run_abba.py",
+      "bytes": 3170,
+      "sha256": "c16765dada486a685521b5ee4c0c3ff12f5268536e3acfe8674721d8679f16b0"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 6677,
+      "sha256": "af37c61c5247ddb2cad90f0b8b0245147bb2dc6a2f0c9296643f0f84137e3350"
+    },
+    {
+      "path": "verify_outputs.py",
+      "bytes": 2265,
+      "sha256": "5aa784b6562fc632493d5c5061305be0a4755915875aada9a9d827fc047c91b9"
+    },
+    {
+      "path": "writer.patch",
+      "bytes": 1390,
+      "sha256": "be231ea2f4d20fc5516ffecf950a90059e86f4bcf2dc38282b7d4f25ac8bb9a0"
+    }
+  ],
+  "prediction_storage": "Full predictions remain in the scratch output directory named in execution.json. summary.json records their byte counts and hashes."
+}

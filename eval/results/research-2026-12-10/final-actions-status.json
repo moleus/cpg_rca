@@ -1,0 +1,248 @@
+{
+  "run_id": 48546515279,
+  "url": "https://github.com/moleus/cpg_rca/actions/runs/48546515279",
+  "source_commit": "e7841a6066c4b6249ecc2e7e74a1873b54f1e341",
+  "jobs": [
+    {
+      "id": 149151993604,
+      "name": "reproduce (re3, eval/ranking/dataset-manifest.json)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install fixed dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run regression tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build current static artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Download pinned public data and validate hashes",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare separate evaluation and calibration windows",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run frozen methods in three fresh processes",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Score saved predictions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compare logical predictions across repeats",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run frozen Drain3 control",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Score saved Drain3 predictions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Download pinned RE2 metrics",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run fixed metric control",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Score saved metric predictions",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Replay the fixed metric sensitivity check",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Save reproducible evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 149151994457,
+      "name": "reproduce (re2, eval/ranking/dataset-manifest-re2.json)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install fixed dependencies",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run regression tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build current static artifacts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Download pinned public data and validate hashes",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare separate evaluation and calibration windows",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run frozen methods in three fresh processes",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Score saved predictions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compare logical predictions across repeats",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run frozen Drain3 control",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Score saved Drain3 predictions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Download pinned RE2 metrics",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run fixed metric control",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Score saved metric predictions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Replay the fixed metric sensitivity check",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save reproducible evidence",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16405939345,
+      "name": "rca-ranking-re2-48546515279",
+      "size_in_bytes": 4518602,
+      "expired": false
+    },
+    {
+      "id": 16405808835,
+      "name": "rca-ranking-re3-48546515279",
+      "size_in_bytes": 1052530,
+      "expired": false
+    }
+  ],
+  "previous_full_attempt": 48543589304
+}

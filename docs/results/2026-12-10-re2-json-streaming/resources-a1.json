@@ -1,0 +1,28 @@
+{
+  "aggregate_rss_sampled_peak_bytes": 114503680,
+  "command": [
+    "/workspace/scratch/8b6a281c6c00/venv/bin/python",
+    "-m",
+    "eval.ranking.run_blind",
+    "--inputs",
+    "/workspace/scratch/8b6a281c6c00/data/rcaeval-re2/blind",
+    "--calibration",
+    "/workspace/scratch/8b6a281c6c00/data/rcaeval-re2/calibration",
+    "--artifacts",
+    "/workspace/scratch/8b6a281c6c00/artifacts/current",
+    "--output",
+    "/workspace/scratch/8b6a281c6c00/re2-json-abba/predictions-a1.json"
+  ],
+  "cpu_measurement": "waited_children",
+  "cpu_system_sec": 1.493288,
+  "cpu_user_sec": 41.061217,
+  "max_aggregate_rss_bytes": 536870912.0,
+  "returncode": 0,
+  "sample_interval_sec": 0.05,
+  "sampled_cpu_system_sec": 1.49,
+  "sampled_cpu_user_sec": 41.04,
+  "schema_version": 1,
+  "status": "ok",
+  "timeout_sec": 240.0,
+  "wall_sec": 42.981587470000704
+}

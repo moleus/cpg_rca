@@ -1,0 +1,1 @@
+{"status": "completed", "evaluation": {"expected_cases": 180, "completed_cases": 180, "failed_cases": 0, "pending_cases": 0}, "calibration_cases": 90, "calibration_completed": 90, "wall_seconds": 40.36965356499968, "peak_rss_bytes": 63299584, "output_sha256": "a754f4db15bbf3dea8ad3014941c78e987028771aa5bc1e229e47620e4430f93"}
