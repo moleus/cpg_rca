@@ -1,0 +1,10 @@
+{
+  "protocol_commit": "c223cd2",
+  "runner_commit": "6933058",
+  "prediction_sha256": "fd83d0c3c5739d4983fe1c095f44f9d18333c740e801ba6e629d622aa49a5f77",
+  "case_count": 60,
+  "calibration_count": 30,
+  "algorithm_sha256": "b057ceb2d97ed7337cb0df30a323236d9e67284d216a23837e96bdadf1d81fbc",
+  "labels_read_after_prediction": true,
+  "note": "This checkpoint was created before opening answers.json. Labels are not an argument of run_blind."
+}

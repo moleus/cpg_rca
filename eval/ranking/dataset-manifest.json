@@ -1,0 +1,390 @@
+{
+  "dataset": "phamquiluan/RCAEval",
+  "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+  "cohort": "RE3-OB",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7887,
+      "sha256": "c2990bbe2e040a8d2f55fdd47c4f47f02223d8ea098e5d6e8851585a64956a0f",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/README.md"
+    },
+    {
+      "path": "cases.parquet",
+      "bytes": 31157,
+      "sha256": "ec0008c90d0c97076bc98370ac824c3c5a49be95d00bd6d6044ea8061861d271",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/cases.parquet"
+    },
+    {
+      "path": "re3ob_adservice_f3_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "cbe30ff13bb6f3da75dcc04cf201c3a5bef0a9cda7cd18ebd0f028d170487716",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f3_1/inject_time.txt"
+    },
+    {
+      "path": "re3ob_adservice_f3_1/logs.parquet",
+      "bytes": 129908,
+      "sha256": "d8fb490a359db7cda3ce618ce51251ceec89b90026839f90a891391e3d51b197",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f3_1/logs.parquet"
+    },
+    {
+      "path": "re3ob_adservice_f3_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "8d6ea2e704d046650c16c261b66cf7bb39a065dc9c6faee89fa7cdbcfebca739",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f3_2/inject_time.txt"
+    },
+    {
+      "path": "re3ob_adservice_f3_2/logs.parquet",
+      "bytes": 122791,
+      "sha256": "19915aae6250a1594291e15151735be347a655864077cd52b8ae8168e7344776",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f3_2/logs.parquet"
+    },
+    {
+      "path": "re3ob_adservice_f3_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "8514ff390a737e18e9fc90ee938841a4fb0ec38fae806550027031dc6b849257",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f3_3/inject_time.txt"
+    },
+    {
+      "path": "re3ob_adservice_f3_3/logs.parquet",
+      "bytes": 124252,
+      "sha256": "f6ad546ada7bf096e02430d74d3d30f6e7b266fe6434c2fdcbfe5c6c926a0efc",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f3_3/logs.parquet"
+    },
+    {
+      "path": "re3ob_adservice_f4_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "c81bebc12ab5bcedfeec566430752ec960b5223a7724bb35dc3f59acd4e77556",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f4_1/inject_time.txt"
+    },
+    {
+      "path": "re3ob_adservice_f4_1/logs.parquet",
+      "bytes": 151683,
+      "sha256": "aa74767943d1ef59532c937bbfdfe18ff5ca5da2ea1a52e0a6b828077bb9cce9",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f4_1/logs.parquet"
+    },
+    {
+      "path": "re3ob_adservice_f4_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "d15ddfe30a1f41480fae2d4af4bc760bcf25ef9a578e3fb6429821d9f9a8eac3",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f4_2/inject_time.txt"
+    },
+    {
+      "path": "re3ob_adservice_f4_2/logs.parquet",
+      "bytes": 158229,
+      "sha256": "da54f7e73189b16d529d9b22933fac810f338c9b648156eca0ade460729af0b8",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f4_2/logs.parquet"
+    },
+    {
+      "path": "re3ob_adservice_f4_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "a91cdd685f6c35c6cfd39e93620c2c1ed72a3ec4ca8828cc33b14805c2f20ab9",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f4_3/inject_time.txt"
+    },
+    {
+      "path": "re3ob_adservice_f4_3/logs.parquet",
+      "bytes": 152375,
+      "sha256": "86eeb9afe14c1da11fcf23e06d9bed0a27e406627539cec1de8c816fbb06e232",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f4_3/logs.parquet"
+    },
+    {
+      "path": "re3ob_adservice_f5_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "b9cbe318eba267533abe6431d857667dfdea38629fa5a15f388778a4cec00fb8",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f5_1/inject_time.txt"
+    },
+    {
+      "path": "re3ob_adservice_f5_1/logs.parquet",
+      "bytes": 116184,
+      "sha256": "f10ea63acf66d664616de4bd66e8edea9d04c938759b891ea83fff9067094189",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f5_1/logs.parquet"
+    },
+    {
+      "path": "re3ob_adservice_f5_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "3995c94415682eb4ac39eaf580852ecb42d4975ac96b77455c7afd93148beb66",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f5_2/inject_time.txt"
+    },
+    {
+      "path": "re3ob_adservice_f5_2/logs.parquet",
+      "bytes": 126608,
+      "sha256": "5d37fa8678a81ffcadd66b96944ab956dbc2ee797e02f04bc344f268596ecb9e",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f5_2/logs.parquet"
+    },
+    {
+      "path": "re3ob_adservice_f5_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "12dead4509720e248116d461b8ac1051b9ffd1f253fd0d25b56d4a3dee902d55",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f5_3/inject_time.txt"
+    },
+    {
+      "path": "re3ob_adservice_f5_3/logs.parquet",
+      "bytes": 122237,
+      "sha256": "b60de462a7c2589b837eb66459fd3817a7e3f560c27680cd46316bda95ac8cc9",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_adservice_f5_3/logs.parquet"
+    },
+    {
+      "path": "re3ob_cartservice_f1_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "3acf7c7b4c1388a39a895006b4963c0ae10f60eba4efc6590f5728e60d5a0567",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_cartservice_f1_1/inject_time.txt"
+    },
+    {
+      "path": "re3ob_cartservice_f1_1/logs.parquet",
+      "bytes": 117073,
+      "sha256": "daba5217f71f5a595e28cf9d5a3bda414d6e0cfaf19aa754a24aad9c14677a63",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_cartservice_f1_1/logs.parquet"
+    },
+    {
+      "path": "re3ob_cartservice_f1_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "36b6d1e5eecf68ab46d8397c414bdf78647f357be3fd939cc93f029f3561df12",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_cartservice_f1_2/inject_time.txt"
+    },
+    {
+      "path": "re3ob_cartservice_f1_2/logs.parquet",
+      "bytes": 120603,
+      "sha256": "384561f887a03da27be56c5eee251026a9883af48153fec3b08ce8edc2bdcd98",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_cartservice_f1_2/logs.parquet"
+    },
+    {
+      "path": "re3ob_cartservice_f1_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "760c89bffaf6ad1e8a4e12469dde23baa1168d0416aa607cbe1b3a43744d795d",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_cartservice_f1_3/inject_time.txt"
+    },
+    {
+      "path": "re3ob_cartservice_f1_3/logs.parquet",
+      "bytes": 120452,
+      "sha256": "479c1107144f6b1c0eeebf11a1701c2ed68fbf83f652cc6bb34569dd0c388042",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_cartservice_f1_3/logs.parquet"
+    },
+    {
+      "path": "re3ob_currencyservice_f1_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "bd04244df10f69f126e08c9df6bda413a1ce8a774e3ac80b7e5f017025779c77",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_currencyservice_f1_1/inject_time.txt"
+    },
+    {
+      "path": "re3ob_currencyservice_f1_1/logs.parquet",
+      "bytes": 88094,
+      "sha256": "ee8ab1e09786ce9e6f917f1e847f395918f101a10af505b3da05d2f3f37b2662",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_currencyservice_f1_1/logs.parquet"
+    },
+    {
+      "path": "re3ob_currencyservice_f1_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "304249deb99e18d6504c738cf88ed456cfe487a2bd0c64e0fb64cd5acca43d99",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_currencyservice_f1_2/inject_time.txt"
+    },
+    {
+      "path": "re3ob_currencyservice_f1_2/logs.parquet",
+      "bytes": 92429,
+      "sha256": "223378cc4957947b5497f55df2ca884d8a008dfc084075a191aa279c27ffc286",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_currencyservice_f1_2/logs.parquet"
+    },
+    {
+      "path": "re3ob_currencyservice_f1_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "0c6da7fff7fd07c5e709d3bf86be396eb7af8dd477530197281830d6b68939c9",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_currencyservice_f1_3/inject_time.txt"
+    },
+    {
+      "path": "re3ob_currencyservice_f1_3/logs.parquet",
+      "bytes": 86702,
+      "sha256": "d68c95addb748b1fc4d2fd0ee00867350bce88819b0f97a5228593f22a887d18",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_currencyservice_f1_3/logs.parquet"
+    },
+    {
+      "path": "re3ob_emailservice_f1_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "87eeb5dd93d04217cedf832dcc31b8c03219af10d992585c88cb1f7e333bf7f4",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f1_1/inject_time.txt"
+    },
+    {
+      "path": "re3ob_emailservice_f1_1/logs.parquet",
+      "bytes": 127951,
+      "sha256": "463675c417315ef5538c4b728698e6964bf0fe618daa94f06693f4f54989d511",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f1_1/logs.parquet"
+    },
+    {
+      "path": "re3ob_emailservice_f1_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "455ce8f03e51fdca12e6edf8270b899e83c35e8af7cdeebb5166a84efbcf9f9f",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f1_2/inject_time.txt"
+    },
+    {
+      "path": "re3ob_emailservice_f1_2/logs.parquet",
+      "bytes": 126180,
+      "sha256": "ad74d6bcfe9f768af0b4a5746a2db0cd598f48808f84f93a6eab5163b28243cb",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f1_2/logs.parquet"
+    },
+    {
+      "path": "re3ob_emailservice_f1_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "189a94d4c9ae98bef399ff48c84de78067733572e4200e7b8e7c5292a6974f51",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f1_3/inject_time.txt"
+    },
+    {
+      "path": "re3ob_emailservice_f1_3/logs.parquet",
+      "bytes": 119895,
+      "sha256": "8a412e7a885ea2b95b5dc12a2baf5d891ab188001e4afcdd66e3d4a9576804ec",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f1_3/logs.parquet"
+    },
+    {
+      "path": "re3ob_emailservice_f2_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "ec8e32bad6160a3698afc72c77b01f2cf70d78c568edc339b15863869e3be855",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f2_1/inject_time.txt"
+    },
+    {
+      "path": "re3ob_emailservice_f2_1/logs.parquet",
+      "bytes": 128884,
+      "sha256": "d757fe9f0b7c6a6cde4914ccd9eb7fb820ed0c52a134b41d3e2f0f2821893541",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f2_1/logs.parquet"
+    },
+    {
+      "path": "re3ob_emailservice_f2_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "49363c35de3a048c703e0f5bfa0e8c8214261b1742b52358db635ea15d1a7ee7",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f2_2/inject_time.txt"
+    },
+    {
+      "path": "re3ob_emailservice_f2_2/logs.parquet",
+      "bytes": 123699,
+      "sha256": "d2777b31c5ee936cb8928cc6ceb05b2640842290d9b09ccf1aa8d6bad55a785e",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f2_2/logs.parquet"
+    },
+    {
+      "path": "re3ob_emailservice_f2_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "1b4f74660d7df6d9d192a614ad9649e0658b5bded4c18c32e5fd8d39f59739b8",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f2_3/inject_time.txt"
+    },
+    {
+      "path": "re3ob_emailservice_f2_3/logs.parquet",
+      "bytes": 128697,
+      "sha256": "b0a9891711b76e675f677ff358240f17065233bc79d3ae7f18d6bc457d7d7de3",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f2_3/logs.parquet"
+    },
+    {
+      "path": "re3ob_emailservice_f3_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "d04498564b7bc85276055ac0602e988738c77c0c04094f4b19043f1f8049bab9",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f3_1/inject_time.txt"
+    },
+    {
+      "path": "re3ob_emailservice_f3_1/logs.parquet",
+      "bytes": 127910,
+      "sha256": "a39136d0d3c7e4f48a09ab024269a9e6861909c65e1af600f1931a561f2f6174",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f3_1/logs.parquet"
+    },
+    {
+      "path": "re3ob_emailservice_f3_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "f1706106c3d52873e44435eaab93d5d4881a74258f0bab3648cfa66cb483ac41",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f3_2/inject_time.txt"
+    },
+    {
+      "path": "re3ob_emailservice_f3_2/logs.parquet",
+      "bytes": 128238,
+      "sha256": "35d738b2edd30660697224a3ede21bc085958ee789f06b3834ca3a7483d21222",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f3_2/logs.parquet"
+    },
+    {
+      "path": "re3ob_emailservice_f3_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "aed589ae9dcad631f0dd640ce6340b0020b9b6740c44861e4dfc33fe5e89efae",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f3_3/inject_time.txt"
+    },
+    {
+      "path": "re3ob_emailservice_f3_3/logs.parquet",
+      "bytes": 127124,
+      "sha256": "5cabfe90bc1df04ddd7583ce8c60363b6455fdcadf442d8a43ed1cf90551f745",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f3_3/logs.parquet"
+    },
+    {
+      "path": "re3ob_emailservice_f4_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "085252e21202afa4d91b452bec5bcfd631a4d20d6759f473ae88e309ead90e7f",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f4_1/inject_time.txt"
+    },
+    {
+      "path": "re3ob_emailservice_f4_1/logs.parquet",
+      "bytes": 127754,
+      "sha256": "e7eb6d63fdc6e183348c2fd5db326b88a2db71f677597a01df43072b643bbfde",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f4_1/logs.parquet"
+    },
+    {
+      "path": "re3ob_emailservice_f4_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "f976296c886beeaae6839c4c9d7342d12f379b5cd49a7fe867f676de103f4a78",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f4_2/inject_time.txt"
+    },
+    {
+      "path": "re3ob_emailservice_f4_2/logs.parquet",
+      "bytes": 128270,
+      "sha256": "b6466e649fd9af0d016e75fdd6cc4e350205081f738ef66ba2eaf084b4970577",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f4_2/logs.parquet"
+    },
+    {
+      "path": "re3ob_emailservice_f4_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "f042aff946139584d2b5ed941d35bcaf4e5f4840e435d5f4002b4e74d2116083",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f4_3/inject_time.txt"
+    },
+    {
+      "path": "re3ob_emailservice_f4_3/logs.parquet",
+      "bytes": 125828,
+      "sha256": "146918fe7a35cb699758d51d73418f4422589fa75484a461c4e8848a3cabe322",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f4_3/logs.parquet"
+    },
+    {
+      "path": "re3ob_emailservice_f5_1/inject_time.txt",
+      "bytes": 10,
+      "sha256": "604d5727ac3acadeb232c166837f07c7e4fb08f013cee57a4e23c1b0076a0204",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f5_1/inject_time.txt"
+    },
+    {
+      "path": "re3ob_emailservice_f5_1/logs.parquet",
+      "bytes": 126741,
+      "sha256": "b0e75b2d814dd783d3901b8d208ab32fc694a625d41fa4c4c4bebd8f8658d341",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f5_1/logs.parquet"
+    },
+    {
+      "path": "re3ob_emailservice_f5_2/inject_time.txt",
+      "bytes": 10,
+      "sha256": "e23f99a8ca23375f462a14668b3d77d648e6e1b22caa1e37d63a891e29fbf58d",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f5_2/inject_time.txt"
+    },
+    {
+      "path": "re3ob_emailservice_f5_2/logs.parquet",
+      "bytes": 129649,
+      "sha256": "a12622e57ec7f1d40ddaf2e2023f5196c5d41d3399c46b4c93e986e8d65a5998",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f5_2/logs.parquet"
+    },
+    {
+      "path": "re3ob_emailservice_f5_3/inject_time.txt",
+      "bytes": 10,
+      "sha256": "8d42b68c2c6ba3894439f05c0b29401d90c462e3a9aa35b141c0cbeb90879b6e",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f5_3/inject_time.txt"
+    },
+    {
+      "path": "re3ob_emailservice_f5_3/logs.parquet",
+      "bytes": 128438,
+      "sha256": "2b60b259b7a1263c93d1e2590f6032720cc28540cd8b239ae1d31f251fdc0c1e",
+      "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f5_3/logs.parquet"
+    }
+  ],
+  "schema_version": 1,
+  "selection": "Every RE3-OB case in the pinned cases.parquet index. No selection by observed ranking or log content.",
+  "license": "MIT, as declared by the dataset card at the pinned revision; README.md is included among verified files.",
+  "source_layout": "One logs.parquet and inject_time.txt per source case. cases.parquet contains answer labels and must not be supplied to agents.",
+  "windows": {
+    "half_seconds": 120,
+    "incident_boundary_offset_from_injection": 0,
+    "healthy_boundary_offset_from_injection": -360,
+    "interval": "start inclusive, end exclusive",
+    "calibration_boundary_offset_from_injection": -600
+  }
+}

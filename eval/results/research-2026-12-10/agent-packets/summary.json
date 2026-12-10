@@ -1,0 +1,31 @@
+{
+  "cases": 60,
+  "packets": 120,
+  "candidate_services": 11,
+  "logs_bytes": {
+    "min": 11982,
+    "median": 14509.0,
+    "max": 19806,
+    "total": 884121
+  },
+  "code_bytes": {
+    "min": 34410,
+    "median": 42436.5,
+    "max": 54813,
+    "total": 2545316
+  },
+  "archive_bytes": 45592,
+  "archive_sha256": "a54c5d0304d1ab6c0a24baffad78d20bb938ba2f194c97f266769e1b4e142489",
+  "manifest_sha256": "9c927b0b2b0afc08713927a91f777bddab170cb7833c9a0af92691b9882d17b4",
+  "base_equality_verified_pairs": 60,
+  "selected_messages_total": 1534,
+  "candidate_sites_total": 1159,
+  "messages_without_candidate": 375,
+  "shown_sites_missing_flow_context": 267,
+  "message_site_caps": 0,
+  "limits": [
+    "No agents were launched by this input preparation step.",
+    "Packet bytes are not model token or billing measurements.",
+    "The answer file was not read."
+  ]
+}

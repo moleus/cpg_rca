@@ -124,6 +124,7 @@ def serialize_flow(flow_result) -> dict:
         "summary": flow_result.summary(),
         "cycle_warnings": flow_result.cycle_warnings,
         "max_depth_reached": flow_result.max_depth_reached,
+        "entrypoint_resolution": flow_result.entrypoint_resolution,
         "external_calls": [asdict(call) for call in flow_result.external_calls],
         "methods": {
             f"{method_name}": {
@@ -160,6 +161,7 @@ def serialize_fsm(fsm) -> dict:
         "entrypoint_full_name": fsm.entrypoint_full_name,
         "summary": fsm.summary(),
         "warnings": fsm.warnings,
+        "diagnostics": fsm.diagnostics,
         "start_states": sorted(fsm.start_states),
         "terminal_states": sorted(fsm.terminals),
         "states": [asdict(state) for state in fsm.states.values()],
@@ -185,7 +187,10 @@ def build_entrypoint_artifacts(
     templates,
     output_dir: Path,
     flow_max_depth: int = 5,
-    flow_max_paths: int = 50
+    flow_max_paths: int = 50,
+    fsm_callsite_context: bool = False,
+    fsm_max_call_depth: int = 8,
+    fsm_max_context_states: int = 50_000,
 ) -> list[dict]:
     """Строит FLOW и FSM для каждого entrypoint'а сервиса, сохраняет JSON (и PNG опционально)."""
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -195,7 +200,14 @@ def build_entrypoint_artifacts(
     logger.info("Найдено %d entrypoint(s)", len(all_entrypoints))
 
     flow_analyzer = EntrypointFlow(graph, max_depth=flow_max_depth, max_paths=flow_max_paths)
-    fsm_extractor = LogFlowExtractor(templates)
+    fsm_options = {}
+    if fsm_callsite_context:
+        fsm_options = {
+            "callsite_context": True,
+            "max_call_depth": fsm_max_call_depth,
+            "max_context_states": fsm_max_context_states,
+        }
+    fsm_extractor = LogFlowExtractor(templates, **fsm_options)
 
     index: list[dict] = []
     used_names: set[str] = set()
@@ -290,6 +302,9 @@ def process_service(
     flow_max_paths: int = 50,
     *,
     dot_parser: str = "pydot",
+    fsm_callsite_context: bool = False,
+    fsm_max_call_depth: int = 8,
+    fsm_max_context_states: int = 50_000,
 ) -> dict:
     """Полный пайплайн обработки одного сервиса: CPG -> Log Trie + FLOW + FSM."""
     logger.info("=== Сервис: %s ===", service_name)
@@ -305,6 +320,9 @@ def process_service(
         output_dir=output_dir,
         flow_max_depth=flow_max_depth,
         flow_max_paths=flow_max_paths,
+        fsm_callsite_context=fsm_callsite_context,
+        fsm_max_call_depth=fsm_max_call_depth,
+        fsm_max_context_states=fsm_max_context_states,
     )
 
     summary = {
@@ -337,6 +355,9 @@ def process_services_dir(
     flow_max_paths: int = 50,
     *,
     dot_parser: str = "pydot",
+    fsm_callsite_context: bool = False,
+    fsm_max_call_depth: int = 8,
+    fsm_max_context_states: int = 50_000,
 ) -> list[dict]:
     """Обходит все сервисы в services_dir и обрабатывает каждый export.dot."""
     dot_files = discover_services(services_dir)
@@ -358,6 +379,9 @@ def process_services_dir(
                 flow_max_depth=flow_max_depth,
                 flow_max_paths=flow_max_paths,
                 dot_parser=dot_parser,
+                fsm_callsite_context=fsm_callsite_context,
+                fsm_max_call_depth=fsm_max_call_depth,
+                fsm_max_context_states=fsm_max_context_states,
             )
         except Exception as error:  # noqa: BLE001 - не прерываем обработку остальных сервисов
             logger.exception("Сбой при обработке сервиса %s", service_name)
@@ -398,6 +422,9 @@ def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--max-ddg-depth", type=int, default=5, help="Глубина DDG для лог-шаблонов")
     parser.add_argument("--flow-max-depth", type=int, default=5, help="Максимальная глубина FLOW-обхода")
     parser.add_argument("--flow-max-paths", type=int, default=50, help="Максимум путей в FLOW-обходе")
+    parser.add_argument("--fsm-callsite-context", action="store_true", help="Сохранять место возврата внутренних вызовов в FSM")
+    parser.add_argument("--fsm-max-call-depth", type=int, default=8, help="Глубина вызовов в режиме --fsm-callsite-context")
+    parser.add_argument("--fsm-max-context-states", type=int, default=50_000, help="Бюджет конфигураций на FSM в режиме --fsm-callsite-context")
     parser.add_argument("-v", "--verbose", action="store_true", help="Подробный вывод (DEBUG)")
     return parser.parse_args(argv)
 
@@ -421,6 +448,9 @@ def main(argv: Iterable[str] | None = None) -> int:
         flow_max_depth=args.flow_max_depth,
         flow_max_paths=args.flow_max_paths,
         dot_parser=args.dot_parser,
+        fsm_callsite_context=args.fsm_callsite_context,
+        fsm_max_call_depth=args.fsm_max_call_depth,
+        fsm_max_context_states=args.fsm_max_context_states,
     )
 
     ok = sum(1 for s in summaries if s.get("entrypoints_error", 0) == 0 and "error" not in s)

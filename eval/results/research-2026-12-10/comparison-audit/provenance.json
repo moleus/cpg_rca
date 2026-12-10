@@ -1,0 +1,32 @@
+{
+  "upstream_commit": "a8b8ab1e203583dc11d686ac53a4e0bba29af1c9",
+  "integration_base_commit": "d51f9c9",
+  "date": "2026-12-10",
+  "command": "python eval/comparison/run.py --out <new-empty-directory>",
+  "inputs_and_code_sha256": {
+    "eval/comparison/run.py": "8f2324807a19304ff5aa51ee1d27569f693043993434c3d726d94b6e94730e15",
+    "src/log_text.py": "08d5ed939664b6ddaefec4785217400cd9301a0b6bbb397d7d4efc5229730b53",
+    "src/online/trie_matcher.py": "be9c113e6499488e7fe39b0d79c696863f53540b1029b6edcfc92bcd2355e199",
+    "src/offline/finite_state_machine.py": "ebaa1753e2d12b55712583d93616c2f4293da9199bf6e75360dbacad6765f6c8",
+    "src/offline/flow.py": "dd2ae7f4856ac7fd8fdfe59ea4b55a2872fd121b1f4ea687d2357ec260a3e4a5",
+    "services/retryservice/export.dot": "5cd23cb022e42c7df0decb972f86a08596b4c7182e51ec0ec64a43f86e36652c",
+    "services/retryservice/retry_service.py": "bf4559b28e46d2eebe33e57b4f9d1636cea5c511b1bc6f4060435d5ef69ae1a1",
+    "eval/comparison/data/fixture_data/logs.jsonl": "8bc13c0249a62174102d8ab5e70fad51e6bc8c51d46a9535f99e52184b0179ed",
+    "eval/comparison/data/fixture_data/executions.jsonl": "a25cbef617b0c88aff938f130af1f20eda3161ac70b39d676f0c34e12c30d130",
+    "eval/comparison/data/fixture_data/oracle_events.jsonl": "5c4e88be034b9bffc6c3d4a3211cfd4e1d0381a9bd54fdd5be6a8905b2f2a953",
+    "eval/comparison/invalid_traces.json": "c2652e3b547285f32c38e00de05c49e003adc3f79874ea6850a3b3f600f35c92"
+  },
+  "scope": "Rebuild from committed DOT and check traces; no Joern extraction, no runtime incident diagnosis, no baseline retraining success.",
+  "replay_decision_differences": 0,
+  "valid_trace_count": 80,
+  "unique_valid_sequences": 4,
+  "heldout_trace_count": 40,
+  "unique_heldout_sequences": 2,
+  "invalid_trace_count": 6,
+  "accepted_invalid_case": "invalid-finish-without-attempt",
+  "blocking": {
+    "PRINS": "Package absent; training failed.",
+    "LogSynthFSM": "Package absent; blocked.",
+    "FlexFringe": "Binary absent; blocked."
+  }
+}

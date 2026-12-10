@@ -1,0 +1,78 @@
+{
+  "started_utc": "2026-12-10T11:21:22.519308+00:00",
+  "variant": "full",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "fixture": "/workspace/scratch/8b6a281c6c00/audit-work/eval/comparison/data/fixture_data",
+  "service_cpg": "/workspace/scratch/8b6a281c6c00/audit-work/services/retryservice/export.dot",
+  "split": {
+    "train": [
+      "immediate_success",
+      "one_retry_success"
+    ],
+    "test": [
+      "retry_exhausted",
+      "two_retries_success"
+    ],
+    "group_rule": "known = scenarios present in train; heldout = test-only scenarios",
+    "generator": "services/retryservice/retry_service.py --repetitions 20 (deterministic)"
+  },
+  "seeds": {
+    "prins_max_traces_sample": 42,
+    "comment": "no random sampling in this run"
+  },
+  "alphabet": "normalize_message (numbers/hex/uuids -> <*>) for every method",
+  "acceptance": "full acceptance: initial state, every event consumed, terminal state; no skipping",
+  "invalid_traces": {
+    "source": "eval/comparison/invalid_traces.json",
+    "labelling": "independent: derived from retry_service.py source semantics, not from any evaluated FSM",
+    "n": 6
+  },
+  "methods": {
+    "cpg_rca": {
+      "type": "code-based (CPG -> semantic flow -> FSM)",
+      "flow_max_depth": 5,
+      "flow_max_paths": 50,
+      "entrypoint": "RetryService.execute (resolved by name; Joern ids are not stable)",
+      "event_cleaning": "events normalized with src/online/trie_matcher.normalize_text (the online-stage runtime policy; offline artifacts unchanged)",
+      "build_time_s": 14.196,
+      "event_coverage": 1.0,
+      "log_to_code": {
+        "events_with_oracle": 520,
+        "matched_to_call_site": 520,
+        "line_correct": 520,
+        "accuracy": 1.0,
+        "note": "oracle line compared with CPG CALL node LINE_NUMBER of every template-matched call id"
+      }
+    },
+    "PRINS": {
+      "type": "log-based (train traces -> MINT -> hybrid determinization)",
+      "k": 2,
+      "u": 1,
+      "mint_timeout_s": 300,
+      "ignore_values": true,
+      "train_traces": 40,
+      "alphabet_encoding": "canonical messages mapped to whitespace-free ids E0000.. (MINT input format)",
+      "status": "error",
+      "error": "RuntimeError: prins_train failed: Traceback (most recent call last):\n  File \"/workspace/scratch/8b6a281c6c00/audit-work/eval/comparison/prins_train.py\", line 94, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/workspace/scratch/8b6a281c6c00/audit-work/eval/comparison/prins_train.py\", line 69, in main\n    from src.main.PRINS import PRINS\nModuleNotFoundError: No module named 'src.main'\n"
+    },
+    "LogSynthFSM": {
+      "type": "log-based (train traces -> regex parsing -> LLM State Discovery FSM)",
+      "scope": "FSM stage only (not the synthesis / anomaly-detection pipeline)",
+      "parse_mode": "regex",
+      "train_traces": 40,
+      "artifacts_dir": "/workspace/scratch/8b6a281c6c00/audit-results/comparison-rebuilt/LogSynthFSM",
+      "status": "blocked",
+      "blocked_reason": "logsynthfsm package not importable: ModuleNotFoundError: No module named 'logsynthfsm'"
+    },
+    "FlexFringe": {
+      "type": "log-based (train traces -> ALERGIA state-merging -> DFA)",
+      "tool": "tudelft-cda-lab/FlexFringe — cloned+built locally, not vendored in this repo (same convention as PRINS/LogSynthFSM: clone into eval/comparison/baselines/FlexFringe/ and build with cmake+make)",
+      "train_traces": 40,
+      "artifacts_dir": "/workspace/scratch/8b6a281c6c00/audit-results/comparison-rebuilt/FlexFringe",
+      "status": "blocked",
+      "blocked_reason": "flexfringe binary not found at /workspace/scratch/8b6a281c6c00/audit-work/eval/comparison/baselines/FlexFringe/flexfringe — clone https://github.com/tudelft-cda-lab/FlexFringe into eval/comparison/baselines/FlexFringe/ and build it (cmake + make)"
+    }
+  }
+}
