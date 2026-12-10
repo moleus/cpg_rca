@@ -44,3 +44,15 @@ python -m research.workload_noise_ablation \
 ```
 
 Use `--dataset RE2-OB` for the second suite. The workflow runs both suites. Documentation-only commits do not start a new replay.
+
+## Audit a completed run
+
+Download `result.json` from each old and new workload artifact. Use the pinned `cases.parquet` from the replay cache:
+
+```bash
+python -m research.summarize_workload_controls \
+  --before old-result.json --after new-result.json \
+  --cases /tmp/noise-data/cases.parquet --output audit-summary.json
+```
+
+This command fails if an old rank, healthy activation object, case, or run key changed. It also checks the full dataset against the manifest. The report adds intervals that resample whole fault families. That analysis retains the original point estimates and records its post hoc scope.

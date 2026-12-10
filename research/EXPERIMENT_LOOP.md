@@ -94,4 +94,93 @@ A recurring task checks this experiment each hour. It reads this file before it 
 
 ## Iteration 1 result
 
-Pending. The hypotheses above were written before the new experiment ran.
+Completed: [run 48632676891](https://github.com/moleus/cpg_rca/actions/runs/48632676891), commit `2d1cc3c29fc45b4445ce28b25e7a26adb274c4fd`. Both dataset jobs passed. The experiment is in [PR #16](https://github.com/moleus/cpg_rca/pull/16).
+
+Twenty-three focused tests and the experiment self-test passed locally and in both CI jobs. Artifact ZIP checksums matched GitHub:
+
+| Artifact | ID | SHA-256 |
+| --- | ---: | --- |
+| workload-RE3-OB | 16450561058 | `d15aa5b3769631770c782690dfe71d05e0e20549994e5a5ca864cff7c891e6b7` |
+| workload-RE2-OB | 16449806605 | `292686ddbae3ecf1eb02fdde7b28534027a2ff75a2520077beb3f2be0447124e` |
+
+### Exact comparison with the old run
+
+The audit compared all seven old methods in every case and scenario. It checked case IDs, run keys, labels, ranks, and healthy activation objects.
+
+| Suite | Cases | Scenario/seed rows | Exact legacy values |
+| --- | ---: | ---: | ---: |
+| RE3-OB | 30 | 1,830 | 12,810 |
+| RE2-OB | 90 | 5,490 | 38,430 |
+| Total | 120 | 7,320 | 51,240 |
+
+There were zero mismatches. The total contains 38,640 rank values and 12,600 healthy activation objects.
+
+### Top-1 results
+
+Every method includes the same log baseline. The count controls use the same observed cross-service spans as the graph methods.
+
+| Suite | Scenario | Logs | Incoming counts | Incoming shares | RPC graph | Conditional RPC shares |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| RE3-OB | Original windows | 60.00% | 63.33% | 60.00% | 63.33% | 60.00% |
+| RE3-OB | Random mix, 20 blocks | 59.33% | 57.33% | 58.00% | 57.33% | 58.67% |
+| RE3-OB | Burst, 20 blocks | 60.00% | 36.67% | 46.67% | 47.33% | 46.67% |
+| RE2-OB | Original windows | 13.33% | 25.56% | 30.00% | 21.11% | 22.22% |
+| RE2-OB | Random mix, 20 blocks | 6.89% | 21.33% | 22.22% | 18.89% | 18.67% |
+| RE2-OB | Burst, 20 blocks | 1.11% | 20.00% | 21.11% | 21.78% | 22.00% |
+
+Twenty blocks means 20 sampled 30-second blocks. It does not mean 20 times the request rate. Added counts and ratios are in each artifact row. Workload seeds are averaged within each incident.
+
+### Decisions from this run
+
+H1 did not show a consistent benefit from links over the same trace data without links. On original RE3 windows, graph and incoming counts have equal Top-1 and Top-3. Their ranks agree in 29 of 30 cases. On original RE2 windows, incoming counts find 23 targets first; the graph finds 19.
+
+The graph helps against raw incoming counts during the RE3 burst. It still loses to logs alone there. RE2 burst MRR is almost equal for graph and counts: 0.44211 versus 0.44344. Counts have higher Top-3: 60% versus 46%.
+
+H2 did not yield a general improvement. Conditional RPC shares reach 22.22% Top-1 on original RE2 windows, but only 60% on RE3. Incoming shares without caller links reach 30% on RE2. Keep these as measured candidate methods. Do not select a deployment rule from these test labels.
+
+H3 depends on the suite. On original RE3 windows, 8 of 20 wrong target mappings match or exceed graph Top-1. On RE2, one matches Top-1 and none reaches graph MRR. This supports correct service identity in RE2. It does not show that links beat endpoint counts.
+
+### Repeated faults and uncertainty
+
+After the run, the audit used `cases.parquet` to group cases by dataset, root-cause service, and fault. This is post hoc descriptive analysis. It does not change any score.
+
+RE3 contains 10 fault families with three repeats each. RE2 contains 30 families with three repeats each. The new analysis resamples whole families and retains case weights.
+
+| Comparison | Metric difference | 95% interval by family |
+| --- | ---: | --- |
+| RE3 original: graph minus counts | MRR -0.00167 | [-0.00500, 0.00000] |
+| RE2 original: graph minus counts | MRR -0.04309 | [-0.09011, -0.00107] |
+| RE3 burst: graph minus logs | Top-1 -12.67 percentage points | [-28.00, -1.33] points |
+| RE2 burst: graph minus counts | MRR -0.00133 | [-0.02408, 0.02552] |
+
+These intervals describe the sampled families. The study has one application and few service classes. It does not estimate accuracy on a new deployment.
+
+### Evidence limits confirmed on the full cohort
+
+All 120 log schemas contain only `timestamp`, `container_name`, and `message`. Timestamps use integer seconds. The parser recognized zero trace/span correlations in both clean and donor windows. All CPG sequence arms remain `NOT_EVALUABLE`.
+
+In the original two windows, RE3 has 874,628 log records and RE2 has 6,332,311. Same-service timestamp ties contain 866,793 and 6,312,661 records respectively. Row order cannot supply missing request order.
+
+Healthy-only rankings are nonempty in every 20-block replay. This remains an activation measure, not false-positive rate. Live service load and saturation were not tested.
+
+### Stored evidence
+
+[The compact result](results/workload-controls-2026-12-10.json) contains all scenario point estimates, selected paired intervals, coverage totals, input hashes, and the parity audit. Full per-case results remain in the two workflow artifacts.
+
+`research/summarize_workload_controls.py` reproduces the exact comparison and family analysis from the old artifact, new artifact, and pinned case manifest. Manual checks verify unequal family sizes and rejection of changed ranks, healthy scores, run keys, and case IDs.
+
+## Next iteration: calibrate evidence on healthy traffic
+
+The next question is whether small normal changes receive too much weight from rank fusion. A positive channel receives a rank vote even when its absolute change is small.
+
+This corpus has already informed method choices. A further test on it is exploratory, even with separate healthy calibration windows. Untouched validation needs reserved or new recordings.
+
+1. Define the calibration split before scoring the next candidate. Use different recordings for calibration and evaluation. Keep related fault repeats together for reporting.
+2. Verify trace identity, time ranges, and input hashes. The manifest shows no overlap between the 600-second pre-injection intervals within either suite. Time separation alone does not prove independence.
+3. Use only pre-injection observations to set one fixed evidence threshold for each method. Apply the same rule to the graph and no-link controls.
+4. Evaluate both fault ranking and abstention on held-out healthy traffic, changed mix, and bursts. Average repeated seeds within a case. Report intervals by fault family.
+5. Keep the current ungated methods. Report the cost in missed faults as well as reduced healthy activation. Do not fit thresholds to fault labels.
+
+The CPG study needs separate input with trace ID, span ID, precise event order, and the matching source revision. Do not replace missing order with file order or call that a CPG result.
+
+The monitor remains active. It should read this completed result before it starts a new test. It should act on the calibration question above, not rerun this finished comparison without a change.
