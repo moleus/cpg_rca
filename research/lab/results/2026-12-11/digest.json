@@ -35673,7 +35673,7 @@
  "e29": {
   "RE2-OB": {
    "title": "Per-edge log evidence from CPG log-to-RPC anchors",
-   "seconds": 71.2,
+   "seconds": 49.8,
    "n_variants": 7,
    "n": 90,
    "baseline": [
@@ -35705,7 +35705,7 @@
     "anchor_cpg": [
      0.139,
      0.344,
-     0.328
+     0.311
     ],
     "text_mention": [
      0.122,
@@ -35720,67 +35720,23 @@
     "anchor_perm1": [
      0.144,
      0.433,
-     0.355
+     0.347
     ],
     "anchor_perm2": [
      0.1,
      0.289,
-     0.294
+     0.273
     ],
     "anchor_perm3": [
      0.072,
      0.206,
-     0.238
+     0.223
     ]
    },
    "custom": {
     "scenario": "telemetry of the true root is hidden; labels build the scenario and score it",
-    "anchors": [
-     {
-      "service": "checkoutservice",
-      "prefix": "payment went through transaction_id",
-      "targets": [
-       "paymentservice"
-      ]
-     },
-     {
-      "service": "checkoutservice",
-      "prefix": "failed to send order confirmation to",
-      "targets": [
-       "emailservice"
-      ]
-     },
-     {
-      "service": "checkoutservice",
-      "prefix": "order confirmation email sent to",
-      "targets": [
-       "emailservice"
-      ]
-     },
-     {
-      "service": "frontend",
-      "prefix": "env platform is either empty or invalid",
-      "targets": [
-       "cartservice",
-       "currencyservice"
-      ]
-     },
-     {
-      "service": "frontend",
-      "prefix": "failed to get product recommendations",
-      "targets": [
-       "productcatalogservice",
-       "recommendationservice"
-      ]
-     },
-     {
-      "service": "frontend",
-      "prefix": "failed to retrieve ads",
-      "targets": [
-       "adservice"
-      ]
-     }
-    ],
+    "anchors": 6,
+    "anchor_source": "ob_log_anchors.json",
     "root_counts": {
      "emailservice": 18,
      "recommendationservice": 18,
@@ -35811,7 +35767,7 @@
       "all": {
        "n": 90,
        "top1": 0.1389,
-       "top3": 0.3444
+       "top3": 0.3579
       },
       "anchored_root": {
        "n": 72,
@@ -35859,7 +35815,7 @@
       "all": {
        "n": 90,
        "top1": 0.1,
-       "top3": 0.3519
+       "top3": 0.3024
       },
       "anchored_root": {
        "n": 72,
@@ -35871,7 +35827,7 @@
       "all": {
        "n": 90,
        "top1": 0.0722,
-       "top3": 0.2056
+       "top3": 0.219
       },
       "anchored_root": {
        "n": 72,
@@ -35882,9 +35838,177 @@
     }
    }
   },
+  "RE2-TT": {
+   "title": "Per-edge log evidence from CPG log-to-RPC anchors",
+   "seconds": 724.0,
+   "n_variants": 7,
+   "n": 90,
+   "baseline": [
+    "metric_max_z",
+    0.933,
+    0.944
+   ],
+   "metric_max_z": 0.933,
+   "best": [
+    "text_mention",
+    0.089,
+    -0.844,
+    [
+     -0.94,
+     -0.72
+    ]
+   ],
+   "best_control": [
+    "anchor_perm2",
+    0.078
+   ],
+   "mean_control": 0.026,
+   "all": {
+    "metric_max_z": [
+     0.933,
+     0.944,
+     0.949
+    ],
+    "anchor_cpg": [
+     0.078,
+     0.212,
+     0.214
+    ],
+    "text_mention": [
+     0.089,
+     0.3,
+     0.273
+    ],
+    "caller_log_graph": [
+     0.056,
+     0.168,
+     0.164
+    ],
+    "anchor_perm1": [
+     0.0,
+     0.003,
+     0.049
+    ],
+    "anchor_perm2": [
+     0.078,
+     0.189,
+     0.152
+    ],
+    "anchor_perm3": [
+     0.0,
+     0.0,
+     0.026
+    ]
+   },
+   "custom": {
+    "scenario": "telemetry of the true root is hidden; labels build the scenario and score it",
+    "anchors": 197,
+    "anchor_source": "tt_log_anchors.json",
+    "root_counts": {
+     "ts-auth-service": 18,
+     "ts-travel-service": 18,
+     "ts-order-service": 18,
+     "ts-train-service": 18,
+     "ts-route-service": 18
+    },
+    "roots_with_anchor": [
+     "ts-auth-service",
+     "ts-order-service",
+     "ts-route-service",
+     "ts-train-service",
+     "ts-travel-service"
+    ],
+    "masked": {
+     "metric_max_z": {
+      "all": {
+       "n": 90,
+       "top1": 0.0,
+       "top3": 0.0
+      },
+      "anchored_root": {
+       "n": 90,
+       "top1": 0.0,
+       "top3": 0.0
+      }
+     },
+     "anchor_cpg": {
+      "all": {
+       "n": 90,
+       "top1": 0.0779,
+       "top3": 0.2175
+      },
+      "anchored_root": {
+       "n": 90,
+       "top1": 0.0779,
+       "top3": 0.2175
+      }
+     },
+     "text_mention": {
+      "all": {
+       "n": 90,
+       "top1": 0.1002,
+       "top3": 0.3227
+      },
+      "anchored_root": {
+       "n": 90,
+       "top1": 0.1002,
+       "top3": 0.3227
+      }
+     },
+     "caller_log_graph": {
+      "all": {
+       "n": 90,
+       "top1": 0.0605,
+       "top3": 0.1818
+      },
+      "anchored_root": {
+       "n": 90,
+       "top1": 0.0605,
+       "top3": 0.1818
+      }
+     },
+     "anchor_perm1": {
+      "all": {
+       "n": 90,
+       "top1": 0.0002,
+       "top3": 0.0027
+      },
+      "anchored_root": {
+       "n": 90,
+       "top1": 0.0002,
+       "top3": 0.0027
+      }
+     },
+     "anchor_perm2": {
+      "all": {
+       "n": 90,
+       "top1": 0.0779,
+       "top3": 0.1894
+      },
+      "anchored_root": {
+       "n": 90,
+       "top1": 0.0779,
+       "top3": 0.1894
+      }
+     },
+     "anchor_perm3": {
+      "all": {
+       "n": 90,
+       "top1": 0.0002,
+       "top3": 0.0005
+      },
+      "anchored_root": {
+       "n": 90,
+       "top1": 0.0002,
+       "top3": 0.0005
+      }
+     }
+    }
+   }
+  },
   "RE3-OB": {
    "title": "Per-edge log evidence from CPG log-to-RPC anchors",
-   "seconds": 15.1,
+   "seconds": 12.8,
    "n_variants": 7,
    "n": 30,
    "baseline": [
@@ -35915,8 +36039,8 @@
     ],
     "anchor_cpg": [
      0.8,
-     0.84,
-     0.844
+     0.808,
+     0.819
     ],
     "text_mention": [
      0.5,
@@ -35930,68 +36054,24 @@
     ],
     "anchor_perm1": [
      0.0,
-     0.02,
-     0.079
+     0.027,
+     0.09
     ],
     "anchor_perm2": [
      0.0,
-     0.031,
-     0.119
+     0.027,
+     0.09
     ],
     "anchor_perm3": [
      0.0,
-     0.0,
-     0.064
+     0.027,
+     0.09
     ]
    },
    "custom": {
     "scenario": "telemetry of the true root is hidden; labels build the scenario and score it",
-    "anchors": [
-     {
-      "service": "checkoutservice",
-      "prefix": "payment went through transaction_id",
-      "targets": [
-       "paymentservice"
-      ]
-     },
-     {
-      "service": "checkoutservice",
-      "prefix": "failed to send order confirmation to",
-      "targets": [
-       "emailservice"
-      ]
-     },
-     {
-      "service": "checkoutservice",
-      "prefix": "order confirmation email sent to",
-      "targets": [
-       "emailservice"
-      ]
-     },
-     {
-      "service": "frontend",
-      "prefix": "env platform is either empty or invalid",
-      "targets": [
-       "cartservice",
-       "currencyservice"
-      ]
-     },
-     {
-      "service": "frontend",
-      "prefix": "failed to get product recommendations",
-      "targets": [
-       "productcatalogservice",
-       "recommendationservice"
-      ]
-     },
-     {
-      "service": "frontend",
-      "prefix": "failed to retrieve ads",
-      "targets": [
-       "adservice"
-      ]
-     }
-    ],
+    "anchors": 6,
+    "anchor_source": "ob_log_anchors.json",
     "root_counts": {
      "emailservice": 15,
      "adservice": 9,
@@ -36021,12 +36101,12 @@
       "all": {
        "n": 30,
        "top1": 0.8,
-       "top3": 0.84
+       "top3": 0.8077
       },
       "anchored_root": {
        "n": 30,
        "top1": 0.8,
-       "top3": 0.84
+       "top3": 0.8077
       }
      },
      "text_mention": {
@@ -36057,24 +36137,186 @@
       "all": {
        "n": 30,
        "top1": 0.0,
-       "top3": 0.02
+       "top3": 0.0269
       },
       "anchored_root": {
        "n": 30,
        "top1": 0.0,
-       "top3": 0.02
+       "top3": 0.0269
       }
      },
      "anchor_perm2": {
       "all": {
        "n": 30,
        "top1": 0.0,
-       "top3": 0.0311
+       "top3": 0.0269
       },
       "anchored_root": {
        "n": 30,
        "top1": 0.0,
-       "top3": 0.0311
+       "top3": 0.0269
+      }
+     },
+     "anchor_perm3": {
+      "all": {
+       "n": 30,
+       "top1": 0.0,
+       "top3": 0.0269
+      },
+      "anchored_root": {
+       "n": 30,
+       "top1": 0.0,
+       "top3": 0.0269
+      }
+     }
+    }
+   }
+  },
+  "RE3-TT": {
+   "title": "Per-edge log evidence from CPG log-to-RPC anchors",
+   "seconds": 67.5,
+   "n_variants": 7,
+   "n": 30,
+   "baseline": [
+    "metric_max_z",
+    0.467,
+    1.0
+   ],
+   "metric_max_z": 0.467,
+   "best": [
+    "text_mention",
+    0.333,
+    -0.133,
+    [
+     -0.45,
+     0.15
+    ]
+   ],
+   "best_control": [
+    "anchor_perm2",
+    0.333
+   ],
+   "mean_control": 0.111,
+   "all": {
+    "metric_max_z": [
+     0.467,
+     1.0,
+     0.7
+    ],
+    "anchor_cpg": [
+     0.333,
+     0.5,
+     0.424
+    ],
+    "text_mention": [
+     0.333,
+     0.5,
+     0.45
+    ],
+    "caller_log_graph": [
+     0.083,
+     0.25,
+     0.224
+    ],
+    "anchor_perm1": [
+     0.0,
+     0.0,
+     0.026
+    ],
+    "anchor_perm2": [
+     0.333,
+     0.5,
+     0.424
+    ],
+    "anchor_perm3": [
+     0.0,
+     0.0,
+     0.026
+    ]
+   },
+   "custom": {
+    "scenario": "telemetry of the true root is hidden; labels build the scenario and score it",
+    "anchors": 197,
+    "anchor_source": "tt_log_anchors.json",
+    "root_counts": {
+     "ts-route-service": 15,
+     "ts-auth-service": 15
+    },
+    "roots_with_anchor": [
+     "ts-auth-service",
+     "ts-route-service"
+    ],
+    "masked": {
+     "metric_max_z": {
+      "all": {
+       "n": 30,
+       "top1": 0.0,
+       "top3": 0.0
+      },
+      "anchored_root": {
+       "n": 30,
+       "top1": 0.0,
+       "top3": 0.0
+      }
+     },
+     "anchor_cpg": {
+      "all": {
+       "n": 30,
+       "top1": 0.3333,
+       "top3": 0.5
+      },
+      "anchored_root": {
+       "n": 30,
+       "top1": 0.3333,
+       "top3": 0.5
+      }
+     },
+     "text_mention": {
+      "all": {
+       "n": 30,
+       "top1": 0.3667,
+       "top3": 0.5
+      },
+      "anchored_root": {
+       "n": 30,
+       "top1": 0.3667,
+       "top3": 0.5
+      }
+     },
+     "caller_log_graph": {
+      "all": {
+       "n": 30,
+       "top1": 0.0833,
+       "top3": 0.25
+      },
+      "anchored_root": {
+       "n": 30,
+       "top1": 0.0833,
+       "top3": 0.25
+      }
+     },
+     "anchor_perm1": {
+      "all": {
+       "n": 30,
+       "top1": 0.0,
+       "top3": 0.0
+      },
+      "anchored_root": {
+       "n": 30,
+       "top1": 0.0,
+       "top3": 0.0
+      }
+     },
+     "anchor_perm2": {
+      "all": {
+       "n": 30,
+       "top1": 0.3333,
+       "top3": 0.5
+      },
+      "anchored_root": {
+       "n": 30,
+       "top1": 0.3333,
+       "top3": 0.5
       }
      },
      "anchor_perm3": {
