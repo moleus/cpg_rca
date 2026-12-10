@@ -1,0 +1,82 @@
+{
+ "system": "ob",
+ "source": "Log sites tied to typed RPC calls by the saved Joern FLOW of Online Boutique (experiments/rca-rank/ob-rpc-projection.json on branch research/workload-noise-ablation). No telemetry was used.",
+ "anchors": [
+  {
+   "service": "checkoutservice",
+   "prefix": "payment went through transaction_id",
+   "targets": [
+    "paymentservice"
+   ],
+   "log_line": "256",
+   "rpc": "genproto.PaymentServiceClient.Charge",
+   "guard": [
+    "if err != nil FALSE"
+   ]
+  },
+  {
+   "service": "checkoutservice",
+   "prefix": "failed to send order confirmation to",
+   "targets": [
+    "emailservice"
+   ],
+   "log_line": "274",
+   "rpc": "genproto.EmailServiceClient.SendOrderConfirmation",
+   "guard": [
+    "if err != nil TRUE"
+   ]
+  },
+  {
+   "service": "checkoutservice",
+   "prefix": "order confirmation email sent to",
+   "targets": [
+    "emailservice"
+   ],
+   "log_line": "276",
+   "rpc": "genproto.EmailServiceClient.SendOrderConfirmation",
+   "guard": [
+    "if err != nil FALSE"
+   ]
+  },
+  {
+   "service": "frontend",
+   "prefix": "env platform is either empty or invalid",
+   "targets": [
+    "cartservice",
+    "currencyservice"
+   ],
+   "log_line": "96",
+   "rpc": "genproto.CartServiceClient.GetCart",
+   "guard": [
+    "if err != nil FALSE",
+    "ps := make([]productView, len(products)) next iteration",
+    "if env == \\\"\\\" || stringinSlice(validEnvs, env) == false TRUE"
+   ]
+  },
+  {
+   "service": "frontend",
+   "prefix": "failed to get product recommendations",
+   "targets": [
+    "productcatalogservice",
+    "recommendationservice"
+   ],
+   "log_line": "180",
+   "rpc": "genproto.RecommendationServiceClient.ListRecommendations",
+   "guard": [
+    "if err != nil TRUE"
+   ]
+  },
+  {
+   "service": "frontend",
+   "prefix": "failed to retrieve ads",
+   "targets": [
+    "adservice"
+   ],
+   "log_line": "530",
+   "rpc": "genproto.AdServiceClient.GetAds",
+   "guard": [
+    "if err != nil TRUE"
+   ]
+  }
+ ]
+}
