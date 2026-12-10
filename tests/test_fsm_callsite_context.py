@@ -200,7 +200,65 @@ def test_budget_produces_an_incomplete_prefix():
     assert any("budget" in note for note in machine.diagnostics["interprocedural_limits"])
 
 
-@pytest.mark.parametrize("options", [{"max_call_depth": -1}, {"max_context_states": 0}])
+@pytest.mark.parametrize("options", [
+    {"max_call_depth": -1}, {"max_context_states": 0},
+    {"max_output_states": 0}, {"max_output_transitions": 0},
+])
 def test_limits_must_be_valid(options):
     with pytest.raises(ValueError):
         build(two_call_sites(), "ABDX", **options)
+
+
+def branching_loop(width):
+    logs = [f"L{i}" for i in range(width)]
+    root = graph("root", [unit("hub"), ret("r")] + [unit(call, log=True) for call in logs], [
+        ("start:root", "hub"), ("hub", "r"),
+        *[("hub", call) for call in logs], *[(call, "hub") for call in logs],
+    ])
+    return root, logs
+
+
+def test_transition_budget_stops_output_growth_before_allocation():
+    # 2 653 explored configurations fit the work budget. Their boundary
+    # connections require 130 050 transitions, which do not fit the output.
+    root, logs = branching_loop(50)
+    machine = build({"root": root}, logs, max_context_states=3_000)
+    assert machine.diagnostics["explored_configurations"] == 2_653
+    assert machine.diagnostics["required_output"] == {"states": 2_601, "transitions": 130_050}
+    assert machine.diagnostics["output_status"] == "incomplete_output_budget"
+    assert len(machine.states) == 1
+    assert not machine.transitions
+    assert not machine.terminals
+    assert all(state.kind == "INCOMPLETE_SEGMENT" for state in machine.states.values())
+    assert any("output budget" in note for note in machine.diagnostics["interprocedural_limits"])
+    assert not any("No reachable logger CALL" in warning for warning in machine.warnings)
+
+
+@pytest.mark.parametrize("option", ["max_output_states", "max_output_transitions"])
+def test_each_output_limit_is_enforced_and_the_exact_limit_is_inclusive(option):
+    # This fixture has two states and one transition. Exact limits allow it.
+    root = graph("root", [unit("A", log=True), ret("r")], [
+        ("start:root", "A"), ("A", "r"),
+    ])
+    machine = build({"root": root}, "A", max_output_states=2, max_output_transitions=1)
+    assert accepts(machine, "A")
+    assert machine.diagnostics["output_status"] == "within_output_budget"
+    # The larger fixture exceeds either limit, so no complete trace is claimed.
+    machine = build(two_call_sites(), "ABDX", **{option: 1})
+    assert machine.diagnostics["output_status"] == "incomplete_output_budget"
+    assert not machine.terminals
+    assert len(machine.states) == 1
+    assert not machine.transitions
+
+
+def test_wide_node_cannot_enqueue_work_after_the_configuration_limit():
+    root, logs = branching_loop(1_000)
+    # Start directly at the wide node so the first processed configuration
+    # would enqueue every branch if the budget were checked only on dequeue.
+    root.start_node_id = "hub"
+    machine = build({"root": root}, logs, max_context_states=1)
+    assert machine.diagnostics["explored_configurations"] == 1
+    assert machine.diagnostics["peak_pending_configurations"] <= 1
+    assert not machine.transitions
+    assert not machine.terminals
+    assert any("configuration budget" in note for note in machine.diagnostics["interprocedural_limits"])

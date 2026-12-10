@@ -1,0 +1,60 @@
+{
+  "accuracy_evaluated": false,
+  "agent_runs_launched": 0,
+  "cases_generated": 60,
+  "experiment_role": "post_hoc_targeted_packet_regression",
+  "messages_selected_v1": 1534,
+  "messages_selected_v2": 1842,
+  "packet_bytes_v1": 3429437,
+  "packet_bytes_v2": 5269154,
+  "packets_generated": 120,
+  "paired_base_checks_passed": 60,
+  "prompt_unchanged": true,
+  "selection_policy": "v2",
+  "source_manifest_unchanged": true,
+  "static_artifacts_unchanged": true,
+  "target_case_id": "case_0045",
+  "target_frontend_added_messages": [
+    {
+      "count_after": 83,
+      "count_before": 78,
+      "error_word_match": false,
+      "evidence_id": "log_24cf1ab5f3aa9ba4b3e6",
+      "selection_buckets": [
+        "top_positive_growth"
+      ],
+      "text": "home"
+    },
+    {
+      "count_after": 485,
+      "count_before": 1,
+      "error_word_match": true,
+      "evidence_id": "log_1beed8d231900855e30a",
+      "selection_buckets": [
+        "top_error_after",
+        "top_positive_growth"
+      ],
+      "text": "request error"
+    }
+  ],
+  "target_frontend_error_rows_after": 485,
+  "target_frontend_error_rows_before": 1,
+  "target_packets": {
+    "case_id": "case_0045",
+    "code": {
+      "bytes": 51956,
+      "path": "code/case_0045.json",
+      "sha256": "3d0f34e3d9a16242dae8fcae17d06e79b10f4d53efb0e6a7b276446af18109f2"
+    },
+    "input_csv_sha256": "cc46f7b5f196f16f381e67f2f04a081a6c22fd1aa41095394bdc7270472363fe",
+    "logs": {
+      "bytes": 23105,
+      "path": "logs/case_0045.json",
+      "sha256": "c7e9987a6ce1ccf19ad3ea9be0ba1b8a13df28c9eaacaf78dc05d73107f44107"
+    },
+    "messages_selected": 27
+  },
+  "v1_manifest_sha256": "9c927b0b2b0afc08713927a91f777bddab170cb7833c9a0af92691b9882d17b4",
+  "v1_packets_byte_identical": 120,
+  "v2_manifest_sha256": "1075279ce62fb6bdf844d71ebd7295c06bf07ee829b5d85c379aadd8b9d7870a"
+}

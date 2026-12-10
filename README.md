@@ -1,5 +1,15 @@
 # Root Cause Analysis on Code Property Graph
 
+## Research results: 10 December 2026
+
+The [ranking report](docs/research/2026-12-10-ranking.md) compares log text,
+code-based groups, Drain3 templates, and numeric metrics on 120 RCAEval incidents.
+It also records a small blind agent study, fixes, resource measurements, and limits.
+The results do not yet show a ranking benefit unique to the code graph.
+The [meeting brief](docs/research/2026-12-11-meeting.md) gives a short explanation
+and one real example. The [Actions workflow](.github/workflows/rca-ranking.yml)
+repeats the calculations on pinned public data.
+
 ## Research results: 22 November 2026
 
 The [GitHub Actions report](docs/research/2026-11-22-actions.md) records controlled

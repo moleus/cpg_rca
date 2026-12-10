@@ -70,6 +70,10 @@ class TestCpgRcaModel:
         assert not self.model.alphabet_covers("c d e")
         assert not self.model.alphabet_covers("zzz")
 
+    def test_long_wildcard_event_keeps_full_acceptance(self):
+        message = "b " + "x " * 1_200
+        assert self.model.check(["a", message, "c"]) == (True, 3, "")
+
     def test_event_normalizer_closes_alphabet_gap(self):
         # cpg_rca templates are punctuation-free; the event normalizer must
         # apply the same cleaning so "failure, retrying" matches its template

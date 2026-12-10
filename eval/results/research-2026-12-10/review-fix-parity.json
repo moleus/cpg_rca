@@ -1,0 +1,26 @@
+{
+  "re3": {
+    "identical_scores_order_alarm": true,
+    "case_count": 60,
+    "new_completion": {
+      "expected_cases": 60,
+      "completed_cases": 60,
+      "failed_cases": 0,
+      "pending_cases": 0
+    },
+    "old_algorithm_sha256": "b057ceb2d97ed7337cb0df30a323236d9e67284d216a23837e96bdadf1d81fbc",
+    "new_algorithm_sha256": "26821ae0451da4eb28eb329309aaf1c55110d2bfab0d7065f67253762f5280d4"
+  },
+  "re2": {
+    "identical_scores_order_alarm": true,
+    "case_count": 180,
+    "new_completion": {
+      "expected_cases": 180,
+      "completed_cases": 180,
+      "failed_cases": 0,
+      "pending_cases": 0
+    },
+    "old_algorithm_sha256": "b057ceb2d97ed7337cb0df30a323236d9e67284d216a23837e96bdadf1d81fbc",
+    "new_algorithm_sha256": "26821ae0451da4eb28eb329309aaf1c55110d2bfab0d7065f67253762f5280d4"
+  }
+}

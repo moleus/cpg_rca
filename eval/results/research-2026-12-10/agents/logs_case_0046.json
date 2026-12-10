@@ -1,0 +1,42 @@
+{
+  "case_id": "case_0046",
+  "incident_detected": true,
+  "summary": "The evidence supports an incident in order confirmation email delivery. Checkout reports 18 new send failures with RPC status Unimplemented and Method not found! (log_5766e07c21bcb8f28120). Successful email confirmation messages fall from 25 to 2 (log_872e8477aa5db392d9ea). The counts establish a failure in the email call path, but do not establish the exact cause or event order.",
+  "ranking": [
+    {
+      "service": "emailservice",
+      "evidence_ids": [
+        "log_5766e07c21bcb8f28120",
+        "log_0ff68a73375512a6203b",
+        "log_11b18bb0c5b06c2ebd1b",
+        "log_4958f07773d5f6e61d0b"
+      ],
+      "reason": "Check emailservice first for an RPC method or deployment mismatch. Checkout reports 18 new failures to send email with Method not found! (log_5766e07c21bcb8f28120). Email request receipt messages fall from 25 to 2 (log_0ff68a73375512a6203b). New Profiler disabled and listening messages are consistent with process startup, but do not prove a faulty restart (log_11b18bb0c5b06c2ebd1b, log_4958f07773d5f6e61d0b).",
+      "gaps": [
+        "The failed calls have no destination address, RPC method name, or request key. They cannot be linked to a specific emailservice instance.",
+        "The packet does not show registered RPC methods, deployed versions, or whether startup preceded the failures."
+      ],
+      "next_checks": [
+        "Capture the destination instance and full RPC method name for a failed email call. Compare that method with the methods registered by that instance.",
+        "Check emailservice deployment and restart records within the supplied window. Compare the RPC interfaces of the instances that served failed and successful calls."
+      ]
+    },
+    {
+      "service": "checkoutservice",
+      "evidence_ids": [
+        "log_5766e07c21bcb8f28120",
+        "log_872e8477aa5db392d9ea",
+        "log_1c253558da0631ac1123"
+      ],
+      "reason": "Check checkoutservice second as the caller that could select an incorrect endpoint or RPC method. It records the new email RPC failures (log_5766e07c21bcb8f28120) and only 2 email success messages after the boundary, compared with 25 before (log_872e8477aa5db392d9ea). It still records 20 successful payments after the boundary (log_1c253558da0631ac1123). These counts focus the investigation on its email call, but do not prove that the caller caused the failure.",
+      "gaps": [
+        "The packet does not show checkoutservice client versions, endpoint configuration, or the method sent on failed calls.",
+        "Payment and email messages have no shared request key. Their counts cannot establish a sequence for an individual order."
+      ],
+      "next_checks": [
+        "Inspect the email RPC method and resolved endpoint used by checkoutservice during failed calls. Compare them with the server interface and endpoint used by a successful call.",
+        "Check checkoutservice deployment and configuration changes across the boundary. Use linked request records to determine whether failures correspond to one client version or endpoint."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1570 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "scope": "Independent evidence audit of12 responses against only their assigned packets. Ground-truth answers and ranking score files were not read.",
+  "method": [
+    "Automatically resolve all log_/service_/code_ IDs mentioned anywhere in each response, including summaries and evidence_ids lists.",
+    "Manually compare all numeric before/after statements and observed message descriptions with packet counts/text.",
+    "Check negative evidence claims against the full packet, including omitted-context markers and available static units.",
+    "Distinguish a proposed check or qualified hypothesis from an asserted runtime cause, path, branch, or request link.",
+    "Check that every ranked hypothesis has a nonempty gap and concrete next check."
+  ],
+  "limits": [
+    "No ground-truth or exact root-cause correctness is assessed.",
+    "Incident_detected is an inference; this audit does not measure detection accuracy.",
+    "Citation existence does not establish factual accuracy or causal correctness.",
+    "One reviewer assessed12 responses. No claim of exhaustive detection of every possible misleading implication is made.",
+    "Statements about success mean what application log messages report; external business effects were not independently observed."
+  ],
+  "summary": {
+    "responses_reviewed": 12,
+    "conditions": {
+      "logs": {
+        "responses": 6,
+        "unique_citation_ids_summed_per_response": 36,
+        "citation_mentions": 79,
+        "hypotheses": 10,
+        "responses_with_static_citations": 0
+      },
+      "code": {
+        "responses": 6,
+        "unique_citation_ids_summed_per_response": 46,
+        "citation_mentions": 106,
+        "hypotheses": 10,
+        "responses_with_static_citations": 5
+      }
+    },
+    "unique_citation_ids_summed_per_response": 82,
+    "citation_mentions": 185,
+    "missing_citation_ids": 0,
+    "responses_with_count_discrepancy": 0,
+    "hypotheses_reviewed": 20,
+    "hypotheses_with_gap_and_next_check": 20,
+    "unsupported_factual_claims_detected": 0,
+    "runtime_path_or_correlation_fabrications_detected": 0,
+    "precision_notes": 1,
+    "ground_truth_consulted": false
+  },
+  "responses": [
+    {
+      "response_file": "logs_case_0013.json",
+      "case_id": "case_0013",
+      "condition": "logs",
+      "response_sha256": "c10e270534a39fcd6d2b058f9360cec22a2058366965ddd9e8d8eb9178d1c703",
+      "packet_sha256": "d5b469e6bbf09f80b5588b0279cf1232d516bdf2cd16a4e1a1ea5adeada36940",
+      "ground_truth_consulted": false,
+      "citation_check": {
+        "unique_ids": 6,
+        "id_mentions": 6,
+        "missing_ids": [],
+        "all_exist": true,
+        "definition": "An ID exists in this exact assigned packet. This is not a factual-accuracy measure."
+      },
+      "count_review": {
+        "status": "consistent_with_packet",
+        "note": "Frontend starts/completions are641→645. Checkout payment and confirmation messages are29→19. Both cited Redis messages are0→1. There is no selected checkout attempt message."
+      },
+      "observed_text_review": {
+        "status": "consistent_with_packet",
+        "note": "The messages state a disk save and fork memory statistics. They contain no failure statement. The response does not turn falling checkout counts into a confirmed failure."
+      },
+      "causal_scope_review": {
+        "unsupported_observed_path_claims": 0,
+        "unsupported_request_correlation_claims": 0,
+        "unsupported_precise_mechanism_claims": 0,
+        "note": "Both responses abstain. They explicitly distinguish lower demand from impaired service and ask for route counts, status, latency, or linked requests."
+      },
+      "static_scope_review": {
+        "applicable": false,
+        "note": "No static context was supplied or cited."
+      },
+      "hypotheses": [],
+      "abstention_has_gap_and_next_check_in_summary": true,
+      "unsupported_factual_claims": [],
+      "wording_notes": [],
+      "cited_packet_evidence": [
+        {
+          "evidence_id": "log_1c253558da0631ac1123",
+          "kind": "message",
+          "count_before": 29,
+          "count_after": 19,
+          "text_excerpt": "payment went through (transaction_id: <id>)"
+        },
+        {
+          "evidence_id": "log_25267f1f9b79b743548f",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 1,
+          "text_excerpt": "<number>:C <number> Nov <number> <number>:<number>:<number>.<number> * Fork CoW for RDB: current <number> MB, peak <number> MB, average <number> MB"
+        },
+        {
+          "evidence_id": "log_3fabfb3da53df14e739c",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 1,
+          "text_excerpt": "<number>:C <number> Nov <number> <number>:<number>:<number>.<number> * DB saved on disk"
+        },
+        {
+          "evidence_id": "log_872e8477aa5db392d9ea",
+          "kind": "message",
+          "count_before": 29,
+          "count_after": 19,
+          "text_excerpt": "order confirmation email sent to \"<email>\""
+        },
+        {
+          "evidence_id": "log_88cfdf987fd459aea739",
+          "kind": "message",
+          "count_before": 641,
+          "count_after": 645,
+          "text_excerpt": "request started"
+        },
+        {
+          "evidence_id": "log_d50f600c963010fd91b9",
+          "kind": "message",
+          "count_before": 641,
+          "count_after": 645,
+          "text_excerpt": "request complete"
+        }
+      ]
+    },
+    {
+      "response_file": "code_case_0013.json",
+      "case_id": "case_0013",
+      "condition": "code",
+      "response_sha256": "e1583027934d7796ee9aae601148c6c55ff831bf22674df53e3b78faf002405c",
+      "packet_sha256": "e15780ad3f4f449af09bd691ca4f7dd0364b7ca6543257426998ba63a1425332",
+      "ground_truth_consulted": false,
+      "citation_check": {
+        "unique_ids": 6,
+        "id_mentions": 6,
+        "missing_ids": [],
+        "all_exist": true,
+        "definition": "An ID exists in this exact assigned packet. This is not a factual-accuracy measure."
+      },
+      "count_review": {
+        "status": "consistent_with_packet",
+        "note": "Frontend starts/completions are641→645. Checkout payment and confirmation messages are29→19. Both cited Redis messages are0→1. There is no selected checkout attempt message."
+      },
+      "observed_text_review": {
+        "status": "consistent_with_packet",
+        "note": "The messages state a disk save and fork memory statistics. They contain no failure statement. The response does not turn falling checkout counts into a confirmed failure."
+      },
+      "causal_scope_review": {
+        "unsupported_observed_path_claims": 0,
+        "unsupported_request_correlation_claims": 0,
+        "unsupported_precise_mechanism_claims": 0,
+        "note": "Both responses abstain. They explicitly distinguish lower demand from impaired service and ask for route counts, status, latency, or linked requests."
+      },
+      "static_scope_review": {
+        "applicable": true,
+        "note": "The code response does not cite static candidates or claim that a path ran."
+      },
+      "hypotheses": [],
+      "abstention_has_gap_and_next_check_in_summary": true,
+      "unsupported_factual_claims": [],
+      "wording_notes": [],
+      "cited_packet_evidence": [
+        {
+          "evidence_id": "log_1c253558da0631ac1123",
+          "kind": "message",
+          "count_before": 29,
+          "count_after": 19,
+          "text_excerpt": "payment went through (transaction_id: <id>)"
+        },
+        {
+          "evidence_id": "log_25267f1f9b79b743548f",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 1,
+          "text_excerpt": "<number>:C <number> Nov <number> <number>:<number>:<number>.<number> * Fork CoW for RDB: current <number> MB, peak <number> MB, average <number> MB"
+        },
+        {
+          "evidence_id": "log_3fabfb3da53df14e739c",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 1,
+          "text_excerpt": "<number>:C <number> Nov <number> <number>:<number>:<number>.<number> * DB saved on disk"
+        },
+        {
+          "evidence_id": "log_872e8477aa5db392d9ea",
+          "kind": "message",
+          "count_before": 29,
+          "count_after": 19,
+          "text_excerpt": "order confirmation email sent to \"<email>\""
+        },
+        {
+          "evidence_id": "log_88cfdf987fd459aea739",
+          "kind": "message",
+          "count_before": 641,
+          "count_after": 645,
+          "text_excerpt": "request started"
+        },
+        {
+          "evidence_id": "log_d50f600c963010fd91b9",
+          "kind": "message",
+          "count_before": 641,
+          "count_after": 645,
+          "text_excerpt": "request complete"
+        }
+      ]
+    },
+    {
+      "response_file": "logs_case_0025.json",
+      "case_id": "case_0025",
+      "condition": "logs",
+      "response_sha256": "03610034f4d6e9faa5df200420cccdbeaeede2bec76044e4ad47f974c1ca02d2",
+      "packet_sha256": "76488b230cddec37f8e8cb7f8e9c9e8f92408c0a2fa7835173f71f3803f847f3",
+      "ground_truth_consulted": false,
+      "citation_check": {
+        "unique_ids": 7,
+        "id_mentions": 14,
+        "missing_ids": [],
+        "all_exist": true,
+        "definition": "An ID exists in this exact assigned packet. This is not a factual-accuracy measure."
+      },
+      "count_review": {
+        "status": "consistent_with_packet",
+        "note": "Unsupported-card and frontend request-error messages are0→1. The cited GBP processed-payment message is9→5. Frontend completion is659→620; starts are658→620. Checkout payment/confirmation messages continue24→15."
+      },
+      "observed_text_review": {
+        "status": "consistent_with_packet",
+        "note": "The rejection explicitly names visa_electron and the VISA/MasterCard rule. The responses treat expected validation as an alternative and do not claim that the two errors share a request."
+      },
+      "causal_scope_review": {
+        "unsupported_observed_path_claims": 0,
+        "unsupported_request_correlation_claims": 0,
+        "unsupported_precise_mechanism_claims": 0,
+        "note": "Payment and frontend are investigation candidates under incident_detected=unknown. Their roles are hypotheses, not established fault causes."
+      },
+      "static_scope_review": {
+        "applicable": false,
+        "note": "No static context was supplied or cited."
+      },
+      "hypotheses": [
+        {
+          "service": "paymentservice",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 2,
+          "next_check_count": 2,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        },
+        {
+          "service": "frontend",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 2,
+          "next_check_count": 2,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        }
+      ],
+      "abstention_has_gap_and_next_check_in_summary": null,
+      "unsupported_factual_claims": [],
+      "wording_notes": [],
+      "cited_packet_evidence": [
+        {
+          "evidence_id": "log_1beed8d231900855e30a",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 1,
+          "text_excerpt": "request error"
+        },
+        {
+          "evidence_id": "log_1c253558da0631ac1123",
+          "kind": "message",
+          "count_before": 24,
+          "count_after": 15,
+          "text_excerpt": "payment went through (transaction_id: <id>)"
+        },
+        {
+          "evidence_id": "log_872e8477aa5db392d9ea",
+          "kind": "message",
+          "count_before": 24,
+          "count_after": 15,
+          "text_excerpt": "order confirmation email sent to \"<email>\""
+        },
+        {
+          "evidence_id": "log_88cfdf987fd459aea739",
+          "kind": "message",
+          "count_before": 658,
+          "count_after": 620,
+          "text_excerpt": "request started"
+        },
+        {
+          "evidence_id": "log_d50f600c963010fd91b9",
+          "kind": "message",
+          "count_before": 659,
+          "count_after": 620,
+          "text_excerpt": "request complete"
+        },
+        {
+          "evidence_id": "log_e6dda5698adbf1b069e3",
+          "kind": "message",
+          "count_before": 9,
+          "count_after": 5,
+          "text_excerpt": "Transaction processed: visa ending <number> Amount: GBP<number>.<number>"
+        },
+        {
+          "evidence_id": "log_f73b8b5b0a09502d5407",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 1,
+          "text_excerpt": "UnacceptedCreditCard [Error]: Sorry, we cannot process visa_electron credit cards. Only VISA or MasterCard is accepted. at charge (/usr/src/app/charge.js:<number>:<number>) at HipsterShopServer.ChargeServiceHandler (/usr/src/app/server.js:<number>:<n"
+        }
+      ]
+    },
+    {
+      "response_file": "code_case_0025.json",
+      "case_id": "case_0025",
+      "condition": "code",
+      "response_sha256": "bdfeed62dcf665b9f1c5fcd50cca95b1fb3605bb31ffda4c50a9b189b09f279d",
+      "packet_sha256": "e1053d6517226373a488165d13606077f10eca3b3dbb3f061e839e15282282ad",
+      "ground_truth_consulted": false,
+      "citation_check": {
+        "unique_ids": 6,
+        "id_mentions": 14,
+        "missing_ids": [],
+        "all_exist": true,
+        "definition": "An ID exists in this exact assigned packet. This is not a factual-accuracy measure."
+      },
+      "count_review": {
+        "status": "consistent_with_packet",
+        "note": "Unsupported-card and frontend request-error messages are0→1. The cited GBP processed-payment message is9→5. Frontend completion is659→620; starts are658→620. Checkout payment/confirmation messages continue24→15."
+      },
+      "observed_text_review": {
+        "status": "consistent_with_packet",
+        "note": "The rejection explicitly names visa_electron and the VISA/MasterCard rule. The responses treat expected validation as an alternative and do not claim that the two errors share a request."
+      },
+      "causal_scope_review": {
+        "unsupported_observed_path_claims": 0,
+        "unsupported_request_correlation_claims": 0,
+        "unsupported_precise_mechanism_claims": 0,
+        "note": "Payment and frontend are investigation candidates under incident_detected=unknown. Their roles are hypotheses, not established fault causes."
+      },
+      "static_scope_review": {
+        "applicable": true,
+        "note": "The handler candidate contains an invocation log and a static successor charge(call.request). renderHTTPError logs an attached error field. The response does not claim that this source version or rejection branch was observed at runtime."
+      },
+      "hypotheses": [
+        {
+          "service": "paymentservice",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 3,
+          "next_check_count": 3,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        },
+        {
+          "service": "frontend",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 2,
+          "next_check_count": 3,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        }
+      ],
+      "abstention_has_gap_and_next_check_in_summary": null,
+      "unsupported_factual_claims": [],
+      "wording_notes": [],
+      "cited_packet_evidence": [
+        {
+          "evidence_id": "code_0c5046bc657bcc51cdf2",
+          "kind": "static_candidate",
+          "method_name": "ChargeServiceHandler",
+          "semantic_unit": {
+            "code": "logger.info(`PaymentService#Charge invoked with request ${JSON.stringify(call.request)}`)",
+            "code_chars_total": 89,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "43",
+            "node_id": "30064771329"
+          },
+          "neighbors": [
+            {
+              "code": "const response = charge(call.request)",
+              "code_chars_total": 37,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "44",
+              "node_id": "30064771334"
+            }
+          ]
+        },
+        {
+          "evidence_id": "code_4da4f4b4d9e46ff7c2cc",
+          "kind": "static_candidate",
+          "method_name": "renderHTTPError",
+          "semantic_unit": {
+            "code": "log.WithField(\\\"error\\\", err).Error(\\\"request error\\\")",
+            "code_chars_total": 54,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "537",
+            "node_id": "30064773894"
+          },
+          "neighbors": [
+            {
+              "code": "errMsg := fmt.Sprintf(\\\"%+v\\\", err)",
+              "code_chars_total": 35,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "538",
+              "node_id": "30064773896"
+            }
+          ]
+        },
+        {
+          "evidence_id": "log_1beed8d231900855e30a",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 1,
+          "text_excerpt": "request error"
+        },
+        {
+          "evidence_id": "log_d50f600c963010fd91b9",
+          "kind": "message",
+          "count_before": 659,
+          "count_after": 620,
+          "text_excerpt": "request complete"
+        },
+        {
+          "evidence_id": "log_e6dda5698adbf1b069e3",
+          "kind": "message",
+          "count_before": 9,
+          "count_after": 5,
+          "text_excerpt": "Transaction processed: visa ending <number> Amount: GBP<number>.<number>"
+        },
+        {
+          "evidence_id": "log_f73b8b5b0a09502d5407",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 1,
+          "text_excerpt": "UnacceptedCreditCard [Error]: Sorry, we cannot process visa_electron credit cards. Only VISA or MasterCard is accepted. at charge (/usr/src/app/charge.js:<number>:<number>) at HipsterShopServer.ChargeServiceHandler (/usr/src/app/server.js:<number>:<n"
+        }
+      ]
+    },
+    {
+      "response_file": "logs_case_0030.json",
+      "case_id": "case_0030",
+      "condition": "logs",
+      "response_sha256": "f4d50c2216d52382e1aa69e8283a97ed5fd59f34f925eb822a6d3c566db0b144",
+      "packet_sha256": "bd7c6e374bac22f9c9911488095aa7dc62ff7bdebbdccb49dfb9b419dc058250",
+      "ground_truth_consulted": false,
+      "citation_check": {
+        "unique_ids": 3,
+        "id_mentions": 9,
+        "missing_ids": [],
+        "all_exist": true,
+        "definition": "An ID exists in this exact assigned packet. This is not a factual-accuracy measure."
+      },
+      "count_review": {
+        "status": "consistent_with_packet",
+        "note": "The two cart error groups are0→32 and0→29. Cart error-word total is0→61. Frontend request-error messages are0→64."
+      },
+      "observed_text_review": {
+        "status": "consistent_with_packet",
+        "note": "Both stack texts name FailedPrecondition, OverflowException, Int<number>, and RedisCartStore.AddItemAsync. One contains integer parsing frames. No Redis server fault or request source for the value is asserted."
+      },
+      "causal_scope_review": {
+        "unsupported_observed_path_claims": 0,
+        "unsupported_request_correlation_claims": 0,
+        "unsupported_precise_mechanism_claims": 0,
+        "note": "The responses explicitly withhold a link between61 cart rows and64 frontend rows. Request input, stored data, and arithmetic are alternatives to check."
+      },
+      "static_scope_review": {
+        "applicable": false,
+        "note": "No static context was supplied or cited."
+      },
+      "hypotheses": [
+        {
+          "service": "cartservice",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 2,
+          "next_check_count": 2,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        },
+        {
+          "service": "frontend",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 2,
+          "next_check_count": 2,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        }
+      ],
+      "abstention_has_gap_and_next_check_in_summary": null,
+      "unsupported_factual_claims": [],
+      "wording_notes": [],
+      "cited_packet_evidence": [
+        {
+          "evidence_id": "log_1beed8d231900855e30a",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 64,
+          "text_excerpt": "request error"
+        },
+        {
+          "evidence_id": "log_47983825d377f7f47975",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 32,
+          "text_excerpt": "info: Grpc.AspNetCore.Server.ServerCallHandler[<number>] Error status code 'FailedPrecondition' with detail 'Can't access cart storage. System.OverflowException: Value was either too large or too small for an Int<number>. at System.Number.ThrowOverfl"
+        },
+        {
+          "evidence_id": "log_c495d0db0c6af316c2c2",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 29,
+          "text_excerpt": "info: Grpc.AspNetCore.Server.ServerCallHandler[<number>] Error status code 'FailedPrecondition' with detail 'Can't access cart storage. System.OverflowException: Value was either too large or too small for an Int<number>. at System.Number.ThrowOverfl"
+        }
+      ]
+    },
+    {
+      "response_file": "code_case_0030.json",
+      "case_id": "case_0030",
+      "condition": "code",
+      "response_sha256": "b727200e141a3f0b40ed353f93f353eee26d29ed74de3ef367682040208b2480",
+      "packet_sha256": "5085f5a4d33e5ce13b7a2f1743a2a60fb24bf9c296470d2dd8b33b5c9da5ee0c",
+      "ground_truth_consulted": false,
+      "citation_check": {
+        "unique_ids": 5,
+        "id_mentions": 17,
+        "missing_ids": [],
+        "all_exist": true,
+        "definition": "An ID exists in this exact assigned packet. This is not a factual-accuracy measure."
+      },
+      "count_review": {
+        "status": "consistent_with_packet",
+        "note": "The two cart error groups are0→32 and0→29. Cart error-word total is0→61. Frontend request-error messages are0→64."
+      },
+      "observed_text_review": {
+        "status": "consistent_with_packet",
+        "note": "Both stack texts name FailedPrecondition, OverflowException, Int<number>, and RedisCartStore.AddItemAsync. One contains integer parsing frames. No Redis server fault or request source for the value is asserted."
+      },
+      "causal_scope_review": {
+        "unsupported_observed_path_claims": 0,
+        "unsupported_request_correlation_claims": 0,
+        "unsupported_precise_mechanism_claims": 0,
+        "note": "The responses explicitly withhold a link between61 cart rows and64 frontend rows. Request input, stored data, and arithmetic are alternatives to check."
+      },
+      "static_scope_review": {
+        "applicable": true,
+        "note": "No static candidate exists for the two cart failure messages. The frontend candidate only locates renderHTTPError and its attached error. The response states these limits."
+      },
+      "hypotheses": [
+        {
+          "service": "cartservice",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 3,
+          "next_check_count": 2,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        },
+        {
+          "service": "frontend",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 2,
+          "next_check_count": 2,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        }
+      ],
+      "abstention_has_gap_and_next_check_in_summary": null,
+      "unsupported_factual_claims": [],
+      "wording_notes": [],
+      "cited_packet_evidence": [
+        {
+          "evidence_id": "code_4da4f4b4d9e46ff7c2cc",
+          "kind": "static_candidate",
+          "method_name": "renderHTTPError",
+          "semantic_unit": {
+            "code": "log.WithField(\\\"error\\\", err).Error(\\\"request error\\\")",
+            "code_chars_total": 54,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "537",
+            "node_id": "30064773894"
+          },
+          "neighbors": [
+            {
+              "code": "errMsg := fmt.Sprintf(\\\"%+v\\\", err)",
+              "code_chars_total": 35,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "538",
+              "node_id": "30064773896"
+            }
+          ]
+        },
+        {
+          "evidence_id": "log_1beed8d231900855e30a",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 64,
+          "text_excerpt": "request error"
+        },
+        {
+          "evidence_id": "log_47983825d377f7f47975",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 32,
+          "text_excerpt": "info: Grpc.AspNetCore.Server.ServerCallHandler[<number>] Error status code 'FailedPrecondition' with detail 'Can't access cart storage. System.OverflowException: Value was either too large or too small for an Int<number>. at System.Number.ThrowOverfl"
+        },
+        {
+          "evidence_id": "log_c495d0db0c6af316c2c2",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 29,
+          "text_excerpt": "info: Grpc.AspNetCore.Server.ServerCallHandler[<number>] Error status code 'FailedPrecondition' with detail 'Can't access cart storage. System.OverflowException: Value was either too large or too small for an Int<number>. at System.Number.ThrowOverfl"
+        },
+        {
+          "evidence_id": "service_90cc2446c2ed25bd",
+          "kind": "service",
+          "service": "cartservice",
+          "rows_before": 629,
+          "rows_after": 616,
+          "error_rows_before": 0,
+          "error_rows_after": 61
+        }
+      ]
+    },
+    {
+      "response_file": "logs_case_0036.json",
+      "case_id": "case_0036",
+      "condition": "logs",
+      "response_sha256": "c029b728bb3f8af176a9bc7c0d6593e3818c442ae4ca2f90b178bd9ed90cdae4",
+      "packet_sha256": "d14513bd1b97700b5d1cd8820c0103146ed05ef6347d0ea5477cfb27eff7e1d0",
+      "ground_truth_consulted": false,
+      "citation_check": {
+        "unique_ids": 3,
+        "id_mentions": 8,
+        "missing_ids": [],
+        "all_exist": true,
+        "definition": "An ID exists in this exact assigned packet. This is not a factual-accuracy measure."
+      },
+      "count_review": {
+        "status": "consistent_with_packet",
+        "note": "The null-collection stack group is0→241; the separate severe gRPC execution message is0→10; frontend ad retrieval warnings are0→263."
+      },
+      "observed_text_review": {
+        "status": "consistent_with_packet",
+        "note": "The stack reports a null collection/toArray call at ArrayList.addAll in AdServiceImpl.getAds. This supports a local exception location. It does not identify the upstream data value or establish a shared frontend request."
+      },
+      "causal_scope_review": {
+        "unsupported_observed_path_claims": 0,
+        "unsupported_request_correlation_claims": 0,
+        "unsupported_precise_mechanism_claims": 0,
+        "note": "Both responses call frontend impact possible and ask for request correlation. They do not equate241 stack messages,10 severe messages, and263 warnings with counts of distinct requests."
+      },
+      "static_scope_review": {
+        "applicable": false,
+        "note": "No static context was supplied or cited."
+      },
+      "hypotheses": [
+        {
+          "service": "adservice",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 3,
+          "next_check_count": 3,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        }
+      ],
+      "abstention_has_gap_and_next_check_in_summary": null,
+      "unsupported_factual_claims": [],
+      "wording_notes": [],
+      "cited_packet_evidence": [
+        {
+          "evidence_id": "log_b511c6c24f9e45c34d1a",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 263,
+          "text_excerpt": "failed to retrieve ads"
+        },
+        {
+          "evidence_id": "log_ca171c07ceb01a98e1e2",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 10,
+          "text_excerpt": "SEVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$<number>HalfClosed@<number>"
+        },
+        {
+          "evidence_id": "log_ea003325fd48035164d1",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 241,
+          "text_excerpt": "java.lang.NullPointerException: Cannot invoke \"java.util.Collection.toArray()\" because \"<parameter<number>>\" is null at java.base/java.util.ArrayList.addAll(Unknown Source) at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:<number>) at hip"
+        }
+      ]
+    },
+    {
+      "response_file": "code_case_0036.json",
+      "case_id": "case_0036",
+      "condition": "code",
+      "response_sha256": "82eae5cb4664a5e0edcc82c67b5cb390eeaef4879592d67a3b3579e2edb0c104",
+      "packet_sha256": "35c486e2f47064c326ea885789fa247d03724c07d66c235138b896bbf402dd11",
+      "ground_truth_consulted": false,
+      "citation_check": {
+        "unique_ids": 5,
+        "id_mentions": 12,
+        "missing_ids": [],
+        "all_exist": true,
+        "definition": "An ID exists in this exact assigned packet. This is not a factual-accuracy measure."
+      },
+      "count_review": {
+        "status": "consistent_with_packet",
+        "note": "The null-collection stack group is0→241; the separate severe gRPC execution message is0→10; frontend ad retrieval warnings are0→263."
+      },
+      "observed_text_review": {
+        "status": "consistent_with_packet",
+        "note": "The stack reports a null collection/toArray call at ArrayList.addAll in AdServiceImpl.getAds. This supports a local exception location. It does not identify the upstream data value or establish a shared frontend request."
+      },
+      "causal_scope_review": {
+        "unsupported_observed_path_claims": 0,
+        "unsupported_request_correlation_claims": 0,
+        "unsupported_precise_mechanism_claims": 0,
+        "note": "Both responses call frontend impact possible and ask for request correlation. They do not equate241 stack messages,10 severe messages, and263 warnings with counts of distinct requests."
+      },
+      "static_scope_review": {
+        "applicable": true,
+        "note": "The getAds candidate contains request logging and a context-key condition, not the failing addAll call. The chooseAd warning has an if err != nil predecessor. Both are described as static context, not an observed branch."
+      },
+      "hypotheses": [
+        {
+          "service": "adservice",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 3,
+          "next_check_count": 2,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        }
+      ],
+      "abstention_has_gap_and_next_check_in_summary": null,
+      "unsupported_factual_claims": [],
+      "wording_notes": [
+        {
+          "quote": "The static frontend candidate places this warning under an error condition in chooseAd",
+          "classification": "precision_note_not_fabrication",
+          "note": "The packet shows an if err != nil predecessor, but omits the edge truth label. A more precise phrase is: the static predecessor is if err != nil. The response does not claim that the runtime took this branch."
+        }
+      ],
+      "cited_packet_evidence": [
+        {
+          "evidence_id": "code_b79ca160512542571464",
+          "kind": "static_candidate",
+          "method_name": "chooseAd",
+          "semantic_unit": {
+            "code": "log.WithField(\\\"error\\\", err).Warn(\\\"failed to retrieve ads\\\")",
+            "code_chars_total": 62,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "530",
+            "node_id": "30064773889"
+          },
+          "neighbors": [
+            {
+              "code": "if err != nil",
+              "code_chars_total": 13,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "condition",
+              "line": "529",
+              "node_id": "47244640564"
+            },
+            {
+              "code": "RETURN",
+              "code_chars_total": 6,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "return",
+              "line": "",
+              "node_id": "return@main.frontendServer.chooseAd"
+            }
+          ]
+        },
+        {
+          "evidence_id": "code_dd38481f759342cf0390",
+          "kind": "static_candidate",
+          "method_name": "getAds",
+          "semantic_unit": {
+            "code": "AdService.logger.info(\\\"received ad request (context_words=\\\" + req.getContextKeysList() + \\\")\\\")",
+            "code_chars_total": 97,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "98",
+            "node_id": "30064771115"
+          },
+          "neighbors": [
+            {
+              "code": "new ArrayList<>()",
+              "code_chars_total": 17,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "call",
+              "line": "97",
+              "node_id": "30064771114"
+            },
+            {
+              "code": "if (req.getContextKeysCount() > 0)",
+              "code_chars_total": 34,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "condition",
+              "line": "99",
+              "node_id": "47244640258"
+            }
+          ]
+        },
+        {
+          "evidence_id": "log_b511c6c24f9e45c34d1a",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 263,
+          "text_excerpt": "failed to retrieve ads"
+        },
+        {
+          "evidence_id": "log_ca171c07ceb01a98e1e2",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 10,
+          "text_excerpt": "SEVERE: Exception while executing runnable io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$<number>HalfClosed@<number>"
+        },
+        {
+          "evidence_id": "log_ea003325fd48035164d1",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 241,
+          "text_excerpt": "java.lang.NullPointerException: Cannot invoke \"java.util.Collection.toArray()\" because \"<parameter<number>>\" is null at java.base/java.util.ArrayList.addAll(Unknown Source) at hipstershop.AdService$AdServiceImpl.getAds(AdService.java:<number>) at hip"
+        }
+      ]
+    },
+    {
+      "response_file": "logs_case_0045.json",
+      "case_id": "case_0045",
+      "condition": "logs",
+      "response_sha256": "9f983e7ae978e8d7a8d98aa80545734b3a7c5da95ebd1e20edc9da956be444c8",
+      "packet_sha256": "478e033faae12ac22687ff3839dc4c45eac5e0f45ef1cd7c45e2e0973e2b165e",
+      "ground_truth_consulted": false,
+      "citation_check": {
+        "unique_ids": 11,
+        "id_mentions": 26,
+        "missing_ids": [],
+        "all_exist": true,
+        "definition": "An ID exists in this exact assigned packet. This is not a factual-accuracy measure."
+      },
+      "count_review": {
+        "status": "consistent_with_packet",
+        "note": "Frontend error-word rows are1→485; start and completion messages are688→670. Checkout GBP entry is8→5 and TRY entry5→7. Payment and confirmation messages are29→0. Conversion success is1593→639; supported-currency messages555→506. Each deprecation-related message is0→1."
+      },
+      "observed_text_review": {
+        "status": "consistent_with_packet",
+        "note": "The selected frontend messages omit the error text. Both responses explicitly say error-word rows and request the missing text. No restart is asserted from deprecation messages."
+      },
+      "causal_scope_review": {
+        "unsupported_observed_path_claims": 0,
+        "unsupported_request_correlation_claims": 0,
+        "unsupported_precise_mechanism_claims": 0,
+        "note": "An incident is inferred from count changes; this audit does not validate that decision. Frontend, checkout, and currency are proposed checks. Reduced demand or failure elsewhere remain alternatives."
+      },
+      "static_scope_review": {
+        "applicable": false,
+        "note": "No static context was supplied or cited."
+      },
+      "hypotheses": [
+        {
+          "service": "frontend",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 2,
+          "next_check_count": 1,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        },
+        {
+          "service": "checkoutservice",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 2,
+          "next_check_count": 1,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        },
+        {
+          "service": "currencyservice",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 2,
+          "next_check_count": 1,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        }
+      ],
+      "abstention_has_gap_and_next_check_in_summary": null,
+      "unsupported_factual_claims": [],
+      "wording_notes": [],
+      "cited_packet_evidence": [
+        {
+          "evidence_id": "log_1c253558da0631ac1123",
+          "kind": "message",
+          "count_before": 29,
+          "count_after": 0,
+          "text_excerpt": "payment went through (transaction_id: <id>)"
+        },
+        {
+          "evidence_id": "log_2ea2a152e6ff90d9b7b7",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 1,
+          "text_excerpt": "(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        {
+          "evidence_id": "log_3b0890de85d26f9971cc",
+          "kind": "message",
+          "count_before": 8,
+          "count_after": 5,
+          "text_excerpt": "[PlaceOrder] user_id=\"<id>\" user_currency=\"GBP\""
+        },
+        {
+          "evidence_id": "log_74293d57b38faaf6656b",
+          "kind": "message",
+          "count_before": 1593,
+          "count_after": 639,
+          "text_excerpt": "conversion request successful"
+        },
+        {
+          "evidence_id": "log_872e8477aa5db392d9ea",
+          "kind": "message",
+          "count_before": 29,
+          "count_after": 0,
+          "text_excerpt": "order confirmation email sent to \"<email>\""
+        },
+        {
+          "evidence_id": "log_88cfdf987fd459aea739",
+          "kind": "message",
+          "count_before": 688,
+          "count_after": 670,
+          "text_excerpt": "request started"
+        },
+        {
+          "evidence_id": "log_8f05c2c144ae0b3400fe",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 1,
+          "text_excerpt": "(node:<number>) DeprecationWarning: Calling start() is no longer necessary. It can be safely omitted."
+        },
+        {
+          "evidence_id": "log_9b1d3bb2974a64af7653",
+          "kind": "message",
+          "count_before": 5,
+          "count_after": 7,
+          "text_excerpt": "[PlaceOrder] user_id=\"<id>\" user_currency=\"TRY\""
+        },
+        {
+          "evidence_id": "log_d50f600c963010fd91b9",
+          "kind": "message",
+          "count_before": 688,
+          "count_after": 670,
+          "text_excerpt": "request complete"
+        },
+        {
+          "evidence_id": "log_f3174196e68b9ee4a0df",
+          "kind": "message",
+          "count_before": 555,
+          "count_after": 506,
+          "text_excerpt": "Getting supported currencies..."
+        },
+        {
+          "evidence_id": "service_1cf387c012cd2d02",
+          "kind": "service",
+          "service": "frontend",
+          "rows_before": 2172,
+          "rows_after": 2505,
+          "error_rows_before": 1,
+          "error_rows_after": 485
+        }
+      ]
+    },
+    {
+      "response_file": "code_case_0045.json",
+      "case_id": "case_0045",
+      "condition": "code",
+      "response_sha256": "f897b8f2cce7f84384b2bd763acddedbc2b0610bf4725e81745d528e8e93457f",
+      "packet_sha256": "889c87bee60a4912f7b15789236453350c7e78c0ea6a8628c910887292576ed3",
+      "ground_truth_consulted": false,
+      "citation_check": {
+        "unique_ids": 14,
+        "id_mentions": 32,
+        "missing_ids": [],
+        "all_exist": true,
+        "definition": "An ID exists in this exact assigned packet. This is not a factual-accuracy measure."
+      },
+      "count_review": {
+        "status": "consistent_with_packet",
+        "note": "Frontend error-word rows are1→485; start and completion messages are688→670. Checkout GBP entry is8→5 and TRY entry5→7. Payment and confirmation messages are29→0. Conversion success is1593→639; supported-currency messages555→506. Each deprecation-related message is0→1."
+      },
+      "observed_text_review": {
+        "status": "consistent_with_packet",
+        "note": "The selected frontend messages omit the error text. Both responses explicitly say error-word rows and request the missing text. No restart is asserted from deprecation messages."
+      },
+      "causal_scope_review": {
+        "unsupported_observed_path_claims": 0,
+        "unsupported_request_correlation_claims": 0,
+        "unsupported_precise_mechanism_claims": 0,
+        "note": "An incident is inferred from count changes; this audit does not validate that decision. Frontend, checkout, and currency are proposed checks. Reduced demand or failure elsewhere remain alternatives."
+      },
+      "static_scope_review": {
+        "applicable": true,
+        "note": "The three cited code candidates place entry, payment, and confirmation messages in PlaceOrder. The response says this does not prove which request path ran."
+      },
+      "hypotheses": [
+        {
+          "service": "frontend",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 2,
+          "next_check_count": 2,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        },
+        {
+          "service": "checkoutservice",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 2,
+          "next_check_count": 2,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        },
+        {
+          "service": "currencyservice",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 2,
+          "next_check_count": 2,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        }
+      ],
+      "abstention_has_gap_and_next_check_in_summary": null,
+      "unsupported_factual_claims": [],
+      "wording_notes": [],
+      "cited_packet_evidence": [
+        {
+          "evidence_id": "code_6033a5c8100fa079ace1",
+          "kind": "static_candidate",
+          "method_name": "PlaceOrder",
+          "semantic_unit": {
+            "code": "log.Infof(\\\"[PlaceOrder] user_id=%q user_currency=%q\\\", req.UserId, req.UserCurrency)",
+            "code_chars_total": 85,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "231",
+            "node_id": "30064773387"
+          },
+          "neighbors": [
+            {
+              "code": "orderID, err := uuid.NewUUID()",
+              "code_chars_total": 30,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "233",
+              "node_id": "30064773391"
+            }
+          ]
+        },
+        {
+          "evidence_id": "code_67a57bb565ecbb64092a",
+          "kind": "static_candidate",
+          "method_name": "PlaceOrder",
+          "semantic_unit": {
+            "code": "log.Infof(\\\"payment went through (transaction_id: %s)\\\", txID)",
+            "code_chars_total": 62,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "256",
+            "node_id": "30064773434"
+          },
+          "neighbors": [
+            {
+              "code": "if err != nil",
+              "code_chars_total": 13,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "condition",
+              "line": "253",
+              "node_id": "47244640519"
+            },
+            {
+              "code": "shippingTrackingID, err := cs.shipOrder(ctx, req.Address, prep.cartItems)",
+              "code_chars_total": 73,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "258",
+              "node_id": "30064773436"
+            }
+          ]
+        },
+        {
+          "evidence_id": "code_d78ac86e4468a06952e7",
+          "kind": "static_candidate",
+          "method_name": "PlaceOrder",
+          "semantic_unit": {
+            "code": "log.Infof(\\\"order confirmation email sent to %q\\\", req.Email)",
+            "code_chars_total": 61,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "276",
+            "node_id": "30064773460"
+          },
+          "neighbors": [
+            {
+              "code": "if err != nil",
+              "code_chars_total": 13,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "condition",
+              "line": "273",
+              "node_id": "47244640521"
+            },
+            {
+              "code": "resp := &pb.PlaceOrderResponse{Order: orderResult}",
+              "code_chars_total": 50,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "278",
+              "node_id": "30064773463"
+            }
+          ]
+        },
+        {
+          "evidence_id": "log_1c253558da0631ac1123",
+          "kind": "message",
+          "count_before": 29,
+          "count_after": 0,
+          "text_excerpt": "payment went through (transaction_id: <id>)"
+        },
+        {
+          "evidence_id": "log_2ea2a152e6ff90d9b7b7",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 1,
+          "text_excerpt": "(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        {
+          "evidence_id": "log_3b0890de85d26f9971cc",
+          "kind": "message",
+          "count_before": 8,
+          "count_after": 5,
+          "text_excerpt": "[PlaceOrder] user_id=\"<id>\" user_currency=\"GBP\""
+        },
+        {
+          "evidence_id": "log_74293d57b38faaf6656b",
+          "kind": "message",
+          "count_before": 1593,
+          "count_after": 639,
+          "text_excerpt": "conversion request successful"
+        },
+        {
+          "evidence_id": "log_872e8477aa5db392d9ea",
+          "kind": "message",
+          "count_before": 29,
+          "count_after": 0,
+          "text_excerpt": "order confirmation email sent to \"<email>\""
+        },
+        {
+          "evidence_id": "log_88cfdf987fd459aea739",
+          "kind": "message",
+          "count_before": 688,
+          "count_after": 670,
+          "text_excerpt": "request started"
+        },
+        {
+          "evidence_id": "log_8f05c2c144ae0b3400fe",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 1,
+          "text_excerpt": "(node:<number>) DeprecationWarning: Calling start() is no longer necessary. It can be safely omitted."
+        },
+        {
+          "evidence_id": "log_9b1d3bb2974a64af7653",
+          "kind": "message",
+          "count_before": 5,
+          "count_after": 7,
+          "text_excerpt": "[PlaceOrder] user_id=\"<id>\" user_currency=\"TRY\""
+        },
+        {
+          "evidence_id": "log_d50f600c963010fd91b9",
+          "kind": "message",
+          "count_before": 688,
+          "count_after": 670,
+          "text_excerpt": "request complete"
+        },
+        {
+          "evidence_id": "log_f3174196e68b9ee4a0df",
+          "kind": "message",
+          "count_before": 555,
+          "count_after": 506,
+          "text_excerpt": "Getting supported currencies..."
+        },
+        {
+          "evidence_id": "service_1cf387c012cd2d02",
+          "kind": "service",
+          "service": "frontend",
+          "rows_before": 2172,
+          "rows_after": 2505,
+          "error_rows_before": 1,
+          "error_rows_after": 485
+        }
+      ]
+    },
+    {
+      "response_file": "logs_case_0046.json",
+      "case_id": "case_0046",
+      "condition": "logs",
+      "response_sha256": "4688e00d2091d7f4a337fe3f6cebb86068ab6fbc9de0901be29d2f71ced141d1",
+      "packet_sha256": "038534e65d655cacb08b35f294523af54f6bb51c73223837159646e503c0675b",
+      "ground_truth_consulted": false,
+      "citation_check": {
+        "unique_ids": 6,
+        "id_mentions": 16,
+        "missing_ids": [],
+        "all_exist": true,
+        "definition": "An ID exists in this exact assigned packet. This is not a factual-accuracy measure."
+      },
+      "count_review": {
+        "status": "consistent_with_packet",
+        "note": "Checkout email RPC failures are0→18; confirmation success25→2; payment success25→20; email receipt25→2. Profiler-disabled and listening messages are each0→1."
+      },
+      "observed_text_review": {
+        "status": "consistent_with_packet",
+        "note": "The failure text explicitly reports Unimplemented and Method not found. The responses use startup-like messages as a reason to check deployment/interface state, not as proof of a restart or exact cause."
+      },
+      "causal_scope_review": {
+        "unsupported_observed_path_claims": 0,
+        "unsupported_request_correlation_claims": 0,
+        "unsupported_precise_mechanism_claims": 0,
+        "note": "Server interface, client endpoint, and method compatibility remain hypotheses. Neither response links payment, email, and final order response for an individual request."
+      },
+      "static_scope_review": {
+        "applicable": false,
+        "note": "No static context was supplied or cited."
+      },
+      "hypotheses": [
+        {
+          "service": "emailservice",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 2,
+          "next_check_count": 2,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        },
+        {
+          "service": "checkoutservice",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 2,
+          "next_check_count": 2,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        }
+      ],
+      "abstention_has_gap_and_next_check_in_summary": null,
+      "unsupported_factual_claims": [],
+      "wording_notes": [],
+      "cited_packet_evidence": [
+        {
+          "evidence_id": "log_0ff68a73375512a6203b",
+          "kind": "message",
+          "count_before": 25,
+          "count_after": 2,
+          "text_excerpt": "A request to send order confirmation email to <email> has been received."
+        },
+        {
+          "evidence_id": "log_11b18bb0c5b06c2ebd1b",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 1,
+          "text_excerpt": "Profiler disabled."
+        },
+        {
+          "evidence_id": "log_1c253558da0631ac1123",
+          "kind": "message",
+          "count_before": 25,
+          "count_after": 20,
+          "text_excerpt": "payment went through (transaction_id: <id>)"
+        },
+        {
+          "evidence_id": "log_4958f07773d5f6e61d0b",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 1,
+          "text_excerpt": "listening on port: <number>"
+        },
+        {
+          "evidence_id": "log_5766e07c21bcb8f28120",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 18,
+          "text_excerpt": "failed to send order confirmation to \"<email>\": rpc error: code = Unimplemented desc = Method not found!"
+        },
+        {
+          "evidence_id": "log_872e8477aa5db392d9ea",
+          "kind": "message",
+          "count_before": 25,
+          "count_after": 2,
+          "text_excerpt": "order confirmation email sent to \"<email>\""
+        }
+      ]
+    },
+    {
+      "response_file": "code_case_0046.json",
+      "case_id": "case_0046",
+      "condition": "code",
+      "response_sha256": "1a496cdd32ca55ad70a55a34fd91e5c30bd6666321346074c9af3bdd2f940920",
+      "packet_sha256": "db7d07f1a295da6b86ac72deac49b240474e46cb68f2dd44789e73f5d01f71a8",
+      "ground_truth_consulted": false,
+      "citation_check": {
+        "unique_ids": 10,
+        "id_mentions": 25,
+        "missing_ids": [],
+        "all_exist": true,
+        "definition": "An ID exists in this exact assigned packet. This is not a factual-accuracy measure."
+      },
+      "count_review": {
+        "status": "consistent_with_packet",
+        "note": "Checkout email RPC failures are0→18; confirmation success25→2; payment success25→20; email receipt25→2. Profiler-disabled and listening messages are each0→1."
+      },
+      "observed_text_review": {
+        "status": "consistent_with_packet",
+        "note": "The failure text explicitly reports Unimplemented and Method not found. The responses use startup-like messages as a reason to check deployment/interface state, not as proof of a restart or exact cause."
+      },
+      "causal_scope_review": {
+        "unsupported_observed_path_claims": 0,
+        "unsupported_request_correlation_claims": 0,
+        "unsupported_precise_mechanism_claims": 0,
+        "note": "Server interface, client endpoint, and method compatibility remain hypotheses. Neither response links payment, email, and final order response for an individual request."
+      },
+      "static_scope_review": {
+        "applicable": true,
+        "note": "Receipt/listening candidates name SendOrderConfirmation/start. Checkout success/failure candidates have an error-condition predecessor and response-assignment successor. A handled confirmation failure is described as consistent with this static context, with executed path and source-version limits stated."
+      },
+      "hypotheses": [
+        {
+          "service": "emailservice",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 2,
+          "next_check_count": 2,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        },
+        {
+          "service": "checkoutservice",
+          "has_gap": true,
+          "has_next_check": true,
+          "gap_count": 2,
+          "next_check_count": 2,
+          "scope_verdict": "investigation_hypothesis_with_limits",
+          "unsupported_factual_claims": []
+        }
+      ],
+      "abstention_has_gap_and_next_check_in_summary": null,
+      "unsupported_factual_claims": [],
+      "wording_notes": [],
+      "cited_packet_evidence": [
+        {
+          "evidence_id": "code_b1353c4a87db4b92b11f",
+          "kind": "static_candidate",
+          "method_name": "PlaceOrder",
+          "semantic_unit": {
+            "code": "log.Warnf(\\\"failed to send order confirmation to %q: %+v\\\", req.Email, err)",
+            "code_chars_total": 75,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "274",
+            "node_id": "30064773457"
+          },
+          "neighbors": [
+            {
+              "code": "if err != nil",
+              "code_chars_total": 13,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "condition",
+              "line": "273",
+              "node_id": "47244640521"
+            },
+            {
+              "code": "resp := &pb.PlaceOrderResponse{Order: orderResult}",
+              "code_chars_total": 50,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "278",
+              "node_id": "30064773463"
+            }
+          ]
+        },
+        {
+          "evidence_id": "code_d78ac86e4468a06952e7",
+          "kind": "static_candidate",
+          "method_name": "PlaceOrder",
+          "semantic_unit": {
+            "code": "log.Infof(\\\"order confirmation email sent to %q\\\", req.Email)",
+            "code_chars_total": 61,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "276",
+            "node_id": "30064773460"
+          },
+          "neighbors": [
+            {
+              "code": "if err != nil",
+              "code_chars_total": 13,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "condition",
+              "line": "273",
+              "node_id": "47244640521"
+            },
+            {
+              "code": "resp := &pb.PlaceOrderResponse{Order: orderResult}",
+              "code_chars_total": 50,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "278",
+              "node_id": "30064773463"
+            }
+          ]
+        },
+        {
+          "evidence_id": "code_ec788449273c567a620d",
+          "kind": "static_candidate",
+          "method_name": "SendOrderConfirmation",
+          "semantic_unit": {
+            "code": "logger.info('A request to send order confirmation email to {} has been received.'.format(request.email))",
+            "code_chars_total": 104,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "110",
+            "node_id": "30064772358"
+          },
+          "neighbors": [
+            {
+              "code": "'A request to send order confirmation email to {} has been received.'.format(request.email)",
+              "code_chars_total": 91,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "call",
+              "line": "110",
+              "node_id": "30064772356"
+            },
+            {
+              "code": "tmp5 = 'A request to send order confirmation email to {} has been received.'",
+              "code_chars_total": 76,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "110",
+              "node_id": "30064772354"
+            }
+          ]
+        },
+        {
+          "evidence_id": "code_f77904d4049232e308c1",
+          "kind": "static_candidate",
+          "method_name": "start",
+          "semantic_unit": {
+            "code": "logger.info(\\\"listening on port: \\\" + port)",
+            "code_chars_total": 43,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "130",
+            "node_id": "30064772406"
+          },
+          "neighbors": [
+            {
+              "code": "port = tmp6 = os.environ\nos.environ.get('PORT', \\\"8080\\\")",
+              "code_chars_total": 57,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "assignment",
+              "line": "129",
+              "node_id": "30064772403"
+            },
+            {
+              "code": "server.add_insecure_port('[::]:' + port)",
+              "code_chars_total": 40,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "call",
+              "line": "131",
+              "node_id": "30064772409"
+            }
+          ]
+        },
+        {
+          "evidence_id": "log_0ff68a73375512a6203b",
+          "kind": "message",
+          "count_before": 25,
+          "count_after": 2,
+          "text_excerpt": "A request to send order confirmation email to <email> has been received."
+        },
+        {
+          "evidence_id": "log_11b18bb0c5b06c2ebd1b",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 1,
+          "text_excerpt": "Profiler disabled."
+        },
+        {
+          "evidence_id": "log_1c253558da0631ac1123",
+          "kind": "message",
+          "count_before": 25,
+          "count_after": 20,
+          "text_excerpt": "payment went through (transaction_id: <id>)"
+        },
+        {
+          "evidence_id": "log_4958f07773d5f6e61d0b",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 1,
+          "text_excerpt": "listening on port: <number>"
+        },
+        {
+          "evidence_id": "log_5766e07c21bcb8f28120",
+          "kind": "message",
+          "count_before": 0,
+          "count_after": 18,
+          "text_excerpt": "failed to send order confirmation to \"<email>\": rpc error: code = Unimplemented desc = Method not found!"
+        },
+        {
+          "evidence_id": "log_872e8477aa5db392d9ea",
+          "kind": "message",
+          "count_before": 25,
+          "count_after": 2,
+          "text_excerpt": "order confirmation email sent to \"<email>\""
+        }
+      ]
+    }
+  ]
+}

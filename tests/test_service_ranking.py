@@ -88,6 +88,17 @@ def test_calibration_uses_system_maximum_and_includes_ties():
     assert apply_calibration({"max_score": 2}, [1] * 10)["calibration"]["alarm"] is False
 
 
+def test_near_equal_scores_use_disjoint_tie_groups_without_changing_scores_or_order():
+    summary = summarize_logs([], candidate_services=["a", "b", "c"])
+    scores = [1.5e-12, .75e-12, 0]
+    for item, score in zip(summary["services"], scores, strict=True):
+        item["scores"]["text_change"] = score
+    result = rank_services(summary)
+    assert [row["service"] for row in result["ranking"]] == ["a", "b", "c"]
+    assert [row["score"] for row in result["ranking"]] == scores
+    assert [row["tie_size"] for row in result["ranking"]] == [2, 2, 1]
+
+
 def test_normalization_keeps_failure_semantics_and_masks_values():
     assert normalize_message("Failed to send to x@example.com, id=122") == "failed to send to <email>, id=<number>"
 

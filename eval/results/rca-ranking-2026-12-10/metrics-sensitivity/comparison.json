@@ -1,0 +1,1469 @@
+{
+  "status": "One post-hoc sensitivity check; no parameter selection",
+  "primary_predictions_sha256": "961bec7b1a53766f920aa2669ab32d9aad02d740e0d1871da6d97b6eac2de615",
+  "variant_predictions_sha256": "3cc8975e380e95d85111035ce8ef7172bd60cb3276c9382645603452ed3a5562",
+  "tie_rule": "anchored absolute tolerance1e-12; average metric over tied positions",
+  "conditions": {
+    "primary": {
+      "n": 90,
+      "ac1_ties": 0.8333333333333334,
+      "ac3_ties": 1,
+      "mrr_ties": 0.9037037037037037,
+      "truth_in_nontrivial_tie": 0
+    },
+    "without_floor": {
+      "n": 90,
+      "ac1_ties": 0.9,
+      "ac3_ties": 0.9888888888888889,
+      "mrr_ties": 0.9407407407407408,
+      "truth_in_nontrivial_tie": 0
+    }
+  },
+  "cases": [
+    {
+      "condition": "primary",
+      "case_id": "case_0001",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0002",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0005",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0009",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.3333333333333333,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0010",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0011",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0016",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0018",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0019",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0020",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0025",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.5,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0026",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0029",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0031",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0036",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0039",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0040",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0041",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0042",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.3333333333333333,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0044",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0047",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0048",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0051",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0053",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0056",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0059",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0061",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0062",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0064",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0068",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0070",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0071",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0072",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.5,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0074",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0076",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0077",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0078",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0081",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0086",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0089",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0091",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0093",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0095",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0096",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0097",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.5,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0099",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0100",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0101",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0102",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0103",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0104",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0107",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0108",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0111",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.3333333333333333,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0113",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0114",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.3333333333333333,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0115",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0116",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0117",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0120",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0122",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0123",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0124",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0126",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.5,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0129",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0131",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0133",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0134",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0140",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0142",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0144",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.5,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0146",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0147",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0149",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0150",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0151",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.3333333333333333,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0155",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.3333333333333333,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0156",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0157",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.3333333333333333,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0160",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0161",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0163",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0165",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.5,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0166",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0169",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0170",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0172",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.5,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0177",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0179",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "primary",
+      "case_id": "case_0180",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.5,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0001",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0002",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0005",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0009",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.3333333333333333,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0010",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0011",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0016",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0018",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0019",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0020",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0025",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0026",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0029",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0031",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0036",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0039",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0040",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0041",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0042",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.3333333333333333,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0044",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0047",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0048",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.5,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0051",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0053",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0056",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0059",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0061",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0062",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.5,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0064",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0068",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0070",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0071",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0072",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0074",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0076",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0077",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0078",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0081",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0086",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0089",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0091",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0093",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0095",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0096",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0097",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0099",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0100",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0101",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0102",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0103",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0104",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0107",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0108",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0111",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.5,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0113",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0114",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.5,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0115",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0116",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0117",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0120",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0122",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0123",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0124",
+      "ac1_ties": 0,
+      "ac3_ties": 0,
+      "mrr_ties": 0.16666666666666666,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0126",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0129",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0131",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0133",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0134",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0140",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0142",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0144",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0146",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0147",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0149",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0150",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0151",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.5,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0155",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0156",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0157",
+      "ac1_ties": 0,
+      "ac3_ties": 1,
+      "mrr_ties": 0.3333333333333333,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0160",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0161",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0163",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0165",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0166",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0169",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0170",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0172",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0177",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0179",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    },
+    {
+      "condition": "without_floor",
+      "case_id": "case_0180",
+      "ac1_ties": 1,
+      "ac3_ties": 1,
+      "mrr_ties": 1.0,
+      "tie_size": 1
+    }
+  ],
+  "limits": [
+    "Excluding all floor-active metrics also removes real changes after a constant baseline.",
+    "This check tests dependence on the numerical floor; it does not identify a better production formula.",
+    "The original primary predictions and evaluation are unchanged."
+  ]
+}

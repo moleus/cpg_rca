@@ -1,0 +1,180 @@
+{
+  "purpose": "Frozen local primary predictions, separate labels, source validation, and exact primary agent input packets. Public RCAEval data only.",
+  "files": [
+    {
+      "path": "agent-packets-v1/code/case_0013.json",
+      "bytes": 39972,
+      "sha256": "e15780ad3f4f449af09bd691ca4f7dd0364b7ca6543257426998ba63a1425332"
+    },
+    {
+      "path": "agent-packets-v1/code/case_0025.json",
+      "bytes": 43771,
+      "sha256": "e1053d6517226373a488165d13606077f10eca3b3dbb3f061e839e15282282ad"
+    },
+    {
+      "path": "agent-packets-v1/code/case_0030.json",
+      "bytes": 43919,
+      "sha256": "5085f5a4d33e5ce13b7a2f1743a2a60fb24bf9c296470d2dd8b33b5c9da5ee0c"
+    },
+    {
+      "path": "agent-packets-v1/code/case_0036.json",
+      "bytes": 42922,
+      "sha256": "35c486e2f47064c326ea885789fa247d03724c07d66c235138b896bbf402dd11"
+    },
+    {
+      "path": "agent-packets-v1/code/case_0045.json",
+      "bytes": 39141,
+      "sha256": "889c87bee60a4912f7b15789236453350c7e78c0ea6a8628c910887292576ed3"
+    },
+    {
+      "path": "agent-packets-v1/code/case_0046.json",
+      "bytes": 44053,
+      "sha256": "db7d07f1a295da6b86ac72deac49b240474e46cb68f2dd44789e73f5d01f71a8"
+    },
+    {
+      "path": "agent-packets-v1/logs/case_0013.json",
+      "bytes": 13857,
+      "sha256": "d5b469e6bbf09f80b5588b0279cf1232d516bdf2cd16a4e1a1ea5adeada36940"
+    },
+    {
+      "path": "agent-packets-v1/logs/case_0025.json",
+      "bytes": 15855,
+      "sha256": "76488b230cddec37f8e8cb7f8e9c9e8f92408c0a2fa7835173f71f3803f847f3"
+    },
+    {
+      "path": "agent-packets-v1/logs/case_0030.json",
+      "bytes": 15920,
+      "sha256": "bd7c6e374bac22f9c9911488095aa7dc62ff7bdebbdccb49dfb9b419dc058250"
+    },
+    {
+      "path": "agent-packets-v1/logs/case_0036.json",
+      "bytes": 15965,
+      "sha256": "d14513bd1b97700b5d1cd8820c0103146ed05ef6347d0ea5477cfb27eff7e1d0"
+    },
+    {
+      "path": "agent-packets-v1/logs/case_0045.json",
+      "bytes": 13323,
+      "sha256": "478e033faae12ac22687ff3839dc4c45eac5e0f45ef1cd7c45e2e0973e2b165e"
+    },
+    {
+      "path": "agent-packets-v1/logs/case_0046.json",
+      "bytes": 14744,
+      "sha256": "038534e65d655cacb08b35f294523af54f6bb51c73223837159646e503c0675b"
+    },
+    {
+      "path": "ranking-runs/drain-re2-scores.json",
+      "bytes": 80302,
+      "sha256": "05427aa436e797715ddf3e5fca14e563e8dc10c839bec07b27d3d6d24abc1f86"
+    },
+    {
+      "path": "ranking-runs/drain-re3-scores.json",
+      "bytes": 27905,
+      "sha256": "588103bba0024bdbffb215a9123c07dba16266be65beb9f264e646ca22a7164e"
+    },
+    {
+      "path": "ranking-runs/re2-final-predictions.json",
+      "bytes": 13277909,
+      "sha256": "ad6c8d3080b0381950202a4330bed72255f1e51f8cdb1ef20216eefc84629018"
+    },
+    {
+      "path": "ranking-runs/re2-predictions.json",
+      "bytes": 13057436,
+      "sha256": "85473b8cbebe6a7d55cf5c4e0242ecb49afd12a27839cf016397be6953ffe312"
+    },
+    {
+      "path": "ranking-runs/re2-scores.json",
+      "bytes": 312139,
+      "sha256": "492e5ada8c491026a7ba940d5b39f11970bb9be9682280f565a38ab647c8b934"
+    },
+    {
+      "path": "ranking-runs/re3-final-predictions.json",
+      "bytes": 6115242,
+      "sha256": "189d992b291dae38e34c531fdbe4f679f4d5aad2f9fb05a3708396f2feaee297"
+    },
+    {
+      "path": "ranking-runs/re3-full-command",
+      "bytes": 852,
+      "sha256": "b4bfa1b12cf414bd6ec0bca3730c2a67dde664b1f5914b9c0d2f9e048e33972b"
+    },
+    {
+      "path": "ranking-runs/re3-full-command.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ranking-runs/re3-full-command.stdout.log",
+      "bytes": 326,
+      "sha256": "0cf8bf203148506839ae5f2b348c584b8043f13152a7a5b1b1f2474d8908a3bd"
+    },
+    {
+      "path": "ranking-runs/re3-measured-predictions.json",
+      "bytes": 4447240,
+      "sha256": "f75f22bab0a2e79b49b6c2a99b576f6e7e5e3f62794eaf1fc152951a1305b7c0"
+    },
+    {
+      "path": "ranking-runs/re3-predictions.json",
+      "bytes": 6041330,
+      "sha256": "fd83d0c3c5739d4983fe1c095f44f9d18333c740e801ba6e629d622aa49a5f77"
+    },
+    {
+      "path": "ranking-runs/re3-scores.json",
+      "bytes": 104047,
+      "sha256": "aea4d7ffd11c7bd4b60f8d8c3f59276a229d55f52003e89536f697db14f9b90d"
+    },
+    {
+      "path": "rcaeval-re2/answers.json",
+      "bytes": 44850,
+      "sha256": "325956bf278e6bc0d6e79401e16d31ac07b634ae21209cf07e11808e0aafaf3c"
+    },
+    {
+      "path": "rcaeval-re2/blind/manifest.json",
+      "bytes": 3560,
+      "sha256": "cebf00cf2a54a9d497371b3bf4e8c5183a4fbf1da541c39d36d44e4f5c430851"
+    },
+    {
+      "path": "rcaeval-re2/calibration-validation.json",
+      "bytes": 42787,
+      "sha256": "d660ba41a5a42e4c6fc8af492a9742014b63d7596faef7e0fad30d32c44eab41"
+    },
+    {
+      "path": "rcaeval-re2/calibration/manifest.json",
+      "bytes": 2568,
+      "sha256": "af435b34c559d48513d83691d76ca400cee50da00694b551a2a56c8dc7f1003f"
+    },
+    {
+      "path": "rcaeval-re2/validation.json",
+      "bytes": 88661,
+      "sha256": "be2bae701ace2c3c0bea23ce6a86320ff6e784b1193ad4b9abb85d7c364f5570"
+    },
+    {
+      "path": "rcaeval/answers.json",
+      "bytes": 13830,
+      "sha256": "81527d2e43f0fe0934f996683e8656ac047170975d8a98b2390018ef10aab107"
+    },
+    {
+      "path": "rcaeval/blind/manifest.json",
+      "bytes": 1490,
+      "sha256": "b579ac2271082522a88d1f482ac8202a9e0ad3a6834cedf756eeb4aae9865118"
+    },
+    {
+      "path": "rcaeval/calibration-validation.json",
+      "bytes": 14119,
+      "sha256": "67b6bdb922a41743be6cd57debb93c3bfd91f30b605055edd863dcc31baba2b5"
+    },
+    {
+      "path": "rcaeval/calibration/manifest.json",
+      "bytes": 1099,
+      "sha256": "a142c59cc98d244bff51936b74f6feb4dfe45a73f23af6bfec51e15e9e8ff130"
+    },
+    {
+      "path": "rcaeval/validation.json",
+      "bytes": 29373,
+      "sha256": "256a2b59d0f65e62379f0b0ba90b9cfa0f45af849ce8d58fdc9d5590d15938dd"
+    }
+  ],
+  "archive": {
+    "file": "local-primary-evidence.tar.xz",
+    "bytes": 617872,
+    "sha256": "b43ae008a3c06217ce601604f5911ae74c5be248d5de22eaff65b3ef3d500a1d"
+  }
+}

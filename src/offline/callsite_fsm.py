@@ -53,11 +53,18 @@ class CallsiteContextExtractor:
         *,
         max_call_depth: int,
         max_context_states: int,
+        max_output_states: int,
+        max_output_transitions: int,
     ) -> None:
+        if max_call_depth < 0 or min(max_context_states, max_output_states, max_output_transitions) < 1:
+            raise ValueError("Call depth must be non-negative and all budgets positive.")
         self.templates = templates
         self.max_call_depth = max_call_depth
         self.max_context_states = max_context_states
+        self.max_output_states = max_output_states
+        self.max_output_transitions = max_output_transitions
         self.steps = 0
+        self.peak_pending = 0
         self.limits: list[str] = []
         self.reached_methods: set[str] = set()
         self.opaque_calls: set[str] = set()
@@ -86,6 +93,8 @@ class CallsiteContextExtractor:
             "mode": "callsite_context",
             "max_call_depth": self.max_call_depth,
             "max_context_states": self.max_context_states,
+            "max_output_states": self.max_output_states,
+            "max_output_transitions": self.max_output_transitions,
             "assumptions": [
                 "Only synchronous resolved internal calls use call-site contexts.",
                 "External calls keep their local CFG continuation; their bodies are not checked.",
@@ -122,12 +131,13 @@ class CallsiteContextExtractor:
             }),
             "log_contexts": len(queued) - 1,
             "explored_configurations": self.steps,
+            "peak_pending_configurations": self.peak_pending,
             "opaque_external_calls": sorted(self.opaque_calls),
             "interprocedural_limits": self.limits,
         })
         if self.limits:
             fsm.warnings.append("Interprocedural analysis incomplete: " + "; ".join(self.limits))
-        if not fsm.transitions:
+        if not fsm.transitions and len(queued) == 1:
             fsm.warnings.append("No reachable logger CALL has a supported semantic unit.")
         return fsm
 
@@ -145,6 +155,12 @@ class CallsiteContextExtractor:
         outcomes = {}
 
         def enqueue(position, facts, condition=""):
+            # Reserve work before copying facts. A wide CFG node must not
+            # allocate all its successors after the work budget is exhausted.
+            if self.steps + len(queue) >= self.max_context_states:
+                self._limit(f"configuration budget {self.max_context_states} reached")
+                add(None, "INCOMPLETE_SEGMENT", facts)
+                return False
             propagated = facts.copy()
             propagated.add_condition(condition)
             previous = facts_at.get(position)
@@ -153,6 +169,8 @@ class CallsiteContextExtractor:
                 queue.append(position)
             elif previous.merge(propagated):
                 queue.append(position)
+            self.peak_pending = max(self.peak_pending, len(queue))
+            return True
 
         def add(boundary, kind, facts):
             key = (boundary, kind)
@@ -166,7 +184,8 @@ class CallsiteContextExtractor:
             if not outgoing:
                 add(None, "INCOMPLETE_SEGMENT", facts)
             for target, condition in outgoing:
-                enqueue(_Position(position.method, target, position.stack), facts, condition)
+                if not enqueue(_Position(position.method, target, position.stack), facts, condition):
+                    break
 
         if source is None:
             graph = self.graphs[self.flow.entrypoint_full_name]
@@ -251,6 +270,41 @@ class CallsiteContextExtractor:
         return outcomes
 
     def _assemble(self, fsm: StaticLogFSM, outcomes_by_source: dict) -> None:
+        # Count the output before creating its objects. Every boundary can
+        # connect each incoming interval to each outgoing interval. A small
+        # exploration can therefore produce a much larger transition table.
+        incoming_counts = defaultdict(int)
+        state_count = 0
+        for outcomes in outcomes_by_source.values():
+            state_count += len(outcomes)
+            for outcome in outcomes.values():
+                if outcome.boundary is not None:
+                    incoming_counts[outcome.boundary] += 1
+        transition_count = sum(
+            incoming_counts[source] * len(outcomes)
+            for source, outcomes in outcomes_by_source.items() if source is not None
+        )
+        fsm.diagnostics["required_output"] = {
+            "states": state_count, "transitions": transition_count,
+        }
+        if state_count > self.max_output_states or transition_count > self.max_output_transitions:
+            self._limit(
+                f"output budget exceeded: requires {state_count} states and {transition_count} transitions; "
+                f"limits are {self.max_output_states} states and {self.max_output_transitions} transitions"
+            )
+            fsm.diagnostics["output_status"] = "incomplete_output_budget"
+            # Do not publish a truncated table with normal terminal states.
+            # One explicit failure state is always within the positive budget.
+            fsm.states["segment:0"] = ExecutionSegment(
+                id="segment:0", entrypoint_full_name=self.flow.entrypoint_full_name,
+                method_full_name=self.flow.entrypoint_full_name,
+                direct_methods=(), external_calls=(), conditions=(),
+                previous_log_call_node_id=None, next_log_call_node_id=None,
+                is_start=True, is_terminal=False, kind="INCOMPLETE_SEGMENT",
+            )
+            fsm.diagnostics["state_contexts"] = {"segment:0": {"previous": None, "next": None}}
+            return
+        fsm.diagnostics["output_status"] = "within_output_budget"
         # Context positions remain in state identity. Public log IDs still
         # identify the physical CPG CALL used by the runtime matcher.
         states_by_source = defaultdict(list)

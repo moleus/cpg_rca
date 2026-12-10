@@ -1,0 +1,135 @@
+{
+  "aggregate": {
+    "logs": {
+      "trials": 1,
+      "valid_trials": 1,
+      "attempted_trials_observed": 1,
+      "missing_responses": 0,
+      "fault_cases": 1,
+      "control_cases": 0,
+      "ac1": 0,
+      "ac3": 1,
+      "mrr": 0.5,
+      "fault_incident_true": 1,
+      "control_incident_true": 0,
+      "control_incident_false": 0,
+      "control_unknown": 0,
+      "control_unavailable_decisions": 0,
+      "control_nonempty_ranking": 0,
+      "median_input_bytes": 23105,
+      "median_wall_seconds": 46.112
+    },
+    "code": {
+      "trials": 1,
+      "valid_trials": 1,
+      "attempted_trials_observed": 1,
+      "missing_responses": 0,
+      "fault_cases": 1,
+      "control_cases": 0,
+      "ac1": 0,
+      "ac3": 1,
+      "mrr": 0.5,
+      "fault_incident_true": 1,
+      "control_incident_true": 0,
+      "control_incident_false": 0,
+      "control_unknown": 0,
+      "control_unavailable_decisions": 0,
+      "control_nonempty_ranking": 0,
+      "median_input_bytes": 51956,
+      "median_wall_seconds": 42.147976
+    }
+  },
+  "per_case": {
+    "logs": {
+      "case_0045": {
+        "available": true,
+        "valid": true,
+        "errors": [],
+        "is_fault": true,
+        "root_cause_service": "currencyservice",
+        "incident_detected": true,
+        "ranking": [
+          "frontend",
+          "currencyservice",
+          "checkoutservice"
+        ],
+        "ac1": 0,
+        "ac3": 1,
+        "mrr": 0.5,
+        "input_bytes": 23105,
+        "wall_seconds": 46.112,
+        "timing_status": "valid",
+        "timing_errors": [],
+        "response_present": true,
+        "attempt_observed": true
+      }
+    },
+    "code": {
+      "case_0045": {
+        "available": true,
+        "valid": true,
+        "errors": [],
+        "is_fault": true,
+        "root_cause_service": "currencyservice",
+        "incident_detected": true,
+        "ranking": [
+          "frontend",
+          "currencyservice",
+          "checkoutservice"
+        ],
+        "ac1": 0,
+        "ac3": 1,
+        "mrr": 0.5,
+        "input_bytes": 51956,
+        "wall_seconds": 42.147976,
+        "timing_status": "valid",
+        "timing_errors": [],
+        "response_present": true,
+        "attempt_observed": true
+      }
+    }
+  },
+  "provenance": [
+    {
+      "case_id": "case_0045",
+      "condition": "logs",
+      "packet_sha256": "c7e9987a6ce1ccf19ad3ea9be0ba1b8a13df28c9eaacaf78dc05d73107f44107",
+      "response_sha256": "8aa348bc3d31e4e171e7867c37709cb595f7c0149b8cb4a61ad0eeca1c83d5a5"
+    },
+    {
+      "case_id": "case_0045",
+      "condition": "code",
+      "packet_sha256": "3d0f34e3d9a16242dae8fcae17d06e79b10f4d53efb0e6a7b276446af18109f2",
+      "response_sha256": "ce36962024779327d94bf15582c4b794f86d2be9b8a572ad2c3aa8dc68f91a3a"
+    }
+  ],
+  "selection_sha256": "fc35ebe132cbf6d08efb3cac89a246cd7b115fd7273ef1d2f5bb7db04d308875",
+  "paired_valid_cases": 1,
+  "paired_rankings_equal": true,
+  "execution": {
+    "contexts": 2,
+    "contexts_planned": 2,
+    "contexts_attempted": 2,
+    "contexts_attempt_unobserved": 0,
+    "context_count_scope": "contexts and contexts_attempted count response files or valid timing records. Missing artifacts do not establish that a context was not started.",
+    "cases_per_context": 1,
+    "replicates_per_condition_case": 1,
+    "model": "Inherited parent model: GPT-6 Astra Pro; immutable model revision is not exposed",
+    "reasoning_settings": "Inherited without override in both conditions",
+    "output_word_limit": 1200,
+    "token_usage": null,
+    "blinding": "Fresh contexts with instructions to read only one assigned packet; not an OS access-control boundary"
+  },
+  "limits": [
+    "The selected cases form a small pilot, not a population accuracy estimate.",
+    "Input byte counts are not token counts or billing measurements.",
+    "Input byte counts describe prepared packets, including cases with no response.",
+    "Missing or invalid responses remain in the selected-case denominators.",
+    "Wall times are single observations and include tool latency.",
+    "Valid citations establish ID existence, not support for a causal claim.",
+    "Unknown on a control is abstention, not a confirmed healthy diagnosis."
+  ],
+  "study_status": "Post-hoc targeted input regression on one known problematic case. Not a new general accuracy estimate.",
+  "execution_record": "agents-v2/execution.json",
+  "primary_pilot_unchanged": true
+}

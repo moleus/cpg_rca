@@ -3,6 +3,7 @@
 import csv
 import json
 from pathlib import Path
+import pytest
 
 from eval.ranking.prepare_packets import (
     StaticCatalog, build_packets, collect_logs, encode, main, normalize_message,
@@ -86,7 +87,8 @@ def test_site_cap_reports_total_and_matching_uses_original_values(tmp_path):
     assert item["candidate_sites_truncated"] is True
 
 
-def test_generation_never_reads_answers_and_is_reproducible(tmp_path):
+@pytest.mark.parametrize("selection_policy", ["v1", "v2"])
+def test_generation_never_reads_answers_and_is_reproducible(tmp_path, selection_policy):
     blind, artifacts, output = tmp_path / "blind", tmp_path / "artifacts", tmp_path / "packets"
     blind.mkdir()
     (blind / "manifest.json").write_text(json.dumps({
@@ -97,6 +99,8 @@ def test_generation_never_reads_answers_and_is_reproducible(tmp_path):
     write_logs(blind / "case_0001/logs.csv", [(0, "checkoutservice", "request 42 failed")])
     write_artifacts(artifacts)
     args = ["--blind-dir", str(blind), "--artifacts", str(artifacts), "--output-dir", str(output)]
+    if selection_policy == "v2":
+        args += ["--selection-policy", "v2"]
     assert main(args) == 0
     first = {p.relative_to(output): p.read_bytes() for p in output.rglob("*") if p.is_file()}
     assert main(args) == 0
@@ -106,6 +110,39 @@ def test_generation_never_reads_answers_and_is_reproducible(tmp_path):
     assert packet["candidate_services"] == ["checkoutservice", "productcatalogservice"]
     assert "secret-fault-label" not in encode(packet).decode()
     assert str(tmp_path) not in encode(packet).decode()
+    if selection_policy == "v2":
+        assert packet["selection"]["policy"] == "v2"
+        assert json.loads(first[Path("manifest.json")])["selection_policy"] == "v2"
+
+
+def test_v2_retains_existing_error_growth_below_frequent_routine_messages(tmp_path):
+    path = tmp_path / "logs.csv"
+    rows = [(-1, "frontend", "request started")] * 688
+    rows += [(-1, "frontend", "request complete")] * 688
+    rows += [(-1, "frontend", "request failed")]
+    rows += [(-1, "frontend", "routine heartbeat")]
+    rows += [(1, "frontend", "request started")] * 670
+    rows += [(1, "frontend", "request complete")] * 670
+    rows += [(1, "frontend", "request failed")] * 485
+    rows += [(1, "frontend", "routine heartbeat")] * 100
+    write_logs(path, rows)
+    default, _ = collect_logs(path, 120, ["frontend"])
+    explicit_v1, _ = collect_logs(path, 120, ["frontend"], "v1")
+    assert default == explicit_v1
+    assert "request failed" not in {m["text"] for m in default[0]["messages"]}
+    rows_v2, _ = collect_logs(path, 120, ["frontend"], "v2")
+    service = rows_v2[0]
+    messages = {m["text"]: m for m in service["messages"]}
+    error = messages["request failed"]
+    assert (error["count_before"], error["count_after"]) == (1, 485)
+    assert error["selection_buckets"] == ["top_error_after", "top_positive_growth"]
+    assert service["selection_lists"]["top_new_error"] == []
+    assert service["selection_lists"]["top_error_after"] == [
+        {"evidence_id": error["evidence_id"], "selection_score": 485}]
+    assert service["selection_lists"]["top_positive_growth"] == [
+        {"evidence_id": error["evidence_id"], "selection_score": 484},
+        {"evidence_id": messages["routine heartbeat"]["evidence_id"], "selection_score": 99}]
+    assert messages["routine heartbeat"]["selection_buckets"] == ["top_positive_growth"]
 
 
 def test_redaction_preserves_error_semantics():

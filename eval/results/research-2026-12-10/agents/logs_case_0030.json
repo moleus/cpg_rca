@@ -1,0 +1,38 @@
+{
+  "case_id": "case_0030",
+  "incident_detected": true,
+  "summary": "The evidence supports an incident with cart operation failures. New integer-overflow errors occur in cartservice AddItemAsync (log_47983825d377f7f47975, log_c495d0db0c6af316c2c2). Frontend also reports new request errors (log_1beed8d231900855e30a). The packet does not establish a causal link between these messages or identify the source of the invalid numeric values.",
+  "ranking": [
+    {
+      "service": "cartservice",
+      "evidence_ids": [
+        "log_47983825d377f7f47975",
+        "log_c495d0db0c6af316c2c2"
+      ],
+      "reason": "Investigate cartservice first because both new error groups identify integer overflow in RedisCartStore.AddItemAsync. The group with an integer-parsing stack rises from 0 to 32 messages (log_47983825d377f7f47975). The shorter overflow stack rises from 0 to 29 messages (log_c495d0db0c6af316c2c2). Both report FailedPrecondition. These stacks locate a failing application operation, but they do not prove a Redis server fault.",
+      "gaps": [
+        "The packet removes numeric values and request keys. It does not show which field overflowed or whether the value came from a request, stored cart data, or a calculation.",
+        "The packet does not show the running code version or link these errors to specific frontend requests."
+      ],
+      "next_checks": [
+        "Capture one failing AddItemAsync call with its original numeric fields, relevant stored cart values, and full stack. Inspect the matching runtime code to locate the conversion that fails.",
+        "Reproduce that call with the captured values. Test the conversion limits to distinguish invalid input or stored data from a calculation or validation defect."
+      ]
+    },
+    {
+      "service": "frontend",
+      "evidence_ids": [
+        "log_1beed8d231900855e30a"
+      ],
+      "reason": "Frontend request-error messages rise from 0 to 64 (log_1beed8d231900855e30a). This is a second observed failure signal. Investigate frontend to identify affected requests and determine whether it supplied invalid values or reported downstream failures. The generic message does not establish a frontend defect or a link to cartservice.",
+      "gaps": [
+        "The packet lacks request routes, response codes, input values, downstream error details, and trace keys.",
+        "The packet does not establish whether the frontend errors and cartservice errors belong to the same requests."
+      ],
+      "next_checks": [
+        "Inspect full records for the frontend request errors. Group them by route, response code, and downstream error.",
+        "Trace representative failures to cartservice and compare the submitted numeric fields with the values at the failing conversion. Use this evidence to distinguish frontend input defects from propagated cartservice failures."
+      ]
+    }
+  ]
+}

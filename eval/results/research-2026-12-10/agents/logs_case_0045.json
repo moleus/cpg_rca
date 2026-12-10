@@ -1,0 +1,57 @@
+{
+  "case_id": "case_0045",
+  "incident_detected": true,
+  "summary": "The evidence supports an incident, but does not identify its cause. Frontend error-word rows increase from 1 to 485 (service_1cf387c012cd2d02), while request starts remain similar at 688 before and 670 after (log_88cfdf987fd459aea739). Checkout payment success and email confirmation messages each fall from 29 to 0 (log_1c253558da0631ac1123, log_872e8477aa5db392d9ea). These counts do not establish a request sequence.",
+  "ranking": [
+    {
+      "service": "frontend",
+      "evidence_ids": [
+        "service_1cf387c012cd2d02",
+        "log_88cfdf987fd459aea739",
+        "log_d50f600c963010fd91b9"
+      ],
+      "reason": "Check frontend first because its error-word rows rise from 1 to 485 (service_1cf387c012cd2d02). Both request starts and completions fall only from 688 to 670 (log_88cfdf987fd459aea739, log_d50f600c963010fd91b9). This is the strongest direct error signal. A completion message does not establish a successful response.",
+      "gaps": [
+        "The packet omits the frontend error text, response status, affected routes, and dependency targets.",
+        "The counts cannot distinguish a local frontend fault from a downstream failure or a handled error."
+      ],
+      "next_checks": [
+        "Retrieve frontend error messages and HTTP status counts for both windows. Group errors by route and named dependency, then trace one failed request to its first failed operation."
+      ]
+    },
+    {
+      "service": "checkoutservice",
+      "evidence_ids": [
+        "log_3b0890de85d26f9971cc",
+        "log_9b1d3bb2974a64af7653",
+        "log_1c253558da0631ac1123",
+        "log_872e8477aa5db392d9ea"
+      ],
+      "reason": "Order attempts continue: GBP PlaceOrder messages change from 8 to 5 and TRY messages from 5 to 7 (log_3b0890de85d26f9971cc, log_9b1d3bb2974a64af7653). Payment success and email confirmation messages each drop from 29 to 0 (log_1c253558da0631ac1123, log_872e8477aa5db392d9ea). This supports investigating incomplete checkout work, but does not identify the failed step.",
+      "gaps": [
+        "The packet has no linked order outcomes, checkout errors, or dependency responses.",
+        "The missing success messages could reflect a local checkout fault, a dependency failure, or requests that did not reach those steps."
+      ],
+      "next_checks": [
+        "Trace after-window PlaceOrder calls through their internal steps and dependency calls. Compare their final status with before-window orders to locate the first failure or stalled operation."
+      ]
+    },
+    {
+      "service": "currencyservice",
+      "evidence_ids": [
+        "log_8f05c2c144ae0b3400fe",
+        "log_2ea2a152e6ff90d9b7b7",
+        "log_74293d57b38faaf6656b",
+        "log_f3174196e68b9ee4a0df"
+      ],
+      "reason": "New deprecation messages about start() and tracing appear once each after the boundary (log_8f05c2c144ae0b3400fe, log_2ea2a152e6ff90d9b7b7). Successful conversion messages fall from 1593 to 639 (log_74293d57b38faaf6656b), while supported-currency requests change from 555 to 506 (log_f3174196e68b9ee4a0df). This is a weaker reason to check a possible runtime change or conversion problem.",
+      "gaps": [
+        "The warnings do not prove a restart or a harmful condition.",
+        "The packet lacks conversion attempt counts, failure statuses, latency, and request links. Fewer successes could follow reduced demand."
+      ],
+      "next_checks": [
+        "Check process start and restart records near the boundary. Compare conversion attempts, success rates, and latency across both windows, and check whether frontend or checkout failures name currencyservice."
+      ]
+    }
+  ]
+}

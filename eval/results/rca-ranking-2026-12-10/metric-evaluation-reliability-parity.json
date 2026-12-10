@@ -1,0 +1,81 @@
+{
+  "purpose": "Reliability fix parity check only; no new ranking experiment. Frozen evaluations and predictions were not rewritten.",
+  "evaluator_code_sha256": "633b213972e12e50f2f4b01564994fa924d766e55f217c97eba331f6a8ab817e",
+  "comparison_scope": "All original fault metrics, per-service/family metrics, alarm fields, and every original per-case field. Study labels and prose metadata are not rescored.",
+  "checks": [
+    {
+      "condition": "metrics-exploration",
+      "frozen_files_unchanged": true,
+      "frozen_file_sha256": {
+        "eval/results/rca-ranking-2026-12-10/metrics-exploration/predictions.json": "961bec7b1a53766f920aa2669ab32d9aad02d740e0d1871da6d97b6eac2de615",
+        "eval/results/rca-ranking-2026-12-10/metrics-exploration/evaluation.json": "d14c59e4638b2032eac96fbc86025538e29a5847dc994b94fc11997e731db922"
+      },
+      "all_original_ranking_fields_equal": true,
+      "all_original_alarm_fields_equal": true,
+      "all_original_per_case_fields_equal": true,
+      "fault_windows": {
+        "n": 90,
+        "top1_count": 75,
+        "top1": 0.8333333333333334,
+        "top3_count": 90,
+        "top3": 1.0,
+        "mrr": 0.9037037037037037
+      },
+      "alarm_counts": {
+        "fault_alerts": 41,
+        "fault_total": 90,
+        "control_alerts": 1,
+        "control_total": 90
+      },
+      "new_fields": {
+        "missing_predictions": 0,
+        "failed_predictions": 0,
+        "nonfinite_predictions": 0,
+        "unknown_alarm_predictions": 0,
+        "control_false_alarm_rate": 0.011111111111111112,
+        "control_false_alarm_rate_bounds": {
+          "low": 0.011111111111111112,
+          "high": 0.011111111111111112
+        }
+      },
+      "fresh_evaluation_sha256": "650c30bd88d9b68323146a96451f4c9d6415f833ce0a61553ee964f5d53f8928"
+    },
+    {
+      "condition": "metrics-sensitivity",
+      "frozen_files_unchanged": true,
+      "frozen_file_sha256": {
+        "eval/results/rca-ranking-2026-12-10/metrics-sensitivity/predictions.json": "3cc8975e380e95d85111035ce8ef7172bd60cb3276c9382645603452ed3a5562",
+        "eval/results/rca-ranking-2026-12-10/metrics-sensitivity/evaluation.json": "74530d17e011bec76cc83e028c897265b0017791a4f45d13475f79355ddab442"
+      },
+      "all_original_ranking_fields_equal": true,
+      "all_original_alarm_fields_equal": true,
+      "all_original_per_case_fields_equal": true,
+      "fault_windows": {
+        "n": 90,
+        "top1_count": 81,
+        "top1": 0.9,
+        "top3_count": 89,
+        "top3": 0.9888888888888889,
+        "mrr": 0.9407407407407408
+      },
+      "alarm_counts": {
+        "fault_alerts": 56,
+        "fault_total": 90,
+        "control_alerts": 0,
+        "control_total": 90
+      },
+      "new_fields": {
+        "missing_predictions": 0,
+        "failed_predictions": 0,
+        "nonfinite_predictions": 0,
+        "unknown_alarm_predictions": 0,
+        "control_false_alarm_rate": 0.0,
+        "control_false_alarm_rate_bounds": {
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "fresh_evaluation_sha256": "bcb0bfd589ce43b4f67d5a8b7f6ac3fe716f54c929a56c2067a4fc60996b66b0"
+    }
+  ]
+}

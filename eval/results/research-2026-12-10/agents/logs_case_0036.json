@@ -1,0 +1,26 @@
+{
+  "case_id": "case_0036",
+  "incident_detected": true,
+  "summary": "The evidence supports an incident in ad retrieval. New null collection exceptions occur in adservice.getAds (log_ea003325fd48035164d1). The frontend also reports new failures to retrieve ads (log_b511c6c24f9e45c34d1a). The packet does not establish the full user impact.",
+  "ranking": [
+    {
+      "service": "adservice",
+      "evidence_ids": [
+        "log_ea003325fd48035164d1",
+        "log_ca171c07ceb01a98e1e2",
+        "log_b511c6c24f9e45c34d1a"
+      ],
+      "reason": "Check adservice first. Its getAds stack trace records a NullPointerException because ArrayList.addAll receives a null collection, with 241 messages after the boundary and none before (log_ea003325fd48035164d1). New severe exceptions also occur in the gRPC request handler (log_ca171c07ceb01a98e1e2). The frontend reports 263 failures to retrieve ads after the boundary and none before (log_b511c6c24f9e45c34d1a). These observations support a local ad handler failure that could explain the frontend symptom. They do not establish an exact event order or a match between individual failures.",
+      "gaps": [
+        "The stack trace does not show which data source or request condition produced the null collection.",
+        "There are no request or trace keys to link adservice exceptions to frontend failures.",
+        "The packet does not show response status, latency, or rendered page results. It cannot establish how much each failed ad request affected users."
+      ],
+      "next_checks": [
+        "Capture one failing GetAds request with its context words, gRPC status, and full stack trace. In the deployed getAds handler, inspect the collection passed to ArrayList.addAll and the operation that produced it.",
+        "Compare a failing request with a successful request to test whether a specific context or ad data entry produces the null collection.",
+        "Use a shared trace ID to link a frontend ad retrieval failure to an adservice exception. Check the frontend response and page content to measure the effect on users."
+      ]
+    }
+  ]
+}

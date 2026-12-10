@@ -1,0 +1,137 @@
+{
+  "scope": "Exploratory paired secondary contrasts; no multiple-comparison correction or preregistered hypothesis test. Intervals resample whole fault families.",
+  "datasets": {
+    "re3": {
+      "primary_scores_sha256": "d598652b7406f028d1f29e2e1ac37e4855ece67beea7166e14c064ad32ac5ca8",
+      "drain_scores_sha256": "3541d1534b3179123ade7ff8feeb42f2c70400cc9cb3dd443aa7db3268cedb40",
+      "contrasts": [
+        {
+          "contrast": "drain_change minus code_change",
+          "n_fault_cases": 30,
+          "ac1_ties_difference": 0.0,
+          "interval": {
+            "low": 0.0,
+            "high": 0.0,
+            "level": 0.95,
+            "clusters": 10,
+            "bootstrap_samples": 4000
+          },
+          "improved_cases": 0,
+          "worse_cases": 0,
+          "equal_cases": 30
+        },
+        {
+          "contrast": "drain_jsd minus code_jsd",
+          "n_fault_cases": 30,
+          "ac1_ties_difference": 0.06666666666666667,
+          "interval": {
+            "low": 0.0,
+            "high": 0.16666666666666666,
+            "level": 0.95,
+            "clusters": 10,
+            "bootstrap_samples": 4000
+          },
+          "improved_cases": 2,
+          "worse_cases": 0,
+          "equal_cases": 28
+        },
+        {
+          "contrast": "drain_change minus text_change",
+          "n_fault_cases": 30,
+          "ac1_ties_difference": 0.2,
+          "interval": {
+            "low": 0.03333333333333333,
+            "high": 0.43333333333333335,
+            "level": 0.95,
+            "clusters": 10,
+            "bootstrap_samples": 4000
+          },
+          "improved_cases": 6,
+          "worse_cases": 0,
+          "equal_cases": 24
+        },
+        {
+          "contrast": "drain_jsd minus text_jsd",
+          "n_fault_cases": 30,
+          "ac1_ties_difference": 0.7,
+          "interval": {
+            "low": 0.43333333333333335,
+            "high": 0.9333333333333333,
+            "level": 0.95,
+            "clusters": 10,
+            "bootstrap_samples": 4000
+          },
+          "improved_cases": 21,
+          "worse_cases": 0,
+          "equal_cases": 9
+        }
+      ]
+    },
+    "re2": {
+      "primary_scores_sha256": "5469f81c4f37d89c840ff47093e726a94b200335a3a9e9d07d5552ff846b3cac",
+      "drain_scores_sha256": "eec930c314a74c922aa8be58f99bbd6fe10c200fb7d8fc50fa2c0fe6362175f8",
+      "contrasts": [
+        {
+          "contrast": "drain_change minus code_change",
+          "n_fault_cases": 90,
+          "ac1_ties_difference": 0.15555555555555556,
+          "interval": {
+            "low": 0.06666666666666667,
+            "high": 0.25555555555555554,
+            "level": 0.95,
+            "clusters": 30,
+            "bootstrap_samples": 4000
+          },
+          "improved_cases": 15,
+          "worse_cases": 1,
+          "equal_cases": 74
+        },
+        {
+          "contrast": "drain_jsd minus code_jsd",
+          "n_fault_cases": 90,
+          "ac1_ties_difference": 0.2111111111111111,
+          "interval": {
+            "low": 0.07777777777777778,
+            "high": 0.36666666666666664,
+            "level": 0.95,
+            "clusters": 30,
+            "bootstrap_samples": 4000
+          },
+          "improved_cases": 19,
+          "worse_cases": 0,
+          "equal_cases": 71
+        },
+        {
+          "contrast": "drain_change minus text_change",
+          "n_fault_cases": 90,
+          "ac1_ties_difference": 0.044444444444444446,
+          "interval": {
+            "low": -0.13333333333333333,
+            "high": 0.2111111111111111,
+            "level": 0.95,
+            "clusters": 30,
+            "bootstrap_samples": 4000
+          },
+          "improved_cases": 17,
+          "worse_cases": 13,
+          "equal_cases": 60
+        },
+        {
+          "contrast": "drain_jsd minus text_jsd",
+          "n_fault_cases": 90,
+          "ac1_ties_difference": 0.022222222222222223,
+          "interval": {
+            "low": 0.0,
+            "high": 0.06666666666666667,
+            "level": 0.95,
+            "clusters": 30,
+            "bootstrap_samples": 4000
+          },
+          "improved_cases": 2,
+          "worse_cases": 0,
+          "equal_cases": 88
+        }
+      ]
+    }
+  }
+}

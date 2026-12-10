@@ -1,6 +1,7 @@
 """Rank services for investigation from a change in their logs.
 
-These are fixed, transparent baselines. Scores measure a change in evidence.
+These are fixed, transparent baselines. Scores measure observed log evidence.
+The error_count baseline counts after-window errors; other scores measure change.
 They are not probabilities of a root cause. Labels are never an input.
 """
 
@@ -30,6 +31,7 @@ METHODS = (
     "text_jsd", "text_change", "code_jsd", "code_change",
 )
 PROTOCOL_VERSION = "service-change-v1"
+TIE_ABS_TOLERANCE = 1e-12
 
 
 def normalize_message(message: str) -> str:
@@ -185,18 +187,42 @@ def summarize_logs(
     }
 
 
+def score_tie_groups(scores: Iterable[float]) -> list[tuple[int, int]]:
+    """Partition descending scores into disjoint [start, stop) groups.
+
+    Each group uses its highest score as the fixed anchor. Comparing adjacent
+    scores would let several small differences create an overlapping tie.
+    """
+    values = list(scores)
+    if any(not math.isfinite(value) for value in values):
+        raise ValueError("Tie groups require finite scores")
+    if values != sorted(values, reverse=True):
+        raise ValueError("Tie groups require descending scores")
+    groups = []
+    start = 0
+    while start < len(values):
+        stop = start + 1
+        while stop < len(values) and values[start] - values[stop] <= TIE_ABS_TOLERANCE:
+            stop += 1
+        groups.append((start, stop))
+        start = stop
+    return groups
+
+
 def rank_services(summary: Mapping, method: str = "text_change") -> dict:
     if method not in METHODS:
         raise ValueError(f"Unknown ranking method: {method}")
     ordered = sorted(summary["services"], key=lambda s: (-s["scores"][method], s["service"]))
     maximum = ordered[0]["scores"][method] if ordered else 0.0
+    tie_sizes = [0] * len(ordered)
+    for start, stop in score_tie_groups(item["scores"][method] for item in ordered):
+        tie_sizes[start:stop] = [stop - start] * (stop - start)
     ranked = []
-    for item in ordered:
+    for index, item in enumerate(ordered):
         score = item["scores"][method]
         ranked.append({
             "service": item["service"], "score": score,
-            "tie_size": sum(math.isclose(score, x["scores"][method], abs_tol=1e-12, rel_tol=0)
-                            for x in ordered),
+            "tie_size": tie_sizes[index],
             "why": {key: item[key] for key in (
                 "rows_before", "rows_after", "error_rows_before", "error_rows_after",
                 "new_error_rows_after", "matched_rows_after", "ambiguous_rows_after")},
@@ -207,7 +233,10 @@ def rank_services(summary: Mapping, method: str = "text_change") -> dict:
     return {
         "method": method, "status": "ranked_change" if maximum > 0 else "no_signal",
         "max_score": maximum, "ranking": ranked,
-        "tie_policy": "Equal scores have equal evidence rank; display order uses the service name.",
+        "tie_policy": (
+            "Tie groups use descending scores and a fixed tolerance of 1e-12 from each group's maximum. "
+            "Display order uses the exact score, then the service name."
+        ),
     }
 
 

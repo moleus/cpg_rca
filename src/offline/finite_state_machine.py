@@ -239,6 +239,8 @@ class LogFlowExtractor:
         *,
         callsite_context: bool = False,
         max_context_states: int = 50_000,
+        max_output_states: int = 50_000,
+        max_output_transitions: int = 100_000,
     ) -> None:
         self.templates_by_call: Dict[str, LogTemplateWithMethod] = {}
         for template in templates:
@@ -249,8 +251,12 @@ class LogFlowExtractor:
         self.max_call_depth = max_call_depth
         self.callsite_context = callsite_context
         self.max_context_states = max_context_states
-        if callsite_context and (max_call_depth < 0 or max_context_states < 1):
-            raise ValueError("Call depth must be non-negative and context budget positive.")
+        self.max_output_states = max_output_states
+        self.max_output_transitions = max_output_transitions
+        if callsite_context and (
+            max_call_depth < 0 or min(max_context_states, max_output_states, max_output_transitions) < 1
+        ):
+            raise ValueError("Call depth must be non-negative and all budgets positive.")
 
     # ── public ──────────────────────────────────────────────────────────
 
@@ -262,6 +268,8 @@ class LogFlowExtractor:
                 self.templates_by_call,
                 max_call_depth=self.max_call_depth,
                 max_context_states=self.max_context_states,
+                max_output_states=self.max_output_states,
+                max_output_transitions=self.max_output_transitions,
             ).extract(flow)
         fsm = StaticLogFSM(
             entrypoint_node_id=flow.entrypoint_node_id,

@@ -1,0 +1,3623 @@
+{
+  "expected_methods": [
+    "drain_jsd",
+    "drain_change"
+  ],
+  "aggregate": {
+    "drain_jsd": {
+      "fault_cases": 90,
+      "control_cases": 90,
+      "missing_predictions": 0,
+      "fault_ranked_cases": 90,
+      "control_ranked_cases": 90,
+      "unknown_alarm_predictions": 0,
+      "fault_completed_cases": 90,
+      "control_completed_cases": 90,
+      "fault_unknown_cases": 0,
+      "control_unknown_cases": 0,
+      "fault_completion_rate": 1.0,
+      "control_completion_rate": 1.0,
+      "fault_no_signal": 0,
+      "alarm_recall": 0.1111111111111111,
+      "control_false_alarms": 2,
+      "control_false_alarm_rate": 0.022222222222222223,
+      "control_false_alarm_rate_completed": 0.022222222222222223,
+      "control_false_alarm_rate_bounds": {
+        "low": 0.022222222222222223,
+        "high": 0.022222222222222223
+      },
+      "alarm_and_correct_at_1": 0.044444444444444446,
+      "conditional_ac1_ties": 0.4,
+      "ac1": 0.2222222222222222,
+      "ac3": 0.24444444444444444,
+      "mrr": 0.3371693121693122,
+      "ac1_ties": 0.2222222222222222,
+      "ac3_ties": 0.24444444444444444,
+      "mrr_ties": 0.33309982096093205,
+      "ac1_ties_interval": {
+        "low": 0.08888888888888889,
+        "high": 0.37777777777777777,
+        "level": 0.95,
+        "clusters": 30,
+        "bootstrap_samples": 4000
+      },
+      "by_family": {
+        "checkoutservice:cpu": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "checkoutservice:delay": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "checkoutservice:disk": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "checkoutservice:loss": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "checkoutservice:mem": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "checkoutservice:socket": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice:cpu": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice:delay": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice:disk": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice:loss": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice:mem": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice:socket": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:cpu": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:delay": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:disk": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:loss": {
+          "n": 3,
+          "ac1_ties": 0.6666666666666666
+        },
+        "emailservice:mem": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:socket": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "productcatalogservice:cpu": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "productcatalogservice:delay": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "productcatalogservice:disk": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "productcatalogservice:loss": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "productcatalogservice:mem": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "productcatalogservice:socket": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "recommendationservice:cpu": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "recommendationservice:delay": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "recommendationservice:disk": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "recommendationservice:loss": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "recommendationservice:mem": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "recommendationservice:socket": {
+          "n": 3,
+          "ac1_ties": 1.0
+        }
+      },
+      "by_service": {
+        "checkoutservice": {
+          "n": 18,
+          "ac1_ties": 0.0
+        },
+        "currencyservice": {
+          "n": 18,
+          "ac1_ties": 0.0
+        },
+        "emailservice": {
+          "n": 18,
+          "ac1_ties": 0.1111111111111111
+        },
+        "productcatalogservice": {
+          "n": 18,
+          "ac1_ties": 0.0
+        },
+        "recommendationservice": {
+          "n": 18,
+          "ac1_ties": 1.0
+        }
+      },
+      "macro_service_ac1_ties": 0.2222222222222222
+    },
+    "drain_change": {
+      "fault_cases": 90,
+      "control_cases": 90,
+      "missing_predictions": 0,
+      "fault_ranked_cases": 90,
+      "control_ranked_cases": 90,
+      "unknown_alarm_predictions": 0,
+      "fault_completed_cases": 90,
+      "control_completed_cases": 90,
+      "fault_unknown_cases": 0,
+      "control_unknown_cases": 0,
+      "fault_completion_rate": 1.0,
+      "control_completion_rate": 1.0,
+      "fault_no_signal": 0,
+      "alarm_recall": 0.18888888888888888,
+      "control_false_alarms": 3,
+      "control_false_alarm_rate": 0.03333333333333333,
+      "control_false_alarm_rate_completed": 0.03333333333333333,
+      "control_false_alarm_rate_bounds": {
+        "low": 0.03333333333333333,
+        "high": 0.03333333333333333
+      },
+      "alarm_and_correct_at_1": 0.044444444444444446,
+      "conditional_ac1_ties": 0.23529411764705882,
+      "ac1": 0.24444444444444444,
+      "ac3": 0.4666666666666667,
+      "mrr": 0.4072751322751323,
+      "ac1_ties": 0.24444444444444444,
+      "ac3_ties": 0.4666666666666667,
+      "mrr_ties": 0.4058956228956229,
+      "ac1_ties_interval": {
+        "low": 0.14444444444444443,
+        "high": 0.34444444444444444,
+        "level": 0.95,
+        "clusters": 30,
+        "bootstrap_samples": 4000
+      },
+      "by_family": {
+        "checkoutservice:cpu": {
+          "n": 3,
+          "ac1_ties": 0.6666666666666666
+        },
+        "checkoutservice:delay": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "checkoutservice:disk": {
+          "n": 3,
+          "ac1_ties": 0.6666666666666666
+        },
+        "checkoutservice:loss": {
+          "n": 3,
+          "ac1_ties": 0.3333333333333333
+        },
+        "checkoutservice:mem": {
+          "n": 3,
+          "ac1_ties": 0.6666666666666666
+        },
+        "checkoutservice:socket": {
+          "n": 3,
+          "ac1_ties": 0.6666666666666666
+        },
+        "currencyservice:cpu": {
+          "n": 3,
+          "ac1_ties": 0.3333333333333333
+        },
+        "currencyservice:delay": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice:disk": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice:loss": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice:mem": {
+          "n": 3,
+          "ac1_ties": 0.3333333333333333
+        },
+        "currencyservice:socket": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:cpu": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:delay": {
+          "n": 3,
+          "ac1_ties": 0.3333333333333333
+        },
+        "emailservice:disk": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:loss": {
+          "n": 3,
+          "ac1_ties": 0.3333333333333333
+        },
+        "emailservice:mem": {
+          "n": 3,
+          "ac1_ties": 0.3333333333333333
+        },
+        "emailservice:socket": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "productcatalogservice:cpu": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "productcatalogservice:delay": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "productcatalogservice:disk": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "productcatalogservice:loss": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "productcatalogservice:mem": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "productcatalogservice:socket": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "recommendationservice:cpu": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "recommendationservice:delay": {
+          "n": 3,
+          "ac1_ties": 0.3333333333333333
+        },
+        "recommendationservice:disk": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "recommendationservice:loss": {
+          "n": 3,
+          "ac1_ties": 0.6666666666666666
+        },
+        "recommendationservice:mem": {
+          "n": 3,
+          "ac1_ties": 0.3333333333333333
+        },
+        "recommendationservice:socket": {
+          "n": 3,
+          "ac1_ties": 0.3333333333333333
+        }
+      },
+      "by_service": {
+        "checkoutservice": {
+          "n": 18,
+          "ac1_ties": 0.6666666666666666
+        },
+        "currencyservice": {
+          "n": 18,
+          "ac1_ties": 0.1111111111111111
+        },
+        "emailservice": {
+          "n": 18,
+          "ac1_ties": 0.16666666666666666
+        },
+        "productcatalogservice": {
+          "n": 18,
+          "ac1_ties": 0.0
+        },
+        "recommendationservice": {
+          "n": 18,
+          "ac1_ties": 0.2777777777777778
+        }
+      },
+      "macro_service_ac1_ties": 0.24444444444444444
+    }
+  },
+  "paired_primary_contrast": {},
+  "per_case": {
+    "case_0001": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      }
+    },
+    "case_0002": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.125
+      }
+    },
+    "case_0003": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0004": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0005": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      }
+    },
+    "case_0006": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0007": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0008": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0009": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.12275733525733526
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1111111111111111,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.10067340067340068
+      }
+    },
+    "case_0010": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.14285714285714285
+      }
+    },
+    "case_0011": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0012": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0013": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0014": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0015": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0016": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      }
+    },
+    "case_0017": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0018": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0019": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0020": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      }
+    },
+    "case_0021": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0022": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0023": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0024": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0025": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.2
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1111111111111111,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.1111111111111111
+      }
+    },
+    "case_0026": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.2
+      }
+    },
+    "case_0027": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0028": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0029": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.2
+      }
+    },
+    "case_0030": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0031": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.1067550505050505
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      }
+    },
+    "case_0032": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0033": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0034": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0035": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0036": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.2
+      }
+    },
+    "case_0037": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0038": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0039": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0040": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.2
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      }
+    },
+    "case_0041": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.14285714285714285
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      }
+    },
+    "case_0042": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.14285714285714285
+      }
+    },
+    "case_0043": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0044": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      }
+    },
+    "case_0045": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0046": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false
+      }
+    },
+    "case_0047": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0048": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0049": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0050": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0051": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0052": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0053": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      }
+    },
+    "case_0054": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0055": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0056": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0057": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0058": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0059": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0060": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0061": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.1067550505050505
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0062": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0063": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0064": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0065": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0066": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0067": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0068": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.1067550505050505
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0069": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0070": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.125
+      }
+    },
+    "case_0071": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      }
+    },
+    "case_0072": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.1067550505050505
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0073": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0074": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      }
+    },
+    "case_0075": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0076": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1111111111111111,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.1111111111111111
+      }
+    },
+    "case_0077": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0078": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      }
+    },
+    "case_0079": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0080": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0081": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.2
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      }
+    },
+    "case_0082": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0083": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0084": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0085": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0086": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0087": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0088": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0089": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.12275733525733526
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1111111111111111,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.10067340067340068
+      }
+    },
+    "case_0090": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0091": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.1067550505050505
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      }
+    },
+    "case_0092": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0093": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0094": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0095": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.14285714285714285
+      }
+    },
+    "case_0096": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0097": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.12275733525733526
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0098": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0099": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      }
+    },
+    "case_0100": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      }
+    },
+    "case_0101": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.14285714285714285
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0102": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      }
+    },
+    "case_0103": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0104": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0105": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0106": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0107": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      }
+    },
+    "case_0108": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0109": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false
+      }
+    },
+    "case_0110": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0111": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0112": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0113": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      }
+    },
+    "case_0114": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0115": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.2
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      }
+    },
+    "case_0116": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0117": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.14285714285714285
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      }
+    },
+    "case_0118": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0119": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0120": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.1067550505050505
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      }
+    },
+    "case_0121": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0122": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0123": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.14285714285714285
+      }
+    },
+    "case_0124": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.1067550505050505
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0125": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0126": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.2
+      }
+    },
+    "case_0127": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0128": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0129": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      }
+    },
+    "case_0130": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0131": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      }
+    },
+    "case_0132": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0133": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0134": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      }
+    },
+    "case_0135": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0136": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0137": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0138": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0139": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0140": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      }
+    },
+    "case_0141": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0142": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.2
+      }
+    },
+    "case_0143": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0144": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      }
+    },
+    "case_0145": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0146": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0147": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      }
+    },
+    "case_0148": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0149": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      }
+    },
+    "case_0150": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.2
+      }
+    },
+    "case_0151": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.1067550505050505
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0152": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0153": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0154": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0155": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0156": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0157": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.2
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0158": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0159": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0160": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.125
+      }
+    },
+    "case_0161": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.12275733525733526
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1111111111111111,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.10067340067340068
+      }
+    },
+    "case_0162": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0163": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.1067550505050505
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0164": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0165": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.09545454545454546
+      }
+    },
+    "case_0166": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      }
+    },
+    "case_0167": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0168": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false
+      }
+    },
+    "case_0169": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      }
+    },
+    "case_0170": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.2
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1111111111111111,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.1111111111111111
+      }
+    },
+    "case_0171": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0172": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.11397546897546898
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0173": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0174": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0175": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0176": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0177": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.1067550505050505
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0178": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0179": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0180": {
+      "drain_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "drain_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    }
+  },
+  "provenance": {
+    "predictions_sha256": "c24880339654c5fdbfe702a3bb7a7ec32335aea07b7820764b01a73ddf259779",
+    "answers_sha256": "325956bf278e6bc0d6e79401e16d31ac07b634ae21209cf07e11808e0aafaf3c",
+    "scorer_sha256": "da05146d282d272ab0ccd0d9b6478a1aef31d7199cace779d304d389f89ca6a1",
+    "stage": "Labels opened only after both datasets had frozen predictions. This is post-hoc scoring, without parameter changes."
+  }
+}

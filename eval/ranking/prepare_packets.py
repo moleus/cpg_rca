@@ -52,7 +52,9 @@ def top(counter: Counter) -> list[str]:
     return sorted(counter, key=lambda message: (-counter[message], message))[:TOP_PER_BUCKET]
 
 
-def collect_logs(path: Path, window_seconds: int, candidates: list[str]):
+def collect_logs(path: Path, window_seconds: int, candidates: list[str], selection_policy: str = "v1"):
+    if selection_policy not in ("v1", "v2"):
+        raise ValueError("Unknown selection policy")
     counts = defaultdict(lambda: {"before": Counter(), "after": Counter()})
     originals = defaultdict(set)
     with path.open(encoding="utf-8", newline="") as stream:
@@ -79,6 +81,12 @@ def collect_logs(path: Path, window_seconds: int, candidates: list[str]):
         new_error = Counter({text: count for text, count in new.items() if ERROR_RE.search(text)})
         buckets = {"top_before": top(before), "top_after": top(after),
                    "top_new_error": top(new_error), "top_new_any": top(new)}
+        if selection_policy == "v2":
+            error_after = Counter({text: count for text, count in after.items() if ERROR_RE.search(text)})
+            growth = Counter({text: count - before[text] for text, count in after.items()
+                              if count > before[text]})
+            buckets["top_error_after"] = top(error_after)
+            buckets["top_positive_growth"] = top(growth)
         selected = sorted(set().union(*buckets.values()))
         messages = []
         for text in selected:
@@ -89,7 +97,7 @@ def collect_logs(path: Path, window_seconds: int, candidates: list[str]):
                 "selection_buckets": [key for key, values in buckets.items() if text in values],
             })
             selected_originals[service, text] = originals[service, text]
-        services.append({
+        service_row = {
             "service": service,
             "evidence_id": "service_" + sha256(service.encode("utf-8"))[:16],
             "rows_before": sum(before.values()), "rows_after": sum(after.values()),
@@ -97,7 +105,16 @@ def collect_logs(path: Path, window_seconds: int, candidates: list[str]):
             "error_rows_before": sum(n for text, n in before.items() if ERROR_RE.search(text)),
             "error_rows_after": sum(n for text, n in after.items() if ERROR_RE.search(text)),
             "messages": messages,
-        })
+        }
+        if selection_policy == "v2":
+            service_row["selection_lists"] = {
+                name: [{"evidence_id": evidence_id(service, text),
+                        "selection_score": before[text] if name == "top_before" else
+                        after[text] - before[text] if name == "top_positive_growth" else after[text]}
+                       for text in texts]
+                for name, texts in buckets.items()
+            }
+        services.append(service_row)
     return services, selected_originals
 
 
@@ -220,10 +237,11 @@ LIMITS = [
 ]
 
 
-def build_packets(case_id: str, logs: Path, window_seconds: int, services: list[str], catalog: StaticCatalog):
+def build_packets(case_id: str, logs: Path, window_seconds: int, services: list[str], catalog: StaticCatalog,
+                  selection_policy: str = "v1"):
     if not CASE_RE.fullmatch(case_id):
         raise ValueError("Case identifiers must be opaque case_NNNN values")
-    service_rows, originals = collect_logs(logs, window_seconds, services)
+    service_rows, originals = collect_logs(logs, window_seconds, services, selection_policy)
     packet = {
         "schema_version": 1, "case_id": case_id, "candidate_services": services,
         "task": "Return an evidence-based investigation ranking of at most three candidate services, or abstain. Follow the shared prompt.",
@@ -235,6 +253,22 @@ def build_packets(case_id: str, logs: Path, window_seconds: int, services: list[
                       "error_pattern": ERROR_PATTERN},
         "limits": LIMITS, "services": service_rows,
     }
+    if selection_policy == "v2":
+        packet["selection"].update({
+            "policy": "v2",
+            "buckets": ["top_before", "top_after", "top_new_error", "top_new_any",
+                        "top_error_after", "top_positive_growth"],
+            "tie_rule": "Descending selection score, then text order. The union is shown in text order.",
+            "error_pattern_ignore_case": True,
+            "bucket_rules": {
+                "top_before": {"score": "count_before", "filter": "count_before > 0", "limit": 2},
+                "top_after": {"score": "count_after", "filter": "count_after > 0", "limit": 2},
+                "top_new_error": {"score": "count_after", "filter": "count_before == 0 and count_after > 0 and error_word_match", "limit": 2},
+                "top_new_any": {"score": "count_after", "filter": "count_before == 0 and count_after > 0", "limit": 2},
+                "top_error_after": {"score": "count_after", "filter": "count_after > 0 and error_word_match", "limit": 2},
+                "top_positive_growth": {"score": "count_after - count_before", "filter": "count_after - count_before > 0", "limit": 2},
+            },
+        })
     extended = deepcopy(packet)
     extended["static_limits"] = [
         "These are candidate source locations and local static neighbors. They do not prove an observed execution path, a branch decision, or a root cause.",
@@ -252,6 +286,8 @@ def main(argv=None):
     parser.add_argument("--blind-dir", type=Path, required=True)
     parser.add_argument("--artifacts", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--selection-policy", choices=("v1", "v2"), default="v1",
+                        help="v1 reproduces the frozen pilot; v2 retains existing errors and positive growth")
     args = parser.parse_args(argv)
     manifest_path = args.blind_dir / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -269,7 +305,7 @@ def main(argv=None):
     file_records = []
     for case_id in sorted(case_ids):
         logs_path = args.blind_dir / case_id / "logs.csv"
-        logs, code = build_packets(case_id, logs_path, window_seconds, services, catalog)
+        logs, code = build_packets(case_id, logs_path, window_seconds, services, catalog, args.selection_policy)
         record = {"case_id": case_id, "input_csv_sha256": sha256(logs_path.read_bytes()),
                   "messages_selected": sum(len(s["messages"]) for s in logs["services"])}
         for variant, packet in (("logs", logs), ("code", code)):
@@ -281,18 +317,22 @@ def main(argv=None):
             record[variant] = {"path": relative.as_posix(), "bytes": len(data), "sha256": sha256(data)}
         file_records.append(record)
     protocol_dir = Path(__file__).parent
+    protocol_name = "agent_protocol.md" if args.selection_policy == "v1" else "agent_protocol_v2.md"
     output_manifest = {
         "schema_version": 1, "candidate_services": services, "n_cases": len(file_records),
         "window_seconds": window_seconds, "source_manifest_sha256": sha256(manifest_path.read_bytes()),
         "generator_sha256": sha256(Path(__file__).read_bytes()),
         "prompt_sha256": sha256((protocol_dir / "agent_prompt.md").read_bytes()),
-        "protocol_sha256": sha256((protocol_dir / "agent_protocol.md").read_bytes()),
+        "protocol_sha256": sha256((protocol_dir / protocol_name).read_bytes()),
         "static_artifacts": catalog.provenance, "cases": file_records,
         "answer_file_read": False,
     }
+    if args.selection_policy == "v2":
+        output_manifest["selection_policy"] = "v2"
+        output_manifest["protocol_source"] = protocol_name
     (args.output_dir / "manifest.json").write_bytes(encode(output_manifest))
-    for name in ("agent_prompt.md", "agent_protocol.md"):
-        (args.output_dir / name).write_bytes((protocol_dir / name).read_bytes())
+    (args.output_dir / "agent_prompt.md").write_bytes((protocol_dir / "agent_prompt.md").read_bytes())
+    (args.output_dir / "agent_protocol.md").write_bytes((protocol_dir / protocol_name).read_bytes())
     print(json.dumps({"cases": len(file_records), "packets": 2 * len(file_records),
                       "bytes": sum(r[v]["bytes"] for r in file_records for v in ("logs", "code"))}))
     return 0

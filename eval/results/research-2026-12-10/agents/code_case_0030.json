@@ -1,0 +1,43 @@
+{
+  "case_id": "case_0030",
+  "incident_detected": true,
+  "summary": "The evidence supports an incident. Cart RPC failures with integer-overflow details appear after the boundary (log_47983825d377f7f47975, log_c495d0db0c6af316c2c2). Frontend request errors also appear (log_1beed8d231900855e30a). The strongest failure evidence points to cartservice; the source of the invalid value is unknown.",
+  "ranking": [
+    {
+      "service": "cartservice",
+      "evidence_ids": [
+        "log_47983825d377f7f47975",
+        "log_c495d0db0c6af316c2c2",
+        "service_90cc2446c2ed25bd"
+      ],
+      "reason": "Two FailedPrecondition messages rise from 0 to 32 and from 0 to 29. Both report an OverflowException in RedisCartStore.AddItemAsync, and one includes an integer parsing stack (log_47983825d377f7f47975, log_c495d0db0c6af316c2c2). The service total shows 61 error rows after the boundary and none before (service_90cc2446c2ed25bd). This is the most specific evidence of a failed operation.",
+      "gaps": [
+        "Numbers are hidden. The packet does not show the invalid value, the integer range, or whether the value came from a request, stored cart data, or a calculation.",
+        "No static candidate is supplied for these failure messages. The deployed operation and its source version are not established.",
+        "The packet has no request keys that connect the cart failures to frontend errors."
+      ],
+      "next_checks": [
+        "For a failed AddItemAsync call, capture the value at the failing integer operation and identify its source. Compare it with the request and stored cart values from a successful call.",
+        "Use the deployed runtime version to replay one failed call with the same stored data. Record the exact parsing or arithmetic operation and the supported integer range."
+      ]
+    },
+    {
+      "service": "frontend",
+      "evidence_ids": [
+        "log_1beed8d231900855e30a",
+        "code_4da4f4b4d9e46ff7c2cc",
+        "log_47983825d377f7f47975",
+        "log_c495d0db0c6af316c2c2"
+      ],
+      "reason": "Request-error messages rise from 0 to 64 (log_1beed8d231900855e30a). The matched static candidate logs an existing error inside renderHTTPError (code_4da4f4b4d9e46ff7c2cc). This supports checking the affected requests and their error sources. It provides less specific cause evidence than the cart exceptions (log_47983825d377f7f47975, log_c495d0db0c6af316c2c2).",
+      "gaps": [
+        "The message lacks the error field, route, HTTP status, and request identifier. It cannot distinguish a frontend failure from an error returned by another service.",
+        "Static context does not prove which call failed. Counts do not establish that the 64 frontend errors correspond to the 61 cart failure messages."
+      ],
+      "next_checks": [
+        "Collect the full error field, route, status, and trace for failed frontend requests. Check whether each error came from cartservice.AddItemAsync or another operation.",
+        "Compare cart error traces with frontend error traces. Investigate any frontend failures that have no matching cart failure."
+      ]
+    }
+  ]
+}

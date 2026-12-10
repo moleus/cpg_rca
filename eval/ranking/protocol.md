@@ -42,7 +42,8 @@ Error rows use a fixed keyword pattern. This is a deliberately simple baseline.
 8. `code_change`: code_jsd + volume_change. The primary paired code ablation is
    `text_change` versus `code_change`. It changes grouping only.
 
-All scores are change scores. No score is a probability of a root cause.
+The error_count score counts after-window error-keyword rows. It is an absolute
+count. The other scores measure change. No score is a root-cause probability.
 Ambiguous matches are never reduced to an arbitrary single code site.
 
 ## Detection and ranking reports
@@ -56,9 +57,15 @@ used to select the threshold.
 
 Report unconditional AC@1, AC@3 and MRR for injection windows. Equal scores must
 be reported. Show expected metrics under uniform ordering inside a tie as well
-as the deterministic display order. A full zero-score tie is no evidence.
+as the deterministic display order. Sorted scores form disjoint tie groups.
+Each group includes scores within 1e-12 of that group's maximum. Scores and
+display order are unchanged. A full zero-score tie is no evidence.
 Report alarm recall, control false-alarm rate, and ranking accuracy after the
 alarm rule separately. Do not remove abstentions or failed runs from denominators.
+If calibration is incomplete, report an unknown alarm state. Keep the expected
+calibration count. Do not apply a threshold from the smaller successful subset.
+For missing control alarms, report the unknown count and the possible range of
+the full-cohort false-alarm rate. Report any completed-case rate separately.
 
 ## Agent comparison
 

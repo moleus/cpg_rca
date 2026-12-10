@@ -1,0 +1,959 @@
+{
+  "summary": {
+    "protocol_version": "service-change-v1",
+    "window_seconds": 120,
+    "used_rows": 11488,
+    "excluded_rows": 0,
+    "services": [
+      {
+        "service": "adservice",
+        "rows_before": 361,
+        "rows_after": 384,
+        "error_rows_before": 0,
+        "error_rows_after": 0,
+        "new_error_rows_after": 0,
+        "distribution_defined": true,
+        "matched_rows_before": 361,
+        "matched_rows_after": 384,
+        "ambiguous_rows_before": 0,
+        "ambiguous_rows_after": 0,
+        "scores": {
+          "error_count": 0.0,
+          "error_rate_excess": 0.0,
+          "new_error_rate": 0.0,
+          "volume_change": 0.044434374249529104,
+          "text_jsd": 0.008715829118961144,
+          "text_change": 0.053150203368490245,
+          "code_jsd": 0.0,
+          "code_change": 0.044434374249529104
+        },
+        "evidence": [
+          {
+            "evidence_id": "log_9c520ffd22adf729",
+            "text": "received ad request (context_words=[accessories])",
+            "before": 64,
+            "after": 83
+          },
+          {
+            "evidence_id": "log_023f9570a3efbbad",
+            "text": "received ad request (context_words=[decor, home])",
+            "before": 39,
+            "after": 24
+          },
+          {
+            "evidence_id": "log_2a37677dc0b3eaef",
+            "text": "received ad request (context_words=[hair, beauty])",
+            "before": 26,
+            "after": 37
+          },
+          {
+            "evidence_id": "log_d3a59346f4e8283c",
+            "text": "received ad request (context_words=[footwear])",
+            "before": 30,
+            "after": 40
+          },
+          {
+            "evidence_id": "log_64296ac74d3941b0",
+            "text": "received ad request (context_words=[clothing, tops])",
+            "before": 32,
+            "after": 28
+          },
+          {
+            "evidence_id": "log_4c2587107adabf6d",
+            "text": "received ad request (context_words=[])",
+            "before": 61,
+            "after": 62
+          },
+          {
+            "evidence_id": "log_9bd67a9777e16a00",
+            "text": "received ad request (context_words=[kitchen])",
+            "before": 109,
+            "after": 110
+          }
+        ],
+        "limits": []
+      },
+      {
+        "service": "cartservice",
+        "rows_before": 578,
+        "rows_after": 642,
+        "error_rows_before": 0,
+        "error_rows_after": 0,
+        "new_error_rows_after": 0,
+        "distribution_defined": true,
+        "matched_rows_before": 523,
+        "matched_rows_after": 572,
+        "ambiguous_rows_before": 0,
+        "ambiguous_rows_after": 0,
+        "scores": {
+          "error_count": 0.0,
+          "error_rate_excess": 0.0,
+          "new_error_rate": 0.0,
+          "volume_change": 0.07562769466935537,
+          "text_jsd": 0.00410108726069712,
+          "text_change": 0.07972878193005249,
+          "code_jsd": 0.00410108726069712,
+          "code_change": 0.07972878193005249
+        },
+        "evidence": [
+          {
+            "evidence_id": "log_b7c1d3fe80b3c53e",
+            "text": "getcartasync called with userid=<id>",
+            "before": 503,
+            "after": 547
+          },
+          {
+            "evidence_id": "log_7d3e31850b376c83",
+            "text": "additemasync called with userid=<id>, productid=oljcespc<number>z, quantity=<number>",
+            "before": 7,
+            "after": 13
+          },
+          {
+            "evidence_id": "log_f4c7fb679137ebc5",
+            "text": "additemasync called with userid=<id>, productid=ls<number>psxunum, quantity=<number>",
+            "before": 4,
+            "after": 9
+          },
+          {
+            "evidence_id": "log_7b1b39ced7326370",
+            "text": "emptycartasync called with userid=<id>",
+            "before": 20,
+            "after": 25
+          },
+          {
+            "evidence_id": "log_633f2faa1de75c80",
+            "text": "additemasync called with userid=<id>, productid=<number>ymwwn<number>n<number>o, quantity=<number>",
+            "before": 9,
+            "after": 5
+          },
+          {
+            "evidence_id": "log_4b68a4c2e83fbbd2",
+            "text": "additemasync called with userid=<id>, productid=l<number>ecav<number>kim, quantity=<number>",
+            "before": 5,
+            "after": 9
+          },
+          {
+            "evidence_id": "log_08a76fb7d9c678f9",
+            "text": "additemasync called with userid=<id>, productid=<number>siqt<number>tojo, quantity=<number>",
+            "before": 8,
+            "after": 11
+          },
+          {
+            "evidence_id": "log_89ab7c598a94b05a",
+            "text": "additemasync called with userid=<id>, productid=<number>puk<number>v<number>ev<number>, quantity=<number>",
+            "before": 3,
+            "after": 5
+          }
+        ],
+        "limits": []
+      },
+      {
+        "service": "checkoutservice",
+        "rows_before": 60,
+        "rows_after": 75,
+        "error_rows_before": 0,
+        "error_rows_after": 23,
+        "new_error_rows_after": 23,
+        "distribution_defined": true,
+        "matched_rows_before": 60,
+        "matched_rows_after": 75,
+        "ambiguous_rows_before": 0,
+        "ambiguous_rows_after": 0,
+        "scores": {
+          "error_count": 23.0,
+          "error_rate_excess": 0.3010138050043141,
+          "new_error_rate": 0.30666666666666664,
+          "volume_change": 0.15859508794034965,
+          "text_jsd": 0.3395945200148674,
+          "text_change": 0.49818960795521705,
+          "code_jsd": 0.2647629479063631,
+          "code_change": 0.4233580358467128
+        },
+        "evidence": [
+          {
+            "evidence_id": "log_88133ac7e485cc88",
+            "text": "failed to send order confirmation to \"<email>\": rpc error: code = unavailable desc = no healthy upstream",
+            "before": 0,
+            "after": 17
+          },
+          {
+            "evidence_id": "log_adb65c32aa61f67f",
+            "text": "failed to send order confirmation to \"<email>\": rpc error: code = unavailable desc = upstream connect error or disconnect/reset before headers. retried and the latest reset reason: remote connection failure, transport failure reason: delayed connect error: connection refused",
+            "before": 0,
+            "after": 6
+          },
+          {
+            "evidence_id": "log_872e8477aa5db392",
+            "text": "order confirmation email sent to \"<email>\"",
+            "before": 20,
+            "after": 2
+          },
+          {
+            "evidence_id": "log_e62a6f9fd1c70209",
+            "text": "[placeorder] user_id=\"<id>\" user_currency=\"jpy\"",
+            "before": 1,
+            "after": 9
+          },
+          {
+            "evidence_id": "log_13f5ca3a930472b9",
+            "text": "[placeorder] user_id=\"<id>\" user_currency=\"try\"",
+            "before": 6,
+            "after": 1
+          },
+          {
+            "evidence_id": "log_1c253558da0631ac",
+            "text": "payment went through (transaction_id: <id>)",
+            "before": 20,
+            "after": 25
+          },
+          {
+            "evidence_id": "log_8c2c41c38e14d57a",
+            "text": "[placeorder] user_id=\"<id>\" user_currency=\"eur\"",
+            "before": 2,
+            "after": 6
+          },
+          {
+            "evidence_id": "log_4a1cc0ab70e37456",
+            "text": "[placeorder] user_id=\"<id>\" user_currency=\"usd\"",
+            "before": 4,
+            "after": 2
+          }
+        ],
+        "limits": []
+      },
+      {
+        "service": "currencyservice",
+        "rows_before": 1739,
+        "rows_after": 1941,
+        "error_rows_before": 0,
+        "error_rows_after": 0,
+        "new_error_rows_after": 0,
+        "distribution_defined": true,
+        "matched_rows_before": 1739,
+        "matched_rows_after": 1941,
+        "ambiguous_rows_before": 0,
+        "ambiguous_rows_after": 0,
+        "scores": {
+          "error_count": 0.0,
+          "error_rate_excess": 0.0,
+          "new_error_rate": 0.0,
+          "volume_change": 0.07922794734155084,
+          "text_jsd": 4.8843764753496444e-05,
+          "text_change": 0.07927679110630434,
+          "code_jsd": 4.8843764753496444e-05,
+          "code_change": 0.07927679110630434
+        },
+        "evidence": [
+          {
+            "evidence_id": "log_74293d57b38faaf6",
+            "text": "conversion request successful",
+            "before": 1236,
+            "after": 1394
+          },
+          {
+            "evidence_id": "log_515a5964357d1933",
+            "text": "getting supported currencies...",
+            "before": 503,
+            "after": 547
+          }
+        ],
+        "limits": []
+      },
+      {
+        "service": "emailservice",
+        "rows_before": 20,
+        "rows_after": 18,
+        "error_rows_before": 0,
+        "error_rows_after": 8,
+        "new_error_rows_after": 8,
+        "distribution_defined": true,
+        "matched_rows_before": 20,
+        "matched_rows_after": 10,
+        "ambiguous_rows_before": 0,
+        "ambiguous_rows_after": 0,
+        "scores": {
+          "error_count": 8.0,
+          "error_rate_excess": 0.4235588972431078,
+          "new_error_rate": 0.4444444444444444,
+          "volume_change": 0.0721949546675874,
+          "text_jsd": 0.7394468924503992,
+          "text_change": 0.8116418471179866,
+          "code_jsd": 0.7394468924503992,
+          "code_change": 0.8116418471179866
+        },
+        "evidence": [
+          {
+            "evidence_id": "log_46c86baed1c2c003",
+            "text": "exception: non-dummy mode not implemented yet",
+            "before": 0,
+            "after": 4
+          },
+          {
+            "evidence_id": "log_404877841a9a0ee5",
+            "text": "traceback (most recent call last): file \"/email_server/email_server.py\", line <number>, in <module> start(dummy_mode = false) file \"/email_server/email_server.py\", line <number>, in start raise exception('non-dummy mode not implemented yet')",
+            "before": 0,
+            "after": 4
+          },
+          {
+            "evidence_id": "log_5821dcfc96da3fc0",
+            "text": "a request to send order confirmation email to <email> has been received.",
+            "before": 20,
+            "after": 2
+          },
+          {
+            "evidence_id": "log_4b558ee4b0081633",
+            "text": "profiler disabled.",
+            "before": 0,
+            "after": 4
+          },
+          {
+            "evidence_id": "log_848efb57c70522b2",
+            "text": "starting the email service in dummy mode.",
+            "before": 0,
+            "after": 4
+          }
+        ],
+        "limits": []
+      },
+      {
+        "service": "frontend",
+        "rows_before": 1892,
+        "rows_after": 2056,
+        "error_rows_before": 0,
+        "error_rows_after": 0,
+        "new_error_rows_after": 0,
+        "distribution_defined": true,
+        "matched_rows_before": 1289,
+        "matched_rows_after": 1399,
+        "ambiguous_rows_before": 81,
+        "ambiguous_rows_after": 87,
+        "scores": {
+          "error_count": 0.0,
+          "error_rate_excess": 0.0,
+          "new_error_rate": 0.0,
+          "volume_change": 0.059933691410614304,
+          "text_jsd": 0.0005824920340134312,
+          "text_change": 0.06051618344462773,
+          "code_jsd": 0.0005824920340134307,
+          "code_change": 0.06051618344462773
+        },
+        "evidence": [
+          {
+            "evidence_id": "log_d50f600c963010fd",
+            "text": "request complete",
+            "before": 603,
+            "after": 657
+          },
+          {
+            "evidence_id": "log_88cfdf987fd459ae",
+            "text": "request started",
+            "before": 604,
+            "after": 656
+          },
+          {
+            "evidence_id": "log_9a9c118e9f960619",
+            "text": "serving product page",
+            "before": 300,
+            "after": 322
+          },
+          {
+            "evidence_id": "log_35f3ec07cb18376e",
+            "text": "view user cart",
+            "before": 121,
+            "after": 139
+          },
+          {
+            "evidence_id": "log_e2ed8b44bfe0a381",
+            "text": "adding to cart",
+            "before": 55,
+            "after": 70
+          },
+          {
+            "evidence_id": "log_1d08169f9550462c",
+            "text": "setting currency",
+            "before": 46,
+            "after": 39
+          },
+          {
+            "evidence_id": "log_1fe71d77898a8922",
+            "text": "order placed",
+            "before": 20,
+            "after": 25
+          },
+          {
+            "evidence_id": "log_e8de57819a150d7b",
+            "text": "placing order",
+            "before": 20,
+            "after": 25
+          }
+        ],
+        "limits": []
+      },
+      {
+        "service": "paymentservice",
+        "rows_before": 40,
+        "rows_after": 50,
+        "error_rows_before": 0,
+        "error_rows_after": 0,
+        "new_error_rows_after": 0,
+        "distribution_defined": true,
+        "matched_rows_before": 20,
+        "matched_rows_after": 25,
+        "ambiguous_rows_before": 0,
+        "ambiguous_rows_after": 0,
+        "scores": {
+          "error_count": 0.0,
+          "error_rate_excess": 0.0,
+          "new_error_rate": 0.0,
+          "volume_change": 0.15743666867670594,
+          "text_jsd": 0.22449471632551285,
+          "text_change": 0.3819313850022188,
+          "code_jsd": 0.11224735816275644,
+          "code_change": 0.26968402683946235
+        },
+        "evidence": [
+          {
+            "evidence_id": "log_b5299e2f5ac33a84",
+            "text": "paymentservice#charge invoked with request {\"amount\":{\"currency_code\":\"jpy\",\"units\":\"<number>\",\"nanos\":<number>},\"credit_card\":{\"credit_card_number\":\"<number>\",\"credit_card_cvv\":<number>,\"credit_card_expiration_year\":<number>,\"credit_card_expiration_month\":<number>}}",
+            "before": 1,
+            "after": 9
+          },
+          {
+            "evidence_id": "log_e8ab10fe563a7a30",
+            "text": "transaction processed: visa ending <number> amount: jpy<number>.<number>",
+            "before": 1,
+            "after": 9
+          },
+          {
+            "evidence_id": "log_034355c5a81a25af",
+            "text": "paymentservice#charge invoked with request {\"amount\":{\"currency_code\":\"try\",\"units\":\"<number>\",\"nanos\":<number>},\"credit_card\":{\"credit_card_number\":\"<number>\",\"credit_card_cvv\":<number>,\"credit_card_expiration_year\":<number>,\"credit_card_expiration_month\":<number>}}",
+            "before": 6,
+            "after": 1
+          },
+          {
+            "evidence_id": "log_2bce594598f8702b",
+            "text": "transaction processed: visa ending <number> amount: try<number>.<number>",
+            "before": 6,
+            "after": 1
+          },
+          {
+            "evidence_id": "log_5e67ca0642efd6d6",
+            "text": "paymentservice#charge invoked with request {\"amount\":{\"currency_code\":\"eur\",\"units\":\"<number>\",\"nanos\":<number>},\"credit_card\":{\"credit_card_number\":\"<number>\",\"credit_card_cvv\":<number>,\"credit_card_expiration_year\":<number>,\"credit_card_expiration_month\":<number>}}",
+            "before": 2,
+            "after": 6
+          },
+          {
+            "evidence_id": "log_e0f65ecd84f49d46",
+            "text": "transaction processed: visa ending <number> amount: eur<number>.<number>",
+            "before": 2,
+            "after": 6
+          },
+          {
+            "evidence_id": "log_9f1c17eba3924a35",
+            "text": "paymentservice#charge invoked with request {\"amount\":{\"currency_code\":\"usd\",\"units\":\"<number>\",\"nanos\":<number>},\"credit_card\":{\"credit_card_number\":\"<number>\",\"credit_card_cvv\":<number>,\"credit_card_expiration_year\":<number>,\"credit_card_expiration_month\":<number>}}",
+            "before": 4,
+            "after": 2
+          },
+          {
+            "evidence_id": "log_acf07ffae81b902a",
+            "text": "transaction processed: visa ending <number> amount: usd<number>.<number>",
+            "before": 4,
+            "after": 2
+          }
+        ],
+        "limits": []
+      },
+      {
+        "service": "productcatalogservice",
+        "rows_before": 0,
+        "rows_after": 0,
+        "error_rows_before": 0,
+        "error_rows_after": 0,
+        "new_error_rows_after": 0,
+        "distribution_defined": false,
+        "matched_rows_before": 0,
+        "matched_rows_after": 0,
+        "ambiguous_rows_before": 0,
+        "ambiguous_rows_after": 0,
+        "scores": {
+          "error_count": 0.0,
+          "error_rate_excess": 0.0,
+          "new_error_rate": 0.0,
+          "volume_change": 0.0,
+          "text_jsd": 0.0,
+          "text_change": 0.0,
+          "code_jsd": 0.0,
+          "code_change": 0.0
+        },
+        "evidence": [],
+        "limits": [
+          "The message distribution is undefined for an empty window.",
+          "The baseline has fewer than 20 log rows.",
+          "There are no logs for this service in either window."
+        ]
+      },
+      {
+        "service": "recommendationservice",
+        "rows_before": 441,
+        "rows_after": 486,
+        "error_rows_before": 0,
+        "error_rows_after": 0,
+        "new_error_rows_after": 0,
+        "distribution_defined": true,
+        "matched_rows_before": 441,
+        "matched_rows_after": 486,
+        "ambiguous_rows_before": 0,
+        "ambiguous_rows_after": 0,
+        "scores": {
+          "error_count": 0.0,
+          "error_rate_excess": 0.0,
+          "new_error_rate": 0.0,
+          "volume_change": 0.06993770134545535,
+          "text_jsd": 0.9719340932082248,
+          "text_change": 1.0418717945536802,
+          "code_jsd": 0.0,
+          "code_change": 0.06993770134545535
+        },
+        "evidence": [
+          {
+            "evidence_id": "log_e05acf000d5ac8b8",
+            "text": "[recv listrecommendations] product_ids=['<number>e<number>zmyyfz', '<number>siqt<number>tojo', 'oljcespc<number>z', 'ls<number>psxunum', '<number>zyfj<number>gm<number>n']",
+            "before": 2,
+            "after": 0
+          },
+          {
+            "evidence_id": "log_368e62b522b37f58",
+            "text": "[recv listrecommendations] product_ids=['<number>e<number>zmyyfz', '<number>vchsjnup', 'l<number>ecav<number>kim', '<number>zyfj<number>gm<number>n', 'ls<number>psxunum']",
+            "before": 0,
+            "after": 2
+          },
+          {
+            "evidence_id": "log_cd268c2a651cd2ce",
+            "text": "[recv listrecommendations] product_ids=['<number>e<number>zmyyfz', 'oljcespc<number>z', '<number>puk<number>v<number>ev<number>', '<number>siqt<number>tojo']",
+            "before": 0,
+            "after": 2
+          },
+          {
+            "evidence_id": "log_b810fae46a4c00e0",
+            "text": "[recv listrecommendations] product_ids=['<number>siqt<number>tojo', '<number>e<number>zmyyfz', '<number>puk<number>v<number>ev<number>', 'oljcespc<number>z', '<number>zyfj<number>gm<number>n']",
+            "before": 0,
+            "after": 2
+          },
+          {
+            "evidence_id": "log_b7a1281b717ac802",
+            "text": "[recv listrecommendations] product_ids=['<number>siqt<number>tojo', 'oljcespc<number>z', '<number>puk<number>v<number>ev<number>', '<number>zyfj<number>gm<number>n', 'ls<number>psxunum']",
+            "before": 2,
+            "after": 0
+          },
+          {
+            "evidence_id": "log_3b86ba91c5c55e40",
+            "text": "[recv listrecommendations] product_ids=['<number>ymwwn<number>n<number>o', '<number>zyfj<number>gm<number>n', '<number>puk<number>v<number>ev<number>', '<number>e<number>zmyyfz', '<number>siqt<number>tojo']",
+            "before": 0,
+            "after": 2
+          },
+          {
+            "evidence_id": "log_6741445ff08ed227",
+            "text": "[recv listrecommendations] product_ids=['<number>ymwwn<number>n<number>o', 'ls<number>psxunum', '<number>siqt<number>tojo', '<number>e<number>zmyyfz', 'l<number>ecav<number>kim']",
+            "before": 0,
+            "after": 2
+          },
+          {
+            "evidence_id": "log_c782ee0ffc7890e7",
+            "text": "[recv listrecommendations] product_ids=['<number>zyfj<number>gm<number>n', '<number>puk<number>v<number>ev<number>', 'l<number>ecav<number>kim', 'ls<number>psxunum', '<number>vchsjnup']",
+            "before": 2,
+            "after": 0
+          }
+        ],
+        "limits": []
+      },
+      {
+        "service": "redis",
+        "rows_before": 5,
+        "rows_after": 0,
+        "error_rows_before": 0,
+        "error_rows_after": 0,
+        "new_error_rows_after": 0,
+        "distribution_defined": false,
+        "matched_rows_before": 0,
+        "matched_rows_after": 0,
+        "ambiguous_rows_before": 0,
+        "ambiguous_rows_after": 0,
+        "scores": {
+          "error_count": 0.0,
+          "error_rate_excess": 0.0,
+          "new_error_rate": 0.0,
+          "volume_change": 0.0,
+          "text_jsd": 0.0,
+          "text_change": 0.0,
+          "code_jsd": 0.0,
+          "code_change": 0.0
+        },
+        "evidence": [
+          {
+            "evidence_id": "log_217bcfa275f9897c",
+            "text": "<number>:c <number> nov <number> <number>:<number>:<number>.<number> * db saved on disk",
+            "before": 1,
+            "after": 0
+          },
+          {
+            "evidence_id": "log_5bed328bbe294ed8",
+            "text": "<number>:c <number> nov <number> <number>:<number>:<number>.<number> * fork cow for rdb: current <number> mb, peak <number> mb, average <number> mb",
+            "before": 1,
+            "after": 0
+          },
+          {
+            "evidence_id": "log_d8f80084ec158ea2",
+            "text": "<number>:m <number> nov <number> <number>:<number>:<number>.<number> * <number> changes in <number> seconds. saving...",
+            "before": 1,
+            "after": 0
+          },
+          {
+            "evidence_id": "log_3698befaaed56898",
+            "text": "<number>:m <number> nov <number> <number>:<number>:<number>.<number> * background saving started by pid <number>",
+            "before": 1,
+            "after": 0
+          },
+          {
+            "evidence_id": "log_41f84b06a7ad73a1",
+            "text": "<number>:m <number> nov <number> <number>:<number>:<number>.<number> * background saving terminated with success",
+            "before": 1,
+            "after": 0
+          }
+        ],
+        "limits": [
+          "The message distribution is undefined for an empty window.",
+          "The baseline has fewer than 20 log rows.",
+          "No static catalog is available; code buckets use text."
+        ]
+      },
+      {
+        "service": "shippingservice",
+        "rows_before": 322,
+        "rows_after": 378,
+        "error_rows_before": 0,
+        "error_rows_after": 0,
+        "new_error_rows_after": 0,
+        "distribution_defined": true,
+        "matched_rows_before": 161,
+        "matched_rows_after": 189,
+        "ambiguous_rows_before": 0,
+        "ambiguous_rows_after": 0,
+        "scores": {
+          "error_count": 0.0,
+          "error_rate_excess": 0.0,
+          "new_error_rate": 0.0,
+          "volume_change": 0.11533184173858341,
+          "text_jsd": 0.00010458183313146775,
+          "text_change": 0.11543642357171488,
+          "code_jsd": 0.00010458183313146775,
+          "code_change": 0.11543642357171488
+        },
+        "evidence": [
+          {
+            "evidence_id": "log_961db09055fa7538",
+            "text": "[getquote] completed request",
+            "before": 141,
+            "after": 164
+          },
+          {
+            "evidence_id": "log_ac61a61cc8cdf268",
+            "text": "[getquote] received request",
+            "before": 141,
+            "after": 164
+          },
+          {
+            "evidence_id": "log_40505b02b5d3ef0f",
+            "text": "[shiporder] completed request",
+            "before": 20,
+            "after": 25
+          },
+          {
+            "evidence_id": "log_f92927bdde3c29cb",
+            "text": "[shiporder] received request",
+            "before": 20,
+            "after": 25
+          }
+        ],
+        "limits": []
+      }
+    ],
+    "catalog_sha256": {
+      "adservice": "778753c1d84ffb1eb1a641a1085dd9c2f6627d219321629a2a9ec3b984d17d15",
+      "cartservice": "a44913eba3621f41a64b24c85ba359c656170b8c000fc2e362e9290c89eff9c0",
+      "checkoutservice": "efd7e6fbf58a7b31d715858c5b4310c9f31697cc8a624c8c0246406afe8155ce",
+      "currencyservice": "c6ad2497eb69706fd05ed3204c82b01632b474930bce489d74a10c4458e17871",
+      "emailservice": "766f317aba3a953c074d0c22f8167947b0a630ff2e3a79f5314d5238b599b6c0",
+      "frontend": "b41109d6049be3a0ace2fdc8fae6ed12ed41788e90901f53e0f7efc89a517049",
+      "paymentservice": "ea40e06e004092ee91fcc1aecddd167054672ba5be206142617e318fdec24a3a",
+      "productcatalogservice": "ae057d6f710cb1ab6fec0a64c22318e4ed1a70079ae81f23536830a7a188650c",
+      "recommendationservice": "2e8e32ab935cf87e356e5187795c2c6a004d157a0940bc08550eae7fddd97373",
+      "shippingservice": "37d7283adae064f5b7a53dca73912f6d0516424885bfef58e8a82470eb77633e"
+    },
+    "limits": [
+      "Scores rank services for investigation. They are not root-cause probabilities.",
+      "The comparison boundary is supplied by the caller, not detected by this tool.",
+      "Error counts use keywords. They are not verified failures.",
+      "No request correlation or cross-service causal order is established.",
+      "Static source and runtime versions have not been verified to match.",
+      "A log match is a set of possible code sites, not proof of an executed path.",
+      "Missing logs or a missing static match do not prove that a service is healthy."
+    ]
+  },
+  "result": {
+    "method": "code_change",
+    "status": "ranked_change",
+    "max_score": 0.8116418471179866,
+    "ranking": [
+      {
+        "service": "emailservice",
+        "score": 0.8116418471179866,
+        "tie_size": 1,
+        "why": {
+          "rows_before": 20,
+          "rows_after": 18,
+          "error_rows_before": 0,
+          "error_rows_after": 8,
+          "new_error_rows_after": 8,
+          "matched_rows_after": 10,
+          "ambiguous_rows_after": 0
+        },
+        "evidence_ids": [
+          "log_46c86baed1c2c003",
+          "log_404877841a9a0ee5",
+          "log_5821dcfc96da3fc0"
+        ],
+        "limits": [],
+        "next_check": "Check the cited messages, affected requests, and downstream dependencies."
+      },
+      {
+        "service": "checkoutservice",
+        "score": 0.4233580358467128,
+        "tie_size": 1,
+        "why": {
+          "rows_before": 60,
+          "rows_after": 75,
+          "error_rows_before": 0,
+          "error_rows_after": 23,
+          "new_error_rows_after": 23,
+          "matched_rows_after": 75,
+          "ambiguous_rows_after": 0
+        },
+        "evidence_ids": [
+          "log_88133ac7e485cc88",
+          "log_adb65c32aa61f67f",
+          "log_872e8477aa5db392"
+        ],
+        "limits": [],
+        "next_check": "Check the cited messages, affected requests, and downstream dependencies."
+      },
+      {
+        "service": "paymentservice",
+        "score": 0.26968402683946235,
+        "tie_size": 1,
+        "why": {
+          "rows_before": 40,
+          "rows_after": 50,
+          "error_rows_before": 0,
+          "error_rows_after": 0,
+          "new_error_rows_after": 0,
+          "matched_rows_after": 25,
+          "ambiguous_rows_after": 0
+        },
+        "evidence_ids": [
+          "log_b5299e2f5ac33a84",
+          "log_e8ab10fe563a7a30",
+          "log_034355c5a81a25af"
+        ],
+        "limits": [],
+        "next_check": "Check the cited messages, affected requests, and downstream dependencies."
+      },
+      {
+        "service": "shippingservice",
+        "score": 0.11543642357171488,
+        "tie_size": 1,
+        "why": {
+          "rows_before": 322,
+          "rows_after": 378,
+          "error_rows_before": 0,
+          "error_rows_after": 0,
+          "new_error_rows_after": 0,
+          "matched_rows_after": 189,
+          "ambiguous_rows_after": 0
+        },
+        "evidence_ids": [
+          "log_961db09055fa7538",
+          "log_ac61a61cc8cdf268",
+          "log_40505b02b5d3ef0f"
+        ],
+        "limits": [],
+        "next_check": "Check the cited messages, affected requests, and downstream dependencies."
+      },
+      {
+        "service": "cartservice",
+        "score": 0.07972878193005249,
+        "tie_size": 1,
+        "why": {
+          "rows_before": 578,
+          "rows_after": 642,
+          "error_rows_before": 0,
+          "error_rows_after": 0,
+          "new_error_rows_after": 0,
+          "matched_rows_after": 572,
+          "ambiguous_rows_after": 0
+        },
+        "evidence_ids": [
+          "log_b7c1d3fe80b3c53e",
+          "log_7d3e31850b376c83",
+          "log_f4c7fb679137ebc5"
+        ],
+        "limits": [],
+        "next_check": "Check the cited messages, affected requests, and downstream dependencies."
+      },
+      {
+        "service": "currencyservice",
+        "score": 0.07927679110630434,
+        "tie_size": 1,
+        "why": {
+          "rows_before": 1739,
+          "rows_after": 1941,
+          "error_rows_before": 0,
+          "error_rows_after": 0,
+          "new_error_rows_after": 0,
+          "matched_rows_after": 1941,
+          "ambiguous_rows_after": 0
+        },
+        "evidence_ids": [
+          "log_74293d57b38faaf6",
+          "log_515a5964357d1933"
+        ],
+        "limits": [],
+        "next_check": "Check the cited messages, affected requests, and downstream dependencies."
+      },
+      {
+        "service": "recommendationservice",
+        "score": 0.06993770134545535,
+        "tie_size": 1,
+        "why": {
+          "rows_before": 441,
+          "rows_after": 486,
+          "error_rows_before": 0,
+          "error_rows_after": 0,
+          "new_error_rows_after": 0,
+          "matched_rows_after": 486,
+          "ambiguous_rows_after": 0
+        },
+        "evidence_ids": [
+          "log_e05acf000d5ac8b8",
+          "log_368e62b522b37f58",
+          "log_cd268c2a651cd2ce"
+        ],
+        "limits": [],
+        "next_check": "Check the cited messages, affected requests, and downstream dependencies."
+      },
+      {
+        "service": "frontend",
+        "score": 0.06051618344462773,
+        "tie_size": 1,
+        "why": {
+          "rows_before": 1892,
+          "rows_after": 2056,
+          "error_rows_before": 0,
+          "error_rows_after": 0,
+          "new_error_rows_after": 0,
+          "matched_rows_after": 1399,
+          "ambiguous_rows_after": 87
+        },
+        "evidence_ids": [
+          "log_d50f600c963010fd",
+          "log_88cfdf987fd459ae",
+          "log_9a9c118e9f960619"
+        ],
+        "limits": [],
+        "next_check": "Check the cited messages, affected requests, and downstream dependencies."
+      },
+      {
+        "service": "adservice",
+        "score": 0.044434374249529104,
+        "tie_size": 1,
+        "why": {
+          "rows_before": 361,
+          "rows_after": 384,
+          "error_rows_before": 0,
+          "error_rows_after": 0,
+          "new_error_rows_after": 0,
+          "matched_rows_after": 384,
+          "ambiguous_rows_after": 0
+        },
+        "evidence_ids": [
+          "log_9c520ffd22adf729",
+          "log_023f9570a3efbbad",
+          "log_2a37677dc0b3eaef"
+        ],
+        "limits": [],
+        "next_check": "Check the cited messages, affected requests, and downstream dependencies."
+      },
+      {
+        "service": "productcatalogservice",
+        "score": 0.0,
+        "tie_size": 2,
+        "why": {
+          "rows_before": 0,
+          "rows_after": 0,
+          "error_rows_before": 0,
+          "error_rows_after": 0,
+          "new_error_rows_after": 0,
+          "matched_rows_after": 0,
+          "ambiguous_rows_after": 0
+        },
+        "evidence_ids": [],
+        "limits": [
+          "The message distribution is undefined for an empty window.",
+          "The baseline has fewer than 20 log rows.",
+          "There are no logs for this service in either window."
+        ],
+        "next_check": "Check the cited messages, affected requests, and downstream dependencies."
+      },
+      {
+        "service": "redis",
+        "score": 0.0,
+        "tie_size": 2,
+        "why": {
+          "rows_before": 5,
+          "rows_after": 0,
+          "error_rows_before": 0,
+          "error_rows_after": 0,
+          "new_error_rows_after": 0,
+          "matched_rows_after": 0,
+          "ambiguous_rows_after": 0
+        },
+        "evidence_ids": [
+          "log_217bcfa275f9897c",
+          "log_5bed328bbe294ed8",
+          "log_d8f80084ec158ea2"
+        ],
+        "limits": [
+          "The message distribution is undefined for an empty window.",
+          "The baseline has fewer than 20 log rows.",
+          "No static catalog is available; code buckets use text."
+        ],
+        "next_check": "Check the cited messages, affected requests, and downstream dependencies."
+      }
+    ],
+    "tie_policy": "Tie groups use descending scores and a fixed tolerance of 1e-12 from each group's maximum. Display order uses the exact score, then the service name."
+  },
+  "grouping_comparison": {
+    "text_top3": [
+      "recommendationservice",
+      "emailservice",
+      "checkoutservice"
+    ],
+    "code_top3": [
+      "emailservice",
+      "checkoutservice",
+      "paymentservice"
+    ],
+    "catalog_available": true,
+    "top1_disagrees": true,
+    "interpretation": "These are separate investigation orders. Agreement does not prove a cause; disagreement shows sensitivity to message grouping."
+  }
+}

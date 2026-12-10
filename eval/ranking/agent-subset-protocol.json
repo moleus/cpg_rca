@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "cohort": "RE3-OB",
+  "selection_rule": "One source case per root-cause service, chosen by lowest SHA256(agent-cohort-v1:source_case); two controls with distinct source cases chosen by lowest SHA256(agent-control-v1:source_case). Selection does not use any ranking outcome. This selection metadata is not agent input.",
+  "case_ids": [
+    "case_0013",
+    "case_0025",
+    "case_0030",
+    "case_0036",
+    "case_0045",
+    "case_0046"
+  ],
+  "planned_conditions": [
+    "logs only",
+    "same logs plus static source evidence"
+  ],
+  "runs_per_condition": 1,
+  "limits": [
+    "Six paired windows are a small qualitative pilot, not a population accuracy estimate.",
+    "Four service strata do not cover all ten fault families.",
+    "Every evaluator must start in a fresh context and see only its assigned packet.",
+    "Do not reveal the strata or fault/control counts in the agent prompt."
+  ]
+}

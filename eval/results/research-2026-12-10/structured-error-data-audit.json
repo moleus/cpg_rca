@@ -1,0 +1,40 @@
+{
+  "case_id": "case_0045",
+  "source_case": "re3ob_currencyservice_f1_3",
+  "source_url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_currencyservice_f1_3/logs.parquet",
+  "source_sha256": "d68c95addb748b1fc4d2fd0ee00867350bce88819b0f97a5228593f22a887d18",
+  "source_rows": 62448,
+  "source_columns": [
+    {
+      "name": "timestamp",
+      "arrow_type": "int64"
+    },
+    {
+      "name": "container_name",
+      "arrow_type": "large_string"
+    },
+    {
+      "name": "message",
+      "arrow_type": "large_string"
+    }
+  ],
+  "source_error_examples": [
+    {
+      "timestamp": 1732370155,
+      "container_name": "frontend",
+      "message": "request error"
+    },
+    {
+      "timestamp": 1732370187,
+      "container_name": "frontend",
+      "message": "request error"
+    }
+  ],
+  "target_window_request_error_counts": {
+    "before": 1,
+    "after": 485
+  },
+  "finding": "The published source contains no structured error, route, HTTP status, request ID, or raw JSON field. The selected request-error message text has no embedded details.",
+  "scope": "One source file and the frontend request-error message. This does not claim that every service message lacks useful error details.",
+  "primary_predictions_changed": false
+}

@@ -1,0 +1,12 @@
+{
+  "case_ids": [
+    "case_0045"
+  ],
+  "study_status": "post-hoc targeted regression",
+  "selection_rule": "The one v1 packet with the observed omitted 1-to-485 request-error message. Selected after inspecting the primary pilot.",
+  "planned_conditions": [
+    "logs",
+    "code"
+  ],
+  "primary_pilot_unchanged": true
+}

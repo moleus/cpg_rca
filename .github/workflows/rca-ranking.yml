@@ -12,6 +12,7 @@ on:
       - builder.py
       - rank_incident.py
       - eval/ranking/**
+      - eval/measure_command.py
 
 permissions:
   contents: read
@@ -24,6 +25,14 @@ jobs:
   reproduce:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cohort: re3
+            manifest: eval/ranking/dataset-manifest.json
+          - cohort: re2
+            manifest: eval/ranking/dataset-manifest-re2.json
     env:
       PYTHONHASHSEED: '0'
       MPLBACKEND: Agg
@@ -36,37 +45,99 @@ jobs:
           python-version: '3.12'
       - name: Install fixed dependencies
         run: |
-          python -m pip install -r eval/requirements-test.txt pyarrow==26.0.1
+          python -m pip install -r eval/requirements-test.txt -r eval/ranking/requirements-drain.txt pyarrow==26.0.1
           python -m pip freeze > dependency-versions.txt
       - name: Run regression tests
         run: python -m pytest -q --junitxml=test-results.xml
       - name: Build current static artifacts
         run: python builder.py --dot-parser joern --output-dir run/artifacts > builder.log 2>&1
       - name: Download pinned public data and validate hashes
-        run: python -m eval.ranking.download_rcaeval --manifest eval/ranking/dataset-manifest.json --output run/source
+        run: python -m eval.ranking.download_rcaeval --manifest '${{ matrix.manifest }}' --output run/source
       - name: Prepare separate evaluation and calibration windows
         run: >-
           python -m eval.ranking.prepare_rcaeval
-          --manifest eval/ranking/dataset-manifest.json --data-root run/source
+          --manifest '${{ matrix.manifest }}' --data-root run/source
           --output run/blind --answers run/answers.json --validation run/validation.json
           --calibration-output run/calibration --calibration-validation run/calibration-validation.json
       - name: Run frozen methods in three fresh processes
+        timeout-minutes: 10
         run: |
+          ranking_exit_status=0
           for repeat in 1 2 3; do
-            python -m eval.ranking.run_blind --inputs run/blind --calibration run/calibration --artifacts run/artifacts --output run/predictions-${repeat}.json
+            python -m eval.measure_command --output "run/measure-${repeat}.json" --timeout-sec 240 --max-rss-mib 512 -- python -m eval.ranking.run_blind --inputs run/blind --calibration run/calibration --artifacts run/artifacts --output "run/predictions-${repeat}.json" || ranking_exit_status=1
           done
+          exit "$ranking_exit_status"
       - name: Score saved predictions
+        if: ${{ always() && hashFiles('run/predictions-*.json') != '' && hashFiles('run/answers.json') != '' }}
+        run: |
+          ranking_score_exit_status=0
+          for repeat in 1 2 3; do
+            if [ -f "run/predictions-${repeat}.json" ]; then
+              ranking_score_output="run/scores-${repeat}.json"
+              if [ "$repeat" = 1 ]; then
+                ranking_score_output="run/scores.json"
+              fi
+              python -m eval.ranking.score --predictions "run/predictions-${repeat}.json" --answers run/answers.json --output "$ranking_score_output" || ranking_score_exit_status=1
+            fi
+          done
+          exit "$ranking_score_exit_status"
+      - name: Compare logical predictions across repeats
+        if: ${{ always() && hashFiles('run/predictions-*.json') != '' }}
         run: >-
-          python -m eval.ranking.score --predictions run/predictions-1.json
-          --answers run/answers.json --output run/scores.json
+          python -m eval.ranking.compare_runs
+          --predictions run/predictions-1.json run/predictions-2.json run/predictions-3.json
+          --output run/repeat-comparison.json
+      - name: Run frozen Drain3 control
+        run: >-
+          python -m eval.measure_command --output run/measure-drain.json
+          --timeout-sec 300 --max-rss-mib 512 --
+          python -m eval.ranking.run_drain_baseline
+          --inputs run/blind --calibration run/calibration --output run/drain-predictions.json
+      - name: Score saved Drain3 predictions
+        if: ${{ always() && hashFiles('run/drain-predictions.json') != '' && hashFiles('run/answers.json') != '' }}
+        run: >-
+          python -m eval.ranking.score_drain_baseline --predictions run/drain-predictions.json
+          --answers run/answers.json --output run/drain-scores.json
+      - name: Download pinned RE2 metrics
+        if: ${{ success() && matrix.cohort == 're2' }}
+        run: >-
+          python -m eval.ranking.download_rcaeval
+          --manifest eval/ranking/dataset-manifest-re2-metrics.json --output run/metrics-source
+      - name: Run fixed metric control
+        if: ${{ success() && matrix.cohort == 're2' }}
+        run: >-
+          python -m eval.measure_command --output run/measure-metrics.json
+          --timeout-sec 180 --max-rss-mib 512 --
+          python -m eval.ranking.metric_baseline run
+          --manifest eval/ranking/dataset-manifest-re2-metrics.json
+          --protocol eval/ranking/metrics-protocol.json --data-root run/metrics-source
+          --output run/metrics
+      - name: Score saved metric predictions
+        if: ${{ always() && hashFiles('run/metrics/predictions.json') != '' && hashFiles('run/answers.json') != '' }}
+        run: >-
+          python -m eval.ranking.metric_baseline evaluate --predictions run/metrics/predictions.json
+          --answers run/answers.json --output run/metrics/evaluation.json
+      - name: Replay the fixed metric sensitivity check
+        if: ${{ success() && matrix.cohort == 're2' }}
+        run: |
+          python -m eval.ranking.metric_sensitivity run --primary run/metrics/predictions.json --evidence run/metrics/metric-evidence.jsonl.gz --protocol eval/ranking/metrics-sensitivity-protocol.json --output run/metrics-sensitivity/predictions.json
+          python -m eval.ranking.metric_sensitivity evaluate --primary run/metrics/predictions.json --variant run/metrics-sensitivity/predictions.json --answers run/answers.json --output-dir run/metrics-sensitivity
       - name: Save reproducible evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: rca-ranking-${{ github.run_id }}
+          name: rca-ranking-${{ matrix.cohort }}-${{ github.run_id }}
           path: |
             run/predictions-*.json
-            run/scores.json
+            run/measure-*.json
+            run/measure-*.stdout.log
+            run/measure-*.stderr.log
+            run/scores*.json
+            run/repeat-comparison.json
+            run/drain-predictions.json
+            run/drain-scores.json
+            run/metrics/**
+            run/metrics-sensitivity/**
             run/answers.json
             run/validation.json
             run/calibration-validation.json

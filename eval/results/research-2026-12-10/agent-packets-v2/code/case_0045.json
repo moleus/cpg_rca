@@ -1,0 +1,1634 @@
+{
+  "candidate_services": [
+    "adservice",
+    "cartservice",
+    "checkoutservice",
+    "currencyservice",
+    "emailservice",
+    "frontend",
+    "paymentservice",
+    "productcatalogservice",
+    "recommendationservice",
+    "redis",
+    "shippingservice"
+  ],
+  "case_id": "case_0045",
+  "limits": [
+    "A window can contain no incident. The boundary at 0 is supplied, not detected by this tool.",
+    "Timestamps have one-second precision. No request or trace key is supplied. The packet does not establish a per-request event order.",
+    "Source and runtime versions have not been shown to match. Missing log evidence does not establish that a service is healthy.",
+    "UUIDs, email addresses, and numbers are replaced before messages are grouped. Values and precise event order cannot be recovered from these counts.",
+    "Message selection is fixed and partial. Counts for omitted messages are included in the service totals."
+  ],
+  "schema_version": 1,
+  "selection": {
+    "bucket_rules": {
+      "top_after": {
+        "filter": "count_after > 0",
+        "limit": 2,
+        "score": "count_after"
+      },
+      "top_before": {
+        "filter": "count_before > 0",
+        "limit": 2,
+        "score": "count_before"
+      },
+      "top_error_after": {
+        "filter": "count_after > 0 and error_word_match",
+        "limit": 2,
+        "score": "count_after"
+      },
+      "top_new_any": {
+        "filter": "count_before == 0 and count_after > 0",
+        "limit": 2,
+        "score": "count_after"
+      },
+      "top_new_error": {
+        "filter": "count_before == 0 and count_after > 0 and error_word_match",
+        "limit": 2,
+        "score": "count_after"
+      },
+      "top_positive_growth": {
+        "filter": "count_after - count_before > 0",
+        "limit": 2,
+        "score": "count_after - count_before"
+      }
+    },
+    "buckets": [
+      "top_before",
+      "top_after",
+      "top_new_error",
+      "top_new_any",
+      "top_error_after",
+      "top_positive_growth"
+    ],
+    "error_pattern": "error|exception|failed|failure|fatal|panic|unavailable|timeout|timed out|refused|traceback",
+    "error_pattern_ignore_case": true,
+    "policy": "v2",
+    "tie_rule": "Descending selection score, then text order. The union is shown in text order.",
+    "top_per_bucket": 2
+  },
+  "services": [
+    {
+      "distinct_messages_after": 7,
+      "distinct_messages_before": 7,
+      "error_rows_after": 0,
+      "error_rows_before": 0,
+      "evidence_id": "service_46b4ff1a244a2189",
+      "messages": [
+        {
+          "count_after": 10,
+          "count_before": 78,
+          "error_word_match": false,
+          "evidence_id": "log_4c2587107adabf6d83fb",
+          "selection_buckets": [
+            "top_before",
+            "top_after"
+          ],
+          "text": "received ad request (context_words=[])"
+        },
+        {
+          "count_after": 12,
+          "count_before": 100,
+          "error_word_match": false,
+          "evidence_id": "log_9bd67a9777e16a0093f2",
+          "selection_buckets": [
+            "top_before",
+            "top_after"
+          ],
+          "text": "received ad request (context_words=[kitchen])"
+        }
+      ],
+      "rows_after": 41,
+      "rows_before": 380,
+      "selection_lists": {
+        "top_after": [
+          {
+            "evidence_id": "log_9bd67a9777e16a0093f2",
+            "selection_score": 12
+          },
+          {
+            "evidence_id": "log_4c2587107adabf6d83fb",
+            "selection_score": 10
+          }
+        ],
+        "top_before": [
+          {
+            "evidence_id": "log_9bd67a9777e16a0093f2",
+            "selection_score": 100
+          },
+          {
+            "evidence_id": "log_4c2587107adabf6d83fb",
+            "selection_score": 78
+          }
+        ],
+        "top_error_after": [],
+        "top_new_any": [],
+        "top_new_error": [],
+        "top_positive_growth": []
+      },
+      "service": "adservice"
+    },
+    {
+      "distinct_messages_after": 10,
+      "distinct_messages_before": 11,
+      "error_rows_after": 0,
+      "error_rows_before": 0,
+      "evidence_id": "service_90cc2446c2ed25bd",
+      "messages": [
+        {
+          "count_after": 12,
+          "count_before": 9,
+          "error_word_match": false,
+          "evidence_id": "log_58d70e28ea1f7c94e939",
+          "selection_buckets": [
+            "top_after",
+            "top_positive_growth"
+          ],
+          "text": "AddItemAsync called with userId=<id>, productId=<number>E<number>ZMYYFZ, quantity=<number>"
+        },
+        {
+          "count_after": 12,
+          "count_before": 6,
+          "error_word_match": false,
+          "evidence_id": "log_a5cd82855e9002e7b9d8",
+          "selection_buckets": [
+            "top_positive_growth"
+          ],
+          "text": "AddItemAsync called with userId=<id>, productId=<number>PUK<number>V<number>EV<number>, quantity=<number>"
+        },
+        {
+          "count_after": 0,
+          "count_before": 29,
+          "error_word_match": false,
+          "evidence_id": "log_712866f5978db716d1b0",
+          "selection_buckets": [
+            "top_before"
+          ],
+          "text": "EmptyCartAsync called with userId=<id>"
+        },
+        {
+          "count_after": 531,
+          "count_before": 556,
+          "error_word_match": false,
+          "evidence_id": "log_d88eff5a188d22f77c63",
+          "selection_buckets": [
+            "top_before",
+            "top_after"
+          ],
+          "text": "GetCartAsync called with userId=<id>"
+        }
+      ],
+      "rows_after": 607,
+      "rows_before": 664,
+      "selection_lists": {
+        "top_after": [
+          {
+            "evidence_id": "log_d88eff5a188d22f77c63",
+            "selection_score": 531
+          },
+          {
+            "evidence_id": "log_58d70e28ea1f7c94e939",
+            "selection_score": 12
+          }
+        ],
+        "top_before": [
+          {
+            "evidence_id": "log_d88eff5a188d22f77c63",
+            "selection_score": 556
+          },
+          {
+            "evidence_id": "log_712866f5978db716d1b0",
+            "selection_score": 29
+          }
+        ],
+        "top_error_after": [],
+        "top_new_any": [],
+        "top_new_error": [],
+        "top_positive_growth": [
+          {
+            "evidence_id": "log_a5cd82855e9002e7b9d8",
+            "selection_score": 6
+          },
+          {
+            "evidence_id": "log_58d70e28ea1f7c94e939",
+            "selection_score": 3
+          }
+        ]
+      },
+      "service": "cartservice"
+    },
+    {
+      "distinct_messages_after": 6,
+      "distinct_messages_before": 8,
+      "error_rows_after": 0,
+      "error_rows_before": 0,
+      "evidence_id": "service_a8942a8de524ed22",
+      "messages": [
+        {
+          "count_after": 5,
+          "count_before": 8,
+          "error_word_match": false,
+          "evidence_id": "log_3b0890de85d26f9971cc",
+          "selection_buckets": [
+            "top_after"
+          ],
+          "text": "[PlaceOrder] user_id=\"<id>\" user_currency=\"GBP\""
+        },
+        {
+          "count_after": 7,
+          "count_before": 5,
+          "error_word_match": false,
+          "evidence_id": "log_9b1d3bb2974a64af7653",
+          "selection_buckets": [
+            "top_after",
+            "top_positive_growth"
+          ],
+          "text": "[PlaceOrder] user_id=\"<id>\" user_currency=\"TRY\""
+        },
+        {
+          "count_after": 0,
+          "count_before": 29,
+          "error_word_match": false,
+          "evidence_id": "log_872e8477aa5db392d9ea",
+          "selection_buckets": [
+            "top_before"
+          ],
+          "text": "order confirmation email sent to \"<email>\""
+        },
+        {
+          "count_after": 0,
+          "count_before": 29,
+          "error_word_match": false,
+          "evidence_id": "log_1c253558da0631ac1123",
+          "selection_buckets": [
+            "top_before"
+          ],
+          "text": "payment went through (transaction_id: <id>)"
+        }
+      ],
+      "rows_after": 25,
+      "rows_before": 88,
+      "selection_lists": {
+        "top_after": [
+          {
+            "evidence_id": "log_9b1d3bb2974a64af7653",
+            "selection_score": 7
+          },
+          {
+            "evidence_id": "log_3b0890de85d26f9971cc",
+            "selection_score": 5
+          }
+        ],
+        "top_before": [
+          {
+            "evidence_id": "log_872e8477aa5db392d9ea",
+            "selection_score": 29
+          },
+          {
+            "evidence_id": "log_1c253558da0631ac1123",
+            "selection_score": 29
+          }
+        ],
+        "top_error_after": [],
+        "top_new_any": [],
+        "top_new_error": [],
+        "top_positive_growth": [
+          {
+            "evidence_id": "log_9b1d3bb2974a64af7653",
+            "selection_score": 2
+          }
+        ]
+      },
+      "service": "checkoutservice"
+    },
+    {
+      "distinct_messages_after": 8,
+      "distinct_messages_before": 2,
+      "error_rows_after": 0,
+      "error_rows_before": 0,
+      "evidence_id": "service_2a6c4d7dac23ca19",
+      "messages": [
+        {
+          "count_after": 1,
+          "count_before": 0,
+          "error_word_match": false,
+          "evidence_id": "log_2ea2a152e6ff90d9b7b7",
+          "selection_buckets": [
+            "top_new_any",
+            "top_positive_growth"
+          ],
+          "text": "(Use `node --trace-deprecation ...` to show where the warning was created)"
+        },
+        {
+          "count_after": 1,
+          "count_before": 0,
+          "error_word_match": false,
+          "evidence_id": "log_8f05c2c144ae0b3400fe",
+          "selection_buckets": [
+            "top_new_any",
+            "top_positive_growth"
+          ],
+          "text": "(node:<number>) DeprecationWarning: Calling start() is no longer necessary. It can be safely omitted."
+        },
+        {
+          "count_after": 506,
+          "count_before": 555,
+          "error_word_match": false,
+          "evidence_id": "log_f3174196e68b9ee4a0df",
+          "selection_buckets": [
+            "top_before",
+            "top_after"
+          ],
+          "text": "Getting supported currencies..."
+        },
+        {
+          "count_after": 639,
+          "count_before": 1593,
+          "error_word_match": false,
+          "evidence_id": "log_74293d57b38faaf6656b",
+          "selection_buckets": [
+            "top_before",
+            "top_after"
+          ],
+          "text": "conversion request successful"
+        }
+      ],
+      "rows_after": 1151,
+      "rows_before": 2148,
+      "selection_lists": {
+        "top_after": [
+          {
+            "evidence_id": "log_74293d57b38faaf6656b",
+            "selection_score": 639
+          },
+          {
+            "evidence_id": "log_f3174196e68b9ee4a0df",
+            "selection_score": 506
+          }
+        ],
+        "top_before": [
+          {
+            "evidence_id": "log_74293d57b38faaf6656b",
+            "selection_score": 1593
+          },
+          {
+            "evidence_id": "log_f3174196e68b9ee4a0df",
+            "selection_score": 555
+          }
+        ],
+        "top_error_after": [],
+        "top_new_any": [
+          {
+            "evidence_id": "log_2ea2a152e6ff90d9b7b7",
+            "selection_score": 1
+          },
+          {
+            "evidence_id": "log_8f05c2c144ae0b3400fe",
+            "selection_score": 1
+          }
+        ],
+        "top_new_error": [],
+        "top_positive_growth": [
+          {
+            "evidence_id": "log_2ea2a152e6ff90d9b7b7",
+            "selection_score": 1
+          },
+          {
+            "evidence_id": "log_8f05c2c144ae0b3400fe",
+            "selection_score": 1
+          }
+        ]
+      },
+      "service": "currencyservice"
+    },
+    {
+      "distinct_messages_after": 0,
+      "distinct_messages_before": 1,
+      "error_rows_after": 0,
+      "error_rows_before": 0,
+      "evidence_id": "service_96f4b698ce55779d",
+      "messages": [
+        {
+          "count_after": 0,
+          "count_before": 29,
+          "error_word_match": false,
+          "evidence_id": "log_0ff68a73375512a6203b",
+          "selection_buckets": [
+            "top_before"
+          ],
+          "text": "A request to send order confirmation email to <email> has been received."
+        }
+      ],
+      "rows_after": 0,
+      "rows_before": 29,
+      "selection_lists": {
+        "top_after": [],
+        "top_before": [
+          {
+            "evidence_id": "log_0ff68a73375512a6203b",
+            "selection_score": 29
+          }
+        ],
+        "top_error_after": [],
+        "top_new_any": [],
+        "top_new_error": [],
+        "top_positive_growth": []
+      },
+      "service": "emailservice"
+    },
+    {
+      "distinct_messages_after": 10,
+      "distinct_messages_before": 11,
+      "error_rows_after": 485,
+      "error_rows_before": 1,
+      "evidence_id": "service_1cf387c012cd2d02",
+      "messages": [
+        {
+          "count_after": 83,
+          "count_before": 78,
+          "error_word_match": false,
+          "evidence_id": "log_24cf1ab5f3aa9ba4b3e6",
+          "selection_buckets": [
+            "top_positive_growth"
+          ],
+          "text": "home"
+        },
+        {
+          "count_after": 670,
+          "count_before": 688,
+          "error_word_match": false,
+          "evidence_id": "log_d50f600c963010fd91b9",
+          "selection_buckets": [
+            "top_before",
+            "top_after"
+          ],
+          "text": "request complete"
+        },
+        {
+          "count_after": 485,
+          "count_before": 1,
+          "error_word_match": true,
+          "evidence_id": "log_1beed8d231900855e30a",
+          "selection_buckets": [
+            "top_error_after",
+            "top_positive_growth"
+          ],
+          "text": "request error"
+        },
+        {
+          "count_after": 670,
+          "count_before": 688,
+          "error_word_match": false,
+          "evidence_id": "log_88cfdf987fd459aea739",
+          "selection_buckets": [
+            "top_before",
+            "top_after"
+          ],
+          "text": "request started"
+        }
+      ],
+      "rows_after": 2505,
+      "rows_before": 2172,
+      "selection_lists": {
+        "top_after": [
+          {
+            "evidence_id": "log_d50f600c963010fd91b9",
+            "selection_score": 670
+          },
+          {
+            "evidence_id": "log_88cfdf987fd459aea739",
+            "selection_score": 670
+          }
+        ],
+        "top_before": [
+          {
+            "evidence_id": "log_d50f600c963010fd91b9",
+            "selection_score": 688
+          },
+          {
+            "evidence_id": "log_88cfdf987fd459aea739",
+            "selection_score": 688
+          }
+        ],
+        "top_error_after": [
+          {
+            "evidence_id": "log_1beed8d231900855e30a",
+            "selection_score": 485
+          }
+        ],
+        "top_new_any": [],
+        "top_new_error": [],
+        "top_positive_growth": [
+          {
+            "evidence_id": "log_1beed8d231900855e30a",
+            "selection_score": 484
+          },
+          {
+            "evidence_id": "log_24cf1ab5f3aa9ba4b3e6",
+            "selection_score": 5
+          }
+        ]
+      },
+      "service": "frontend"
+    },
+    {
+      "distinct_messages_after": 0,
+      "distinct_messages_before": 14,
+      "error_rows_after": 0,
+      "error_rows_before": 1,
+      "evidence_id": "service_6f87b9077c22e357",
+      "messages": [
+        {
+          "count_after": 0,
+          "count_before": 8,
+          "error_word_match": false,
+          "evidence_id": "log_ed0daa4ebf1f1aba5713",
+          "selection_buckets": [
+            "top_before"
+          ],
+          "text": "PaymentService#Charge invoked with request {\"amount\":{\"currency_code\":\"GBP\",\"units\":\"<number>\",\"nanos\":<number>},\"credit_card\":{\"credit_card_number\":\"<number>\",\"credit_card_cvv\":<number>,\"credit_card_expiration_year\":<number>,\"credit_card_expiration_month\":<number>}}"
+        },
+        {
+          "count_after": 0,
+          "count_before": 7,
+          "error_word_match": false,
+          "evidence_id": "log_e6dda5698adbf1b069e3",
+          "selection_buckets": [
+            "top_before"
+          ],
+          "text": "Transaction processed: visa ending <number> Amount: GBP<number>.<number>"
+        }
+      ],
+      "rows_after": 0,
+      "rows_before": 61,
+      "selection_lists": {
+        "top_after": [],
+        "top_before": [
+          {
+            "evidence_id": "log_ed0daa4ebf1f1aba5713",
+            "selection_score": 8
+          },
+          {
+            "evidence_id": "log_e6dda5698adbf1b069e3",
+            "selection_score": 7
+          }
+        ],
+        "top_error_after": [],
+        "top_new_any": [],
+        "top_new_error": [],
+        "top_positive_growth": []
+      },
+      "service": "paymentservice"
+    },
+    {
+      "distinct_messages_after": 0,
+      "distinct_messages_before": 0,
+      "error_rows_after": 0,
+      "error_rows_before": 0,
+      "evidence_id": "service_cc3194b34da0b8bd",
+      "messages": [],
+      "rows_after": 0,
+      "rows_before": 0,
+      "selection_lists": {
+        "top_after": [],
+        "top_before": [],
+        "top_error_after": [],
+        "top_new_any": [],
+        "top_new_error": [],
+        "top_positive_growth": []
+      },
+      "service": "productcatalogservice"
+    },
+    {
+      "distinct_messages_after": 171,
+      "distinct_messages_before": 470,
+      "error_rows_after": 0,
+      "error_rows_before": 0,
+      "evidence_id": "service_a0bda13d0e113b5c",
+      "messages": [
+        {
+          "count_after": 0,
+          "count_before": 2,
+          "error_word_match": false,
+          "evidence_id": "log_cffb73291bbdd121f5ad",
+          "selection_buckets": [
+            "top_before"
+          ],
+          "text": "[Recv ListRecommendations] product_ids=['<number>PUK<number>V<number>EV<number>', '<number>SIQT<number>TOJO']"
+        },
+        {
+          "count_after": 2,
+          "count_before": 0,
+          "error_word_match": false,
+          "evidence_id": "log_48eb32a66cd4c76669e5",
+          "selection_buckets": [
+            "top_after",
+            "top_new_any",
+            "top_positive_growth"
+          ],
+          "text": "[Recv ListRecommendations] product_ids=['<number>PUK<number>V<number>EV<number>', '<number>ZYFJ<number>GM<number>N', '<number>E<number>ZMYYFZ', 'LS<number>PSXUNUM']"
+        },
+        {
+          "count_after": 0,
+          "count_before": 2,
+          "error_word_match": false,
+          "evidence_id": "log_6824bafb9c631750a30e",
+          "selection_buckets": [
+            "top_before"
+          ],
+          "text": "[Recv ListRecommendations] product_ids=['<number>PUK<number>V<number>EV<number>', 'LS<number>PSXUNUM', '<number>VCHSJNUP', '<number>E<number>ZMYYFZ', '<number>YMWWN<number>N<number>O']"
+        },
+        {
+          "count_after": 2,
+          "count_before": 0,
+          "error_word_match": false,
+          "evidence_id": "log_6b3118603a4e65ffbe7f",
+          "selection_buckets": [
+            "top_after",
+            "top_new_any",
+            "top_positive_growth"
+          ],
+          "text": "[Recv ListRecommendations] product_ids=['<number>PUK<number>V<number>EV<number>', 'LS<number>PSXUNUM', '<number>ZYFJ<number>GM<number>N']"
+        }
+      ],
+      "rows_after": 178,
+      "rows_before": 477,
+      "selection_lists": {
+        "top_after": [
+          {
+            "evidence_id": "log_48eb32a66cd4c76669e5",
+            "selection_score": 2
+          },
+          {
+            "evidence_id": "log_6b3118603a4e65ffbe7f",
+            "selection_score": 2
+          }
+        ],
+        "top_before": [
+          {
+            "evidence_id": "log_cffb73291bbdd121f5ad",
+            "selection_score": 2
+          },
+          {
+            "evidence_id": "log_6824bafb9c631750a30e",
+            "selection_score": 2
+          }
+        ],
+        "top_error_after": [],
+        "top_new_any": [
+          {
+            "evidence_id": "log_48eb32a66cd4c76669e5",
+            "selection_score": 2
+          },
+          {
+            "evidence_id": "log_6b3118603a4e65ffbe7f",
+            "selection_score": 2
+          }
+        ],
+        "top_new_error": [],
+        "top_positive_growth": [
+          {
+            "evidence_id": "log_48eb32a66cd4c76669e5",
+            "selection_score": 2
+          },
+          {
+            "evidence_id": "log_6b3118603a4e65ffbe7f",
+            "selection_score": 2
+          }
+        ]
+      },
+      "service": "recommendationservice"
+    },
+    {
+      "distinct_messages_after": 0,
+      "distinct_messages_before": 0,
+      "error_rows_after": 0,
+      "error_rows_before": 0,
+      "evidence_id": "service_34fb46c847bb9df9",
+      "messages": [],
+      "rows_after": 0,
+      "rows_before": 0,
+      "selection_lists": {
+        "top_after": [],
+        "top_before": [],
+        "top_error_after": [],
+        "top_new_any": [],
+        "top_new_error": [],
+        "top_positive_growth": []
+      },
+      "service": "redis"
+    },
+    {
+      "distinct_messages_after": 2,
+      "distinct_messages_before": 4,
+      "error_rows_after": 0,
+      "error_rows_before": 0,
+      "evidence_id": "service_cf6d3c921ec4ea12",
+      "messages": [
+        {
+          "count_after": 147,
+          "count_before": 176,
+          "error_word_match": false,
+          "evidence_id": "log_b4df0c2bb96bf60fc93d",
+          "selection_buckets": [
+            "top_before",
+            "top_after"
+          ],
+          "text": "[GetQuote] completed request"
+        },
+        {
+          "count_after": 147,
+          "count_before": 176,
+          "error_word_match": false,
+          "evidence_id": "log_4839bec20984ed3426ca",
+          "selection_buckets": [
+            "top_before",
+            "top_after"
+          ],
+          "text": "[GetQuote] received request"
+        }
+      ],
+      "rows_after": 294,
+      "rows_before": 410,
+      "selection_lists": {
+        "top_after": [
+          {
+            "evidence_id": "log_b4df0c2bb96bf60fc93d",
+            "selection_score": 147
+          },
+          {
+            "evidence_id": "log_4839bec20984ed3426ca",
+            "selection_score": 147
+          }
+        ],
+        "top_before": [
+          {
+            "evidence_id": "log_b4df0c2bb96bf60fc93d",
+            "selection_score": 176
+          },
+          {
+            "evidence_id": "log_4839bec20984ed3426ca",
+            "selection_score": 176
+          }
+        ],
+        "top_error_after": [],
+        "top_new_any": [],
+        "top_new_error": [],
+        "top_positive_growth": []
+      },
+      "service": "shippingservice"
+    }
+  ],
+  "static_candidates": [
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064771115",
+          "evidence_id": "code_dd38481f759342cf0390",
+          "method_name": "getAds",
+          "method_node_id": "107374182402",
+          "neighbors": [
+            {
+              "code": "new ArrayList<>()",
+              "code_chars_total": 17,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "call",
+              "line": "97",
+              "node_id": "30064771114"
+            },
+            {
+              "code": "if (req.getContextKeysCount() > 0)",
+              "code_chars_total": 34,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "condition",
+              "line": "99",
+              "node_id": "47244640258"
+            }
+          ],
+          "raw_template": "received ad request context words <*>",
+          "semantic_unit": {
+            "code": "AdService.logger.info(\\\"received ad request (context_words=\\\" + req.getContextKeysList() + \\\")\\\")",
+            "code_chars_total": 97,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "98",
+            "node_id": "30064771115"
+          }
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_4c2587107adabf6d83fb",
+      "matched_call_ids_total": 1,
+      "service": "adservice"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064771115",
+          "evidence_id": "code_dd38481f759342cf0390",
+          "method_name": "getAds",
+          "method_node_id": "107374182402",
+          "neighbors": [
+            {
+              "code": "new ArrayList<>()",
+              "code_chars_total": 17,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "call",
+              "line": "97",
+              "node_id": "30064771114"
+            },
+            {
+              "code": "if (req.getContextKeysCount() > 0)",
+              "code_chars_total": 34,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "condition",
+              "line": "99",
+              "node_id": "47244640258"
+            }
+          ],
+          "raw_template": "received ad request context words <*>",
+          "semantic_unit": {
+            "code": "AdService.logger.info(\\\"received ad request (context_words=\\\" + req.getContextKeysList() + \\\")\\\")",
+            "code_chars_total": 97,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "98",
+            "node_id": "30064771115"
+          }
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_9bd67a9777e16a0093f2",
+      "matched_call_ids_total": 1,
+      "service": "adservice"
+    },
+    {
+      "candidate_sites": [],
+      "candidate_sites_shown": 0,
+      "candidate_sites_total": 0,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_58d70e28ea1f7c94e939",
+      "matched_call_ids_total": 0,
+      "service": "cartservice"
+    },
+    {
+      "candidate_sites": [],
+      "candidate_sites_shown": 0,
+      "candidate_sites_total": 0,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_a5cd82855e9002e7b9d8",
+      "matched_call_ids_total": 0,
+      "service": "cartservice"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064771259",
+          "context_limit": "No owner-method semantic unit was found in the supplied FLOW files.",
+          "evidence_id": "code_05e285fb5a35c744b918",
+          "method_name": "EmptyCartAsync",
+          "method_node_id": "107374182424",
+          "neighbors": [],
+          "raw_template": "emptycartasync called with userid <*>",
+          "semantic_unit": null
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_712866f5978db716d1b0",
+      "matched_call_ids_total": 1,
+      "service": "cartservice"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064771271",
+          "context_limit": "No owner-method semantic unit was found in the supplied FLOW files.",
+          "evidence_id": "code_c42ff3e772512359e978",
+          "method_name": "GetCartAsync",
+          "method_node_id": "107374182425",
+          "neighbors": [],
+          "raw_template": "getcartasync called with userid <*>",
+          "semantic_unit": null
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_d88eff5a188d22f77c63",
+      "matched_call_ids_total": 1,
+      "service": "cartservice"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064773387",
+          "evidence_id": "code_6033a5c8100fa079ace1",
+          "method_name": "PlaceOrder",
+          "method_node_id": "107374182770",
+          "neighbors": [
+            {
+              "code": "orderID, err := uuid.NewUUID()",
+              "code_chars_total": 30,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "233",
+              "node_id": "30064773391"
+            }
+          ],
+          "raw_template": "placeorder user id <*> user currency <*>",
+          "semantic_unit": {
+            "code": "log.Infof(\\\"[PlaceOrder] user_id=%q user_currency=%q\\\", req.UserId, req.UserCurrency)",
+            "code_chars_total": 85,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "231",
+            "node_id": "30064773387"
+          }
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_3b0890de85d26f9971cc",
+      "matched_call_ids_total": 1,
+      "service": "checkoutservice"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064773387",
+          "evidence_id": "code_6033a5c8100fa079ace1",
+          "method_name": "PlaceOrder",
+          "method_node_id": "107374182770",
+          "neighbors": [
+            {
+              "code": "orderID, err := uuid.NewUUID()",
+              "code_chars_total": 30,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "233",
+              "node_id": "30064773391"
+            }
+          ],
+          "raw_template": "placeorder user id <*> user currency <*>",
+          "semantic_unit": {
+            "code": "log.Infof(\\\"[PlaceOrder] user_id=%q user_currency=%q\\\", req.UserId, req.UserCurrency)",
+            "code_chars_total": 85,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "231",
+            "node_id": "30064773387"
+          }
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_9b1d3bb2974a64af7653",
+      "matched_call_ids_total": 1,
+      "service": "checkoutservice"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064773460",
+          "evidence_id": "code_d78ac86e4468a06952e7",
+          "method_name": "PlaceOrder",
+          "method_node_id": "107374182770",
+          "neighbors": [
+            {
+              "code": "if err != nil",
+              "code_chars_total": 13,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "condition",
+              "line": "273",
+              "node_id": "47244640521"
+            },
+            {
+              "code": "resp := &pb.PlaceOrderResponse{Order: orderResult}",
+              "code_chars_total": 50,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "278",
+              "node_id": "30064773463"
+            }
+          ],
+          "raw_template": "order confirmation email sent to <*>",
+          "semantic_unit": {
+            "code": "log.Infof(\\\"order confirmation email sent to %q\\\", req.Email)",
+            "code_chars_total": 61,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "276",
+            "node_id": "30064773460"
+          }
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_872e8477aa5db392d9ea",
+      "matched_call_ids_total": 1,
+      "service": "checkoutservice"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064773434",
+          "evidence_id": "code_67a57bb565ecbb64092a",
+          "method_name": "PlaceOrder",
+          "method_node_id": "107374182770",
+          "neighbors": [
+            {
+              "code": "if err != nil",
+              "code_chars_total": 13,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "condition",
+              "line": "253",
+              "node_id": "47244640519"
+            },
+            {
+              "code": "shippingTrackingID, err := cs.shipOrder(ctx, req.Address, prep.cartItems)",
+              "code_chars_total": 73,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "258",
+              "node_id": "30064773436"
+            }
+          ],
+          "raw_template": "payment went through transaction id <*>",
+          "semantic_unit": {
+            "code": "log.Infof(\\\"payment went through (transaction_id: %s)\\\", txID)",
+            "code_chars_total": 62,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "256",
+            "node_id": "30064773434"
+          }
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_1c253558da0631ac1123",
+      "matched_call_ids_total": 1,
+      "service": "checkoutservice"
+    },
+    {
+      "candidate_sites": [],
+      "candidate_sites_shown": 0,
+      "candidate_sites_total": 0,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_2ea2a152e6ff90d9b7b7",
+      "matched_call_ids_total": 0,
+      "service": "currencyservice"
+    },
+    {
+      "candidate_sites": [],
+      "candidate_sites_shown": 0,
+      "candidate_sites_total": 0,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_8f05c2c144ae0b3400fe",
+      "matched_call_ids_total": 0,
+      "service": "currencyservice"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064771198",
+          "evidence_id": "code_745be2711852118c59ae",
+          "method_name": "getSupportedCurrencies",
+          "method_node_id": "107374182410",
+          "neighbors": [
+            {
+              "code": "_getCurrencyData((data) => {\n    callback(null, {currency_codes: Object.keys(data)});\n  })",
+              "code_chars_total": 90,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "call",
+              "line": "130",
+              "node_id": "30064771200"
+            }
+          ],
+          "raw_template": "getting supported currencies <*>",
+          "semantic_unit": {
+            "code": "logger.info('Getting supported currencies...')",
+            "code_chars_total": 46,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "129",
+            "node_id": "30064771198"
+          }
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_f3174196e68b9ee4a0df",
+      "matched_call_ids_total": 1,
+      "service": "currencyservice"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064771251",
+          "context_limit": "No owner-method semantic unit was found in the supplied FLOW files.",
+          "evidence_id": "code_6d8b851884d0a9b5aa0d",
+          "method_name": "<lambda>1",
+          "method_node_id": "107374182411",
+          "neighbors": [],
+          "raw_template": "conversion request successful <*>",
+          "semantic_unit": null
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_74293d57b38faaf6656b",
+      "matched_call_ids_total": 1,
+      "service": "currencyservice"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064772358",
+          "evidence_id": "code_ec788449273c567a620d",
+          "method_name": "SendOrderConfirmation",
+          "method_node_id": "107374182574",
+          "neighbors": [
+            {
+              "code": "'A request to send order confirmation email to {} has been received.'.format(request.email)",
+              "code_chars_total": 91,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "call",
+              "line": "110",
+              "node_id": "30064772356"
+            },
+            {
+              "code": "tmp5 = 'A request to send order confirmation email to {} has been received.'",
+              "code_chars_total": 76,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "110",
+              "node_id": "30064772354"
+            }
+          ],
+          "raw_template": "a request to send order confirmation email to <*> has been received <*>",
+          "semantic_unit": {
+            "code": "logger.info('A request to send order confirmation email to {} has been received.'.format(request.email))",
+            "code_chars_total": 104,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "110",
+            "node_id": "30064772358"
+          }
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_0ff68a73375512a6203b",
+      "matched_call_ids_total": 1,
+      "service": "emailservice"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064773309",
+          "evidence_id": "code_a9a02b754fdd7eeea8df",
+          "method_name": "homeHandler",
+          "method_node_id": "107374182765",
+          "neighbors": [
+            {
+              "code": "log := r.Context().Value(ctxKeyLog{}).(logrus.FieldLogger)",
+              "code_chars_total": 58,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "assignment",
+              "line": "60",
+              "node_id": "30064773305"
+            },
+            {
+              "code": "currencies, err := fe.getCurrencies(r.Context())",
+              "code_chars_total": 48,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "62",
+              "node_id": "30064773312"
+            }
+          ],
+          "raw_template": "home <*>",
+          "semantic_unit": {
+            "code": "log.WithField(\\\"currency\\\", currentCurrency(r)).Info(\\\"home\\\")",
+            "code_chars_total": 62,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "61",
+            "node_id": "30064773309"
+          }
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_24cf1ab5f3aa9ba4b3e6",
+      "matched_call_ids_total": 1,
+      "service": "frontend"
+    },
+    {
+      "candidate_sites": [],
+      "candidate_sites_shown": 0,
+      "candidate_sites_total": 0,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_d50f600c963010fd91b9",
+      "matched_call_ids_total": 0,
+      "service": "frontend"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064773894",
+          "evidence_id": "code_4da4f4b4d9e46ff7c2cc",
+          "method_name": "renderHTTPError",
+          "method_node_id": "107374182778",
+          "neighbors": [
+            {
+              "code": "errMsg := fmt.Sprintf(\\\"%+v\\\", err)",
+              "code_chars_total": 35,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "538",
+              "node_id": "30064773896"
+            }
+          ],
+          "raw_template": "request error <*>",
+          "semantic_unit": {
+            "code": "log.WithField(\\\"error\\\", err).Error(\\\"request error\\\")",
+            "code_chars_total": 54,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "537",
+            "node_id": "30064773894"
+          }
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_1beed8d231900855e30a",
+      "matched_call_ids_total": 1,
+      "service": "frontend"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064774247",
+          "context_limit": "No owner-method semantic unit was found in the supplied FLOW files.",
+          "evidence_id": "code_9d9899c2e24b09fc53fb",
+          "method_name": "ServeHTTP",
+          "method_node_id": "107374182800",
+          "neighbors": [],
+          "raw_template": "request started <*>",
+          "semantic_unit": null
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_88cfdf987fd459aea739",
+      "matched_call_ids_total": 1,
+      "service": "frontend"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064771329",
+          "evidence_id": "code_0c5046bc657bcc51cdf2",
+          "method_name": "ChargeServiceHandler",
+          "method_node_id": "107374182412",
+          "neighbors": [
+            {
+              "code": "const response = charge(call.request)",
+              "code_chars_total": 37,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "44",
+              "node_id": "30064771334"
+            }
+          ],
+          "raw_template": "paymentservice charge invoked with request <*>",
+          "semantic_unit": {
+            "code": "logger.info(`PaymentService#Charge invoked with request ${JSON.stringify(call.request)}`)",
+            "code_chars_total": 89,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "43",
+            "node_id": "30064771329"
+          }
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_ed0daa4ebf1f1aba5713",
+      "matched_call_ids_total": 1,
+      "service": "paymentservice"
+    },
+    {
+      "candidate_sites": [],
+      "candidate_sites_shown": 0,
+      "candidate_sites_total": 0,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_e6dda5698adbf1b069e3",
+      "matched_call_ids_total": 0,
+      "service": "paymentservice"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064772343",
+          "evidence_id": "code_2de4e8cf3d5d95f2904a",
+          "method_name": "ListRecommendations",
+          "method_node_id": "107374182566",
+          "neighbors": [
+            {
+              "code": "prod_list = tmp3 = []\ntmp4 = indices.__iter__()\nwhile ... : ...\ntmp3",
+              "code_chars_total": 68,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "assignment",
+              "line": "81",
+              "node_id": "30064772338"
+            },
+            {
+              "code": "tmp5 = \\\"[Recv ListRecommendations] product_ids={}\\\"",
+              "code_chars_total": 52,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "82",
+              "node_id": "30064772339"
+            }
+          ],
+          "raw_template": "recv listrecommendations product ids <*>",
+          "semantic_unit": {
+            "code": "logger.info(\\\"[Recv ListRecommendations] product_ids={}\\\".format(prod_list))",
+            "code_chars_total": 76,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "82",
+            "node_id": "30064772343"
+          }
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_cffb73291bbdd121f5ad",
+      "matched_call_ids_total": 1,
+      "service": "recommendationservice"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064772343",
+          "evidence_id": "code_2de4e8cf3d5d95f2904a",
+          "method_name": "ListRecommendations",
+          "method_node_id": "107374182566",
+          "neighbors": [
+            {
+              "code": "prod_list = tmp3 = []\ntmp4 = indices.__iter__()\nwhile ... : ...\ntmp3",
+              "code_chars_total": 68,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "assignment",
+              "line": "81",
+              "node_id": "30064772338"
+            },
+            {
+              "code": "tmp5 = \\\"[Recv ListRecommendations] product_ids={}\\\"",
+              "code_chars_total": 52,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "82",
+              "node_id": "30064772339"
+            }
+          ],
+          "raw_template": "recv listrecommendations product ids <*>",
+          "semantic_unit": {
+            "code": "logger.info(\\\"[Recv ListRecommendations] product_ids={}\\\".format(prod_list))",
+            "code_chars_total": 76,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "82",
+            "node_id": "30064772343"
+          }
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_48eb32a66cd4c76669e5",
+      "matched_call_ids_total": 1,
+      "service": "recommendationservice"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064772343",
+          "evidence_id": "code_2de4e8cf3d5d95f2904a",
+          "method_name": "ListRecommendations",
+          "method_node_id": "107374182566",
+          "neighbors": [
+            {
+              "code": "prod_list = tmp3 = []\ntmp4 = indices.__iter__()\nwhile ... : ...\ntmp3",
+              "code_chars_total": 68,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "assignment",
+              "line": "81",
+              "node_id": "30064772338"
+            },
+            {
+              "code": "tmp5 = \\\"[Recv ListRecommendations] product_ids={}\\\"",
+              "code_chars_total": 52,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "82",
+              "node_id": "30064772339"
+            }
+          ],
+          "raw_template": "recv listrecommendations product ids <*>",
+          "semantic_unit": {
+            "code": "logger.info(\\\"[Recv ListRecommendations] product_ids={}\\\".format(prod_list))",
+            "code_chars_total": 76,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "82",
+            "node_id": "30064772343"
+          }
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_6824bafb9c631750a30e",
+      "matched_call_ids_total": 1,
+      "service": "recommendationservice"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064772343",
+          "evidence_id": "code_2de4e8cf3d5d95f2904a",
+          "method_name": "ListRecommendations",
+          "method_node_id": "107374182566",
+          "neighbors": [
+            {
+              "code": "prod_list = tmp3 = []\ntmp4 = indices.__iter__()\nwhile ... : ...\ntmp3",
+              "code_chars_total": 68,
+              "code_truncated": false,
+              "direction": "predecessor",
+              "kind": "assignment",
+              "line": "81",
+              "node_id": "30064772338"
+            },
+            {
+              "code": "tmp5 = \\\"[Recv ListRecommendations] product_ids={}\\\"",
+              "code_chars_total": 52,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "82",
+              "node_id": "30064772339"
+            }
+          ],
+          "raw_template": "recv listrecommendations product ids <*>",
+          "semantic_unit": {
+            "code": "logger.info(\\\"[Recv ListRecommendations] product_ids={}\\\".format(prod_list))",
+            "code_chars_total": 76,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "82",
+            "node_id": "30064772343"
+          }
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_6b3118603a4e65ffbe7f",
+      "matched_call_ids_total": 1,
+      "service": "recommendationservice"
+    },
+    {
+      "candidate_sites": [],
+      "candidate_sites_shown": 0,
+      "candidate_sites_total": 0,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_b4df0c2bb96bf60fc93d",
+      "matched_call_ids_total": 0,
+      "service": "shippingservice"
+    },
+    {
+      "candidate_sites": [
+        {
+          "call_node_id": "30064773267",
+          "evidence_id": "code_b295fec8f81ba9fc87ed",
+          "method_name": "GetQuote",
+          "method_node_id": "107374182764",
+          "neighbors": [
+            {
+              "code": "quote := CreateQuoteFromCount(0)",
+              "code_chars_total": 32,
+              "code_truncated": false,
+              "direction": "successor",
+              "kind": "assignment",
+              "line": "124",
+              "node_id": "30064773269"
+            }
+          ],
+          "raw_template": "getquote received request <*>",
+          "semantic_unit": {
+            "code": "log.Info(\\\"[GetQuote] received request\\\")",
+            "code_chars_total": 41,
+            "code_truncated": false,
+            "kind": "call",
+            "line": "120",
+            "node_id": "30064773267"
+          }
+        }
+      ],
+      "candidate_sites_shown": 1,
+      "candidate_sites_total": 1,
+      "candidate_sites_truncated": false,
+      "catalog_available": true,
+      "evidence_id": "log_4839bec20984ed3426ca",
+      "matched_call_ids_total": 1,
+      "service": "shippingservice"
+    }
+  ],
+  "static_limits": [
+    "These are candidate source locations and local static neighbors. They do not prove an observed execution path, a branch decision, or a root cause.",
+    "Candidates are matched against the original messages before value redaction. Matching candidates from all raw variants are combined.",
+    "A missing candidate can reflect source-version differences, extraction gaps, or an unsupported template.",
+    "At most 5 candidate sites and 2 local neighbors per site are shown. Code is capped at 600 characters per unit. Truncation is explicit."
+  ],
+  "task": "Return an evidence-based investigation ranking of at most three candidate services, or abstain. Follow the shared prompt.",
+  "window": {
+    "after_end_exclusive": 120,
+    "before_start_inclusive": -120,
+    "boundary": 0,
+    "timestamp_unit": "relative_seconds"
+  }
+}

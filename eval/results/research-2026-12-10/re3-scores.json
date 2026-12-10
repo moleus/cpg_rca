@@ -1,0 +1,4786 @@
+{
+  "expected_methods": [
+    "error_count",
+    "error_rate_excess",
+    "new_error_rate",
+    "volume_change",
+    "text_jsd",
+    "text_change",
+    "code_jsd",
+    "code_change"
+  ],
+  "aggregate": {
+    "error_count": {
+      "fault_cases": 30,
+      "control_cases": 30,
+      "missing_predictions": 0,
+      "fault_ranked_cases": 30,
+      "control_ranked_cases": 30,
+      "unknown_alarm_predictions": 0,
+      "fault_completed_cases": 30,
+      "control_completed_cases": 30,
+      "fault_unknown_cases": 0,
+      "control_unknown_cases": 0,
+      "fault_completion_rate": 1.0,
+      "control_completion_rate": 1.0,
+      "fault_no_signal": 0,
+      "alarm_recall": 1.0,
+      "control_false_alarms": 0,
+      "control_false_alarm_rate": 0.0,
+      "control_false_alarm_rate_completed": 0.0,
+      "control_false_alarm_rate_bounds": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "alarm_and_correct_at_1": 0.0,
+      "conditional_ac1_ties": 0.0,
+      "ac1": 0.0,
+      "ac3": 0.7,
+      "mrr": 0.41000000000000003,
+      "ac1_ties": 0.0,
+      "ac3_ties": 0.76,
+      "mrr_ties": 0.4105963203463203,
+      "ac1_ties_interval": {
+        "low": 0.0,
+        "high": 0.0,
+        "level": 0.95,
+        "clusters": 10,
+        "bootstrap_samples": 4000
+      },
+      "by_family": {
+        "adservice:f3": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "adservice:f4": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "adservice:f5": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "cartservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f2": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f3": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f4": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f5": {
+          "n": 3,
+          "ac1_ties": 0.0
+        }
+      },
+      "by_service": {
+        "adservice": {
+          "n": 9,
+          "ac1_ties": 0.0
+        },
+        "cartservice": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice": {
+          "n": 15,
+          "ac1_ties": 0.0
+        }
+      },
+      "macro_service_ac1_ties": 0.0
+    },
+    "error_rate_excess": {
+      "fault_cases": 30,
+      "control_cases": 30,
+      "missing_predictions": 0,
+      "fault_ranked_cases": 30,
+      "control_ranked_cases": 30,
+      "unknown_alarm_predictions": 0,
+      "fault_completed_cases": 30,
+      "control_completed_cases": 30,
+      "fault_unknown_cases": 0,
+      "control_unknown_cases": 0,
+      "fault_completion_rate": 1.0,
+      "control_completion_rate": 1.0,
+      "fault_no_signal": 0,
+      "alarm_recall": 1.0,
+      "control_false_alarms": 0,
+      "control_false_alarm_rate": 0.0,
+      "control_false_alarm_rate_completed": 0.0,
+      "control_false_alarm_rate_bounds": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "alarm_and_correct_at_1": 0.4,
+      "conditional_ac1_ties": 0.4,
+      "ac1": 0.4,
+      "ac3": 0.8333333333333334,
+      "mrr": 0.641468253968254,
+      "ac1_ties": 0.4,
+      "ac3_ties": 0.8333333333333334,
+      "mrr_ties": 0.639702438214343,
+      "ac1_ties_interval": {
+        "low": 0.1,
+        "high": 0.7,
+        "level": 0.95,
+        "clusters": 10,
+        "bootstrap_samples": 4000
+      },
+      "by_family": {
+        "adservice:f3": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "adservice:f4": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "adservice:f5": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "cartservice:f1": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "currencyservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f2": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f3": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f4": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f5": {
+          "n": 3,
+          "ac1_ties": 1.0
+        }
+      },
+      "by_service": {
+        "adservice": {
+          "n": 9,
+          "ac1_ties": 0.6666666666666666
+        },
+        "cartservice": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "currencyservice": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice": {
+          "n": 15,
+          "ac1_ties": 0.2
+        }
+      },
+      "macro_service_ac1_ties": 0.4666666666666667
+    },
+    "new_error_rate": {
+      "fault_cases": 30,
+      "control_cases": 30,
+      "missing_predictions": 0,
+      "fault_ranked_cases": 30,
+      "control_ranked_cases": 30,
+      "unknown_alarm_predictions": 0,
+      "fault_completed_cases": 30,
+      "control_completed_cases": 30,
+      "fault_unknown_cases": 0,
+      "control_unknown_cases": 0,
+      "fault_completion_rate": 1.0,
+      "control_completion_rate": 1.0,
+      "fault_no_signal": 1,
+      "alarm_recall": 0.9666666666666667,
+      "control_false_alarms": 0,
+      "control_false_alarm_rate": 0.0,
+      "control_false_alarm_rate_completed": 0.0,
+      "control_false_alarm_rate_bounds": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "alarm_and_correct_at_1": 0.4,
+      "conditional_ac1_ties": 0.41379310344827586,
+      "ac1": 0.4,
+      "ac3": 0.6333333333333333,
+      "mrr": 0.5897619047619047,
+      "ac1_ties": 0.403030303030303,
+      "ac3_ties": 0.7024242424242424,
+      "mrr_ties": 0.5913580638637457,
+      "ac1_ties_interval": {
+        "low": 0.10303030303030303,
+        "high": 0.703030303030303,
+        "level": 0.95,
+        "clusters": 10,
+        "bootstrap_samples": 4000
+      },
+      "by_family": {
+        "adservice:f3": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "adservice:f4": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "adservice:f5": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "cartservice:f1": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "currencyservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.030303030303030304
+        },
+        "emailservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f2": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f3": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f4": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f5": {
+          "n": 3,
+          "ac1_ties": 1.0
+        }
+      },
+      "by_service": {
+        "adservice": {
+          "n": 9,
+          "ac1_ties": 0.6666666666666666
+        },
+        "cartservice": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "currencyservice": {
+          "n": 3,
+          "ac1_ties": 0.030303030303030304
+        },
+        "emailservice": {
+          "n": 15,
+          "ac1_ties": 0.2
+        }
+      },
+      "macro_service_ac1_ties": 0.47424242424242424
+    },
+    "volume_change": {
+      "fault_cases": 30,
+      "control_cases": 30,
+      "missing_predictions": 0,
+      "fault_ranked_cases": 30,
+      "control_ranked_cases": 30,
+      "unknown_alarm_predictions": 0,
+      "fault_completed_cases": 30,
+      "control_completed_cases": 30,
+      "fault_unknown_cases": 0,
+      "control_unknown_cases": 0,
+      "fault_completion_rate": 1.0,
+      "control_completion_rate": 1.0,
+      "fault_no_signal": 0,
+      "alarm_recall": 0.5,
+      "control_false_alarms": 0,
+      "control_false_alarm_rate": 0.0,
+      "control_false_alarm_rate_completed": 0.0,
+      "control_false_alarm_rate_bounds": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "alarm_and_correct_at_1": 0.4,
+      "conditional_ac1_ties": 0.8,
+      "ac1": 0.6,
+      "ac3": 0.7,
+      "mrr": 0.6828703703703703,
+      "ac1_ties": 0.6,
+      "ac3_ties": 0.7,
+      "mrr_ties": 0.6825224466891133,
+      "ac1_ties_interval": {
+        "low": 0.3333333333333333,
+        "high": 0.8666666666666667,
+        "level": 0.95,
+        "clusters": 10,
+        "bootstrap_samples": 4000
+      },
+      "by_family": {
+        "adservice:f3": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "adservice:f4": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "adservice:f5": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "cartservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f1": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "emailservice:f2": {
+          "n": 3,
+          "ac1_ties": 0.3333333333333333
+        },
+        "emailservice:f3": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "emailservice:f4": {
+          "n": 3,
+          "ac1_ties": 0.3333333333333333
+        },
+        "emailservice:f5": {
+          "n": 3,
+          "ac1_ties": 0.3333333333333333
+        }
+      },
+      "by_service": {
+        "adservice": {
+          "n": 9,
+          "ac1_ties": 1.0
+        },
+        "cartservice": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice": {
+          "n": 15,
+          "ac1_ties": 0.6
+        }
+      },
+      "macro_service_ac1_ties": 0.4
+    },
+    "text_jsd": {
+      "fault_cases": 30,
+      "control_cases": 30,
+      "missing_predictions": 0,
+      "fault_ranked_cases": 30,
+      "control_ranked_cases": 30,
+      "unknown_alarm_predictions": 0,
+      "fault_completed_cases": 30,
+      "control_completed_cases": 30,
+      "fault_unknown_cases": 0,
+      "control_unknown_cases": 0,
+      "fault_completion_rate": 1.0,
+      "control_completion_rate": 1.0,
+      "fault_no_signal": 0,
+      "alarm_recall": 0.16666666666666666,
+      "control_false_alarms": 1,
+      "control_false_alarm_rate": 0.03333333333333333,
+      "control_false_alarm_rate_completed": 0.03333333333333333,
+      "control_false_alarm_rate_bounds": {
+        "low": 0.03333333333333333,
+        "high": 0.03333333333333333
+      },
+      "alarm_and_correct_at_1": 0.06666666666666667,
+      "conditional_ac1_ties": 0.4,
+      "ac1": 0.06666666666666667,
+      "ac3": 0.7,
+      "mrr": 0.4380952380952381,
+      "ac1_ties": 0.06666666666666667,
+      "ac3_ties": 0.7,
+      "mrr_ties": 0.4380952380952381,
+      "ac1_ties_interval": {
+        "low": 0.0,
+        "high": 0.2,
+        "level": 0.95,
+        "clusters": 10,
+        "bootstrap_samples": 4000
+      },
+      "by_family": {
+        "adservice:f3": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "adservice:f4": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "adservice:f5": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "cartservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f2": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f3": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f4": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f5": {
+          "n": 3,
+          "ac1_ties": 0.6666666666666666
+        }
+      },
+      "by_service": {
+        "adservice": {
+          "n": 9,
+          "ac1_ties": 0.0
+        },
+        "cartservice": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice": {
+          "n": 15,
+          "ac1_ties": 0.13333333333333333
+        }
+      },
+      "macro_service_ac1_ties": 0.03333333333333333
+    },
+    "text_change": {
+      "fault_cases": 30,
+      "control_cases": 30,
+      "missing_predictions": 0,
+      "fault_ranked_cases": 30,
+      "control_ranked_cases": 30,
+      "unknown_alarm_predictions": 0,
+      "fault_completed_cases": 30,
+      "control_completed_cases": 30,
+      "fault_unknown_cases": 0,
+      "control_unknown_cases": 0,
+      "fault_completion_rate": 1.0,
+      "control_completion_rate": 1.0,
+      "fault_no_signal": 0,
+      "alarm_recall": 0.7,
+      "control_false_alarms": 0,
+      "control_false_alarm_rate": 0.0,
+      "control_false_alarm_rate_completed": 0.0,
+      "control_false_alarm_rate_bounds": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "alarm_and_correct_at_1": 0.5,
+      "conditional_ac1_ties": 0.7142857142857143,
+      "ac1": 0.5,
+      "ac3": 0.7,
+      "mrr": 0.6566666666666666,
+      "ac1_ties": 0.5,
+      "ac3_ties": 0.7,
+      "mrr_ties": 0.6566666666666666,
+      "ac1_ties_interval": {
+        "low": 0.23333333333333334,
+        "high": 0.7666666666666667,
+        "level": 0.95,
+        "clusters": 10,
+        "bootstrap_samples": 4000
+      },
+      "by_family": {
+        "adservice:f3": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "adservice:f4": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "adservice:f5": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "cartservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.3333333333333333
+        },
+        "emailservice:f2": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f3": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "emailservice:f4": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f5": {
+          "n": 3,
+          "ac1_ties": 0.6666666666666666
+        }
+      },
+      "by_service": {
+        "adservice": {
+          "n": 9,
+          "ac1_ties": 1.0
+        },
+        "cartservice": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice": {
+          "n": 15,
+          "ac1_ties": 0.4
+        }
+      },
+      "macro_service_ac1_ties": 0.35
+    },
+    "code_jsd": {
+      "fault_cases": 30,
+      "control_cases": 30,
+      "missing_predictions": 0,
+      "fault_ranked_cases": 30,
+      "control_ranked_cases": 30,
+      "unknown_alarm_predictions": 0,
+      "fault_completed_cases": 30,
+      "control_completed_cases": 30,
+      "fault_unknown_cases": 0,
+      "control_unknown_cases": 0,
+      "fault_completion_rate": 1.0,
+      "control_completion_rate": 1.0,
+      "fault_no_signal": 0,
+      "alarm_recall": 0.8,
+      "control_false_alarms": 0,
+      "control_false_alarm_rate": 0.0,
+      "control_false_alarm_rate_completed": 0.0,
+      "control_false_alarm_rate_bounds": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "alarm_and_correct_at_1": 0.6,
+      "conditional_ac1_ties": 0.75,
+      "ac1": 0.7,
+      "ac3": 0.9,
+      "mrr": 0.8122222222222222,
+      "ac1_ties": 0.7,
+      "ac3_ties": 0.9,
+      "mrr_ties": 0.8122222222222222,
+      "ac1_ties_interval": {
+        "low": 0.43333333333333335,
+        "high": 0.9333333333333333,
+        "level": 0.95,
+        "clusters": 10,
+        "bootstrap_samples": 4000
+      },
+      "by_family": {
+        "adservice:f3": {
+          "n": 3,
+          "ac1_ties": 0.6666666666666666
+        },
+        "adservice:f4": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "adservice:f5": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "cartservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.3333333333333333
+        },
+        "currencyservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f1": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "emailservice:f2": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "emailservice:f3": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "emailservice:f4": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f5": {
+          "n": 3,
+          "ac1_ties": 1.0
+        }
+      },
+      "by_service": {
+        "adservice": {
+          "n": 9,
+          "ac1_ties": 0.8888888888888888
+        },
+        "cartservice": {
+          "n": 3,
+          "ac1_ties": 0.3333333333333333
+        },
+        "currencyservice": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice": {
+          "n": 15,
+          "ac1_ties": 0.8
+        }
+      },
+      "macro_service_ac1_ties": 0.5055555555555555
+    },
+    "code_change": {
+      "fault_cases": 30,
+      "control_cases": 30,
+      "missing_predictions": 0,
+      "fault_ranked_cases": 30,
+      "control_ranked_cases": 30,
+      "unknown_alarm_predictions": 0,
+      "fault_completed_cases": 30,
+      "control_completed_cases": 30,
+      "fault_unknown_cases": 0,
+      "control_unknown_cases": 0,
+      "fault_completion_rate": 1.0,
+      "control_completion_rate": 1.0,
+      "fault_no_signal": 0,
+      "alarm_recall": 0.7666666666666667,
+      "control_false_alarms": 0,
+      "control_false_alarm_rate": 0.0,
+      "control_false_alarm_rate_completed": 0.0,
+      "control_false_alarm_rate_bounds": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "alarm_and_correct_at_1": 0.6666666666666666,
+      "conditional_ac1_ties": 0.8695652173913043,
+      "ac1": 0.7,
+      "ac3": 0.8,
+      "mrr": 0.7722222222222223,
+      "ac1_ties": 0.7,
+      "ac3_ties": 0.8,
+      "mrr_ties": 0.7722222222222223,
+      "ac1_ties_interval": {
+        "low": 0.4,
+        "high": 0.9,
+        "level": 0.95,
+        "clusters": 10,
+        "bootstrap_samples": 4000
+      },
+      "by_family": {
+        "adservice:f3": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "adservice:f4": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "adservice:f5": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "cartservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice:f1": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f1": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "emailservice:f2": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "emailservice:f3": {
+          "n": 3,
+          "ac1_ties": 1.0
+        },
+        "emailservice:f4": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice:f5": {
+          "n": 3,
+          "ac1_ties": 1.0
+        }
+      },
+      "by_service": {
+        "adservice": {
+          "n": 9,
+          "ac1_ties": 1.0
+        },
+        "cartservice": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "currencyservice": {
+          "n": 3,
+          "ac1_ties": 0.0
+        },
+        "emailservice": {
+          "n": 15,
+          "ac1_ties": 0.8
+        }
+      },
+      "macro_service_ac1_ties": 0.45
+    }
+  },
+  "paired_primary_contrast": {
+    "contrast": "code_change minus text_change",
+    "ac1_ties_difference": 0.2,
+    "interval": {
+      "low": 0.03333333333333333,
+      "high": 0.43333333333333335,
+      "level": 0.95,
+      "clusters": 10,
+      "bootstrap_samples": 4000
+    },
+    "improved_cases": 6,
+    "worse_cases": 0
+  },
+  "per_case": {
+    "case_0001": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0002": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0003": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0004": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.125
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.14285714285714285
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.2
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      }
+    },
+    "case_0005": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0006": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0007": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0008": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.14285714285714285
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.2
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      }
+    },
+    "case_0009": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0010": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      }
+    },
+    "case_0011": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0012": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0013": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0014": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0015": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0016": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0017": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0018": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0019": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0020": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0021": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0022": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0023": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0024": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0025": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0026": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0027": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0028": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0029": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0030": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.125
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.125
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.125
+      }
+    },
+    "case_0031": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0032": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0033": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0034": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0035": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0036": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0037": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.12275733525733526
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.1111111111111111,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.10067340067340068
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      }
+    },
+    "case_0038": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0039": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0040": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0041": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.1337920016491445
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      }
+    },
+    "case_0042": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0043": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0044": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.3333333333333333,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.3333333333333333
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0045": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.09090909090909091,
+        "ac3_ties": 0.2727272727272727,
+        "mrr_ties": 0.27453430407975865
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      }
+    },
+    "case_0046": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.2,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.2,
+        "mrr_ties": 0.2019877344877345
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0047": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0048": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0049": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0050": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.125
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.16666666666666666,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.16666666666666666
+      }
+    },
+    "case_0051": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0052": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0053": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    },
+    "case_0054": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.125
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      },
+      "text_change": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.125
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.125,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.125
+      }
+    },
+    "case_0055": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0056": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0057": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0058": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0059": {
+      "error_count": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": false,
+        "no_signal": true
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false
+      }
+    },
+    "case_0060": {
+      "error_count": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "error_rate_excess": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "new_error_rate": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.14285714285714285,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.14831800144300145
+      },
+      "volume_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 0.0,
+        "mrr": 0.25,
+        "ac1_ties": 0.0,
+        "ac3_ties": 0.0,
+        "mrr_ties": 0.25
+      },
+      "text_jsd": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "text_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 0.0,
+        "ac3": 1.0,
+        "mrr": 0.5,
+        "ac1_ties": 0.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 0.5
+      },
+      "code_jsd": {
+        "available": true,
+        "alarm": true,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      },
+      "code_change": {
+        "available": true,
+        "alarm": false,
+        "no_signal": false,
+        "ac1": 1.0,
+        "ac3": 1.0,
+        "mrr": 1.0,
+        "ac1_ties": 1.0,
+        "ac3_ties": 1.0,
+        "mrr_ties": 1.0
+      }
+    }
+  },
+  "provenance": {
+    "predictions_sha256": "189d992b291dae38e34c531fdbe4f679f4d5aad2f9fb05a3708396f2feaee297",
+    "answers_sha256": "81527d2e43f0fe0934f996683e8656ac047170975d8a98b2390018ef10aab107",
+    "scorer_sha256": "da05146d282d272ab0ccd0d9b6478a1aef31d7199cace779d304d389f89ca6a1"
+  }
+}

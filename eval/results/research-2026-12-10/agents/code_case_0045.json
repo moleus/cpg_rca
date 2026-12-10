@@ -1,0 +1,63 @@
+{
+  "case_id": "case_0045",
+  "incident_detected": true,
+  "summary": "The evidence supports an incident, but does not identify its cause. Frontend rows with error words rise from 1 to 485 (service_1cf387c012cd2d02), while request starts remain similar at 688 before and 670 after (log_88cfdf987fd459aea739). Checkout payment and email success messages each fall from 29 to zero (log_1c253558da0631ac1123, log_872e8477aa5db392d9ea).",
+  "ranking": [
+    {
+      "service": "frontend",
+      "evidence_ids": [
+        "service_1cf387c012cd2d02",
+        "log_88cfdf987fd459aea739",
+        "log_d50f600c963010fd91b9"
+      ],
+      "reason": "This service has the strongest direct change: rows with error words rise from 1 to 485 (service_1cf387c012cd2d02). Request-start counts change only from 688 to 670 (log_88cfdf987fd459aea739). Request-complete counts also change from 688 to 670, but completion does not establish success (log_d50f600c963010fd91b9). Check this service first to identify the failed operations and their dependencies.",
+      "gaps": [
+        "The selected messages do not show the error text, response status, affected routes, or dependency names.",
+        "The packet does not distinguish an internal frontend fault from errors returned by another service. It does not show request latency or linked traces."
+      ],
+      "next_checks": [
+        "Read the omitted frontend error messages and group them by route, response status, and dependency.",
+        "Trace a failed request through its outbound calls. Check whether the error starts inside frontend or follows a failed dependency call."
+      ]
+    },
+    {
+      "service": "checkoutservice",
+      "evidence_ids": [
+        "log_3b0890de85d26f9971cc",
+        "log_9b1d3bb2974a64af7653",
+        "log_1c253558da0631ac1123",
+        "log_872e8477aa5db392d9ea",
+        "code_6033a5c8100fa079ace1",
+        "code_67a57bb565ecbb64092a",
+        "code_d78ac86e4468a06952e7"
+      ],
+      "reason": "Order-entry messages continue: GBP requests number 5 after versus 8 before, and TRY requests number 7 versus 5 (log_3b0890de85d26f9971cc, log_9b1d3bb2974a64af7653). Payment and confirmation success messages each fall from 29 to zero (log_1c253558da0631ac1123, log_872e8477aa5db392d9ea). Static candidates place all these messages in PlaceOrder (code_6033a5c8100fa079ace1, code_67a57bb565ecbb64092a, code_d78ac86e4468a06952e7). This makes order processing a useful second investigation point; it does not prove which request path ran.",
+      "gaps": [
+        "The packet does not show the returned PlaceOrder status, the first failed operation, or whether calls remained pending beyond the window.",
+        "Counts cannot link order-entry messages to payment or confirmation messages. The supplied source version is not confirmed to match the running service."
+      ],
+      "next_checks": [
+        "Capture PlaceOrder status and latency for orders in the after window. Trace each processing stage to find the first failure or delay.",
+        "Check outbound call attempts and their results before payment completion. Distinguish an internal checkout error from a dependency failure."
+      ]
+    },
+    {
+      "service": "currencyservice",
+      "evidence_ids": [
+        "log_74293d57b38faaf6656b",
+        "log_f3174196e68b9ee4a0df",
+        "log_8f05c2c144ae0b3400fe",
+        "log_2ea2a152e6ff90d9b7b7"
+      ],
+      "reason": "Successful conversion messages fall from 1593 to 639 (log_74293d57b38faaf6656b), while supported-currency messages change from 555 to 506 (log_f3174196e68b9ee4a0df). Two deprecation-related messages each appear once after the boundary (log_8f05c2c144ae0b3400fe, log_2ea2a152e6ff90d9b7b7). Check conversion handling and process changes as a weaker alternative. The warning itself does not establish a fault, and successful conversions continue.",
+      "gaps": [
+        "The packet does not show failed conversion calls, total conversion attempts, or a confirmed restart.",
+        "Fewer successful conversion messages can result from fewer calls after failures elsewhere. No trace links this service to the frontend errors or incomplete checkout processing."
+      ],
+      "next_checks": [
+        "Compare conversion RPC attempts, failures, and latency across the two windows. Check process start times and restart counters.",
+        "For failed frontend and checkout requests, inspect any currency RPC results to determine whether conversion errors contributed."
+      ]
+    }
+  ]
+}

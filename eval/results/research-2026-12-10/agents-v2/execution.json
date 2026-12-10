@@ -1,0 +1,43 @@
+{
+  "study_status": "Post-hoc targeted input regression. Not a new general accuracy estimate.",
+  "case_ids": [
+    "case_0045"
+  ],
+  "planned_conditions": [
+    "logs",
+    "code"
+  ],
+  "trials": {
+    "logs": {
+      "status": "completed",
+      "response": "logs_case_0045.json",
+      "fresh_context": true
+    },
+    "code": {
+      "status": "completed",
+      "response": "code_case_0045.json",
+      "fresh_context": true,
+      "launch_attempts": [
+        {
+          "status": "rejected_before_agent_started",
+          "reason": "Temporary active agent thread limit."
+        },
+        {
+          "status": "started_after_capacity_became_available"
+        }
+      ]
+    }
+  },
+  "protocol": "eval/ranking/agent_protocol_v2.md",
+  "prompt_sha256": "befe3de568cb5b024778f452d762e3083bc967721148e94aa7516ac41799cbfb",
+  "model": "Inherited parent model: GPT-6 Astra Pro; immutable model revision is not exposed",
+  "reasoning_settings": "Inherited without override",
+  "word_limit": 1200,
+  "primary_results_changed": false,
+  "paired_comparison_available": true,
+  "limits": [
+    "The case was selected after examining the v1 pilot.",
+    "One response per condition cannot estimate a distribution of agent outcomes.",
+    "No previously informed agent replaced a fresh context."
+  ]
+}

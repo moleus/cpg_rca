@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/workspace/scratch/8b6a281c6c00/drain-venv/bin/python",
+    "-m",
+    "eval.ranking.run_drain_baseline",
+    "--inputs",
+    "/workspace/scratch/8b6a281c6c00/data/rcaeval/blind",
+    "--calibration",
+    "/workspace/scratch/8b6a281c6c00/data/rcaeval/calibration",
+    "--output",
+    "eval/results/research-2026-12-10/drain/re3-predictions.json"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 12.998215583000047,
+  "user_cpu_seconds": 12.717711,
+  "system_cpu_seconds": 0.26711999999999997,
+  "peak_rss_bytes": 59002880,
+  "scope": "Fresh child process including imports, all windows, and JSON output serialization. Linux ru_maxrss KiB multiplied by1024."
+}

@@ -1,0 +1,46 @@
+{
+  "case_id": "case_0046",
+  "incident_detected": true,
+  "summary": "The evidence supports an order confirmation incident. Checkout records 18 new RPC failures with Unimplemented and Method not found (log_5766e07c21bcb8f28120). Confirmation success messages fall from 25 to 2 (log_872e8477aa5db392d9ea). Payment success messages continue, with 20 after the boundary (log_1c253558da0631ac1123). The packet does not establish that order placement failed.",
+  "ranking": [
+    {
+      "service": "emailservice",
+      "evidence_ids": [
+        "log_5766e07c21bcb8f28120",
+        "log_0ff68a73375512a6203b",
+        "log_11b18bb0c5b06c2ebd1b",
+        "log_4958f07773d5f6e61d0b",
+        "code_ec788449273c567a620d",
+        "code_f77904d4049232e308c1"
+      ],
+      "reason": "Check the email RPC server first. Checkout reports that the confirmation method was not found (log_5766e07c21bcb8f28120). Email request messages fall from 25 to 2 (log_0ff68a73375512a6203b). New profiler and listening messages also appear (log_11b18bb0c5b06c2ebd1b, log_4958f07773d5f6e61d0b). Static context places the receipt message in SendOrderConfirmation and the listening message in start (code_ec788449273c567a620d, code_f77904d4049232e308c1). These observations support checking a server restart or a change in registered RPC methods. They do not prove either cause.",
+      "gaps": [
+        "The packet does not identify which endpoint returned Unimplemented or show the methods registered by that running server.",
+        "No request key links the startup messages, missing receipt messages, and failed calls. The source and runtime versions may differ."
+      ],
+      "next_checks": [
+        "For a failed confirmation call, record the destination instance and full RPC method name. Compare that method with the methods registered by the destination server.",
+        "Check the email instances for restarts and version changes during the window. Send a valid confirmation request to each instance and record its status and handler receipt log."
+      ]
+    },
+    {
+      "service": "checkoutservice",
+      "evidence_ids": [
+        "log_5766e07c21bcb8f28120",
+        "log_872e8477aa5db392d9ea",
+        "log_1c253558da0631ac1123",
+        "code_b1353c4a87db4b92b11f",
+        "code_d78ac86e4468a06952e7"
+      ],
+      "reason": "Check the caller next for an incorrect email destination or an incompatible RPC method. The failed confirmation messages rise from 0 to 18 while success messages fall from 25 to 2 (log_5766e07c21bcb8f28120, log_872e8477aa5db392d9ea). Static candidates place both messages near an error check and a PlaceOrderResponse assignment (code_b1353c4a87db4b92b11f, code_d78ac86e4468a06952e7). This is consistent with a handled confirmation failure. It does not show that checkout caused the server response. Twenty payment success messages remain after the boundary (log_1c253558da0631ac1123).",
+      "gaps": [
+        "The packet does not show the actual email destination, client RPC contract, or a checkout configuration change.",
+        "Static neighbors do not establish the executed path. Aggregate counts do not link payment, email, and order responses for one request."
+      ],
+      "next_checks": [
+        "Capture the email destination and full RPC method used by a failing checkout instance. Compare them with the server contract and with a successful instance.",
+        "Trace one failed confirmation call through checkout. Record its payment result, email RPC status, and final order response to establish the user impact."
+      ]
+    }
+  ]
+}

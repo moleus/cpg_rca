@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "status": "post-hoc exploratory; requested after seeing earlier RE2 log-ranking results",
+  "purpose": "Check whether raw numeric telemetry contains a service-localization signal. No fusion with logs or graphs.",
+  "source_revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+  "candidate_services": [
+    "adservice",
+    "cartservice",
+    "checkoutservice",
+    "currencyservice",
+    "emailservice",
+    "frontend",
+    "paymentservice",
+    "productcatalogservice",
+    "recommendationservice",
+    "redis",
+    "shippingservice"
+  ],
+  "window_half_seconds": 120,
+  "evaluation_boundary_offsets": [
+    0,
+    -360
+  ],
+  "calibration_boundary_offset": -600,
+  "boundaries": "start inclusive, end exclusive; timestamp relative to each boundary",
+  "metric_score": "abs(median(post) - median(pre)) / max(std(pre, ddof=1), 1e-6 * max(1, abs(median(pre))))",
+  "service_score": "maximum score among its eligible metrics",
+  "time_column": "time",
+  "service_mapping": "Metric name must start with an exact candidate service followed by underscore. frontend-external_* is excluded, not mapped into frontend.",
+  "eligible_metrics": "All numeric metric columns matching a candidate service, including both latency-50 and latency-90. At least two finite values are required in each half.",
+  "missing_data": "Discard non-finite cells within each half. No filling, interpolation, resampling, or inferred missing metric. Record counts and exclusion reasons.",
+  "unsupported_services": "score null, excluded from ranks; retain a record of absence",
+  "ties": "Sort descending service score, then service name. Within a service, choose a winning metric by descending score, then metric name.",
+  "controls": "Pre-injection windows contain no new injected fault at their supplied boundary. They are not certified free of unrelated anomalies.",
+  "alarm_rule": "Strictly exceed the maximum service score observed across all 90 separate calibration windows. No threshold tuning on evaluation labels.",
+  "evaluation": "After saving and hashing predictions, load answers separately. Report unconditional Top1/Top3/MRR on all90 fault windows, alert counts on90 fault and90 control windows, and per-service and per-fault-family results.",
+  "outputs": "Preserve each metric name, signed median change, both medians, pre standard deviation, epsilon, denominator, finite and original row counts, and exclusions.",
+  "scope_limits": [
+    "Not BARO or NSigma reproduction; this is the explicitly specified median-change baseline.",
+    "Median shifts do not prove a causal mechanism or a code location.",
+    "Large scores can arise from near-constant baselines and epsilon denominators.",
+    "Maximum over metrics can favour services with more observed metrics.",
+    "No claim that 90 records are independent mechanisms.",
+    "No comparison with agents, no reading of agent outputs."
+  ]
+}

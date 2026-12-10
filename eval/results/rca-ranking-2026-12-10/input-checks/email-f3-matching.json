@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "experiment": "runtime_log_candidate_coverage",
+  "limits": [
+    "Candidate coverage is not call-site precision or RCA accuracy.",
+    "Source and runtime version agreement must be checked separately.",
+    "Messages are matched without using event order or request identity.",
+    "Duplicate rows weight the totals; each distinct message is matched once."
+  ],
+  "input": {
+    "file": "logs.csv",
+    "sha256": "560decf245d2b24598977308830bce84e6c776d1833d8791d70a65a66b3df1c2"
+  },
+  "code_commit": "c223cd29fa2197633db3a5bfdad0513a05b68733",
+  "matcher_files": {
+    "src/online/trie_matcher.py": "be9c113e6499488e7fe39b0d79c696863f53540b1029b6edcfc92bcd2355e199",
+    "src/log_text.py": "08d5ed939664b6ddaefec4785217400cd9301a0b6bbb397d7d4efc5229730b53"
+  },
+  "services": {
+    "adservice": {
+      "rows": 4297,
+      "distinct_messages": 7,
+      "matched_rows": 4297,
+      "unique_candidate_rows": 4297,
+      "ambiguous_rows": 0,
+      "unmatched_rows": 0,
+      "error_rows": 0,
+      "missing_artifact_rows": 0,
+      "artifact_sha256": "778753c1d84ffb1eb1a641a1085dd9c2f6627d219321629a2a9ec3b984d17d15",
+      "examples": {
+        "unmatched": [],
+        "ambiguous": [],
+        "error": []
+      }
+    },
+    "cartservice": {
+      "rows": 7352,
+      "distinct_messages": 682,
+      "matched_rows": 6531,
+      "unique_candidate_rows": 6531,
+      "ambiguous_rows": 0,
+      "unmatched_rows": 821,
+      "error_rows": 0,
+      "missing_artifact_rows": 0,
+      "artifact_sha256": "a44913eba3621f41a64b24c85ba359c656170b8c000fc2e362e9290c89eff9c0",
+      "examples": {
+        "unmatched": [
+          {
+            "message": "AddItemAsync called with userId=0727db9d-83b9-44b7-acab-68a4f8f289c0, productId=0PUK6V6EV0, quantity=2",
+            "rows": 1,
+            "call_node_ids": [],
+            "error": null
+          },
+          {
+            "message": "AddItemAsync called with userId=0727db9d-83b9-44b7-acab-68a4f8f289c0, productId=0PUK6V6EV0, quantity=5",
+            "rows": 1,
+            "call_node_ids": [],
+            "error": null
+          },
+          {
+            "message": "AddItemAsync called with userId=0727db9d-83b9-44b7-acab-68a4f8f289c0, productId=1YMWWN1N4O, quantity=1",
+            "rows": 2,
+            "call_node_ids": [],
+            "error": null
+          },
+          {
+            "message": "AddItemAsync called with userId=0727db9d-83b9-44b7-acab-68a4f8f289c0, productId=1YMWWN1N4O, quantity=6",
+            "rows": 1,
+            "call_node_ids": [],
+            "error": null
+          },
+          {
+            "message": "AddItemAsync called with userId=0727db9d-83b9-44b7-acab-68a4f8f289c0, productId=2ZYFJ3GM2N, quantity=10",
+            "rows": 1,
+            "call_node_ids": [],
+            "error": null
+          }
+        ],
+        "ambiguous": [],
+        "error": []
+      }
+    },
+    "checkoutservice": {
+      "rows": 877,
+      "distinct_messages": 682,
+      "matched_rows": 877,
+      "unique_candidate_rows": 877,
+      "ambiguous_rows": 0,
+      "unmatched_rows": 0,
+      "error_rows": 0,
+      "missing_artifact_rows": 0,
+      "artifact_sha256": "efd7e6fbf58a7b31d715858c5b4310c9f31697cc8a624c8c0246406afe8155ce",
+      "examples": {
+        "unmatched": [],
+        "ambiguous": [],
+        "error": []
+      }
+    },
+    "currencyservice": {
+      "rows": 22520,
+      "distinct_messages": 2,
+      "matched_rows": 22520,
+      "unique_candidate_rows": 22520,
+      "ambiguous_rows": 0,
+      "unmatched_rows": 0,
+      "error_rows": 0,
+      "missing_artifact_rows": 0,
+      "artifact_sha256": "c6ad2497eb69706fd05ed3204c82b01632b474930bce489d74a10c4458e17871",
+      "examples": {
+        "unmatched": [],
+        "ambiguous": [],
+        "error": []
+      }
+    },
+    "emailservice": {
+      "rows": 159,
+      "distinct_messages": 159,
+      "matched_rows": 159,
+      "unique_candidate_rows": 159,
+      "ambiguous_rows": 0,
+      "unmatched_rows": 0,
+      "error_rows": 0,
+      "missing_artifact_rows": 0,
+      "artifact_sha256": "766f317aba3a953c074d0c22f8167947b0a630ff2e3a79f5314d5238b599b6c0",
+      "examples": {
+        "unmatched": [],
+        "ambiguous": [],
+        "error": []
+      }
+    },
+    "frontend": {
+      "rows": 23824,
+      "distinct_messages": 11,
+      "matched_rows": 16244,
+      "unique_candidate_rows": 15164,
+      "ambiguous_rows": 1080,
+      "unmatched_rows": 7580,
+      "error_rows": 0,
+      "missing_artifact_rows": 0,
+      "artifact_sha256": "b41109d6049be3a0ace2fdc8fae6ed12ed41788e90901f53e0f7efc89a517049",
+      "examples": {
+        "unmatched": [
+          {
+            "message": "request complete",
+            "rows": 7580,
+            "call_node_ids": [],
+            "error": null
+          }
+        ],
+        "ambiguous": [
+          {
+            "message": "ENV_PLATFORM is: aws",
+            "rows": 789,
+            "call_node_ids": [
+              "30064773369",
+              "30064773381"
+            ],
+            "error": null
+          },
+          {
+            "message": "order placed",
+            "rows": 291,
+            "call_node_ids": [
+              "30064773701",
+              "30064773743"
+            ],
+            "error": null
+          }
+        ],
+        "error": []
+      }
+    },
+    "paymentservice": {
+      "rows": 594,
+      "distinct_messages": 588,
+      "matched_rows": 295,
+      "unique_candidate_rows": 295,
+      "ambiguous_rows": 0,
+      "unmatched_rows": 299,
+      "error_rows": 0,
+      "missing_artifact_rows": 0,
+      "artifact_sha256": "ea40e06e004092ee91fcc1aecddd167054672ba5be206142617e318fdec24a3a",
+      "examples": {
+        "unmatched": [
+          {
+            "message": "Transaction processed: visa ending 0170     Amount: JPY3072.509509128",
+            "rows": 1,
+            "call_node_ids": [],
+            "error": null
+          },
+          {
+            "message": "Transaction processed: visa ending 0251     Amount: CAD252.873786820",
+            "rows": 1,
+            "call_node_ids": [],
+            "error": null
+          },
+          {
+            "message": "Transaction processed: visa ending 0271     Amount: GBP131.80485619",
+            "rows": 1,
+            "call_node_ids": [],
+            "error": null
+          },
+          {
+            "message": "Transaction processed: visa ending 0282     Amount: JPY30621.112782364",
+            "rows": 1,
+            "call_node_ids": [],
+            "error": null
+          },
+          {
+            "message": "Transaction processed: visa ending 0312     Amount: TRY1836.380638659",
+            "rows": 1,
+            "call_node_ids": [],
+            "error": null
+          }
+        ],
+        "ambiguous": [],
+        "error": []
+      }
+    },
+    "recommendationservice": {
+      "rows": 5447,
+      "distinct_messages": 4556,
+      "matched_rows": 5447,
+      "unique_candidate_rows": 5447,
+      "ambiguous_rows": 0,
+      "unmatched_rows": 0,
+      "error_rows": 0,
+      "missing_artifact_rows": 0,
+      "artifact_sha256": "2e8e32ab935cf87e356e5187795c2c6a004d157a0940bc08550eae7fddd97373",
+      "examples": {
+        "unmatched": [],
+        "ambiguous": [],
+        "error": []
+      }
+    },
+    "redis": {
+      "rows": 25,
+      "distinct_messages": 25,
+      "matched_rows": 0,
+      "unique_candidate_rows": 0,
+      "ambiguous_rows": 0,
+      "unmatched_rows": 25,
+      "error_rows": 0,
+      "missing_artifact_rows": 25,
+      "artifact_sha256": null,
+      "examples": {
+        "unmatched": [
+          {
+            "message": "1:M 18 Nov 2024 07:16:18.002 * 100 changes in 300 seconds. Saving...",
+            "rows": 1,
+            "call_node_ids": [],
+            "error": null
+          },
+          {
+            "message": "1:M 18 Nov 2024 07:16:18.002 * Background saving started by pid 73",
+            "rows": 1,
+            "call_node_ids": [],
+            "error": null
+          },
+          {
+            "message": "1:M 18 Nov 2024 07:16:18.103 * Background saving terminated with success",
+            "rows": 1,
+            "call_node_ids": [],
+            "error": null
+          },
+          {
+            "message": "1:M 18 Nov 2024 07:21:19.099 * 100 changes in 300 seconds. Saving...",
+            "rows": 1,
+            "call_node_ids": [],
+            "error": null
+          },
+          {
+            "message": "1:M 18 Nov 2024 07:21:19.099 * Background saving started by pid 74",
+            "rows": 1,
+            "call_node_ids": [],
+            "error": null
+          }
+        ],
+        "ambiguous": [],
+        "error": []
+      }
+    },
+    "shippingservice": {
+      "rows": 4468,
+      "distinct_messages": 4,
+      "matched_rows": 2234,
+      "unique_candidate_rows": 2234,
+      "ambiguous_rows": 0,
+      "unmatched_rows": 2234,
+      "error_rows": 0,
+      "missing_artifact_rows": 0,
+      "artifact_sha256": "37d7283adae064f5b7a53dca73912f6d0516424885bfef58e8a82470eb77633e",
+      "examples": {
+        "unmatched": [
+          {
+            "message": "[GetQuote] completed request",
+            "rows": 1943,
+            "call_node_ids": [],
+            "error": null
+          },
+          {
+            "message": "[ShipOrder] completed request",
+            "rows": 291,
+            "call_node_ids": [],
+            "error": null
+          }
+        ],
+        "ambiguous": [],
+        "error": []
+      }
+    }
+  },
+  "totals": {
+    "rows": 69563,
+    "distinct_messages": 6716,
+    "matched_rows": 58604,
+    "unique_candidate_rows": 57524,
+    "ambiguous_rows": 1080,
+    "unmatched_rows": 10959,
+    "error_rows": 0,
+    "missing_artifact_rows": 25
+  },
+  "source": {
+    "dataset": "phamquiluan/RCAEval",
+    "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+    "source_case": "re3ob_emailservice_f3_1",
+    "parquet_url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f3_1/logs.parquet",
+    "parquet_sha256": "a39136d0d3c7e4f48a09ab024269a9e6861909c65e1af600f1931a561f2f6174",
+    "csv_matches_parquet_cells": true
+  },
+  "historical_baseline": "The before-PR7 zero result was not rerun. This report verifies only the current matcher."
+}

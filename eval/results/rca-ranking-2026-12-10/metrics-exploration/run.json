@@ -1,0 +1,7 @@
+{
+  "wall_seconds": 5.895767937999835,
+  "process_peak_rss_bytes": 162971648,
+  "predictions_sha256": "961bec7b1a53766f920aa2669ab32d9aad02d740e0d1871da6d97b6eac2de615",
+  "evidence_sha256": "7d2b5855a1bd53a02bb0c214e37aac446504e9b2ce39a925f81689c9950804e7",
+  "scope": "Offline source verification, 90 Parquet loads, 270 window rankings, evidence and prediction writes; no network or label scoring."
+}

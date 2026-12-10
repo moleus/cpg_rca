@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import itertools
+import re
 import sys
 from dataclasses import asdict
 from pathlib import Path
@@ -14,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.offline import log as L
 from src.online.stateful_chain_store import template_score
-from src.online.trie_matcher import ServiceTrieMatcher
+from src.online.trie_matcher import ServiceTrieMatcher, _matches_template
 
 
 def write_matcher(tmp_path, templates, *, with_tokens=True):
@@ -97,3 +99,30 @@ def test_lexical_fallback_does_not_count_wildcards_as_static_text():
     assert template_score("request failed", "request <*> failed <*>") == 1.0
     assert template_score("connection-timeout", "connection-timeout <*>") == 1.0
     assert template_score("unrelated message", "request <*> failed <*>") == 0.0
+
+
+def test_wildcard_dp_matches_an_independent_exhaustive_language_oracle():
+    # One character represents one token. A regular expression is an independent
+    # oracle for the full-match contract, including adjacent and empty wildcards.
+    messages = [word for length in range(5) for word in itertools.product("ab", repeat=length)]
+    for length in range(5):
+        for tokens in itertools.product(("a", "b", L.WILDCARD), repeat=length):
+            oracle = re.compile("".join("[ab]*" if token == L.WILDCARD else token for token in tokens))
+            for message in messages:
+                expected = oracle.fullmatch("".join(message)) is not None
+                assert _matches_template(message, tokens) == expected, (message, tokens)
+
+
+@pytest.mark.parametrize("with_tokens", [False, True])
+def test_long_wildcard_message_does_not_use_python_recursion(tmp_path, with_tokens):
+    matcher = write_matcher(tmp_path, [template("request <*> complete")], with_tokens=with_tokens)
+    message = "request " + "x " * 1_200 + "complete"
+    assert matcher.match_call_node_ids(message) == {"log"}
+    assert matcher.match_call_node_ids(message + " extra") == set()
+    assert matcher.match_call_node_ids("request complete") == {"log"}
+
+
+def test_long_literal_template_does_not_use_python_recursion():
+    tokens = ("a",) * 1_200
+    assert _matches_template(tokens, tokens)
+    assert not _matches_template(tokens + ("b",), tokens)

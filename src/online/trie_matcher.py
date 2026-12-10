@@ -37,39 +37,28 @@ def _matches_template(message_tokens: tuple[str, ...], template_tokens: tuple[st
     """
     Match a message against a template with variable-length <*> wildcards.
 
-    Dynamic programming is used because wildcard nodes can consume zero or more
-    message tokens. This preserves exact Trie semantics without assuming a
-    unique greedy expansion.
+    A wildcard consumes zero or more tokens. The complete message must match.
+    Iterative dynamic programming avoids a call stack that grows with message
+    length. It uses one row of memory, with one entry per template position.
     """
-    memo: dict[tuple[int, int], bool] = {}
+    previous = [True] + [False] * len(template_tokens)
+    for index, token in enumerate(template_tokens, 1):
+        if token != WILDCARD:
+            break
+        previous[index] = True
 
-    def visit(message_index: int, template_index: int) -> bool:
-        key = (message_index, template_index)
-        if key in memo:
-            return memo[key]
-
-        if template_index == len(template_tokens):
-            memo[key] = message_index == len(message_tokens)
-            return memo[key]
-
-        token = template_tokens[template_index]
-        if token == WILDCARD:
-            # Wildcard can consume zero tokens or extend over one token.
-            result = visit(message_index, template_index + 1) or (
-                message_index < len(message_tokens) and visit(message_index + 1, template_index)
-            )
-            memo[key] = result
-            return result
-
-        result = (
-            message_index < len(message_tokens)
-            and message_tokens[message_index] == token
-            and visit(message_index + 1, template_index + 1)
-        )
-        memo[key] = result
-        return result
-
-    return visit(0, 0)
+    for message_token in message_tokens:
+        current = [False] * len(previous)
+        for index, token in enumerate(template_tokens, 1):
+            if token == WILDCARD:
+                # Match zero tokens here, or consume one more at this wildcard.
+                current[index] = current[index - 1] or previous[index]
+            else:
+                current[index] = previous[index - 1] and token == message_token
+        if not any(current):
+            return False
+        previous = current
+    return previous[-1]
 
 
 class ServiceTrieMatcher:

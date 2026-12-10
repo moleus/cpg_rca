@@ -1,0 +1,333 @@
+{
+  "aggregate": {
+    "logs": {
+      "trials": 6,
+      "valid_trials": 6,
+      "fault_cases": 4,
+      "control_cases": 2,
+      "ac1": 0.75,
+      "ac3": 1,
+      "mrr": 0.8333333333333334,
+      "fault_incident_true": 4,
+      "control_incident_true": 0,
+      "control_incident_false": 0,
+      "control_unknown": 2,
+      "control_nonempty_ranking": 1,
+      "median_input_bytes": 15299.5,
+      "median_wall_seconds": 23.277018308639526
+    },
+    "code": {
+      "trials": 6,
+      "valid_trials": 6,
+      "fault_cases": 4,
+      "control_cases": 2,
+      "ac1": 0.75,
+      "ac3": 1,
+      "mrr": 0.8333333333333334,
+      "fault_incident_true": 4,
+      "control_incident_true": 0,
+      "control_incident_false": 0,
+      "control_unknown": 2,
+      "control_nonempty_ranking": 1,
+      "median_input_bytes": 43346.5,
+      "median_wall_seconds": 34.80337631702423
+    }
+  },
+  "per_case": {
+    "logs": {
+      "case_0013": {
+        "available": true,
+        "valid": true,
+        "errors": [],
+        "is_fault": false,
+        "root_cause_service": null,
+        "incident_detected": "unknown",
+        "ranking": [],
+        "ac1": null,
+        "ac3": null,
+        "mrr": null,
+        "input_bytes": 13857,
+        "wall_seconds": 15.841784954071045
+      },
+      "case_0025": {
+        "available": true,
+        "valid": true,
+        "errors": [],
+        "is_fault": false,
+        "root_cause_service": null,
+        "incident_detected": "unknown",
+        "ranking": [
+          "paymentservice",
+          "frontend"
+        ],
+        "ac1": null,
+        "ac3": null,
+        "mrr": null,
+        "input_bytes": 15855,
+        "wall_seconds": 29.605854034423828
+      },
+      "case_0030": {
+        "available": true,
+        "valid": true,
+        "errors": [],
+        "is_fault": true,
+        "root_cause_service": "cartservice",
+        "incident_detected": true,
+        "ranking": [
+          "cartservice",
+          "frontend"
+        ],
+        "ac1": 1,
+        "ac3": 1,
+        "mrr": 1.0,
+        "input_bytes": 15920,
+        "wall_seconds": 22.566468715667725
+      },
+      "case_0036": {
+        "available": true,
+        "valid": true,
+        "errors": [],
+        "is_fault": true,
+        "root_cause_service": "adservice",
+        "incident_detected": true,
+        "ranking": [
+          "adservice"
+        ],
+        "ac1": 1,
+        "ac3": 1,
+        "mrr": 1.0,
+        "input_bytes": 15965,
+        "wall_seconds": 20.327611207962036
+      },
+      "case_0045": {
+        "available": true,
+        "valid": true,
+        "errors": [],
+        "is_fault": true,
+        "root_cause_service": "currencyservice",
+        "incident_detected": true,
+        "ranking": [
+          "frontend",
+          "checkoutservice",
+          "currencyservice"
+        ],
+        "ac1": 0,
+        "ac3": 1,
+        "mrr": 0.3333333333333333,
+        "input_bytes": 13323,
+        "wall_seconds": 34.615816593170166
+      },
+      "case_0046": {
+        "available": true,
+        "valid": true,
+        "errors": [],
+        "is_fault": true,
+        "root_cause_service": "emailservice",
+        "incident_detected": true,
+        "ranking": [
+          "emailservice",
+          "checkoutservice"
+        ],
+        "ac1": 1,
+        "ac3": 1,
+        "mrr": 1.0,
+        "input_bytes": 14744,
+        "wall_seconds": 23.987567901611328
+      }
+    },
+    "code": {
+      "case_0013": {
+        "available": true,
+        "valid": true,
+        "errors": [],
+        "is_fault": false,
+        "root_cause_service": null,
+        "incident_detected": "unknown",
+        "ranking": [],
+        "ac1": null,
+        "ac3": null,
+        "mrr": null,
+        "input_bytes": 39972,
+        "wall_seconds": 23.18678641319275
+      },
+      "case_0025": {
+        "available": true,
+        "valid": true,
+        "errors": [],
+        "is_fault": false,
+        "root_cause_service": null,
+        "incident_detected": "unknown",
+        "ranking": [
+          "paymentservice",
+          "frontend"
+        ],
+        "ac1": null,
+        "ac3": null,
+        "mrr": null,
+        "input_bytes": 43771,
+        "wall_seconds": 40.480554819107056
+      },
+      "case_0030": {
+        "available": true,
+        "valid": true,
+        "errors": [],
+        "is_fault": true,
+        "root_cause_service": "cartservice",
+        "incident_detected": true,
+        "ranking": [
+          "cartservice",
+          "frontend"
+        ],
+        "ac1": 1,
+        "ac3": 1,
+        "mrr": 1.0,
+        "input_bytes": 43919,
+        "wall_seconds": 39.194581508636475
+      },
+      "case_0036": {
+        "available": true,
+        "valid": true,
+        "errors": [],
+        "is_fault": true,
+        "root_cause_service": "adservice",
+        "incident_detected": true,
+        "ranking": [
+          "adservice"
+        ],
+        "ac1": 1,
+        "ac3": 1,
+        "mrr": 1.0,
+        "input_bytes": 42922,
+        "wall_seconds": 29.72483205795288
+      },
+      "case_0045": {
+        "available": true,
+        "valid": true,
+        "errors": [],
+        "is_fault": true,
+        "root_cause_service": "currencyservice",
+        "incident_detected": true,
+        "ranking": [
+          "frontend",
+          "checkoutservice",
+          "currencyservice"
+        ],
+        "ac1": 0,
+        "ac3": 1,
+        "mrr": 0.3333333333333333,
+        "input_bytes": 39141,
+        "wall_seconds": 45.67969465255737
+      },
+      "case_0046": {
+        "available": true,
+        "valid": true,
+        "errors": [],
+        "is_fault": true,
+        "root_cause_service": "emailservice",
+        "incident_detected": true,
+        "ranking": [
+          "emailservice",
+          "checkoutservice"
+        ],
+        "ac1": 1,
+        "ac3": 1,
+        "mrr": 1.0,
+        "input_bytes": 44053,
+        "wall_seconds": 30.412171125411987
+      }
+    }
+  },
+  "provenance": [
+    {
+      "case_id": "case_0013",
+      "condition": "logs",
+      "packet_sha256": "d5b469e6bbf09f80b5588b0279cf1232d516bdf2cd16a4e1a1ea5adeada36940",
+      "response_sha256": "c10e270534a39fcd6d2b058f9360cec22a2058366965ddd9e8d8eb9178d1c703"
+    },
+    {
+      "case_id": "case_0025",
+      "condition": "logs",
+      "packet_sha256": "76488b230cddec37f8e8cb7f8e9c9e8f92408c0a2fa7835173f71f3803f847f3",
+      "response_sha256": "03610034f4d6e9faa5df200420cccdbeaeede2bec76044e4ad47f974c1ca02d2"
+    },
+    {
+      "case_id": "case_0030",
+      "condition": "logs",
+      "packet_sha256": "bd7c6e374bac22f9c9911488095aa7dc62ff7bdebbdccb49dfb9b419dc058250",
+      "response_sha256": "f4d50c2216d52382e1aa69e8283a97ed5fd59f34f925eb822a6d3c566db0b144"
+    },
+    {
+      "case_id": "case_0036",
+      "condition": "logs",
+      "packet_sha256": "d14513bd1b97700b5d1cd8820c0103146ed05ef6347d0ea5477cfb27eff7e1d0",
+      "response_sha256": "c029b728bb3f8af176a9bc7c0d6593e3818c442ae4ca2f90b178bd9ed90cdae4"
+    },
+    {
+      "case_id": "case_0045",
+      "condition": "logs",
+      "packet_sha256": "478e033faae12ac22687ff3839dc4c45eac5e0f45ef1cd7c45e2e0973e2b165e",
+      "response_sha256": "9f983e7ae978e8d7a8d98aa80545734b3a7c5da95ebd1e20edc9da956be444c8"
+    },
+    {
+      "case_id": "case_0046",
+      "condition": "logs",
+      "packet_sha256": "038534e65d655cacb08b35f294523af54f6bb51c73223837159646e503c0675b",
+      "response_sha256": "4688e00d2091d7f4a337fe3f6cebb86068ab6fbc9de0901be29d2f71ced141d1"
+    },
+    {
+      "case_id": "case_0013",
+      "condition": "code",
+      "packet_sha256": "e15780ad3f4f449af09bd691ca4f7dd0364b7ca6543257426998ba63a1425332",
+      "response_sha256": "e1583027934d7796ee9aae601148c6c55ff831bf22674df53e3b78faf002405c"
+    },
+    {
+      "case_id": "case_0025",
+      "condition": "code",
+      "packet_sha256": "e1053d6517226373a488165d13606077f10eca3b3dbb3f061e839e15282282ad",
+      "response_sha256": "bdfeed62dcf665b9f1c5fcd50cca95b1fb3605bb31ffda4c50a9b189b09f279d"
+    },
+    {
+      "case_id": "case_0030",
+      "condition": "code",
+      "packet_sha256": "5085f5a4d33e5ce13b7a2f1743a2a60fb24bf9c296470d2dd8b33b5c9da5ee0c",
+      "response_sha256": "b727200e141a3f0b40ed353f93f353eee26d29ed74de3ef367682040208b2480"
+    },
+    {
+      "case_id": "case_0036",
+      "condition": "code",
+      "packet_sha256": "35c486e2f47064c326ea885789fa247d03724c07d66c235138b896bbf402dd11",
+      "response_sha256": "82eae5cb4664a5e0edcc82c67b5cb390eeaef4879592d67a3b3579e2edb0c104"
+    },
+    {
+      "case_id": "case_0045",
+      "condition": "code",
+      "packet_sha256": "889c87bee60a4912f7b15789236453350c7e78c0ea6a8628c910887292576ed3",
+      "response_sha256": "f897b8f2cce7f84384b2bd763acddedbc2b0610bf4725e81745d528e8e93457f"
+    },
+    {
+      "case_id": "case_0046",
+      "condition": "code",
+      "packet_sha256": "db7d07f1a295da6b86ac72deac49b240474e46cb68f2dd44789e73f5d01f71a8",
+      "response_sha256": "1a496cdd32ca55ad70a55a34fd91e5c30bd6666321346074c9af3bdd2f940920"
+    }
+  ],
+  "selection_sha256": "0836ccb9bdd348b217ff2685fd5ff45adbca167a2b72908e9a13f6feccf12947",
+  "paired_rankings_equal": true,
+  "execution": {
+    "contexts": 12,
+    "cases_per_context": 1,
+    "replicates_per_condition_case": 1,
+    "model": "Inherited parent model: GPT-6 Astra Pro; immutable model revision is not exposed",
+    "reasoning_settings": "Inherited without override in both conditions",
+    "output_word_limit": 1200,
+    "token_usage": null,
+    "blinding": "Fresh contexts with instructions to read only one assigned packet; not an OS access-control boundary"
+  },
+  "limits": [
+    "Four fault cases and two control windows form a small stratified pilot.",
+    "Input byte counts are not token counts or billing measurements.",
+    "Wall times are single observations and include tool latency.",
+    "Valid citations establish ID existence, not support for a causal claim.",
+    "Unknown on a control is abstention, not a confirmed healthy diagnosis."
+  ]
+}

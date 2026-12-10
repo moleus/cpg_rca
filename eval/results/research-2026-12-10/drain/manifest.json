@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "measured_code_commit": "c53be50",
+  "protocol_commit": "2690a15",
+  "experiment": "Secondary post-hoc frozen Drain3 control",
+  "archive": {
+    "path": "drain-evidence.tar.xz",
+    "bytes": 899200,
+    "sha256": "ae854a581404cb5916b491964509baa9893bb880d11571746e35e7319a54cae5"
+  },
+  "files": [
+    {
+      "path": "re3-predictions.json",
+      "bytes": 6489039,
+      "sha256": "c5d6b9eeb2745b05329eba6d49477b9f17f4ff9058e39fa3a98e45eddc192359"
+    },
+    {
+      "path": "re3-resources.json",
+      "bytes": 674,
+      "sha256": "ea96a30b215513514cea55436c4c998a72dcbfacfbb0100e73f56caad52af3bb"
+    },
+    {
+      "path": "re2-predictions.json",
+      "bytes": 19276027,
+      "sha256": "c24880339654c5fdbfe702a3bb7a7ec32335aea07b7820764b01a73ddf259779"
+    },
+    {
+      "path": "re2-resources.json",
+      "bytes": 671,
+      "sha256": "572d55b7ce73b318513544abedd297dcadb448c2aeceb9da8fe80cba15c60e1b"
+    },
+    {
+      "path": "measured-wrapper.py",
+      "bytes": 697,
+      "sha256": "ae33d458c15f56b8c33508e8d1459a0bec459acc6bf27875f6b7930d28929467"
+    }
+  ],
+  "completion": {
+    "re3": {
+      "evaluation": 60,
+      "calibration": 30,
+      "models": 990,
+      "all_frozen": true
+    },
+    "re2": {
+      "evaluation": 180,
+      "calibration": 90,
+      "models": 2970,
+      "all_frozen": true
+    }
+  },
+  "labels": "Predictions for both datasets were saved and hashed before labels were read for separate scoring."
+}

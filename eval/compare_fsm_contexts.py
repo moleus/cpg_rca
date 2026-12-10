@@ -30,7 +30,7 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def compare(dot_path, repetitions, flow_max_depth, max_context_states):
+def compare(dot_path, repetitions, flow_max_depth, max_context_states, max_output_states, max_output_transitions):
     graph = load_cpg(dot_path, dot_parser="joern")
     templates = build_templates_from_cpg(graph)
     constructor = EntrypointFlow(graph, max_depth=flow_max_depth)
@@ -52,6 +52,8 @@ def compare(dot_path, repetitions, flow_max_depth, max_context_states):
                 machine = LogFlowExtractor(
                     templates, callsite_context=enabled,
                     max_context_states=max_context_states,
+                    max_output_states=max_output_states,
+                    max_output_transitions=max_output_transitions,
                 ).extract(flow)
                 seconds = time.perf_counter() - started
                 payload = json.dumps(serialize_fsm(machine), sort_keys=True).encode()
@@ -64,6 +66,8 @@ def compare(dot_path, repetitions, flow_max_depth, max_context_states):
                     "limits": machine.diagnostics.get("interprocedural_limits", []),
                     "log_contexts": machine.diagnostics.get("log_contexts"),
                     "explored_configurations": machine.diagnostics.get("explored_configurations"),
+                    "required_output": machine.diagnostics.get("required_output"),
+                    "output_status": machine.diagnostics.get("output_status"),
                 })
                 record["seconds"].append(seconds)
                 record["sha256"].append(hashlib.sha256(payload).hexdigest())
@@ -108,6 +112,8 @@ def main(argv=None):
     parser.add_argument("--repetitions", type=int, default=3)
     parser.add_argument("--flow-max-depth", type=int, default=5)
     parser.add_argument("--max-context-states", type=int, default=50_000)
+    parser.add_argument("--max-output-states", type=int, default=50_000)
+    parser.add_argument("--max-output-transitions", type=int, default=100_000)
     args = parser.parse_args(argv)
     if args.repetitions < 1:
         parser.error("--repetitions must be positive")
@@ -136,6 +142,7 @@ def main(argv=None):
     for path in files:
         result["services"][path.parent.name] = compare(
             path, args.repetitions, args.flow_max_depth, args.max_context_states,
+            args.max_output_states, args.max_output_transitions,
         )
         args.output.write_text(json.dumps(result, indent=2) + "\n")
         print(json.dumps({"service": path.parent.name, "summary": result["services"][path.parent.name]["summary"]}), flush=True)

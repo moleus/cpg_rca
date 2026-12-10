@@ -1,0 +1,27 @@
+{
+  "case_id": "case_0036",
+  "incident_detected": true,
+  "summary": "The packet supports an incident in ad retrieval. Adservice logs 241 new null collection exceptions in getAds (log_ea003325fd48035164d1). Frontend logs 263 new failures to retrieve ads (log_b511c6c24f9e45c34d1a).",
+  "ranking": [
+    {
+      "service": "adservice",
+      "evidence_ids": [
+        "log_ea003325fd48035164d1",
+        "log_ca171c07ceb01a98e1e2",
+        "log_b511c6c24f9e45c34d1a",
+        "code_dd38481f759342cf0390",
+        "code_b79ca160512542571464"
+      ],
+      "reason": "Check adservice first. The exception count changes from 0 to 241. The stack identifies ArrayList.addAll in AdServiceImpl.getAds and states that its collection argument is null (log_ea003325fd48035164d1). A separate message reports exceptions during gRPC server execution, with 10 occurrences after and 0 before (log_ca171c07ceb01a98e1e2). Frontend ad retrieval failures change from 0 to 263 (log_b511c6c24f9e45c34d1a). The static frontend candidate places this warning under an error condition in chooseAd (code_b79ca160512542571464). These observations support an adservice failure with a possible effect on frontend ad retrieval. The static getAds candidate shows request logging and a context-key condition, but does not identify the failing branch (code_dd38481f759342cf0390).",
+      "gaps": [
+        "The packet does not identify the null collection, its source, or the request values that cause the exception.",
+        "No request or trace key links an adservice exception to a frontend warning. The message counts cannot establish event order or the number of failed requests.",
+        "The static candidates do not show the failing addAll call. The packet does not establish that the source version matches the deployed version."
+      ],
+      "next_checks": [
+        "Inspect getAds in the deployed build. Capture the argument passed to ArrayList.addAll and the context keys for a failing request. Compare them with a successful request to identify where the collection becomes null.",
+        "Capture a trace across frontend chooseAd and adservice getAds. Check whether the null collection exception produces the gRPC error logged by frontend. Check the returned page to measure the effect on ad display."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "case_id": "case_0045",
+  "incident_detected": true,
+  "summary": "The evidence supports an incident. Frontend request errors increase from 1 to 485 (log_1beed8d231900855e30a), while request starts remain similar at 688 before and 670 after (log_88cfdf987fd459aea739). The packet does not establish the root cause.",
+  "ranking": [
+    {
+      "service": "frontend",
+      "evidence_ids": [
+        "log_1beed8d231900855e30a",
+        "log_88cfdf987fd459aea739",
+        "log_d50f600c963010fd91b9",
+        "code_4da4f4b4d9e46ff7c2cc"
+      ],
+      "reason": "Check frontend first because it has the strongest direct failure signal: request errors rise from 1 to 485 (log_1beed8d231900855e30a). Request starts and completion messages both change from 688 to 670 (log_88cfdf987fd459aea739, log_d50f600c963010fd91b9). Completion messages therefore do not establish successful responses. The static candidate places the error log in renderHTTPError and attaches an error field (code_4da4f4b4d9e46ff7c2cc). This identifies a useful observation point, but it does not identify the service that caused the error.",
+      "gaps": [
+        "The packet omits the attached error values, affected routes, HTTP status codes, and request identifiers.",
+        "The static source may differ from the deployed version. The failure may originate in frontend or in a service that it calls."
+      ],
+      "next_checks": [
+        "Collect complete frontend error records for the after window. Group them by route, HTTP status, and named downstream service. Trace representative failures to the first failed operation."
+      ]
+    },
+    {
+      "service": "currencyservice",
+      "evidence_ids": [
+        "log_74293d57b38faaf6656b",
+        "log_f3174196e68b9ee4a0df",
+        "log_8f05c2c144ae0b3400fe",
+        "log_2ea2a152e6ff90d9b7b7",
+        "code_a9a02b754fdd7eeea8df",
+        "code_745be2711852118c59ae"
+      ],
+      "reason": "Currencyservice has a distinct runtime change to check. Conversion success messages fall from 1593 to 639 (log_74293d57b38faaf6656b), while supported-currency request messages fall only from 555 to 506 (log_f3174196e68b9ee4a0df). Two deprecation messages appear once each after the boundary (log_8f05c2c144ae0b3400fe, log_2ea2a152e6ff90d9b7b7). These messages do not prove a failure or restart. The static frontend candidate calls getCurrencies after the home log (code_a9a02b754fdd7eeea8df). The supported-currency candidate logs before calling _getCurrencyData, so that log does not prove a successful response (code_745be2711852118c59ae).",
+      "gaps": [
+        "No conversion request totals, failed responses, latency data, or confirmed restart events are supplied.",
+        "Reduced conversion traffic could follow failures elsewhere. The static candidates do not link currency calls to the observed frontend errors."
+      ],
+      "next_checks": [
+        "Check currencyservice restart times, readiness, and RPC status and latency for both methods. Link failed frontend requests to their currency RPC results. Compare failed conversion attempts with successful conversions."
+      ]
+    },
+    {
+      "service": "checkoutservice",
+      "evidence_ids": [
+        "log_3b0890de85d26f9971cc",
+        "log_9b1d3bb2974a64af7653",
+        "log_1c253558da0631ac1123",
+        "log_872e8477aa5db392d9ea",
+        "code_6033a5c8100fa079ace1",
+        "code_67a57bb565ecbb64092a",
+        "code_d78ac86e4468a06952e7"
+      ],
+      "reason": "Check the order path because PlaceOrder messages continue after the boundary: GBP has 5 and TRY has 7 (log_3b0890de85d26f9971cc, log_9b1d3bb2974a64af7653). Payment success and email confirmation messages each fall from 29 to zero (log_1c253558da0631ac1123, log_872e8477aa5db392d9ea). Static candidates associate these messages with PlaceOrder (code_6033a5c8100fa079ace1, code_67a57bb565ecbb64092a, code_d78ac86e4468a06952e7). This supports an order-processing problem to investigate, but it does not establish where requests stop or whether checkoutservice causes the problem.",
+      "gaps": [
+        "The packet provides no PlaceOrder response status, dependency error, request duration, or trace.",
+        "Counts do not link order entry messages to missing success messages. An upstream or downstream failure could explain the change."
+      ],
+      "next_checks": [
+        "Trace PlaceOrder requests from entry to return. Record each dependency call and its result. Determine whether failed orders reach payment processing and capture the first error or timeout."
+      ]
+    }
+  ]
+}

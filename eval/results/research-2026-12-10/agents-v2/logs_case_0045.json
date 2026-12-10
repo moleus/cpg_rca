@@ -1,0 +1,57 @@
+{
+  "case_id": "case_0045",
+  "incident_detected": true,
+  "summary": "The evidence supports an incident. Frontend request error messages rise from 1 to 485 (log_1beed8d231900855e30a), while request start messages change from 688 to 670 (log_88cfdf987fd459aea739). The packet identifies a strong failure signal, but it does not establish the service that caused it.",
+  "ranking": [
+    {
+      "service": "frontend",
+      "evidence_ids": [
+        "log_1beed8d231900855e30a",
+        "log_88cfdf987fd459aea739",
+        "log_d50f600c963010fd91b9"
+      ],
+      "reason": "Check frontend first to identify the failed operations. Request error messages increase from 1 to 485 (log_1beed8d231900855e30a), although request starts decrease only from 688 to 670 (log_88cfdf987fd459aea739). Request complete messages also change from 688 to 670 (log_d50f600c963010fd91b9). Completion messages do not establish successful responses. This evidence locates the reported failures, but it does not prove a local frontend fault.",
+      "gaps": [
+        "The packet gives no error detail, route, response status, dependency name, or request key.",
+        "The counts cannot distinguish a local failure from errors returned by another service."
+      ],
+      "next_checks": [
+        "Inspect frontend error records in this window. Group them by route, response status, and downstream operation. Trace representative failed requests to the operation that returned the error."
+      ]
+    },
+    {
+      "service": "currencyservice",
+      "evidence_ids": [
+        "log_8f05c2c144ae0b3400fe",
+        "log_2ea2a152e6ff90d9b7b7",
+        "log_74293d57b38faaf6656b",
+        "log_f3174196e68b9ee4a0df"
+      ],
+      "reason": "Currencyservice has a local change that warrants investigation. A start() deprecation warning and its trace hint each appear once after the boundary and never before it (log_8f05c2c144ae0b3400fe, log_2ea2a152e6ff90d9b7b7). Conversion success messages fall from 1593 to 639 (log_74293d57b38faaf6656b), while supported currency messages change from 555 to 506 (log_f3174196e68b9ee4a0df). This difference could reflect a conversion problem or changed demand. The warning alone does not establish a fault.",
+      "gaps": [
+        "The packet does not establish a process restart, a failed conversion, or a link to frontend errors.",
+        "Incoming conversion counts, response codes, latency, and deployment events are missing."
+      ],
+      "next_checks": [
+        "Check process start times and deployment events near the boundary. Compare incoming conversion calls with successful responses, error responses, and latency. Match failed frontend requests to currency calls where request data permits."
+      ]
+    },
+    {
+      "service": "checkoutservice",
+      "evidence_ids": [
+        "log_3b0890de85d26f9971cc",
+        "log_9b1d3bb2974a64af7653",
+        "log_1c253558da0631ac1123",
+        "log_872e8477aa5db392d9ea"
+      ],
+      "reason": "Checkoutservice still receives order calls: selected GBP messages change from 8 to 5, and TRY messages change from 5 to 7 (log_3b0890de85d26f9971cc, log_9b1d3bb2974a64af7653). Payment success messages and confirmation email messages each fall from 29 to zero (log_1c253558da0631ac1123, log_872e8477aa5db392d9ea). These counts suggest lost order progress and justify checking checkout. They do not identify the operation that failed.",
+      "gaps": [
+        "The packet contains no order result, dependency error, latency, or request link between order calls and completion messages.",
+        "The missing progress messages could reflect a checkout fault, a dependency fault, or operations that finish outside the window."
+      ],
+      "next_checks": [
+        "Inspect checkout traces for orders received after the boundary. Identify the first failed or unfinished operation and check its dependency response. Compare order completion times with the observation window."
+      ]
+    }
+  ]
+}

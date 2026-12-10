@@ -1,0 +1,31 @@
+{
+  "run_id": 48536709140,
+  "url": "https://github.com/moleus/cpg_rca/actions/runs/48536709140",
+  "head": "ab457f3e10d9b69f74f1aa72a01ff4c5857fcf63",
+  "n_fresh_processes": 3,
+  "logical_sha256": [
+    "974a3615c3fff040f7d9587c25538c31cccaa55580ee4b904c5c3592c0dcbe83",
+    "974a3615c3fff040f7d9587c25538c31cccaa55580ee4b904c5c3592c0dcbe83",
+    "974a3615c3fff040f7d9587c25538c31cccaa55580ee4b904c5c3592c0dcbe83"
+  ],
+  "identical_logical_predictions": true,
+  "wall_seconds": [
+    8.607863065999993,
+    8.592440810999989,
+    8.599923447999998
+  ],
+  "median_wall_seconds": 8.599923447999998,
+  "peak_rss_bytes": [
+    41377792,
+    41369600,
+    41369600
+  ],
+  "input_calibration_cases": 30,
+  "input_evaluation_cases": 60,
+  "tests": {
+    "passed": 234,
+    "skipped_optional": 2,
+    "subtests": 50
+  },
+  "artifact_zip_sha256": "e74ac59518189fbfe0536b9425fa816772b773434ce96479f72d941b6e6b4ad7"
+}

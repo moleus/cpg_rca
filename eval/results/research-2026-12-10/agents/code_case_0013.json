@@ -1,0 +1,6 @@
+{
+  "case_id": "case_0013",
+  "incident_detected": "unknown",
+  "summary": "The evidence is insufficient to confirm an incident or rank a cause. Frontend start and completion counts both rise from 641 to 645 (log_88cfdf987fd459aea739, log_d50f600c963010fd91b9). These totals do not pair individual requests. Checkout payment and email success messages both fall from 29 to 19 (log_1c253558da0631ac1123, log_872e8477aa5db392d9ea). The packet has no checkout attempt count or request duration that explains this change. Redis adds one disk-save message and one RDB memory message (log_3fabfb3da53df14e739c, log_25267f1f9b79b743548f). Neither message establishes a failure. Check request counts by route, response status, latency, and linked checkout traces before selecting a service to investigate.",
+  "ranking": []
+}
