@@ -45,6 +45,13 @@ class CaseView:
             frame = pd.read_parquet(path) if path.exists() else pd.DataFrame({"t": pd.Series(dtype="float64")})
             if self.shift:
                 frame = frame.assign(t=frame.t - self.shift)
+            if name == "traces" and "service" in frame:
+                # RE2-OB spans say 'frontendservice' where metrics and logs say 'frontend'.
+                known = set(self.candidates)
+                alias = {s: s[:-len("service")] for s in frame.service.unique()
+                         if s not in known and s.endswith("service") and s[:-len("service")] in known}
+                if alias:
+                    frame = frame.assign(service=frame.service.replace(alias))
             self._cache[name] = frame
         return self._cache[name]
 
