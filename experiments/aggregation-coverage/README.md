@@ -39,3 +39,7 @@ On Linux with Docker, Java 17 and Python 3.11 or newer, check out the experiment
 ## Call sites and overhead
 
 The [call-site experiment](CALL_SITES.md) adds invocation counters across the same aggregation package. It separates detection of the patched call path from blind ranking on suspect counts. A separate job compares no-agent, original method-entry, and call-site modes on the same suspect server JAR.
+
+The [measured results](RESULTS.md) give the deferrer file a unique rank 1 among the same 62 files. Calls inside `prepareSelectedBuckets` expose doubled loop work that its entry count misses. The processor's call to `postCollection` changes from `[1, 3, 1, 3]` to `[1, 2, 1, 2]`, but its blind interaction score remains zero.
+
+Across three paired runs after fixed warmup, call-site overhead has medians of +5.77% HTTP p50, +14.10% HTTP p95, and +13.46% server CPU per request. Latency still drifts within each block, so these are not verified steady-state costs. The report retains ranges, raw data, snapshot cost, and the shorter pilot.

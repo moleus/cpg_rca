@@ -57,6 +57,8 @@ All nine JVMs run in sequence on one Actions runner. Each gets the same image, 7
 
 The first run used 100 warmup cycles and 300 measured cycles. Its timed windows lasted only 1.7–1.8 seconds. CPU differences changed sign between repeats. The longer run addresses this observed measurement limit. The pilot data are retained. The ranking formulas and replay protocol are unchanged.
 
+The longer run still has within-block latency drift. Its results describe this fixed warmup protocol, not verified steady-state cost. See the [measured results](RESULTS.md) for all paired values and limits.
+
 The job records every client latency, p50, p95, throughput, server CPU time, RSS, peak RSS, startup time, and snapshot time and size. Linux `/proc` provides CPU time for the OpenSearch JVM, excluding the separate Performance Analyzer JVM and snapshot client. CPU still includes server background work. The snapshot and reset run outside the query timer. Every mode has a pause of at least two seconds after warmup.
 
 Overhead is `100 * (instrumented / no-agent - 1)` within each round. The report retains all three paired values and their median and range. A zero baseline CPU tick delta gives a null ratio. RSS differences include heap and JIT variance. Snapshot time includes Docker exec and client JVM startup. These data describe this small fixture on one runner, not production load.
