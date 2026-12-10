@@ -1,0 +1,45 @@
+{
+  "purpose": "CI replay of the exact saved numerical result while allowing two verified provenance fields to differ. No new experiment.",
+  "source_actions_run": 48543589304,
+  "primary_validation": {
+    "mode": "verified_reference_provenance_only",
+    "primary_raw_sha256": "fb023b87d5a0c546669a700fc5e717d58660a34425466811900bca72902c47cf",
+    "expected_primary_raw_sha256": "961bec7b1a53766f920aa2669ab32d9aad02d740e0d1871da6d97b6eac2de615",
+    "reference_primary_raw_sha256": "961bec7b1a53766f920aa2669ab32d9aad02d740e0d1871da6d97b6eac2de615",
+    "ignored_metadata_fields": [
+      "code_commit",
+      "code_sha256"
+    ],
+    "changed_metadata_fields": [
+      "code_commit",
+      "code_sha256"
+    ]
+  },
+  "evidence_sha256": "7d2b5855a1bd53a02bb0c214e37aac446504e9b2ce39a925f81689c9950804e7",
+  "all_prediction_lists_exactly_equal": true,
+  "primary_fault_windows": {
+    "n": 90,
+    "top1_count": 75,
+    "top1": 0.8333333333333334,
+    "top3_count": 90,
+    "top3": 1.0,
+    "mrr": 0.9037037037037037
+  },
+  "sensitivity_fault_windows": {
+    "n": 90,
+    "top1_count": 81,
+    "top1": 0.9,
+    "top3_count": 89,
+    "top3": 0.9888888888888889,
+    "mrr": 0.9407407407407408
+  },
+  "frozen_files_unchanged": true,
+  "frozen_files_sha256": {
+    "eval/results/rca-ranking-2026-12-10/metrics-exploration/predictions.json": "961bec7b1a53766f920aa2669ab32d9aad02d740e0d1871da6d97b6eac2de615",
+    "eval/ranking/metrics-sensitivity-protocol.json": "01a1090d24943320ab3400c97636d7372da9efc39fb51695cf5272237ed71324",
+    "eval/results/rca-ranking-2026-12-10/metrics-exploration/evaluation.json": "d14c59e4638b2032eac96fbc86025538e29a5847dc994b94fc11997e731db922",
+    "eval/results/rca-ranking-2026-12-10/metrics-sensitivity/predictions.json": "3cc8975e380e95d85111035ce8ef7172bd60cb3276c9382645603452ed3a5562",
+    "eval/results/rca-ranking-2026-12-10/metrics-sensitivity/evaluation.json": "74530d17e011bec76cc83e028c897265b0017791a4f45d13475f79355ddab442"
+  },
+  "validator_code_sha256": "c4f5ef180659ec4f98e3ad9a0be710a524a06b09f17534791a589916dbee9c09"
+}

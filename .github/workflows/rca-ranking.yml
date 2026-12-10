@@ -120,7 +120,7 @@ jobs:
       - name: Replay the fixed metric sensitivity check
         if: ${{ success() && matrix.cohort == 're2' }}
         run: |
-          python -m eval.ranking.metric_sensitivity run --primary run/metrics/predictions.json --evidence run/metrics/metric-evidence.jsonl.gz --protocol eval/ranking/metrics-sensitivity-protocol.json --output run/metrics-sensitivity/predictions.json
+          python -m eval.ranking.metric_sensitivity run --primary run/metrics/predictions.json --reference-primary eval/results/rca-ranking-2026-12-10/metrics-exploration/predictions.json --evidence run/metrics/metric-evidence.jsonl.gz --protocol eval/ranking/metrics-sensitivity-protocol.json --output run/metrics-sensitivity/predictions.json
           python -m eval.ranking.metric_sensitivity evaluate --primary run/metrics/predictions.json --variant run/metrics-sensitivity/predictions.json --answers run/answers.json --output-dir run/metrics-sensitivity
       - name: Save reproducible evidence
         if: always()

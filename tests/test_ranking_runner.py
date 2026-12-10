@@ -37,14 +37,14 @@ def options(tmp_path, *, failed_evaluation=(), failed_calibration=()):
 def test_case_failure_is_saved_and_later_cases_run_without_repeated_payload_writes(tmp_path, monkeypatch):
     argv, output = options(tmp_path, failed_evaluation={"two"})
     writes = []
-    write_text = Path.write_text
+    open_path = Path.open
 
-    def record_write(path, *args, **kwargs):
-        if path.name == output.name + ".part":
+    def record_write(path, mode="r", *args, **kwargs):
+        if path.name == output.name + ".part" and "w" in mode:
             writes.append(path)
-        return write_text(path, *args, **kwargs)
+        return open_path(path, mode, *args, **kwargs)
 
-    monkeypatch.setattr(Path, "write_text", record_write)
+    monkeypatch.setattr(Path, "open", record_write)
     assert run_blind.main(argv) == 1
     payload = json.loads(output.read_text())
     assert payload["status"] == "incomplete"
@@ -57,6 +57,25 @@ def test_case_failure_is_saved_and_later_cases_run_without_repeated_payload_writ
     assert payload["predictions"]["two"]["error"]["type"] == "ValueError"
     assert payload["predictions"]["three"]["status"] == "completed"
     assert len(writes) == 1
+
+
+def test_streamed_json_preserves_the_previous_serializer_bytes(tmp_path):
+    payload = {"message": "Ошибка: café", "values": [None, True, 0, 1.5, 1e-12],
+               "nested": {"items": ["first", "second"], "empty": {}}}
+    path = tmp_path / "output.json"
+    run_blind.write_json_atomic(path, payload)
+    expected = (json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8")
+    assert path.read_bytes() == expected
+    assert not path.with_name(path.name + ".part").exists()
+
+
+def test_streamed_json_error_preserves_the_existing_output(tmp_path):
+    path = tmp_path / "output.json"
+    previous = b'{"previous": true}\n'
+    path.write_bytes(previous)
+    with pytest.raises(ValueError):
+        run_blind.write_json_atomic(path, {"written_prefix": [1, 2, 3], "invalid": float("nan")})
+    assert path.read_bytes() == previous
 
 
 def test_calibration_failure_does_not_apply_a_smaller_reference_set(tmp_path, monkeypatch):

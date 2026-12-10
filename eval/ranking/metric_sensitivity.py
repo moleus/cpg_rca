@@ -57,13 +57,57 @@ def tie_metrics(prediction: dict, truth: str):
     raise AssertionError("Truth not assigned to a score group")
 
 
-def run(primary_path: Path, evidence_path: Path, protocol_path: Path, output: Path):
+def validate_primary(primary_path: Path, expected_sha256: str, reference_primary: Path | None = None):
+    """Allow only two provenance fields to differ from a hash-verified reference.
+
+    Without an explicit reference, the original raw-file hash remains required.
+    Canonical JSON comparison retains all other fields and distinguishes number
+    and boolean values. It does not ignore new fields or nested provenance keys.
+    """
+    actual_sha256 = sha256(primary_path)
+    reference_sha256 = sha256(reference_primary) if reference_primary is not None else None
+    if reference_primary is not None and reference_sha256 != expected_sha256:
+        raise ValueError("Reference primary prediction hash mismatch")
+    if actual_sha256 != expected_sha256 and reference_primary is None:
+        raise ValueError("Primary prediction hash mismatch; a verified --reference-primary is required")
+    primary = json.loads(primary_path.read_text())
+    if not isinstance(primary, dict):
+        raise ValueError("Primary prediction must be a JSON object")
+    validation = {
+        "mode": "exact_raw_sha256",
+        "primary_raw_sha256": actual_sha256,
+        "expected_primary_raw_sha256": expected_sha256,
+        "reference_primary_raw_sha256": reference_sha256,
+        "ignored_metadata_fields": [],
+        "changed_metadata_fields": [],
+    }
+    if actual_sha256 != expected_sha256:
+        reference = json.loads(reference_primary.read_text())
+        if not isinstance(reference, dict):
+            raise ValueError("Reference primary prediction must be a JSON object")
+        allowed = ("code_commit", "code_sha256")
+
+        def compared_content(value):
+            return json.dumps({key: child for key, child in value.items() if key not in allowed},
+                              sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+
+        if compared_content(primary) != compared_content(reference):
+            raise ValueError("Primary prediction differs from the verified reference beyond allowed provenance fields")
+        validation.update({
+            "mode": "verified_reference_provenance_only",
+            "ignored_metadata_fields": list(allowed),
+            "changed_metadata_fields": [key for key in allowed if (key in primary) != (key in reference)
+                                        or primary.get(key) != reference.get(key)],
+        })
+    return primary, validation
+
+
+def run(primary_path: Path, evidence_path: Path, protocol_path: Path, output: Path,
+        reference_primary: Path | None = None):
     protocol = json.loads(protocol_path.read_text())
-    if sha256(primary_path) != protocol["primary_predictions_sha256"]:
-        raise ValueError("Primary prediction hash mismatch")
+    primary, primary_validation = validate_primary(primary_path, protocol["primary_predictions_sha256"], reference_primary)
     if sha256(evidence_path) != protocol["source_evidence_sha256"]:
         raise ValueError("Source evidence hash mismatch")
-    primary = json.loads(primary_path.read_text())
     candidate_services = primary["candidate_services"]
     primary_ids = {kind: {x["case_id"] for x in values} for kind, values in primary["predictions"].items()}
     predictions = {"evaluation": [], "calibration": []}
@@ -91,6 +135,7 @@ def run(primary_path: Path, evidence_path: Path, protocol_path: Path, output: Pa
         values.sort(key=lambda x: x["case_id"])
     result = {"method": "median_change_max_without_floor", "study_status": "post-hoc sensitivity diagnostic",
               "primary_predictions_sha256": sha256(primary_path), "source_evidence_sha256": sha256(evidence_path),
+              "primary_validation": primary_validation,
               "protocol_sha256": sha256(protocol_path), "code_sha256": sha256(Path(__file__)),
               "candidate_services": candidate_services, "removed_metric_windows": removed,
               "service_windows_without_retained_metrics": no_evidence_services, "predictions": predictions}
@@ -98,7 +143,7 @@ def run(primary_path: Path, evidence_path: Path, protocol_path: Path, output: Pa
         raise FileExistsError(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
-    return {"predictions_sha256": sha256(output), "removed_metric_windows": removed,
+    return {"predictions_sha256": sha256(output), "primary_validation": primary_validation, "removed_metric_windows": removed,
             "service_windows_without_retained_metrics": no_evidence_services}
 
 
@@ -137,12 +182,14 @@ def main(argv=None):
     run_parser = commands.add_parser("run")
     for name in ("primary", "evidence", "protocol", "output"):
         run_parser.add_argument("--" + name, type=Path, required=True)
+    run_parser.add_argument("--reference-primary", type=Path,
+                            help="Frozen primary file whose raw SHA matches the protocol; permits only code_commit/code_sha256 changes")
     score_parser = commands.add_parser("evaluate")
     for name in ("primary", "variant", "answers", "output-dir"):
         score_parser.add_argument("--" + name, type=Path, required=True)
     args = parser.parse_args(argv)
     if args.command == "run":
-        result = run(args.primary, args.evidence, args.protocol, args.output)
+        result = run(args.primary, args.evidence, args.protocol, args.output, args.reference_primary)
     else:
         deterministic = evaluate(args.variant, args.answers, args.output_dir / "evaluation.json")
         report_path = args.output_dir / "evaluation.json"

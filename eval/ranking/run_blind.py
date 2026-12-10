@@ -81,6 +81,15 @@ def completion(cases):
                for name in ("completed", "failed", "pending")}}
 
 
+def write_json_atomic(path, payload):
+    """Stream JSON to a sibling file. Replace the output only after success."""
+    temporary = path.with_name(path.name + ".part")
+    with temporary.open("w", encoding="utf-8", newline="\n") as stream:
+        json.dump(payload, stream, ensure_ascii=False, indent=2, allow_nan=False)
+        stream.write("\n")
+    temporary.replace(path)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inputs", type=Path, required=True)
@@ -109,9 +118,7 @@ def main(argv=None):
     def write_payload():
         payload["provenance"]["wall_seconds"] = time.perf_counter() - started
         payload["provenance"]["peak_rss_bytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
-        temporary = args.output.with_name(args.output.name + ".part")
-        temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
-        temporary.replace(args.output)
+        write_json_atomic(args.output, payload)
 
     try:
         repo = Path(__file__).resolve().parents[2]
