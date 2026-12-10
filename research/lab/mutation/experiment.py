@@ -205,6 +205,11 @@ def main(argv=None) -> int:
              f"healthy run is accepted): {len(flagged)}/{visible_n}. "
              f"Run time: {meta['total_seconds']} s (setup and all program runs: {meta['run_seconds']} s); "
              f"localization seconds per method: {meta['method_seconds']}.\n")
+    if model is not None:
+        from research.lab.mutation.diagnose import diagnose, render as render_diagnosis
+        diagnosis = diagnose(program, model, healthy)
+        (out / "fsm_diagnosis.json").write_text(json.dumps(diagnosis, indent=1))
+        extra += "\n" + render_diagnosis(diagnosis)
     (out / "summary.md").write_text((out / "summary.md").read_text() + extra)
     print((out / "summary.md").read_text())
     del summary

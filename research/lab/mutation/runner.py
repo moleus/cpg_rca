@@ -5,6 +5,7 @@ uses the standard library only. It writes one JSON document:
 
     {"status": "ok" | "import_error",
      "records":  [{"rid", "level", "logger", "message"}, ...],   # observable logs
+     "sites":    [source line of each record or null],          # hidden oracle (diagnostics, masks)
      "results":  {rid: repr(normalized return value)},          # hidden output
      "coverage": {rid: [executed line numbers of the subject]},  # hidden, for M4 only
      "aborted":  [rid, ...]}                                     # step budget hit
@@ -32,10 +33,12 @@ class StepBudgetExceeded(BaseException):
 
 
 class Capture(logging.Handler):
-    def __init__(self):
+    def __init__(self, filename):
         super().__init__(level=logging.DEBUG)
+        self.filename = filename
         self.rid = None
         self.records = []
+        self.sites = []  # hidden oracle: source line of each record (None if not from the subject)
 
     def emit(self, record):
         self.records.append({
@@ -44,6 +47,7 @@ class Capture(logging.Handler):
             "logger": record.name,
             "message": record.getMessage(),
         })
+        self.sites.append(record.lineno if record.pathname == self.filename else None)
 
 
 class Tracer:
@@ -182,7 +186,7 @@ WORKLOADS = {
 
 
 def run(source: str, filename: str, workload: str) -> dict:
-    capture = Capture()
+    capture = Capture(filename)
     root = logging.getLogger()
     root.handlers[:] = [capture]
     root.setLevel(logging.DEBUG)
@@ -195,7 +199,7 @@ def run(source: str, filename: str, workload: str) -> dict:
         exec(compile(source, filename, "exec"), module.__dict__)
     except BaseException as error:  # noqa: BLE001 - a mutant may break the import
         return {"status": "import_error", "error": f"{type(error).__name__}: {error}",
-                "records": [], "results": {}, "coverage": {}, "aborted": []}
+                "records": [], "sites": [], "results": {}, "coverage": {}, "aborted": []}
     # Keep module-level log setup of the subject (for example propagate=False) from hiding records.
     for name in list(logging.root.manager.loggerDict):
         candidate = logging.getLogger(name)
@@ -225,10 +229,11 @@ def run(source: str, filename: str, workload: str) -> dict:
             # What a web framework logs for an unhandled error (not a subject log site).
             capture.records.append({"rid": rid, "level": "ERROR", "logger": "framework",
                                     "message": f"request aborted {value.strip('<>')}"})
+            capture.sites.append(None)
         results[rid] = value
         coverage[rid] = sorted(tracer.lines)
-    return {"status": "ok", "records": capture.records, "results": results,
-            "coverage": coverage, "aborted": aborted}
+    return {"status": "ok", "records": capture.records, "sites": capture.sites,
+            "results": results, "coverage": coverage, "aborted": aborted}
 
 
 def main(argv=None) -> int:

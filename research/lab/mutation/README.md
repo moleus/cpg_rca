@@ -125,6 +125,65 @@ retryservice with a fresh DOT, shopflow) and uploads `out/` as artifact
 `runs.jsonl` (all faulty logs), `healthy.json`, `meta.json` (CPG/FSM facts,
 timings).
 
+## Why the team FSM rejects healthy shopflow requests (diagnose.py)
+
+`diagnose.py` replays every healthy request twice: with the team template
+matcher, and with the true log site of each record (the runner keeps the source
+line of each record as a hidden oracle). The table goes to `summary.md` and
+`fsm_diagnosis.json`. Result on the first Actions run (Joern 4.0.478, 70
+requests, 442 records): 8/70 accepted with the matcher, 22/70 with true sites.
+
+| cause | rejected requests | records | minimal example |
+|---|---|---|---|
+| `raise` falls through in the Joern Python CFG; the exception leaves the method but the FSM continues after the `raise` | 31 | - | line 61 `cart is empty` then `raise`: FSM allows lines 67/70/72 next, observed line 234 `order rejected: invalid cart` (handler in the caller) |
+| except handler is entered only from the END of the try body, not from the call that raises | 17 | - | line 148 `charging primary provider`: FSM allows only line 151 next, observed line 154 `primary provider error attempt 1` |
+| `"...{}".format(x)` log argument: wrong template (`src/offline/log.py:_arg_nodes` skips the BLOCK argument that Joern makes for it; the template comes from reaching definitions of the logger receiver, i.e. from other log calls) | 14 (accepted with true sites) | 57 unmatched | line 87 `cart total 6` has template `coupon applied <*> coupon below minimum coupon not recognized <*>` |
+| same defect gives a duplicate template | - | 18 ambiguous | line 151 `primary charge succeeded` also matches line 154 (template `primary charge succeeded <*>`) |
+
+Not seen: f-strings and `%`-style arguments (not used in the subject; the
+classifier knows them), calls through `self.field` (the subject avoids them),
+restart after a terminal state (not used in full acceptance), interleaving
+(records are grouped by request id). `tests/test_team_python_defects.py` has two
+expectedFailure reproducers: the `.format` template and "log after `raise` is
+reachable". The two CFG causes come from the Joern export; a fix in FLOW would
+treat `<operator>.raise` as an exceptional exit and add edges from each call in
+a try body to its handlers.
+
+## e27: CPG-guided log placement (placement.py)
+
+Question: if we may add K log statements, where should they go so that faults
+become visible and easy to localize? Strategies (no labels, no mutation
+results): `cpg_greedy_w` / `cpg_greedy_u` (split the largest blind block of the
+FLOW unit graph; weighted by healthy execution count / unweighted),
+`function_entry` (first statement of the functions with the fewest logs),
+`error_paths` (`raise`/`return` in an `if`/`except` block without a log),
+`random_s0..s2`. K = 5, 10, 20, 40 (the table shows the K actually used).
+
+One probed variant of the subject has `probe_log.info("probe qab"); <stmt>`
+before every simple statement (105 probes in shopflow), on the same line, so all
+line numbers and mutant labels stay valid; it gets one Joern export. Each mutant
+is transplanted into the probed variant and run once; a configuration is a mask
+over records (enabled probes, disabled original logs), which equals a runtime
+switch because logging has no side effects here. The run checks that the probed
+variant with no probe enabled gives exactly the original logs and outputs. In the
+code model, disabled log calls are plain statements.
+
+Metrics per configuration: share of mutants visible in logs, "silent wrong
+output" mutants that become visible, wasted lines and EXAM of M1s and M2f on (a)
+main-cohort mutants visible at K=0 and (b) all non-equivalent main-cohort
+mutants (output, original logs or probe logs differ; a mutant without a
+diverging log gets the chance rank), paired bootstrap differences against K=0
+and against random placement with the same K, extra log records per request.
+
+The same run has the **log-density sweep**: a random 25/50/75 % of the original
+log statements removed (3 seeds), visibility and M1s vs M2f wasted lines.
+
+Run: `python -m research.lab.mutation.placement --subject shopflow --dot <probed DOT> --out out/e27 --workers 4`
+(`--write-probed FILE` writes the probed program for the Joern export).
+Limits: probes are always placed before a statement (never after a compound
+header); a strategy may find fewer than K positions (`error_paths` has 8 in
+shopflow); greedy needs the probed DOT.
+
 ## Limits
 
 - Synthetic subjects; "services" run in one process, so there is no network,

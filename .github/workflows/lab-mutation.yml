@@ -1,4 +1,4 @@
-name: e21 mutation-fault localization lab
+name: e21 mutation-fault localization lab (and e27 log placement)
 
 on:
   push:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   e21:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       PYTHONHASHSEED: '0'
       JOERN_VERSION: '4.0.478'
@@ -32,7 +32,7 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install -q -r eval/requirements-test.txt
       - name: Unit tests of the lab
-        run: python -m pytest -q tests/test_lab_mutation.py
+        run: python -m pytest -q -rx tests/test_lab_mutation.py tests/test_team_python_defects.py
       - name: Install Joern (pinned release and digest)
         run: |
           set -euo pipefail
@@ -61,6 +61,9 @@ jobs:
             echo "$1: $(wc -l < "out/cpg/$1/export.dot") DOT lines in $(( $(date +%s) - start )) s" | tee -a out/cpg/export.log
           }
           export_one shopflow research/lab/mutation/subjects/shopflow.py
+          # e27: one export of the shop variant with ALL candidate probes (masks are applied later)
+          python -m research.lab.mutation.placement --subject shopflow --write-probed out/probed/shopflow.py
+          export_one shopflow_probed out/probed/shopflow.py
           export_one retryservice services/retryservice/retry_service.py
           grep -o 'label="META_DATA"[^]]*' out/cpg/shopflow/export.dot | head -1 | tee -a out/cpg/export.log
       # Each experiment runs even if an earlier step failed. Without a DOT, the
@@ -74,10 +77,13 @@ jobs:
       - name: Shop subject (four in-process services)
         if: always()
         run: python -m research.lab.mutation.experiment --subject shopflow --dot out/cpg/shopflow/export.dot --out out/e21 --workers 4
+      - name: e27 log placement and log-density sweep (shop subject)
+        if: always()
+        run: python -m research.lab.mutation.placement --subject shopflow --dot out/cpg/shopflow_probed/export.dot --out out/e27 --workers 4
       - name: Summary
         if: always()
         run: |
-          for file in out/e21/*/summary.md; do cat "$file"; echo; done | head -c 900000 >> "$GITHUB_STEP_SUMMARY"
+          for file in out/e21/*/summary.md out/e27/*/placement.md; do cat "$file"; echo; done | head -c 900000 >> "$GITHUB_STEP_SUMMARY"
           cat out/cpg/export.log >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

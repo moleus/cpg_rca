@@ -205,11 +205,19 @@ class CodeModel:
                     for ret in target.return_node_ids:
                         for nxt in local_next:
                             edge((callee, ret), nxt)
+        self.all_log_units = frozenset(self.log_units)
         self.succ = succ
         self.pred: dict[tuple, set] = {node: set() for node in succ}
         for a, targets in succ.items():
             for b in targets:
                 self.pred[b].add(a)
+
+    def set_active_log_calls(self, call_ids=None) -> None:
+        """Treat only these log CALL ids as log sites (None: all). Other log calls are plain statements."""
+        if call_ids is None:
+            self.log_units = set(self.all_log_units)
+        else:
+            self.log_units = {self.unit_of_call[c] for c in call_ids if c in self.unit_of_call}
 
     @staticmethod
     def _bfs(adjacency, sources) -> dict:

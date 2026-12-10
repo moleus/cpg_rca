@@ -160,3 +160,36 @@ def test_divergence_and_masking():
     assert first_divergence(["a", "b", "c"], ["a", "x"]) == 1
     assert first_divergence(["a", "b"], ["a"]) == 1
     assert first_divergence([], ["a"]) == 0
+
+
+def test_transplant_keeps_the_mutation_and_the_other_probes():
+    from research.lab.mutation.placement import apply_insertions, insertions, probe_candidates, transplant
+    p = program()
+    probes = probe_candidates(p)
+    assert probes and all(pr.line in p.universe for pr in probes)
+    inserts = insertions(SOURCE, probes)
+    probed = apply_insertions(SOURCE, inserts)
+    assert len(probed.splitlines()) == len(SOURCE.splitlines())
+    assert Program(probed, ["Worker"]).universe == p.universe
+    for m in generate(p, "t"):
+        moved = transplant(SOURCE, m.source, inserts)
+        assert moved is not None, m.label()
+        stripped = moved
+        for _, text in inserts:
+            stripped = stripped.replace(text, "")
+        assert stripped == m.source, m.label()
+
+
+def test_greedy_splits_the_largest_blind_block():
+    from research.lab.mutation.placement import Probe, greedy
+
+    class Model:  # a straight line: log at unit 1, statements 2..9
+        succ = {("m", str(i)): {("m", str(i + 1))} for i in range(1, 9)}
+        succ[("m", "9")] = set()
+        unit_of_call = {"log": ("m", "1"), **{f"c{i}": ("m", str(i)) for i in range(2, 10)}}
+        unit_line = {("m", str(i)): 10 + i for i in range(1, 10)}
+
+    probes = [Probe(f"p{i}", 10 + i, 0, "f", False) for i in range(2, 10)]
+    calls = {f"p{i}": f"c{i}" for i in range(2, 10)}
+    picked = greedy(Model(), probes, calls, lambda line: 1, 2, {"log"})
+    assert [p.line for p in picked] == [15, 17]  # middle of 12..19, then of the larger rest 16..19
