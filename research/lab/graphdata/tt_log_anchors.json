@@ -1,0 +1,1895 @@
+{
+ "system": "tt",
+ "repository": "https://github.com/FudanSELab/train-ticket",
+ "commit": "e5ae0c3a4fa951980f9fe5640d6e077ab1852af9",
+ "source": "LOGGER messages and URL literals inside the same Java method; regular expressions only, no CPG and no telemetry.",
+ "anchors": [
+  {
+   "service": "ts-admin-basic-info-service",
+   "prefix": "MODIFY CONTACTS:",
+   "targets": [
+    "ts-contacts-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:63"
+  },
+  {
+   "service": "ts-admin-order-service",
+   "prefix": "[Get All Orders]",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:28"
+  },
+  {
+   "service": "ts-admin-order-service",
+   "prefix": "[Get Orders From ts-order-service successfully!]",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:28"
+  },
+  {
+   "service": "ts-admin-order-service",
+   "prefix": "[Get Orders From ts-order-service fail!]",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service"
+   ],
+   "level": "error",
+   "where": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:28"
+  },
+  {
+   "service": "ts-admin-order-service",
+   "prefix": "[Get Orders From ts-order-other-service successfully!]",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:28"
+  },
+  {
+   "service": "ts-admin-order-service",
+   "prefix": "[Get Orders From ts-order-other-service fail!]",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service"
+   ],
+   "level": "error",
+   "where": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:28"
+  },
+  {
+   "service": "ts-admin-order-service",
+   "prefix": "[Delete Order]",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:73"
+  },
+  {
+   "service": "ts-admin-order-service",
+   "prefix": "[Delete Order Other]",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:73"
+  },
+  {
+   "service": "ts-admin-order-service",
+   "prefix": "UPDATE ORDER INFO :",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:101"
+  },
+  {
+   "service": "ts-admin-order-service",
+   "prefix": "[Update Order]",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:101"
+  },
+  {
+   "service": "ts-admin-order-service",
+   "prefix": "[Add New Order Other]",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:101"
+  },
+  {
+   "service": "ts-admin-order-service",
+   "prefix": "[Add New Order]",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:131"
+  },
+  {
+   "service": "ts-admin-travel-service",
+   "prefix": "[Get All Travels]",
+   "targets": [
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:30"
+  },
+  {
+   "service": "ts-admin-travel-service",
+   "prefix": "[Get Travel From ts-travel-service successfully!]",
+   "targets": [
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:30"
+  },
+  {
+   "service": "ts-admin-travel-service",
+   "prefix": "[Get Travel From ts-travel-service fail!]",
+   "targets": [
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "error",
+   "where": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:30"
+  },
+  {
+   "service": "ts-admin-travel-service",
+   "prefix": "[Get Travel From ts-travel2-service successfully!]",
+   "targets": [
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:30"
+  },
+  {
+   "service": "ts-admin-travel-service",
+   "prefix": "[Get Travel From ts-travel2-service fail!]",
+   "targets": [
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "error",
+   "where": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:30"
+  },
+  {
+   "service": "ts-admin-travel-service",
+   "prefix": "Admin add new travel",
+   "targets": [
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:74"
+  },
+  {
+   "service": "ts-admin-travel-service",
+   "prefix": "Admin add new travel failed, trip id:",
+   "targets": [
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "error",
+   "where": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:74"
+  },
+  {
+   "service": "ts-admin-travel-service",
+   "prefix": "[Admin update travel failed]",
+   "targets": [
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:100"
+  },
+  {
+   "service": "ts-admin-travel-service",
+   "prefix": "[Admin update travel success]",
+   "targets": [
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:100"
+  },
+  {
+   "service": "ts-admin-travel-service",
+   "prefix": "Admin delete travel failed, trip id:",
+   "targets": [
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "error",
+   "where": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:127"
+  },
+  {
+   "service": "ts-admin-travel-service",
+   "prefix": "Admin delete travel success, trip id:",
+   "targets": [
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:127"
+  },
+  {
+   "service": "ts-auth-service",
+   "prefix": "LOGIN USER :",
+   "targets": [
+    "ts-verification-code-service"
+   ],
+   "level": "info",
+   "where": "ts-auth-service/src/main/java/auth/service/impl/TokenServiceImpl.java:48"
+  },
+  {
+   "service": "ts-auth-service",
+   "prefix": "Verification failed, userName:",
+   "targets": [
+    "ts-verification-code-service"
+   ],
+   "level": "info",
+   "where": "ts-auth-service/src/main/java/auth/service/impl/TokenServiceImpl.java:48"
+  },
+  {
+   "service": "ts-auth-service",
+   "prefix": "Incorrect username or password, username:",
+   "targets": [
+    "ts-verification-code-service"
+   ],
+   "level": "warn",
+   "where": "ts-auth-service/src/main/java/auth/service/impl/TokenServiceImpl.java:48"
+  },
+  {
+   "service": "ts-basic-service",
+   "prefix": "[Query For Station Id] stationName:",
+   "targets": [
+    "ts-station-service"
+   ],
+   "level": "info",
+   "where": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:109"
+  },
+  {
+   "service": "ts-basic-service",
+   "prefix": "Query for stationId error, stationName:",
+   "targets": [
+    "ts-station-service"
+   ],
+   "level": "warn",
+   "where": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:109"
+  },
+  {
+   "service": "ts-basic-service",
+   "prefix": "[Check Station Exists] stationName:",
+   "targets": [
+    "ts-station-service"
+   ],
+   "level": "info",
+   "where": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:125"
+  },
+  {
+   "service": "ts-basic-service",
+   "prefix": "[Query Train Type] Train Type:",
+   "targets": [
+    "ts-train-service"
+   ],
+   "level": "info",
+   "where": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:138"
+  },
+  {
+   "service": "ts-basic-service",
+   "prefix": "[Get Route By Id] Route ID\uff1a",
+   "targets": [
+    "ts-route-service"
+   ],
+   "level": "info",
+   "where": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:151"
+  },
+  {
+   "service": "ts-basic-service",
+   "prefix": "[Get Route By Id] Fail.",
+   "targets": [
+    "ts-route-service"
+   ],
+   "level": "warn",
+   "where": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:151"
+  },
+  {
+   "service": "ts-basic-service",
+   "prefix": "[Get Route By Id] Success.",
+   "targets": [
+    "ts-route-service"
+   ],
+   "level": "info",
+   "where": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:151"
+  },
+  {
+   "service": "ts-basic-service",
+   "prefix": "[Query For Price Config] RouteId:",
+   "targets": [
+    "ts-price-service"
+   ],
+   "level": "info",
+   "where": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:169"
+  },
+  {
+   "service": "ts-basic-service",
+   "prefix": "Response Resutl to String",
+   "targets": [
+    "ts-price-service"
+   ],
+   "level": "info",
+   "where": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:169"
+  },
+  {
+   "service": "ts-cancel-service",
+   "prefix": "[Send Email]",
+   "targets": [
+    "ts-notification-service"
+   ],
+   "level": "info",
+   "where": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:131"
+  },
+  {
+   "service": "ts-cancel-service",
+   "prefix": "[Change Order Status] Changing....",
+   "targets": [
+    "ts-order-service"
+   ],
+   "level": "info",
+   "where": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:225"
+  },
+  {
+   "service": "ts-cancel-service",
+   "prefix": "[Change Order Status] Changing....",
+   "targets": [
+    "ts-order-other-service"
+   ],
+   "level": "info",
+   "where": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:249"
+  },
+  {
+   "service": "ts-cancel-service",
+   "prefix": "[Draw Back Money] Draw back money...",
+   "targets": [
+    "ts-inside-payment-service"
+   ],
+   "level": "info",
+   "where": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:263"
+  },
+  {
+   "service": "ts-cancel-service",
+   "prefix": "[Get Order] Getting....",
+   "targets": [
+    "ts-order-service"
+   ],
+   "level": "info",
+   "where": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:291"
+  },
+  {
+   "service": "ts-cancel-service",
+   "prefix": "[Get Order] Getting....",
+   "targets": [
+    "ts-order-other-service"
+   ],
+   "level": "info",
+   "where": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:304"
+  },
+  {
+   "service": "ts-consign-service",
+   "prefix": "[ Insert new consign record]",
+   "targets": [
+    "ts-consign-price-service"
+   ],
+   "level": "info",
+   "where": "ts-consign-service/src/main/java/consign/service/ConsignServiceImpl.java:35"
+  },
+  {
+   "service": "ts-consign-service",
+   "prefix": "Order ID is :",
+   "targets": [
+    "ts-consign-price-service"
+   ],
+   "level": "info",
+   "where": "ts-consign-service/src/main/java/consign/service/ConsignServiceImpl.java:35"
+  },
+  {
+   "service": "ts-consign-service",
+   "prefix": "The handle date is",
+   "targets": [
+    "ts-consign-price-service"
+   ],
+   "level": "info",
+   "where": "ts-consign-service/src/main/java/consign/service/ConsignServiceImpl.java:35"
+  },
+  {
+   "service": "ts-consign-service",
+   "prefix": "The target date is",
+   "targets": [
+    "ts-consign-price-service"
+   ],
+   "level": "info",
+   "where": "ts-consign-service/src/main/java/consign/service/ConsignServiceImpl.java:35"
+  },
+  {
+   "service": "ts-consign-service",
+   "prefix": "SAVE consign info :",
+   "targets": [
+    "ts-consign-price-service"
+   ],
+   "level": "info",
+   "where": "ts-consign-service/src/main/java/consign/service/ConsignServiceImpl.java:35"
+  },
+  {
+   "service": "ts-consign-service",
+   "prefix": "SAVE consign result :",
+   "targets": [
+    "ts-consign-price-service"
+   ],
+   "level": "info",
+   "where": "ts-consign-service/src/main/java/consign/service/ConsignServiceImpl.java:35"
+  },
+  {
+   "service": "ts-consign-service",
+   "prefix": "[ Update consign record]",
+   "targets": [
+    "ts-consign-price-service"
+   ],
+   "level": "info",
+   "where": "ts-consign-service/src/main/java/consign/service/ConsignServiceImpl.java:71"
+  },
+  {
+   "service": "ts-execute-service",
+   "prefix": "[Execute Service][Execute Order] Executing....",
+   "targets": [
+    "ts-order-service"
+   ],
+   "level": "info",
+   "where": "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:125"
+  },
+  {
+   "service": "ts-execute-service",
+   "prefix": "[Execute Service][Execute Order] Executing....",
+   "targets": [
+    "ts-order-other-service"
+   ],
+   "level": "info",
+   "where": "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:138"
+  },
+  {
+   "service": "ts-execute-service",
+   "prefix": "[Execute Service][Get Order] Getting....",
+   "targets": [
+    "ts-order-service"
+   ],
+   "level": "info",
+   "where": "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:150"
+  },
+  {
+   "service": "ts-execute-service",
+   "prefix": "[Execute Service][Get Order] Getting....",
+   "targets": [
+    "ts-order-other-service"
+   ],
+   "level": "info",
+   "where": "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:163"
+  },
+  {
+   "service": "ts-food-service",
+   "prefix": "Get the Get Food Request Failed! Trip id is not suitable, date:",
+   "targets": [
+    "ts-food-map-service",
+    "ts-station-service",
+    "ts-travel-service"
+   ],
+   "level": "error",
+   "where": "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:140"
+  },
+  {
+   "service": "ts-food-service",
+   "prefix": "Get Train Food List!",
+   "targets": [
+    "ts-food-map-service",
+    "ts-station-service",
+    "ts-travel-service"
+   ],
+   "level": "info",
+   "where": "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:140"
+  },
+  {
+   "service": "ts-food-service",
+   "prefix": "Get the Get Food Request Failed!, date:",
+   "targets": [
+    "ts-food-map-service",
+    "ts-station-service",
+    "ts-travel-service"
+   ],
+   "level": "error",
+   "where": "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:140"
+  },
+  {
+   "service": "ts-food-service",
+   "prefix": "Get the Get Food Request Failed! foodStoresListResult is null, date:",
+   "targets": [
+    "ts-food-map-service",
+    "ts-station-service",
+    "ts-travel-service"
+   ],
+   "level": "error",
+   "where": "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:140"
+  },
+  {
+   "service": "ts-food-service",
+   "prefix": "Get the Get Food Request Failed! station status error, date:",
+   "targets": [
+    "ts-food-map-service",
+    "ts-station-service",
+    "ts-travel-service"
+   ],
+   "level": "error",
+   "where": "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:140"
+  },
+  {
+   "service": "ts-inside-payment-service",
+   "prefix": "[Inside Payment Service][Pay] Error. Order status Not allowed to Pay.",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-payment-service"
+   ],
+   "level": "info",
+   "where": "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:39"
+  },
+  {
+   "service": "ts-inside-payment-service",
+   "prefix": "Out pay result:",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-payment-service"
+   ],
+   "level": "info",
+   "where": "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:39"
+  },
+  {
+   "service": "ts-inside-payment-service",
+   "prefix": "Payment failed:",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-payment-service"
+   ],
+   "level": "error",
+   "where": "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:39"
+  },
+  {
+   "service": "ts-inside-payment-service",
+   "prefix": "Payment success, orderId:",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-payment-service"
+   ],
+   "level": "info",
+   "where": "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:39"
+  },
+  {
+   "service": "ts-inside-payment-service",
+   "prefix": "Payment failed: Order not exists, orderId:",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-payment-service"
+   ],
+   "level": "error",
+   "where": "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:39"
+  },
+  {
+   "service": "ts-inside-payment-service",
+   "prefix": "Pay Difference Failed, orderId:",
+   "targets": [
+    "ts-payment-service"
+   ],
+   "level": "error",
+   "where": "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:250"
+  },
+  {
+   "service": "ts-order-other-service",
+   "prefix": "Stations name list is :",
+   "targets": [
+    "ts-station-service"
+   ],
+   "level": "info",
+   "where": "ts-order-other-service/src/main/java/other/service/OrderOtherServiceImpl.java:200"
+  },
+  {
+   "service": "ts-order-service",
+   "prefix": "Name List is:",
+   "targets": [
+    "ts-station-service"
+   ],
+   "level": "info",
+   "where": "ts-order-service/src/main/java/order/service/OrderServiceImpl.java:184"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Verify Login] Success",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 1] Check Security",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 1] Check Security Fail, AccountId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "error",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 1] Check Security Complete.",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 2] Find contacts",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 2] Contacts Id:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Get Contacts] Fail,ContactsId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "error",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 2] Complete",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 3] Check tickets num",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 3] TripId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "TripAllDetail :",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Search For Trip Detail Information] error, TripId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "error",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "TripResponse :",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Check seat is enough], TripId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "warn",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Check seat is Not enough], TripId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "warn",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 3] Tickets Enough",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 4] Do Order",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Order] Order Travel Date:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Order Price] Price is:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Create Order Fail] Create Order Fail. OrderId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "error",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 4] Do Order Complete",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 5] Do not need to buy assurance",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 5] Preserve Buy Assurance Success",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 5] Buy Assurance Fail, assurance:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "warn",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 6] Buy Food Success",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 6] Buy Food Fail, OrderId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "error",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 6] Do not need to buy food",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "CONSIGN INFO :",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 7] Consign Success",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 7] Preserve Consign Fail, OrderId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "error",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Step 7] Do not need to consign",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Cancel Order Service][Get Order By Id]",
+   "targets": [
+    "ts-user-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:282"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Preserve Service][Add Assurance Type For Order]",
+   "targets": [
+    "ts-assurance-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:298"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Preserve Other Service][Get Station By  Name]",
+   "targets": [
+    "ts-station-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:312"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Preserve Other Service][Check Account Security] Checking....",
+   "targets": [
+    "ts-security-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:326"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Preserve Other Service][Get Trip All Detail Information] Getting....",
+   "targets": [
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:340"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Preserve Other Service][Get Contacts By Id is] Getting....",
+   "targets": [
+    "ts-contacts-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:354"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Preserve Other Service][Get Contacts By Id] Creating....",
+   "targets": [
+    "ts-order-other-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:368"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Preserve Service][Add Preserve food Order] Creating....",
+   "targets": [
+    "ts-food-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:383"
+  },
+  {
+   "service": "ts-preserve-other-service",
+   "prefix": "[Preserve Service][Add Condign] Creating Consign...",
+   "targets": [
+    "ts-consign-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:396"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 1] Check Security",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 1] Check Security Fail, AccountId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "error",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 1] Check Security Complete",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 2] Find contacts",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 2] Contacts Id:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Get Contacts] Fail,ContactsId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "error",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 2] Complete",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 3] Check tickets num",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 3] TripId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "TripAllDetail:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Search For Trip Detail Information] error, TripId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "error",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "TripResponse:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Check seat is enough], TripId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "warn",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Check seat is Not enough], TripId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "warn",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 3] Tickets Enough",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 4] Do Order",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Order] Order Travel Date:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Order Price] Price is:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Create Order Fail] Create Order Fail. OrderId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "error",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 4] Do Order Complete",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 5] Do not need to buy assurance",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 5] Buy Assurance Success",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 5] Buy Assurance Fail, assurance:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "warn",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 6] Buy Food Success",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 6] Buy Food Fail, OrderId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "error",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 6] Do not need to buy food",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "CONSIGN INFO :",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 7] Consign Success",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 7] Preserve Consign Fail, OrderId:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "error",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Step 7] Do not need to consign",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:36"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Cancel Order Service][Get Order By Id]",
+   "targets": [
+    "ts-user-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:279"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Preserve Service][Add Assurance For Order]",
+   "targets": [
+    "ts-assurance-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:293"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Preserve Other Service][Get Station Name]",
+   "targets": [
+    "ts-station-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:305"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Preserve Other Service][Check Security] Checking....",
+   "targets": [
+    "ts-security-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:320"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Preserve Other Service][Get Trip All Detail Information] Getting....",
+   "targets": [
+    "ts-travel-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:334"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Preserve Other Service][Get Contacts By Id] Getting....",
+   "targets": [
+    "ts-contacts-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:349"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Preserve Other Service][Get Contacts By Id] Creating....",
+   "targets": [
+    "ts-order-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:363"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Preserve Service][Add food Order] Creating....",
+   "targets": [
+    "ts-food-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:377"
+  },
+  {
+   "service": "ts-preserve-service",
+   "prefix": "[Preserve Service][Add Condign] Creating....",
+   "targets": [
+    "ts-consign-service"
+   ],
+   "level": "info",
+   "where": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:390"
+  },
+  {
+   "service": "ts-route-plan-service",
+   "prefix": "Candidate Route Number:",
+   "targets": [
+    "ts-route-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:150"
+  },
+  {
+   "service": "ts-route-plan-service",
+   "prefix": "Trips Response Unit Num:",
+   "targets": [
+    "ts-route-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:150"
+  },
+  {
+   "service": "ts-route-plan-service",
+   "prefix": "[Get Station Name]",
+   "targets": [
+    "ts-station-service"
+   ],
+   "level": "info",
+   "where": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:273"
+  },
+  {
+   "service": "ts-route-plan-service",
+   "prefix": "[Get Route By Id] Route ID\uff1a",
+   "targets": [
+    "ts-route-service"
+   ],
+   "level": "info",
+   "where": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:286"
+  },
+  {
+   "service": "ts-route-plan-service",
+   "prefix": "[Get Route By Id] Fail, RouteId:",
+   "targets": [
+    "ts-route-service"
+   ],
+   "level": "error",
+   "where": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:286"
+  },
+  {
+   "service": "ts-route-plan-service",
+   "prefix": "[Get Route By Id] Success.",
+   "targets": [
+    "ts-route-service"
+   ],
+   "level": "info",
+   "where": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:286"
+  },
+  {
+   "service": "ts-route-plan-service",
+   "prefix": "[Route Plan Get Trip][Size]",
+   "targets": [
+    "ts-travel-service"
+   ],
+   "level": "info",
+   "where": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:306"
+  },
+  {
+   "service": "ts-route-plan-service",
+   "prefix": "[Route Plan Get TripOther][Size]",
+   "targets": [
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:321"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "TrainNumber start with G|D",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:31"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "[distributeSeat] The result of getRouteResult is",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:31"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "Left ticket info is :",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:31"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "[distributeSeat 1] The result of getTrainTypeResult is",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:31"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "TrainNumber start with other capital",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:31"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "[distributeSeat 2] The result of getTrainTypeResult is",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:31"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "[distributeSeat] The request seat type is comfortClass and the total num is",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:31"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "[distributeSeat] The request seat type is economyClass and the total num is",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:31"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "[distributeSeat] Use the previous distributed seat number!",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:31"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "[distributeSeat] Use a new seat number!",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:31"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "Seat request To String:",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:171"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "[getLeftTicketOfInterval] TrainNumber start with G|D",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:171"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "[ getLeftTicketOfInterval] The result of getRouteResult is",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:171"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "Get Order tickets result is :",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:171"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "[getLeftTicketOfInterval] The result of getTrainTypeResult is",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:171"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "[getLeftTicketOfInterval] TrainNumber start with other capital",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:171"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "[getLeftTicketOfInterval] The result of getRouteResult is",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:171"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "[getLeftTicketOfInterval] The request seat type is confortClass and the total num is",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:171"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "[getLeftTicketOfInterval] The request seat type is economyClass and the total num is",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:171"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "[getLeftTicketOfInterval] The previous distributed seat number is usable!",
+   "targets": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-travel2-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:171"
+  },
+  {
+   "service": "ts-seat-service",
+   "prefix": "Configs is :",
+   "targets": [
+    "ts-config-service"
+   ],
+   "level": "info",
+   "where": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:304"
+  },
+  {
+   "service": "ts-security-service",
+   "prefix": "[Get Order Info For Security] Getting....",
+   "targets": [
+    "ts-order-service"
+   ],
+   "level": "info",
+   "where": "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:115"
+  },
+  {
+   "service": "ts-security-service",
+   "prefix": "[Get Order Info For Security] Last One Hour:",
+   "targets": [
+    "ts-order-service"
+   ],
+   "level": "info",
+   "where": "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:115"
+  },
+  {
+   "service": "ts-security-service",
+   "prefix": "[Get Order Other Info For Security] Getting....",
+   "targets": [
+    "ts-order-other-service"
+   ],
+   "level": "info",
+   "where": "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:130"
+  },
+  {
+   "service": "ts-security-service",
+   "prefix": "[Get Order Other Info For Security] Last One Hour:",
+   "targets": [
+    "ts-order-other-service"
+   ],
+   "level": "info",
+   "where": "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:130"
+  },
+  {
+   "service": "ts-travel-plan-service",
+   "prefix": "Seat Request is:",
+   "targets": [
+    "ts-seat-service"
+   ],
+   "level": "info",
+   "where": "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:202"
+  },
+  {
+   "service": "ts-travel-service",
+   "prefix": "Ts-basic-service ticket info is:",
+   "targets": [
+    "ts-order-service",
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:212"
+  },
+  {
+   "service": "ts-travel-service",
+   "prefix": "Order info is:",
+   "targets": [
+    "ts-order-service",
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:212"
+  },
+  {
+   "service": "ts-travel-service",
+   "prefix": "calculate time\uff1a",
+   "targets": [
+    "ts-order-service",
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:212"
+  },
+  {
+   "service": "ts-travel-service",
+   "prefix": "Query for Station id is:",
+   "targets": [
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:338"
+  },
+  {
+   "service": "ts-travel-service",
+   "prefix": "[Travel Service][Get Route By Id] Route ID\uff1a",
+   "targets": [
+    "ts-route-service"
+   ],
+   "level": "info",
+   "where": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:351"
+  },
+  {
+   "service": "ts-travel-service",
+   "prefix": "Routes Response is :",
+   "targets": [
+    "ts-route-service"
+   ],
+   "level": "info",
+   "where": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:351"
+  },
+  {
+   "service": "ts-travel-service",
+   "prefix": "Seat request To String:",
+   "targets": [
+    "ts-seat-service"
+   ],
+   "level": "info",
+   "where": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:370"
+  },
+  {
+   "service": "ts-travel-service",
+   "prefix": "Get Rest tickets num is:",
+   "targets": [
+    "ts-seat-service"
+   ],
+   "level": "info",
+   "where": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:370"
+  },
+  {
+   "service": "ts-travel2-service",
+   "prefix": "Ticket info  is:",
+   "targets": [
+    "ts-order-other-service",
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:214"
+  },
+  {
+   "service": "ts-travel2-service",
+   "prefix": "Order other Ticket info  is:",
+   "targets": [
+    "ts-order-other-service",
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:214"
+  },
+  {
+   "service": "ts-travel2-service",
+   "prefix": "Get tickets warn.Sold ticket Info doesn't exist,Departure Time:",
+   "targets": [
+    "ts-order-other-service",
+    "ts-ticketinfo-service"
+   ],
+   "level": "warn",
+   "where": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:214"
+  },
+  {
+   "service": "ts-travel2-service",
+   "prefix": "[getTickets] route:",
+   "targets": [
+    "ts-order-other-service",
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:214"
+  },
+  {
+   "service": "ts-travel2-service",
+   "prefix": "calculate time\uff1a",
+   "targets": [
+    "ts-order-other-service",
+    "ts-ticketinfo-service"
+   ],
+   "level": "info",
+   "where": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:214"
+  },
+  {
+   "service": "ts-travel2-service",
+   "prefix": "[Get Route By Id] Route ID\uff1a",
+   "targets": [
+    "ts-route-service"
+   ],
+   "level": "info",
+   "where": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:366"
+  },
+  {
+   "service": "ts-travel2-service",
+   "prefix": "[Get Route By Id] Fail.Route not found,RouteId:",
+   "targets": [
+    "ts-route-service"
+   ],
+   "level": "error",
+   "where": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:366"
+  },
+  {
+   "service": "ts-travel2-service",
+   "prefix": "[Get Route By Id] Success.",
+   "targets": [
+    "ts-route-service"
+   ],
+   "level": "info",
+   "where": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:366"
+  },
+  {
+   "service": "ts-travel2-service",
+   "prefix": "Seat request To String:",
+   "targets": [
+    "ts-seat-service"
+   ],
+   "level": "info",
+   "where": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:385"
+  },
+  {
+   "service": "ts-travel2-service",
+   "prefix": "Get Rest tickets num is:",
+   "targets": [
+    "ts-seat-service"
+   ],
+   "level": "info",
+   "where": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:385"
+  },
+  {
+   "service": "ts-user-service",
+   "prefix": "CALL TO AUTH",
+   "targets": [
+    "ts-auth-service"
+   ],
+   "level": "info",
+   "where": "ts-user-service/src/main/java/user/service/impl/UserServiceImpl.java:69"
+  }
+ ]
+}

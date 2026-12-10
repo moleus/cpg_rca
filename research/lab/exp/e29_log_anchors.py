@@ -37,41 +37,71 @@ from research.lab import core, graphs, signals
 from research.lab.exp import e25_missing_telemetry as e25
 
 META = {"id": "e29", "title": "Per-edge log evidence from CPG log-to-RPC anchors",
-        "datasets": ["RE3-OB", "RE2-OB"], "baseline": "metric_max_z"}
+        "datasets": ["RE3-OB", "RE2-OB", "RE3-TT", "RE2-TT"], "baseline": "metric_max_z"}
 
-ANCHORS = json.loads((graphs.HERE / "ob_log_anchors.json").read_text())["anchors"]
+# ob: log sites tied to typed RPC calls by the team's Joern FLOW (6 anchors).
+# tt: LOGGER messages and URL literals of the same Java method, regular expressions (197 anchors);
+#     a coarser, Joern-free approximation of the same link, see tools/tt_log_anchors.py.
+_FILES = {"ob": "ob_log_anchors.json", "tt": "tt_log_anchors.json"}
 _WORDS = re.compile(r"[a-z_]+")
+_counts: dict = {}
+
+
+def load_anchors(system: str) -> list:
+    return json.loads((graphs.HERE / _FILES[system]).read_text())["anchors"]
 
 
 def normal(text: str) -> str:
     return " ".join(_WORDS.findall(text.lower()))
 
 
-def anchor_scores(view, anchors):
-    logs = view.logs(view.pre[0], view.post[1])
+def anchor_counts(view, anchors) -> list:
+    """Per anchor: (lines before, lines after) in the caller's log. Cached per window."""
+    key = (view.dataset, view.cid, view.shift)
+    if key not in _counts:
+        _counts.clear()
+        logs = view.logs(view.pre[0], view.post[1])
+        result = [(0, 0)] * len(anchors)
+        by_caller = {}
+        for index, anchor in enumerate(anchors):
+            by_caller.setdefault(anchor["service"], []).append(index)
+        for caller, indexes in by_caller.items():
+            own = logs.loc[logs.service == caller] if len(logs) else logs
+            if not len(own):
+                continue
+            late = (own.t >= 0).to_numpy()
+            codes, unique = own.message.factorize()
+            unique = unique.to_series().reset_index(drop=True)
+            if view.system == "ob":
+                keyed = unique.map(lambda m: normal(m[:160]))
+            for index in indexes:
+                if view.system == "ob":
+                    hit_unique = keyed.str.startswith(normal(anchors[index]["prefix"])).to_numpy()
+                else:
+                    hit_unique = unique.str.contains(anchors[index]["prefix"], regex=False).to_numpy()
+                hit = hit_unique[codes]
+                result[index] = (int((hit & ~late).sum()), int((hit & late).sum()))
+        _counts[key] = result
+    return _counts[key]
+
+
+def anchor_scores(view, anchors, targets=None):
+    counts = anchor_counts(view, anchors)
     result = {}
-    if not len(logs):
-        return result
-    for caller in {a["service"] for a in anchors}:
-        own = logs.loc[logs.service == caller]
-        if not len(own):
+    for index, (c_pre, c_post) in enumerate(counts):
+        if c_pre + c_post == 0:
             continue
-        unique = own.message.drop_duplicates()
-        keys = dict(zip(unique, unique.map(lambda m: normal(m[:160]))))
-        text = own.message.map(keys)
-        for anchor in (a for a in anchors if a["service"] == caller):
-            hit = text.str.startswith(normal(anchor["prefix"]))
-            c_pre, c_post = int((hit & (own.t < 0)).sum()), int((hit & (own.t >= 0)).sum())
-            z = abs(float(signals.poisson_z(c_pre, c_post, view.pre[1] - view.pre[0], view.post[1] - view.post[0])))
-            for target in anchor["targets"]:
-                result[target] = max(result.get(target, 0.0), z / len(anchor["targets"]))
+        z = abs(float(signals.poisson_z(c_pre, c_post, view.pre[1] - view.pre[0], view.post[1] - view.post[0])))
+        names = targets[index] if targets else anchors[index]["targets"]
+        for target in names:
+            result[target] = max(result.get(target, 0.0), z / len(names))
     return result
 
 
-def permuted(seed, candidates):
+def permuted_targets(anchors, seed, candidates):
     names = sorted(candidates)
     mapping = dict(zip(names, np.random.default_rng(seed).permutation(names)))
-    return [{**a, "targets": [str(mapping.get(t, t)) for t in a["targets"]]} for a in ANCHORS]
+    return [[str(mapping.get(t, t)) for t in a["targets"]] for a in anchors]
 
 
 def text_mention(view):
@@ -81,7 +111,7 @@ def text_mention(view):
         return result
     lowered = logs.message.str.lower()
     for service in view.candidates:
-        stem = service.replace("service", "")
+        stem = service.replace("ts-", "").replace("-service", "").replace("service", "")
         if len(stem) < 4:
             continue
         hit = lowered.str.contains(stem, regex=False) & (logs.service != service)
@@ -103,24 +133,26 @@ def caller_log_graph(view, static):
 
 def rankers(ctx):
     static = graphs.static_graph(ctx.system) or {}
+    anchors = load_anchors(ctx.system)
     variants = {"metric_max_z": lambda v: signals.metric_scores(v),
-                "anchor_cpg": lambda v: anchor_scores(v, ANCHORS),
+                "anchor_cpg": lambda v: anchor_scores(v, anchors),
                 "text_mention": text_mention,
                 "caller_log_graph": lambda v: caller_log_graph(v, static)}
     for seed in (1, 2, 3):
-        variants[f"anchor_perm{seed}"] = lambda v, k=seed: anchor_scores(v, permuted(k, v.candidates))
-    return variants
+        variants[f"anchor_perm{seed}"] = lambda v, k=seed: anchor_scores(
+            v, anchors, permuted_targets(anchors, k, v.candidates))
+    return variants, anchors
 
 
 def build(ctx):
-    return rankers(ctx)
+    return rankers(ctx)[0]
 
 
 def custom(ctx):
     truth = core.load_truth(ctx)
     index, views = core.open_dataset(ctx)
-    variants = rankers(ctx)
-    anchored = {t for a in ANCHORS for t in a["targets"]}
+    variants, anchors = rankers(ctx)
+    anchored = {t for a in anchors for t in a["targets"]}
     rows = {name: {"all": [], "anchored_root": []} for name in variants}
     roots = {}
     for view in views():
@@ -140,6 +172,6 @@ def custom(ctx):
         return {"n": len(outcomes), "top1": round(float(np.mean([o["top1"] for o in outcomes])), 4),
                 "top3": round(float(np.mean([o["top3"] for o in outcomes])), 4)}
     return {"scenario": "telemetry of the true root is hidden; labels build the scenario and score it",
-            "anchors": [{k: a[k] for k in ("service", "prefix", "targets")} for a in ANCHORS],
+            "anchors": len(anchors), "anchor_source": _FILES[ctx.system],
             "root_counts": roots, "roots_with_anchor": sorted(anchored & set(roots)),
             "masked": {name: {group: table(values) for group, values in groups.items()} for name, groups in rows.items()}}
