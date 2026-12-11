@@ -30,7 +30,7 @@ SETS = {
 GRAPH_SETS = ["logs", "traces", "metrics", "lt", "all", "logs_new"]
 PRIMITIVE = {"logs": "log_vol", "traces": "tr_lat", "metrics": "m_max", "lt": "tr_lat", "all": "m_max", "logs_new": "log_new",
              "lt_new": "tr_lat", "all_new": "m_max"}
-ALGOS = ["ppr", "fr1", "frT", "fb", "blind"]
+ALGOS = ["ppr", "fr1", "frT", "fb", "blind", "fs"]
 SEEDS = (1, 2, 3)
 
 
@@ -270,6 +270,9 @@ def graph_scores(algo: str, graph: dict, a: dict, candidates: list, present: set
     b = blind(graph, a, candidates)
     if algo == "blind":
         return b
+    if algo == "fs":
+        # silent services (no telemetry after the boundary) with a clearly unexplained anomalous caller are placed above all reporting services
+        return {c: (a[c] if c in present else (1.0 + b[c] if b[c] >= 0.1 else 0.0)) for c in candidates}
     return {c: (a[c] if c in present else b[c]) for c in candidates}  # fb: own anomaly when the service reports, else blind
 
 
@@ -299,6 +302,9 @@ def all_variants(case: Case, static) -> tuple[dict, dict]:
         variants[f"set:{name}"] = scores
     present = case.has_telemetry()
     sources = graph_sources(case, static)
+    flat = {c: 1.0 for c in cands}
+    for source, g in sources.items():  # structure-only control: restart uniformly, no evidence
+        variants[f"g:ppr:{source}:uniform"] = ppr(g, flat, cands)
     for sname in GRAPH_SETS:
         a = anomaly(fused[sname], cands)
         for source, g in sources.items():
