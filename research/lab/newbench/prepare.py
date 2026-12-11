@@ -80,7 +80,7 @@ def parse_metrics(folder: Path) -> pd.DataFrame:
         frame = pd.read_csv(path)
         pod = str(frame.PodName.iloc[0])
         service = service_of(pod)
-        frame = frame.set_index("TimeStamp")
+        frame = frame.drop_duplicates("TimeStamp").set_index("TimeStamp")
         for column in frame.columns:
             if column in ("Time", "PodName") or column.startswith("Node"):
                 continue

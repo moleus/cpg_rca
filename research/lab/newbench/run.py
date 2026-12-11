@@ -201,6 +201,8 @@ def main(argv=None):
     summary["fine"] = fsum
     (out / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
     print(json.dumps({k: summary[k] for k in ("system", "n_cases", "n_errors")}))
+    if len(errors) > len(cases) // 4:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
