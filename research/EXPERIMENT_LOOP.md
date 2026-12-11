@@ -184,3 +184,61 @@ This corpus has already informed method choices. A further test on it is explora
 The CPG study needs separate input with trace ID, span ID, precise event order, and the matching source revision. Do not replace missing order with file order or call that a CPG result.
 
 The monitor remains active. It should read this completed result before it starts a new test. It should act on the calibration question above, not rerun this finished comparison without a change.
+
+## Research review: new user direction on 2026-12-11
+
+The user asks which code relations can provide useful evidence with sparse metrics and logs, including missing events. The user also asks to read the other agent's night experiments. This updates the immediate research priority. It does not authorize edits to the other agent's branches, master, or PR #13.
+
+The workload branch remains at scoring result commit `808dd58e1c72cf7362de3832e31b4b41caceae99` before this documentation change. There is no executed iteration 2 calibration test. The next-calibration section above is a proposed test, not a result.
+
+The earlier trace/span ID requirement applies to the per-request sequence arm. It does not rule out source constraints from one event, values, exception chains, object keys, or aggregated alternative outcomes. These require their own observation checks.
+
+### Read-only adjacent experiments
+
+- Lab branch: `research/exp-lab-2026-12-11`, SHA `087c1652b1f2ca4b7607194e1a42318216171a76`.
+- [Current lab run 48737447243](https://github.com/moleus/cpg_rca/actions/runs/48737447243). At 07:42 UTC, only its E30 RE2-TT job remained active. No job was cancelled or duplicated.
+- [Earlier log-anchor run 48655993096](https://github.com/moleus/cpg_rca/actions/runs/48655993096).
+- [Earlier fixed-extraction mutation run 48658643942](https://github.com/moleus/cpg_rca/actions/runs/48658643942).
+- Propagation archive branch: `research/exp-propagation-bench-2026-12-11`, SHA `5aa34e919242aabe6f75a3eb42a68779af766b6d`, [run 48737586918](https://github.com/moleus/cpg_rca/actions/runs/48737586918). This is an archive inspection, not RCA evaluation. Its listing job was active at 07:42 UTC.
+
+These are read-only research references. They are not publication targets for this loop. Continue to observe the active runs without a duplicate. Do not select a winning parameter from the completed test labels.
+
+### New evidence and limits
+
+E29 log-to-call anchors score 0.80 Top-1 on RE3-OB versus 0.50 for service names in log text. On RE2-OB the values are 0.1389 and 0.1222; one wrong mapping scores 0.1444. A source-aware local-method control is still needed.
+
+Completed E30 RE3 jobs show that the scoring assumption matters. Static PageRank gives 24/30 unique first ranks on OB and 0/30 on TT. A log-novelty control gives 18/30 on each. Trace-based explain-away gives 28/30 and 21/30. It uses pre-incident spans, so this is not a zero-trace result. E30 windows and tie policy differ from this branch's workload study.
+
+In completed E30 RE2-OB, Top-1 with partial tie credit is 7.78% for log fusion, 12.22% for static PageRank, and 15.00% and 14.44% for two wrong static mappings. A broad claim of graph improvement is still unsupported. All four root service classes in RE3-OB are leaves in the saved OB graph, which omits cart-to-Redis. Add a caller/leaf-role prior and degree-preserving edge controls before crediting exact topology.
+
+The fixed E21 FLOW model improves function Top-1 from 0.491 to 0.555 on 283 log-visible mutants. Its FSM gives no further improvement. These are synthetic mutations of one program with request IDs and a healthy reference graph. Twenty-six mutations change the output but not the original logs. The tested CPG-greedy path probes in E27 make none of these 26 visible, even at 40 probes.
+
+The original workload comparison still has zero recognized trace/span correlations in logs and zero evaluable CPG sequence cases. Its 120 recordings contain 40 service/fault families. Neither this review nor the earlier replay measures live traffic or saturation.
+
+The compact [read-only audit](results/graph-information-audit-2026-12-11.json) records metrics, source SHAs, run IDs and verified artifact ZIP digests. The detailed analysis is [GRAPH_INFORMATION.md](GRAPH_INFORMATION.md).
+
+### Verified error in the archive probe
+
+[Probe job 149821695232](https://github.com/moleus/cpg_rca/actions/runs/48737586918/job/149821695232) is green but ends with `io.UnsupportedOperation: seek` at `resp.fp.tell()`. Its command pipes Python through `head` and `tee` under `bash -e`, without `pipefail`. Thus the shell masks the Python failure. Some schemas were printed; final archive totals were not. Do not count this as a completed dataset validation. Do not fix the other branch from this loop.
+
+### Decision and preregistered next question
+
+H4-source: with the same native logs, exception chain and deployed faulty source, typed control/data/callback relations reduce source inspection effort relative to template matching plus the surrounding method and direct calls. Missing disabled or uncollected logs must produce unknown evidence, not proof of an unexecuted path.
+
+Use the six [OpenSearch case cards](cases/opensearch-graph-obligations-2026-12-11.json) as development cases. Issue #21304 tests a missing callback obligation. Issue #20550 tests stale state that prevents retry progress. The other cases test object lifetime, incomplete futures, lock order and missing retry triggers. Their issue/fix/test sources were checked. No local or CI reproductions of these six cases were run in this review.
+
+Before a new accuracy run, pass the reproduction and observation gates in GRAPH_INFORMATION.md. Build from the deployed faulty revision. Exclude fix text, issue explanations, test names, and injection-hook logs from ranking input. Include code-only, local-source, no-edge, and typed wrong-edge controls. Preserve failures and unknown cases. Reserve new bugs for validation; these inspected cases are not a blind test set.
+
+This update adds documentation, evidence, and a read-only signal coverage audit. No ranking code, weights, original inputs, seeds or workflows change. No new run is justified by a documentation change. Healthy-only calibration remains a separate alarm question. It cannot create missing CPG evidence. The immediate next step is a reproducible native-log observation check for a real callback or retry defect. A second candidate is the checkout email success/failure pair: control dependence could define a failure fraction without trace IDs. Check its native-log coverage before running a new ranking experiment. Compare it with grouping derived from the same local source.
+
+The existing hourly monitor was paused when checked. It was resumed under the user's instruction to continue watching. Its scope and schedule were preserved. No second monitor was created. It must read this updated decision before any further experiment.
+
+### Outcome-pair availability gate
+
+The local audit read all 120 pinned RCAEval log files, without ranking or fault-label columns. Case identifiers contain label strings; these were not parsed or used. Every input hash and count is stored in [email-pair-coverage-2026-12-11.json](results/email-pair-coverage-2026-12-11.json). The script is [audit_email_pair.py](audit_email_pair.py). A second offline execution matched all per-case counts and hashes. Zero data-read errors occurred. The pinned manifest checksum is checked before use.
+
+For 300-second incident windows, RE2-OB has 11,455 success records and 16 failure records; 90/90 windows have a denominator, and 3/90 contain a failure. RE3-OB has 663 success records and 833 failure records; 29/30 have a denominator, and 15/30 contain a failure. Both healthy and donor windows have zero records of this failure template. Therefore the next comparison must include template novelty and the local-source grouping control. These counts do not measure RCA accuracy.
+
+The matched upstream source is `cd7185dbb0818991ba8ec452d1770a85e8ad4c9b`, not a confirmed deployed dataset SHA. Failure is WARN and success is INFO; unequal delivery can bias the observed fraction. A hanging call can produce neither event. Preserve these limits and the one empty denominator.
+
+At 07:51:12 UTC, archive run 48737586918 ended with `cancelled`. This review did not cancel it. The actor is not established. Do not restart this read-only reference branch from this loop. Lab run 48737447243 was still active at the next check.
