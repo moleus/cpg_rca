@@ -2,7 +2,7 @@ name: Propagation benchmark lab
 
 # Jobs are selected by a tag in the commit message of the push:
 #   [probe] [probe2] [list]   layout probes of the public tarball
-#   [prepare]                 stream the tarball, write the compact store to the cache (4 shards)
+#   [prepare]                 stream the tarball, write the compact store to the cache (8 shards)
 #   [rank]                    rank every case (plain and masked) and score
 on:
   push:
@@ -78,11 +78,11 @@ jobs:
   prepare:
     if: contains(github.event.head_commit.message, '[prepare]')
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 200
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -95,7 +95,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -q $PIP
-      - run: python research/lab/prop/prepare.py ${{ matrix.shard }} 4 work
+      - run: python research/lab/prop/prepare.py ${{ matrix.shard }} 8 work
       - run: |
           du -sh work/store work/labels
           ls work/store | wc -l
@@ -104,11 +104,11 @@ jobs:
       - uses: actions/cache/save@v4
         with:
           path: work/store
-          key: ${{ format('lab-prop-store-v1-{0}', matrix.shard) }}
+          key: ${{ format('lab-prop-store-v2-{0}', matrix.shard) }}
       - uses: actions/cache/save@v4
         with:
           path: work/labels
-          key: ${{ format('lab-prop-label-v1-{0}', matrix.shard) }}
+          key: ${{ format('lab-prop-label-v2-{0}', matrix.shard) }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -124,7 +124,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
         mode: [plain, masked]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -137,13 +137,13 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           path: work/store
-          key: ${{ format('lab-prop-store-v1-{0}', matrix.shard) }}
+          key: ${{ format('lab-prop-store-v2-{0}', matrix.shard) }}
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         if: matrix.mode == 'masked'
         with:
           path: work/labels
-          key: ${{ format('lab-prop-label-v1-{0}', matrix.shard) }}
+          key: ${{ format('lab-prop-label-v2-{0}', matrix.shard) }}
           fail-on-cache-miss: true
       - name: Rank all cases (plain; no label file is read)
         if: matrix.mode == 'plain'
@@ -171,22 +171,42 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           path: work/labels/0
-          key: ${{ format('lab-prop-label-v1-{0}', 0) }}
+          key: ${{ format('lab-prop-label-v2-{0}', 0) }}
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
           path: work/labels/1
-          key: ${{ format('lab-prop-label-v1-{0}', 1) }}
+          key: ${{ format('lab-prop-label-v2-{0}', 1) }}
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
           path: work/labels/2
-          key: ${{ format('lab-prop-label-v1-{0}', 2) }}
+          key: ${{ format('lab-prop-label-v2-{0}', 2) }}
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
           path: work/labels/3
-          key: ${{ format('lab-prop-label-v1-{0}', 3) }}
+          key: ${{ format('lab-prop-label-v2-{0}', 3) }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/labels/4
+          key: ${{ format('lab-prop-label-v2-{0}', 4) }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/labels/5
+          key: ${{ format('lab-prop-label-v2-{0}', 5) }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/labels/6
+          key: ${{ format('lab-prop-label-v2-{0}', 6) }}
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/labels/7
+          key: ${{ format('lab-prop-label-v2-{0}', 7) }}
           fail-on-cache-miss: true
       - uses: actions/download-artifact@v4
         with:

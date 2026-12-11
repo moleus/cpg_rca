@@ -28,6 +28,26 @@ SPAN_BIN, LOG_BIN, METRIC_BIN = 10, 20, 20
 KINDS = {"Internal": 0, "Client": 1, "Server": 2}
 ENTRY = {"loadgenerator"}
 COUNTER = r"(?:\.time|_total|\.io|\.errors|\.exported|\.seen|^processed\w+|class\.loaded|class\.unloaded|page_faults)$"
+_MASKS = [
+    (re.compile(r"^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}[.,]?\d*\s*"), ""),
+    (re.compile(r"\[[^\]]{0,40}exec-\d+\]|\[[a-z0-9-]*-\d+\]"), "[T]"),
+    (re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"), "<*>"),
+    (re.compile(r"\b[0-9a-fA-F]{12,}\b"), "<*>"),
+    (re.compile(r"'[^']*'|\"[^\"]*\""), "<*>"),
+    (re.compile(r"\[[^\]]*\]"), "<*>"),
+    (re.compile(r"\b[A-Z0-9]{8,}\b"), "<*>"),
+    (re.compile(r"\d+(?:[.,:]\d+)*"), "<*>"),
+]
+
+
+def template(message) -> str:
+    """Source-free template: mask variable tokens and keep the first 12 words (older cases have no stored templates)."""
+    text = (message or "")[:400]
+    for pattern, replacement in _MASKS:
+        text = pattern.sub(replacement, text)
+    return " ".join(text.split()[:12])
+
+
 ERR_LEVELS = {"ERROR": 2, "SEVERE": 2, "FATAL": 2, "CRITICAL": 2, "WARN": 1, "WARNING": 1}
 
 
@@ -108,12 +128,13 @@ def reduce_spans(spans: pd.DataFrame, out: Path, services: list[str]):
 def reduce_logs(folder: Path, t0: pd.Timestamp, out: Path):
     frames = []
     for window, name in ((0, "normal"), (1, "abnormal")):
-        frame = pd.read_parquet(folder / f"{name}_logs.parquet", columns=["time", "service_name", "level", "attr.log_template"])
+        frame = pd.read_parquet(folder / f"{name}_logs.parquet", columns=["time", "service_name", "level", "message"])
         frames.append(frame)
     logs = pd.concat(frames, ignore_index=True)
     logs["bin"] = np.floor(_seconds(logs.time, t0) / LOG_BIN).astype("int16")
     logs["lvl"] = logs.level.str.upper().map(ERR_LEVELS).fillna(0).astype("int8")
-    logs["tpl"] = logs["attr.log_template"].fillna("").astype(str).str.slice(0, 200)
+    unique = pd.Series(logs.message.unique())
+    logs["tpl"] = logs.message.map(dict(zip(unique, unique.map(template)))).fillna("").str.slice(0, 200)
     table = logs.groupby(["service_name", "tpl", "lvl", "bin"]).size().rename("n").reset_index()
     table.rename(columns={"service_name": "svc"}).to_parquet(out / "logs_bin.parquet", index=False)
 
