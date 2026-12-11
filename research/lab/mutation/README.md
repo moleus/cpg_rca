@@ -339,3 +339,27 @@ Lines to inspect, cohort main, visible mutants, paired mode, mean [95% CI, clust
   G_data - M1s from -26.1 [-69.3, 12.8] to -63.0 [-113.5, -19.0].
 - Unpaired mode (orderpipe): G_path_u 184.6 and J_M2u 184.1 vs P_near_u 303.5 and
   M1u 311.8; G_data_u (278.3) is not better than its rewired control.
+
+### Round 2 follow-up (Actions run 48741887809): degree-only and shared-edge controls
+
+New controls: `D_indeg`/`D_writer` (anchor functions first, then lines by
+dependence in-degree / shared-state writers first; no edge walked) and their
+global versions `_g`; `_rwS` rewires only the field/key edges (writers keep their
+reader counts, the pairing is destroyed). `G_data@all` was declared
+pre-registered after run 2 and confirmed on shopflow only. `_uv` = unpaired mode
+with a value-aware detector (numeric fields of a template compared with the
+other requests' healthy values; category if <= 5 distinct values, else range).
+
+- orderpipe, cross-request (n=135): G_data 118.4 vs D_writer_g 99.4;
+  G_data - D_writer_g +19.0 [-28.0, 73.7]; G_data - G_data_rwS* -52.9 [-93.8, -2.5].
+  3 hops (n=98): G_data - D_indeg_g -7.7 [-47.0, 24.6]. The far-distance gain over
+  text is matched by a node prior (shared-state writers / high in-degree first);
+  the walk is not better than that prior there. At 1-2 hops the walk beats the
+  degree-only controls (G_data - D_indeg -130.7 [-178.3, -99.8] at 1 hop,
+  -60.6 [-122.3, -9.4] at 2 hops).
+- shopflow confirmation of `G_data@all`: 33.1 [18.3, 55.5] vs G_data 30.3;
+  vs its rewired control -25.3 [-38.7, -10.4]; vs M1s -11.8 [-42.2, 22.2]. The
+  orderpipe gain of `@all` over the default does not replicate.
+- Value-aware unpaired detector: false alarms 30/160 healthy requests (template
+  detector 17/160) in orderpipe, 15/70 (14/70) in shopflow. G_data_uv -
+  G_data_u -10.6 [-19.9, -2.8]; G_data_uv vs its rewired control -0.4 [-23.4, 23.3].
