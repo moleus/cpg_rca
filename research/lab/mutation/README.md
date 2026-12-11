@@ -310,3 +310,32 @@ Run: `.github/workflows/lab-hidden.yml` (push a change of
 `research/lab/mutation/RUN_HIDDEN`): Joern export, a matrix of shards, then
 `hidden_score.py`. Local smoke test (seconds):
 `python -m research.lab.mutation.hidden --subject shopflow --out /tmp/h --limit 4 --workers 2`.
+
+### Round 2 results (Actions run 48740430541; full tables in `research/lab/results/2026-12-11/hidden/summary.md`)
+
+Lines to inspect, cohort main, visible mutants, paired mode, mean [95% CI, clustered by function].
+
+- Round-1 shopflow mutants were mostly NOT hidden: of 283 visible main-cohort
+  round-1 mutants, the nearest deviating log site is in the mutated function for
+  65 %, one call hop away for 30 %, two hops for 5 %; 1 % are cross-request.
+  In orderpipe (all operators, 1374) it is 34 % / 41 % / 14 % / 7 % (3 hops) /
+  2 % (4+); 10 % are cross-request.
+- orderpipe overall: P_near 191.8, M1s_text_seq 173.1, J_M2f_flow 150.1,
+  G_call 144.8, G_data 147.1, G_path 111.2, F_graph 92.8, M4_sbfl 73.3, random 321.6.
+- By hop distance (nearest deviating request), G_data - M1s_text_seq:
+  hop 0 +54.1 [31.3, 83.6], hop 1 +23.4 [-31.7, 83.0], hop 2 -139.8 [-224.5, -72.6],
+  hop 3 -289.1 [-353.3, -205.3], cross-request -222.8 [-299.8, -135.2]. G_path and
+  G_call win at hop 1-2 and lose at hop 3+. SBFL with real coverage loses to
+  G_data at cross-request (334.2 vs 118.4).
+- Controls: every graph method beats its random-symptom control; the rewired
+  graph is clearly worse at hop 0-3, but for G_data in the cross-request stratum
+  the difference to the rewired graph is -25.2 [-63.4, 22.5] (not separated).
+- Edge families (G_data): neither data-only, call-only, shared-only (field/key)
+  nor local-only edges reproduce the far-distance gain; local-only loses it at
+  hop 3 (353.5) and cross-request (346.1); data+call+control (`@all`) is the best
+  single variant (129.0, not pre-specified).
+- Log density: with 75 % of the log statements switched off, the hidden share
+  (hop >= 2 or cross-request) grows from 25 % to 64 % in orderpipe and
+  G_data - M1s from -26.1 [-69.3, 12.8] to -63.0 [-113.5, -19.0].
+- Unpaired mode (orderpipe): G_path_u 184.6 and J_M2u 184.1 vs P_near_u 303.5 and
+  M1u 311.8; G_data_u (278.3) is not better than its rewired control.
