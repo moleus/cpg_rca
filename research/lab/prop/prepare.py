@@ -59,27 +59,42 @@ def main():
         slots.acquire()
         pool.submit(work, raw_root / case, store).add_done_callback(finished)
 
-    req = urllib.request.Request(URL, headers={"User-Agent": "research-prepare"})
-    tar = tarfile.open(fileobj=urllib.request.urlopen(req), mode="r|gz")
-    current, taken, seen, taken_current = None, 0, 0, False
-    for member in tar:
-        case = member.name.split("/")[0]
-        if case != current:
-            if current is not None and taken_current:
-                submit(current)
-            if limit and taken >= limit:
-                current, taken_current = None, False
-                break
-            current = case
-            seen += 1
-            taken_current = (zlib.crc32(case.encode()) % shards == shard) and not (limit and taken >= limit)
-            if taken_current:
-                taken += 1
-                (raw_root / case).mkdir(exist_ok=True)
-        if taken_current and member.isfile():
-            (raw_root / member.name).write_bytes(tar.extractfile(member).read())
-    if current is not None and taken_current:
-        submit(current)
+    submitted: set = set()
+
+    def stream():
+        """One pass over the tarball; cases already submitted are skipped (resume after a broken connection)."""
+        nonlocal_state = {"seen": 0, "taken": 0}
+        req = urllib.request.Request(URL, headers={"User-Agent": "research-prepare"})
+        tar = tarfile.open(fileobj=urllib.request.urlopen(req, timeout=120), mode="r|gz")
+        current, taken_current = None, False
+        for member in tar:
+            case = member.name.split("/")[0]
+            if case != current:
+                if current is not None and taken_current:
+                    submitted.add(current)
+                    submit(current)
+                if limit and len(submitted) >= limit:
+                    return nonlocal_state["seen"]
+                current = case
+                nonlocal_state["seen"] += 1
+                taken_current = (zlib.crc32(case.encode()) % shards == shard) and case not in submitted
+                if taken_current:
+                    (raw_root / case).mkdir(exist_ok=True)
+            if taken_current and member.isfile():
+                (raw_root / member.name).write_bytes(tar.extractfile(member).read())
+        if current is not None and taken_current:
+            submitted.add(current)
+            submit(current)
+        return nonlocal_state["seen"]
+
+    seen = 0
+    for attempt in range(10):
+        try:
+            seen = stream()
+            break
+        except Exception as error:  # broken connection: resume, skipping what is done
+            print(f"stream attempt {attempt} failed: {error!r}; submitted {len(submitted)}", flush=True)
+            time.sleep(30 * (attempt + 1))
     pool.shutdown(wait=True)
     (out / "labels").mkdir(exist_ok=True)
     (out / "labels" / f"labels-{shard}.json").write_text(json.dumps(labels))
