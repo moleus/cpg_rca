@@ -1,0 +1,5 @@
+# trigger file: a push that changes it starts the workflow
+datasets=lite
+max=0
+budget=33
+run=1
