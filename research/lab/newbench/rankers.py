@@ -91,7 +91,7 @@ def log_channels(case: Case) -> dict:
     known = set(zip(table.service[table.c_pre > 0], table.key[table.c_pre > 0]))
     if len(case.nlogs):
         known |= set(zip(case.nlogs.service, case.nlogs.key))
-    fresh = table.loc[(table.c_post > 0) & [(s, k) not in known for s, k in zip(table.service, table.key)]]
+    fresh = table.loc[(table.c_post > 0) & np.array([(s, k) not in known for s, k in zip(table.service, table.key)])]
     if len(fresh):
         out["log_new"] = np.log1p(fresh.groupby("service")["c_post"].sum()).to_dict()
         starts = fresh.loc[fresh.key.map(lambda k: bool(START_WORDS.search(k)))]
@@ -156,7 +156,7 @@ def metric_channel(case: Case) -> dict:
         return {}
     family = table.groupby("kind")["level"].transform(lambda s: s.abs().median())
     floor = np.maximum.reduce([table.sigma.to_numpy(), 0.1 * table.level.abs().to_numpy(), 0.01 * family.to_numpy() + 1e-9])
-    table["z"] = table.shift.abs() / floor
+    table["z"] = table["shift"].abs() / floor
     return table.groupby("service")["z"].max().to_dict()
 
 
