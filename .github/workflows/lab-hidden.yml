@@ -77,12 +77,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {subject: shopflow, shard: 0, shards: 2, tag: '', args: ''}
-          - {subject: shopflow, shard: 1, shards: 2, tag: '', args: ''}
-          - {subject: orderpipe, shard: 0, shards: 4, tag: '', args: ''}
-          - {subject: orderpipe, shard: 1, shards: 4, tag: '', args: ''}
-          - {subject: orderpipe, shard: 2, shards: 4, tag: '', args: ''}
-          - {subject: orderpipe, shard: 3, shards: 4, tag: '', args: ''}
+          - {subject: shopflow, shard: 0, shards: 2, tag: '', args: '--families data,call,control,all,shared,local --drop-sweep 0.25:1,0.5:1,0.75:1,0.5:2'}
+          - {subject: shopflow, shard: 1, shards: 2, tag: '', args: '--families data,call,control,all,shared,local --drop-sweep 0.25:1,0.5:1,0.75:1,0.5:2'}
+          - {subject: orderpipe, shard: 0, shards: 4, tag: '', args: '--families data,call,control,all,shared,local --drop-sweep 0.25:1,0.5:1,0.75:1,0.5:2'}
+          - {subject: orderpipe, shard: 1, shards: 4, tag: '', args: '--families data,call,control,all,shared,local --drop-sweep 0.25:1,0.5:1,0.75:1,0.5:2'}
+          - {subject: orderpipe, shard: 2, shards: 4, tag: '', args: '--families data,call,control,all,shared,local --drop-sweep 0.25:1,0.5:1,0.75:1,0.5:2'}
+          - {subject: orderpipe, shard: 3, shards: 4, tag: '', args: '--families data,call,control,all,shared,local --drop-sweep 0.25:1,0.5:1,0.75:1,0.5:2'}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

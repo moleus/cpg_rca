@@ -13,9 +13,10 @@ The merge, bootstrap and tables are in hidden_score.py.
 
 Usage:
   python -m research.lab.mutation.hidden --subject orderpipe --shard 0 --shards 4 --out out/hidden
-  options: --dot <Joern DOT> (round-1 FLOW/FSM references), --drop-logs 0.5 --drop-seed 1
-  (log-density sweep: those log statements are switched off), --families data,call,control
-  (G_data edge ablation), --limit N (smoke test).
+  options: --dot <Joern DOT> (round-1 FLOW references), --drop-logs 0.5 --drop-seed 1
+  (log-density: a share of the log statements is switched off), --drop-sweep 0.25:1,0.5:1
+  (more density configurations on the same mutant runs, without controls), --families
+  data,call,control,all (G_data edge-family ablation), --limit N (smoke test).
 """
 
 from __future__ import annotations
@@ -219,6 +220,8 @@ def main(argv=None) -> int:
     parser.add_argument("--operators", choices=("all", "round1", "hidden"), default="all")
     parser.add_argument("--drop-logs", type=float, default=0.0, help="share of log statements switched off")
     parser.add_argument("--drop-seed", type=int, default=1)
+    parser.add_argument("--drop-sweep", default="",
+                        help="extra configurations on the same mutant runs, e.g. 0.25:1,0.5:1 (no controls)")
     parser.add_argument("--families", default="", help="extra G_data edge families, e.g. data,call,control,all")
     parser.add_argument("--no-controls", action="store_true", help="skip rewired/random-symptom controls")
     parser.add_argument("--tag", default="")
@@ -231,22 +234,10 @@ def main(argv=None) -> int:
     filename = str(source_path)
     program = Program(source, spec["targets"], module_constants=spec["module_constants"])
     graph = CodeGraph(program)
-    name = args.subject + (f"-{args.tag}" if args.tag else "") + f"-s{args.shard}of{args.shards}"
-    out = args.out / name
-    out.mkdir(parents=True, exist_ok=True)
-
     healthy = run_version(source, filename, spec["workload"], args.timeout)
     again = run_version(source, filename, spec["workload"], args.timeout)
     if healthy["status"] != "ok" or healthy["records"] != again["records"] or healthy["results"] != again["results"]:
         raise SystemExit(f"the original program is not deterministic or fails: {healthy.get('status')}")
-
-    dropped: set = set()
-    if args.drop_logs > 0:
-        sites = sorted(graph.log_sites)
-        rng = random.Random(args.drop_seed)
-        dropped = set(rng.sample(sites, round(args.drop_logs * len(sites))))
-        graph.set_active_sites(set(sites) - dropped)
-    healthy_view = filter_logs(healthy, dropped)
 
     mutants = generate_all(program, args.subject, graph)
     if args.operators == "round1":
@@ -256,22 +247,14 @@ def main(argv=None) -> int:
     total_mutants = len(mutants)
     mutants = [m for i, m in enumerate(mutants) if i % args.shards == args.shard]
     mutants = spread(mutants, args.limit)
-    print(f"[{name}] {len(mutants)} of {total_mutants} mutants, {len(program.universe)} statement lines, "
-          f"{len(graph.active_sites)}/{len(graph.log_sites)} log sites active", flush=True)
-
+    print(f"[{args.subject} shard {args.shard}/{args.shards}] {len(mutants)} of {total_mutants} mutants, "
+          f"{len(program.universe)} statement lines, {len(graph.log_sites)} log sites", flush=True)
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         payloads = list(pool.map(lambda m: run_version(m.source, filename, spec["workload"], args.timeout), mutants))
     run_seconds = time.perf_counter() - started
 
-    # Code models (no labels).
-    index = {line: i for i, line in enumerate(program.universe)}
-    rankers = {"orig": Ranker(graph)}
-    if not args.no_controls:
-        for seed in REWIRE_SEEDS:
-            rankers[f"rw{seed}"] = Ranker(graph.rewired(seed))
-    source_index = SourceIndex(program)
     model, model_info = None, {"dot": str(args.dot) if args.dot else None, "available": False}
-    if args.dot is not None and Path(args.dot).is_file() and not dropped:
+    if args.dot is not None and Path(args.dot).is_file():
         try:
             from research.lab.mutation.code_model import CodeModel
 
@@ -286,6 +269,40 @@ def main(argv=None) -> int:
                           "build_seconds": round(time.perf_counter() - model_started, 1)}
         except Exception as error:  # noqa: BLE001 - report and continue without the Joern references
             model_info["error"] = f"{type(error).__name__}: {error}"[:500]
+
+    # The baseline configuration, then the log-density sweep (same mutant runs, fewer log statements).
+    configs = [(args.drop_logs, args.drop_seed, args.tag, not args.no_controls)]
+    for item in [x for x in args.drop_sweep.split(",") if x]:
+        fraction, seed = item.split(":")
+        configs.append((float(fraction), int(seed), f"drop{round(100 * float(fraction))}s{seed}", False))
+    for drop_logs, drop_seed, tag, controls in configs:
+        evaluate(args, program, graph, healthy, mutants, payloads, total_mutants, model, model_info,
+                 drop_logs, drop_seed, tag, controls, run_seconds, started)
+    return 0
+
+
+def evaluate(args, program, graph, healthy, mutants, payloads, total_mutants, model, model_info,
+             drop_logs, drop_seed, tag, controls, run_seconds, started):
+    """Rank phase, then label phase, for one log configuration."""
+    name = args.subject + (f"-{tag}" if tag else "") + f"-s{args.shard}of{args.shards}"
+    out = args.out / name
+    out.mkdir(parents=True, exist_ok=True)
+    dropped: set = set()
+    sites = sorted(graph.log_sites)
+    if drop_logs > 0:
+        rng = random.Random(drop_seed)
+        dropped = set(rng.sample(sites, round(drop_logs * len(sites))))
+    graph.set_active_sites(set(sites) - dropped)
+    healthy_view = filter_logs(healthy, dropped)
+    if dropped:
+        model = None  # the Joern references do not support switched-off log statements
+    # Code models (no labels).
+    index = {line: i for i, line in enumerate(program.universe)}
+    rankers = {"orig": Ranker(graph)}
+    if controls:
+        for seed in REWIRE_SEEDS:
+            rankers[f"rw{seed}"] = Ranker(graph.rewired(seed))
+    source_index = SourceIndex(program)
     families = [f for f in args.families.split(",") if f]
 
     # RANK PHASE: logs, code, graphs (and line coverage for M4 only). No labels.
@@ -318,9 +335,9 @@ def main(argv=None) -> int:
             joern_seconds += time.perf_counter() - joern_started
             joern_done += 1
         hidden = localize_hidden(mutant.mid, healthy_view, view, rankers, m1s_scores=m1s,
-                                 rewire_seeds=() if args.no_controls else REWIRE_SEEDS,
-                                 symptom_seeds=() if args.no_controls else SYMPTOM_SEEDS,
-                                 unpaired=not args.no_controls, family_variants=families)
+                                 rewire_seeds=REWIRE_SEEDS if controls else (),
+                                 symptom_seeds=SYMPTOM_SEEDS if controls else (),
+                                 unpaired=controls, family_variants=families if controls else ())
         methods.update({k: v["lines"] for k, v in hidden.items()})
         rank_mids.append(mutant.mid)
         detected.append({k: bool(v) for k, v in methods.items()})
@@ -366,11 +383,11 @@ def main(argv=None) -> int:
                 metrics = mutant_metrics(arrays[method][row_index], label, index, fn_positions)
                 metrics.update({"mid": mid, "method": method, "detected": detected[row_index].get(method, False)})
                 handle.write(json.dumps(metrics) + "\n")
-    meta = {"subject": args.subject, "shard": args.shard, "shards": args.shards, "tag": args.tag,
+    meta = {"subject": args.subject, "shard": args.shard, "shards": args.shards, "tag": tag, "controls": controls,
             "mutants_total": total_mutants, "mutants_in_shard": len(mutants), "visible": len(rank_mids),
             "statement_lines": len(universe), "functions": len(fn_positions),
             "log_sites": len(graph.log_sites), "active_log_sites": len(graph.active_sites),
-            "dropped_log_sites": sorted(dropped), "drop_logs": args.drop_logs, "drop_seed": args.drop_seed,
+            "dropped_log_sites": sorted(dropped), "drop_logs": drop_logs, "drop_seed": drop_seed,
             "graph": graph.describe(), "code_model": {**model_info, "mutants_with_joern_methods": joern_done,
                                                       "joern_method_seconds": round(joern_seconds, 1)},
             "families": families,
@@ -382,7 +399,6 @@ def main(argv=None) -> int:
             "total_seconds": round(time.perf_counter() - started, 1)}
     (out / "meta.json").write_text(json.dumps(meta, indent=1))
     print(json.dumps({k: meta[k] for k in ("visible", "run_seconds", "rank_seconds", "total_seconds")}), flush=True)
-    return 0
 
 
 if __name__ == "__main__":

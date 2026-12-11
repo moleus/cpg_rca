@@ -24,7 +24,9 @@ ORIGINAL program; mutants keep every line number, so the graphs stay valid.
     global  read of a module constant -> its definition;
     control a statement -> the innermost enclosing branch/loop/handler header;
             a top-level statement of g -> the call sites of g.
-  Families: data = var, field, key, global; call = param, ret; control.
+  Families: data = var, field, key, global; call = param, ret; control;
+  shared = field, key (state shared between functions and requests);
+  local = var, global, param, ret.
 - Log-site catalog: every logger call, its statement line and literal.
 - `rewired(seed)`: a copy with every edge type rewired by directed double edge
   swaps (a->b, c->d => a->d, c->b), which keeps the in- and out-degree of
@@ -51,6 +53,8 @@ EDGE_FAMILIES = {
     "call": CALL_TYPES,
     "control": CONTROL_TYPES,
     "all": DATA_TYPES + CALL_TYPES + CONTROL_TYPES,
+    "shared": ("field", "key"),
+    "local": ("var", "global", "param", "ret"),
 }
 _MASK_DIGITS = re.compile(r"\d+")
 

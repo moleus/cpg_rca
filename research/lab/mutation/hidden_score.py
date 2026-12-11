@@ -331,11 +331,58 @@ def report(run, out, rng) -> dict:
         out.append(f"| {op} | {len(mids)} | " + " | ".join(cells) + " |")
     out.append("")
     result["by_operator"] = by_op
-    families = [m for m in available(run, [f"G_data@{f}" for f in ("data", "call", "control", "all", "data+call")])]
+    families = [m for m in available(run, [f"G_data@{f}" for f in ("data", "call", "control", "all", "shared",
+                                                                    "local")])]
     if families:
         result["families"] = method_table(run, main, ["G_data"] + families, out, "G_data edge-family ablation", rng)
-        result["families_curve"] = curve_table(run, main, ["P_near", "G_data"] + families, "min_hop_bin", out,
-                                               "hops, edge-family ablation", rng)
+        result["families_curve"] = curve_table(run, main, ["P_near", "M1s_text_seq", "G_data", "G_data_rw*"]
+                                               + families, "min_hop_bin", out, "hops, edge-family ablation", rng)
+        result["families_diff"] = diff_table(run, main, [(f, "G_data") for f in families]
+                                             + [(f, "M1s_text_seq") for f in families], "min_hop_bin", out,
+                                             "hops, edge-family ablation", rng)
+    return result
+
+
+DENSITY_METHODS = ["P_near", "M1s_text_seq", "G_call", "G_data", "G_path", "F_graph", "M4_sbfl"]
+
+
+def density_table(runs, out) -> dict:
+    """Same mutant runs with a share of the log statements switched off (tags dropNNsS)."""
+    result = {}
+    out += ["### Log-density sweep (same mutant runs; a random share of log statements switched off)", "",
+            "Each configuration is scored on its own visible set (cohort main). Lines to inspect: mean [95% CI].", ""]
+    for subject in sorted({k[0] for k in runs}):
+        keys = sorted((k for k in runs if k[0] == subject), key=lambda k: runs[k]["meta"][0].get("drop_logs") or 0)
+        out += [f"#### {subject}", "",
+                "| config | active log statements | visible | silent wrong output | hop>=2 or cross-request | "
+                + " | ".join(DENSITY_METHODS) + " | G_data - M1s | F_graph - M1s |",
+                "|---|---|---|---|---|" + "---|" * (len(DENSITY_METHODS) + 2)]
+        for key in keys:
+            run = runs[key]
+            rng = np.random.default_rng(SEED)
+            meta = run["meta"][0]
+            rows = list(run["mutants"].values())
+            visible = sorted(m for m, r in run["mutants"].items() if r["visibility"] == "visible")
+            main_ids = [m for m in visible if run["mutants"][m]["cohort"] == "main" and m in run["metrics"]]
+            far = sum(1 for m in main_ids if (run["mutants"][m].get("distance") or {}).get("min_hop_bin") in
+                      ("2", "3", "4+") or (run["mutants"][m].get("distance") or {}).get("request") == "cross_request")
+            wrong = sum(r["visibility"] == "silent_wrong_output" for r in rows)
+            cells, entry = [], {"active_log_sites": meta["active_log_sites"], "mutants": len(rows),
+                                "visible": len(visible), "silent_wrong_output": wrong, "main": len(main_ids),
+                                "far": far, "methods": {}}
+            for method in DENSITY_METHODS:
+                triple, n = stat(run, main_ids, method, "lines", rng)
+                entry["methods"][method] = triple
+                cells.append(fmt(triple))
+            for a in ("G_data", "F_graph"):
+                triple, n = paired(run, main_ids, a, "M1s_text_seq", "lines", rng)
+                entry[f"{a} - M1s_text_seq"] = triple
+                cells.append(fmt(triple))
+            label = key[1] or "all logs"
+            result[f"{subject}/{label}"] = entry
+            out.append(f"| {label} | {meta['active_log_sites']}/{meta['log_sites']} | {len(visible)}/{len(rows)} | "
+                       f"{wrong} | {far}/{len(main_ids)} | " + " | ".join(cells) + " |")
+        out.append("")
     return result
 
 
@@ -349,8 +396,12 @@ def main(argv=None) -> int:
     out = ["## Round 2: hidden faults (symptom far from the root cause)", ""]
     summary = {}
     for key in sorted(runs):
+        if key[1].startswith("drop"):
+            continue  # compact table below
         rng = np.random.default_rng(SEED)
         summary["/".join(k for k in key if k)] = report(runs[key], out, rng)
+    if any(key[1].startswith("drop") for key in runs):
+        summary["density"] = density_table(runs, out)
     (args.out / "summary.md").write_text("\n".join(out) + "\n")
     (args.out / "summary.json").write_text(json.dumps(summary, indent=1))
     print("\n".join(out))
