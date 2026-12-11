@@ -1,0 +1,386 @@
+{
+ "commit": "e5ae0c3a4fa951980f9fe5640d6e077ab1852af9",
+ "edges": {
+  "ts-admin-basic-info-service": [
+   "ts-config-service",
+   "ts-contacts-service",
+   "ts-price-service",
+   "ts-station-service",
+   "ts-train-service"
+  ],
+  "ts-admin-order-service": [
+   "ts-order-other-service",
+   "ts-order-service"
+  ],
+  "ts-admin-route-service": [
+   "ts-route-service"
+  ],
+  "ts-admin-travel-service": [
+   "ts-travel-service",
+   "ts-travel2-service"
+  ],
+  "ts-admin-user-service": [
+   "ts-user-service"
+  ],
+  "ts-assurance-service": [
+   "ts-assurance-mongo"
+  ],
+  "ts-auth-service": [
+   "ts-auth-mongo",
+   "ts-verification-code-service"
+  ],
+  "ts-basic-service": [
+   "ts-price-service",
+   "ts-route-service",
+   "ts-station-service",
+   "ts-train-service"
+  ],
+  "ts-cancel-service": [
+   "ts-inside-payment-service",
+   "ts-notification-service",
+   "ts-order-other-service",
+   "ts-order-service",
+   "ts-user-service"
+  ],
+  "ts-config-service": [
+   "ts-config-mongo"
+  ],
+  "ts-consign-price-service": [
+   "ts-consign-price-mongo"
+  ],
+  "ts-consign-service": [
+   "ts-consign-mongo",
+   "ts-consign-price-service"
+  ],
+  "ts-contacts-service": [
+   "ts-contacts-mongo"
+  ],
+  "ts-delivery-service": [
+   "ts-delivery-mongo"
+  ],
+  "ts-execute-service": [
+   "ts-order-other-service",
+   "ts-order-service"
+  ],
+  "ts-food-map-service": [
+   "ts-food-map-mongo"
+  ],
+  "ts-food-service": [
+   "ts-food-map-service",
+   "ts-food-mongo",
+   "ts-station-service",
+   "ts-travel-service"
+  ],
+  "ts-inside-payment-service": [
+   "ts-inside-payment-mongo",
+   "ts-order-other-service",
+   "ts-order-service",
+   "ts-payment-service"
+  ],
+  "ts-notification-service": [
+   "ts-notification-mongo"
+  ],
+  "ts-order-other-service": [
+   "ts-order-other-mongo",
+   "ts-station-service"
+  ],
+  "ts-order-service": [
+   "ts-order-mongo",
+   "ts-station-service"
+  ],
+  "ts-payment-service": [
+   "ts-payment-mongo"
+  ],
+  "ts-preserve-other-service": [
+   "ts-assurance-service",
+   "ts-consign-service",
+   "ts-contacts-service",
+   "ts-food-service",
+   "ts-order-other-service",
+   "ts-preserve-other-mongo",
+   "ts-seat-service",
+   "ts-security-service",
+   "ts-station-service",
+   "ts-ticketinfo-service",
+   "ts-travel2-service",
+   "ts-user-service"
+  ],
+  "ts-preserve-service": [
+   "ts-assurance-service",
+   "ts-consign-service",
+   "ts-contacts-service",
+   "ts-food-service",
+   "ts-order-service",
+   "ts-preserve-mongo",
+   "ts-seat-service",
+   "ts-security-service",
+   "ts-station-service",
+   "ts-ticketinfo-service",
+   "ts-travel-service",
+   "ts-user-service"
+  ],
+  "ts-price-service": [
+   "ts-price-mongo"
+  ],
+  "ts-rebook-service": [
+   "ts-inside-payment-service",
+   "ts-order-other-service",
+   "ts-order-service",
+   "ts-seat-service",
+   "ts-station-service",
+   "ts-travel-service",
+   "ts-travel2-service"
+  ],
+  "ts-route-plan-service": [
+   "ts-route-service",
+   "ts-station-service",
+   "ts-travel-service",
+   "ts-travel2-service"
+  ],
+  "ts-route-service": [
+   "ts-route-mongo"
+  ],
+  "ts-seat-service": [
+   "ts-config-service",
+   "ts-order-other-service",
+   "ts-order-service",
+   "ts-travel-service",
+   "ts-travel2-service"
+  ],
+  "ts-security-service": [
+   "ts-order-other-service",
+   "ts-order-service",
+   "ts-security-mongo"
+  ],
+  "ts-station-service": [
+   "ts-station-mongo"
+  ],
+  "ts-ticketinfo-service": [
+   "ts-basic-service"
+  ],
+  "ts-train-service": [
+   "ts-train-mongo"
+  ],
+  "ts-travel-plan-service": [
+   "ts-route-plan-service",
+   "ts-seat-service",
+   "ts-station-service",
+   "ts-ticketinfo-service",
+   "ts-travel-service",
+   "ts-travel2-service"
+  ],
+  "ts-travel-service": [
+   "ts-order-service",
+   "ts-route-service",
+   "ts-seat-service",
+   "ts-ticketinfo-service",
+   "ts-train-service",
+   "ts-travel-mongo"
+  ],
+  "ts-travel2-service": [
+   "ts-order-other-service",
+   "ts-route-service",
+   "ts-seat-service",
+   "ts-ticketinfo-service",
+   "ts-train-service",
+   "ts-travel2-mongo"
+  ],
+  "ts-user-service": [
+   "ts-auth-service",
+   "ts-user-mongo"
+  ]
+ },
+ "evidence": {
+  "ts-admin-basic-info-service": {
+   "ts-config-service": "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:29",
+   "ts-contacts-service": "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:38",
+   "ts-price-service": "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:30",
+   "ts-station-service": "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:27",
+   "ts-train-service": "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:28"
+  },
+  "ts-admin-order-service": {
+   "ts-order-other-service": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:53",
+   "ts-order-service": "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:36"
+  },
+  "ts-admin-route-service": {
+   "ts-route-service": "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:29"
+  },
+  "ts-admin-travel-service": {
+   "ts-travel-service": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:37",
+   "ts-travel2-service": "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:54"
+  },
+  "ts-admin-user-service": {
+   "ts-user-service": "ts-admin-user-service/src/main/java/adminuser/service/AdminUserServiceImpl.java:29"
+  },
+  "ts-assurance-service": {
+   "ts-assurance-mongo": "ts-assurance-service/src/main/resources/application.yml:9"
+  },
+  "ts-auth-service": {
+   "ts-auth-mongo": "ts-auth-service/src/main/resources/application.yaml:8",
+   "ts-verification-code-service": "ts-auth-service/src/main/java/auth/service/impl/TokenServiceImpl.java:57"
+  },
+  "ts-basic-service": {
+   "ts-price-service": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:173",
+   "ts-route-service": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:155",
+   "ts-station-service": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:113",
+   "ts-train-service": "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:142"
+  },
+  "ts-cancel-service": {
+   "ts-inside-payment-service": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:269",
+   "ts-notification-service": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:136",
+   "ts-order-other-service": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:255",
+   "ts-order-service": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:232",
+   "ts-user-service": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:283"
+  },
+  "ts-config-service": {
+   "ts-config-mongo": "ts-config-service/src/main/resources/application.yml:6"
+  },
+  "ts-consign-price-service": {
+   "ts-consign-price-mongo": "ts-consign-price-service/src/main/resources/application.yml:6"
+  },
+  "ts-consign-service": {
+   "ts-consign-mongo": "ts-consign-service/src/main/resources/application.yml:6",
+   "ts-consign-price-service": "ts-consign-service/src/main/java/consign/service/ConsignServiceImpl.java:57"
+  },
+  "ts-contacts-service": {
+   "ts-contacts-mongo": "ts-contacts-service/src/main/resources/application.yml:9"
+  },
+  "ts-delivery-service": {
+   "ts-delivery-mongo": "ts-delivery-service/src/main/resources/application.yml:9"
+  },
+  "ts-execute-service": {
+   "ts-order-other-service": "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:143",
+   "ts-order-service": "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:130"
+  },
+  "ts-food-map-service": {
+   "ts-food-map-mongo": "ts-food-map-service/src/main/resources/application.yml:9"
+  },
+  "ts-food-service": {
+   "ts-food-map-service": "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:156",
+   "ts-food-mongo": "ts-food-service/src/main/resources/application.yml:9",
+   "ts-station-service": "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:190",
+   "ts-travel-service": "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:175"
+  },
+  "ts-inside-payment-service": {
+   "ts-inside-payment-mongo": "ts-inside-payment-service/src/main/resources/application.yml:10",
+   "ts-order-other-service": "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:47",
+   "ts-order-service": "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:45",
+   "ts-payment-service": "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:101"
+  },
+  "ts-notification-service": {
+   "ts-notification-mongo": "ts-notification-service/src/main/resources/application.yml:24"
+  },
+  "ts-order-other-service": {
+   "ts-order-other-mongo": "ts-order-other-service/src/main/resources/application.yml:10",
+   "ts-station-service": "ts-order-other-service/src/main/java/other/service/OrderOtherServiceImpl.java:204"
+  },
+  "ts-order-service": {
+   "ts-order-mongo": "ts-order-service/src/main/resources/application.yml:10",
+   "ts-station-service": "ts-order-service/src/main/java/order/service/OrderServiceImpl.java:188"
+  },
+  "ts-payment-service": {
+   "ts-payment-mongo": "ts-payment-service/src/main/resources/application.yml:10"
+  },
+  "ts-preserve-other-service": {
+   "ts-assurance-service": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:302",
+   "ts-consign-service": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:401",
+   "ts-contacts-service": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:359",
+   "ts-food-service": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:388",
+   "ts-order-other-service": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:373",
+   "ts-preserve-other-mongo": "ts-preserve-other-service/src/main/resources/application.yml:4",
+   "ts-seat-service": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:259",
+   "ts-security-service": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:331",
+   "ts-station-service": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:318",
+   "ts-ticketinfo-service": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:124",
+   "ts-travel2-service": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:345",
+   "ts-user-service": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:287"
+  },
+  "ts-preserve-service": {
+   "ts-assurance-service": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:297",
+   "ts-consign-service": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:395",
+   "ts-contacts-service": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:354",
+   "ts-food-service": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:382",
+   "ts-order-service": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:368",
+   "ts-preserve-mongo": "ts-preserve-service/src/main/resources/application.yml:4",
+   "ts-seat-service": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:256",
+   "ts-security-service": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:325",
+   "ts-station-service": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:311",
+   "ts-ticketinfo-service": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:117",
+   "ts-travel-service": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:339",
+   "ts-user-service": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:284"
+  },
+  "ts-price-service": {
+   "ts-price-mongo": "ts-price-service/src/main/resources/application.yml:6"
+  },
+  "ts-rebook-service": {
+   "ts-inside-payment-service": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:391",
+   "ts-order-other-service": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:300",
+   "ts-order-service": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:297",
+   "ts-seat-service": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:228",
+   "ts-station-service": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:373",
+   "ts-travel-service": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:275",
+   "ts-travel2-service": "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:278"
+  },
+  "ts-route-plan-service": {
+   "ts-route-service": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:158",
+   "ts-station-service": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:278",
+   "ts-travel-service": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:193",
+   "ts-travel2-service": "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:203"
+  },
+  "ts-route-service": {
+   "ts-route-mongo": "ts-route-service/src/main/resources/application.yml:6"
+  },
+  "ts-seat-service": {
+   "ts-config-service": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:309",
+   "ts-order-other-service": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:96",
+   "ts-order-service": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:60",
+   "ts-travel-service": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:49",
+   "ts-travel2-service": "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:85"
+  },
+  "ts-security-service": {
+   "ts-order-other-service": "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:134",
+   "ts-order-service": "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:119",
+   "ts-security-mongo": "ts-security-service/src/main/resources/application.yml:6"
+  },
+  "ts-station-service": {
+   "ts-station-mongo": "ts-station-service/src/main/resources/application.yml:6"
+  },
+  "ts-ticketinfo-service": {
+   "ts-basic-service": "ts-ticketinfo-service/src/main/java/ticketinfo/service/TicketInfoServiceImpl.java:26"
+  },
+  "ts-train-service": {
+   "ts-train-mongo": "ts-train-service/src/main/resources/application.yml:6"
+  },
+  "ts-travel-plan-service": {
+   "ts-route-plan-service": "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:229",
+   "ts-seat-service": "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:217",
+   "ts-station-service": "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:300",
+   "ts-ticketinfo-service": "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:288",
+   "ts-travel-service": "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:263",
+   "ts-travel2-service": "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:275"
+  },
+  "ts-travel-service": {
+   "ts-order-service": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:237",
+   "ts-route-service": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:355",
+   "ts-seat-service": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:386",
+   "ts-ticketinfo-service": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:227",
+   "ts-train-service": "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:329",
+   "ts-travel-mongo": "ts-travel-service/src/main/resources/application.yml:10"
+  },
+  "ts-travel2-service": {
+   "ts-order-other-service": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:242",
+   "ts-route-service": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:370",
+   "ts-seat-service": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:400",
+   "ts-ticketinfo-service": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:229",
+   "ts-train-service": "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:344",
+   "ts-travel2-mongo": "ts-travel2-service/src/main/resources/application.yml:10"
+  },
+  "ts-user-service": {
+   "ts-auth-service": "ts-user-service/src/main/java/user/service/impl/UserServiceImpl.java:32",
+   "ts-user-mongo": "ts-user-service/src/main/resources/application.yaml:9"
+  }
+ },
+ "repository": "https://github.com/FudanSELab/train-ticket",
+ "source": "URL literals in Java code and datastore hosts in Spring configuration of FudanSELab/train-ticket; regular expressions only, no CPG and no telemetry.",
+ "system": "tt"
+}
