@@ -51,8 +51,9 @@ class Capture(logging.Handler):
 
 
 class Tracer:
-    def __init__(self, filename):
+    def __init__(self, filename, budget=STEP_BUDGET):
         self.filename = filename
+        self.budget = budget
         self.lines = set()
         self.steps = 0
 
@@ -69,7 +70,7 @@ class Tracer:
         if event == "line":
             self.lines.add(frame.f_lineno)
             self.steps += 1
-            if self.steps > STEP_BUDGET:
+            if self.steps > self.budget:
                 raise StepBudgetExceeded()
         return self.local_trace
 
@@ -176,10 +177,123 @@ def shop_call(module, state, req):
     return state["gateway"].handle(req)
 
 
+PIPE_SKUS = ["kettle", "mug", "tea", "lamp", "desk", "chair", "pen", "paper"]
+PIPE_CUSTOMERS = [f"c{i:02d}" for i in range(1, 13)]
+PIPE_REGIONS = ["north", "south", "east", "west"]
+
+
+def pipe_requests(seed=20261212, count=160):
+    """Order pipeline (round 2): hand-written edge cases, then a seeded mix.
+
+    Every 6th request is a "dispatch" (it books queued shipments); requests 58,
+    118 and the last one are "reconcile". req["t"] is the logical clock.
+    """
+    rng = random.Random(seed)
+
+    def plan(capture_failures=0, carrier_down=False):
+        return {"capture_failures": capture_failures, "carrier_down": carrier_down}
+
+    def order(customer, lines, promo="", redeem=0, card="ok", express=False, **kw):
+        return {"kind": "order", "customer": customer, "lines": lines, "promo": promo,
+                "redeem": redeem, "card": card, "express": express, "plan": plan(**kw)}
+
+    def line(sku, qty):
+        return {"sku": sku, "qty": qty}
+
+    fixed = [
+        order("c01", [line("mug", 2)]),
+        order("c02", [line("tea", 3), line("pen", 6)], promo="SPRING"),
+        order("c03", [line("lamp", 1)], promo="SPRING"),
+        order("c04", [line("kettle", 1)], promo="OLD"),
+        order("c99", [line("mug", 1)]),
+        order("c12", [line("mug", 1)]),
+        order("c05", []),
+        order("c06", [line("pen", 1)] * 6),
+        order("c06", [line("mug", 9)]),
+        order("c07", [line("sofa", 1)]),
+        order("c08", [line("desk", 1)], express=True),
+        order("c09", [line("chair", 2)], card="stolen"),
+        order("c10", [line("tea", 2)], capture_failures=1),
+        order("c11", [line("tea", 2)], capture_failures=3),
+        order("c05", [line("desk", 2), line("chair", 2)]),
+        order("c01", [line("mug", 1)], redeem=30),
+        {"kind": "points", "customer": "c02"},
+        {"kind": "points", "customer": "c77"},
+        {"kind": "quote", "customer": "c03", "lines": [line("kettle", 2)], "promo": "", "redeem": 0},
+        {"kind": "quote", "customer": "c03", "lines": [], "promo": "", "redeem": 0},
+        {"kind": "reprice", "sku": "mug", "price": 700},
+        {"kind": "reprice", "sku": "sofa", "price": 700},
+        {"kind": "reprice", "sku": "tea", "price": 0},
+        {"kind": "restock", "sku": "desk", "qty": 2},
+        {"kind": "move", "customer": "c09", "region": "east"},
+        {"kind": "move", "customer": "c04", "region": "moon"},
+        order("c09", [line("kettle", 2)]),
+        {"kind": "refund", "order": "p000"},
+        {"kind": "refund", "order": "p000"},
+        {"kind": "refund", "order": "p999"},
+        {"kind": "audit"},
+    ]
+    requests = []
+    issued = []
+    fixed_iter = iter(fixed)
+    for index in range(count):
+        rid = f"p{index:03d}"
+        if index % 6 == 5:
+            req = {"kind": "dispatch", "plan": plan(carrier_down=rng.random() < 0.15)}
+        elif index in (58, 118, count - 1):
+            req = {"kind": "reconcile"}
+        else:
+            req = next(fixed_iter, None)
+            if req is None:
+                roll = rng.random()
+                customer = rng.choice(PIPE_CUSTOMERS)
+                if roll < 0.10 and issued:
+                    req = {"kind": "refund", "order": rng.choice(issued)}
+                elif roll < 0.13:
+                    req = {"kind": "points", "customer": customer}
+                elif roll < 0.17:
+                    req = {"kind": "reprice", "sku": rng.choice(PIPE_SKUS),
+                           "price": rng.choice([150, 600, 1300, 4100, 9900, 15900])}
+                elif roll < 0.21:
+                    req = {"kind": "restock", "sku": rng.choice(PIPE_SKUS), "qty": rng.choice([2, 5, 10])}
+                elif roll < 0.24:
+                    req = {"kind": "move", "customer": customer, "region": rng.choice(PIPE_REGIONS)}
+                else:
+                    lines = [line(rng.choice(PIPE_SKUS), rng.choice([1, 1, 2, 3, 5, 6]))
+                             for _ in range(rng.choice([1, 1, 2, 3]))]
+                    promo = rng.choice(["", "", "", "SPRING", "OLD"])
+                    redeem = rng.choice([0, 0, 0, 20, 50, 200])
+                    if roll < 0.32:
+                        req = {"kind": "quote", "customer": customer, "lines": lines, "promo": promo,
+                               "redeem": redeem}
+                    else:
+                        req = order(customer, lines, promo=promo, redeem=redeem,
+                                    card=rng.choice(["ok"] * 9 + ["stolen"]),
+                                    express=rng.random() < 0.25,
+                                    capture_failures=rng.choice([0] * 6 + [1, 2, 3]))
+        req = dict(req)
+        req["rid"] = rid
+        req["t"] = index
+        if req["kind"] == "order":
+            req["oid"] = rid
+            issued.append(rid)
+        requests.append(req)
+    return requests
+
+
+def pipe_call(module, state, req):
+    if state.get("platform") is None:
+        state["platform"] = module.Platform()
+    return state["platform"].handle(req)
+
+
 WORKLOADS = {
     "retry": (retry_requests, retry_call),
     "shop": (shop_requests, shop_call),
+    "pipe": (pipe_requests, pipe_call),
 }
+# Longer requests (dispatch, reconciliation over all orders) need a larger budget.
+STEP_BUDGETS = {"pipe": 40000}
 
 
 # ── driver ──────────────────────────────────────────────────────────────────
@@ -208,7 +322,7 @@ def run(source: str, filename: str, workload: str) -> dict:
         candidate.disabled = False
 
     make_requests, call = WORKLOADS[workload]
-    tracer = Tracer(filename)
+    tracer = Tracer(filename, STEP_BUDGETS.get(workload, STEP_BUDGET))
     state: dict = {}
     results, coverage, aborted = {}, {}, []
     for req in make_requests():

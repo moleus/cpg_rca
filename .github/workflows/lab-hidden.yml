@@ -1,0 +1,145 @@
+name: round 2 hidden-fault study (code graph when the symptom is far from the root cause)
+
+on:
+  push:
+    branches:
+      - research/exp-hidden-faults-2026-12-11
+    paths:
+      - research/lab/mutation/RUN_HIDDEN
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab-hidden-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  PYTHONHASHSEED: '0'
+
+jobs:
+  cpg:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      JOERN_VERSION: '4.0.478'
+      JOERN_SHA256: c051288a253b1f4342d4ed7c81011546b1d5d764c179296de38b204ed82c2505
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install Python dependencies
+        run: python -m pip install -q -r eval/requirements-test.txt
+      - name: Unit tests (round-1 and round-2 lab)
+        run: python -m pytest -q -rx tests/test_lab_hidden.py tests/test_lab_mutation.py
+      - name: Install Joern (pinned release and digest)
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 "https://github.com/joernio/joern/releases/download/v${JOERN_VERSION}/joern-cli.zip" -o /tmp/tools.zip
+          echo "${JOERN_SHA256}  /tmp/tools.zip" | sha256sum --check
+          unzip -q /tmp/tools.zip -d /tmp/joern
+          JOERN_DIR=$(dirname "$(find /tmp/joern -name joern-parse -type f | head -1)")
+          echo "JOERN_DIR=$JOERN_DIR" >> "$GITHUB_ENV"
+      - name: Export CPG (DOT) of the subjects (round-1 FLOW/FSM references only)
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          mkdir -p cpg
+          export_one() {  # <name> <source file>
+            work="/tmp/hidden-$1"
+            mkdir -p "$work/source"
+            cp "$2" "$work/source/"
+            target="$work/source/$(basename "$2")"
+            start=$(date +%s)
+            (cd "$work" && "$JOERN_DIR/joern-parse" "$target" --language PYTHONSRC --output "$work/cpg.bin")
+            (cd "$work" && "$JOERN_DIR/joern-export" "$work/cpg.bin" --repr all --format dot --out "$work/export")
+            dot=$(find "$work/export" -name '*.dot' | head -1)
+            mkdir -p "cpg/$1"
+            cp "$dot" "cpg/$1/export.dot"
+            echo "$1: $(wc -l < "cpg/$1/export.dot") DOT lines in $(( $(date +%s) - start )) s" | tee -a cpg/export.log
+          }
+          export_one shopflow research/lab/mutation/subjects/shopflow.py
+          export_one orderpipe research/lab/mutation/subjects/orderpipe.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hidden-cpg
+          path: cpg
+
+  run:
+    needs: cpg
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {subject: shopflow, shard: 0, shards: 2, tag: '', args: ''}
+          - {subject: shopflow, shard: 1, shards: 2, tag: '', args: ''}
+          - {subject: orderpipe, shard: 0, shards: 4, tag: '', args: ''}
+          - {subject: orderpipe, shard: 1, shards: 4, tag: '', args: ''}
+          - {subject: orderpipe, shard: 2, shards: 4, tag: '', args: ''}
+          - {subject: orderpipe, shard: 3, shards: 4, tag: '', args: ''}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install Python dependencies
+        run: python -m pip install -q -r eval/requirements-test.txt
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: hidden-cpg
+          path: cpg
+      - name: Run one shard
+        run: |
+          set -euo pipefail
+          tag_args=""
+          if [ -n "${{ matrix.tag }}" ]; then tag_args="--tag ${{ matrix.tag }}"; fi
+          python -m research.lab.mutation.hidden --subject "${{ matrix.subject }}" \
+            --dot "cpg/${{ matrix.subject }}/export.dot" --shard "${{ matrix.shard }}" --shards "${{ matrix.shards }}" \
+            --workers 4 --out out $tag_args ${{ matrix.args }}
+      - name: Keep the rankings apart from the metrics
+        run: mkdir -p rankings && for d in out/*/; do mkdir -p "rankings/$(basename "$d")" && mv "$d/rankings.npz" "rankings/$(basename "$d")/"; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hidden-run-${{ matrix.subject }}${{ matrix.tag }}-${{ matrix.shard }}
+          path: out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hidden-rankings-${{ matrix.subject }}${{ matrix.tag }}-${{ matrix.shard }}
+          path: rankings
+
+  score:
+    needs: run
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install Python dependencies
+        run: python -m pip install -q -r eval/requirements-test.txt
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: hidden-run-*
+          path: runs
+      - name: Merge shards and score
+        run: python -m research.lab.mutation.hidden_score runs --out score
+      - name: Summary
+        if: always()
+        run: head -c 900000 score/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hidden-score
+          path: score

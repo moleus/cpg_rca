@@ -243,3 +243,70 @@ shopflow); greedy needs the probed DOT.
   from the graph. M2f vs M1s isolates "graph region vs line interval".
 - M3 (permuted FSM) mostly makes the replay fail early; M2 then falls back to
   the backward cone of the diverging site. M3b is the sharper control.
+
+## Round 2: hidden faults (hidden.py)
+
+Question: does a code graph help when the fault is HIDDEN, i.e. the log
+statement where the logs first deviate (the symptom) is far from the faulty
+line (the root cause)? At which symptom-to-root distance does it start to help?
+
+Round-1 behaviour is unchanged: `experiment.py`, `mutate.generate` and the
+round-1 workloads give the same mutants, ids and logs (the runner only gained
+the workload `pipe` and a per-workload step budget).
+
+- **Subjects.** `shopflow` (round 1) and the new `subjects/orderpipe.py`
+  (825 lines, 635 statement lines, 74 functions in 14 classes, 67 log
+  statements, standard library only): customers and tiers, a price cache with
+  a time to live, pricing, tax, a risk check, inventory reservations, payments
+  with a ledger, loyalty points, a fulfillment queue that a LATER "dispatch"
+  request processes, shipping, and a reconciler that reports inconsistencies
+  in a later "reconcile" request. Workload `pipe` (runner.py): 160 requests
+  (hand-written edge cases, then a seeded mix; every 6th request is a
+  dispatch; three reconciliations). Log density: 10.6 log statements per 100
+  statement lines (shopflow 19.5), 4.7 records per request (shopflow 6.3).
+- **Mutants.** Round-1 operators (same ids) plus `mutate_hidden.py`:
+  VALUE_OFF1, RET_NONE, DICT_KEY, STALE_WRITE, DROP_UPDATE, ARG_SWAP,
+  WRONG_DEFAULT, each applied everywhere its syntactic rule matches; an edit
+  that gives a program already made by round 1 is dropped.
+- **Graphs** (`astgraph.py`, pure `ast`, no Joern): call graph (resolved
+  `self.m`, `x = C(...); x.m`, `C(...)`), a statement-level interprocedural
+  CFG (supergraph with exception edges), a dependence graph (def-use of locals,
+  attribute names, dict keys, module constants; parameters and return values
+  through resolved calls; control dependence), and degree-preserving rewiring.
+  Joern 4.0.478 is used only for the round-1 FLOW references `J_M2f_flow`,
+  `J_M3b_site_perm`, `J_M2u_flow_unpaired` (fixed mode, no FSM: round 1 showed
+  that the FSM order adds nothing).
+- **Methods** (`hidden_methods.py`, no labels): `P_near` (primitive: lines near
+  the deviating log site, its function first), `G_call` (call graph walk),
+  `G_data` (dependence slice from the deviating log statement and its guards),
+  `G_path` (supergraph chop between the last agreeing and the deviating site,
+  plus the slice of the deviating guards), `G_spec` (Ochiai of log sites and
+  site pairs over deviating REQUESTS, no coverage, propagated by the
+  supergraph), fusions `F_graph`, `F_graph_spec`, `F_graph_text` (with
+  round-1 `M1s_text_seq`), round-1 references `M0_random`, `M1_text_bag`,
+  `M1s_text_seq`, `M1u_text_unpaired`, `M4_sbfl` (real line coverage).
+  Controls for every graph method: `_rw1.._rw3` (rewired graph) and
+  `_rs1.._rs3` (the symptom replaced by a random log site; for G_spec a random
+  failing-request set). Unpaired mode `_u`: no healthy run of the same request,
+  only the healthy runs of the other requests.
+- **Distances** (label phase, after `rankings.npz` is closed): for each
+  deviating request, the oracle log line of the first deviating record (faulty
+  or healthy side; the last agreeing record if the request aborted); relation
+  (same function / same class / other class / module constant), line distance,
+  undirected call-graph hops to the mutated function (module constant: 1 + hops
+  to its nearest reader), and whether that request executed the mutated line
+  (cross-request state faults). Strata use the nearest deviating request
+  (`min_hop_bin`) and the first one (`first_hop_bin`).
+- **Metrics** (`hidden_score.py`): lines to inspect until the faulty line
+  (tie-aware expected rank), EXAM, function Top-1/3/5; bootstrap over mutants
+  clustered by the mutated function; paired differences; tables by hop
+  distance for the primitive, text, graph, control and SBFL methods.
+- **Variants.** `--drop-logs F --drop-seed S` switches off a random share of the
+  log statements (records of those lines are removed from both runs, the
+  graphs stop treating them as log sites); `--families data,call,control,all`
+  adds `G_data@<family>` edge-family ablations.
+
+Run: `.github/workflows/lab-hidden.yml` (push a change of
+`research/lab/mutation/RUN_HIDDEN`): Joern export, a matrix of shards, then
+`hidden_score.py`. Local smoke test (seconds):
+`python -m research.lab.mutation.hidden --subject shopflow --out /tmp/h --limit 4 --workers 2`.
