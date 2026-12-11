@@ -124,9 +124,9 @@ def trace_channels(case: Case) -> dict:
     out = {"tr_lat": {}, "tr_excl": {}, "tr_vol": {}}
     if sp.empty:
         return out
-    sp = sp.assign(self=self_time(sp))
+    sp = sp.assign(selft=self_time(sp))
     out["tr_lat"] = _shift_max(sp, "dur")
-    out["tr_excl"] = _shift_max(sp, "self")
+    out["tr_excl"] = _shift_max(sp, "selft")
     t = sp.assign(post=sp.t >= 0).groupby(["service", "post"]).size().unstack(fill_value=0)
     for col in (False, True):
         if col not in t:
