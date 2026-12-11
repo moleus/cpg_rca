@@ -33,7 +33,9 @@ import numpy as np
 
 from research.lab.mutation.astgraph import CodeGraph
 from research.lab.mutation.experiment import ROOT, SUBJECTS as ROUND1_SUBJECTS, run_version, spread
-from research.lab.mutation.hidden_methods import Ranker, localize_hidden
+from research.lab.mutation.hidden_methods import (Ranker, false_alarms, localize_hidden, text_unpaired_v,
+                                                 unpaired_anomaly_v, unpaired_groups)
+from research.lab.mutation.localize import unpaired_anomaly
 from research.lab.mutation.localize import (SourceIndex, first_divergence, m0_random, m1_text_bag, m1s_text_seq,
                                             m1u_text_unpaired, m2_fsm, m2u_flow_unpaired, m4_sbfl)
 from research.lab.mutation.mutate import Program
@@ -302,6 +304,7 @@ def evaluate(args, program, graph, healthy, mutants, payloads, total_mutants, mo
     if controls:
         for seed in REWIRE_SEEDS:
             rankers[f"rw{seed}"] = Ranker(graph.rewired(seed))
+            rankers[f"rwS{seed}"] = Ranker(graph.rewired(seed, types=("field", "key")))
     source_index = SourceIndex(program)
     families = [f for f in args.families.split(",") if f]
 
@@ -327,6 +330,10 @@ def evaluate(args, program, graph, healthy, mutants, payloads, total_mutants, mo
         }
         m1s = m1s_text_seq(healthy_view, view, source_index)["lines"]
         methods["M1s_text_seq"] = m1s
+        if controls:
+            methods["M1uv_text_unpaired"] = text_unpaired_v(healthy_view, view, source_index)
+            outcomes[-1]["flagged_u"] = len(unpaired_groups(healthy_view, view, graph)[1])
+            outcomes[-1]["flagged_uv"] = len(unpaired_groups(healthy_view, view, graph, unpaired_anomaly_v)[1])
         if model is not None and joern_seconds < JOERN_BUDGET:
             joern_started = time.perf_counter()
             methods["J_M2f_flow"] = m2_fsm(healthy_view, view, model, None)["lines"]
@@ -391,6 +398,9 @@ def evaluate(args, program, graph, healthy, mutants, payloads, total_mutants, mo
             "graph": graph.describe(), "code_model": {**model_info, "mutants_with_joern_methods": joern_done,
                                                       "joern_method_seconds": round(joern_seconds, 1)},
             "families": families,
+            "false_alarms": ({"requests": len(healthy["results"]),
+                              "template_detector": false_alarms(healthy_view, unpaired_anomaly),
+                              "value_detector": false_alarms(healthy_view, unpaired_anomaly_v)} if controls else None),
             "healthy_requests": len(healthy["results"]), "healthy_records": len(healthy["records"]),
             "healthy_records_active": len(healthy_view["records"]),
             "healthy_line_coverage": len({program.stmt_line[l] for ls in healthy["coverage"].values()

@@ -36,7 +36,15 @@ lines the method does not reach follow in P_near order.
               supergraph chop between the two sites.
 - F_graph     reciprocal-rank fusion of G_call, G_data, G_path (F_graph_spec
               adds G_spec, F_graph_text adds round-1 M1s_text_seq).
+- D_indeg / D_writer  degree-only controls (no edge is walked): lines of the
+              anchor functions first, then all lines by in-degree in the dependence
+              graph (number of statements that may read the line's value), or
+              writers of shared state (attribute or dict-key writes) first; ties in
+              P_near order. D_indeg_g / D_writer_g: the same without the anchor step.
+- `_uv`      unpaired mode with the value-aware detector (unpaired_anomaly_v).
 Controls: `_rw<seed>` = same algorithm on a degree-preserving rewired graph;
+`_rwS<seed>` = only the shared-state edges (field, key) rewired: every writer keeps
+its number of readers, the reader-writer pairing is destroyed;
 `_rs<seed>` = the symptom replaced by a random log site (G_spec: the failing
 request set replaced by a random set of the same size).
 """
@@ -47,11 +55,14 @@ import ast
 import hashlib
 import math
 import random
+import re
 from collections import Counter
 from dataclasses import dataclass
 
 from research.lab.mutation.astgraph import bfs
-from research.lab.mutation.localize import message_of, sequences, first_divergence, unpaired_anomaly
+from research.lab.mutation.localize import (_interval_region, first_divergence, mask, message_of, sequences,
+                                            unpaired_anomaly)
+from research.lab.mutation.localize import rrf as text_rrf
 
 RRF_K = 10
 UNSEEN_PENALTY = 100
@@ -99,11 +110,12 @@ def paired_failing(healthy, faulty) -> set:
     return {rid for rid in set(hs) | set(fs) if hs.get(rid, []) != fs.get(rid, [])}
 
 
-def unpaired_groups(healthy, faulty, graph) -> tuple[Counter, set]:
+def unpaired_groups(healthy, faulty, graph, detector=None) -> tuple[Counter, set]:
+    detector = detector or unpaired_anomaly
     groups: Counter = Counter()
     flagged = set()
     for rid, events in sorted(sequences(faulty).items()):
-        i = unpaired_anomaly(healthy, rid, events)
+        i = detector(healthy, rid, events)
         if i is None:
             continue
         flagged.add(rid)
@@ -112,6 +124,89 @@ def unpaired_groups(healthy, faulty, graph) -> tuple[Counter, set]:
         if last or dev:
             groups[Group(last, dev, _observed(graph, events))] += 1
     return groups, flagged
+
+
+NUMBER = re.compile(r"-?\d+")
+CATEGORICAL = 5  # a numeric field with at most this many distinct reference values is treated as a category
+_VALUES: dict = {}
+
+
+def _value_reference(healthy) -> dict:
+    """(masked template, field index) -> {"count": Counter(value -> number of requests), "low": [...], "high": [...]}."""
+    key = id(healthy)
+    if key in _VALUES:
+        return _VALUES[key]
+    per: dict = {}
+    for rid, events in sequences(healthy).items():
+        for event in events:
+            message = message_of(event)
+            template = mask(message)
+            for index, value in enumerate(int(x) for x in NUMBER.findall(message)):
+                per.setdefault((template, index), {}).setdefault(rid, set()).add(value)
+    reference = {}
+    for field, by_rid in per.items():
+        count = Counter(v for values in by_rid.values() for v in values)
+        lows = sorted((min(values), rid) for rid, values in by_rid.items())[:2]
+        highs = sorted(((max(values), rid) for rid, values in by_rid.items()), reverse=True)[:2]
+        reference[field] = {"count": count, "own": by_rid, "low": lows, "high": highs}
+    _VALUES.clear()
+    _VALUES[key] = reference
+    return reference
+
+
+def value_anomaly(reference: dict, rid: str, message: str) -> bool:
+    """A numeric field outside the healthy reference of OTHER requests (leave the request out).
+
+    Category (<= CATEGORICAL distinct reference values): a value no other request printed.
+    Otherwise: a value below the minimum or above the maximum of the other requests.
+    """
+    template = mask(message)
+    for index, value in enumerate(int(x) for x in NUMBER.findall(message)):
+        ref = reference.get((template, index))
+        if ref is None:
+            continue
+        own = ref["own"].get(rid, set())
+        others = {v for v, n in ref["count"].items() if n - (v in own) > 0}
+        if not others:
+            continue
+        if len(others) <= CATEGORICAL:
+            if value not in others:
+                return True
+            continue
+        low = next((v for v, r in ref["low"] if r != rid), None)
+        high = next((v for v, r in ref["high"] if r != rid), None)
+        if (low is not None and value < low) or (high is not None and value > high):
+            return True
+    return False
+
+
+def unpaired_anomaly_v(healthy, rid: str, events: list):
+    """Value-aware unpaired detector: the round-1 template/bigram rule, or an earlier numeric outlier."""
+    first = unpaired_anomaly(healthy, rid, events)
+    reference = _value_reference(healthy)
+    limit = first if first is not None else len(events)
+    for i in range(min(limit, len(events))):
+        if value_anomaly(reference, rid, message_of(events[i])):
+            return i
+    return first
+
+
+def text_unpaired_v(healthy, faulty, index) -> dict:
+    """Round-1 M1u (line interval between grep sites), anomaly position from unpaired_anomaly_v."""
+    groups: Counter = Counter()
+    for rid, events in sequences(faulty).items():
+        i = unpaired_anomaly_v(healthy, rid, events)
+        if i is None:
+            continue
+        last = tuple(index.sites(message_of(events[i - 1]))) if i > 0 else ()
+        targets = tuple(index.sites(message_of(events[i]))) if i < len(events) else ()
+        if last or targets:
+            groups[(last, targets)] += 1
+    return text_rrf([(n, _interval_region(index, last, targets)) for (last, targets), n in groups.items()])
+
+
+def false_alarms(healthy, detector) -> int:
+    return sum(detector(healthy, rid, events) is not None for rid, events in sequences(healthy).items())
 
 
 def rrf(ranked_lists) -> dict:
@@ -144,6 +239,20 @@ class Ranker:
             fns = {self.function_of[a] for a in anchors if a in self.function_of}
             self.cache[key] = sorted(self.universe, key=lambda line: (
                 self.function_of[line] not in fns, min((abs(line - a) for a in anchors), default=0), line))
+        return self.cache[key]
+
+    def degree_order(self, anchors: tuple, kind: str, anchored: bool) -> list:
+        """Degree-only control: no edge is walked. kind 'indeg' or 'writer'."""
+        key = ("degree", anchors, kind, anchored)
+        if key not in self.cache:
+            if not hasattr(self, "_indeg"):
+                self._indeg = self.graph.in_degree(self.family)
+                self._writers = self.graph.shared_writers()
+            fns = {self.function_of[a] for a in anchors if a in self.function_of} if anchored else set()
+            near_pos = {line: i for i, line in enumerate(self.near(anchors))}
+            prior = (lambda l: -self._indeg.get(l, 0)) if kind == "indeg" else (lambda l: l not in self._writers)
+            self.cache[key] = sorted(self.universe, key=lambda l: (
+                bool(fns) and self.function_of[l] not in fns, prior(l), near_pos[l]))
         return self.cache[key]
 
     def _complete(self, ranked: list, anchors: tuple) -> list:
@@ -339,7 +448,10 @@ def graph_methods(prefix: str, ranker: Ranker, groups: Counter, faulty, failing:
 
 def localize_hidden(mid: str, healthy, faulty, rankers: dict, *, m1s_scores=None, rewire_seeds=(1, 2, 3),
                     symptom_seeds=(1, 2, 3), unpaired: bool = True, family_variants=()) -> dict:
-    """rankers: {"orig": Ranker, "rw1": Ranker, ...}. Returns {method: {"lines": scores, "detected": bool}}."""
+    """rankers: {"orig": Ranker, "rw1": Ranker, "rwS1": Ranker, ...}.
+
+    Returns {method: {"lines": scores, "detected": bool}}.
+    """
     base = rankers["orig"]
     graph = base.graph
     results: dict = {}
@@ -348,10 +460,21 @@ def localize_hidden(mid: str, healthy, faulty, rankers: dict, *, m1s_scores=None
     results["P_near"] = aggregate(groups, lambda g: base.near(g.anchors))
     results.update(graph_methods("", base, groups, faulty, failing,
                                  extra_fusion={"M1s": m1s_scores} if m1s_scores else None))
+    for kind in ("indeg", "writer"):
+        results[f"D_{kind}"] = aggregate(groups, lambda g, k=kind: base.degree_order(g.anchors, k, True))
+        results[f"D_{kind}_g"] = aggregate(groups, lambda g, k=kind: base.degree_order(g.anchors, k, False))
     for family in family_variants:
         results[f"G_data@{family}"] = aggregate(groups, lambda g, f=family: base.data_slice(g, f))
     for seed in rewire_seeds:
         results.update(graph_methods(f"_rw{seed}", rankers[f"rw{seed}"], groups, faulty, failing))
+        if f"rwS{seed}" in rankers:
+            results.update(graph_methods(f"_rwS{seed}", rankers[f"rwS{seed}"], groups, faulty, failing, spec=False))
+        for family in family_variants:
+            for prefix in ("rw", "rwS"):
+                ranker = rankers.get(f"{prefix}{seed}")
+                if ranker is not None:
+                    results[f"G_data@{family}_{prefix}{seed}"] = aggregate(
+                        groups, lambda g, f=family, r=ranker: r.data_slice(g, f))
     all_rids = sorted(set(sequences(faulty)) | set(sequences(healthy)))
     for seed in symptom_seeds:
         fake = random_symptom(groups, graph, mid, seed)
@@ -365,4 +488,13 @@ def localize_hidden(mid: str, healthy, faulty, rankers: dict, *, m1s_scores=None
         results.update(graph_methods("_u", base, ugroups, faulty, flagged))
         for seed in rewire_seeds:
             results.update(graph_methods(f"_u_rw{seed}", rankers[f"rw{seed}"], ugroups, faulty, flagged))
+        vgroups, vflagged = unpaired_groups(healthy, faulty, graph, unpaired_anomaly_v)
+        results["P_near_uv"] = aggregate(vgroups, lambda g: base.near(g.anchors))
+        results.update(graph_methods("_uv", base, vgroups, faulty, vflagged, spec=False))
+        for seed in rewire_seeds:
+            results.update(graph_methods(f"_uv_rw{seed}", rankers[f"rw{seed}"], vgroups, faulty, vflagged,
+                                         spec=False))
+            if f"rwS{seed}" in rankers:
+                results.update(graph_methods(f"_uv_rwS{seed}", rankers[f"rwS{seed}"], vgroups, faulty, vflagged,
+                                             spec=False))
     return {name: {"lines": scores, "detected": bool(scores)} for name, scores in results.items()}

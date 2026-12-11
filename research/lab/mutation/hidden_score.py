@@ -27,20 +27,31 @@ import numpy as np
 
 BOOT = 2000
 SEED = 0
-SEEDED = re.compile(r"^(.*_(?:rw|rs))(\d+)$")
+SEEDED = re.compile(r"^(.*_(?:rwS|rw|rs))(\d+)$")
 HOP_BINS = ("0", "1", "2", "3", "4+")
 METRICS = ("lines", "exam", "fn_top1", "fn_top3", "fn_top5", "line_top10")
 PAIRED = ["M0_random", "P_near", "M1_text_bag", "M1s_text_seq", "J_M2f_flow", "J_M3b_site_perm",
           "G_call", "G_data", "G_path", "G_spec", "F_graph", "F_graph_spec", "F_graph_text",
           "G_call_rw*", "G_data_rw*", "G_path_rw*", "G_spec_rw*", "F_graph_rw*",
-          "P_near_rs*", "G_call_rs*", "G_data_rs*", "G_path_rs*", "G_spec_rs*", "F_graph_rs*", "M4_sbfl"]
+          "P_near_rs*", "G_call_rs*", "G_data_rs*", "G_path_rs*", "G_spec_rs*", "F_graph_rs*",
+          "G_data_rwS*", "G_path_rwS*", "F_graph_rwS*", "D_indeg", "D_writer", "D_indeg_g", "D_writer_g",
+          "G_data@all", "G_data@all_rw*", "G_data@all_rwS*", "M4_sbfl"]
 UNPAIRED = ["P_near_u", "M1u_text_unpaired", "J_M2u_flow_unpaired", "G_call_u", "G_data_u", "G_path_u",
             "G_spec_u", "F_graph_u", "F_graph_spec_u", "G_call_u_rw*", "G_data_u_rw*", "G_path_u_rw*",
-            "G_spec_u_rw*", "F_graph_u_rw*"]
+            "G_spec_u_rw*", "F_graph_u_rw*",
+            "P_near_uv", "M1uv_text_unpaired", "G_call_uv", "G_data_uv", "G_path_uv", "F_graph_uv",
+            "G_call_uv_rw*", "G_data_uv_rw*", "G_path_uv_rw*", "F_graph_uv_rw*", "G_data_uv_rwS*", "F_graph_uv_rwS*"]
 CURVE = ["M0_random", "P_near", "M1s_text_seq", "J_M2f_flow", "G_call", "G_data", "G_path", "G_spec", "F_graph",
-         "F_graph_text", "G_data_rw*", "G_path_rw*", "F_graph_rw*", "G_data_rs*", "F_graph_rs*", "M4_sbfl"]
+         "F_graph_text", "G_data_rw*", "G_path_rw*", "F_graph_rw*", "G_data_rs*", "F_graph_rs*",
+         "G_data_rwS*", "F_graph_rwS*", "D_indeg", "D_writer", "D_indeg_g", "D_writer_g", "G_data@all",
+         "G_data@all_rw*", "G_data@all_rwS*", "M4_sbfl"]
 CURVE_U = ["P_near_u", "M1u_text_unpaired", "J_M2u_flow_unpaired", "G_call_u", "G_data_u", "G_path_u", "F_graph_u",
-           "F_graph_u_rw*"]
+           "F_graph_u_rw*", "P_near_uv", "M1uv_text_unpaired", "G_data_uv", "G_path_uv", "F_graph_uv",
+           "G_data_uv_rw*", "G_data_uv_rwS*", "F_graph_uv_rw*", "F_graph_uv_rwS*"]
+LEAD_CANDIDATES = ["P_near", "M1_text_bag", "M1s_text_seq", "J_M2f_flow", "G_call", "G_data", "G_path", "G_spec",
+                   "F_graph", "F_graph_spec", "F_graph_text", "G_data@all"]
+TEXT_ONLY = ["M1_text_bag", "M1s_text_seq"]
+CONTROL = re.compile(r"(_rw\*|_rs\*|_rwS\*)$|^D_|^J_M3b")
 GRAPH = ["G_call", "G_data", "G_path", "G_spec", "F_graph", "F_graph_spec", "F_graph_text"]
 TEXT = ["P_near", "M1_text_bag", "M1s_text_seq"]
 
@@ -244,6 +255,53 @@ def diff_table(run, mids, pairs, key, out, title, rng):
     return result
 
 
+def lead_table(run, mids, out, rng) -> dict:
+    """Per stratum: the best non-control method (paired mode, no coverage) and its gain over P_near,
+    the best text ranking and the strongest control in that stratum (all chosen after the fact)."""
+    groups = stratum(run, mids, "min_hop_bin")
+    groups["cross_request"] = [m for m in mids if (run["mutants"][m].get("distance") or {}).get("request")
+                               == "cross_request"]
+    groups["all"] = list(mids)
+    present = set()
+    for per in run["metrics"].values():
+        present |= set(per)
+    controls = sorted(m for m in present if CONTROL.search(m) and "_u" not in m)
+    out += ["#### Lead table: best method per stratum and its gain (lines to inspect, paired, 95% CI; "
+            "best/text/control chosen per stratum after the fact; controls = the best method's own rewired, "
+            "random-symptom and (data-based methods) shared-edge-rewired variants, and the degree-only controls)", "",
+            "| stratum | n | best method | lines | - P_near | best text | - best text | strongest control | "
+            "- control | M4_sbfl (coverage) |", "|---|---|---|---|---|---|---|---|---|---|"]
+    result = {}
+
+    def mean_of(method, ids):
+        values = [run["metrics"][m][method]["lines"] for m in ids if method in run["metrics"].get(m, {})]
+        return float(np.mean(values)) if values else float("inf")
+
+    for column in ("all",) + HOP_BINS + ("none", "cross_request"):
+        ids = groups.get(column) or []
+        if not ids:
+            continue
+        cands = [m for m in LEAD_CANDIDATES if m in present]
+        best_m = min(cands, key=lambda m: mean_of(m, ids))
+        text = min([m for m in TEXT_ONLY if m in present], key=lambda m: mean_of(m, ids))
+        own = {"F_graph_text": "F_graph"}.get(best_m, best_m)
+        mine = [f"{own}_rw*", f"{own}_rs*"] + ([f"{own}_rwS*"] if own.startswith(("G_data", "F_graph")) else [])
+        mine += ["D_indeg", "D_writer", "D_indeg_g", "D_writer_g"]
+        mine = [m for m in mine if m in controls]
+        control = min(mine, key=lambda m: mean_of(m, ids)) if mine else None
+        lines, _ = stat(run, ids, best_m, "lines", rng)
+        d_near, _ = paired(run, ids, best_m, "P_near", "lines", rng)
+        d_text, _ = paired(run, ids, best_m, text, "lines", rng)
+        d_ctrl = paired(run, ids, best_m, control, "lines", rng)[0] if control else (float("nan"),) * 3
+        sbfl, _ = stat(run, ids, "M4_sbfl", "lines", rng)
+        result[column] = {"n": len(ids), "best": best_m, "lines": lines, "minus_P_near": d_near, "best_text": text,
+                          "minus_text": d_text, "control": control, "minus_control": d_ctrl, "sbfl": sbfl}
+        out.append(f"| {column} | {len(ids)} | {best_m} | {fmt(lines)} | {fmt(d_near)} | {text} | {fmt(d_text)} | "
+                   f"{control} | {fmt(d_ctrl)} | {fmt(sbfl)} |")
+    out.append("")
+    return result
+
+
 def best(table: dict, candidates: list) -> str | None:
     scored = [(table[m]["lines"][0], m) for m in candidates if m in table and table[m]["n"]]
     return min(scored)[1] if scored else None
@@ -316,6 +374,32 @@ def report(run, out, rng) -> dict:
     result["curve_unpaired"] = curve_table(run, main, available(run, CURVE_U), "min_hop_bin", out,
                                            "call-graph hops, unpaired mode", rng)
     result["diff_unpaired"] = diff_table(run, main, upairs, "min_hop_bin", out, "hops, unpaired mode", rng)
+    control_pairs = [(a, b) for a in ("G_data", "F_graph", "G_data@all")
+                     for b in ("D_indeg", "D_writer", "D_indeg_g", "D_writer_g", f"{a}_rwS*", f"{a}_rw*",
+                               "M1s_text_seq", "P_near")]
+    control_pairs = [(a, b) for a, b in control_pairs if a in available(run, [a]) and b in available(run, [b])]
+    if control_pairs:
+        result["diff_controls"] = diff_table(run, main, control_pairs, "min_hop_bin", out,
+                                             "hops: degree-only and shared-edge-rewired controls", rng)
+    upv = [(a, b) for a in ("G_data_uv", "F_graph_uv", "G_path_uv")
+           for b in ("P_near_uv", "M1uv_text_unpaired", f"{a}_rw*", f"{a}_rwS*", a.replace("_uv", "_u"))]
+    upv = [(a, b) for a, b in upv if a in available(run, [a]) and b in available(run, [b])]
+    if upv:
+        result["diff_unpaired_v"] = diff_table(run, main, upv, "min_hop_bin", out,
+                                               "hops, unpaired mode with the value-aware detector", rng)
+        fa = run["meta"][0].get("false_alarms") or {}
+        det_u = sum(1 for m in main if run["mutants"][m].get("flagged_u", 0) > 0)
+        det_v = sum(1 for m in main if run["mutants"][m].get("flagged_uv", 0) > 0)
+        result["unpaired_detection"] = {"main_visible": len(main), "detected_template": det_u,
+                                        "detected_value": det_v, "false_alarms": fa}
+        out += ["#### Unpaired detectors (leave the request out)", "",
+                "| detector | visible main mutants with a flagged request | healthy requests flagged (false alarms) |",
+                "|---|---|---|",
+                f"| templates and bigrams (round 1) | {det_u}/{len(main)} | {fa.get('template_detector')}/"
+                f"{fa.get('requests')} |",
+                f"| + numeric fields (value-aware) | {det_v}/{len(main)} | {fa.get('value_detector')}/"
+                f"{fa.get('requests')} |", ""]
+    result["lead"] = lead_table(run, main, out, rng)
     by_op: dict = defaultdict(dict)
     ops = sorted({run["mutants"][m]["operator"] for m in main})
     methods = available(run, ["P_near", "M1s_text_seq", "G_call", "G_data", "G_path", "F_graph", "M4_sbfl"])

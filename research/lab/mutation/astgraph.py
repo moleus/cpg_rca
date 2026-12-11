@@ -583,18 +583,38 @@ class CodeGraph:
 
     # ── negative control ────────────────────────────────────────────────────
 
-    def rewired(self, seed: int) -> "CodeGraph":
-        """Same nodes, log sites and statement facts; every edge type rewired (degree-preserving)."""
+    def rewired(self, seed: int, types: tuple | None = None) -> "CodeGraph":
+        """Same nodes, log sites and statement facts; edges rewired (degree-preserving).
+
+        types=None: every edge type of every graph. types=("field", "key"): only those
+        dependence edge types (the call graph and the supergraph stay as they are), so
+        every shared-state writer keeps its number of readers but the reader-writer
+        pairing is destroyed.
+        """
         clone = object.__new__(CodeGraph)
         clone.__dict__.update(self.__dict__)
         clone._site_cache = {}
-        calls = rewire_edges([(a, b) for a, b, _ in self.call_edges], seed)
-        clone._set_call_edges([(a, b, line) for (a, b), (_, _, line) in zip(calls, self.call_edges)])
-        clone._set_supergraph({kind: rewire_edges(edges, seed + 101 * i)
-                               for i, (kind, edges) in enumerate(sorted(self.cfg_edges.items()))})
+        if types is None:
+            calls = rewire_edges([(a, b) for a, b, _ in self.call_edges], seed)
+            clone._set_call_edges([(a, b, line) for (a, b), (_, _, line) in zip(calls, self.call_edges)])
+            clone._set_supergraph({kind: rewire_edges(edges, seed + 101 * i)
+                                   for i, (kind, edges) in enumerate(sorted(self.cfg_edges.items()))})
         clone._set_dependences({kind: rewire_edges(edges, seed + 211 * i)
+                                if types is None or kind in types else list(edges)
                                 for i, (kind, edges) in enumerate(sorted(self.dep_edges.items()))})
         return clone
+
+    def in_degree(self, family: str = "data+call") -> dict:
+        """Number of statements that may read a value written by each line (no edges walked later)."""
+        counts: dict = defaultdict(int)
+        for targets in self.dep_adjacency(family).values():
+            for t in targets:
+                counts[t] += 1
+        return counts
+
+    def shared_writers(self) -> set:
+        """Lines that write an attribute or a dict key (state shared between functions and requests)."""
+        return {line for line, defs in self.defs.items() if any(k[0] in ("field", "key") for k in defs)}
 
     def describe(self) -> dict:
         return {

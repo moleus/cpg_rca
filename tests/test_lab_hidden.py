@@ -235,3 +235,38 @@ def test_orderpipe_healthy_run_is_deterministic(tmp_path):
     assert len(outs[0]["results"]) >= 100
     kinds = Counter(r["message"] for r in outs[0]["records"])
     assert kinds["reconciliation started"] == 3 and kinds["dispatch started"] >= 20
+
+
+def test_shared_only_rewiring_keeps_other_edges_and_writer_degrees():
+    _, graph = make()
+    clone = graph.rewired(3, types=("field", "key"))
+    for kind in ("var", "param", "ret", "control", "global"):
+        assert clone.dep_edges[kind] == graph.dep_edges[kind]
+    assert clone.call_edges == graph.call_edges and clone.cfg_edges == graph.cfg_edges
+    for kind in ("field", "key"):
+        assert Counter(b for _, b in clone.dep_edges[kind]) == Counter(b for _, b in graph.dep_edges[kind])
+
+
+def test_degree_only_controls_walk_no_edges():
+    program, graph = make()
+    ranker = Ranker(graph)
+    put = line_of('self.cache[key] = {"value": value')
+    assert put in graph.shared_writers()
+    anchors = (line_of('log.info("read value'),)
+    order = ranker.degree_order(anchors, "writer", anchored=False)
+    assert sorted(order) == sorted(program.universe)
+    assert order.index(put) < order.index(line_of("return qty * RATE"))
+    anchored = ranker.degree_order(anchors, "indeg", anchored=True)
+    assert graph.function_of[anchored[0]] == "Service.read"
+
+
+def test_value_aware_unpaired_detector_and_false_alarms():
+    from research.lab.mutation.hidden_methods import false_alarms, unpaired_anomaly_v
+    from research.lab.mutation.localize import unpaired_anomaly
+    healthy = payload({f"r{i}": [("INFO", f"total {100 + i}"), ("INFO", "done")] for i in range(10)})
+    faulty = payload({**{f"r{i}": [("INFO", f"total {100 + i}"), ("INFO", "done")] for i in range(9)},
+                      "r9": [("INFO", "total 5000"), ("INFO", "done")]})
+    events = [f'{r["level"]} {r["message"]}' for r in faulty["records"] if r["rid"] == "r9"]
+    assert unpaired_anomaly(healthy, "r9", events) is None       # masked number: no anomaly
+    assert unpaired_anomaly_v(healthy, "r9", events) == 0        # outside the other requests' range
+    assert false_alarms(healthy, unpaired_anomaly_v) == 2        # leave-one-out extremes (r0 and r9)
