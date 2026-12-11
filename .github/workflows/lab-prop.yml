@@ -5,6 +5,7 @@ name: Propagation benchmark lab
 #   [prepare]                 stream the tarball, write the compact store to the cache (8 shards)
 #   [fill]                    prepare only the shards that failed to download
 #   [rank]                    rank every case (plain and masked) and score
+#   [score]                   score the ranking artifacts of an earlier run
 on:
   push:
     branches:
@@ -14,6 +15,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 env:
   PIP: pandas==2.2.3 numpy==2.3.5 pyarrow==21.0.0 scipy
@@ -202,6 +204,7 @@ jobs:
 
   score:
     needs: rank
+    if: ${{ always() && (needs.rank.result == 'success' || contains(github.event.head_commit.message, '[score]')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -214,52 +217,56 @@ jobs:
       - run: python -m pip install -q $PIP
       - uses: actions/cache/restore@v4
         with:
-          path: work/labels/0
+          path: work/labels
           key: ${{ format('lab-prop-label-v2-{0}', 0) }}
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          path: work/labels/1
+          path: work/labels
           key: ${{ format('lab-prop-label-v2-{0}', 1) }}
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          path: work/labels/2
+          path: work/labels
           key: ${{ format('lab-prop-label-v2-{0}', 2) }}
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          path: work/labels/3
+          path: work/labels
           key: ${{ format('lab-prop-label-v2-{0}', 3) }}
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          path: work/labels/4
+          path: work/labels
           key: ${{ format('lab-prop-label-v2-{0}', 4) }}
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          path: work/labels/5
+          path: work/labels
           key: ${{ format('lab-prop-label-v2-{0}', 5) }}
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          path: work/labels/6
+          path: work/labels
           key: ${{ format('lab-prop-label-v2-{0}', 6) }}
           fail-on-cache-miss: true
       - uses: actions/cache/restore@v4
         with:
-          path: work/labels/7
+          path: work/labels
           key: ${{ format('lab-prop-label-v2-{0}', 7) }}
           fail-on-cache-miss: true
       - uses: actions/download-artifact@v4
         with:
           pattern: scores-plain-*
+          run-id: ${{ contains(github.event.head_commit.message, '[score]') && '48769214912' || github.run_id }}
+          github-token: ${{ github.token }}
           path: scores-plain
           merge-multiple: true
       - uses: actions/download-artifact@v4
         with:
           pattern: scores-masked-*
+          run-id: ${{ contains(github.event.head_commit.message, '[score]') && '48769214912' || github.run_id }}
+          github-token: ${{ github.token }}
           path: scores-masked
           merge-multiple: true
       - run: python research/lab/prop/score.py --scores scores-plain --labels work/labels --out results --tag plain
