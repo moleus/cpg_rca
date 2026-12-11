@@ -10,9 +10,9 @@ import numpy as np
 
 CONDS = ['logs', 'logs+issue', 'issue']
 BASE = ['random', 'frame_order', 'log_site', 'bm25', 'symbol_mention', 'fused_text', 'fused_nongraph', 'ctl_popularity',
-        'ctl_size', 'g_callers', 'g_callees', 'g_between', 'g_ppr_text_u', 'g_ppr_sites_u', 'g_ppr_fused_u',
+        'ctl_size', 'sym_text', 'g_nbhd_text', 'g_callers', 'g_callees', 'g_between', 'g_ppr_text_u', 'g_ppr_sites_u', 'g_ppr_fused_u',
         'g_ppr_fused_d', 'g_ppr_fused_r', 'g_rerank']
-CTL_FOR = ['g_callers', 'g_callees', 'g_between', 'g_ppr_sites_u', 'g_ppr_fused_u', 'g_rerank']
+CTL_FOR = ['g_nbhd_text', 'g_callers', 'g_callees', 'g_between', 'g_ppr_sites_u', 'g_ppr_fused_u', 'g_rerank']
 MET = ['top1', 'top3', 'top5', 'top10', 'mrr', 'rank', 'f_top1', 'f_top3', 'f_top5', 'f_top10', 'f_mrr', 'f_rank']
 NB = 1000
 rng = np.random.default_rng(12345)
@@ -120,8 +120,8 @@ def main(rd, od):
                         row[mn + '_lo'], row[mn + '_hi'] = lo, hi
                     rows.append(row)
                 # paired differences
-                refs = ['fused_nongraph', 'fused_text']
-                for m in ['frame_order', 'log_site', 'g_callers', 'g_callees', 'g_between', 'g_ppr_text_u', 'g_ppr_sites_u',
+                refs = ['fused_nongraph', 'fused_text', 'sym_text']
+                for m in ['frame_order', 'log_site', 'sym_text', 'g_nbhd_text', 'g_callers', 'g_callees', 'g_between', 'g_ppr_text_u', 'g_ppr_sites_u',
                           'g_ppr_fused_u', 'g_ppr_fused_d', 'g_ppr_fused_r', 'g_rerank']:
                     cmp = []
                     if m in CTL_FOR:
@@ -169,7 +169,7 @@ def write_md(od, out, rows, paired):
                   'label_has_message_site', 'label_in_frame_file'):
             L.append(f"- {k}: {s[k]}")
         L.append(f"- unresolved labels: {s['unresolved_labels']} of {s['total_labels']}; median functions per repo: {s['median_N']}\n")
-    sel = ['random', 'frame_order', 'log_site', 'bm25', 'symbol_mention', 'fused_text', 'fused_nongraph', 'ctl_popularity',
+    sel = ['random', 'frame_order', 'log_site', 'bm25', 'symbol_mention', 'fused_text', 'fused_nongraph', 'ctl_popularity', 'sym_text', 'g_nbhd_text', 'g_nbhd_text@rw', 'g_nbhd_text@rl',
            'g_callers', 'g_callees', 'g_between', 'g_ppr_sites_u', 'g_ppr_fused_u', 'g_ppr_fused_u@rw', 'g_ppr_fused_u@rl', 'g_rerank',
            'g_rerank@rw', 'g_rerank@rl']
     for sname in ('issues_all', 'issues_eval', 'airflow_all'):
@@ -191,7 +191,7 @@ def write_md(od, out, rows, paired):
                 L.append('')
     L.append('## Paired differences (method minus reference), Top1, Top3, MRR; helped/hurt by expected rank\n')
     for r in paired:
-        if r['stratum'] == 'ALL' and r['subset'] in ('issues_all', 'airflow_all') and r['method'] in ('g_ppr_fused_u', 'g_rerank', 'g_callers', 'g_callees', 'g_between', 'g_ppr_sites_u'):
+        if r['stratum'] == 'ALL' and r['subset'] in ('issues_all', 'airflow_all') and r['method'] in ('g_nbhd_text', 'g_ppr_fused_u', 'g_rerank', 'g_callers', 'g_callees', 'g_between', 'g_ppr_sites_u'):
             L.append(f"- {r['subset']} {r['cond']} {r['method']} - {r['ref']} (n={r['n']}): dTop1 {r['d_top1']:+.3f} [{r['d_top1_lo']:+.3f},{r['d_top1_hi']:+.3f}], dTop3 {r['d_top3']:+.3f} [{r['d_top3_lo']:+.3f},{r['d_top3_hi']:+.3f}], dMRR {r['d_mrr']:+.3f} [{r['d_mrr_lo']:+.3f},{r['d_mrr_hi']:+.3f}], helped {r['helped']} hurt {r['hurt']}")
     open(os.path.join(od, 'tables.md'), 'w').write('\n'.join(L))
 

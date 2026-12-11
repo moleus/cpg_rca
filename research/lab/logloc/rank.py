@@ -292,6 +292,12 @@ def run_conditions(idx, graph, bm25, texts, frame_fids, site_w, controls=True):
         for k, f in enumerate(sym):
             weights.append((f, 1.0 / (1 + 0.1 * k)))
         meta = {'symptom_fallback': fallback, 'n_symptom': len(sym)}
+        tmax = fused_text.max()
+        t = fused_text / tmax if tmax > 0 else fused_text
+        sym_tier = np.zeros(N)
+        for f, w in weights:
+            sym_tier[f] = 3.0 + w
+        base['sym_text'] = np.where(sym_tier > 0, sym_tier, t)
         for m, s in base.items():
             yield cond, m, s, meta
 
@@ -310,6 +316,10 @@ def run_conditions(idx, graph, bm25, texts, frame_fids, site_w, controls=True):
             nb = g.U @ (b * wdeg)
             nb = nb / nb.max() if nb.max() > 0 else nb
             out['g_rerank'] = b + LAMBDA * nb
+            # symptom functions first, then functions within 2 undirected hops ordered by text, then the rest by text
+            dist = g.hops([f for f, _ in weights], 'u', 2)
+            tier = np.where(dist == 1, 2.0, np.where(dist == 2, 1.0, 0.0))
+            out['g_nbhd_text'] = np.where(sym_tier > 0, sym_tier, tier + t)
             return out
         main = graph_methods(graph, '')
         extra = {}
