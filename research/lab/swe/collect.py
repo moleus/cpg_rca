@@ -12,7 +12,8 @@ from .metrics import METRIC_NAMES, metric_vector
 
 B = 1000
 BASE = ["random", "path_mention", "bm25_text", "symbol_mention", "fused_text", "ctl_popularity_degree", "ctl_popularity_size"]
-HEAD_CTL = ["g_ppr_und_d85_F", "g_ppr_dir_d85_F", "g_ppr_und_d85_E", "g_nbr_E", "g_rerank_und_l05_F", "g_rerank_und_l05_E"]
+HEAD_CTL = ["g_ppr_und_d85_F", "g_ppr_und_d85_E", "g_ppr_und_d85_B", "g_nbr_E", "g_rerank_und_l05_F", "g_rerank_und_l05_E", "g_rerank_und_l05_B",
+            "g_rrfppr_und_d85_B", "g_rrfppr_und_d85_F", "g_scope1_E_bm", "g_scope2_E_bm", "g_scope1_E_fu"]
 NM = 8  # metrics with intervals (all but erank)
 
 
@@ -30,8 +31,10 @@ def method_tuple(rec, level, name):
     if name in rk:
         return rk[name]
     base = name.split(":")[-1]
-    if base.endswith("_E") and "fused_text" in rk:
-        return rk["fused_text"]  # no explicit seed in this instance: the variant equals fused_text
+    if "_E" in base and base.endswith("_bm") and "bm25_text" in rk:
+        return rk["bm25_text"]  # no explicit seed in this instance: the variant equals its text base
+    if "_E" in base and (base.endswith("_E") or base.endswith("_fu")) and "fused_text" in rk:
+        return rk["fused_text"]
     return None
 
 
@@ -129,6 +132,8 @@ def analyse(recs, M):
                 e = {"value": pack(mean, lo, hi)}
                 d = X[:, :NM] - Ff[:, :NM]
                 e["delta_fused"] = pack(*boot_stats(d, idx))
+                if "bm25_text" in Ml:
+                    e["delta_bm25"] = pack(*boot_stats(X[:, :NM] - Ml["bm25_text"][ii][:, :NM], idx))
                 e["helped"] = int((X[:, 8] < Ff[:, 8] - 1e-9).sum())
                 e["hurt"] = int((X[:, 8] > Ff[:, 8] + 1e-9).sum())
                 if m.startswith("g_"):
@@ -159,13 +164,14 @@ def fmt_ci(v):
 def table(res, level, sname):
     r = res[level][sname]
     lines = [f"\n#### {level} level, stratum `{sname}` (n={r['n']})\n",
-             "| method | Top1 | Top3 | Top5 | Top10 | MRR [95% CI] | dMRR vs fused_text | dMRR vs rewired | dMRR vs relabel | dTop3 vs rewired | helped/hurt vs fused |",
-             "|---|---|---|---|---|---|---|---|---|---|---|"]
+             "| method | Top1 | Top3 | Top5 | Top10 | MRR [95% CI] | dMRR vs fused_text | dMRR vs bm25_text | dMRR vs rewired | dMRR vs relabel | dTop3 vs rewired | helped/hurt vs fused |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for m, e in r["methods"].items():
         v = e["value"]
         row = [m, f3(v["top1"][0]), f3(v["top3"][0]), f3(v["top5"][0]), f3(v["top10"][0]),
                f"{v['mrr'][0]:.3f} [{v['mrr'][1]:.3f},{v['mrr'][2]:.3f}]"]
         row.append(fmt_ci(e["delta_fused"]["mrr"]) if m != "fused_text" else "-")
+        row.append(fmt_ci(e["delta_bm25"]["mrr"]) if m != "bm25_text" and "delta_bm25" in e else "-")
         row.append(fmt_ci(e["delta_rewired"]["mrr"]) if "delta_rewired" in e else "-")
         row.append(fmt_ci(e["delta_relabel"]["mrr"]) if "delta_relabel" in e else "-")
         row.append(fmt_ci(e["delta_rewired"]["top3"]) if "delta_rewired" in e else "-")
@@ -177,7 +183,7 @@ def table(res, level, sname):
                 if c:
                     lines.append("| &nbsp;&nbsp;ctl_" + key + " mean of " + m + " | " + " | ".join(
                         [f3(c["top1"][0]), f3(c["top3"][0]), f3(c["top5"][0]), f3(c["top10"][0]),
-                         f"{c['mrr'][0]:.3f} [{c['mrr'][1]:.3f},{c['mrr'][2]:.3f}]", "-", "-", "-", "-", "-"]) + " |")
+                         f"{c['mrr'][0]:.3f} [{c['mrr'][1]:.3f},{c['mrr'][2]:.3f}]", "-", "-", "-", "-", "-", "-"]) + " |")
     return "\n".join(lines)
 
 

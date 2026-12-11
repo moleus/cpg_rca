@@ -242,9 +242,10 @@ def rewire(src, dst, seed, factor=3):
     return src, np.array(t, np.int64)
 
 
-def graph_variants(n, edges, cand, seedF, seedE, fusedn, fused_key, only_dir=False):
+def graph_variants(n, edges, cand, seedF, seedE, fusedn, fused_key, only_dir=False, seedB=None, bmn=None, bm_key=None):
     """Yield (name, keys) for all graph variants on one graph. `cand` is the candidate node index array;
-    seed vectors and `fusedn` are over all n graph nodes (zero outside candidates)."""
+    seed vectors, `fusedn` and `bmn` are over all n graph nodes (zero outside candidates).
+    Seed sets: F = top fused_text, E = explicit mentions, B = top bm25_text."""
     src, dst, w = edges
     Au = adj(n, src, dst, w, "und")
     Ad = adj(n, src, dst, w, "dir")
@@ -256,6 +257,10 @@ def graph_variants(n, edges, cand, seedF, seedE, fusedn, fused_key, only_dir=Fal
     outdeg = np.asarray(Abd.sum(1)).ravel()
     inv_out = np.where(outdeg > 0, 1.0 / np.maximum(outdeg, 1), 0.0)
     seeds = {"F": seedF, "E": seedE}
+    if seedB is not None:
+        seeds["B"] = seedB
+    base_n = {"F": fusedn, "E": fusedn, "B": bmn}
+    tie = {"F": fused_key, "E": fused_key, "B": bm_key}
 
     def fin(x):
         return np.round(x[cand], 12)
@@ -269,31 +274,43 @@ def graph_variants(n, edges, cand, seedF, seedE, fusedn, fused_key, only_dir=Fal
                 continue
             for d, dn in ((0.85, "85"), (0.5, "50")):
                 x = ppr(A, p, d)
-                yield f"g_ppr_{mode}_d{dn}_{sname}", [fin(x / max(x.sum(), 1e-300)), fused_key]
+                yield f"g_ppr_{mode}_d{dn}_{sname}", [fin(x / max(x.sum(), 1e-300)), tie[sname]]
+                if mode == "und" and dn == "85" and not only_dir:
+                    base = bm_key if sname == "B" else fused_key
+                    yield f"g_rrfppr_und_d85_{sname}", [rrf([base, fin(x)])]
         if only_dir:
             continue
         # neighbours: seed tier, 1-hop, 2-hop
-        k = 5 if sname == "F" else 10
+        k = 5 if sname in ("F", "B") else 10
         top = np.argsort(-sv)[:k]
         s0 = np.zeros(n)
         s0[top] = sv[top]
-        s0[sv == 0] = 0
         n1 = Au.T @ s0
         n2 = Au.T @ ((n1 > 0).astype(float) * np.maximum(n1, 1e-300))
         tier = np.where(s0 > 0, 3, np.where(n1 > 0, 2, np.where(n2 > 0, 1, 0))).astype(float)
         score = np.where(s0 > 0, s0, np.where(n1 > 0, n1, n2))
-        yield f"g_nbr_{sname}", [tier[cand], np.round(score[cand], 12), fused_key]
+        yield f"g_nbr_{sname}", [tier[cand], np.round(score[cand], 12), tie[sname]]
+        if sname == "E":
+            # scope: restrict to the neighbourhood of explicit mentions, order inside by a text score
+            reach1 = (sv > 0).astype(float)
+            reach1 = ((Ab @ reach1) > 0).astype(float) + reach1
+            reach1 = (reach1 > 0).astype(float)
+            reach2 = ((Ab @ reach1) > 0).astype(float) + reach1
+            reach2 = (reach2 > 0).astype(float)
+            for h, r in ((1, reach1), (2, reach2)):
+                yield f"g_scope{h}_E_bm", [r[cand], bm_key]
+                yield f"g_scope{h}_E_fu", [r[cand], fused_key]
     # rerank
     for sname, sv in seeds.items():
         if sv is None or sv.sum() <= 0:
             continue
-        lams = (0.25, 0.5, 1.0, 2.0) if sname == "F" else (0.5,)
+        lams = (0.25, 0.5, 1.0, 2.0) if sname in ("F", "B") else (0.5,)
         mean_und = (Ab @ sv) * invdeg
         for lam in (() if only_dir else lams):
-            yield f"g_rerank_und_l{str(lam).replace('.', '')}_{sname}", [fusedn[cand] + lam * mean_und[cand]]
-        if sname == "F":
+            yield f"g_rerank_und_l{str(lam).replace('.', '')}_{sname}", [base_n[sname][cand] + lam * mean_und[cand]]
+        if sname in ("F", "B"):
             mean_out = (Abd @ sv) * inv_out
-            yield "g_rerank_out_l05_F", [fusedn[cand] + 0.5 * mean_out[cand]]
+            yield f"g_rerank_out_l05_{sname}", [base_n[sname][cand] + 0.5 * mean_out[cand]]
 
 
 def oracle_hops(n, edges, seed_nodes, gold_nodes):

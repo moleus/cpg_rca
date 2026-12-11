@@ -60,16 +60,21 @@ class Ranker:
             seedE[t] = np.maximum(seedE[t], fsc[t] / fsc.max())
         self.aux["seedE_files"] = np.nonzero(seedE)[0].tolist()
         self.aux["has_tb_files"] = [f for f, _ in frame_files(idx, feat["frames"])]
+        bmn_f = bf / max(bf.max(), 1e-300)
+        seedB = np.zeros(F)
+        tb_ = np.argsort(-bf)[:20]
+        seedB[tb_] = bmn_f[tb_]
         cand = np.arange(F)
         edges = idx.file_graph
         ctl = self.control_graphs(F, edges, "file")
         self.aux["file_ctl_graphs"] = ctl
         self.aux["file_graph"] = edges
-        for name, keys in graph_variants(F, edges, cand, seedF, seedE if seedE.sum() > 0 else None, fusedn, fused):
+        kw = dict(seedB=seedB, bmn=bmn_f, bm_key=bf)
+        for name, keys in graph_variants(F, edges, cand, seedF, seedE if seedE.sum() > 0 else None, fusedn, fused, **kw):
             yield "file", name, keys
         for cname, ce in ctl.items():
             for name, keys in graph_variants(F, ce, cand, seedF, seedE if seedE.sum() > 0 else None, fusedn, fused,
-                                             only_dir=(cname == "ctl_reversed")):
+                                             only_dir=(cname == "ctl_reversed"), **kw):
                 yield "file", f"{cname}:{name}", keys
         # ---------------- function level
         if fn_pack is None:
@@ -107,13 +112,19 @@ class Ranker:
             t = np.argsort(-fs)[:30]
             t = t[fs[t] > 0]
             seedE[cand[t]] = np.maximum(seedE[cand[t]], fs[t] / fs.max())
+        bmn_g = np.zeros(M)
+        bmn_g[cand] = fb / max(fb.max(), 1e-300)
+        seedB = np.zeros(M)
+        tb_ = np.argsort(-fb)[:50]
+        seedB[cand[tb_]] = bmn_g[cand[tb_]]
+        kw = dict(seedB=seedB, bmn=bmn_g, bm_key=fb)
         self.aux["seedE_fns"] = int((seedE > 0).sum())
         seedE_ = seedE if seedE.sum() > 0 else None
         fused_key = ffused
         ctl = self.control_graphs(M, edges, "fn")
-        for name, keys in graph_variants(M, edges, cand, seedF, seedE_, fusedn, fused_key):
+        for name, keys in graph_variants(M, edges, cand, seedF, seedE_, fusedn, fused_key, **kw):
             yield "fn", name, keys
         for cname, ce in ctl.items():
             for name, keys in graph_variants(M, ce, cand, seedF, seedE_, fusedn, fused_key,
-                                             only_dir=(cname == "ctl_reversed")):
+                                             only_dir=(cname == "ctl_reversed"), **kw):
                 yield "fn", f"{cname}:{name}", keys
