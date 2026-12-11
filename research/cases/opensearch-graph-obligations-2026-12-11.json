@@ -1,0 +1,384 @@
+{
+  "schema_version": 1,
+  "purpose": "Manifest of known, inspected development cases. This is not an untouched evaluation set.",
+  "cases": [
+    {
+      "id": "opensearch-21304",
+      "issue_url": "https://github.com/opensearch-project/OpenSearch/issues/21304",
+      "fix_pr_url": "https://github.com/opensearch-project/OpenSearch/pull/21305",
+      "buggy_sha": "ed78e79c15d2ad013687407b9d0391fc1b1f4b1d",
+      "fixed_sha": "f58c90c7a207672f2b8d2119b462cff80599ec20",
+      "mechanism": "The PrimaryShardClosedException branch in TransportWriteAction.failShardIfNeeded returns without invoking or forwarding its listener. The caller needs that continuation to decrement pendingActions or fail the primary operation. The bulk request can remain pending.",
+      "observed_signals": {
+        "levels": [
+          "TRACE"
+        ],
+        "fields": [
+          "node",
+          "index and shard",
+          "operation name",
+          "bulk request description",
+          "exception class and stack"
+        ],
+        "snippets_or_full_capture": "Issue excerpts only. No full recording was obtained.",
+        "separate_non_log_evidence": [
+          "Task tree with task ID, parent task ID, operation phase, and elapsed time."
+        ],
+        "join_limits": "The task excerpt has requests[170] and an April 20 start. The TRACE excerpt has requests[175] on April 21. They must not be joined as one operation."
+      },
+      "required_graph_relations": [
+        "creates completion obligation",
+        "passes listener",
+        "completes listener",
+        "forwards listener",
+        "guards branch",
+        "decrements pending counter"
+      ],
+      "candidate_test": {
+        "class": "org.opensearch.action.support.replication.TransportWriteActionTests",
+        "method": "testPrimaryClosedDoesNotFailShard",
+        "command": "./gradlew :server:test --tests org.opensearch.action.support.replication.TransportWriteActionTests.testPrimaryClosedDoesNotFailShard",
+        "command_evidence": "The class and method were checked in the upstream diff. The :server:test --tests syntax was checked in TESTING.md at the fixed revision.",
+        "oracle_note": "The old test expects callbackCount=0. The fixed test expects 1. Transfer the fixed test assertion to the buggy revision without transferring the production fix."
+      },
+      "control_baselines": [
+        "log template and BM25",
+        "exception chain plus nearby source",
+        "code-only callback contract analysis",
+        "same nodes without graph edges",
+        "same relation types with wrong links"
+      ],
+      "limits": [
+        "TRACE is a log level, not distributed tracing. It still adds observations beyond default INFO logs.",
+        "PrimaryShardClosedException is classified as a shard-not-available exception. The WARN in failShardIfNeeded is suppressed for it.",
+        "A call graph alone does not state that the listener must complete. The caller contract is required.",
+        "Task API evidence must remain a separate input arm.",
+        "A source-extracted method harness can verify the missing callback. It is not a full OpenSearch reproduction.",
+        "The issue text and fix are ground truth. They must not be input to the ranker."
+      ],
+      "source_urls": [
+        "https://github.com/opensearch-project/OpenSearch/blob/ed78e79c15d2ad013687407b9d0391fc1b1f4b1d/server/src/main/java/org/opensearch/action/support/replication/TransportWriteAction.java",
+        "https://github.com/opensearch-project/OpenSearch/blob/ed78e79c15d2ad013687407b9d0391fc1b1f4b1d/server/src/main/java/org/opensearch/action/support/replication/ReplicationOperation.java",
+        "https://github.com/opensearch-project/OpenSearch/blob/ed78e79c15d2ad013687407b9d0391fc1b1f4b1d/server/src/main/java/org/opensearch/action/support/TransportActions.java",
+        "https://github.com/opensearch-project/OpenSearch/blob/f58c90c7a207672f2b8d2119b462cff80599ec20/TESTING.md"
+      ],
+      "local_reproduction_status": "not_run",
+      "evidence_status": "source_and_upstream_test_reviewed",
+      "role": "development_case"
+    },
+    {
+      "id": "opensearch-20550",
+      "issue_url": "https://github.com/opensearch-project/OpenSearch/issues/20550",
+      "fix_pr_url": "https://github.com/opensearch-project/OpenSearch/pull/20551",
+      "buggy_sha": "985b0c8cbb0832cf85438cc39317c555c00c9e3c",
+      "fixed_sha": "09b6a36ea98862ea7c13d530f619835d43d3c087",
+      "mechanism": "After a replication failure, the replica retries while the primary can retain a handler from the earlier attempt. The primary returns stale checkpoint metadata. The replica rejects it before file transfer, which blocks the path that releases the retained state. The fix distinguishes retries from normal replication.",
+      "observed_signals": {
+        "levels": [
+          "ERROR"
+        ],
+        "fields": [
+          "replica node",
+          "remote primary node",
+          "shard number",
+          "replication ID",
+          "transport action",
+          "exception chain",
+          "checkpoint index and shard",
+          "primary term",
+          "segment generation",
+          "checkpoint version"
+        ],
+        "snippets_or_full_capture": "Issue excerpts only. They show an earlier CircuitBreakingException and later stale-checkpoint errors from different replication attempts.",
+        "join_limits": "A shard number alone is not a unique key across indices. Different attempt IDs must not be treated as one request trace."
+      },
+      "required_graph_relations": [
+        "creates replication attempt",
+        "retains handler by allocation ID",
+        "reads checkpoint",
+        "guards protocol transition",
+        "clears handler on completion",
+        "retries after failure",
+        "transfers files between primary and replica"
+      ],
+      "candidate_test": {
+        "class": "org.opensearch.indices.replication.SegmentReplicationIT",
+        "method": "testLocalSegmentReplicationWithException",
+        "source_path": "server/src/internalClusterTest/java/org/opensearch/indices/replication/SegmentReplicationIT.java",
+        "setup": "The upstream test uses two nodes, two checkpoints, latches, and one injected CircuitBreakingException. It checks eventual document visibility on both nodes.",
+        "transplant_note": "The upstream test-file patch applies exactly to the declared buggy parent. Its result equals the test file at the fixed revision. Transfer the test and its imports without the production fix. Compilation and execution remain unverified."
+      },
+      "control_baselines": [
+        "log template and BM25",
+        "exception chain plus nearby source",
+        "same log fields without graph edges",
+        "code-only state-lifecycle analysis",
+        "wrong protocol links",
+        "same transient failure with successful recovery"
+      ],
+      "limits": [
+        "The upstream test adds INFO messages inside fault hooks. Exclude these messages from production-log input.",
+        "The source and issue describe the mechanism. No new ranking result has been measured.",
+        "The error stack already names the checkpoint check. The graph must improve on that strong baseline.",
+        "Later PR 22099 addresses further stale-replica behavior after retries. This case tests one specific fix, not all replication failures.",
+        "Issue and fix text must remain outside ranker input."
+      ],
+      "source_urls": [
+        "https://github.com/opensearch-project/OpenSearch/blob/985b0c8cbb0832cf85438cc39317c555c00c9e3c/server/src/main/java/org/opensearch/indices/replication/OngoingSegmentReplications.java",
+        "https://github.com/opensearch-project/OpenSearch/blob/985b0c8cbb0832cf85438cc39317c555c00c9e3c/server/src/main/java/org/opensearch/indices/replication/AbstractSegmentReplicationTarget.java",
+        "https://github.com/opensearch-project/OpenSearch/commit/09b6a36ea98862ea7c13d530f619835d43d3c087",
+        "https://github.com/opensearch-project/OpenSearch/pull/22099"
+      ],
+      "local_reproduction_status": "not_run",
+      "evidence_status": "source_and_upstream_test_reviewed",
+      "role": "development_case",
+      "source_revision_validation": {
+        "compared_issue_revision": "ea01bb5fc3b7f54b42c6eb4dc6354a764c06978b",
+        "compared_buggy_parent": "985b0c8cbb0832cf85438cc39317c555c00c9e3c",
+        "exact_equal_source_files": [
+          "server/src/main/java/org/opensearch/indices/replication/OngoingSegmentReplications.java",
+          "server/src/main/java/org/opensearch/indices/replication/AbstractSegmentReplicationTarget.java",
+          "server/src/main/java/org/opensearch/indices/replication/SegmentReplicationTargetService.java",
+          "server/src/internalClusterTest/java/org/opensearch/indices/replication/SegmentReplicationIT.java"
+        ],
+        "upstream_test_patch_applies_to_buggy_parent": true,
+        "patched_test_file_equals_fixed_revision": true,
+        "validation_scope": "Source comparison and in-memory patch application. No compilation or runtime test."
+      }
+    },
+    {
+      "id": "opensearch-17531",
+      "issue_url": "https://github.com/opensearch-project/OpenSearch/issues/17531",
+      "fix_pr_url": "https://github.com/opensearch-project/OpenSearch/pull/17532",
+      "buggy_sha": "b9046eb3df6adbfe6d2a355bb85eaa34ddc68f20",
+      "fixed_sha": "f122c46016393bf37ede6002e324e5806ea528f6",
+      "mechanism": "A repository update replaces and closes an object while snapshot creation still uses it. Its metadata check keeps failing. The callback retries executeConsistentStateUpdate on the old object. The fix rejects work on the closed repository.",
+      "observed_signals": {
+        "levels": [
+          "INFO sites verified in source",
+          "WARN failure sites verified in source"
+        ],
+        "fields": [
+          "repository name",
+          "snapshot name and UUID when the snapshot-start event is reached"
+        ],
+        "snippets_or_full_capture": "No full production recording. The issue contains a reproduction test. Production logging sites were inspected in source.",
+        "source_events": [
+          "repository update",
+          "snapshot started",
+          "snapshot completed",
+          "snapshot creation failure"
+        ],
+        "join_limits": "The snapshot-start event occurs after the transition that can loop. Its absence cannot establish that a snapshot request arrived."
+      },
+      "required_graph_relations": [
+        "replaces object instance",
+        "closes object",
+        "retains reference to old object",
+        "reads metadata",
+        "compares metadata with cluster state",
+        "retries through callback"
+      ],
+      "candidate_test": {
+        "class": "org.opensearch.repositories.RepositoriesServiceIT",
+        "method": "testCreatSnapAndUpdateReposityCauseInfiniteLoop",
+        "source_path": "server/src/internalClusterTest/java/org/opensearch/repositories/RepositoriesServiceIT.java",
+        "setup": "The upstream test starts a snapshot and updates the repository concurrently. It accepts a repository-changed error for the race and checks a later snapshot."
+      },
+      "control_baselines": [
+        "log template and BM25",
+        "repository update plus nearby source",
+        "code-only object-lifecycle analysis",
+        "same nodes without object identity",
+        "normal repository update without an active snapshot"
+      ],
+      "limits": [
+        "Repository name alone does not distinguish the old and new object instances.",
+        "A missing snapshot-start log needs an independent request-admission anchor. This may require task or client evidence.",
+        "The test's beginning and finishing messages are test instrumentation, not production log coverage.",
+        "The upstream concurrent test was reviewed but its failure rate was not measured locally.",
+        "Do not infer a production log sequence from the order of statements in the test."
+      ],
+      "source_urls": [
+        "https://github.com/opensearch-project/OpenSearch/blob/b9046eb3df6adbfe6d2a355bb85eaa34ddc68f20/server/src/main/java/org/opensearch/repositories/blobstore/BlobStoreRepository.java",
+        "https://github.com/opensearch-project/OpenSearch/blob/b9046eb3df6adbfe6d2a355bb85eaa34ddc68f20/server/src/main/java/org/opensearch/snapshots/SnapshotsService.java",
+        "https://github.com/opensearch-project/OpenSearch/blob/b9046eb3df6adbfe6d2a355bb85eaa34ddc68f20/server/src/main/java/org/opensearch/repositories/RepositoriesService.java",
+        "https://github.com/opensearch-project/OpenSearch/commit/f122c46016393bf37ede6002e324e5806ea528f6"
+      ],
+      "local_reproduction_status": "not_run",
+      "evidence_status": "source_and_upstream_test_reviewed",
+      "role": "development_case"
+    },
+    {
+      "id": "opensearch-18314",
+      "issue_url": "https://github.com/opensearch-project/OpenSearch/issues/18314",
+      "fix_pr_url": "https://github.com/opensearch-project/OpenSearch/pull/18583",
+      "buggy_sha": "008ceaa9a63bf918baaf2c276c859d6638d55e31",
+      "fixed_sha": "2581c5882b468c9f64e4fe75bcab1099e558b211",
+      "mechanism": "Snapshot deletion can wait indefinitely for an unfinished asynchronous S3 operation. The fix adds a timeout and cancellation at getFutureValue. It also adds diagnostic logs.",
+      "observed_signals": {
+        "levels": [
+          "INFO",
+          "WARN"
+        ],
+        "fields": [
+          "cluster-manager node",
+          "repository",
+          "snapshot name",
+          "blob paths"
+        ],
+        "snippets_or_full_capture": "Issue excerpts and a reported thread dump. No full local capture.",
+        "separate_non_log_evidence": [
+          "Thread dump with a wait in BaseFuture from BlobStoreRepository.deleteContainer.",
+          "Reported active snapshot-deletion thread count."
+        ]
+      },
+      "required_graph_relations": [
+        "waits for future",
+        "composes asynchronous operation",
+        "completes future",
+        "propagates failure",
+        "calls external S3 operation",
+        "applies timeout"
+      ],
+      "candidate_test": {
+        "class": "org.opensearch.repositories.s3.S3BlobStoreContainerTests",
+        "method": "testDeleteTimeoutWithNeverCompletingAsyncDeletionFuture",
+        "source_path": "plugins/repository-s3/src/test/java/org/opensearch/repositories/s3/S3BlobStoreContainerTests.java",
+        "setup": "The upstream test supplies an S3 Future that never completes. It checks the timeout error."
+      },
+      "control_baselines": [
+        "log template and BM25",
+        "exception and thread-dump stack lookup",
+        "same logs without graph edges",
+        "completed Future before callback registration as a negative control",
+        "delayed but successful S3 operation"
+      ],
+      "limits": [
+        "Old WARN logs list failed blobs without the underlying cause. They do not identify why the Future failed to complete.",
+        "The issue first proposed a missed callback when whenComplete is registered after completion. The author tested and rejected that theory. Preserve this negative result.",
+        "Keep thread-dump and thread-count inputs separate from logs-only input.",
+        "The fixed version adds DEBUG logs. Do not give them only to the graph method or count them as old-version coverage.",
+        "A timeout fix does not prove which external or internal event caused the original non-completion."
+      ],
+      "source_urls": [
+        "https://github.com/opensearch-project/OpenSearch/issues/18314",
+        "https://github.com/opensearch-project/OpenSearch/commit/2581c5882b468c9f64e4fe75bcab1099e558b211"
+      ],
+      "local_reproduction_status": "not_run",
+      "evidence_status": "source_and_upstream_test_reviewed",
+      "role": "development_case"
+    },
+    {
+      "id": "opensearch-11869",
+      "issue_url": "https://github.com/opensearch-project/OpenSearch/issues/11869",
+      "fix_pr_url": "https://github.com/opensearch-project/OpenSearch/pull/21404",
+      "buggy_sha": "87ebdb54d88d28ce1825e6e7327f16095f2e3890",
+      "fixed_sha": "8c47459682cc8b3e7c5fd6e87df19cef9eff3bc0",
+      "mechanism": "Index close holds engineMutex and waits for the engine write lock. Recovery holds the read lock and reaches a refresh callback that waits for engineMutex. The fix removes that monitor from the read-only engine delegates.",
+      "observed_signals": {
+        "levels": [],
+        "fields": [
+          "thread name",
+          "thread state",
+          "lock identity",
+          "lock owner",
+          "stack frames"
+        ],
+        "snippets_or_full_capture": "Thread-dump excerpts in the issue. No complete logs-only incident capture.",
+        "separate_non_log_evidence": [
+          "Thread dump with blocked and waiting threads and lock relationships."
+        ]
+      },
+      "required_graph_relations": [
+        "acquires lock",
+        "holds lock while calling",
+        "waits for lock",
+        "invokes refresh callback",
+        "closes engine",
+        "recovers translog"
+      ],
+      "candidate_test": {
+        "class": "org.opensearch.index.shard.IndexShardTests",
+        "method": "testNoDeadlockOnCloseWhileRecoveringTranslog",
+        "additional_method": "testDelegateThrowsAlreadyClosedBeforeNewEngineSet",
+        "source_path": "server/src/test/java/org/opensearch/index/shard/IndexShardTests.java",
+        "setup": "The upstream test uses latches to pause recovery, holds engineMutex, and checks that the delegate completes within five seconds."
+      },
+      "control_baselines": [
+        "thread-dump lock-cycle detector",
+        "stack lookup plus source",
+        "static lock-order analysis without incident data",
+        "call graph without lock edges",
+        "same close and recovery paths without overlapping execution"
+      ],
+      "limits": [
+        "This is a negative control for a strict logs-only claim. The decisive evidence is a thread dump.",
+        "A static lock cycle shows a possible deadlock, not that this incident executed it.",
+        "A call graph without lock and callback semantics does not represent the cause.",
+        "Keep a logs-plus-one-thread-dump arm separate from the logs-only arm.",
+        "The upstream deterministic test was inspected but was not run locally."
+      ],
+      "source_urls": [
+        "https://github.com/opensearch-project/OpenSearch/issues/11869",
+        "https://github.com/opensearch-project/OpenSearch/commit/8c47459682cc8b3e7c5fd6e87df19cef9eff3bc0"
+      ],
+      "local_reproduction_status": "not_run",
+      "evidence_status": "source_and_upstream_test_reviewed",
+      "role": "development_case"
+    },
+    {
+      "id": "opensearch-17595",
+      "issue_url": "https://github.com/opensearch-project/OpenSearch/issues/17595",
+      "fix_pr_url": "https://github.com/opensearch-project/OpenSearch/pull/17749",
+      "buggy_sha": "763d4fc829e714edb9a6a9ea1c24d954406765f2",
+      "fixed_sha": "c44d230bba25ce20bad96fd91e3ad241852bd01c",
+      "mechanism": "A failed checkpoint publication can exhaust retries. If no later writes create another publication, the replica may not catch up. The change adds a separate retry-timeout setting for checkpoint publication.",
+      "observed_signals": {
+        "levels": [],
+        "fields": [
+          "checkpoint publication action",
+          "primary and replica document counts in the upstream test"
+        ],
+        "snippets_or_full_capture": "Issue reproduction procedure and upstream test. No production log corpus was supplied.",
+        "separate_non_log_evidence": [
+          "The test checks document visibility on primary and replica."
+        ]
+      },
+      "required_graph_relations": [
+        "write triggers checkpoint publication",
+        "publication enables replica progress",
+        "retries transport call",
+        "retry budget expires",
+        "new write creates another trigger"
+      ],
+      "candidate_test": {
+        "class": "org.opensearch.indices.replication.SegmentReplicationIT",
+        "method": "testRetryPublishCheckPoint",
+        "source_path": "server/src/internalClusterTest/java/org/opensearch/indices/replication/SegmentReplicationIT.java",
+        "setup": "The upstream test blocks checkpoint handling with a remote rejection, then restores handling. It updates the publication retry timeout to ten minutes and checks replica visibility."
+      },
+      "control_baselines": [
+        "log template and BM25 if a recording is obtained",
+        "retry and timeout configuration lookup",
+        "same endpoint observations without protocol edges",
+        "healthy idle period with no new checkpoint",
+        "same transient failure followed by another write"
+      ],
+      "limits": [
+        "The PR description says never-give-up retry. The merged code uses a finite five-minute default. The test sets ten minutes.",
+        "This change does not establish recovery after every possible partition duration.",
+        "Missing publication requires proof that a checkpoint was due. An idle healthy period is not a failure.",
+        "Exclude INFO messages added by fault hooks from production-log input.",
+        "A service topology alone cannot express the missing retry trigger."
+      ],
+      "source_urls": [
+        "https://github.com/opensearch-project/OpenSearch/commit/c44d230bba25ce20bad96fd91e3ad241852bd01c",
+        "https://github.com/opensearch-project/OpenSearch/blob/c44d230bba25ce20bad96fd91e3ad241852bd01c/server/src/main/java/org/opensearch/indices/replication/checkpoint/PublishCheckpointAction.java"
+      ],
+      "local_reproduction_status": "not_run",
+      "evidence_status": "source_and_upstream_test_reviewed",
+      "role": "development_case"
+    }
+  ]
+}

@@ -1,0 +1,5584 @@
+{
+  "type": "signal availability audit; no ground-truth columns read; no ranking or fitting",
+  "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+  "manifest_sha256": "ec0008c90d0c97076bc98370ac824c3c5a49be95d00bd6d6044ea8061861d271",
+  "manifest_columns_read": [
+    "case",
+    "dataset",
+    "inject_time",
+    "has_logs"
+  ],
+  "label_scope": "Case IDs contain labels. These strings are retained for input identity, not parsed or used for scoring or selection.",
+  "source_sha": "cd7185dbb0818991ba8ec452d1770a85e8ad4c9b",
+  "source_url": "https://github.com/GoogleCloudPlatform/microservices-demo/blob/cd7185dbb0818991ba8ec452d1770a85e8ad4c9b/src/checkoutservice/main.go",
+  "source_blob": "7f97142be887d2f44c42e01d8a51f3011da9ca9d",
+  "source_deployment_match": "Not established. Current upstream source matches saved FLOW anchor strings.",
+  "levels": {
+    "success": "INFO",
+    "failure": "WARN",
+    "default_global_logger": "DEBUG"
+  },
+  "interpretation": "Failure divided by success plus failure estimates observed error share among completed logical calls. Hanging or aborted calls can produce neither event.",
+  "delivery_limit": "WARN and INFO can have different delivery probabilities. The log schema does not retain severity as a separate field. Completeness is not verified.",
+  "prefixes": {
+    "success": "order confirmation email sent to",
+    "failure": "failed to send order confirmation to"
+  },
+  "windows": {
+    "donor": [
+      -600,
+      -300
+    ],
+    "healthy": [
+      -300,
+      0
+    ],
+    "post180": [
+      0,
+      180
+    ],
+    "post300": [
+      0,
+      300
+    ]
+  },
+  "errors": [],
+  "summary": {
+    "RE2-OB": {
+      "cases": 90,
+      "file_total_log_records": 15053223,
+      "windows": {
+        "donor": {
+          "all_service_records": 3303091,
+          "checkout_records": 38039,
+          "success_records": 12679,
+          "failure_records": 0,
+          "success_at_start": 12679,
+          "failure_at_start": 0,
+          "cases_success": 90,
+          "cases_failure": 0,
+          "cases_both_outcomes": 0,
+          "cases_exposure": 90,
+          "fraction_cases_exposure": 1.0
+        },
+        "healthy": {
+          "all_service_records": 3291611,
+          "checkout_records": 37552,
+          "success_records": 12519,
+          "failure_records": 0,
+          "success_at_start": 12519,
+          "failure_at_start": 0,
+          "cases_success": 90,
+          "cases_failure": 0,
+          "cases_both_outcomes": 0,
+          "cases_exposure": 90,
+          "fraction_cases_exposure": 1.0
+        },
+        "post180": {
+          "all_service_records": 1831853,
+          "checkout_records": 20708,
+          "success_records": 6881,
+          "failure_records": 10,
+          "success_at_start": 6881,
+          "failure_at_start": 10,
+          "cases_success": 90,
+          "cases_failure": 2,
+          "cases_both_outcomes": 2,
+          "cases_exposure": 90,
+          "fraction_cases_exposure": 1.0
+        },
+        "post300": {
+          "all_service_records": 3040700,
+          "checkout_records": 34462,
+          "success_records": 11455,
+          "failure_records": 16,
+          "success_at_start": 11455,
+          "failure_at_start": 16,
+          "cases_success": 90,
+          "cases_failure": 3,
+          "cases_both_outcomes": 3,
+          "cases_exposure": 90,
+          "fraction_cases_exposure": 1.0
+        }
+      }
+    },
+    "RE3-OB": {
+      "cases": 30,
+      "file_total_log_records": 2095206,
+      "windows": {
+        "donor": {
+          "all_service_records": 442396,
+          "checkout_records": 5188,
+          "success_records": 1726,
+          "failure_records": 0,
+          "success_at_start": 1726,
+          "failure_at_start": 0,
+          "cases_success": 30,
+          "cases_failure": 0,
+          "cases_both_outcomes": 0,
+          "cases_exposure": 30,
+          "fraction_cases_exposure": 1.0
+        },
+        "healthy": {
+          "all_service_records": 439914,
+          "checkout_records": 5147,
+          "success_records": 1712,
+          "failure_records": 0,
+          "success_at_start": 1712,
+          "failure_at_start": 0,
+          "cases_success": 30,
+          "cases_failure": 0,
+          "cases_both_outcomes": 0,
+          "cases_exposure": 30,
+          "fraction_cases_exposure": 1.0
+        },
+        "post180": {
+          "all_service_records": 260371,
+          "checkout_records": 2821,
+          "success_records": 426,
+          "failure_records": 480,
+          "success_at_start": 426,
+          "failure_at_start": 480,
+          "cases_success": 27,
+          "cases_failure": 15,
+          "cases_both_outcomes": 13,
+          "cases_exposure": 29,
+          "fraction_cases_exposure": 0.9666666666666667
+        },
+        "post300": {
+          "all_service_records": 434714,
+          "checkout_records": 4664,
+          "success_records": 663,
+          "failure_records": 833,
+          "success_at_start": 663,
+          "failure_at_start": 833,
+          "cases_success": 27,
+          "cases_failure": 15,
+          "cases_both_outcomes": 13,
+          "cases_exposure": 29,
+          "fraction_cases_exposure": 0.9666666666666667
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "re2ob_checkoutservice_cpu_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705354566,
+      "sha256": "e1a25e50c8b0beae4b2886df54d86d2f28877d0b611fed98411e9c0b0c77dad3",
+      "file_total_log_records": 171322,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 35512,
+          "checkout_records": 410,
+          "success": 137,
+          "success_at_start": 137,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36084,
+          "checkout_records": 435,
+          "success": 145,
+          "success_at_start": 145,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22273,
+          "checkout_records": 330,
+          "success": 110,
+          "success_at_start": 110,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36349,
+          "checkout_records": 465,
+          "success": 155,
+          "success_at_start": 155,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_cpu_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1708475361,
+      "sha256": "36fd5701f2d6e1f2d93131985d6feae5e284bdcbb21828ef9f3e90271a79f6b7",
+      "file_total_log_records": 110067,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37999,
+          "checkout_records": 510,
+          "success": 170,
+          "success_at_start": 170,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37388,
+          "checkout_records": 450,
+          "success": 150,
+          "success_at_start": 150,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 19899,
+          "checkout_records": 245,
+          "success": 81,
+          "success_at_start": 81,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 19899,
+          "checkout_records": 245,
+          "success": 81,
+          "success_at_start": 81,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_cpu_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705623539,
+      "sha256": "355576dcfc9ec58a5ae268cf8810f586664a2cb45cb591f0c5c2ab212404ef31",
+      "file_total_log_records": 178461,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36763,
+          "checkout_records": 399,
+          "success": 133,
+          "success_at_start": 133,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36972,
+          "checkout_records": 378,
+          "success": 126,
+          "success_at_start": 126,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22353,
+          "checkout_records": 255,
+          "success": 85,
+          "success_at_start": 85,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36954,
+          "checkout_records": 399,
+          "success": 133,
+          "success_at_start": 133,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_delay_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705666511,
+      "sha256": "f3645724f7c021ba532deea938049a575b75d265e1e0535038f5ea5fbb854b16",
+      "file_total_log_records": 177868,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37517,
+          "checkout_records": 459,
+          "success": 153,
+          "success_at_start": 153,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37770,
+          "checkout_records": 450,
+          "success": 150,
+          "success_at_start": 150,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22153,
+          "checkout_records": 285,
+          "success": 94,
+          "success_at_start": 94,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37302,
+          "checkout_records": 481,
+          "success": 160,
+          "success_at_start": 160,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_delay_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705668921,
+      "sha256": "d7ad77c5bd782c7a2793a9526727fda2135535cea371ef4290dcbe1860824ca1",
+      "file_total_log_records": 175563,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37050,
+          "checkout_records": 387,
+          "success": 129,
+          "success_at_start": 129,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36816,
+          "checkout_records": 384,
+          "success": 128,
+          "success_at_start": 128,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21257,
+          "checkout_records": 228,
+          "success": 75,
+          "success_at_start": 75,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 35668,
+          "checkout_records": 363,
+          "success": 120,
+          "success_at_start": 120,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_delay_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705671342,
+      "sha256": "9b311baa1d2e7cf9910c68a83b87c6220f719d7dd7d1472d4d759ac51be38559",
+      "file_total_log_records": 177282,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37759,
+          "checkout_records": 420,
+          "success": 140,
+          "success_at_start": 140,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37015,
+          "checkout_records": 363,
+          "success": 121,
+          "success_at_start": 121,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22343,
+          "checkout_records": 262,
+          "success": 87,
+          "success_at_start": 87,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36834,
+          "checkout_records": 411,
+          "success": 137,
+          "success_at_start": 137,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_disk_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705373910,
+      "sha256": "3cfb89674c2c90a7ced30df521fa7df552bad5ede2a9e48ef7fd5eb994ae7f5b",
+      "file_total_log_records": 171176,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 35401,
+          "checkout_records": 438,
+          "success": 146,
+          "success_at_start": 146,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 35430,
+          "checkout_records": 390,
+          "success": 130,
+          "success_at_start": 130,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21181,
+          "checkout_records": 232,
+          "success": 77,
+          "success_at_start": 77,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 35769,
+          "checkout_records": 432,
+          "success": 144,
+          "success_at_start": 144,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_disk_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705765528,
+      "sha256": "cc54ba80c871b76a2bfafebdcf377b29ef47c960b86347ada8edaed1bc26ebba",
+      "file_total_log_records": 179481,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37301,
+          "checkout_records": 447,
+          "success": 149,
+          "success_at_start": 149,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37610,
+          "checkout_records": 441,
+          "success": 147,
+          "success_at_start": 147,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22417,
+          "checkout_records": 255,
+          "success": 85,
+          "success_at_start": 85,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37162,
+          "checkout_records": 417,
+          "success": 139,
+          "success_at_start": 139,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_disk_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705767825,
+      "sha256": "29c85c7dcf16d986d226b9f1b5565c97775c0cdc4efe5a564258fd2745bcd1c9",
+      "file_total_log_records": 179376,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37902,
+          "checkout_records": 405,
+          "success": 135,
+          "success_at_start": 135,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37861,
+          "checkout_records": 447,
+          "success": 149,
+          "success_at_start": 149,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22353,
+          "checkout_records": 225,
+          "success": 75,
+          "success_at_start": 75,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37392,
+          "checkout_records": 411,
+          "success": 137,
+          "success_at_start": 137,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_loss_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705376266,
+      "sha256": "507e1b6ef4388dfd9ca05121aacba51c2ee3bf188ba38990df49d8e0858c5b59",
+      "file_total_log_records": 168467,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36433,
+          "checkout_records": 480,
+          "success": 160,
+          "success_at_start": 160,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36333,
+          "checkout_records": 420,
+          "success": 140,
+          "success_at_start": 140,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 20799,
+          "checkout_records": 144,
+          "success": 47,
+          "success_at_start": 47,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 34504,
+          "checkout_records": 279,
+          "success": 92,
+          "success_at_start": 92,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_loss_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705673762,
+      "sha256": "e60eb8eec39b6edcf780d746e8148eb0fe36a692576603ddeb2323f478187b6c",
+      "file_total_log_records": 177193,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37508,
+          "checkout_records": 432,
+          "success": 144,
+          "success_at_start": 144,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36741,
+          "checkout_records": 372,
+          "success": 124,
+          "success_at_start": 124,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21958,
+          "checkout_records": 237,
+          "success": 79,
+          "success_at_start": 79,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36577,
+          "checkout_records": 408,
+          "success": 136,
+          "success_at_start": 136,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_loss_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1708489141,
+      "sha256": "c012a01a24d3b95d02088dda52d9ba9c1c2b2ae62568759976b3c35bc1d5cf50",
+      "file_total_log_records": 177015,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37559,
+          "checkout_records": 447,
+          "success": 149,
+          "success_at_start": 149,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37802,
+          "checkout_records": 408,
+          "success": 136,
+          "success_at_start": 136,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21949,
+          "checkout_records": 276,
+          "success": 92,
+          "success_at_start": 92,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 35676,
+          "checkout_records": 438,
+          "success": 146,
+          "success_at_start": 146,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_mem_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705462070,
+      "sha256": "af5f8e086ac423727abbe07a45dfc3647cb8614e87cec2647f7f1b28b4262da4",
+      "file_total_log_records": 178020,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36861,
+          "checkout_records": 396,
+          "success": 132,
+          "success_at_start": 132,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37723,
+          "checkout_records": 453,
+          "success": 151,
+          "success_at_start": 151,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22306,
+          "checkout_records": 277,
+          "success": 92,
+          "success_at_start": 92,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37241,
+          "checkout_records": 462,
+          "success": 154,
+          "success_at_start": 154,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_mem_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705626077,
+      "sha256": "3d9d0173cc3e10e00bfe6d3c28953a585b4b9848540ad4aaa5e9d1c5b3aaa850",
+      "file_total_log_records": 122905,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37457,
+          "checkout_records": 465,
+          "success": 155,
+          "success_at_start": 155,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37091,
+          "checkout_records": 408,
+          "success": 136,
+          "success_at_start": 136,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22118,
+          "checkout_records": 258,
+          "success": 86,
+          "success_at_start": 86,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 33654,
+          "checkout_records": 406,
+          "success": 133,
+          "success_at_start": 133,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_mem_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705627856,
+      "sha256": "a44c0261ed1d167e22c9b0f1eda89784d5fab072789f17c3a10f3c63e72cf083",
+      "file_total_log_records": 178797,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37531,
+          "checkout_records": 420,
+          "success": 140,
+          "success_at_start": 140,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37264,
+          "checkout_records": 408,
+          "success": 136,
+          "success_at_start": 136,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22466,
+          "checkout_records": 276,
+          "success": 92,
+          "success_at_start": 92,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37238,
+          "checkout_records": 441,
+          "success": 147,
+          "success_at_start": 147,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_socket_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705656313,
+      "sha256": "62dc94f259a7c644a35f2accff1f30bf070532cdd286a2e2b11429f99a6a046c",
+      "file_total_log_records": 177376,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36955,
+          "checkout_records": 426,
+          "success": 142,
+          "success_at_start": 142,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37360,
+          "checkout_records": 417,
+          "success": 139,
+          "success_at_start": 139,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21876,
+          "checkout_records": 202,
+          "success": 67,
+          "success_at_start": 67,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37158,
+          "checkout_records": 375,
+          "success": 125,
+          "success_at_start": 125,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_socket_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705660355,
+      "sha256": "19fd2f37a8952fbc4a2282abd0f099363dd3f503bbebb8da107e374592c8e2ac",
+      "file_total_log_records": 176899,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37583,
+          "checkout_records": 444,
+          "success": 148,
+          "success_at_start": 148,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 38082,
+          "checkout_records": 480,
+          "success": 160,
+          "success_at_start": 160,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21922,
+          "checkout_records": 255,
+          "success": 85,
+          "success_at_start": 85,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36508,
+          "checkout_records": 423,
+          "success": 141,
+          "success_at_start": 141,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_checkoutservice_socket_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705664091,
+      "sha256": "adbc1c95e27ef2295827490e6f309934d803bd43feb32ecd91cd219459e33921",
+      "file_total_log_records": 179060,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37591,
+          "checkout_records": 433,
+          "success": 144,
+          "success_at_start": 144,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37552,
+          "checkout_records": 401,
+          "success": 134,
+          "success_at_start": 134,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22765,
+          "checkout_records": 279,
+          "success": 93,
+          "success_at_start": 93,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37963,
+          "checkout_records": 483,
+          "success": 161,
+          "success_at_start": 161,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_cpu_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705682817,
+      "sha256": "4fd881f7620902c141a7cfa2cd4c6c8115ab2d85c6c0a7fd1914a8dcf9a0c1ba",
+      "file_total_log_records": 175589,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37714,
+          "checkout_records": 417,
+          "success": 139,
+          "success_at_start": 139,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37448,
+          "checkout_records": 483,
+          "success": 161,
+          "success_at_start": 161,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21044,
+          "checkout_records": 186,
+          "success": 62,
+          "success_at_start": 62,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 34765,
+          "checkout_records": 306,
+          "success": 102,
+          "success_at_start": 102,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_cpu_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705685216,
+      "sha256": "b23442ffd493e8b2365d541659b7f85b507b0970b93c42218d378735d041bc60",
+      "file_total_log_records": 175593,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37137,
+          "checkout_records": 432,
+          "success": 144,
+          "success_at_start": 144,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36491,
+          "checkout_records": 327,
+          "success": 109,
+          "success_at_start": 109,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21862,
+          "checkout_records": 261,
+          "success": 87,
+          "success_at_start": 87,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36101,
+          "checkout_records": 405,
+          "success": 135,
+          "success_at_start": 135,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_cpu_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705687618,
+      "sha256": "6a06effe5e239002f0bfaeb47c7f46a6b2458b8983678a3679764c22249099cc",
+      "file_total_log_records": 176460,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37629,
+          "checkout_records": 429,
+          "success": 143,
+          "success_at_start": 143,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 38150,
+          "checkout_records": 441,
+          "success": 147,
+          "success_at_start": 147,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 20878,
+          "checkout_records": 236,
+          "success": 78,
+          "success_at_start": 78,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 35209,
+          "checkout_records": 399,
+          "success": 133,
+          "success_at_start": 133,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_delay_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705702012,
+      "sha256": "32c77b4bcdeba1e0fa770c96417c79616b7c6c41576644d193e1d5a2944c4b1d",
+      "file_total_log_records": 161224,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36762,
+          "checkout_records": 413,
+          "success": 137,
+          "success_at_start": 137,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37710,
+          "checkout_records": 496,
+          "success": 166,
+          "success_at_start": 166,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 19874,
+          "checkout_records": 243,
+          "success": 81,
+          "success_at_start": 81,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 33656,
+          "checkout_records": 435,
+          "success": 145,
+          "success_at_start": 145,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_delay_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705704343,
+      "sha256": "f66f5ea87c17639049b828f5778f298403d263bce171757ad0099161b450fe39",
+      "file_total_log_records": 115001,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 25365,
+          "checkout_records": 411,
+          "success": 137,
+          "success_at_start": 137,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 26066,
+          "checkout_records": 420,
+          "success": 140,
+          "success_at_start": 140,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 13089,
+          "checkout_records": 196,
+          "success": 65,
+          "success_at_start": 65,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 21703,
+          "checkout_records": 348,
+          "success": 116,
+          "success_at_start": 116,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_delay_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705706604,
+      "sha256": "30b78e84502addecf6d69091cbc97af88d13e29b5dc1dc0b241c967219681d92",
+      "file_total_log_records": 113758,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 25422,
+          "checkout_records": 425,
+          "success": 142,
+          "success_at_start": 142,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 25578,
+          "checkout_records": 396,
+          "success": 132,
+          "success_at_start": 132,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 12936,
+          "checkout_records": 201,
+          "success": 67,
+          "success_at_start": 67,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 21842,
+          "checkout_records": 382,
+          "success": 127,
+          "success_at_start": 127,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_disk_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705386669,
+      "sha256": "881d521c372f94a0dda2b4317e8c46723499155e4d8498b57bf0fefd3cef3173",
+      "file_total_log_records": 157693,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36295,
+          "checkout_records": 426,
+          "success": 142,
+          "success_at_start": 142,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 35958,
+          "checkout_records": 435,
+          "success": 145,
+          "success_at_start": 145,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 17633,
+          "checkout_records": 192,
+          "success": 64,
+          "success_at_start": 64,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 29252,
+          "checkout_records": 322,
+          "success": 107,
+          "success_at_start": 107,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_disk_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705692434,
+      "sha256": "1146808fa575ed397b3f3996435b4e67a9fcc03917e89faca3a5f37b22435b89",
+      "file_total_log_records": 173181,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37730,
+          "checkout_records": 456,
+          "success": 152,
+          "success_at_start": 152,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 35910,
+          "checkout_records": 381,
+          "success": 127,
+          "success_at_start": 127,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21684,
+          "checkout_records": 243,
+          "success": 81,
+          "success_at_start": 81,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36030,
+          "checkout_records": 405,
+          "success": 135,
+          "success_at_start": 135,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_disk_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705694833,
+      "sha256": "14dc604f459dc969f3f4452a5b63c3819f6d72ea5e52424668a26d892445ae84",
+      "file_total_log_records": 175844,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 38486,
+          "checkout_records": 483,
+          "success": 161,
+          "success_at_start": 161,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36223,
+          "checkout_records": 387,
+          "success": 129,
+          "success_at_start": 129,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21509,
+          "checkout_records": 234,
+          "success": 78,
+          "success_at_start": 78,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 35745,
+          "checkout_records": 393,
+          "success": 131,
+          "success_at_start": 131,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_loss_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705388941,
+      "sha256": "aaa390fe2f92a3ae646fb59a6c2069e4a3f9fd789aa3d86f939656d2e55bc366",
+      "file_total_log_records": 131836,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 35772,
+          "checkout_records": 444,
+          "success": 148,
+          "success_at_start": 148,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36279,
+          "checkout_records": 447,
+          "success": 149,
+          "success_at_start": 149,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 12908,
+          "checkout_records": 118,
+          "success": 37,
+          "success_at_start": 37,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 21264,
+          "checkout_records": 181,
+          "success": 52,
+          "success_at_start": 52,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_loss_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705708871,
+      "sha256": "5a1844ab2ce53ebdd6458e8c4302bcdee830ca2db6553bd4da719df41bde5bd6",
+      "file_total_log_records": 124718,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 26072,
+          "checkout_records": 456,
+          "success": 152,
+          "success_at_start": 152,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 25759,
+          "checkout_records": 438,
+          "success": 146,
+          "success_at_start": 146,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 12476,
+          "checkout_records": 159,
+          "success": 53,
+          "success_at_start": 53,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 23648,
+          "checkout_records": 267,
+          "success": 89,
+          "success_at_start": 89,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_loss_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705711158,
+      "sha256": "6fb018727729cc73726506dbdf0d2ec0776676ae8fb0a1fe14787db0ec057e42",
+      "file_total_log_records": 154624,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37126,
+          "checkout_records": 402,
+          "success": 134,
+          "success_at_start": 134,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36912,
+          "checkout_records": 405,
+          "success": 135,
+          "success_at_start": 135,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 18102,
+          "checkout_records": 189,
+          "success": 63,
+          "success_at_start": 63,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 29756,
+          "checkout_records": 336,
+          "success": 112,
+          "success_at_start": 112,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_mem_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705464519,
+      "sha256": "146a10318522c38abb82ced4722e5f7bd68bbfc7930ae70a615e4d5cf725ff6d",
+      "file_total_log_records": 165696,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36348,
+          "checkout_records": 396,
+          "success": 132,
+          "success_at_start": 132,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37421,
+          "checkout_records": 414,
+          "success": 138,
+          "success_at_start": 138,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 19099,
+          "checkout_records": 231,
+          "success": 77,
+          "success_at_start": 77,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 31733,
+          "checkout_records": 375,
+          "success": 125,
+          "success_at_start": 125,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_mem_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705749889,
+      "sha256": "bf5483dcdfc122b3d05fe98926ac2e9465dbf235c8086b37d71dff4f76bdba58",
+      "file_total_log_records": 169354,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37154,
+          "checkout_records": 429,
+          "success": 143,
+          "success_at_start": 143,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36200,
+          "checkout_records": 348,
+          "success": 116,
+          "success_at_start": 116,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 20189,
+          "checkout_records": 228,
+          "success": 76,
+          "success_at_start": 76,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 33555,
+          "checkout_records": 378,
+          "success": 126,
+          "success_at_start": 126,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_mem_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705690057,
+      "sha256": "60aae5863663e1b72b4a3df572a2aa47577eb40b505eb0bd7ab9882d8163393a",
+      "file_total_log_records": 168823,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36884,
+          "checkout_records": 426,
+          "success": 142,
+          "success_at_start": 142,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37506,
+          "checkout_records": 444,
+          "success": 148,
+          "success_at_start": 148,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 20073,
+          "checkout_records": 237,
+          "success": 79,
+          "success_at_start": 79,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 33183,
+          "checkout_records": 342,
+          "success": 114,
+          "success_at_start": 114,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_socket_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705479661,
+      "sha256": "c8e96e804e4f75ed396be82249ecdeaada696612b892c56399548e6abffb7218",
+      "file_total_log_records": 178239,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36869,
+          "checkout_records": 432,
+          "success": 144,
+          "success_at_start": 144,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36855,
+          "checkout_records": 435,
+          "success": 145,
+          "success_at_start": 145,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21791,
+          "checkout_records": 264,
+          "success": 88,
+          "success_at_start": 88,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36792,
+          "checkout_records": 444,
+          "success": 148,
+          "success_at_start": 148,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_socket_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705697241,
+      "sha256": "466df696371099c289d9ec55dff7e88b416e381c736a99f068e36f5d2f168abd",
+      "file_total_log_records": 174759,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37001,
+          "checkout_records": 414,
+          "success": 138,
+          "success_at_start": 138,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37182,
+          "checkout_records": 381,
+          "success": 127,
+          "success_at_start": 127,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21566,
+          "checkout_records": 222,
+          "success": 74,
+          "success_at_start": 74,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 35951,
+          "checkout_records": 354,
+          "success": 118,
+          "success_at_start": 118,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_currencyservice_socket_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705699619,
+      "sha256": "6ec02019d9ae0d7f11307c2c83b2296fa4e1707b4b1533c28b25739eb510daf7",
+      "file_total_log_records": 174617,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37960,
+          "checkout_records": 489,
+          "success": 163,
+          "success_at_start": 163,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37311,
+          "checkout_records": 474,
+          "success": 158,
+          "success_at_start": 158,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21204,
+          "checkout_records": 228,
+          "success": 76,
+          "success_at_start": 76,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 34981,
+          "checkout_records": 393,
+          "success": 131,
+          "success_at_start": 131,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_cpu_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705350165,
+      "sha256": "5b0eff42c36df03f4b618f79fea5e0e6f95d54e9afe0e857c86b68696bf72f05",
+      "file_total_log_records": 171212,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 35544,
+          "checkout_records": 346,
+          "success": 115,
+          "success_at_start": 115,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 35851,
+          "checkout_records": 398,
+          "success": 133,
+          "success_at_start": 133,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 20877,
+          "checkout_records": 219,
+          "success": 73,
+          "success_at_start": 73,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 35305,
+          "checkout_records": 420,
+          "success": 140,
+          "success_at_start": 140,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_cpu_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705592998,
+      "sha256": "c8a5331efaeea916dd3b70006e126d43612fd1e9bfa660c41c38ae93dc2e7c87",
+      "file_total_log_records": 179964,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37813,
+          "checkout_records": 474,
+          "success": 158,
+          "success_at_start": 158,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37239,
+          "checkout_records": 399,
+          "success": 133,
+          "success_at_start": 133,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 23541,
+          "checkout_records": 291,
+          "success": 97,
+          "success_at_start": 97,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 38858,
+          "checkout_records": 468,
+          "success": 156,
+          "success_at_start": 156,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_cpu_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705595469,
+      "sha256": "d6e529d2f10893ff9fc60bf6665f891eba86754d12121580e047f2c8f18f19af",
+      "file_total_log_records": 180925,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37421,
+          "checkout_records": 426,
+          "success": 142,
+          "success_at_start": 142,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37647,
+          "checkout_records": 444,
+          "success": 148,
+          "success_at_start": 148,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 23057,
+          "checkout_records": 294,
+          "success": 98,
+          "success_at_start": 98,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 38151,
+          "checkout_records": 450,
+          "success": 150,
+          "success_at_start": 150,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_delay_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705733346,
+      "sha256": "9f742c0c42f0739222db8c92d5d716e1a94a1774d66cb82de3e5bbd64744f9aa",
+      "file_total_log_records": 178258,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36554,
+          "checkout_records": 396,
+          "success": 132,
+          "success_at_start": 132,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37343,
+          "checkout_records": 399,
+          "success": 133,
+          "success_at_start": 133,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22695,
+          "checkout_records": 267,
+          "success": 89,
+          "success_at_start": 89,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37918,
+          "checkout_records": 477,
+          "success": 159,
+          "success_at_start": 159,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_delay_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705735702,
+      "sha256": "29c9ac39878c9cd2f8bcbb7ab9e8976dae4a9a48b7eaa174f381d247a40cd77c",
+      "file_total_log_records": 178743,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37521,
+          "checkout_records": 426,
+          "success": 142,
+          "success_at_start": 142,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36950,
+          "checkout_records": 432,
+          "success": 144,
+          "success_at_start": 144,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22242,
+          "checkout_records": 210,
+          "success": 70,
+          "success_at_start": 70,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36647,
+          "checkout_records": 381,
+          "success": 127,
+          "success_at_start": 127,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_delay_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705738059,
+      "sha256": "e5a1ddf3fb025adafa4949c6bac2676592e7c08b3a90b07c422afb2b6272cca6",
+      "file_total_log_records": 178830,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37333,
+          "checkout_records": 453,
+          "success": 151,
+          "success_at_start": 151,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36574,
+          "checkout_records": 414,
+          "success": 138,
+          "success_at_start": 138,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22253,
+          "checkout_records": 270,
+          "success": 90,
+          "success_at_start": 90,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37240,
+          "checkout_records": 435,
+          "success": 145,
+          "success_at_start": 145,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_disk_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705370095,
+      "sha256": "547891e6dbc4413b0bd9e26aa22abf972b6c8e7aca9d9076d0374218078e287b",
+      "file_total_log_records": 168998,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 35402,
+          "checkout_records": 393,
+          "success": 131,
+          "success_at_start": 131,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 35227,
+          "checkout_records": 408,
+          "success": 136,
+          "success_at_start": 136,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 20965,
+          "checkout_records": 195,
+          "success": 65,
+          "success_at_start": 65,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 34878,
+          "checkout_records": 315,
+          "success": 105,
+          "success_at_start": 105,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_disk_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705602964,
+      "sha256": "e91a349b94b0ae3ad86a5fdb4102640235216dc7b026dae8f963bf471b07a17b",
+      "file_total_log_records": 180028,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 38168,
+          "checkout_records": 411,
+          "success": 137,
+          "success_at_start": 137,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37249,
+          "checkout_records": 438,
+          "success": 146,
+          "success_at_start": 146,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22155,
+          "checkout_records": 216,
+          "success": 72,
+          "success_at_start": 72,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37621,
+          "checkout_records": 381,
+          "success": 127,
+          "success_at_start": 127,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_disk_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705719294,
+      "sha256": "0f1313dc27430f0a6f2837c0067685c8f794d37767ebc63602fc244f8da9420e",
+      "file_total_log_records": 162740,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37078,
+          "checkout_records": 426,
+          "success": 142,
+          "success_at_start": 142,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37390,
+          "checkout_records": 423,
+          "success": 141,
+          "success_at_start": 141,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22708,
+          "checkout_records": 255,
+          "success": 85,
+          "success_at_start": 85,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37802,
+          "checkout_records": 435,
+          "success": 145,
+          "success_at_start": 145,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_loss_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705351632,
+      "sha256": "91efec40dd859674572399419b4399dd02d56bcf80718409f922d963d0103487",
+      "file_total_log_records": 169916,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Unavailable desc = no healthy upstream"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 35770,
+          "checkout_records": 411,
+          "success": 137,
+          "success_at_start": 137,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 35177,
+          "checkout_records": 384,
+          "success": 128,
+          "success_at_start": 128,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21403,
+          "checkout_records": 246,
+          "success": 72,
+          "success_at_start": 72,
+          "failure": 9,
+          "failure_at_start": 9
+        },
+        "post300": {
+          "all_service_records": 35904,
+          "checkout_records": 415,
+          "success": 129,
+          "success_at_start": 129,
+          "failure": 9,
+          "failure_at_start": 9
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_loss_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705740414,
+      "sha256": "9f8238d1ba28e4ece1fff6612f088032ea75d91971c841564fdf5cbb7153702e",
+      "file_total_log_records": 179209,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Unavailable desc = no healthy upstream"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37222,
+          "checkout_records": 387,
+          "success": 129,
+          "success_at_start": 129,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37596,
+          "checkout_records": 429,
+          "success": 143,
+          "success_at_start": 143,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22169,
+          "checkout_records": 255,
+          "success": 85,
+          "success_at_start": 85,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36863,
+          "checkout_records": 411,
+          "success": 131,
+          "success_at_start": 131,
+          "failure": 6,
+          "failure_at_start": 6
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_loss_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705742773,
+      "sha256": "538a806d709db9bc938e5eca5cde4d103bc5bb8ac969f494bb56b13022b05c60",
+      "file_total_log_records": 177244,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Unavailable desc = no healthy upstream"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36905,
+          "checkout_records": 396,
+          "success": 132,
+          "success_at_start": 132,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37103,
+          "checkout_records": 423,
+          "success": 141,
+          "success_at_start": 141,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21578,
+          "checkout_records": 237,
+          "success": 78,
+          "success_at_start": 78,
+          "failure": 1,
+          "failure_at_start": 1
+        },
+        "post300": {
+          "all_service_records": 36483,
+          "checkout_records": 420,
+          "success": 139,
+          "success_at_start": 139,
+          "failure": 1,
+          "failure_at_start": 1
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_mem_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705475505,
+      "sha256": "409e2d794d9276af2dc27faccb635d66b216acb0984efb94bbe1e18886067b39",
+      "file_total_log_records": 177387,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37071,
+          "checkout_records": 426,
+          "success": 142,
+          "success_at_start": 142,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37188,
+          "checkout_records": 411,
+          "success": 137,
+          "success_at_start": 137,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22206,
+          "checkout_records": 258,
+          "success": 86,
+          "success_at_start": 86,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37568,
+          "checkout_records": 435,
+          "success": 145,
+          "success_at_start": 145,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_mem_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705597985,
+      "sha256": "d5438abb2532df7cf82104e9cb19a7119aeeeaf6b4221b2f241dbfb4c04f6724",
+      "file_total_log_records": 178461,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37210,
+          "checkout_records": 414,
+          "success": 138,
+          "success_at_start": 138,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36858,
+          "checkout_records": 441,
+          "success": 147,
+          "success_at_start": 147,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22160,
+          "checkout_records": 249,
+          "success": 83,
+          "success_at_start": 83,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37022,
+          "checkout_records": 414,
+          "success": 138,
+          "success_at_start": 138,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_mem_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705600502,
+      "sha256": "e6a22eb7387ff62e57202d14948ad827498f3a90ce84da8875981b5cce10147b",
+      "file_total_log_records": 177171,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37454,
+          "checkout_records": 468,
+          "success": 156,
+          "success_at_start": 156,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 35905,
+          "checkout_records": 377,
+          "success": 125,
+          "success_at_start": 125,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22270,
+          "checkout_records": 250,
+          "success": 83,
+          "success_at_start": 83,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36994,
+          "checkout_records": 391,
+          "success": 131,
+          "success_at_start": 131,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_socket_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705726260,
+      "sha256": "6b6a356dad7f1e4b69a1130120b65b456a047219af404ff90a630cfbb40aa973",
+      "file_total_log_records": 179307,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37308,
+          "checkout_records": 408,
+          "success": 136,
+          "success_at_start": 136,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36508,
+          "checkout_records": 417,
+          "success": 139,
+          "success_at_start": 139,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22642,
+          "checkout_records": 249,
+          "success": 83,
+          "success_at_start": 83,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 38110,
+          "checkout_records": 412,
+          "success": 137,
+          "success_at_start": 137,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_socket_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705728625,
+      "sha256": "35a0d14124b694c54db879f1018e11040f920d83e3890a3d19eb87a283d89939",
+      "file_total_log_records": 180421,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37540,
+          "checkout_records": 438,
+          "success": 146,
+          "success_at_start": 146,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37360,
+          "checkout_records": 441,
+          "success": 147,
+          "success_at_start": 147,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22374,
+          "checkout_records": 264,
+          "success": 88,
+          "success_at_start": 88,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 38059,
+          "checkout_records": 438,
+          "success": 146,
+          "success_at_start": 146,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_emailservice_socket_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705730978,
+      "sha256": "b904661066e98f6c4845fa7d7cad98ce8a8600eb75c1c524e453226428318562",
+      "file_total_log_records": 177851,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37204,
+          "checkout_records": 429,
+          "success": 143,
+          "success_at_start": 143,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36630,
+          "checkout_records": 429,
+          "success": 143,
+          "success_at_start": 143,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21639,
+          "checkout_records": 234,
+          "success": 78,
+          "success_at_start": 78,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36885,
+          "checkout_records": 402,
+          "success": 134,
+          "success_at_start": 134,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_cpu_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705340542,
+      "sha256": "3d9a771b2325aee6bce7b1536d7baae0fca7ba8cea8c043921fc64a123d34442",
+      "file_total_log_records": 172220,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36536,
+          "checkout_records": 408,
+          "success": 136,
+          "success_at_start": 136,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36404,
+          "checkout_records": 411,
+          "success": 137,
+          "success_at_start": 137,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21357,
+          "checkout_records": 252,
+          "success": 84,
+          "success_at_start": 84,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 35369,
+          "checkout_records": 396,
+          "success": 132,
+          "success_at_start": 132,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_cpu_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705486848,
+      "sha256": "b078a4cbed76998b57acd97d23d0c7fe3d70aeeeb1fee3339f568dca12803485",
+      "file_total_log_records": 175280,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37358,
+          "checkout_records": 375,
+          "success": 125,
+          "success_at_start": 125,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36408,
+          "checkout_records": 336,
+          "success": 112,
+          "success_at_start": 112,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21711,
+          "checkout_records": 210,
+          "success": 70,
+          "success_at_start": 70,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36270,
+          "checkout_records": 396,
+          "success": 132,
+          "success_at_start": 132,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_cpu_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705489222,
+      "sha256": "4addc432d0882d78f03564d201e26cb9a33520c110541181b64324247a60bf0d",
+      "file_total_log_records": 177166,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36940,
+          "checkout_records": 422,
+          "success": 141,
+          "success_at_start": 141,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37121,
+          "checkout_records": 426,
+          "success": 142,
+          "success_at_start": 142,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21601,
+          "checkout_records": 234,
+          "success": 78,
+          "success_at_start": 78,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36562,
+          "checkout_records": 411,
+          "success": 137,
+          "success_at_start": 137,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_delay_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705394578,
+      "sha256": "51243d1ea9378b7ec45c87c450d19f104a8c143f87cbafbe5c768df03bbff565",
+      "file_total_log_records": 160317,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 38065,
+          "checkout_records": 457,
+          "success": 152,
+          "success_at_start": 152,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37892,
+          "checkout_records": 419,
+          "success": 140,
+          "success_at_start": 140,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 17659,
+          "checkout_records": 195,
+          "success": 65,
+          "success_at_start": 65,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 29304,
+          "checkout_records": 331,
+          "success": 110,
+          "success_at_start": 110,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_delay_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705514496,
+      "sha256": "df3382ada0009756577425d259c4907d1e68893fe836efcccda012c85566e025",
+      "file_total_log_records": 158705,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37042,
+          "checkout_records": 402,
+          "success": 134,
+          "success_at_start": 134,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37064,
+          "checkout_records": 438,
+          "success": 146,
+          "success_at_start": 146,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 17512,
+          "checkout_records": 213,
+          "success": 71,
+          "success_at_start": 71,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 28863,
+          "checkout_records": 339,
+          "success": 113,
+          "success_at_start": 113,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_delay_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705516829,
+      "sha256": "2cbbd8c16432888d27cc70adbd7a96bf71c03eed7c88b22c046d1213543426ab",
+      "file_total_log_records": 159592,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 38239,
+          "checkout_records": 423,
+          "success": 141,
+          "success_at_start": 141,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36917,
+          "checkout_records": 438,
+          "success": 146,
+          "success_at_start": 146,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 17222,
+          "checkout_records": 165,
+          "success": 55,
+          "success_at_start": 55,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 28882,
+          "checkout_records": 285,
+          "success": 95,
+          "success_at_start": 95,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_disk_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705360699,
+      "sha256": "d0cccd6956e6eeb4e7e91287ee6a532280f2e0ebcf4d0999ac86d3ba225e1434",
+      "file_total_log_records": 167784,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 35242,
+          "checkout_records": 390,
+          "success": 130,
+          "success_at_start": 130,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 35182,
+          "checkout_records": 396,
+          "success": 132,
+          "success_at_start": 132,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 20939,
+          "checkout_records": 250,
+          "success": 83,
+          "success_at_start": 83,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 34507,
+          "checkout_records": 402,
+          "success": 134,
+          "success_at_start": 134,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_disk_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705496111,
+      "sha256": "8c9844999f390588114e1ea8fd09d6fbf5db5a8341aedb6bfede2bd4579f36e0",
+      "file_total_log_records": 176391,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 38310,
+          "checkout_records": 369,
+          "success": 123,
+          "success_at_start": 123,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 38079,
+          "checkout_records": 417,
+          "success": 139,
+          "success_at_start": 139,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21673,
+          "checkout_records": 291,
+          "success": 97,
+          "success_at_start": 97,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 35553,
+          "checkout_records": 459,
+          "success": 153,
+          "success_at_start": 153,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_disk_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1708472972,
+      "sha256": "5fc43162f161e24ec1f7f6e4754244c6ba74b375fd34b3453df63d0bbd3a8a5a",
+      "file_total_log_records": 175180,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37880,
+          "checkout_records": 430,
+          "success": 143,
+          "success_at_start": 143,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37202,
+          "checkout_records": 425,
+          "success": 142,
+          "success_at_start": 142,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21501,
+          "checkout_records": 228,
+          "success": 76,
+          "success_at_start": 76,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 35546,
+          "checkout_records": 393,
+          "success": 131,
+          "success_at_start": 131,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_loss_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705342830,
+      "sha256": "eb3419ac6dc8f6b21af6f75f68ea9ec4fe1f70b4a8b0e9b021d792a7b368bdc9",
+      "file_total_log_records": 117601,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 35209,
+          "checkout_records": 369,
+          "success": 123,
+          "success_at_start": 123,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 34982,
+          "checkout_records": 369,
+          "success": 123,
+          "success_at_start": 123,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 9059,
+          "checkout_records": 63,
+          "success": 21,
+          "success_at_start": 21,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 15151,
+          "checkout_records": 135,
+          "success": 45,
+          "success_at_start": 45,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_loss_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705519114,
+      "sha256": "9bdc5274a71bb0c39eb26bcfb899d48a1235f4bfa038b6d3f37f7cbf5278a32b",
+      "file_total_log_records": 120201,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37071,
+          "checkout_records": 425,
+          "success": 142,
+          "success_at_start": 142,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36907,
+          "checkout_records": 373,
+          "success": 124,
+          "success_at_start": 124,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 7861,
+          "checkout_records": 70,
+          "success": 23,
+          "success_at_start": 23,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 11543,
+          "checkout_records": 109,
+          "success": 36,
+          "success_at_start": 36,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_loss_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705717097,
+      "sha256": "a217de401139ca8bcb2a58debd64d782ddae1accf1b0befa81bff87c087082a5",
+      "file_total_log_records": 147887,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37375,
+          "checkout_records": 411,
+          "success": 137,
+          "success_at_start": 137,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 38290,
+          "checkout_records": 444,
+          "success": 148,
+          "success_at_start": 148,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 12989,
+          "checkout_records": 144,
+          "success": 48,
+          "success_at_start": 48,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 22396,
+          "checkout_records": 241,
+          "success": 80,
+          "success_at_start": 80,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_mem_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705357616,
+      "sha256": "406d5a3988dcfb66b2848e7d6b4d34959fffae04beda74c70c6dc86876010544",
+      "file_total_log_records": 139074,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 35264,
+          "checkout_records": 387,
+          "success": 129,
+          "success_at_start": 129,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 35618,
+          "checkout_records": 399,
+          "success": 133,
+          "success_at_start": 133,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 13630,
+          "checkout_records": 178,
+          "success": 59,
+          "success_at_start": 59,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 22376,
+          "checkout_records": 273,
+          "success": 91,
+          "success_at_start": 91,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_mem_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705491651,
+      "sha256": "5bfd05dffa34c24fe4f16ede861d385dfb7e1f53e68a6d8c953d15889f871e30",
+      "file_total_log_records": 161661,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37712,
+          "checkout_records": 420,
+          "success": 140,
+          "success_at_start": 140,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 38400,
+          "checkout_records": 480,
+          "success": 160,
+          "success_at_start": 160,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 17736,
+          "checkout_records": 183,
+          "success": 61,
+          "success_at_start": 61,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 29519,
+          "checkout_records": 300,
+          "success": 100,
+          "success_at_start": 100,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_mem_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705493908,
+      "sha256": "347939bb5aedfb1bb659b6cfc354a2865f7a5a0c310ab9a0b038c572af50cc54",
+      "file_total_log_records": 155910,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 38186,
+          "checkout_records": 474,
+          "success": 158,
+          "success_at_start": 158,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37120,
+          "checkout_records": 363,
+          "success": 121,
+          "success_at_start": 121,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 17498,
+          "checkout_records": 198,
+          "success": 66,
+          "success_at_start": 66,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 29058,
+          "checkout_records": 320,
+          "success": 106,
+          "success_at_start": 106,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_socket_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705392233,
+      "sha256": "629ebdfa9f4948e0522e9abdd3a9a3cb8e2e036dc305cb91dced2d9b48a2c290",
+      "file_total_log_records": 168357,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37855,
+          "checkout_records": 465,
+          "success": 155,
+          "success_at_start": 155,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37106,
+          "checkout_records": 396,
+          "success": 132,
+          "success_at_start": 132,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 19229,
+          "checkout_records": 199,
+          "success": 66,
+          "success_at_start": 66,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 32195,
+          "checkout_records": 336,
+          "success": 112,
+          "success_at_start": 112,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_socket_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705509677,
+      "sha256": "1a9dd3f12a0f81419a1242b943dcf2f55fc7f7d7b3cb5d30215545329230dede",
+      "file_total_log_records": 177026,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37020,
+          "checkout_records": 405,
+          "success": 135,
+          "success_at_start": 135,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37108,
+          "checkout_records": 441,
+          "success": 147,
+          "success_at_start": 147,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 20232,
+          "checkout_records": 216,
+          "success": 72,
+          "success_at_start": 72,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 34973,
+          "checkout_records": 384,
+          "success": 128,
+          "success_at_start": 128,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_productcatalogservice_socket_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705512067,
+      "sha256": "3c5fceaeb0d9ee4f63a8cd35743cd6f2b0660a55954dcb40c6a4a4f8377316d1",
+      "file_total_log_records": 178806,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36830,
+          "checkout_records": 384,
+          "success": 128,
+          "success_at_start": 128,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37761,
+          "checkout_records": 438,
+          "success": 146,
+          "success_at_start": 146,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21646,
+          "checkout_records": 276,
+          "success": 92,
+          "success_at_start": 92,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37204,
+          "checkout_records": 495,
+          "success": 165,
+          "success_at_start": 165,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_cpu_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705345765,
+      "sha256": "b2622c7e637a9d4b11d618cf17fde180a76cd177f1234d495de6e325f415e021",
+      "file_total_log_records": 171429,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36015,
+          "checkout_records": 392,
+          "success": 130,
+          "success_at_start": 130,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 35779,
+          "checkout_records": 391,
+          "success": 131,
+          "success_at_start": 131,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21462,
+          "checkout_records": 258,
+          "success": 86,
+          "success_at_start": 86,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 35717,
+          "checkout_records": 429,
+          "success": 143,
+          "success_at_start": 143,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_cpu_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705525832,
+      "sha256": "827936210a69c93287a8f6a93dd56d858e0d210976b1e44eaf05042f4124a96d",
+      "file_total_log_records": 178115,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37695,
+          "checkout_records": 408,
+          "success": 136,
+          "success_at_start": 136,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36752,
+          "checkout_records": 438,
+          "success": 146,
+          "success_at_start": 146,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22257,
+          "checkout_records": 250,
+          "success": 83,
+          "success_at_start": 83,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37314,
+          "checkout_records": 450,
+          "success": 150,
+          "success_at_start": 150,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_cpu_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705528257,
+      "sha256": "b8fcbd9dc4383ec0c6c5cff720fea7af8a5648f1b0d2b5c6184fd36d9f9af8ba",
+      "file_total_log_records": 179564,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37681,
+          "checkout_records": 429,
+          "success": 143,
+          "success_at_start": 143,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 38508,
+          "checkout_records": 498,
+          "success": 166,
+          "success_at_start": 166,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22178,
+          "checkout_records": 213,
+          "success": 71,
+          "success_at_start": 71,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37370,
+          "checkout_records": 396,
+          "success": 132,
+          "success_at_start": 132,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_delay_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705400377,
+      "sha256": "527236c21087fa5e03e1565d65c57d40de892508bf59bef4bfe3ffaf7fc082cf",
+      "file_total_log_records": 172404,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37865,
+          "checkout_records": 414,
+          "success": 138,
+          "success_at_start": 138,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36456,
+          "checkout_records": 414,
+          "success": 138,
+          "success_at_start": 138,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21040,
+          "checkout_records": 282,
+          "success": 94,
+          "success_at_start": 94,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 34811,
+          "checkout_records": 441,
+          "success": 147,
+          "success_at_start": 147,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_delay_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705545315,
+      "sha256": "8efa7f9f2b95a314b172ca75a5aeda98051f85ccfd0a832cf59217f2423e18ad",
+      "file_total_log_records": 173760,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37818,
+          "checkout_records": 430,
+          "success": 144,
+          "success_at_start": 144,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37033,
+          "checkout_records": 438,
+          "success": 146,
+          "success_at_start": 146,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 20874,
+          "checkout_records": 207,
+          "success": 69,
+          "success_at_start": 69,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 34635,
+          "checkout_records": 339,
+          "success": 113,
+          "success_at_start": 113,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_delay_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705547762,
+      "sha256": "c7dee90f6ed1c7c81b1f19f73158b4574e1cf2cb2d6d96b63420cb41384fc619",
+      "file_total_log_records": 174200,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37172,
+          "checkout_records": 483,
+          "success": 161,
+          "success_at_start": 161,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36625,
+          "checkout_records": 414,
+          "success": 138,
+          "success_at_start": 138,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21200,
+          "checkout_records": 273,
+          "success": 91,
+          "success_at_start": 91,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 35566,
+          "checkout_records": 459,
+          "success": 153,
+          "success_at_start": 153,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_disk_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705366522,
+      "sha256": "76b12645aadb2e005cc73f82258a0943298380fa61ce4e3c72c60d50fd53868b",
+      "file_total_log_records": 170150,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 35705,
+          "checkout_records": 396,
+          "success": 132,
+          "success_at_start": 132,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 35971,
+          "checkout_records": 387,
+          "success": 129,
+          "success_at_start": 129,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21289,
+          "checkout_records": 265,
+          "success": 88,
+          "success_at_start": 88,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 35322,
+          "checkout_records": 423,
+          "success": 141,
+          "success_at_start": 141,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_disk_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705535461,
+      "sha256": "0e26135d28d9b069e638b4aa0135796a0dd263da5eeaa6de92202d0f67562e69",
+      "file_total_log_records": 177271,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37515,
+          "checkout_records": 447,
+          "success": 149,
+          "success_at_start": 149,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37821,
+          "checkout_records": 441,
+          "success": 147,
+          "success_at_start": 147,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22178,
+          "checkout_records": 252,
+          "success": 84,
+          "success_at_start": 84,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 37422,
+          "checkout_records": 465,
+          "success": 155,
+          "success_at_start": 155,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_disk_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705537934,
+      "sha256": "f89cb068d86f805806a1c1a7b7ea5d6fb6a0b7e1b77a2955da7df8fca0afc2ae",
+      "file_total_log_records": 178952,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37441,
+          "checkout_records": 459,
+          "success": 153,
+          "success_at_start": 153,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37118,
+          "checkout_records": 393,
+          "success": 131,
+          "success_at_start": 131,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21813,
+          "checkout_records": 225,
+          "success": 75,
+          "success_at_start": 75,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36652,
+          "checkout_records": 390,
+          "success": 130,
+          "success_at_start": 130,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_loss_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705347231,
+      "sha256": "6ddaa56603a6a2a5c5afc7ba43c5d99ad1197a3abf28d3fe5fcafc4b56534220",
+      "file_total_log_records": 147413,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 35752,
+          "checkout_records": 372,
+          "success": 124,
+          "success_at_start": 124,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 35074,
+          "checkout_records": 396,
+          "success": 132,
+          "success_at_start": 132,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 15932,
+          "checkout_records": 180,
+          "success": 60,
+          "success_at_start": 60,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 26562,
+          "checkout_records": 315,
+          "success": 105,
+          "success_at_start": 105,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_loss_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705583459,
+      "sha256": "10d657aa9290908189886fe4bb6ae552665a79956e5054d6ce79e5463ca21280",
+      "file_total_log_records": 168376,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37396,
+          "checkout_records": 420,
+          "success": 140,
+          "success_at_start": 140,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36962,
+          "checkout_records": 393,
+          "success": 131,
+          "success_at_start": 131,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 20499,
+          "checkout_records": 213,
+          "success": 71,
+          "success_at_start": 71,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 32625,
+          "checkout_records": 351,
+          "success": 117,
+          "success_at_start": 117,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_loss_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705757332,
+      "sha256": "689004e97e90f613753928c3c1140867c54ffbd354c4502bc4a5b15603b3a210",
+      "file_total_log_records": 164897,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37860,
+          "checkout_records": 471,
+          "success": 157,
+          "success_at_start": 157,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36215,
+          "checkout_records": 426,
+          "success": 142,
+          "success_at_start": 142,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 19263,
+          "checkout_records": 240,
+          "success": 80,
+          "success_at_start": 80,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 33371,
+          "checkout_records": 378,
+          "success": 126,
+          "success_at_start": 126,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_mem_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705458232,
+      "sha256": "fabf3dd6e96baf008a46ca742a612db2fa52a126748c1e1f452cd1af54a8c305",
+      "file_total_log_records": 174236,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 37603,
+          "checkout_records": 414,
+          "success": 138,
+          "success_at_start": 138,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37186,
+          "checkout_records": 432,
+          "success": 144,
+          "success_at_start": 144,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21225,
+          "checkout_records": 219,
+          "success": 73,
+          "success_at_start": 73,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 35302,
+          "checkout_records": 372,
+          "success": 124,
+          "success_at_start": 124,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_mem_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705530692,
+      "sha256": "de67f9c4f30782e6394767c9929b837216eccc48d21748b79d03711d93a23209",
+      "file_total_log_records": 173185,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36761,
+          "checkout_records": 393,
+          "success": 131,
+          "success_at_start": 131,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37290,
+          "checkout_records": 423,
+          "success": 141,
+          "success_at_start": 141,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21028,
+          "checkout_records": 219,
+          "success": 73,
+          "success_at_start": 73,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 35090,
+          "checkout_records": 366,
+          "success": 122,
+          "success_at_start": 122,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_mem_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705533073,
+      "sha256": "4e1932592544c69600002fdda9e8fa37fdc4bb3b81370777f2f4cdee85bf720e",
+      "file_total_log_records": 172175,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36049,
+          "checkout_records": 354,
+          "success": 118,
+          "success_at_start": 118,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 38038,
+          "checkout_records": 435,
+          "success": 145,
+          "success_at_start": 145,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21105,
+          "checkout_records": 258,
+          "success": 86,
+          "success_at_start": 86,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 34873,
+          "checkout_records": 397,
+          "success": 132,
+          "success_at_start": 132,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_socket_1",
+      "dataset": "RE2-OB",
+      "inject_time": 1705398242,
+      "sha256": "b41e5750af2745be976076383d430d6b1b6f536e49a498feef661b9625f06dad",
+      "file_total_log_records": 131908,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36994,
+          "checkout_records": 426,
+          "success": 142,
+          "success_at_start": 142,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 36555,
+          "checkout_records": 414,
+          "success": 138,
+          "success_at_start": 138,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 21254,
+          "checkout_records": 255,
+          "success": 85,
+          "success_at_start": 85,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 35728,
+          "checkout_records": 393,
+          "success": 131,
+          "success_at_start": 131,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_socket_2",
+      "dataset": "RE2-OB",
+      "inject_time": 1705540396,
+      "sha256": "18162babaf0701984deea256b35213172dcad48e22f70c940d77731220ba42a3",
+      "file_total_log_records": 178775,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36304,
+          "checkout_records": 414,
+          "success": 138,
+          "success_at_start": 138,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37657,
+          "checkout_records": 399,
+          "success": 133,
+          "success_at_start": 133,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22567,
+          "checkout_records": 231,
+          "success": 77,
+          "success_at_start": 77,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36951,
+          "checkout_records": 384,
+          "success": 128,
+          "success_at_start": 128,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re2ob_recommendationservice_socket_3",
+      "dataset": "RE2-OB",
+      "inject_time": 1705542843,
+      "sha256": "038dee5502df2b491a3af6296c51375f71d8c10ce7daddef4add1161c18b0242",
+      "file_total_log_records": 177253,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 36405,
+          "checkout_records": 375,
+          "success": 125,
+          "success_at_start": 125,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 37362,
+          "checkout_records": 447,
+          "success": 149,
+          "success_at_start": 149,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 22395,
+          "checkout_records": 255,
+          "success": 85,
+          "success_at_start": 85,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 36796,
+          "checkout_records": 405,
+          "success": 135,
+          "success_at_start": 135,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re3ob_adservice_f3_1",
+      "dataset": "RE3-OB",
+      "inject_time": 1731903960,
+      "sha256": "d8fb490a359db7cda3ce618ce51251ceec89b90026839f90a891391e3d51b197",
+      "file_total_log_records": 70558,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\""
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14503,
+          "checkout_records": 189,
+          "success": 63,
+          "success_at_start": 63,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14455,
+          "checkout_records": 168,
+          "success": 56,
+          "success_at_start": 56,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 8743,
+          "checkout_records": 108,
+          "success": 36,
+          "success_at_start": 36,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 15023,
+          "checkout_records": 192,
+          "success": 64,
+          "success_at_start": 64,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re3ob_adservice_f3_2",
+      "dataset": "RE3-OB",
+      "inject_time": 1732275199,
+      "sha256": "19915aae6250a1594291e15151735be347a655864077cd52b8ae8168e7344776",
+      "file_total_log_records": 69275,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\""
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14613,
+          "checkout_records": 168,
+          "success": 56,
+          "success_at_start": 56,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14417,
+          "checkout_records": 151,
+          "success": 50,
+          "success_at_start": 50,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 9043,
+          "checkout_records": 121,
+          "success": 40,
+          "success_at_start": 40,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 14472,
+          "checkout_records": 175,
+          "success": 58,
+          "success_at_start": 58,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re3ob_adservice_f3_3",
+      "dataset": "RE3-OB",
+      "inject_time": 1732363998,
+      "sha256": "f6ad546ada7bf096e02430d74d3d30f6e7b266fe6434c2fdcbfe5c6c926a0efc",
+      "file_total_log_records": 69664,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\""
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14341,
+          "checkout_records": 148,
+          "success": 49,
+          "success_at_start": 49,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14470,
+          "checkout_records": 159,
+          "success": 53,
+          "success_at_start": 53,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 8826,
+          "checkout_records": 117,
+          "success": 39,
+          "success_at_start": 39,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 14607,
+          "checkout_records": 180,
+          "success": 60,
+          "success_at_start": 60,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re3ob_adservice_f4_1",
+      "dataset": "RE3-OB",
+      "inject_time": 1731905504,
+      "sha256": "aa74767943d1ef59532c937bbfdfe18ff5ca5da2ea1a52e0a6b828077bb9cce9",
+      "file_total_log_records": 77536,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\""
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14339,
+          "checkout_records": 165,
+          "success": 55,
+          "success_at_start": 55,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14681,
+          "checkout_records": 183,
+          "success": 61,
+          "success_at_start": 61,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 10550,
+          "checkout_records": 105,
+          "success": 35,
+          "success_at_start": 35,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 17850,
+          "checkout_records": 174,
+          "success": 58,
+          "success_at_start": 58,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re3ob_adservice_f4_2",
+      "dataset": "RE3-OB",
+      "inject_time": 1732276743,
+      "sha256": "da54f7e73189b16d529d9b22933fac810f338c9b648156eca0ade460729af0b8",
+      "file_total_log_records": 77616,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\""
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14555,
+          "checkout_records": 190,
+          "success": 63,
+          "success_at_start": 63,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14625,
+          "checkout_records": 181,
+          "success": 60,
+          "success_at_start": 60,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 10593,
+          "checkout_records": 108,
+          "success": 36,
+          "success_at_start": 36,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 18036,
+          "checkout_records": 198,
+          "success": 66,
+          "success_at_start": 66,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re3ob_adservice_f4_3",
+      "dataset": "RE3-OB",
+      "inject_time": 1732365542,
+      "sha256": "86eeb9afe14c1da11fcf23e06d9bed0a27e406627539cec1de8c816fbb06e232",
+      "file_total_log_records": 77788,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\""
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 15124,
+          "checkout_records": 168,
+          "success": 56,
+          "success_at_start": 56,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14909,
+          "checkout_records": 165,
+          "success": 55,
+          "success_at_start": 55,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 10082,
+          "checkout_records": 78,
+          "success": 26,
+          "success_at_start": 26,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 17228,
+          "checkout_records": 141,
+          "success": 47,
+          "success_at_start": 47,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re3ob_adservice_f5_1",
+      "dataset": "RE3-OB",
+      "inject_time": 1731907048,
+      "sha256": "f10ea63acf66d664616de4bd66e8edea9d04c938759b891ea83fff9067094189",
+      "file_total_log_records": 69134,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\""
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14674,
+          "checkout_records": 148,
+          "success": 49,
+          "success_at_start": 49,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14779,
+          "checkout_records": 132,
+          "success": 44,
+          "success_at_start": 44,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 8248,
+          "checkout_records": 67,
+          "success": 22,
+          "success_at_start": 22,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 13853,
+          "checkout_records": 112,
+          "success": 37,
+          "success_at_start": 37,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re3ob_adservice_f5_2",
+      "dataset": "RE3-OB",
+      "inject_time": 1732278287,
+      "sha256": "5d37fa8678a81ffcadd66b96944ab956dbc2ee797e02f04bc344f268596ecb9e",
+      "file_total_log_records": 70322,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\""
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14421,
+          "checkout_records": 165,
+          "success": 55,
+          "success_at_start": 55,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 15248,
+          "checkout_records": 193,
+          "success": 64,
+          "success_at_start": 64,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 8807,
+          "checkout_records": 99,
+          "success": 33,
+          "success_at_start": 33,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 14261,
+          "checkout_records": 144,
+          "success": 48,
+          "success_at_start": 48,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re3ob_adservice_f5_3",
+      "dataset": "RE3-OB",
+      "inject_time": 1732367086,
+      "sha256": "b60de462a7c2589b837eb66459fd3817a7e3f560c27680cd46316bda95ac8cc9",
+      "file_total_log_records": 70064,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\""
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14981,
+          "checkout_records": 168,
+          "success": 56,
+          "success_at_start": 56,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14364,
+          "checkout_records": 147,
+          "success": 49,
+          "success_at_start": 49,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 8809,
+          "checkout_records": 90,
+          "success": 30,
+          "success_at_start": 30,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 14788,
+          "checkout_records": 145,
+          "success": 48,
+          "success_at_start": 48,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re3ob_cartservice_f1_1",
+      "dataset": "RE3-OB",
+      "inject_time": 1731908592,
+      "sha256": "daba5217f71f5a595e28cf9d5a3bda414d6e0cfaf19aa754a24aad9c14677a63",
+      "file_total_log_records": 65025,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\""
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14863,
+          "checkout_records": 168,
+          "success": 56,
+          "success_at_start": 56,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14246,
+          "checkout_records": 163,
+          "success": 54,
+          "success_at_start": 54,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 7416,
+          "checkout_records": 84,
+          "success": 28,
+          "success_at_start": 28,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 12586,
+          "checkout_records": 147,
+          "success": 49,
+          "success_at_start": 49,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re3ob_cartservice_f1_2",
+      "dataset": "RE3-OB",
+      "inject_time": 1732279831,
+      "sha256": "384561f887a03da27be56c5eee251026a9883af48153fec3b08ce8edc2bdcd98",
+      "file_total_log_records": 66661,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\""
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14768,
+          "checkout_records": 138,
+          "success": 46,
+          "success_at_start": 46,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14922,
+          "checkout_records": 192,
+          "success": 64,
+          "success_at_start": 64,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 7960,
+          "checkout_records": 99,
+          "success": 33,
+          "success_at_start": 33,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 12932,
+          "checkout_records": 141,
+          "success": 47,
+          "success_at_start": 47,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re3ob_cartservice_f1_3",
+      "dataset": "RE3-OB",
+      "inject_time": 1732368630,
+      "sha256": "479c1107144f6b1c0eeebf11a1701c2ed68fbf83f652cc6bb34569dd0c388042",
+      "file_total_log_records": 66441,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\""
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 15219,
+          "checkout_records": 189,
+          "success": 63,
+          "success_at_start": 63,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14802,
+          "checkout_records": 192,
+          "success": 64,
+          "success_at_start": 64,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 7710,
+          "checkout_records": 103,
+          "success": 34,
+          "success_at_start": 34,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 12561,
+          "checkout_records": 142,
+          "success": 47,
+          "success_at_start": 47,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re3ob_currencyservice_f1_1",
+      "dataset": "RE3-OB",
+      "inject_time": 1731910135,
+      "sha256": "ee8ab1e09786ce9e6f917f1e847f395918f101a10af505b3da05d2f3f37b2662",
+      "file_total_log_records": 61828,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\""
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14718,
+          "checkout_records": 183,
+          "success": 61,
+          "success_at_start": 61,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14543,
+          "checkout_records": 142,
+          "success": 47,
+          "success_at_start": 47,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 6825,
+          "checkout_records": 46,
+          "success": 4,
+          "success_at_start": 4,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 11260,
+          "checkout_records": 68,
+          "success": 4,
+          "success_at_start": 4,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re3ob_currencyservice_f1_2",
+      "dataset": "RE3-OB",
+      "inject_time": 1732281375,
+      "sha256": "223378cc4957947b5497f55df2ca884d8a008dfc084075a191aa279c27ffc286",
+      "file_total_log_records": 63699,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\""
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 15313,
+          "checkout_records": 183,
+          "success": 60,
+          "success_at_start": 60,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14812,
+          "checkout_records": 198,
+          "success": 66,
+          "success_at_start": 66,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 7049,
+          "checkout_records": 38,
+          "success": 2,
+          "success_at_start": 2,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 11798,
+          "checkout_records": 62,
+          "success": 2,
+          "success_at_start": 2,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re3ob_currencyservice_f1_3",
+      "dataset": "RE3-OB",
+      "inject_time": 1732370174,
+      "sha256": "d68c95addb748b1fc4d2fd0ee00867350bce88819b0f97a5228593f22a887d18",
+      "file_total_log_records": 62448,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\""
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14538,
+          "checkout_records": 153,
+          "success": 51,
+          "success_at_start": 51,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14995,
+          "checkout_records": 169,
+          "success": 56,
+          "success_at_start": 56,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 7081,
+          "checkout_records": 33,
+          "success": 0,
+          "success_at_start": 0,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post300": {
+          "all_service_records": 11574,
+          "checkout_records": 56,
+          "success": 0,
+          "success_at_start": 0,
+          "failure": 0,
+          "failure_at_start": 0
+        }
+      }
+    },
+    {
+      "case": "re3ob_emailservice_f1_1",
+      "dataset": "RE3-OB",
+      "inject_time": 1731911680,
+      "sha256": "463675c417315ef5538c4b728698e6964bf0fe618daa94f06693f4f54989d511",
+      "file_total_log_records": 70076,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\"",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Unavailable desc = no healthy upstream"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14383,
+          "checkout_records": 180,
+          "success": 60,
+          "success_at_start": 60,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14555,
+          "checkout_records": 156,
+          "success": 52,
+          "success_at_start": 52,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 8582,
+          "checkout_records": 90,
+          "success": 1,
+          "success_at_start": 1,
+          "failure": 29,
+          "failure_at_start": 29
+        },
+        "post300": {
+          "all_service_records": 14738,
+          "checkout_records": 150,
+          "success": 1,
+          "success_at_start": 1,
+          "failure": 49,
+          "failure_at_start": 49
+        }
+      }
+    },
+    {
+      "case": "re3ob_emailservice_f1_2",
+      "dataset": "RE3-OB",
+      "inject_time": 1732282919,
+      "sha256": "ad74d6bcfe9f768af0b4a5746a2db0cd598f48808f84f93a6eab5163b28243cb",
+      "file_total_log_records": 70250,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\"",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Unavailable desc = upstream connect error or disconnect/reset before headers. retried and the latest reset reason: remote connection failure, transport failure reason: delayed connect error: Connection refused"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14494,
+          "checkout_records": 189,
+          "success": 63,
+          "success_at_start": 63,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14591,
+          "checkout_records": 174,
+          "success": 58,
+          "success_at_start": 58,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 8868,
+          "checkout_records": 93,
+          "success": 4,
+          "success_at_start": 4,
+          "failure": 27,
+          "failure_at_start": 27
+        },
+        "post300": {
+          "all_service_records": 14585,
+          "checkout_records": 159,
+          "success": 4,
+          "success_at_start": 4,
+          "failure": 49,
+          "failure_at_start": 49
+        }
+      }
+    },
+    {
+      "case": "re3ob_emailservice_f1_3",
+      "dataset": "RE3-OB",
+      "inject_time": 1732371718,
+      "sha256": "8a412e7a885ea2b95b5dc12a2baf5d891ab188001e4afcdd66e3d4a9576804ec",
+      "file_total_log_records": 69114,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\"",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Unavailable desc = no healthy upstream"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14449,
+          "checkout_records": 153,
+          "success": 51,
+          "success_at_start": 51,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14567,
+          "checkout_records": 144,
+          "success": 48,
+          "success_at_start": 48,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 8391,
+          "checkout_records": 96,
+          "success": 3,
+          "success_at_start": 3,
+          "failure": 29,
+          "failure_at_start": 29
+        },
+        "post300": {
+          "all_service_records": 14331,
+          "checkout_records": 171,
+          "success": 3,
+          "success_at_start": 3,
+          "failure": 54,
+          "failure_at_start": 54
+        }
+      }
+    },
+    {
+      "case": "re3ob_emailservice_f2_1",
+      "dataset": "RE3-OB",
+      "inject_time": 1731913224,
+      "sha256": "d757fe9f0b7c6a6cde4914ccd9eb7fb820ed0c52a134b41d3e2f0f2821893541",
+      "file_total_log_records": 71072,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\"",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Unavailable desc = upstream connect error or disconnect/reset before headers. retried and the latest reset reason: remote connection failure, transport failure reason: delayed connect error: Connection refused"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 15195,
+          "checkout_records": 183,
+          "success": 61,
+          "success_at_start": 61,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14392,
+          "checkout_records": 172,
+          "success": 57,
+          "success_at_start": 57,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 9043,
+          "checkout_records": 117,
+          "success": 1,
+          "success_at_start": 1,
+          "failure": 38,
+          "failure_at_start": 38
+        },
+        "post300": {
+          "all_service_records": 14952,
+          "checkout_records": 201,
+          "success": 1,
+          "success_at_start": 1,
+          "failure": 66,
+          "failure_at_start": 66
+        }
+      }
+    },
+    {
+      "case": "re3ob_emailservice_f2_2",
+      "dataset": "RE3-OB",
+      "inject_time": 1732284463,
+      "sha256": "d2777b31c5ee936cb8928cc6ceb05b2640842290d9b09ccf1aa8d6bad55a785e",
+      "file_total_log_records": 70587,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\"",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Unavailable desc = no healthy upstream"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 15075,
+          "checkout_records": 159,
+          "success": 53,
+          "success_at_start": 53,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14746,
+          "checkout_records": 156,
+          "success": 52,
+          "success_at_start": 52,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 8901,
+          "checkout_records": 100,
+          "success": 4,
+          "success_at_start": 4,
+          "failure": 29,
+          "failure_at_start": 29
+        },
+        "post300": {
+          "all_service_records": 14507,
+          "checkout_records": 145,
+          "success": 4,
+          "success_at_start": 4,
+          "failure": 44,
+          "failure_at_start": 44
+        }
+      }
+    },
+    {
+      "case": "re3ob_emailservice_f2_3",
+      "dataset": "RE3-OB",
+      "inject_time": 1732373262,
+      "sha256": "b0a9891711b76e675f677ff358240f17065233bc79d3ae7f18d6bc457d7d7de3",
+      "file_total_log_records": 70293,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\"",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Unavailable desc = no healthy upstream"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14944,
+          "checkout_records": 201,
+          "success": 67,
+          "success_at_start": 67,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14869,
+          "checkout_records": 204,
+          "success": 68,
+          "success_at_start": 68,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 8734,
+          "checkout_records": 102,
+          "success": 4,
+          "success_at_start": 4,
+          "failure": 30,
+          "failure_at_start": 30
+        },
+        "post300": {
+          "all_service_records": 14545,
+          "checkout_records": 183,
+          "success": 4,
+          "success_at_start": 4,
+          "failure": 57,
+          "failure_at_start": 57
+        }
+      }
+    },
+    {
+      "case": "re3ob_emailservice_f3_1",
+      "dataset": "RE3-OB",
+      "inject_time": 1731914768,
+      "sha256": "a39136d0d3c7e4f48a09ab024269a9e6861909c65e1af600f1931a561f2f6174",
+      "file_total_log_records": 69563,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\"",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Unimplemented desc = Method not found!"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14219,
+          "checkout_records": 196,
+          "success": 65,
+          "success_at_start": 65,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14282,
+          "checkout_records": 199,
+          "success": 66,
+          "success_at_start": 66,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 8681,
+          "checkout_records": 93,
+          "success": 2,
+          "success_at_start": 2,
+          "failure": 29,
+          "failure_at_start": 29
+        },
+        "post300": {
+          "all_service_records": 14612,
+          "checkout_records": 147,
+          "success": 2,
+          "success_at_start": 2,
+          "failure": 47,
+          "failure_at_start": 47
+        }
+      }
+    },
+    {
+      "case": "re3ob_emailservice_f3_2",
+      "dataset": "RE3-OB",
+      "inject_time": 1732286006,
+      "sha256": "35d738b2edd30660697224a3ede21bc085958ee789f06b3834ca3a7483d21222",
+      "file_total_log_records": 71238,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\"",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Unimplemented desc = Method not found!"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 15267,
+          "checkout_records": 204,
+          "success": 68,
+          "success_at_start": 68,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14458,
+          "checkout_records": 145,
+          "success": 48,
+          "success_at_start": 48,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 8804,
+          "checkout_records": 111,
+          "success": 2,
+          "success_at_start": 2,
+          "failure": 35,
+          "failure_at_start": 35
+        },
+        "post300": {
+          "all_service_records": 14942,
+          "checkout_records": 183,
+          "success": 2,
+          "success_at_start": 2,
+          "failure": 59,
+          "failure_at_start": 59
+        }
+      }
+    },
+    {
+      "case": "re3ob_emailservice_f3_3",
+      "dataset": "RE3-OB",
+      "inject_time": 1732374805,
+      "sha256": "5cabfe90bc1df04ddd7583ce8c60363b6455fdcadf442d8a43ed1cf90551f745",
+      "file_total_log_records": 71791,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\"",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Unimplemented desc = Method not found!"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14693,
+          "checkout_records": 162,
+          "success": 54,
+          "success_at_start": 54,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 15360,
+          "checkout_records": 211,
+          "success": 70,
+          "success_at_start": 70,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 9130,
+          "checkout_records": 84,
+          "success": 1,
+          "success_at_start": 1,
+          "failure": 27,
+          "failure_at_start": 27
+        },
+        "post300": {
+          "all_service_records": 14768,
+          "checkout_records": 136,
+          "success": 1,
+          "success_at_start": 1,
+          "failure": 44,
+          "failure_at_start": 44
+        }
+      }
+    },
+    {
+      "case": "re3ob_emailservice_f4_1",
+      "dataset": "RE3-OB",
+      "inject_time": 1731916312,
+      "sha256": "e7eb6d63fdc6e183348c2fd5db326b88a2db71f677597a01df43072b643bbfde",
+      "file_total_log_records": 70355,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\"",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Internal desc = Failed to serialize response!"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14393,
+          "checkout_records": 168,
+          "success": 56,
+          "success_at_start": 56,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14408,
+          "checkout_records": 135,
+          "success": 45,
+          "success_at_start": 45,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 8938,
+          "checkout_records": 108,
+          "success": 1,
+          "success_at_start": 1,
+          "failure": 35,
+          "failure_at_start": 35
+        },
+        "post300": {
+          "all_service_records": 14750,
+          "checkout_records": 183,
+          "success": 1,
+          "success_at_start": 1,
+          "failure": 60,
+          "failure_at_start": 60
+        }
+      }
+    },
+    {
+      "case": "re3ob_emailservice_f4_2",
+      "dataset": "RE3-OB",
+      "inject_time": 1732287550,
+      "sha256": "b6466e649fd9af0d016e75fdd6cc4e350205081f738ef66ba2eaf084b4970577",
+      "file_total_log_records": 71712,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\"",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Internal desc = Failed to serialize response!"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 15051,
+          "checkout_records": 147,
+          "success": 49,
+          "success_at_start": 49,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 15093,
+          "checkout_records": 177,
+          "success": 59,
+          "success_at_start": 59,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 9255,
+          "checkout_records": 117,
+          "success": 1,
+          "success_at_start": 1,
+          "failure": 38,
+          "failure_at_start": 38
+        },
+        "post300": {
+          "all_service_records": 15268,
+          "checkout_records": 186,
+          "success": 1,
+          "success_at_start": 1,
+          "failure": 61,
+          "failure_at_start": 61
+        }
+      }
+    },
+    {
+      "case": "re3ob_emailservice_f4_3",
+      "dataset": "RE3-OB",
+      "inject_time": 1732376349,
+      "sha256": "146918fe7a35cb699758d51d73418f4422589fa75484a461c4e8848a3cabe322",
+      "file_total_log_records": 69733,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\"",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Internal desc = Failed to serialize response!"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14621,
+          "checkout_records": 166,
+          "success": 55,
+          "success_at_start": 55,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14589,
+          "checkout_records": 187,
+          "success": 62,
+          "success_at_start": 62,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 8443,
+          "checkout_records": 90,
+          "success": 2,
+          "success_at_start": 2,
+          "failure": 28,
+          "failure_at_start": 28
+        },
+        "post300": {
+          "all_service_records": 14673,
+          "checkout_records": 168,
+          "success": 2,
+          "success_at_start": 2,
+          "failure": 54,
+          "failure_at_start": 54
+        }
+      }
+    },
+    {
+      "case": "re3ob_emailservice_f5_1",
+      "dataset": "RE3-OB",
+      "inject_time": 1731917856,
+      "sha256": "b0e75b2d814dd783d3901b8d208ab32fc694a625d41fa4c4c4bebd8f8658d341",
+      "file_total_log_records": 70136,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\"",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Unavailable desc = no healthy upstream"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 14563,
+          "checkout_records": 174,
+          "success": 58,
+          "success_at_start": 58,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14226,
+          "checkout_records": 171,
+          "success": 57,
+          "success_at_start": 57,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 8854,
+          "checkout_records": 108,
+          "success": 2,
+          "success_at_start": 2,
+          "failure": 34,
+          "failure_at_start": 34
+        },
+        "post300": {
+          "all_service_records": 15086,
+          "checkout_records": 199,
+          "success": 2,
+          "success_at_start": 2,
+          "failure": 64,
+          "failure_at_start": 64
+        }
+      }
+    },
+    {
+      "case": "re3ob_emailservice_f5_2",
+      "dataset": "RE3-OB",
+      "inject_time": 1732289094,
+      "sha256": "a12622e57ec7f1d40ddaf2e2023f5196c5d41d3399c46b4c93e986e8d65a5998",
+      "file_total_log_records": 70724,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\"",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Unavailable desc = upstream connect error or disconnect/reset before headers. retried and the latest reset reason: remote connection failure, transport failure reason: delayed connect error: Connection refused"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 15076,
+          "checkout_records": 190,
+          "success": 63,
+          "success_at_start": 63,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14743,
+          "checkout_records": 225,
+          "success": 75,
+          "success_at_start": 75,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 8751,
+          "checkout_records": 84,
+          "success": 0,
+          "success_at_start": 0,
+          "failure": 28,
+          "failure_at_start": 28
+        },
+        "post300": {
+          "all_service_records": 14987,
+          "checkout_records": 174,
+          "success": 0,
+          "success_at_start": 0,
+          "failure": 58,
+          "failure_at_start": 58
+        }
+      }
+    },
+    {
+      "case": "re3ob_emailservice_f5_3",
+      "dataset": "RE3-OB",
+      "inject_time": 1732377893,
+      "sha256": "2b60b259b7a1263c93d1e2590f6032720cc28540cd8b239ae1d31f251fdc0c1e",
+      "file_total_log_records": 70503,
+      "schema": "timestamp: int64\ncontainer_name: large_string\nmessage: large_string\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 448",
+      "sample_messages": {
+        "success": "order confirmation email sent to \"<email>\"",
+        "failure": "failed to send order confirmation to \"<email>\": rpc error: code = Unavailable desc = no healthy upstream"
+      },
+      "windows": {
+        "donor": {
+          "all_service_records": 15003,
+          "checkout_records": 193,
+          "success": 64,
+          "success_at_start": 64,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "healthy": {
+          "all_service_records": 14767,
+          "checkout_records": 156,
+          "success": 52,
+          "success_at_start": 52,
+          "failure": 0,
+          "failure_at_start": 0
+        },
+        "post180": {
+          "all_service_records": 9254,
+          "checkout_records": 132,
+          "success": 0,
+          "success_at_start": 0,
+          "failure": 44,
+          "failure_at_start": 44
+        },
+        "post300": {
+          "all_service_records": 15141,
+          "checkout_records": 202,
+          "success": 0,
+          "success_at_start": 0,
+          "failure": 67,
+          "failure_at_start": 67
+        }
+      }
+    }
+  ]
+}
