@@ -1,0 +1,60 @@
+all 1297 median pool 1076
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+name 321 598 0.3218 54 229 8.106e-27
+bm25 388 773 0.3976 0 0 1
+directory 388 755 0.3963 32 50 0.05981
+mentions 388 776 0.3982 45 42 0.8304
+imports 388 776 0.3979 45 42 0.8304
+importers 388 763 0.3968 20 30 0.2026
+both 388 774 0.3975 48 47 1
+rotated 388 751 0.3958 12 34 0.001641
+explicit 491 median pool 1076
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+name 316 491 0.7805 22 0 4.768e-07
+bm25 311 469 0.7577 0 0 1
+directory 311 464 0.757 4 9 0.2668
+mentions 311 469 0.7578 6 6 1
+imports 311 468 0.7577 6 7 1
+importers 311 461 0.7561 2 10 0.03857
+both 311 466 0.757 7 10 0.6291
+rotated 311 464 0.7563 1 6 0.125
+implicit 806 median pool 1078.0
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+name 5 107 0.0423 32 229 7.055e-38
+bm25 77 304 0.1782 0 0 1
+directory 77 291 0.1766 28 41 0.148
+mentions 77 307 0.1791 39 36 0.8176
+imports 77 308 0.1787 39 35 0.7275
+importers 77 302 0.1779 18 20 0.8714
+both 77 308 0.1785 41 37 0.7343
+rotated 77 287 0.1763 11 28 0.009475
+cassandra 272 median pool 541.0
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+name 28 65 0.1521 6 70 6.312e-15
+bm25 49 129 0.2673 0 0 1
+directory 49 125 0.2654 8 12 0.5034
+mentions 49 131 0.2687 11 9 0.8238
+imports 49 133 0.268 9 5 0.424
+importers 49 128 0.2672 5 6 1
+both 49 132 0.2686 10 7 0.6291
+rotated 49 125 0.265 4 8 0.3877
+hbase 785 median pool 1235
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+name 237 424 0.3868 35 116 2.444e-11
+bm25 275 505 0.451 0 0 1
+directory 275 496 0.4495 20 29 0.2529
+mentions 275 508 0.4513 26 23 0.7754
+imports 275 502 0.451 27 30 0.7914
+importers 275 501 0.4505 12 16 0.5716
+both 275 508 0.4509 30 27 0.7914
+rotated 275 493 0.4491 8 20 0.0357
+kafka 240 median pool 1615.0
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+name 56 109 0.3013 13 43 7.333e-05
+bm25 64 139 0.3704 0 0 1
+directory 64 134 0.3709 4 9 0.2668
+mentions 64 137 0.3712 8 10 0.8145
+imports 64 141 0.3714 9 7 0.8036
+importers 64 134 0.3683 3 8 0.2266
+both 64 134 0.369 8 13 0.3833
+rotated 64 133 0.3699 0 6 0.03125

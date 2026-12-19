@@ -1,0 +1,4 @@
+KAFKA {'reports': 5216, 'linked': 4195, 'strict': 2193, 'logs': 240}
+HBASE {'reports': 9328, 'linked': 7380, 'strict': 4573, 'logs': 785}
+CASSANDRA {'reports': 7305, 'linked': 1998, 'strict': 1375, 'logs': 272}
+Total {'reports': 21849, 'linked': 13573, 'strict': 8141, 'logs': 1297}

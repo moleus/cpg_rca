@@ -1,0 +1,32 @@
+all 1297 missed 347 reachable 117
+next 43 0 0 1.0
+directory 38 26 31 0.59664
+mentions 20 14 37 0.00177
+imports 34 24 33 0.28924
+importers 26 14 31 0.01609
+both 35 25 33 0.35814
+rotated 4 4 43 0.0
+cassandra 272 missed 96 reachable 31
+next 14 0 0 1.0
+directory 9 5 10 0.30176
+mentions 5 2 11 0.02246
+imports 7 4 11 0.11847
+importers 9 4 9 0.26685
+both 9 6 11 0.33231
+rotated 2 2 14 0.00418
+hbase 785 missed 182 reachable 62
+next 24 0 0 1.0
+directory 24 18 18 1.0
+mentions 8 5 21 0.00249
+imports 23 16 17 1.0
+importers 15 10 19 0.13605
+both 22 15 17 0.86005
+rotated 1 1 24 0.0
+kafka 240 missed 69 reachable 24
+next 5 0 0 1.0
+directory 5 3 3 1.0
+mentions 7 7 5 0.77441
+imports 4 4 5 1.0
+importers 2 0 3 0.25
+both 4 4 5 1.0
+rotated 1 1 5 0.21875

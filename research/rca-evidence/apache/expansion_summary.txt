@@ -1,0 +1,40 @@
+all 1659 missed 577 reachable 156
+next 37 0 0 1.0
+directory 29 22 30 0.33175
+mentions 14 11 34 0.00082
+imports 31 27 33 0.51896
+importers 35 19 21 0.87463
+both 32 26 31 0.59664
+rotated 4 2 35 0.0
+flink 301 missed 130 reachable 15
+next 8 0 0 1.0
+directory 5 4 7 0.54883
+mentions 1 1 8 0.03906
+imports 4 3 7 0.34375
+importers 5 1 4 0.375
+both 3 2 7 0.17969
+rotated 1 0 7 0.01562
+hadoop 888 missed 246 reachable 79
+next 18 0 0 1.0
+directory 14 10 14 0.54126
+mentions 4 4 18 0.00434
+imports 18 18 18 1.0
+importers 20 11 9 0.8238
+both 19 17 16 1.0
+rotated 1 1 18 8e-05
+hive 408 missed 189 reachable 56
+next 8 0 0 1.0
+directory 9 8 7 1.0
+mentions 8 6 6 1.0
+imports 7 6 7 1.0
+importers 8 6 6 1.0
+both 8 7 7 1.0
+rotated 1 1 8 0.03906
+zookeeper 62 missed 12 reachable 6
+next 3 0 0 1.0
+directory 1 0 2 0.5
+mentions 1 0 2 0.5
+imports 2 0 1 1.0
+importers 2 1 2 1.0
+both 2 0 1 1.0
+rotated 1 0 2 0.5

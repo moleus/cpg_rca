@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apache · Локализация исправлений</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.48 system-ui;color:#17283c;background:#f6f7f9;margin:0}main{max-width:1180px;padding:26px;margin:auto}h1{font-size:clamp(23px,4vw,36px);letter-spacing:-.04em;margin:8px 0}.eyebrow{font-size:12px;letter-spacing:.15em;font-weight:700;color:#116754}p{max-width:85ch;color:#49596b}section{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}article{background:white;border:1px solid #dce1e4;padding:14px;min-width:160px;flex:1;border-radius:10px}strong{font-variant-numeric:tabular-nums;display:block;font-size:26px}input,select,button{padding:10px;background:white;border:1px solid #c0cbd5;border-radius:6px;color:inherit;font:inherit;max-width:100%}input{flex:1;min-width:210px}button{cursor:pointer}button:disabled{opacity:.5}table{width:100%;border-collapse:collapse;white-space:nowrap;background:white;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:10px;border-bottom:1px solid #e6eaed}th{background:#e8eef2}td:first-child,th:first-child{text-align:left}.hit{color:#00634c;background:#e6f4ed;font-weight:650}a{color:#16589a}summary{cursor:pointer}details a{display:block;white-space:normal;overflow-wrap:anywhere;max-width:400px}small{color:#546477}nav{display:flex;align-items:center;gap:14px;margin:15px 0}
+</style>
+<main><div class="eyebrow">APACHE · JAVA · 19.12.2026</div><h1>Где нашли исправление по логам</h1>
+<p>Одна строка — один баг Jira. Сравниваем позицию первого изменённого файла. Зелёный фон означает попадание в десятку, прочерк — пропуск в первых 30. Нажмите на число файлов, чтобы открыть исходники до исправления.</p>
+<section><input id="term" placeholder="HIVE-27441 или имя файла" aria-label="Поиск"><select id="group" aria-label="Выборка"><option value="">Обе выборки</option><option value="initial">Первая выборка</option><option value="replication">Новые проекты</option></select><select id="repo" aria-label="Репозиторий"><option value="">Все репозитории</option></select><select id="kind" aria-label="Сравнить с частотой"><option value="">Все исходы</option><option value="win">Связи вернули в Top-10</option><option value="loss">Связи вытеснили из Top-10</option></select></section>
+<section id="cards"></section>
+<p>Показатели карточек — Top-10 по выбранным задачам. «Импорты» добавляет к BM25 связи Java. В двух правых столбцах учитываются точное упоминание имени и история исправлений. «Частота» считает изменения файла, «Вместе» — изменения с файлами из пятёрки BM25. Фильтр выигрышей сравнивает два правых столбца.</p>
+<div style="overflow:auto"><table><thead><tr><th>Отчёт</th><th>Дата</th><th>Логов</th><th>Кандидатов</th><th>BM25</th><th>Импорты</th><th>Частота</th><th>Вместе</th><th>Изменения</th></tr></thead><tbody id="body"></tbody></table></div>
+<nav><button id="prev">Назад</button><span id="page"></span><button id="next">Дальше</button></nav>
+<small>Открытые отчёты Apache Jira включают и тестовые сбои. Не все строки со временем и уровнем являются независимыми событиями. Поиск оценивает совпадение с файлом правки. Содержимое сообщений не публикуется.</small>
+</main><script>
+const data=/*ROWS*/;
+const el=id=>document.getElementById(id);
+const fields=['bm25','both','named_freq','named_pairs'], labels=['BM25','Импорты','Частота','Вместе'];
+const hit=v=>+v>0&&+v<=10;
+for(const r of [...new Set(data.map(d=>d.repository))].sort())el('repo').add(new Option(r,r));
+let start=0;
+function node(parent,tag,text){const n=document.createElement(tag);parent.append(n);if(text!==undefined)n.textContent=text;return n}
+function link(p,t,url){let a=node(p,'a',t);a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
+function render(){
+const q=el('term').value.trim().toLowerCase(), g=el('group').value,r=el('repo').value,k=el('kind').value;
+const rows=data.filter(x=>(!g||x.cohort===g)&&(!r||x.repository===r)&&(!q||(x.issue+' '+x.paths).toLowerCase().includes(q))&&(!k||hit(x.named_pairs)-hit(x.named_freq)===(k==='win'?1:-1)));
+el('cards').replaceChildren();el('body').replaceChildren();
+fields.forEach((f,i)=>{let b=node(el('cards'),'article',labels[i]);const n=rows.filter(x=>hit(x[f])).length;node(b,'strong',n+' / '+rows.length);node(b,'small',rows.length?(100*n/rows.length).toFixed(1)+'%':'Нет данных')});
+for(const x of rows.slice(start,start+25)){
+ const tr=node(el('body'),'tr'),td=t=>node(tr,'td',t),base='https://github.com/apache/'+x.repository;
+ link(td(),x.issue,'https://issues.apache.org/jira/browse/'+x.issue);td(x.created);td(x.log_lines);td(x.candidates);
+ for(const f of fields)td(+x[f]?x[f]:'—').className=hit(x[f])?'hit':'';
+ const d=node(td(),'details');node(d,'summary',x.java_files+' файл(ов)');link(d,'Коммит',base+'/commit/'+x.fix_url.split('/').pop());for(const p of JSON.parse(x.paths))link(d,p,base+'/blob/'+x.parent+'/'+p.split('/').map(encodeURIComponent).join('/'));
+}
+el('page').textContent=rows.length?(start+1)+'–'+Math.min(start+25,rows.length)+' из '+rows.length:'Нет совпадений';
+el('prev').disabled=start===0;el('next').disabled=start+25>=rows.length;
+}
+for(const id of ['term','group','repo','kind'])el(id).oninput=()=>{start=0;render()};
+el('prev').onclick=()=>{start-=25;render()};el('next').onclick=()=>{start+=25;render()};render();
+</script></html>

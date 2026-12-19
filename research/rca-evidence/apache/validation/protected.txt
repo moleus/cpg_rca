@@ -1,0 +1,52 @@
+all 1297 median pool 1076
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 388 773 0.3976 0 0 1
+freq 388 789 0.3989 41 25 0.06402
+pairs 388 788 0.3988 34 19 0.05344
+named_same 409 782 0.4121 15 6 0.07835
+named_freq 409 797 0.4135 52 28 0.009683
+named_pairs 409 797 0.4132 46 22 0.004903
+explicit 491 median pool 1076
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 311 469 0.7577 0 0 1
+freq 311 470 0.7574 4 3 1
+pairs 311 469 0.7577 3 3 1
+named_same 366 483 0.8482 15 1 0.0005188
+named_freq 366 483 0.8477 15 1 0.0005188
+named_pairs 366 483 0.8478 15 1 0.0005188
+implicit 806 median pool 1078.0
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 77 304 0.1782 0 0 1
+freq 77 319 0.1805 37 22 0.06744
+pairs 77 319 0.1801 31 16 0.03999
+named_same 43 299 0.1464 0 5 0.0625
+named_freq 43 314 0.1489 37 27 0.2604
+named_pairs 43 314 0.1484 31 21 0.2116
+cassandra 272 median pool 541.0
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 49 129 0.2673 0 0 1
+freq 49 131 0.2689 8 6 0.7905
+pairs 49 130 0.2686 7 6 1
+named_same 46 128 0.2636 0 1 1
+named_freq 46 131 0.2658 8 6 0.7905
+named_pairs 46 130 0.2653 7 6 1
+hbase 785 median pool 1235
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 275 505 0.451 0 0 1
+freq 275 519 0.4523 25 11 0.02882
+pairs 275 518 0.452 22 9 0.02945
+named_same 292 515 0.4705 12 2 0.01294
+named_freq 292 527 0.4719 34 12 0.001641
+named_pairs 292 525 0.4715 31 11 0.002887
+kafka 240 median pool 1615.0
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 64 139 0.3704 0 0 1
+freq 64 139 0.3718 8 8 1
+pairs 64 140 0.372 5 4 1
+named_same 71 139 0.3894 3 3 1
+named_freq 71 139 0.3896 10 10 1
+named_pairs 71 142 0.39 8 5 0.5811
+pairs freq 15 16 1.0
+named_pairs named_same 33 18 0.04887389231827033
+named_pairs named_freq 15 15 1.0
+199 shuffled pairs Top10 min/mean/max 748 762.5025125628141 777

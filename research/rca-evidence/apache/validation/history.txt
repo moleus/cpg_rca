@@ -1,0 +1,48 @@
+all 1297 median pool 1076
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 388 773 0.3976 0 0 1
+frequency 282 777 0.3388 46 42 0.7493
+together 335 785 0.3658 36 24 0.155
+combined 277 768 0.3313 54 59 0.7069
+permuted 273 772 0.335 43 44 1
+static_frequency 281 785 0.3378 60 48 0.2898
+explicit 491 median pool 1076
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 311 469 0.7577 0 0 1
+frequency 221 459 0.6173 4 14 0.03088
+together 265 467 0.6783 3 5 0.7266
+combined 215 448 0.5987 4 25 0.0001037
+permuted 214 458 0.6112 3 14 0.01273
+static_frequency 220 460 0.6129 5 14 0.06357
+implicit 806 median pool 1078.0
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 77 304 0.1782 0 0 1
+frequency 61 318 0.1692 42 28 0.1196
+together 70 318 0.1754 33 19 0.07039
+combined 62 320 0.1684 50 34 0.1011
+permuted 59 314 0.1668 40 30 0.282
+static_frequency 61 325 0.1702 55 34 0.03342
+cassandra 272 median pool 541.0
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 49 129 0.2673 0 0 1
+frequency 41 128 0.2563 8 9 1
+together 43 131 0.2592 8 6 0.7905
+combined 43 129 0.2595 12 12 1
+permuted 40 129 0.2515 8 8 1
+static_frequency 40 139 0.2603 17 7 0.06391
+hbase 785 median pool 1235
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 275 505 0.451 0 0 1
+frequency 187 509 0.3693 28 24 0.6778
+together 239 514 0.4124 23 14 0.1877
+combined 186 500 0.3614 32 37 0.6305
+permuted 185 507 0.368 25 23 0.8854
+static_frequency 186 512 0.3665 37 30 0.4638
+kafka 240 median pool 1615.0
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 64 139 0.3704 0 0 1
+frequency 54 140 0.3327 10 9 1
+together 53 140 0.334 5 4 1
+combined 48 139 0.314 10 10 1
+permuted 48 136 0.3218 10 13 0.6776
+static_frequency 55 134 0.3314 6 11 0.3323

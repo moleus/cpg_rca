@@ -1,0 +1,4 @@
+kafka 2193 5487
+hbase 4573 11724
+cassandra 1375 3257
+Verified 8141 unique issue-fix pairs, 1297 with log-like lines
