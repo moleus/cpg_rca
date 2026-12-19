@@ -4,6 +4,20 @@ For a frozen prior and a fixed set of roots, take the union of prior Top-10 hits
 
 The [ledger](results/project-limits.csv) distinguishes reached targets already in the frozen pool (cap_pool) from any unambiguous declaration (cap_all). Added methods may have no prior. The calculation deliberately ignores any losses caused by enlarged ties. The soft column measures the fixed distance bonus on the original pool. The median is an estimate across reports of the fraction of earlier candidates with a path. Missing cases stop the calculation. The extra rows cover only the [separate eighth replay](whole/EXTENDED.md).
 
+## All 341 historical reports
+
+The full source replay matches 1,255 targets. The fixed initializer has 100 hits. Reaching 80% would require 273. The following comparisons use the existing observation methods and a 24-edge budget. The soft control remains on the original pool.
+
+| Route | Reached reports | Prior hits with no eligible path | Optimistic pool | Optimistic all | Actual soft |
+|---|---:|---:|---:|---:|---:|
+| Logs only | 73 | 73 | 140 | 146 | 97 |
+| Values | 139 | 58 | 188 | 197 | 98 |
+| Receiver | 165 | 50 | 203 | 215 | 97 |
+| Every call and throw in the observed methods | 188 | 42 | 212 | 230 | 97 |
+| Calls in either direction | 319 | 9 | 297 | 328 | 96 |
+
+The previous selection reached a receiver target in 43 reports. Full trees recover many routes, yet even a perfect promotion rule restricted to the new receiver paths falls short. Broadening to undirected calls covers 4,735,013 method records. The estimated median within-report fraction of the historical pool reached is 86.3%. Such paths often fail to distinguish candidates. Among the [135 reports outside the other catalogue](peer-ledger.md), receiver promotion could cover at most 84 even with all declarations. The threshold is 108. These are development diagnostics. None is a universal ceiling for static RCA.
+
 ## Eighth development cases
 
 | Route | Cases reached | Prior hits with no eligible path | Optimistic pool | Optimistic all | Actual soft |
@@ -48,6 +62,6 @@ perl atlas/project_versions.pl "$W" > "$W/versions.csv" &&
 diff -u results/project-versions.csv "$W/versions.csv"
 perl atlas/check_relocation.pl "$W" > "$W/relocation.csv" &&
 diff -u results/ninth-relocation.csv "$W/relocation.csv"
-perl atlas/project_limits.pl results/project-gate.csv whole/results/new-extra-ranks.csv whole/results/new-ranks.csv > "$W/limits.csv" &&
+perl atlas/project_limits.pl results/project-gate.csv whole/results/new-extra-ranks.csv whole/results/new-ranks.csv whole/results/past-ranks.csv > "$W/limits.csv" &&
 diff -u results/project-limits.csv "$W/limits.csv"
 ```

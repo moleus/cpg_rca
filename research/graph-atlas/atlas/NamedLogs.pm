@@ -4,7 +4,66 @@ use warnings;
 use ApacheFields qw(production);
 use Encode qw(encode_utf8);
 use Exporter 'import';
-our @EXPORT_OK=qw(named_files count_names);
+our @EXPORT_OK=qw(named_files count_names recover categories source_sites);
+sub categories {
+    my %names;
+    for my $l (@_) {
+        next unless $l=~/\b(TRACE|DEBUG|INFO|WARN(?:ING)?|ERROR|FATAL)\b[\t :\]-]+(?:\[[^\]\r\n]{1,120}\]\s*){0,3}([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+)(?:\$[\w\$]+)?(?=[\s:\[,(\]-]|$)/;
+        my ($lv,$cls)=($1,$2);
+        $names{$cls}{$lv eq 'WARNING'?'WARN':$lv}=1;
+    }
+    return \%names;
+}
+sub source_sites {
+    my ($text,$stem,$classes)=@_;
+    my $code=$text;
+    $code=~s{("""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|//[^\n]*|/\*[\s\S]*?\*/)}{my $token=$1; $token=~s/[^\n]/ /g; $token}ge;
+    my ($pkg)=$code=~/^\s*package\s+([\w\$.]+)\s*;/m;
+    return () unless defined $pkg;
+    my $name="$pkg.$stem";
+    return () unless exists $classes->{$name};
+    my %bindings;
+    while ($code=~/\b([\w\$]+)\s*=\s*(?:[\w\$.]+\.)?(?:getLogger|getLog)\s*\(\s*\Q$stem\E\s*\.class(?:\.getName\(\))?\s*\)/g) {
+        $bindings{$1}=1;
+    }
+    my @out;
+    my $i=0;
+    for my $line (split /\n/,$code) {
+        ++$i;
+        while ($line=~/\b([\w\$]+)\s*\.\s*(trace|debug|info|warn|error|fatal)\s*\(/g) {
+            my ($owner,$lv,$col)=($1,uc($2),$-[0]+1);
+            next unless $classes->{$name}{$lv};
+            next unless $bindings{$owner} || $owner=~/^(?:log|logger)$/i;
+            push @out,[$name,$lv,$i,$col,$bindings{$owner}?1:0];
+        }
+    }
+    return @out;
+}
+sub recover {
+    my ($root,$meta,$lines)=@_;
+    my ($repo,$wave,$parent)=@$meta;
+    my $dir="$root/$wave/$repo.git";
+    my $classes=categories(@$lines);
+    my %stems=map { (split /\./)[-1]=>1 } keys %$classes;
+    return [] unless %stems;
+    my (%counts,@out);
+    for my $path (split /\0/,git($dir,'ls-tree','-r','--name-only','-z',$parent)) {
+        next unless $path=~m{(?:^|/)([^/]+)\.java$} && $stems{$1};
+        my $stem=$1;
+        die "path" if $path=~/[\r\n\t]/;
+        my $src=git($dir,'cat-file','blob',"$parent:$path");
+        for my $r (source_sites($src,$stem,$classes)) {
+            my ($name,$lv,$n,$col,$binding)=@$r;
+            ++$counts{$name}{$lv};
+            push @out,[$path,$n,$col,$lv,$binding,$name];
+        }
+    }
+    for my $r (@out) {
+        my $name=pop @$r;
+        push @$r,$counts{$name}{$r->[3]};
+    }
+    return \@out;
+}
 sub count_names {
     my ($base,$qualified,$logs)=@_;
     my @out=(0,0,0);

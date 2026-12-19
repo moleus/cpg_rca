@@ -10,6 +10,29 @@ The [independent census](results/project-census.csv) covers 341 distinct direct 
 
 The [join](atlas/project_gate.awk) checks parent and tree IDs, the full manifest and the actual compiler input, scope sizes, sum of edge types, the partition of syntactic calls, the baseline and target counts. It rejects a substituted manifest and a changed baseline. An earlier capture with the same number of files is insufficient.
 
+## Complete historical replay
+
+All 341 rows now have three reconciled builds. The [313 earlier reports](whole/HISTORICAL.md) and [28 eighth reports](whole/EIGHTH.md) are disjoint. The numbers below are development replays with a common initializer. The [original first evaluations](results/through-eight-summary.csv) used different frozen models.
+
+| Stage | Methods | Reports with at least one match |
+|---|---:|---:|
+| Changed methods in pre-fix source | 1,255 | 341 |
+| Mapped in the original file selection | 289 | 120 |
+| Mapped with the production predicate | 1,255 | 341 |
+| Mapped with every tracked Java file | 1,255 | 341 |
+| At least one expression in that method | 1,249 | 341 |
+| Values path from a target to the observations | 214 | 139 |
+| Receiver path from a target to the observations | 361 | 165 |
+| Target in the historical ranking pool | 694 | 307 |
+| Target both in that pool and on a receiver path | 298 | 153 |
+| [Receiver witness touches an edited old line](project-hunks.md) | 70 | 44 |
+
+These are intersecting checks. The expression, path and pool tests each start from the mapped targets. The last row covers every target regardless of pool. Only 252 reports have every target in the old pool. Five of 538,688 old candidates lack a unique mapping. All 710 logger and 1,621 frame roots supplied to these builds mapped. The [upstream audit](project-roots.md) found additional observations before that selection.
+
+Across 765,547 parsed entries, 6,648,794 of 6,715,953 explicit method records have compiler bindings. There are 8,389,500 locals, 7,124,846 parameters, 1,613,852 instance fields and 1,103,960 static fields. At 52,209,173 accesses the visitor finds a source declaration. At 1,665,538 it does not. Of 39,983,063 syntactic calls and creations, 18,464,037 bind to project methods, 12,173,313 resolve elsewhere, 9,291,438 remain uncertain and 54,275 go unvisited. There are 6,808 syntax and 12,126,802 attribution diagnostics with incomplete classpaths. The file census alone cannot certify complete data flow.
+
+The initialized prior finds 100 cases in the first ten. The fixed receiver increment gives 97. Requiring a receiver path gives 61, gaining 12 and losing 51 against the prior. [Promotion limits](project-limits.md) explain why bigger graphs alone do not suffice. The original slice and ancestry budgets have been removed from the all-Java compiler input. The original pool survives here as a paired control.
+
 ## Matched comparison across seven projects
 
 The [28 complete builds](whole/EIGHTH.md) match all 38,444 Java entries from the independent census. All 59 logger and 99 frame seeds used by the control match source declarations. [Additional frame observations](project-roots.md) are measured separately. The change from 442 selected files to all tracked Java maps 228 of 228 target methods, up from 14 in nine reports. Only 227 have an expression in the graph. The original scoring pool contains 76 of the 228, covering 26 reports. Values reach eleven target methods in eight reports. Receivers reach 15 in nine reports, including 14 targets in the pool. Across all reports, five of eight prior hits have no path to a target in the pool. Even a perfect promotion limited to reached targets while preserving all eight hits could cover at most 14 of 28. This limit applies to this search and promotion policy.
@@ -47,7 +70,7 @@ Run from research/graph-atlas. W contains bare mirrors named REPO.git and dispos
 perl atlas/project_census.pl "$W" > "$W/census.csv" &&
 diff -u results/project-census.csv "$W/census.csv"
 LC_ALL=C awk -f atlas/project_gate.awk results/project-census.csv results/file-budget-past.csv results/file-budget-new.csv whole/results/sqoop-build.csv whole/results/sqoop-ranks.csv > "$W/sqoop-gate.csv"
-LC_ALL=C awk -f atlas/project_gate.awk results/project-census.csv results/file-budget-past.csv results/file-budget-new.csv whole/results/new-build.csv whole/results/new-ranks.csv > "$W/new-gate.csv" &&
+LC_ALL=C awk -f atlas/project_gate.awk results/project-census.csv results/file-budget-past.csv results/file-budget-new.csv whole/results/new-build.csv whole/results/new-ranks.csv whole/results/past-build.csv whole/results/past-ranks.csv > "$W/new-gate.csv" &&
 diff -u results/project-gate.csv "$W/new-gate.csv"
 prove atlas/project_rank.t
 perl atlas/project_rank.pl whole/results whole/results/sqoop SQOOP-1400 "$W/predictions.tsv" > "$W/ranks.csv" &&

@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+**Whole-project development replay across 41 projects.** [341 reconciled builds per scope and 1,255 mapped targets](project-scope.md#complete-historical-replay) · [Which routes actually touch changed lines](project-hunks.md#full-historical-comparison) · [Limits of promoting reachable methods](project-limits.md#all-341-historical-reports) · [313 earlier reports](whole/HISTORICAL.md)
+
 [Missed logger classes and an unreachable static write](project-names.md) · [Full-tree replay of additional edges](project-overlay.md#results-on-the-full-trees)
 
 [Pre-report co-change and method edit controls](project-history.md)

@@ -4,12 +4,12 @@ use FindBin;
 use lib $FindBin::Bin;
 use ApacheFields qw(digest log_lines);
 use LogEvidence qw(evidence);
-use NamedLogs qw(named_files);
+use NamedLogs qw(named_files recover);
 use Time::HiRes qw(sleep);
 use JSON::PP;
 
 my ($root,$pace,$mode) = @ARGV;
-die "unexpected mode" if defined $mode && $mode ne '--names';
+die "unexpected mode" if defined $mode && $mode ne '--names' && $mode ne '--sites';
 $ENV{GIT_NO_LAZY_FETCH}=1;
 die "expected cache location\n" unless defined $root;
 $pace //= 0;
@@ -48,12 +48,24 @@ for my $dir (sort keys %want) {
             die "hash $k" unless !exists $jira{$k} && digest($r) eq $fields{$k}[0];
             my @lines=log_lines($r->{description});
             die "logs $k" unless @lines==$fields{$k}[1];
+            if (($mode//'') eq '--sites') {
+                $jira{$k}=recover($root,$cases{$k},\@lines);
+                next;
+            }
             my @e=$mode ? named_files($root,$cases{$k},$fields{$k},\@lines) : evidence(@lines);
             $jira{$k}=\@e;
         }
         close $f or die $p;
         sleep($pace/1000);
     }
+}
+if (($mode//'') eq '--sites') {
+    print "issue\tpath\tline\tbyte_column\tlevel\tclass_binding\talternatives\n";
+    for my $k (@order) {
+        die "missing $k" unless exists $jira{$k};
+        print join("\t",$k,@$_),"\n" for @{$jira{$k}};
+    }
+    exit 0;
 }
 print $mode ? "issue,repo,dataset,modified,stem,qualified,prefix,missing_package\n" :
     "issue,repo,dataset,lines,distinct_lines,severities,full_dates,offset_dates,repeated_threads,repeated_ids,timed_ids,id_mentions,bracket_threads\n";
