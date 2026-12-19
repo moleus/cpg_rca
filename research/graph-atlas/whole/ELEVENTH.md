@@ -58,3 +58,15 @@ Run the graph commands in the [specification](../eleventh-inputs.md) per reposit
 python3 -Bm atlas.knox "$W" prior &&
 python3 -Bm atlas.knox "$W" all
 ```
+
+## Coverage before ranking
+
+[Matched coverage](results/eleventh/coverage.csv) combines the [compiler inventories](results/eleventh/graphs.csv) with the [independently reviewed observations](../eleventh-review.md). We reproduced the message, name, opaque identifier, version and review intake tables byte for byte in the cloud. Counts of repeated Java material are over revisions. Each report appears in both graph views.
+
+* The 313 reports contain 1,971 recognized lines, of which 1,536 are distinct within their own report. Only 171 reports have multiple recognized lines. Thirteen have a repeated UUID across distinct unambiguous lines. None meets the two-clock-value check. In the 45 primary reports the corresponding figures are 351 lines, 299 distinct, 24 multiline, three with repeated UUIDs and zero with distinct parsed clock values. Reporter order remains weak evidence for request order.
+* For 97 modified paths in the primary population, comparing the recorded pre-fix source against the available first-parent history at reporting time gives 73 identical blobs, 23 different blobs and one absent path. A difference does not establish a version mismatch with the deployed binary.
+* Both runs covered all 523,275 file occurrences and 4,633,179 declarations. All 313 pairs matched on source manifests, compiler versions within each pair, graph digests, node counts (91,340,677 total), edges (122,753,003) and method call edges (9,575,858). We checked each compressed projection against its own SHA-256. The 106 pairs with identical input digests also have byte-identical projections.
+* The compiler bound 4,335,106 methods. It reported 3,178 syntax diagnostics in 157 parents. Of 23,345,983 explicit invocation sites, 9,702,721 map to declarations, 6,588,778 have another executable symbol, 6,670,784 lack a resolved executable and 383,700 are unvisited. This is coverage of static analysis. It says nothing about how often these paths executed.
+* The receiver search starts from matching log calls and invocation or throw nodes in matched stack methods. Uncapping the observations changes at least one such count in 100 reports, including 18 primary (11 Qpid and seven elsewhere). The additional frame coordinates feed [separate exact-line controls](Whole.java). They do not automatically seed receiver traversal. In both runs 89 reports have no receiver seed, including KNOX-2641 where a matching logger method supplies no recognized log call. These cases stay in the denominator. The old initializer can still use stack and other signals.
+
+No comparison here estimates transport loss. The available log lines are excerpts from descriptions of fixed bugs. We do not have a paired application stream and export, nor known request boundaries.

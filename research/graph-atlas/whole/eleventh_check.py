@@ -149,16 +149,135 @@ def effects(rows, unique, mode):
             }
 
 
+def coverage(cases, graph, unique):
+    """Report occurrence counts over revisions. The deployed binary is unknown."""
+    tables = [
+        keyed(read(INPUTS / ("eleventh-" + title + ".csv")))
+        for title in ("observations", "opaque", "versions")
+    ]
+    for data in tables:
+        assert data.keys() == cases.keys()
+        assert all(data[k]["repo"] == r["repo"] for k, r in cases.items())
+    logs, ids, versions = tables
+    for group, subset in groups(list(cases.values()), unique).items():
+        keys = [r["issue"] for r in subset]
+
+        def total(data, col, keys=keys):
+            return sum(int(data[k][col] or 0) for k in keys)
+
+        for view in ("prior", "all"):
+            rows = {k: graph[k, view] for k in keys}
+            yield {
+                "group": group,
+                "view": view,
+                "reports": len(keys),
+                "no_receiver_seed": sum(
+                    not (int(rows[k]["logs"]) or int(rows[k]["frameCalls"]))
+                    for k in keys
+                ),
+                "changed_receiver_inputs": sum(
+                    any(
+                        int(rows[k][col]) != int(graph[k, "prior"][col])
+                        for col in ("logs", "frameCalls")
+                    )
+                    for k in keys
+                ),
+                "more_log_nodes": sum(
+                    int(rows[k]["logs"]) > int(graph[k, "prior"]["logs"]) for k in keys
+                ),
+                "more_frame_nodes": sum(
+                    int(rows[k]["frameCalls"]) > int(graph[k, "prior"]["frameCalls"])
+                    for k in keys
+                ),
+                "lines": total(logs, "lines"),
+                "distinct_within": total(logs, "distinct_lines"),
+                "multiple": sum(int(logs[k]["lines"]) > 1 for k in keys),
+                "uuid_repeated": sum(int(ids[k]["repeated_ids"]) > 0 for k in keys),
+                "uuid_timed": sum(int(ids[k]["timed_ids"]) > 0 for k in keys),
+                **{
+                    "path_" + col: total(versions, col)
+                    for col in ("modified", "same", "changed", "absent", "unknown")
+                },
+                **{
+                    "reports_" + col: sum(int(rows[k].get(col, 0)) > 0 for k in keys)
+                    for col in (
+                        "syntax",
+                        "logMethods",
+                        "frameMethods",
+                        "logs",
+                        "frameCalls",
+                        "exactFrameNodes",
+                    )
+                },
+                **{
+                    col: total(rows, col)
+                    for col in (
+                        "parsed",
+                        "methods",
+                        "boundMethods",
+                        "syntax",
+                        "diagnostics",
+                        "nodes",
+                        "edges",
+                        "methodEdges",
+                        "boundAccess",
+                        "unboundAccess",
+                        "sourceInvocations",
+                        "siteSource",
+                        "siteOther",
+                        "siteUncertain",
+                        "unvisitedSites",
+                    )
+                },
+            }
+
+
+def expansion(prior, expanded, unique):
+    """Same reports, graph and prior. Change only the available graph roots."""
+    for group, subset in groups(list(prior.values()), unique).items():
+        if not subset:
+            continue
+        for metric in (
+            "values_targets",
+            "receiver_targets",
+            "deep_receiver_targets",
+            "exact_targets",
+            "raw_exact_targets",
+            "raw_methods_targets",
+            "hard_targets",
+            "initialized",
+            "distance",
+            "stored",
+            "supplied",
+            "constant",
+            "combined",
+            "hard",
+        ):
+            measure = positive if metric.endswith("_targets") else hit
+            pairs = [
+                (r["repo"], measure(r[metric]), measure(expanded[r["issue"]][metric]))
+                for r in subset
+            ]
+            yield {"group": group, "metric": metric, **paired(pairs)}
+
+
+def positive(value):
+    return int(int(value) > 0)
+
+
 def verify(write):
     cases, census, roots, unique = eligibility()
     publish(FOLDER / "inputs.csv", list(inputs(cases, roots, unique)), write)
     graph = read(FOLDER / "graphs.csv")
     lookup = {(r["issue"], r["view"]): r for r in graph}
     assert len(graph) == len(lookup) == 626
+    publish(FOLDER / "coverage.csv", list(coverage(cases, lookup, unique)), write)
     contrasts = []
+    audit = {}
     for mode in ("prior", "all"):
         rows = read(FOLDER / (mode + "-audit.csv"))
-        assert keyed(rows).keys() == cases.keys()
+        audit[mode] = keyed(rows)
+        assert audit[mode].keys() == cases.keys()
         for r in rows:
             k = r["issue"]
             t, b, g = census[k], roots[k], lookup[k, mode]
@@ -182,6 +301,22 @@ def verify(write):
             ):
                 assert g[col] == lookup[k, "prior"][col]
             assert g["digest"] == r["digest"] and g["methods"] == r["declarations"]
+            assert g["version"] == r["version"]
+            for field in (
+                "mapped",
+                "pool",
+                "initialized",
+                "declarations",
+                "old_rank",
+                "old_pool",
+            ):
+                assert r[field] == audit["prior"][k][field]
+            if (
+                mode == "all"
+                and g["roots_sha256"] == lookup[k, "prior"]["roots_sha256"]
+            ):
+                assert r == audit["prior"][k]
+                assert g["sha256"] == lookup[k, "prior"]["sha256"]
             assert (
                 r["old_rank"] == cases[k]["initialized"]
                 and r["old_pool"] == cases[k]["pool"]
@@ -201,10 +336,12 @@ def verify(write):
                 expected = [min(6, expected[0]), min(10, expected[1]), 0]
             assert [int(g[c]) for c in ("anchors", "stack", "lines")] == expected
         contrasts.extend(effects(rows, unique, mode))
+    changes = list(expansion(audit["prior"], audit["all"], unique))
+    publish(FOLDER / "expanded-inputs.csv", changes, write)
     publish(FOLDER / "paired.csv", contrasts, write)
     print(
         "313 reports, 626 graph identities and",
-        len(contrasts),
+        len(contrasts) + len(changes),
         "paired comparisons checked",
     )
 
