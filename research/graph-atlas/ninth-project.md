@@ -31,3 +31,13 @@ python3 -Bm atlas.ninth_score "$W" all
 ```
 
 The projects and graph commands accept optional repository names for checkpointing. Use the source mode of atlas.ninth_graph if Jira is unavailable. It never substitutes for the other two modes. Graph cache reuse checks source pins, root digests, compiler class files, runner version and compressed projection hashes. The eligibility table and the two audits and summaries go under W/prospective. Retain the prior score files separately from target files. Keep the projections until their identities and aggregate scores are independently verified. Disposable compiler files go under RUN. Never delete or overwrite another experiment's inputs.
+
+## Independent stage checks
+
+The [ledger verifier](atlas/ninth_gate.pl) joins the frozen intake, Git manifests, overlap records and independent [frame counts](whole/VERSIONS.md). It checks eligibility, re-counts paired outcomes for all published groups, reconciles calls with the unvisited count and requires the same compiler graph under both root policies. It rejects missing reports, changed baseline ranks, paths to unrepresented targets and incompatible summaries. Its output uses counts. The eligible target count in the prior pool is retrieved. The mapped count includes unambiguous declarations and unmatched prior targets. The two optimistic bounds retain existing hits and promote every reachable target, as in the [historical check](project-limits.md).
+
+Run the command below from this directory. Omit calibration until the [additional control](project-calibration.md) is available. Omit all three trailing names for an eligibility-only check.
+
+```sh
+perl atlas/ninth_gate.pl "$W/prospective" prior all calibration > "$W/ninth-gate.csv"
+```

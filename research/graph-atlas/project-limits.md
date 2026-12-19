@@ -33,6 +33,12 @@ The [version audit](results/project-versions.csv) compares the direct pre-fix pa
 
 In 130 of the 337 comparable historical reports, some file containing a potential logger or frame root changed or was absent. The two sets of files overlap. A changed file may still contain the same method at the same lines. Conversely, an identical tracked file cannot establish that the same build ran. FLUME-286, FLUME-515, FLUME-71 and CXF-1148 have no comparison ancestor. Their files remain unknown. Root columns are blank for the ninth intake, which has a separate observation pipeline. No date, ancestor or modified path from this audit enters the scores.
 
+### When a stack frame still matches the wrong line
+
+The [paired frame analysis](whole/VERSIONS.md) examines 3,324 projected triples across all 215 new reports. The two snapshots uniquely identify a method at the reported line for 741 triples. Of these, 94 point at different text within the same file. A narrower check finds 74 shifts where the original method bytes still exist at another offset. In 25 cases the old location ceased to match uniquely. In 49 cases across 28 reports the old location still matches a method uniquely but points at different text.
+
+An [independent Git replay](atlas/check_relocation.pl) verifies the revision pairs against both prior ledgers, loads the blobs from the other set of mirrors and compares the lines directly. All 74 shifted lines match at the transferred offset, ignoring only the line terminator. In 11 cases the same text occurs more than once in the destination file, including nine of the 49 misleading unique matches. Matching line text alone would leave these ambiguous. The [ledger](results/ninth-relocation.csv) includes hashes at the original and stale positions and counts all identical destination lines. This checks the published displacements, without independently parsing the methods or claiming the earlier snapshot ran.
+
 ## Reproduction
 
 Run from the atlas with the [mirrors and Jira pages](ninth-inputs.md#replay) under W. For the limits calculation, pass the matching rank files for every verified issue in the gate ledger. The script reconciles the repeated model columns from the extra build, catches substituted denominators and rejects recovered hits without an eligible path.
@@ -40,6 +46,8 @@ Run from the atlas with the [mirrors and Jira pages](ninth-inputs.md#replay) und
 ```sh
 perl atlas/project_versions.pl "$W" > "$W/versions.csv" &&
 diff -u results/project-versions.csv "$W/versions.csv"
+perl atlas/check_relocation.pl "$W" > "$W/relocation.csv" &&
+diff -u results/ninth-relocation.csv "$W/relocation.csv"
 perl atlas/project_limits.pl results/project-gate.csv whole/results/new-extra-ranks.csv whole/results/new-ranks.csv > "$W/limits.csv" &&
 diff -u results/project-limits.csv "$W/limits.csv"
 ```

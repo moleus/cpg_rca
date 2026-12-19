@@ -1,6 +1,6 @@
 # RCA graph atlas — 2026-12-19
 
-[What path bonuses can recover and how versions differ](project-limits.md) · [Unrestricted depth and call matching](whole/EXTENDED.md) · [Prospective comparison with a learned control](project-calibration.md)
+[What path bonuses can recover and how versions differ](project-limits.md) · [Unrestricted depth and call matching](whole/EXTENDED.md) · [Array, exception and dispatch tests](project-overlay.md) · [Prospective comparison with a learned control](project-calibration.md)
 
 **Whole-project evidence.** [Ranking all 492,233 declarations](project-ranking.md) · [Independent parent census and stage checks](project-scope.md) · [Compiler graphs and controls](whole/README.md) · [Stack recovery and line checks](project-roots.md) · [Ninth intake and exclusions](ninth-inputs.md)
 

@@ -1,6 +1,6 @@
 # Recovering missed dependencies
 
-This exploratory protocol follows three negative results from [the intervention suite](whole/results/probes.csv). The [separate visitor](runtime/Overlay.java) extends reachability in a separate build directory. The regular visitor, stored rankings and test data are unchanged. The protocol is a checkpoint before JVM validation. It makes no claim of improved coverage or recall.
+This exploratory protocol follows three negative results from [the intervention suite](whole/results/probes.csv). The [separate visitor](runtime/Overlay.java) extends reachability in a separate build directory. The regular visitor, stored rankings and test data are unchanged.
 
 | Mechanism | Edge under test | Remaining risk |
 |---|---|---|
@@ -11,6 +11,20 @@ This exploratory protocol follows three negative results from [the intervention 
 The primary graph digest excludes the extra edges. Each additional relation is measured alone and in combination with the same unlimited receiver traversal. Every previously positive distance must be retained or shortened. Record all positive distances by method ID. For negative controls keep other slots, other arrays, overwritten cells, an earlier read, another implementation, an overload and an incompatible handler. Changing one input in an authored fixture checks that example only. A conservative static analysis may deliberately include a path that did not affect the two observed executions.
 
 Recompute the original 20 fixture observations and graph digests before crediting any recovery. Run all 28 earlier full-tree builds to compare every original unrestricted distance with the archived sparse table. Check input manifests, graph digests, node and edge counts, the original rank, reachable candidates and targets. Compare method ranks both on the original pool and on all declarations plus unmatched prior methods. Apply the same 0.32/(3+d) increment with worst ties. This experiment is developmental. It never replaces a frozen test.
+
+## Executed pairs
+
+The cloud [JVM results](whole/results/overlay-probes.csv) reproduce the first ten fields of all 20 original tests exactly. Across all 28 pairs, changing the input changed the observed output in 12. Count a path only at positive distance.
+
+| Traversal | Path when output changed, of 12 | Path when output stayed equal, of 16 |
+|---|---:|---:|
+| Original | 8 | 8 |
+| Array cells | 10 | 10 |
+| Direct exception handlers | 9 | 8 |
+| Compiler-confirmed overrides | 9 | 9 |
+| All three | 12 | 11 |
+
+Each of the three original misses is recovered, as is a new array test with a nonliteral index. The union still excludes the other array, distinct literal index, wrong handler and overload. It includes a read before the write, an intervening overwrite and a different implementation. The equal-output count describes two executions per fixture. It does not show that no other possible input could matter. These are authored diagnostic pairs and do not estimate project recall.
 
 ## Cloud replay
 
