@@ -1,0 +1,12 @@
+mode,stack,n,cases_rooted,cases_reached,cases_hit,methods
+template,1,41,41,17,11,54015
+first,1,41,34,15,11,46066
+error,1,41,24,12,12,37348
+prefix,1,41,38,17,11,53000
+uncut,1,41,41,17,11,54016
+empty,1,41,20,11,12,35234
+template,0,41,41,12,11,31147
+first,0,41,30,8,11,17317
+error,0,41,17,3,12,3493
+prefix,0,41,35,11,11,29424
+uncut,0,41,41,12,11,31157

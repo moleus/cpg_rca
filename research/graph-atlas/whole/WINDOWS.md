@@ -28,3 +28,9 @@ cd whole
 python3 -B window_stats.py --scratch "$SCRATCH"
 python3 -B window_stats.py --scratch "$SCRATCH" --tenth
 ```
+
+## Tenth replication
+
+[Summary](results/tenth/window-summary.csv) · [Paired changes](results/tenth/window-diff.csv) · [Ranks](results/tenth/window-ranks.csv) · [Builds](results/tenth/window-build.csv) · [Distances](results/tenth/window-distances.tsv.gz)
+
+On 41 primary reports the original search with the stack reaches a labeled method in 17 and puts one in the first ten in 11. Keeping just the first log line gives 15 and 11. Error levels give 12 and 12. The prefix through the first error gives 17 and 11. Stack-only gives 11 and 12. Without stack input, original logs give 12 and 11, the first line 8 and 11, error levels 3 and 12. Restoring cut text changes a logging match only in TWILL-120. It expands the traversal with the stack from 168 to 169 methods, or from 39 to 49 without the stack. No target is reached. The unchanged prior already puts one first. Across all reports the first-line and error-level controls concern the original Jira selection. The complete application journal remains unknown.

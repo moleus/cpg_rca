@@ -25,3 +25,23 @@ For offline work, omit versions.py and all arguments involving W. The prospectiv
 All 180 original Git parents and first-parent comparison revisions passed the chronology check. Before graph scoring, 126 reports have at least one matched logger method, 107 have a matched stack method and 120 have at least one normalized frame triple. These counts can overlap. The original methods and frame projections contain no duplicates within each list.
 
 Across 3,154 distinct triples counted per report, 2,015 have no corresponding Java file stem in the parent tree. The earlier proxy has 944 unique frame matches against 904 for the pre-fix parent. Both provide at least one unique match in the same 106 reports. Of the 901 triples unique in both, 64 map to different line bytes across 23 reports. The unchanged method and line content rule gives 67 relocations in 21 reports. Of these, 14 had fallen outside the matching spans and 53 still gave an apparently unique but textually different location. These 53 are concentrated in 17 reports. The actual release is unknown. This repeats the ninth alignment risk in other projects and does not prove which revision ran.
+
+## Frozen comparison
+
+[Per-report ranks](results/tenth/prior-audit.csv) · [Uncapped roots](results/tenth/all-audit.csv) · [Builds](results/tenth/graphs.csv) · [Gate](results/tenth/tenth-gate.csv) · [Project counts](results/tenth/prospective-overview.csv) · [Paired uncertainty](results/tenth/prospective-comparisons.csv) · [Patch lines](results/tenth/edit-summary.csv)
+
+All 180 pairs were built in both views. The 200 historical prior controls matched. In 167,894 Git Java entries the compiler recorded 1,677,003 methods, 40,473,491 value nodes and 55,848,466 expression edges. The two graph profiles agree on the source manifest and the graph digest for each issue. All 731 available method labels map, covering 171 reports. Nine without labels stay in the intake. Of 11,376,614 invocation sites, 3,387,520 have uncertain targets and 3,705 are unvisited. See [the full ledger](INVENTORY.md) for what these counts can establish.
+
+| Group | Reports | Initialized | Distance | Gains | Losses | Route | Uncapped depth | Hard filter |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Primary |41|12|11|0|1|17|27|6|
+| Remove repeated evidence |40|12|11|0|1|16|26|6|
+| Outside frame files |37|11|10|0|1|14|24|5|
+| Primary excluding Falcon |22|9|9|0|0|9|12|4|
+| Whole intake |180|42|42|1|1|107|119|20|
+
+The primary loss is FALCON-829 at 10 to 11. No target is reachable in the standard receiver search. APEXCORE-703 moves from 11 to 10 only in the full intake. The primary change is −2.44 percentage points. The report and project sign tests both give p = 1. The bootstrap range ends at zero with only one nonzero project. These data do not establish improvement or equivalence. The combined transfer rule gives 10 of 41. Removing the root cap leaves the main 11 unchanged. The tables expose file and method resolution separately from lines and hits.
+
+A 24-edge traversal reaches an edit method in 17 primary reports. Looking across all reached expressions, 11 reports have a start line also deleted or replaced on the old side. Restricting to the shortest distance leaves six. Thirteen contain at least one purely inserted edit, which cannot have a deleted source line. A file, method, or line overlap gives no guarantee of a causal path.
+
+Even if we could keep every existing hit and convert every reachable miss into a hit, we could score at most 23/41 at 24 edges or 32/41 with unlimited depth. The required 33/41 exceeds both. This limit assumes the same roots, graph and candidates, no additional ranking changes for unreachable methods, and the original labels. It does not bound other algorithms.

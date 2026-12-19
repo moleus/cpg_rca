@@ -25,3 +25,11 @@ python3 -B chance.py
 python3 -B chance.py --tenth
 python3 -Bm unittest test_quality
 ```
+
+## Tenth results
+
+[Per-case results](results/tenth/chance.csv) · [Paired checks](results/tenth/chance-summary.csv)
+
+On the 41 primary reports a random ten gives 0.593 expected hits. Drawing from matched files gives 1.092. Sampling within the files selected by the graph gives 1.027. The graph alone gives 1.167. The paired project sign test for graph versus selected files gives p = 1. Removing role methods raises the distance result to 2.472 on these hard inputs.
+
+On all 180 reports, distance gives 72.16 compared with 70.27 for just the matched logging and stack methods (project p = 0.125). Removing the matched methods gives 13.96. In the 107 reports with no directly matched target the graph gives 1.56, versus 3.22 resampling within its chosen files and 4.04 drawing from matched files. The within-file advantage in this subset is not established in either wave. Direct evidence explains much of the apparent standalone effect. An operational test must include a prospective decision about when to trust these initial methods.

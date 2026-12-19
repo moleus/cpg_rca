@@ -7,9 +7,13 @@ This directory contains the cloud builds, numerical projections, tests and indep
 | [Historical](HISTORICAL.md) |313|Selected files, production files and all sources with fixed candidates|
 | [Eighth](EIGHTH.md) |28|Full source, example proof and [additional edges](DETAIL.md)|
 | [Ninth](NINTH.md) |215 including 32 primary|Prespecified transfer rule over all methods|
-| [Tenth](TENTH.md) |180 intake|Separate prespecified distance rule on 11 more projects|
+| [Tenth](TENTH.md) |180 including 41 primary|Separate prespecified distance rule on 11 more projects|
 
 The 15 Sqoop examples are included in the 28. The [89 project-balanced controls](SAMPLE.md) are included in the 313. Do not pool overlapping groups. [Build limitations](RECOVERY.md), [depth and feasibility](EXTENDED.md), [site shuffles](PLACEBO.md), [edge ablations](EDGE.md), [line alignment](VERSIONS.md), [evidence loss](OBSERVATIONS.md), [unobserved roots](ROOTS.md), [patch lines](LINES.md), [learned rankers](CALIBRATION.md), [paired inference](INFERENCE.md) and [method inventory](PACKS.md) address separate questions.
+
+[Source census and three missing semantic distinctions](INVENTORY.md) · [Observed context in 395 Jira descriptions](CAPTURE.md) · [Matched windows](WINDOWS.md) · [Exact file and method controls](CHANCE.md)
+
+For 736 different Git snapshots the Java manifests account for 1,071,190 file occurrences. Graph completeness is limited by the compiler's environment and the recorded relationships. Neither the ninth primary transfer test (11 to 11 of 32) nor the tenth primary distance test (12 to 11 of 41) establishes an improvement. The input controls distinguish error-only messages from all available evidence. These snapshots are not guaranteed deployed versions.
 
 ## Quick checks
 
@@ -18,10 +22,10 @@ Use Python 3.13 for the numerical checks. The complete run uses NumPy 2.3.5. No 
 ```sh
 python3 -B audit_dump.py
 python3 -B offline.py --full
-python3 -B report.py /tmp/whole-graph.html
+python3 -B report.py /tmp/whole-graph.html --tenth
 ```
 
-Omit --full when NumPy is unavailable. The standard library mode checks the historical inputs, method projection bundles, published rank tables, heuristic scores and path and line checks, and reads the summarized controls. Full mode additionally recomputes distance, rank and tie metrics for all original and randomized ninth projections and checks the matched learning tables. It does not retrain the models. The checker works in a temporary copy and can use around 600 MB of scratch space. It verifies regenerated result tables, comparing the decoded streams for compressed tabular output. Report generation embeds data locally. Links to the external source browsers require a connection.
+Use --jobs 4 to run independent checks concurrently. Omit --full when NumPy is unavailable. The standard library mode checks the historical inputs, method projection bundles, published rank tables, heuristic scores and path and line checks, and reads the summarized controls. Full mode additionally recomputes distance, rank and tie metrics for all original and randomized ninth projections and checks the matched learning tables. It does not retrain the models. The checker works in a temporary copy and can use around 800 MB of scratch space. It verifies regenerated result tables, comparing the decoded streams for compressed tabular output. Report generation embeds data locally. Links to the external source browsers require a connection.
 
 To export a clean Git revision, use bundle.py with a destination zip and the generated HTML file as arguments. The default bundle includes the code, atlas reference tables, numerical projections, report, revision and checksums. The --compact flag includes the report and the whole CSV tables only. External project code, raw Jira records and build inputs from previous project stages are excluded. The complete example below is the one published full graph. The rest are compressed method and path projections, with the original graph digests and scripts to rebuild them.
 
