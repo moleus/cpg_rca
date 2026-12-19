@@ -71,6 +71,8 @@ def collect():
     live = index("rpc/rpc_loss.csv", "case", mode="actual")
     first = index("rpc/rpc_loss.csv", "case", mode="single")
     comp = index("rpc/rpc_loss.csv", "case", mode="limit64")
+    windows = index("rpc/windows.csv", "case")
+    dropped = index("rpc/collisions.csv", "case")
     services = []
     obs = []
     for r in read(ROOT / "rpc/loss.csv"):
@@ -79,7 +81,8 @@ def collect():
             k=k,
             p=r["dataset"],
             ds=r["service"],
-            c=ranks(trg[k], "pre post spans_pre spans_post has_file with_trace"),
+            c=ranks(trg[k], "pre post spans_pre spans_post has_file with_trace")
+            + ranks(windows[k], "whole_target max_empty"),
         )
         services.append(
             dict(
@@ -87,7 +90,9 @@ def collect():
                 x=ranks(
                     r,
                     "actual single first_line limit64 limit128 limit512 limit2000 no_pre remove60 symmetric60 error_only drop_blank",
-                ),
+                )
+                + ranks(windows[k], "balanced wide whole")
+                + ranks(dropped[k], "collapsed"),
             )
         )
         if k in live:

@@ -1,0 +1,12 @@
+all 360 collapsed start end 5150550 711353 711447 before after gain loss p 82 79 9 12 0.716064453
+RE2-OB 90 collapsed start end 4196247 633791 633874 before after gain loss p 12 15 8 5 0.640625
+RE2-SS 90 collapsed start end 304213 0 0 before after gain loss p 19 18 0 1 1
+RE2-TT 90 collapsed start end 33479 0 0 before after gain loss p 6 6 1 1 1
+RE3-OB 30 collapsed start end 500167 77562 77573 before after gain loss p 18 18 0 0 1
+RE3-SS 30 collapsed start end 115379 0 0 before after gain loss p 26 21 0 5 0.25
+RE3-TT 30 collapsed start end 1065 0 0 before after gain loss p 1 1 0 0 1
+local same-second collisions among unique start events
+1-steady 100 100 0
+6-steady 600 100 500
+12-steady 1200 100 1100
+12-burst 1200 100 1100

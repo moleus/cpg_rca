@@ -9,6 +9,7 @@ URL = "https://ndownloader.figshare.com/files/71725531"
 SIZE = 4462049390
 MD5 = "53bcd2afeec448b9bc7d8ffe9c3f9fd4"
 TMP = Path(os.environ.get("RCA_QUALITY", "/tmp/quality")) / "fig"
+SHA256 = "ab41dbc65701395363246be92c4a9355bb27460a6895f6834d907812fd295404"
 CHUNK = 32 * 1024**2
 
 
@@ -82,15 +83,15 @@ def extract():
                     k = key[1]
                     assert k not in found
                     out = TMP / (k + ".csv.gz")
-                    if not out.exists():
-                        tmp = out.with_suffix(".partial")
-                        with gzip.open(tmp, "wb", compresslevel=1) as f:
-                            shutil.copyfileobj(tar.extractfile(m), f, 2**20)
-                        tmp.rename(out)
+                    tmp = out.with_suffix(".partial")
+                    with gzip.open(tmp, "wb", compresslevel=1) as f:
+                        shutil.copyfileobj(tar.extractfile(m), f, 2**20)
+                    tmp.rename(out)
                     found[k] = m.size
             while raw.read(2**20):
                 pass
         assert stream.pos == SIZE and stream.md5.hexdigest() == MD5
+        assert stream.sha.hexdigest() == SHA256
         print(
             "verified",
             len(found),

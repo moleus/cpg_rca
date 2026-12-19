@@ -1,4 +1,4 @@
-"""Byte-preserving Unicode comparison of precisely the fields in each published log."""
+"""Sequential Unicode field comparison of precisely the fields in each published log."""
 
 import csv, gzip, sys
 from pathlib import Path
@@ -60,7 +60,9 @@ def compare(job):
 
 
 def run():
-    assert (TMP / "fig" / "verified").exists()
+    from figshare import SHA256
+
+    assert (TMP / "fig" / "verified").read_text().strip() == SHA256
     paths = files()
     assert {p.name[:-7] for p in (TMP / "fig").glob("*.csv.gz")} == set(paths)
     out = []
