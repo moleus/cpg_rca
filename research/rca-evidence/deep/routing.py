@@ -270,7 +270,7 @@ class Resolver:
         return out, dict(facts)
 
 
-def route_case(resolver, case, observations, strings):
+def route_case(resolver, case, observations, strings, neutral=False):
     files = tree(case)
     indexes = {p: i for i, p in enumerate(files)}
     resolver.select(files)
@@ -279,10 +279,12 @@ def route_case(resolver, case, observations, strings):
     for i, options in enumerate(observations):
         if not options:
             continue
-        event = parse(strings[i])
+        event = None if neutral else parse(strings[i])
         equal = [m for m in options if m[0] == options[0][0]]
 
         def preference(m):
+            if neutral:
+                return 0
             return 2 * int(m[1].split("/")[-1][:-5] == event.cls) + int(
                 m[5].upper() == event.level
             )
@@ -303,7 +305,13 @@ def route_case(resolver, case, observations, strings):
                 if counter
             }
             weight = (
-                (1 + int(WEIGHT[event.level] >= 4)) * (1 + int(best >= 2)) / len(chosen)
+                1 / len(chosen)
+                if neutral
+                else (
+                    (1 + int(WEIGHT[event.level] >= 4))
+                    * (1 + int(best >= 2))
+                    / len(chosen)
+                )
             )
             result.append(
                 dict(

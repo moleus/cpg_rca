@@ -1,0 +1,38 @@
+dev 1296 aligned 855 lexical residue 668 repeated 590 different swaps 463
+n 855 method top1 top10 top30 mrr30 vs literal won lost p
+aligned 195 414 539 0.312 98 24 8.3414e-12
+literal 166 340 444 0.2627 0 0 1
+residue 91 249 340 0.1644 101 192 1.1636e-07
+masked_residue 63 206 297 0.1268 81 215 3.582e-15
+literal_masked 177 398 519 0.2923 79 21 4.3374e-09
+only_header 149 350 440 0.2501 87 77 0.48231
+literal_header 206 409 514 0.3256 89 20 1.4177e-11
+aligned_header 229 470 575 0.3626 152 22 4.2465e-25
+unmatched 55 140 185 0.0972 54 254 3.6217e-32
+body 201 440 574 0.3261 124 24 1.8926e-17
+actual plus header vs static plus header (69, 8, 3.137352112678877e-13)
+n 590 method top1 top10 top30 mrr30 vs repeated_literal won lost p
+repeated 86 219 306 0.2181 82 15 2.3754e-12
+repeated_literal 52 152 224 0.1406 0 0 1
+repeated_residue 49 145 213 0.1356 82 89 0.64648
+size / true Top10 / substituted mean and range 590 219 177.11 173 181
+size / true Top10 / substituted mean and range 463 181 139.11 135 143
+test 946 aligned 627 lexical residue 512 repeated 425 different swaps 363
+n 627 method top1 top10 top30 mrr30 vs literal won lost p
+aligned 180 359 443 0.3802 59 19 6.4151e-06
+literal 175 319 401 0.3589 0 0 1
+residue 70 206 293 0.1802 61 174 9.0284e-14
+masked_residue 48 163 243 0.134 41 197 1.2073e-25
+literal_masked 173 344 423 0.3645 44 19 0.0022275
+only_header 120 327 420 0.3002 70 62 0.54251
+literal_header 222 372 455 0.4361 71 18 1.2969e-08
+aligned_header 207 392 463 0.4283 90 17 3.5058e-13
+unmatched 55 164 204 0.1399 48 203 7.251e-24
+body 192 385 465 0.4025 88 22 1.5503e-10
+actual plus header vs static plus header (35, 15, 0.006600447966810918)
+n 425 method top1 top10 top30 mrr30 vs repeated_literal won lost p
+repeated 83 204 266 0.2864 51 13 1.881e-06
+repeated_literal 77 166 232 0.2505 0 0 1
+repeated_residue 43 125 181 0.1656 50 91 0.00069937
+size / true Top10 / substituted mean and range 425 204 177.89 172 185
+size / true Top10 / substituted mean and range 363 179 152.89 147 160
