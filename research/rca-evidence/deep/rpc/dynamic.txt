@@ -1,0 +1,77 @@
+RE2-OB 90 post-injection [('n', 3564786), ('bad', 2078), ('terminal', 2070), ('server', 2968918), ('nested', 238490), ('uses_error', 17), ('uses_error_linked', 17)]
+method top1 top3 mrr missing
+client_error 10 11 0.11667 79
+client_latency 49 72 0.69862 2
+origin_error 0 0 0.0 90
+origin_latency 30 36 0.36667 54
+terminal_error 10 11 0.11667 79
+exclusive_time 52 72 0.71677 1
+only_post 10 11 0.11667 79
+post_latency 33 89 0.65926 1
+freq_drop 11 22 0.26337 23
+rpc_count 15 41 0.38079 1
+plain 46 68 0.65593 8
+linked 48 68 0.66852 7
+origin 27 31 0.32222 59
+time_only_change 48 68 0.66852 7
+error_only_change 46 68 0.65593 8
+scope 16 33 0.33627 17
+proto 14 34 0.32793 17
+logs 12 32 0.30978 18
+comparison linked plain (2, 0, 1, 0, 1.0)
+comparison terminal_error client_error (0, 0, 0, 0, 1.0)
+comparison exclusive_time client_latency (3, 0, 2, 0, 0.5)
+comparison plain scope (39, 9, 16, 7, 0.0046291351318359375)
+cpu 15 Top-1 scope plain linked error p95 3 6 6 0 6
+delay 15 Top-1 scope plain linked error p95 1 8 8 0 8
+disk 15 Top-1 scope plain linked error p95 3 7 9 0 7
+loss 15 Top-1 scope plain linked error p95 9 10 10 9 9
+mem 15 Top-1 scope plain linked error p95 0 8 8 1 12
+socket 15 Top-1 scope plain linked error p95 0 7 7 0 7
+short plain linked (45, 67, 0.65074, 6) (46, 67, 0.65685, 6)
+early plain linked (44, 65, 0.62981, 9) (46, 65, 0.63782, 9)
+immediate plain linked (33, 50, 0.46241, 38) (34, 50, 0.46852, 38)
+sham plain linked (6, 22, 0.21572, 35) (6, 24, 0.22224, 35)
+shuffle linked observed, min, mean, max, upper-tail probability 48 47 48.35 50 0.91
+shuffle exclusive_time observed, min, mean, max, upper-tail probability 52 51 52.35 54 0.91
+shuffle terminal_error observed, min, mean, max, upper-tail probability 10 10 10.0 10 1.0
+static candidates all all, observed pre, observed post, failed post, linked post 32 32 32 21 27
+static candidates correct all, observed pre, observed post, failed post, linked post 15 15 15 11 15
+RE3-OB 30 post-injection [('n', 495581), ('bad', 12689), ('terminal', 12681), ('server', 411736), ('nested', 33089), ('uses_error', 30), ('uses_error_linked', 30)]
+method top1 top3 mrr missing
+client_error 30 30 1.0 0
+client_latency 19 19 0.64 10
+origin_error 0 0 0.0 30
+origin_latency 0 0 0.0 30
+terminal_error 30 30 1.0 0
+exclusive_time 18 19 0.62333 10
+only_post 30 30 1.0 0
+post_latency 3 15 0.37993 0
+freq_drop 0 2 0.10772 13
+rpc_count 0 5 0.20173 1
+plain 30 30 1.0 0
+linked 30 30 1.0 0
+origin 0 0 0.0 30
+time_only_change 30 30 1.0 0
+error_only_change 30 30 1.0 0
+scope 25 30 0.9 0
+proto 25 30 0.9 0
+logs 18 27 0.75556 0
+comparison linked plain (0, 0, 0, 0, 1.0)
+comparison terminal_error client_error (0, 0, 0, 0, 1.0)
+comparison exclusive_time client_latency (0, 1, 0, 1, 1.0)
+comparison plain scope (5, 0, 2, 0, 0.5)
+f1 9 Top-1 scope plain linked error p95 6 9 9 9 8
+f2 3 Top-1 scope plain linked error p95 3 3 3 3 3
+f3 6 Top-1 scope plain linked error p95 6 6 6 6 1
+f4 6 Top-1 scope plain linked error p95 4 6 6 6 2
+f5 6 Top-1 scope plain linked error p95 6 6 6 6 5
+short plain linked (30, 30, 1.0, 0) (30, 30, 1.0, 0)
+early plain linked (30, 30, 1.0, 0) (30, 30, 1.0, 0)
+immediate plain linked (23, 24, 0.77778, 6) (23, 24, 0.77778, 6)
+sham plain linked (2, 3, 0.12056, 22) (0, 3, 0.08167, 22)
+shuffle linked observed, min, mean, max, upper-tail probability 30 30 30.0 30 1.0
+shuffle exclusive_time observed, min, mean, max, upper-tail probability 18 18 18.64 19 1.0
+shuffle terminal_error observed, min, mean, max, upper-tail probability 30 30 30.0 30 1.0
+static candidates all all, observed pre, observed post, failed post, linked post 24 24 24 24 13
+static candidates correct all, observed pre, observed post, failed post, linked post 24 24 24 24 13
