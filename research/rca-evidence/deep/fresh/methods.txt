@@ -1,0 +1,72 @@
+fresh N min median max mapped logged direct local 1114 2951 20549.0 63244 1062 756 185 272
+expected random counts Top1 Top10 0.2471 2.4535
+pre-specified pair flow vs nearest (10, 5, 0.3017578125)
+n 1114 method top1 top10 top30 mrr30 vs named won lost p
+plain 113 281 386 0.1509 13 42 0.00011361
+named 125 310 414 0.1656 0 0 1
+body 124 282 397 0.1574 24 52 0.0017619
+masked 113 245 322 0.1383 30 95 4.66e-09
+severe 103 260 359 0.1341 20 70 1.1364e-07
+literal 88 184 224 0.1071 34 160 9.6189e-21
+residue 26 98 151 0.0438 12 224 8.9694e-52
+within 115 215 253 0.1344 41 136 4.2405e-13
+logging_file 125 334 423 0.1671 31 7 0.00011617
+anchor 125 337 430 0.168 30 3 1.4012e-06
+caller 125 308 416 0.1656 5 7 0.77441
+flow 125 309 416 0.1656 5 6 1
+nearest 125 304 417 0.1652 6 12 0.23788
+all 125 312 416 0.1658 8 6 0.79053
+value 125 306 415 0.1653 2 6 0.28906
+guard 125 308 416 0.1656 4 6 0.75391
+catch 125 313 416 0.1658 7 4 0.54883
+argument 125 304 414 0.1653 0 6 0.03125
+other_argument 125 305 414 0.1654 0 5 0.0625
+param_caller 125 307 415 0.1655 3 6 0.50781
+typed_flow 125 310 416 0.1656 5 5 1
+typed_nearest 125 305 417 0.1653 6 11 0.33231
+extended 125 308 416 0.1655 6 8 0.79053
+wider 125 313 419 0.166 12 9 0.66362
+exclude logger edits
+n 929 method top1 top10 top30 mrr30 vs named won lost p
+plain 43 146 222 0.0803 13 25 0.072951
+named 46 158 248 0.0875 0 0 1
+within 5 42 70 0.0174 20 136 2.1482e-22
+logging_file 46 165 251 0.0879 14 7 0.18925
+anchor 46 155 248 0.0873 0 3 0.25
+caller 46 158 250 0.0875 2 2 1
+flow 46 158 250 0.0875 4 4 1
+nearest 46 158 250 0.0873 5 5 1
+extended 46 159 250 0.0875 5 4 1
+exclude all files with selected sites
+n 842 method top1 top10 top30 mrr30 vs named won lost p
+plain 36 123 182 0.0742 11 21 0.11018
+named 42 133 198 0.0833 0 0 1
+logging_file 42 126 197 0.0828 0 7 0.015625
+caller 42 132 198 0.0831 0 1 1
+flow 42 130 198 0.083 0 3 0.25
+nearest 42 131 200 0.0831 3 5 0.72656
+extended 42 130 198 0.0829 0 3 0.25
+content hunks only
+n 1114 method top1 top10 top30 mrr30 vs code_named won lost p
+code_named 124 307 410 0.1642 0 0 1
+code_logging_file 124 332 420 0.1659 32 7 7.0255e-05
+code_anchor 124 334 426 0.1666 30 3 1.4012e-06
+code_caller 124 305 412 0.1642 5 7 0.77441
+code_flow 124 306 412 0.1642 5 6 1
+code_nearest 124 301 413 0.1639 6 12 0.23788
+coverage: tickets with signal, distinct methods, any target, target outside text top30 on misses
+anchor 756 1707 185 19
+caller 513 1573 56 5
+flow 460 2064 14 4
+nearest 670 10420 51 12
+all 712 14475 63 14
+value 375 1466 7 2
+guard 289 881 9 3
+catch 407 3285 29 8
+argument 199 614 1 0
+other_argument 99 433 1 0
+param_caller 350 931 38 3
+typed_flow 432 1748 13 4
+typed_nearest 651 9064 49 11
+extended 542 4166 50 6
+wider 704 8762 95 16

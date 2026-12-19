@@ -1,0 +1,144 @@
+dev N min median max mapped logged direct local 1296 4538 60131.5 118964 1205 925 212 313
+expected random counts Top1 Top10 0.0888 0.8845
+pre-specified pair flow vs nearest (13, 13, 1.0)
+n 1296 method top1 top10 top30 mrr30 vs named won lost p
+plain 119 298 395 0.1344 17 33 0.032839
+named 144 314 426 0.1542 0 0 1
+body 136 294 400 0.1444 36 56 0.047012
+masked 125 259 355 0.1308 34 89 7.432e-07
+severe 129 257 356 0.1304 19 76 2.9991e-09
+literal 99 197 238 0.1023 29 146 5.6174e-20
+residue 18 62 106 0.0244 14 266 1.6303e-61
+within 130 247 287 0.1304 49 116 1.9072e-07
+logging_file 144 332 432 0.1554 31 13 0.0095599
+anchor 144 346 445 0.1568 42 10 9.0633e-06
+caller 144 310 427 0.1541 10 14 0.54126
+flow 144 299 425 0.1536 1 16 0.00027466
+nearest 144 299 431 0.154 11 26 0.020074
+all 144 303 422 0.1538 3 14 0.012726
+value 144 303 425 0.1536 1 12 0.003418
+guard 144 308 426 0.154 1 7 0.070312
+catch 144 317 430 0.1546 8 5 0.58105
+argument 144 305 425 0.1538 1 10 0.011719
+other_argument 144 312 426 0.1542 1 3 0.625
+param_caller 144 311 425 0.154 6 9 0.60724
+typed_flow 144 300 425 0.1536 1 15 0.0005188
+typed_nearest 144 301 432 0.1541 11 24 0.04096
+extended 144 299 424 0.1536 4 19 0.0025995
+wider 144 312 429 0.1544 12 14 0.84502
+exclude logger edits
+n 1084 method top1 top10 top30 mrr30 vs named won lost p
+plain 41 138 212 0.064 12 23 0.089531
+named 44 149 236 0.0708 0 0 1
+within 6 54 81 0.0196 20 115 2.0925e-17
+logging_file 44 144 236 0.0707 8 13 0.38331
+anchor 44 140 236 0.0704 0 9 0.0039062
+caller 44 147 237 0.0709 8 10 0.81453
+flow 44 138 235 0.0703 1 12 0.003418
+nearest 44 139 240 0.0707 8 18 0.075519
+extended 44 138 234 0.0703 4 15 0.019211
+exclude all files with selected sites
+n 983 method top1 top10 top30 mrr30 vs named won lost p
+plain 34 104 163 0.056 7 17 0.063915
+named 39 114 178 0.0632 0 0 1
+logging_file 39 101 176 0.0626 0 13 0.00024414
+caller 39 112 177 0.0631 2 4 0.6875
+flow 39 108 177 0.0628 0 6 0.03125
+nearest 39 108 178 0.0629 2 8 0.10938
+extended 39 107 176 0.0627 0 7 0.015625
+content hunks only
+n 1296 method top1 top10 top30 mrr30 vs code_named won lost p
+code_named 144 313 426 0.1541 0 0 1
+code_logging_file 144 331 432 0.1552 31 13 0.0095599
+code_anchor 144 345 445 0.1566 42 10 9.0633e-06
+code_caller 144 310 427 0.154 11 14 0.69004
+code_flow 144 298 425 0.1534 1 16 0.00027466
+code_nearest 144 298 431 0.1538 11 26 0.020074
+coverage: tickets with signal, distinct methods, any target, target outside text top30 on misses
+anchor 925 2408 212 22
+caller 625 2232 49 6
+flow 661 3686 12 2
+nearest 862 15450 62 17
+all 906 21963 76 21
+value 565 2870 7 2
+guard 435 1527 6 0
+catch 462 3010 40 12
+argument 233 1055 1 0
+other_argument 111 521 1 1
+param_caller 432 1274 28 2
+typed_flow 620 3358 12 2
+typed_nearest 841 13754 59 16
+extended 719 7285 42 4
+wider 884 12458 98 21
+test N min median max mapped logged direct local 946 1546 13058.5 37138 909 688 198 293
+expected random counts Top1 Top10 0.3232 3.2025
+pre-specified pair flow vs nearest (6, 10, 0.454498291015625)
+n 946 method top1 top10 top30 mrr30 vs named won lost p
+plain 103 263 377 0.1627 9 32 0.00043086
+named 113 286 390 0.1791 0 0 1
+body 129 279 365 0.1889 35 42 0.49438
+masked 123 275 353 0.1818 44 55 0.31488
+severe 94 202 291 0.1375 14 98 1.0756e-16
+literal 90 198 247 0.1325 33 121 5.2512e-13
+residue 13 54 92 0.0256 10 242 6.8444e-59
+within 104 225 264 0.155 28 89 1.3661e-08
+logging_file 113 292 393 0.1798 15 9 0.30746
+anchor 113 307 400 0.1811 26 5 0.0001922
+caller 113 290 392 0.1797 14 10 0.54126
+flow 113 277 390 0.1786 1 10 0.011719
+nearest 113 281 395 0.1791 9 14 0.40487
+all 113 277 388 0.1786 4 13 0.049042
+value 113 278 390 0.1786 0 8 0.0078125
+guard 113 278 390 0.1788 1 9 0.021484
+catch 113 286 393 0.1793 4 4 1
+argument 113 281 390 0.1789 1 6 0.125
+other_argument 113 283 390 0.1789 0 3 0.25
+param_caller 113 286 390 0.1794 8 8 1
+typed_flow 113 278 390 0.1787 1 9 0.021484
+typed_nearest 113 281 394 0.1791 9 14 0.40487
+extended 113 284 392 0.1793 9 11 0.8238
+wider 113 288 392 0.1794 12 10 0.83181
+exclude logger edits
+n 748 method top1 top10 top30 mrr30 vs named won lost p
+plain 28 108 193 0.0709 7 15 0.1338
+named 31 116 203 0.077 0 0 1
+within 4 41 70 0.0219 14 89 1.6028e-14
+logging_file 31 114 206 0.0774 7 9 0.80362
+anchor 31 111 203 0.0767 0 5 0.0625
+caller 31 120 205 0.0778 10 6 0.4545
+flow 31 113 203 0.0768 1 4 0.375
+nearest 31 116 207 0.0774 8 8 1
+extended 31 118 205 0.0775 7 5 0.77441
+exclude all files with selected sites
+n 653 method top1 top10 top30 mrr30 vs named won lost p
+plain 27 88 145 0.0691 7 7 1
+named 30 88 150 0.0742 0 0 1
+logging_file 30 79 150 0.0737 0 9 0.0039062
+caller 30 87 151 0.0743 3 4 1
+flow 30 86 150 0.0739 0 2 0.5
+nearest 30 85 152 0.0741 3 6 0.50781
+extended 30 88 152 0.0744 3 3 1
+content hunks only
+n 946 method top1 top10 top30 mrr30 vs code_named won lost p
+code_named 113 286 390 0.1791 0 0 1
+code_logging_file 113 292 393 0.1798 15 9 0.30746
+code_anchor 113 307 400 0.1811 26 5 0.0001922
+code_caller 113 290 392 0.1797 14 10 0.54126
+code_flow 113 277 390 0.1786 1 10 0.011719
+code_nearest 113 281 395 0.1791 9 14 0.40487
+coverage: tickets with signal, distinct methods, any target, target outside text top30 on misses
+anchor 688 1635 198 11
+caller 468 1886 68 4
+flow 432 2553 18 0
+nearest 575 8461 58 12
+all 625 13085 85 17
+value 368 1911 13 0
+guard 282 1089 13 0
+catch 288 1485 18 8
+argument 211 981 3 1
+other_argument 102 284 1 0
+param_caller 325 1321 45 1
+typed_flow 406 2256 15 0
+typed_nearest 558 7298 45 9
+extended 478 5959 61 5
+wider 609 8820 103 17
