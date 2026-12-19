@@ -1,0 +1,68 @@
+all 120 scenarios 38 eligible targets 119 complete windows 120
+PRIMARY residual vs duration wins losses positive negative p (27, 3, 18, 2, 0.0006275177001953125)
+method top1 top3 mrr missing
+duration 80 107 0.79153 3
+residual 104 118 0.92292 1
+marginal 91 115 0.85722 1
+client 73 80 0.63847 38
+gap 70 78 0.62014 39
+client_residual 76 81 0.65556 38
+volume 11 30 0.25872 1
+requests 17 38 0.31296 1
+post 39 62 0.46927 1
+short (83, 107, 0.79389, 4) (105, 115, 0.92014, 2)
+early (58, 79, 0.56458, 39) (71, 81, 0.63617, 35)
+immediate (49, 70, 0.48889, 49) (66, 73, 0.57222, 47)
+sham (8, 21, 0.14546, 71) (6, 19, 0.12763, 71)
+shuffle observed / min / mean / max / upper p 104 71 77.47 84 0.005
+RE2-TT 90 scenarios 30 eligible targets 89 complete windows 90
+secondary residual vs duration wins losses positive negative p (22, 1, 14, 1, 0.00054931640625)
+method top1 top3 mrr missing
+duration 60 78 0.78037 3
+residual 81 89 0.93889 1
+marginal 73 86 0.88093 1
+client 58 65 0.68463 23
+gap 61 64 0.7 24
+client_residual 61 66 0.70741 23
+volume 7 18 0.2356 1
+requests 2 18 0.20719 1
+post 27 47 0.45721 1
+short (63, 79, 0.79, 4) (81, 87, 0.93426, 2)
+early (56, 73, 0.71204, 15) (71, 78, 0.82508, 11)
+immediate (45, 62, 0.58889, 27) (62, 65, 0.7037, 25)
+sham (6, 15, 0.15098, 48) (3, 12, 0.12018, 48)
+shuffle observed / min / mean / max / upper p 81 55 60.01 65 0.005
+ts-auth-service 18 Top1 duration residual client gap 7 11 0 0
+ts-order-service 18 Top1 duration residual client gap 10 18 14 13
+ts-route-service 18 Top1 duration residual client gap 18 18 18 18
+ts-train-service 18 Top1 duration residual client gap 17 17 17 17
+ts-travel-service 18 Top1 duration residual client gap 8 17 9 13
+cpu 15 Top1 duration residual client gap 11 15 10 12
+delay 15 Top1 duration residual client gap 14 14 12 12
+disk 15 Top1 duration residual client gap 10 14 8 8
+loss 15 Top1 duration residual client gap 7 12 9 11
+mem 15 Top1 duration residual client gap 8 12 12 11
+socket 15 Top1 duration residual client gap 10 14 7 7
+RE3-TT 30 scenarios 8 eligible targets 30 complete windows 30
+secondary residual vs duration wins losses positive negative p (5, 2, 4, 1, 0.5625)
+method top1 top3 mrr missing
+duration 20 29 0.825 0
+residual 23 29 0.875 0
+marginal 18 29 0.78611 0
+client 15 15 0.5 15
+gap 9 14 0.38056 15
+client_residual 15 15 0.5 15
+volume 4 12 0.32806 0
+requests 15 20 0.63028 0
+post 12 15 0.50544 0
+short (20, 28, 0.80556, 0) (24, 28, 0.87778, 0)
+early (2, 6, 0.12222, 24) (0, 3, 0.06944, 24)
+immediate (4, 8, 0.18889, 22) (4, 8, 0.17778, 22)
+sham (2, 6, 0.12889, 23) (3, 7, 0.15, 23)
+shuffle observed / min / mean / max / upper p 23 14 17.46 21 0.005
+ts-auth-service 15 Top1 duration residual client gap 8 8 0 0
+ts-route-service 15 Top1 duration residual client gap 12 15 15 9
+f1 7 Top1 duration residual client gap 5 7 3 2
+f2 7 Top1 duration residual client gap 3 4 3 3
+f3 10 Top1 duration residual client gap 8 7 6 3
+f4 6 Top1 duration residual client gap 4 5 3 1

@@ -1,0 +1,12 @@
+RE3-OB 30 no span IDs or link fields
+errors (30, 30, 1.0, 0)
+raw_count (30, 30, 1.0, 0)
+delay (19, 19, 0.64, 10)
+reporter (0, 0, 0.0, 30)
+ranks changed on removal of duplicate screening [('errors', 0), ('delay', 0)]
+RE2-OB 90 no span IDs or link fields
+errors (10, 11, 0.11667, 79)
+raw_count (10, 11, 0.11667, 79)
+delay (49, 72, 0.69862, 2)
+reporter (0, 0, 0.0, 90)
+ranks changed on removal of duplicate screening [('errors', 0), ('delay', 0)]
