@@ -1,6 +1,5 @@
 """Route by per-service observation gaps in a time window with known origin."""
 
-from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from source import save, CODE, duckdb
 from train_source import cases, paths

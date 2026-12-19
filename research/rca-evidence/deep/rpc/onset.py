@@ -1,7 +1,6 @@
 """Diagnose the 90-second failure: time to symptom, sample size or pre-window?"""
 
-from collections import Counter
-import math, sys, statistics
+import sys, statistics
 from concurrent.futures import ProcessPoolExecutor
 from train_source import cases
 from train_calls import CACHE

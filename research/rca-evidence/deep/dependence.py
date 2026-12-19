@@ -1,8 +1,7 @@
 """Exploratory paired sign-flips, with dependence at the template or project level."""
 
 import csv
-from collections import Counter, defaultdict
-from pathlib import Path
+from collections import Counter
 
 
 def read(path):

@@ -1,7 +1,6 @@
 """Generate one self-contained interactive lab notebook from the published CSV and bundles."""
 
 import json
-from pathlib import Path
 from collections import defaultdict
 from replay import records, BASE
 from inputs import read
