@@ -158,17 +158,17 @@ def locate(evidence, method, changes, inserts):
     }
 
 
-def extract(work, folder, pairs):
+def extract(work, folder, pairs, tenth=False):
     meta = read(folder / "eligibility.csv")
     pairs = {r["issue"]: r for r in read(pairs)}
-    assert len(meta) == len(pairs) == 215
+    assert len(meta) == len(pairs) == (180 if tenth else 215)
     rows = []
     presence = []
     for r in meta:
         key = r["issue"]
         record = pairs[key]
-        repo = work / "ninth" / (r["repo"] + ".git")
-        root = work / "prospective"
+        repo = work / ("tenth" if tenth else "ninth") / (r["repo"] + ".git")
+        root = work / ("prospective-tenth" if tenth else "prospective")
         target = {t["method"] for t in tsv(root / "prior" / (key + "-targets.tsv.gz"))}
         assert len(target) == int(r["gold"])
         assert (
@@ -200,11 +200,11 @@ def extract(work, folder, pairs):
     save(folder / "edit-index.csv", presence)
 
 
-def validate(folder):
+def validate(folder, tenth=False):
     meta = {r["issue"]: r for r in read(folder / "eligibility.csv")}
     data = read(folder / "edit-sites.csv")
     index = {(r["issue"], r["view"]): r for r in read(folder / "edit-index.csv")}
-    assert len(index) == 430 and len(meta) == 215
+    assert len(index) == 2 * len(meta) and len(meta) == (180 if tenth else 215)
 
     def numbers(text):
         return {int(t) for t in text.split()}
@@ -272,10 +272,15 @@ def validate(folder):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--folder", type=Path, default=Path("results/ninth"))
+    p.add_argument("--folder", type=Path)
     p.add_argument("--work", type=Path)
-    p.add_argument("--pairs", type=Path, default=Path("../results/ninth-pairs.csv"))
+    p.add_argument("--pairs", type=Path)
+    p.add_argument("--tenth", action="store_true")
     a = p.parse_args()
+    wave = "tenth" if a.tenth else "ninth"
+    folder = a.folder or Path("results") / wave
     if a.work:
-        extract(a.work, a.folder, a.pairs)
-    validate(a.folder)
+        extract(
+            a.work, folder, a.pairs or Path(f"../results/{wave}-pairs.csv"), a.tenth
+        )
+    validate(folder, a.tenth)

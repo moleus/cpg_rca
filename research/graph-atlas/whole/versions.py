@@ -149,9 +149,9 @@ def match_source(repo, before, after, method):
     return ("same_span" if prior[0][:2] == span else "shifted"), prior[0][0]
 
 
-def row_for(work, versions, r, detail):
+def row_for(work, versions, r, detail, wave="ninth"):
     key, repo = r["issue"], r["repo"]
-    checkout = work / "ninth" / (repo + ".git")
+    checkout = work / wave / (repo + ".git")
     record = versions[key]
     parent = r["parent"]
     ancestor = record["report_ancestor"]
@@ -166,7 +166,12 @@ def row_for(work, versions, r, detail):
     ahead = index(checkout, parent)
     earlier = ahead if ancestor == parent else index(checkout, ancestor)
     assert len(ahead[0]) == int(r["regular_java"])
-    with gzip.open(work / "prospective/roots" / (key + ".gz")) as f:
+    with gzip.open(
+        work
+        / ("prospective-tenth" if wave == "tenth" else "prospective")
+        / "roots"
+        / (key + ".gz")
+    ) as f:
         raw = json.load(f)
     base = {"issue": key, "repo": repo, "ancestor": ancestor, "parent": parent}
     counts = Counter()
@@ -239,14 +244,14 @@ def row_for(work, versions, r, detail):
     return base | dict(counts)
 
 
-def run(work, history, census, dest):
-    versions = {r["issue"]: r for r in read(history) if r["dataset"] == "ninth"}
+def run(work, history, census, dest, wave="ninth"):
+    versions = {r["issue"]: r for r in read(history) if r["dataset"] == wave}
     intake = read(census)
-    assert len(versions) == len(intake) == 215
+    assert len(versions) == len(intake) == {"tenth": 180, "ninth": 215}[wave]
     rows = []
     detail = []
     for i, r in enumerate(intake):
-        rows.append(row_for(work, versions, r, detail))
+        rows.append(row_for(work, versions, r, detail, wave))
         if i % 20 == 0:
             print("audited", i + 1, flush=True)
     dest.mkdir(exist_ok=True, parents=True)
@@ -258,10 +263,17 @@ def run(work, history, census, dest):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("work", type=Path)
-    p.add_argument(
-        "--history", type=Path, default=Path("../results/project-versions.csv")
-    )
-    p.add_argument("--census", type=Path, default=Path("../results/ninth-census.csv"))
-    p.add_argument("--dest", type=Path, default=Path("results/ninth"))
+    p.add_argument("--history", type=Path)
+    p.add_argument("--census", type=Path)
+    p.add_argument("--dest", type=Path)
+    p.add_argument("--tenth", action="store_true")
     a = p.parse_args()
-    run(a.work, a.history, a.census, a.dest)
+    wave = "tenth" if a.tenth else "ninth"
+    h = "tenth-versions" if a.tenth else "project-versions"
+    run(
+        a.work,
+        a.history or Path(f"../results/{h}.csv"),
+        a.census or Path(f"../results/{wave}-census.csv"),
+        a.dest or Path("results") / wave,
+        wave,
+    )

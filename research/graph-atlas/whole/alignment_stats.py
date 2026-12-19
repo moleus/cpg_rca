@@ -8,7 +8,7 @@ from inference import paired, save
 from verify import read
 
 
-def run(folder):
+def run(folder, tenth=False):
     rows = read(folder / "alignment.csv")
     group = defaultdict(list)
     unique = set()
@@ -17,7 +17,7 @@ def run(folder):
         assert key not in unique
         unique.add(key)
         group[r["issue"]].append(r)
-    assert len(rows) == len({r["issue"] for r in rows}) == 215
+    assert len(rows) == len({r["issue"] for r in rows}) == (180 if tenth else 215)
     assert group.keys() <= {r["issue"] for r in rows}
     states = Counter()
     frame_rows = []
@@ -125,5 +125,7 @@ def run(folder):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--folder", type=Path, default=Path("results/ninth"))
-    run(p.parse_args().folder)
+    p.add_argument("--folder", type=Path)
+    p.add_argument("--tenth", action="store_true")
+    a = p.parse_args()
+    run(a.folder or Path("results") / ("tenth" if a.tenth else "ninth"), a.tenth)
