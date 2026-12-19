@@ -1,0 +1,3 @@
+issue	wave	file	method	line	field	key	wrapper	writes	lookups	target
+ZEPPELIN-1833	ninth	zeppelin-interpreter/src/main/java/org/apache/zeppelin/interpreter/remote/ClientFactory.java	destroyObject	71	clientSocketMap	Client	PooledObject	60	containsKey@73 get@74 remove@75	1
+ZEPPELIN-449	ninth	zeppelin-interpreter/src/main/java/org/apache/zeppelin/interpreter/remote/ClientFactory.java	destroyObject	71	clientSocketMap	Client	PooledObject	60	containsKey@73 get@74 remove@75	0

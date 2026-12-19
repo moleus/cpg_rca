@@ -9,6 +9,8 @@ Use the same historical roots, unlimited receiver traversal and score increment 
 
 ## Cloud replay
 
+The [completed replay](whole/ELEMENTS.md) includes the compiler controls, ranking results and the ceiling imposed by the distance bonus. See also the [separate historical comparison](whole/PAST-RANKING.md).
+
 This checkpoint defines the experiment. No outcome is credited until the compiler checks, positive and negative controls and full replay pass. Reuse the [cloud cache](tenth-project.md#replay) and its original build metadata. Set RUN to a disposable working directory separate from source and published tables.
 
 ```sh

@@ -1,5 +1,9 @@
 # RCA graph atlas — 2026-12-19
 
+**Eleventh evaluation.** [313 parent snapshots and overlap checks](eleventh-inputs.md) · [Frozen test-to-production experiment](project-witness.md)
+
+**Where the difficult cases are lost.** [73 stage audits](path-diagnosis.md) · [A shared socket map across two incidents](project-maps.md) · [Expanded graph and scoring limits](whole/ELEMENTS.md) · [Log context controls](whole/CONTEXT.md) · [Earlier 313 full rankings](whole/PAST-RANKING.md)
+
 **Tenth prospective evaluation.** [11/41 Top-10 across nine new projects](tenth-results.md) · [Coverage by stage](results/tenth-gate.csv) · [41 patch reviews](tenth-review.md) · [Source checks across 736 snapshots](whole/INVENTORY.md)
 
 [Request identity across 736 reports](project-requests.md) · [Falcon filter and layout checks](results/tenth-context.csv) · [Tenth frame relocation](results/tenth-relocation.csv)
