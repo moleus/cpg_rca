@@ -1,0 +1,99 @@
+import java.lang.management.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class CubeMetastoreClient {
+    static final class HiveException extends Exception {
+        HiveException(String text, Exception cause) { super(text, cause); }
+    }
+
+    static final class MetastoreConstants {
+        static final String TABLE_TYPE_KEY = "kind";
+    }
+
+    enum CubeTableType { CUBE }
+
+    static final ThreadLocal<Integer> accesses = ThreadLocal.withInitial(() -> 0);
+
+    record Table(boolean broken) {
+        Map<String, String> getParameters() {
+            accesses.set(accesses.get() + 1);
+            return broken ? null : Map.of("kind", "CUBE");
+        }
+    }
+
+    static final class Client {
+        final AtomicInteger loads = new AtomicInteger();
+
+        Table getTable(String name) throws HiveException {
+            loads.incrementAndGet();
+            return new Table(false);
+        }
+    }
+
+    final Client client = new Client();
+    final Map<String, Table> allHiveTables = new ConcurrentHashMap<>();
+    final Map<String, Table> allCubes = Map.of();
+    final boolean allCubesPopulated = false;
+    final boolean enableCaching;
+
+    CubeMetastoreClient(boolean caching) { enableCaching = caching; }
+    Client getClient() { return client; }
+
+    String observe() throws HiveException {
+        accesses.set(0);
+        try {
+            if (!isCube(" facts ")) throw new AssertionError();
+            return "OK,0,0," + accesses.get();
+        } catch (NullPointerException e) {
+            var a = e.getStackTrace();
+            if (!a[0].getMethodName().equals("isCube") ||
+                !a[1].getMethodName().equals("isCube")) throw e;
+            return "NPE," + a[0].getLineNumber() + "," + a[1].getLineNumber() + "," + accesses.get();
+        }
+    }
+
+    void waitForMiss(Thread t) throws InterruptedException {
+        ThreadMXBean bean = ManagementFactory.getThreadMXBean();
+        long stop = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+        while (System.nanoTime() < stop) {
+            ThreadInfo info = bean.getThreadInfo(t.threadId(), 12);
+            if (info == null) throw new AssertionError("worker ended");
+            if (info.getThreadState() == Thread.State.BLOCKED &&
+                info.getLockOwnerId() == Thread.currentThread().threadId() &&
+                info.getLockInfo().getIdentityHashCode() == System.identityHashCode(allHiveTables) &&
+                info.getStackTrace()[0].getMethodName().equals("getTable")) return;
+            Thread.sleep(1);
+        }
+        throw new AssertionError("unobserved monitor");
+    }
+
+    String run(String mode) throws Exception {
+        boolean block = Set.of("same", "other", "disabled").contains(mode);
+        if (mode.equals("warm") && !isCube("facts")) throw new AssertionError();
+        if (mode.equals("missing_metadata")) allHiveTables.put("facts", new Table(true));
+        FutureTask<String> f = new FutureTask<>(this::observe);
+        Thread t = new Thread(f, "reader");
+        if (block) {
+            synchronized (allHiveTables) {
+                t.start();
+                waitForMiss(t);
+                if (!isCube(mode.equals("other") ? "events" : "FACTS")) throw new AssertionError();
+            }
+        } else {
+            t.start();
+        }
+        String result = f.get(5, TimeUnit.SECONDS);
+        t.join();
+        return mode + "," + (block ? 1 : 0) + "," + result + "," +
+            client.loads.get() + "," + (allHiveTables.containsKey("facts") ? 1 : 0);
+    }
+
+    public static void main(String[] args) throws Exception {
+        Locale.setDefault(Locale.ROOT);
+        for (String mode : args) {
+            CubeMetastoreClient c = new CubeMetastoreClient(!mode.equals("disabled"));
+            System.out.println(c.run(mode));
+        }
+    }
