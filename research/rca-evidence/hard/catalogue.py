@@ -27,6 +27,7 @@ def merged():
             "header_ranks",
             "intake_review",
             "decisions_review",
+            "attached",
         )
         if (HERE / (name + ".csv")).exists()
     ]
@@ -46,6 +47,12 @@ def merged():
                 }
             if "rows_updated" in o:
                 o = {"chain_full": o["after"], "chain_rows": o["rows_updated"]}
+            if "original_calls" in o:
+                o = {
+                    "att_" + j: x
+                    for j, x in o.items()
+                    if j not in ("issue", "repo", "cohort", "template_group")
+                }
             if "reason" in o:
                 o = {"audit_kind": o["kind"], "audit_note": o["reason"]}
             if "rating" in o:

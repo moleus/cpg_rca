@@ -23,6 +23,8 @@ label{display:flex;flex-direction:column;gap:4px;min-width:0}label>*{font-size:1
 <option value="strict">419 · за пределами файлов и соседей</option>
 <option value="strict_clean">398 · строгие с перепроверкой кадров</option>
 <option value="strict_original">253 · строгие без правок описания и имени*</option>
+<option value="attachments">51 · ранние вложения с логами</option>
+<option value="att_hard">29 · сложные с вложениями</option>
 <option value="transfer">2 060 · все восемь проверочных проектов</option>
 <option value="dev">1 296 · разработка на Hive и Hadoop</option>
 <option value="scored">3 356 · все с индексом методов</option>
@@ -64,6 +66,9 @@ label{display:flex;flex-direction:column;gap:4px;min-width:0}label>*{font-size:1
 <details open><summary>Что означает сложность</summary>
 <p>В 928 случаях целевой метод не совпал с привязанным местом печати или с именем файла и метода в распознанном кадре. Проверка других форм записи оставила 879. Для 419 строгих нужен хотя бы один якорь, исключены файлы точек наблюдения и найденные непосредственные соседи. Перепроверка форматов оставила 398.</p>
 <p>* В 253 также нет следов правки описания в проверенной истории и совпадения имени метода длиной от пяти знаков с одним из извлечённых буквенных токенов. Это ограниченный тест утечки.</p></details>
+<details><summary>Что меняют вложения</summary>
+<p>У 51 проверочной заявки есть ранние текстовые вложения с распознанными логами. Среди 29 сложных случаев модель с вызовами дала 7 попаданий в десятку, добавление всех распознанных строк дало 6, короткое окно вокруг общего сообщения дало 10. Текстовая модель с таким же окном тоже нашла 10. Граф и привязки зафиксированы. Проверено изменение слов запроса.</p>
+<p>В окне берутся две принятые строки до и после совпадения. В случайном контроле сохраняются совпадающие сообщения и такое же число строк файла. У 13 из 29 сложных обнаружен также общий фрагмент с совпадением времени до секунды. Полнота вложений неизвестна.</p></details>
 <details><summary>Что можно утверждать о данных</summary>
 <p>Доступны фрагменты в Jira. Их полноту относительно реального процесса измерить без парного полного журнала нельзя. Маркер пропусков включает сжатые Java-кадры, многоточия, слова об усечении и внутреннюю обрезку строк. Классы симптомов и правок определены правилами. Смена формата может менять метку.</p>
 <p>Покрытие вызовов делит число выражений с возможной целью на все учтённые вызовы. Большие проекты вносят больше выражений. Это статическая оценка. Исполнение конкретного перехода неизвестно.</p></details>
@@ -100,7 +105,7 @@ function bars(values,n){return values.map(([key,x,c])=>`<div class="smallrow"><s
 function render(){
  page=0;left=v('left');right=v('right');cut=+v('cut')
  const scope=v('scope'),test=r=>['test','fresh'].includes(r.split)
- selected=rows.filter(r=>(scope==='all'||(scope==='transfer'?test(r):scope==='hard'?test(r)&&r.cohort==='hard':scope==='dev'?r.split==='dev':['scored','frames_only'].includes(scope)?r.section===scope:test(r)&&r[scope]===1))&&filters.every(k=>!v(k)||v(k)===r[k]))
+ selected=rows.filter(r=>(scope==='all'||(scope==='attachments'?r.att_base!=='':scope==='att_hard'?r.att_base!==''&&r.cohort==='hard':scope==='transfer'?test(r):scope==='hard'?test(r)&&r.cohort==='hard':scope==='dev'?r.split==='dev':['scored','frames_only'].includes(scope)?r.section===scope:test(r)&&r[scope]===1))&&filters.every(k=>!v(k)||v(k)===r[k]))
  const g=selected,{n,a,b,w,l}=compare(g),p=g.filter(r=>r.section==='scored'),m=p.length,t=g.filter(r=>r.targets!==''),z=t.length
  $('caption').textContent=`${fmt(g.length)} заявок в срезе. Оба ранга доступны у ${fmt(n)}. Пропуски поиска входят в знаменатель.`+(g.some(r=>r.split==='dev')?' Включены обучающие проекты.':'')+([left,right].some(k=>k.includes('mask')||k.includes('special'))?' Здесь используется условие отсутствия прямой цели.':'')
  html('tiles',[[fmt(g.length),'Заявок',new Set(g.map(r=>r.repo)).size+' проектов',''],[pct(a,n),'А · Top-'+cut,fmt(a)+' из '+fmt(n),'blue'],[pct(b,n),'Б · Top-'+cut,fmt(b)+' из '+fmt(n),'green'],[diff(a,b,n),'Разница, п. п.',`+${w} / −${l} заявок`,b<a?'bad':'green']].map(([x,s,d,c])=>`<div><b>${s}</b><strong class="${c}">${x}</strong><small>${d}</small></div>`).join(''))
@@ -145,6 +150,7 @@ $('items').onclick=e=>{
  box('span','   ·   ')
  link('Изменения в GitHub',`https://github.com/apache/${r.repo}/commit/${r.fix}`)
  box('p','Признаки правки — '+(r.patch_tags||r.peer_hypothesis||'не определены')+'. '+(r.cue?'В дополнительных строках — '+r.cue+'. ':'')+(r.review_note?'Проверка v1 — '+r.review_note+'.':''))
+ if(r.att_base!=='')box('p','Строк в описании — '+r.att_base+', во вложении — '+r.att_additional+'. Общих нормализованных сообщений — '+r.att_shared+'.')
  if(r.audit_note)box('p','Проверка правки вручную — '+r.audit_note+'.')
  if(r.stage)box('p',`Модель с локальными связями — ${label('stage',r.stage)}. Методов в снимке — ${fmt(r.bodies)}. Исходный список — ${fmt(r.pool)}, расширенный — ${fmt(r.expanded_pool)}. Привязка лога или стека — ${label('binding',r.binding)}.`)
  if(r.extra_frame)box('p','В мягком разборе кадров есть прямое совпадение. Этот случай исключён из очищенного среза.')
@@ -164,6 +170,11 @@ $('save').onclick=()=>{
 $('prev').onclick=()=>{page--;listing()};$('next').onclick=()=>{page++;listing()}
 $('query').oninput=$('outcome').onchange=()=>{page=0;listing()}
 for(let id of [...filters,'scope','left','right','group','cut'])$(id).onchange=render
+$('scope').onchange=()=>{
+ if(['att_hard','attachments'].includes(v('scope'))){$('left').value='att_original_calls';$('right').value='att_near2_calls'}
+ else if(v('left').startsWith('att_')||v('right').startsWith('att_')){$('left').value='lex_w';$('right').value='graph_w'}
+ render()
+}
 function reset(){for(let k of [...filters,'query','outcome'])$(k).value='';$('scope').value='hard';$('left').value='lex_w';$('right').value='graph_w';$('cut').value='10';$('group').value='symptom_v2';$('more').open=false;render()}
 $('reset').onclick=reset;reset()
 </script></html>

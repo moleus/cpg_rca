@@ -12,10 +12,45 @@ from analysis import pair
 
 CACHE = TEMP / "attached"
 OPTIONS = ["original", "combined", "near2"]
+SIDES = ["before", "after", "sampled"]
+
+
+def neighbors(text):
+    from evaluate import norm, extract, CACHE as SOURCE
+    import random, hashlib
+
+    for v in text.values():
+        for key in SIDES:
+            v[key] = v["original"][:]
+    for r in read(LAB / "quality/attachments/sources.csv"):
+        key = r["issue"]
+        v = text[key]
+        body = (SOURCE / r["id"]).read_bytes()
+        assert hashlib.sha256(body).hexdigest() == r["sha256"]
+        lines = extract(body)
+        seen = {norm(x) for x in v["original"]}
+        anchors = {i for i, x in enumerate(lines) if norm(x) in seen}
+        before = {j for i in anchors for j in range(max(0, i - 2), i + 1)}
+        after = {j for i in anchors for j in range(i, min(i + 3, len(lines)))}
+        rng = random.Random("20261219/" + r["id"])
+        random_lines = anchors | set(
+            rng.sample(
+                sorted(set(range(len(lines))) - anchors),
+                len(before | after) - len(anchors),
+            )
+        )
+        assert len(random_lines) == len(before | after)
+        for tag, picks in zip(SIDES, [before, after, random_lines], strict=True):
+            v[tag].extend(lines[j] for j in sorted(picks))
+    assert all(len(v["near2"]) == len(v["sampled"]) for v in text.values())
 
 
 def run_repo(repo):
-    import extract
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("hard_extract", HERE / "extract.py")
+    extract = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(extract)
 
     extract.TEMP = CACHE
     extract.BINARY = CACHE / "probe"
@@ -23,12 +58,15 @@ def run_repo(repo):
     extract.run(repo, set(json.loads((CACHE / "intake.json").read_bytes())))
 
 
-def prepare():
+def prepare(sides):
+    options = SIDES if sides else OPTIONS
     sys.path.insert(0, str(LAB / "quality/attachments"))
     from evaluate import read_inputs
     from prepare import TEXT
 
     items, text = read_inputs()
+    if sides:
+        neighbors(text)
     CACHE.mkdir(exist_ok=True, parents=True)
     parsed = json.loads((TEMP / "intake.json").read_bytes())
     original = json.loads((TEMP / "input.json").read_bytes())
@@ -38,7 +76,7 @@ def prepare():
             continue
         views = []
         rows = text[key]
-        for name in OPTIONS:
+        for name in options:
             assert rows[name][: len(rows["original"])] == rows["original"]
             logs = rows[name][len(rows["original"]) :]
             extra = " ".join(TEXT.findall(" ".join(logs)))
@@ -83,18 +121,24 @@ def prepare():
                 starts.append(starts[-1] + n)
     assert set(keys) == set(inputs)
     np.savez_compressed(
-        HERE / "attached.npz", keys=keys, data=np.concatenate(data), starts=starts
+        HERE / ("side.npz" if sides else "attached.npz"),
+        keys=keys,
+        data=np.concatenate(data),
+        starts=starts,
     )
 
 
-def evaluate():
+def evaluate_group(sides):
+    options = SIDES if sides else OPTIONS
     labels = indexed(read("ledger.csv"))
     prev = indexed(read("header_ranks.csv"))
     truth = indexed(jsondata("answers"))
     matches = indexed(read(LAB / "quality/attachments/alignment.csv"))
     meta = indexed(read(LAB / "quality/attachments/ranks.csv"))
     out = []
-    with np.load(HERE / "attached.npz", allow_pickle=False) as g:
+    with np.load(
+        HERE / ("side.npz" if sides else "attached.npz"), allow_pickle=False
+    ) as g:
         x = g["data"]
         starts = g["starts"]
         keys = g["keys"].tolist()
@@ -110,7 +154,7 @@ def evaluate():
             shared=int(p["shared"]),
             aligned=int(matches[k]["clock_and_tail"]),
         )
-        for idx, tag in enumerate(OPTIONS):
+        for idx, tag in enumerate(options):
             a = x[i:j]
             u = 2 + idx * 4
             f = FEATURES
@@ -132,14 +176,23 @@ def evaluate():
                 rank = hitrank(
                     score(spec["model"], m[:, [f.index(c) for c in cols]]), y
                 )
-                if idx == 0:
+                if tag == "original":
                     assert rank == int(prev[k][name]), (k, rank, prev[k][name])
                 r[tag + ("_calls" if use else "_text")] = rank
             r[tag + "_bm"] = min((v for v in m[y, f.index("logs")] if v), default=0)
             r[tag + "_covered"] = int(y.any())
-        assert r["original_bm"] == int(labels[k]["logs"])
+        if not sides:
+            assert r["original_bm"] == int(labels[k]["logs"])
         out.append(r)
     assert len(out) == 51
+    return out
+
+
+def evaluate():
+    out = evaluate_group(False)
+    extra = indexed(evaluate_group(True))
+    for r in out:
+        r.update(extra[r["issue"]])
     write("attached.csv", out)
     summary = []
     for group, g in [
@@ -149,7 +202,7 @@ def evaluate():
         ("aligned_hard", [r for r in out if r["aligned"] and r["cohort"] == "hard"]),
     ]:
         for suffix in ["bm", "text", "calls"]:
-            for tag in OPTIONS[1:]:
+            for tag in OPTIONS[1:] + SIDES:
                 rec = pair(g, "original_" + suffix, tag + "_" + suffix)
                 summary.append(dict(group=group, **rec))
                 print(
@@ -162,10 +215,15 @@ def evaluate():
                     rec["wins"],
                     rec["losses"],
                 )
+            summary.append(
+                dict(group=group, **pair(g, "sampled_" + suffix, "near2_" + suffix))
+            )
     write("attachment_pairs.csv", summary)
 
 
 if __name__ == "__main__":
     if "--prepare" in sys.argv:
-        prepare()
+        prepare(False)
+    if "--prepare" in sys.argv or "--sides" in sys.argv:
+        prepare(True)
     evaluate()

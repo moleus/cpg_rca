@@ -29,6 +29,14 @@ ALGORITHMS = {
     "prior_graph": "История и граф",
     "trained_symptom_v2": "Выбор модели по симптому",
     "trained_binding": "Выбор по типу привязки",
+    "att_original_calls": "Вложения · исходный ввод с вызовами",
+    "att_combined_calls": "Вложения · все строки с вызовами",
+    "att_near2_calls": "Вложения · ±2 и вызовы",
+    "att_before_calls": "Вложения · две до и вызовы",
+    "att_after_calls": "Вложения · две после и вызовы",
+    "att_sampled_calls": "Вложения · случайные строки и вызовы",
+    "att_original_text": "Вложения · исходный текст",
+    "att_near2_text": "Вложения · ±2 и текст",
     "header_text": "Заголовки JVM · привязки",
     "header_calls": "Заголовки JVM · вызовы",
     "loose_text": "Свободный ввод · привязки",
@@ -48,7 +56,7 @@ ALGORITHMS = {
     "special_text": "Условно · только сложные, текст",
     "special_graph": "Условно · только сложные, граф",
 }
-KEYS = "issue repo fix parent cue audit_kind audit_note section split signal symptom_v2 label_source symptom patch_kind patch_tags peer_hypothesis distance binding stage cohort hard_clean strict_clean strict_original strict no_token unmodified extra_frame review_v1 review_note targets mapped_files events matched_events routed_events timed frames throw_lines clipped cut_hint request_hint sites matched_stack flow_sites typed_flow_sites code_connected java files parsed_clean bodies calls resolved typed_body pool covered base_text_covered expanded_pool expanded_covered stack_pair_rank line_inside other_rank wide_bm".split()
+KEYS = "issue repo fix parent att_base att_additional att_shared att_aligned cue audit_kind audit_note section split signal symptom_v2 label_source symptom patch_kind patch_tags peer_hypothesis distance binding stage cohort hard_clean strict_clean strict_original strict no_token unmodified extra_frame review_v1 review_note targets mapped_files events matched_events routed_events timed frames throw_lines clipped cut_hint request_hint sites matched_stack flow_sites typed_flow_sites code_connected java files parsed_clean bodies calls resolved typed_body pool covered base_text_covered expanded_pool expanded_covered stack_pair_rank line_inside other_rank wide_bm".split()
 
 
 def run():
