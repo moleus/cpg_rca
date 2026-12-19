@@ -1,0 +1,4 @@
+issue	method	receiver	origin	cache	prior_rank	distance_rank	target
+LENS-223	lens-driver-hive/src/main/java/org/apache/lens/driver/hive/HiveDriver.java:667-717 getClient	2	inline	0	7	6	0
+LENS-439	lens-cube/src/main/java/org/apache/lens/cube/metadata/CubeMetastoreClient.java:1084-1103 getTable	2	argument	1	16	12	1
+ZEPPELIN-5042	jdbc/src/main/java/org/apache/zeppelin/jdbc/JDBCInterpreter.java:377-386 getJDBCConfiguration	2	inline	0	13765	149	0
