@@ -71,6 +71,11 @@ class Worker:
                     "-Xss4m",
                     *(["-Dwhole.detail=true"] if self.detail else []),
                     *(["-Dwhole.extra=true"] if self.extra else []),
+                    *(
+                        ["-Dwhole.placebo=true"]
+                        if os.getenv("WHOLE_PLACEBO") == "1"
+                        else []
+                    ),
                     f"-XX:ActiveProcessorCount={self.cpus}",
                     "-XX:+UseParallelGC",
                     *(
