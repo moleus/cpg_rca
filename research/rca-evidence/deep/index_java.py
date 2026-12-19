@@ -256,6 +256,8 @@ def build_index(repo, pool):
             wanted - set(r[0] for r in con.execute("select sha from blobs"))
         )
         print(repo, "distinct", len(wanted), "remaining", len(remaining), flush=True)
+        # Start worker processes before opening Git pipes so they cannot inherit stdin.
+        pool.submit(int, 0).result()
         stream = batch(repo, remaining)
         pending = set()
         received = 0

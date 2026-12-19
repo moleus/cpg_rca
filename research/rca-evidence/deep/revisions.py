@@ -2,11 +2,15 @@
 Cache only local description fields, dates and edit chains, never users.
 """
 
-import json, subprocess, time, sys
-from urllib.parse import urlencode
-from datetime import datetime
-from inputs import TMP, BASE, root, build, cases, read, write
+import json
+import subprocess
+import sys
+import time
 from collections import Counter
+from datetime import datetime
+from urllib.parse import urlencode
+
+from inputs import BASE, TMP, build, cases, read, root, write
 
 CACHE = TMP / "edits"
 CACHE.mkdir(exist_ok=True)

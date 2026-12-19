@@ -1,9 +1,11 @@
 """Generate paired observations from the exact same issues. No target paths."""
 
-import json, re
+import json
+import re
 from collections import Counter
-from inputs import TMP, build, cases, tree, write
 from dataclasses import dataclass
+
+from inputs import TMP, build, cases, tree, write
 
 WEIGHT = {
     "FATAL": 6,

@@ -1,10 +1,14 @@
 """Kept separate from retrieval. Shared boundary convention with atlas d9b468e."""
 
-import json, re, subprocess, sys
+import json
+import re
+import subprocess
 from collections import Counter
+
 import tree_sitter as ts
-from inputs import BASE, TMP, root, cases, tree, read, write
-from index_java import LANG, PARSER, captures, field, row, name
+
+from index_java import LANG, PARSER, captures, field, name, row
+from inputs import BASE, TMP, cases, read, root, tree, write
 
 Q = ts.Query(LANG, "[(method_declaration) (constructor_declaration)] @m")
 HUNK = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
