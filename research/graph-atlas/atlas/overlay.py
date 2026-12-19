@@ -45,9 +45,9 @@ additional = [
 ]
 
 
-def build():
+def build(carriers=False):
     dest.mkdir(exist_ok=True, parents=True)
-    classes = dest / "classes"
+    classes = dest / ("carrier-classes" if carriers else "classes")
     classes.mkdir(exist_ok=True)
     visitor = Path("runtime/VariableGraph.java").read_bytes()
     assert (
@@ -65,13 +65,21 @@ def build():
         ("public final class Whole", "public class Whole"),
         (
             "new Whole(Trees.instance(task),seeds,out,dump)",
-            "new Overlay(task,seeds,out,dump)",
+            "new Carriers(task,seeds,out,dump)"
+            if carriers
+            else "new Overlay(task,seeds,out,dump)",
         ),
     ]:
         assert base.count(before) == 1
         base = base.replace(before, after)
     source = classes / "Whole.java"
     source.write_text(base)
+    overlay = Path("runtime/Overlay.java")
+    if carriers:
+        body = overlay.read_text()
+        assert body.count("final class Overlay") == 1
+        overlay = classes / "Overlay.java"
+        overlay.write_text(body.replace("final class Overlay", "class Overlay"))
     subprocess.run(
         [
             "java",
@@ -83,7 +91,8 @@ def build():
             classes,
             variable,
             source,
-            "runtime/Overlay.java",
+            overlay,
+            *(["runtime/Carriers.java"] if carriers else []),
             "whole/Detail.java",
             "whole/Extra.java",
             "whole/Placebo.java",
@@ -98,7 +107,7 @@ class Capture(Worker):
         self.rows = []
 
         def accept(line):
-            if line.startswith((b"V\t", b"R\t", b"L\t")):
+            if line.startswith((b"V\t", b"R\t", b"L\t", b"U\t", b"H\t")):
                 self.rows.append(line.decode().rstrip("\n").split("\t"))
             write(line)
 

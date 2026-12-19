@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+**Tenth prospective evaluation.** [11/41 Top-10 across nine new projects](tenth-results.md) · [Coverage by stage](results/tenth-gate.csv) · [41 patch reviews](tenth-review.md) · [Source checks across 736 snapshots](whole/INVENTORY.md)
+
 [Request identity across 736 reports](project-requests.md) · [Falcon filter and layout checks](results/tenth-context.csv) · [Tenth frame relocation](results/tenth-relocation.csv)
 
 **Ninth prospective evaluation.** [11/32 primary Top-10 hits across six new projects](ninth-results.md) · [Paired stage checks](results/ninth-gate.csv) · [Training control](whole/CALIBRATION.md) · [Tenth evaluation protocol](tenth-project.md)
