@@ -9,3 +9,5 @@ python3 -B verify.py maven --root "$RUN/peer"
 ```
 
 Omit the project filter and output override for the complete earlier group. The compiler runner checkpoints each projection separately. A failure is logged and skipped so other cases can run. Scoring requires all expected projections, including failed cases after a successful retry.
+
+TIKA-4739 at a2bc3513ac9c2dd6d0f63ea37363c3a3ec172cb4 hit the same compiler assertion. The last class in the task listener was PipesParsingHelper. The parent dependency management specifies jakarta.ws.rs-api 4.0.0. Providing that single signature jar permitted 1,392 production and 2,047 all-source files to be processed. The output marks jakarta_ws_api. The case is also in the 89-report diagnostic sample. Rebuild the three matched scopes via `python3 -B run.py --cohort past --issues TIKA-4739 --rescue --out repaired`. Run each affected issue separately and keep the original selected results in the main folder. Both retries use hashes from rescue.py. The main and sensitivity comparisons exclude the marked rows together only in the explicit omission control.

@@ -9,6 +9,7 @@ import random
 from contextlib import contextmanager
 from pathlib import Path
 
+from rescue import PINS
 from source import cases, work
 from worker import modes, scopes
 
@@ -262,11 +263,12 @@ def evaluate(group, compiled, output, subset=None, repaired=None):
         t.writerow(["issue", "method"])
         for r in rows:
             key = r["issue"]
-            folder = repaired if repaired and key == "MNG-8469" else compiled
+            folder = repaired if repaired and key in PINS else compiled
             for s in scopes:
                 a, b = compare(folder, r, s, f, p, diagnostics)
-                if key == "MNG-8469" and repaired:
-                    assert a["resolver_api"] == "2.0.5"
+                if key in PINS and repaired:
+                    field, coord, _ = PINS[key]
+                    assert a[field] == coord.rsplit(":", 1)[1]
                 stats.append(a)
                 ranks.append(b)
             for k in sorted(

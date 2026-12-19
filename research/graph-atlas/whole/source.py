@@ -251,7 +251,7 @@ def prepare(r):
             return r["issue"], info["java"], info["source_bytes"], info["fallback"]
         d = manifest(r)
         return r["issue"], len(d["files"])
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - return a per-snapshot failure to the batch
         return r["issue"], "FAILED", repr(e)[:360]
 
 

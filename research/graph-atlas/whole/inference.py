@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
+from rescue import PINS
 from verify import read
 
 
@@ -117,7 +118,7 @@ def compare(by, group):
                 value(trio[new], metric, nm),
             )
             for key, trio in sorted(by.items())
-            if key != drop
+            if key not in drop.split("|")
         ]
         tests.append(
             dict(
@@ -142,9 +143,10 @@ def compare(by, group):
         pair(metric, "production", "receiver")
         for om in ("receiver", "values", "log", "bothcall", "shuffle", "hard"):
             pair(metric, "all", "baseline", nm=om)
-        if "MNG-8469" in by:
-            pair(metric, "selected", "receiver", drop="MNG-8469")
-            pair(metric, "all", "baseline", drop="MNG-8469")
+        exclude = "|".join(sorted(by.keys() & PINS.keys()))
+        if exclude:
+            pair(metric, "selected", "receiver", drop=exclude)
+            pair(metric, "all", "baseline", drop=exclude)
     return tests
 
 

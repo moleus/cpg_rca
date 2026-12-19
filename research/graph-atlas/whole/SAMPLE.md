@@ -7,5 +7,7 @@ The earlier reports lack the eighth line projection. Exclude exact-line variants
 Run the full primary replay first. For the selected cases request only all Java. On a fresh class directory built by build.sh run the following from whole. A failed JVM leaves already completed reports intact. Use a larger heap and the same output directory to retry any failures.
 
 ```sh
-WHOLE_PLACEBO=1 python3 -B run.py --detail --extra --scopes all --cohort past --out sample --issues $(python3 -B sample.py)
+export WHOLE_PLACEBO=1
+python3 -B run.py --detail --extra --scopes all --cohort past --out sample --rescue --issues TIKA-4739
+python3 -B run.py --detail --extra --scopes all --cohort past --out sample --issues $(python3 -B sample.py | tr ' ' '\n' | grep -v '^TIKA-4739$')
 ```

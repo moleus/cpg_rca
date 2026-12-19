@@ -33,18 +33,22 @@ def run(args):
                 assert hashlib.sha256(jar.read_bytes()).hexdigest() == dep["sha256"]
                 paths.append(str(jar.resolve()))
         signatures = os.pathsep.join(paths)
-    if args.resolver:
-        if args.signatures or [r["issue"] for r in chosen] != ["MNG-8469"]:
-            raise ValueError("the resolver rescue is restricted to MNG-8469")
+    rescue = None
+    if args.resolver or args.rescue:
         from dependencies import resolve
+        from rescue import PINS
 
+        if args.signatures or len(chosen) != 1:
+            raise ValueError("use rescue on one pinned report at a time")
+        target = chosen[0]["issue"]
+        if args.resolver and target != "MNG-8469":
+            raise ValueError("the resolver rescue is restricted to MNG-8469")
+        field, coord, sha = PINS[target]
         (work / "lib").mkdir(exist_ok=True)
-        artifact = resolve("org.apache.maven.resolver:maven-resolver-api:2.0.5")
-        assert (
-            artifact["sha256"]
-            == "90db5edf3b35351c5d4eac42a6c003b7d8cec216e61578b91cbfe9c2c7348543"
-        )
+        artifact = resolve(coord)
+        assert artifact["sha256"] == sha
         signatures = str(work / "lib" / artifact["filename"])
+        rescue = (field, coord.rsplit(":", 1)[1])
     worker = Worker(args.heap, args.cpus, signatures, args.detail, args.extra)
     dest = work / args.out
     dest.mkdir(exist_ok=True, parents=True)
@@ -57,7 +61,7 @@ def run(args):
             files, attrs = sources(row)
             seeds = roots(key)
             ids = manifest(row)["files"]
-        except Exception:
+        except Exception:  # noqa: BLE001 - record each failed snapshot and continue the census
             traceback.print_exc()
             print("FAILED", key, "input", flush=True)
             continue
@@ -102,8 +106,8 @@ def run(args):
                     stack=len(seeds["stack"]),
                     input_manifest=filehash({k: ids[k] for k in raw}),
                 )
-                if args.resolver:
-                    total["resolver_api"] = "2.0.5"
+                if rescue:
+                    total[rescue[0]] = rescue[1]
                 stage = report.with_suffix(".json.writing")
                 stage.write_text(json.dumps(total, sort_keys=True))
                 stage.replace(report)
@@ -119,7 +123,7 @@ def run(args):
                     sec,
                     flush=True,
                 )
-            except Exception:
+            except Exception:  # noqa: BLE001 - record each failed snapshot and continue the census
                 traceback.print_exc()
                 print("FAILED", key, scope, flush=True)
                 worker.close()
@@ -146,4 +150,5 @@ if __name__ == "__main__":
     p.add_argument("--signatures", action="store_true")
     p.add_argument("--restart", action="store_true")
     p.add_argument("--resolver", action="store_true")
+    p.add_argument("--rescue", action="store_true")
     run(p.parse_args())

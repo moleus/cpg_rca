@@ -6,6 +6,7 @@ import gzip
 import hashlib
 from pathlib import Path
 
+from rescue import PINS
 from score import save
 from source import work
 
@@ -23,7 +24,7 @@ def emit(root, label, dest, compiled):
             methods = nodes = 0
             graph = None
             folder = compiled
-            if r.get("resolver_api", "0") != "0":
+            if key in PINS:
                 folder = work / "repaired"
             with (
                 gzip.open(folder / name, "rb") as src,
