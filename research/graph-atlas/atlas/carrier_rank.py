@@ -76,7 +76,7 @@ def release(name, rows):
             out.writestr(zipfile.ZipInfo(path), raw)
 
 
-def evaluate(fitted, row, check):
+def prepare(fitted, row, check):
     meta, keys, x, y, n = extend(row)
     path, _, c = read_graph(meta)
     info = json.loads(
@@ -131,7 +131,12 @@ def evaluate(fitted, row, check):
         mask = v[:, col] > 0
         out[name] = int(mask.sum())
         out[name + "_gold"] = int((mask & labels).sum())
-    for method, s in options(masked("selective"), masked("soft"), v).items():
+    return out, names, labels, options(masked("selective"), masked("soft"), v)
+
+
+def evaluate(fitted, row, check):
+    out, names, labels, models = prepare(fitted, row, check)
+    for method, s in models.items():
         out[method] = rank(s, labels)
         if method in ("light", "boundary", "wide"):
             out[method + "_top"] = json.dumps(

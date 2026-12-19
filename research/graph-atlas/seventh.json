@@ -1,0 +1,42 @@
+{
+  "HUDI": [
+    "hudi",
+    "f9845c98616a83d1386bbc4f942e2cf16d566397"
+  ],
+  "ASTERIXDB": [
+    "asterixdb",
+    "514e5666df2fd1d103e21ab531f450fa398f9aee"
+  ],
+  "WW": [
+    "struts",
+    "84d11094d141d768d45be8302ff35115404900d3"
+  ],
+  "MNG": [
+    "maven",
+    "dc119e264323dddbeef6316f0dd009dbccb92b1f"
+  ],
+  "ARIES": [
+    "aries",
+    "1d8e3241288d9eefa9f81c826eca1e6b6000ac93"
+  ],
+  "VFS": [
+    "commons-vfs",
+    "27ace9871c0e4284ca8f3ce9af8f320b2348b31b"
+  ],
+  "OPENMEETINGS": [
+    "openmeetings",
+    "62cbaa9d4b1259fe81cf72838701dc7fd556a407"
+  ],
+  "KUDU": [
+    "kudu",
+    "9d87b936fb6ad1692ed4096a43c1721b6170553d"
+  ],
+  "DIRMINA": [
+    "mina",
+    "6819099e24a64f03bcb79d6f5a8e2040fcd620c6"
+  ],
+  "MRM": [
+    "archiva",
+    "2beaf864901abb337b263662800b3373326bcfd4"
+  ]
+}

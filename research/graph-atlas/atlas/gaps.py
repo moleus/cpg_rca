@@ -246,7 +246,7 @@ def run():
         configure()
         q = dict(build.reports(cache))
         refs = [r for r in read(collection(repo) + "-pairs") if r["repo"] == repo]
-    if collection(repo) not in ("fourth", "fifth", "sixth"):
+    if collection(repo) not in ("fourth", "fifth", "sixth", "seventh"):
         selected = {
             r["issue"] for w in batches for r in read("stages-" + w) if int(r["strict"])
         }

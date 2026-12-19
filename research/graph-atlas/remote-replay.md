@@ -216,3 +216,24 @@ for p in $projects; do
     for m in prepare_external remote producer handoff gaps valueflow; do python3 -Bm "atlas.$m" "$W" "$p"; done
 done
 ```
+
+## Seventh population
+
+[Ten source heads](seventh.json) cover [12,428 fixed reports](results/seventh-inventory.csv), 4,079 strict links and [246 linked reports with log lines](results/seventh-pairs.csv). The peer published a [consolidated catalogue of 9,066 reports](https://github.com/moleus/cpg_rca/tree/152337c3f85d616ad6dc585877a21825e92f8f5e/research/rca-evidence/hard). The [comparison](results/seventh-lineage.csv) finds all 225 fourth-set issues and digests in it. The fifth, sixth and seventh sets have zero overlap by repository, key, revision or digest. Blank comparisons indicate unavailable fields. The [3,085-case cross-project audit](results/seventh-overlap.csv) includes a normalized symptom repeat for MNG-4035. Exclude it from primary evaluation before difficulty selection, keep all raw rows for sensitivity. There are no matching raw symptoms or touched parent Java blobs between these ten projects and other projects in the comparison. The linkage does not prove deployment provenance.
+
+```sh
+mkdir -p "$W/seventh"
+(cd "$W/seventh" && python3 -B -c 'import sys,pathlib; sys.path.insert(0,"../research/rca-evidence/apache"); from fetch import fetch; [fetch(pathlib.Path("."),p) for p in ["HUDI","ASTERIXDB","WW","MNG","ARIES","VFS","OPENMEETINGS","KUDU","DIRMINA","MRM"]]')
+projects="hudi asterixdb struts maven aries commons-vfs openmeetings kudu mina archiva"
+for p in $projects; do
+    git clone --single-branch --no-tags --bare "https://github.com/apache/$p.git" "$W/seventh/$p.git"
+    ln -s "seventh/$p.git" "$W/$p.git"
+done
+python3 -Bm atlas.fresh "$W" seventh
+python3 -Bm atlas.overlap "$W" seventh
+git fetch origin research/rca-evidence-2026-12-19
+python3 -Bm atlas.seventh_lineage
+for p in $projects; do
+    for m in prepare_external remote producer handoff gaps valueflow carriers scenarios; do python3 -Bm "atlas.$m" "$W" "$p"; done
+done
+```

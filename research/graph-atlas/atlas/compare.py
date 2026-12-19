@@ -25,6 +25,8 @@ waves = {
         "myfaces",
         "sling-org-apache-sling-engine",
     ],
+    "engines": ["hudi", "asterixdb", "kudu", "openmeetings"],
+    "tooling": ["struts", "maven", "aries", "commons-vfs", "archiva", "mina"],
     "batch": ["ratis", "oozie", "giraph"],
     "services": ["karaf", "cxf"],
     "storage": ["jackrabbit-oak", "iotdb"],

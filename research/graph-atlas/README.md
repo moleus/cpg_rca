@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[Seventh freeze — pre-existing tests and variable paths](scenarios-protocol.md) · [Ten new projects](remote-replay.md#seventh-population)
+
 [Where variables survive after a call returns](variables.md) · [271 reports, three file selections](results/variable-summary.csv) · [JVM counterexample and controls](results/counts.csv)
 
 **Sixth model — 7/21 difficult reports, 6/21 with substantive changes.** [Outcomes, version drift and the 255-case ledger](carriers-results.md) · [Sixth freeze, corrected stack exclusions and JVM ownership observations](carriers-protocol.md)

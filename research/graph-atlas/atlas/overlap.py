@@ -2,7 +2,7 @@ import re, subprocess, hashlib
 from collections import defaultdict, Counter
 from .fresh import cache, build, configure, original, dataset
 from .data import queries, root
-from .sets import additional, later, fourth, fifth
+from .sets import datasets, predecessors
 from .report import read, save
 
 
@@ -36,26 +36,14 @@ def main():
     pairs = [(p, r) for p in ("kafka", "flink", "zookeeper") for r in read(p)] + [
         (r["repo"], r) for r in read("external-pairs")
     ]
-    if dataset in ("reserve", "next", "fourth", "fifth", "sixth"):
-        build.PROJECTS = {k: p for k, (p, sha) in original.items()}
-        fields.update(build.reports(root / "fresh"))
-        pairs.extend((r["repo"], r) for r in read("reserve-pairs"))
-    if dataset in ("next", "fourth", "fifth", "sixth"):
-        build.PROJECTS = {k: p for k, (p, sha) in additional.items()}
-        fields.update(build.reports(root / "reserve"))
-        pairs.extend((r["repo"], r) for r in read("next-pairs"))
-    if dataset in ("fourth", "fifth", "sixth"):
-        build.PROJECTS = {k: p for k, (p, sha) in later.items()}
-        fields.update(build.reports(root / "next"))
-        pairs.extend((r["repo"], r) for r in read("fourth-pairs"))
-    if dataset in ("fifth", "sixth"):
-        build.PROJECTS = {k: p for k, (p, sha) in fourth.items()}
-        fields.update(build.reports(root / "fourth"))
-        pairs.extend((r["repo"], r) for r in read("fifth-pairs"))
-    if dataset == "sixth":
-        build.PROJECTS = {k: p for k, (p, sha) in fifth.items()}
-        fields.update(build.reports(root / "fifth"))
-        pairs.extend((r["repo"], r) for r in read("sixth-pairs"))
+    if dataset in datasets:
+        for directory, projects in [("fresh", original)] + [
+            (s, datasets[s]) for s in predecessors(dataset)
+        ]:
+            build.PROJECTS = {k: p for k, (p, sha) in projects.items()}
+            fields.update(build.reports(root / directory))
+        for name in predecessors(dataset) + [dataset]:
+            pairs.extend((r["repo"], r) for r in read(name + "-pairs"))
     out = []
     for p, r in pairs:
         k = r["issue"]
