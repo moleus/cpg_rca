@@ -1,3 +1,4 @@
+from .sets import collection
 import os, re, json, gzip, math
 from pathlib import Path
 from collections import Counter, defaultdict
@@ -177,7 +178,7 @@ def run():
     external = repo not in ("flink", "zookeeper")
     if external:
         configure()
-        selected = [r for r in read("external-pairs") if r["repo"] == repo]
+        selected = [r for r in read(collection(repo) + "-pairs") if r["repo"] == repo]
         fields = {
             k: f
             for k, f in build.reports(cache)

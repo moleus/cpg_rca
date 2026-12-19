@@ -1,0 +1,125 @@
+issue,repo,scope,hypothesis,delta_tags,added,removed,patch_sha256,stage,call_reached,union_reached,frames,logs,logpaths,incident,complete,distant
+STORM-2231,storm,remote,,async,1,1,367a5160a18324b951a0ef812aee63f9050fd2da187b83b3155995ef281f8177,ranking_miss,,,0,1,1,0,0,0
+STORM-2443,storm,logger,,boundary log mutation config network,12,9,56eb570de15895e1cfbe8ae6da5951ae9c3f744d388fd58dd58a8b9e9b076c35,ranking_miss,,,1,0,0,1,1,0
+STORM-2666,storm,logger,,cleanup boundary handling log state mutation representation config network,45,40,6a1b0781d84205b7c822406eeec8cfd8498fbf99996f8e332b4cf6a2ab53b8dd,hit,,,0,1,1,1,1,1
+STORM-2682,storm,same_file,,boundary log config,14,3,1eaa51fdabf6e0ccbcf1b01d3f2d5b182b0f8f65bd68fad450965a799a285e04,hit,,,1,0,1,1,1,1
+STORM-2700,storm,remote,,boundary config,5,2,50b0476074d75128678d84bdda89d2e7a753b65753357c2c2f078c766bcf097b,hit,,,1,0,0,1,1,1
+STORM-2811,storm,remote,,boundary,2,2,2bfe18acdbf22a799082a9628870b88dfe3b6c8786fed28d761476afda1abe31,hit,,,1,0,0,1,1,1
+STORM-2820,storm,logger,,boundary config,4,3,cb2ed68f31022a262466c587ff0a23b5f5f7c74d7752c83eef45cdf6e934da45,ranking_miss,,,0,1,1,1,1,0
+STORM-2829,storm,unresolved,,mutation representation,1,1,ab291a7aad7a8fc98f3cf8854bea1b04f7902507e8711cc11b4770d9d7176952,hit,,,0,0,0,1,1,1
+STORM-2879,storm,remote,,boundary state,5,1,458871eb2b008709cc0b56bf33f2be26fdeb99fccc492e99f8f770e1c171ae0b,ranking_miss,,,0,1,0,0,0,0
+STORM-2986,storm,same_file,,,4,3,0ddb8e53e5e241394d0b8857b131047dd9b6fe1a9020800f9e3cb0470992a1bf,ranking_miss,,,0,1,0,1,1,0
+STORM-2987,storm,remote,,async cleanup boundary handling log mutation representation network,53,68,dfd14f4a2ca0838c5dd0a5318288d6e1d48c4c5423da2e95a79fd126e2d9c3c9,ranking_miss,,,0,0,0,0,0,0
+STORM-2988,storm,same_file,,,1,1,9e522e981e9b27788e37d4ecb7a632b64d594df63379aa7e4fc5fa923ae14306,ranking_miss,,,0,0,0,0,0,0
+STORM-3012,storm,logger,,boundary log network,4,2,a2589a03e459e59a10eeb5cd9f354ee948429ce5062a5d5c7a47bf3c52ac61b4,ranking_miss,,,1,0,0,1,1,0
+STORM-3013,storm,remote,,cleanup boundary state config network,26,25,a1ff18b5ab7daf1bbc93ace1ec6ac95415fc08142cb4fc78690ff9b740053472,hit,,,1,1,0,1,1,1
+STORM-3035,storm,unresolved,,async cleanup boundary handling log state mutation representation config network,178,138,79604bde5e42b814504cd8feee1c0d6e26c52840918463c05ea16796a23290ea,retrieval_miss,,,0,0,0,0,0,0
+STORM-3065,storm,remote,,boundary handling,8,12,bc31b8605a9bdb7b6cd203c2f28ffc7e22b2802137bbe37f92be56f24ec76e53,hit,,,1,0,0,1,1,1
+STORM-3073,storm,remote,,,2,2,02a3be2db514d8679293cf7470951e83472d1442e24e6e1ae64067afdf32e61b,ranking_miss,,,0,0,0,0,0,0
+STORM-3075,storm,unresolved,,boundary,4,4,99501e4259ebbd273d71f6cebfd4827479979ca47f4439e2a55f382e46ebebc0,ranking_miss,,,0,0,0,0,0,0
+STORM-3079,storm,same_file,,async cleanup boundary handling log mutation representation config network,116,114,69d7483094e769ea52a2c9d6780b91105120b347b8b832198ec31ad65e36f0e6,hit,,,1,1,1,1,1,1
+STORM-3096,storm,same_file,,mutation,3,3,b82dc3d3807191994629946402e0d8267170729c2c1f5f60baad15dc03641eeb,ranking_miss,,,0,0,0,0,0,0
+STORM-3103,storm,remote,,handling,1,1,b6057f685e5eef8fb249e82cb49eb2d13fd606e1cef2c54d6e4e88a764d78f5c,hit,,,1,0,0,1,1,1
+STORM-3117,storm,logger,,cleanup boundary handling log config,17,2,8cfecb3c70b5e9643c6baba3f0ed31c383b167cc9482421a1c56b876e362b366,ranking_miss,,,0,0,0,0,1,0
+STORM-3118,storm,remote,,mutation,1,0,169fd420563a343814fe7294ade1a785619c2dfa361c0a45a030b30ffa31e7f7,hit,,,1,0,0,1,1,1
+STORM-3124,storm,logger,,async cleanup boundary handling log representation network,41,24,534324405cfaea54887e2c9322c6fd9f824b4290caa15fddc833c393b8d493b6,ranking_miss,,,1,1,1,1,1,0
+STORM-3132,storm,remote,,boundary,7,3,3cbd10e03d9721e951986ac890a91607b5f728f734e9f48149087746b7b320db,retrieval_miss,,,0,0,0,0,0,0
+STORM-3141,storm,remote,,async boundary mutation representation,40,36,7557ba4526608361bc756e5f506fd281336c5a5d450aa25788293a0ebc101d56,hit,,,1,1,0,1,1,1
+STORM-3158,storm,logger,,boundary log,1,1,584217a773f5297abb16701679bf4bb71e97f74ac25e33635d3a2f5501837c7e,ranking_miss,,,0,0,1,1,1,0
+STORM-3168,storm,same_file,,async cleanup boundary handling log mutation config,50,43,55b295369d1bd9f9557e09273da2e54b1f37ee905916753de1b81edd3ed8d7ed,ranking_miss,,,0,0,1,0,1,0
+STORM-3213,storm,unresolved,,,3,2,5004d876ef47658d9a1e438cf4f30d5837db7c76dcfb185d16aecca81a9ad6fb,ranking_miss,,,0,0,0,0,0,0
+STORM-3303,storm,logger,,log network,11,11,f9efd6f4722e11809fd71f4a147cac8d778db74b09f56e9c9f9e421a0d19bc4f,ranking_miss,,,0,1,1,1,1,0
+STORM-3319,storm,same_file,,async boundary handling log state mutation config,68,43,1d2329e85993da237b9a9c5b071d3e45be48c18b3671073cbf633fe4f0edfbce,ranking_miss,,,1,0,0,1,1,0
+STORM-3321,storm,same_file,,async cleanup boundary handling log mutation config network,30,9,2b53860490648204586f2417863225bf538908215900cefca6e39c85566c4bc1,hit,,,0,1,1,1,1,1
+STORM-3436,storm,logger,,log mutation,10,9,0e33b1fe9c7fe43457b4ef2d110d2a557a07fa163eb160106ed21fbd28785d3a,ranking_miss,,,0,1,1,1,1,0
+STORM-3481,storm,unresolved,,boundary config,4,16,9ed74da6ce3e3468732d8b37efa701d36421f1f3926536f8917ba132776e5c3f,hit,,,1,1,1,1,1,1
+STORM-3491,storm,same_file,,handling representation,1,2,45a8e82b21ac146cd992ff32816108b570dde2f68177e1dee0574a9d9644230b,ranking_miss,,,1,0,0,1,1,0
+STORM-3511,storm,unresolved,,handling,5,5,c72766bea71058f1eb8f0f5e7d02701668024b2a47dd14a370fb6bfcdb88df10,hit,,,1,0,0,1,1,1
+STORM-3523,storm,remote,,handling log,8,1,769daea17a812e77df60e5a63c8d3138cc9a531d30de6d7a0ad6927da6eb133d,hit,,,1,0,0,1,1,1
+STORM-3527,storm,remote,,boundary,20,5,3323262cc83c94b0d31572f58ab29c979d4fccbc84a9e48262e34053df1b99f5,ranking_miss,,,0,0,0,0,0,0
+STORM-3551,storm,same_file,,boundary mutation config,56,3,75daa74d3160679568d7f9d602a50cbd54af0ad5f3a473455842b6d0b83b4a22,ranking_miss,,,0,0,0,0,0,0
+STORM-3552,storm,unresolved,,representation,1,1,25b9c9ac76053457a2819e284362cec92017956ce3aae6f591845913b2dfc05a,retrieval_miss,,,0,0,0,0,0,0
+STORM-3598,storm,remote,,boundary mutation,15,7,a1fab7fd83a1746f5ff1f74ef631f681ea8fca250b4ca9db5e67ada1d2c47756,hit,,,1,0,0,1,1,1
+STORM-3609,storm,remote,,mutation,4,2,56beb311adac8d6db448deda6f7a7e5df03f4b37f50d6854d9d7d5df00ab3804,hit,,,1,0,0,1,1,1
+STORM-3622,storm,remote,,async mutation config,2,2,c407b3b0a5f690bfd5582065862a398457bfe81d12356cfcf9eeabe72209d226,retrieval_miss,,,0,0,0,0,0,0
+STORM-3631,storm,remote,,boundary mutation representation config,35,67,1e7b5412ff5e8ae0c439761c0ce752e06ab0c60b776863b22ed2b0c181a9213f,ranking_miss,,,0,0,0,0,0,0
+STORM-3649,storm,unmapped,,async,1,1,f73675b0c81371d8c8e0573b5e9be117b9c3bdf692cb1d3f2e1462722f9196e1,unmapped,,,0,0,0,0,0,0
+STORM-3658,storm,same_file,,async cleanup boundary log mutation network,49,41,946cb00151c0e262632d3f0a93339d689b5ea88f7998dc0bdaf605e0017c5560,hit,,,0,1,1,0,0,1
+STORM-3696,storm,logger,,async cleanup handling log,4,1,a52363370cb324cc094e2941dfb935a9ec21ade1b21f1f36ffc2b26e58d242f7,ranking_miss,,,1,1,1,1,1,0
+STORM-3701,storm,logger,,cleanup boundary handling log config,10,2,0e81a7e47e2a4e4082341fac387948672e0e92dcf9aaa44c6e1c3212a5a2247c,ranking_miss,,,1,1,0,1,1,0
+STORM-3728,storm,remote,,mutation config,2,0,2fab96ea989a02b673f2824d8af72d7d489cc1e0c52f0dce97ce064b938d3b5b,ranking_miss,,,0,0,0,0,0,0
+STORM-3733,storm,same_file,,async boundary handling log state mutation config network,47,97,416362135919e8aab3883b211a8b867563a2b5c51c5e972de9880bd4c07058d9,ranking_miss,,,0,1,1,0,0,0
+STORM-3735,storm,remote,,mutation,1,0,6a74737aa5fe278d7e584621cb7401e4e09b9943ac445fdee913e0d0b0ea92d0,ranking_miss,,,0,0,0,0,0,0
+STORM-3763,storm,adjacent,,boundary log mutation config network,12,2,64f45318782584a69dcd1a4c03f5e46e3340310b897459e9679192cd07d2a0fe,hit,,,0,1,1,0,0,1
+STORM-3765,storm,unresolved,,boundary log mutation config network,16,15,c7552bb1f7db76afcc3c35c32aa0db834f6c7a56736be7bb430d07d287d1252d,hit,,,1,0,0,1,1,1
+STORM-3769,storm,same_file,,cleanup boundary log mutation config,15,2,11c08be000e4dacf373bc326d3f39f11ee19f4f962a81beb8486c65f0f2e1f5b,ranking_miss,,,0,0,1,0,1,0
+STORM-3944,storm,unresolved,,async boundary mutation,25,17,25ad75a471b8cf0c251b7981672947b5a3138ef44846fc839fb192f688fdb151,hit,,,1,0,0,1,1,1
+STORM-3984,storm,logger,,async network,4,3,e26ffb1fea79ddf1db1bc6e08430f9c87f4ffef8dec7dfc11d7cc22c96a746e0,ranking_miss,,,0,0,0,0,0,0
+STORM-4069,storm,remote,,boundary,6,3,942702b705184a2590d9a5d56a2e9f0359a4ef172d4889aea228336d2169bd22,hit,,,1,0,0,1,1,1
+ACCUMULO-1120,accumulo,unresolved,,boundary,2,2,6cb0fe9ee3f0d9fc770a964c4749acb413993a9289251fce2bb236dc0768f790,retrieval_miss,,,0,0,0,0,0,0
+ACCUMULO-1238,accumulo,unresolved,,async cleanup boundary handling log network,15,5,e1d7c2613dd71c6065eeb2a56541324a1679ae5a1315857c3d35d78bd1a0eeb9,ranking_miss,,,0,0,0,0,0,0
+ACCUMULO-1251,accumulo,unmapped,,,1,1,3bd09b2e532bdb1e42c7da0fe128325e32b1208062b961794141001822e66e67,unmapped,,,0,0,0,0,0,0
+ACCUMULO-128,accumulo,remote,,,1,1,6dd4e8c511cad1163f9eac650d79bf7dbdd92aa69797d2c4c18b704254ce7feb,ranking_miss,,,0,0,0,0,0,0
+ACCUMULO-1282,accumulo,unresolved,,handling log representation,8,4,e888a9002e9936cddc992fe802b79f5d7a6a7a1ab9c5b36b5711e63cad2fdb7f,hit,,,1,0,0,1,1,1
+ACCUMULO-1651,accumulo,same_file,,boundary,10,5,a5547fd18d92e77858e7e9e15b9bb0014cef118c31e8e1e656b39289bbdece2a,ranking_miss,,,0,0,0,0,0,0
+ACCUMULO-1696,accumulo,same_file,,async mutation,15,4,82a46541339bb81a14fbb26fe3aa4c1527aa932f475267de3bdbbd5ecd2b3e7b,ranking_miss,,,0,0,1,1,1,0
+ACCUMULO-1735,accumulo,remote,,async cleanup boundary log representation,40,18,86f8fcb0af5a0edc56dac141fe3764632237367f1e701d61baafcecef0b7b1f4,hit,,,0,1,1,1,1,1
+ACCUMULO-1740,accumulo,remote,,,1,1,79f3797244c18440223c501e2248aab52815375c46e37f6b6d7788fb9201cbb3,ranking_miss,,,0,0,0,0,0,0
+ACCUMULO-1788,accumulo,same_file,,,1,1,7752f4fda04c9e6a4c9e818696a0ef0539f645c4c7586913857cd63bbf32fdce,ranking_miss,,,0,0,0,1,1,0
+ACCUMULO-1846,accumulo,unmapped,,cleanup state,1,1,1e8a9556feb12b734b55ce91f6f0489ff049419f30334d6c2b21031b5e6358bb,unmapped,,,0,0,0,0,0,0
+ACCUMULO-2068,accumulo,logger,,log,0,1,bbd43c22029a632c7733c1df729ff7e6e2534c1401a596ff7909105e571350c5,ranking_miss,,,0,1,1,1,1,0
+ACCUMULO-2092,accumulo,remote,,mutation representation config,7,7,d658a65886d020fe4740c23e98d17a010acc5279eb002b2e02632966a9087622,ranking_miss,,,0,0,0,0,0,0
+ACCUMULO-2105,accumulo,unresolved,,cleanup handling,1,5,22f71092e7c54d796159df915e86a94d56da77413e96524ca8672b6c62868a87,ranking_miss,,,0,0,0,0,0,0
+ACCUMULO-2162,accumulo,logger,,boundary log mutation,5,2,d764ba2879d1dadb50fc43b079f50ff71bcc6f55a68728f7b6c1a840c5fef9b5,ranking_miss,,,0,1,1,1,1,0
+ACCUMULO-2168,accumulo,unresolved,,async boundary,4,2,7c872099a2bdde1b8678864355e976aacf5e30d69092a04860fcc1d22a2b50c1,hit,,,1,1,1,1,1,1
+ACCUMULO-2360,accumulo,unresolved,,config,1,0,655b81d39f97f5ffba815b99f94e8d106d1e7e4327bd89504f25c1364c29e1d5,hit,,,0,1,1,1,1,1
+ACCUMULO-2388,accumulo,remote,,cleanup boundary handling log state mutation config network,32,12,096f2af51a30e1cbfdf2acaf38c4256a67710d66eb1263f18dd7a5abe62488a1,ranking_miss,,,0,0,0,0,0,0
+ACCUMULO-2393,accumulo,unresolved,,handling,6,1,0a5d98f1a3d1060b45070252e9b34a4fdd30abfe6d79622cb6b95e1c81bc84ad,hit,,,1,0,0,1,1,1
+ACCUMULO-2408,accumulo,logger,,async handling config network,22,29,01b4538621a1ff260cd1daac4f04d21f3fcec0bd4c35b725d0f2e9688a234719,ranking_miss,,,1,1,0,1,1,0
+ACCUMULO-2425,accumulo,remote,,async mutation config,4,1,fa36528947ea27d318fb783a8ee1347459316947409d861ca3e67ab00a80dbc3,hit,,,1,0,0,1,1,1
+ACCUMULO-2660,accumulo,unresolved,,boundary handling log,17,3,6fd9390183723df58d59b0110bfa13c633f8fd40695b0fd5264d8548f54a4822,ranking_miss,,,0,0,0,0,0,0
+ACCUMULO-2695,accumulo,unresolved,,boundary handling mutation,6,9,04c4e3f53bd3a6189dde83f4340e0215534f0ceb264ae5b61ae15a5dd61aa7c6,hit,,,1,0,0,1,1,1
+ACCUMULO-271,accumulo,remote,,cleanup,1,1,65a6a0f915a53d54cd08df90bf61bd209a88b5e3115b603b22a78f08ce481699,ranking_miss,,,1,0,0,0,0,0
+ACCUMULO-2747,accumulo,unresolved,,config,1,1,af893555ec6935080394c761878d8dbc6bd4bd3a43c4eb867481baf915257ad6,hit,,,0,1,1,1,1,1
+ACCUMULO-3140,accumulo,same_file,,boundary,15,0,0f96e4372331cd9709eab225fc460a565694c3668bdf2c8cdac3000bf13c0109,ranking_miss,,,0,0,1,0,0,0
+ACCUMULO-3169,accumulo,remote,,boundary handling config,10,2,a4a6cad7d81f6445b9e876c53c0c203eba424ce61f77ef1e6a777fbce56fbf01,hit,,,1,0,0,1,0,1
+ACCUMULO-3214,accumulo,remote,,boundary log mutation representation config,10,2,46b238edf2c2622759fb77c6d1c01ed12e99f16af5b15ce7d3dbf0e3681e0cd3,hit,,,1,0,1,1,1,1
+ACCUMULO-3296,accumulo,remote,,boundary,2,0,e091eac5b86bd20dc0b984f6003689b9e423e4f8baa0dd493a2ff1555e2df70e,ranking_miss,,,0,0,0,0,0,0
+ACCUMULO-3349,accumulo,logger,,async boundary mutation,14,8,cc0594f513bc05a5ded1f0efe08930a7aae42b5764492f9ce4003a6ec1c4bb62,ranking_miss,,,0,1,1,1,1,0
+ACCUMULO-3424,accumulo,unresolved,,boundary handling mutation config,5,6,dfa38d829634e50fae293e6eaf0d383559b26c09299a070b962017b612575e88,hit,,,0,1,1,1,1,1
+ACCUMULO-3472,accumulo,logger,,boundary log config,15,5,0272ef21c9a9b197499153c5c945b9f53f1c4303e6387c42fdf4bae406f81bb1,ranking_miss,,,0,1,1,1,1,0
+ACCUMULO-356,accumulo,logger,,boundary handling log,19,13,aaf2621450b0a6c3701644c19d1ef2c19198ce6a7b671d2b01cd7695ea80ff7a,ranking_miss,,,0,1,1,1,1,0
+ACCUMULO-3589,accumulo,unresolved,,boundary handling mutation config,6,5,b4c5e1861fb716250f8ccfbdaad07c61484b0612d4628750ac76982293fe01f1,ranking_miss,,,0,0,0,0,0,0
+ACCUMULO-3597,accumulo,remote,,async cleanup boundary handling,18,5,933ff2bbfda3aae4170820384212ee3596ddf66ce987de159f37a0eefeb5b8ce,retrieval_miss,,,0,0,0,0,0,0
+ACCUMULO-3609,accumulo,remote,,boundary log,0,7,c41d17069dedd45878756c4500134ca48ed2543e2a4bbcdb1caaf40a1902de07,retrieval_miss,,,0,0,0,0,0,0
+ACCUMULO-3645,accumulo,logger,,boundary handling log mutation config network,32,27,ef4ae2503e01119f5ccabebf57ee2f37c8e760d868e12e9eb368afb5c00c4c65,ranking_miss,,,0,1,1,1,1,0
+ACCUMULO-3646,accumulo,unmapped,,,0,0,f74e2d7aa3dfac484e945fd0461dfce31415b66f5eb092f3e947cba8537d705b,unmapped,,,0,0,0,0,0,0
+ACCUMULO-368,accumulo,logger,,handling log mutation,3,7,4ddfc6367e83f68b8eb386852352f6be39eecf36aa109025144cf9fc8bc24401,ranking_miss,,,0,1,1,1,1,0
+ACCUMULO-3695,accumulo,logger,,boundary handling log,10,3,8d570e0b2ee9dd98926b0d40454ef100f8dfd002d3ae0295569a369ff44a5348,ranking_miss,,,1,0,0,1,1,0
+ACCUMULO-3750,accumulo,logger,,async boundary handling log config,5,0,1daf92627d82464ba137ac955c69b2ad15f5898b5c7b8e44afaf934350ea9e57,ranking_miss,,,0,0,0,0,0,0
+ACCUMULO-3775,accumulo,logger,,cleanup boundary handling log mutation config,27,6,7ed3029ca542474406d97c8cecb3755c107b90693437a59b0b7513517cb88cfa,ranking_miss,,,0,0,0,1,1,0
+ACCUMULO-3777,accumulo,remote,,boundary log representation config,8,0,3dca82f0345d7ed8ccb8871043e5824184404013524017b864e37d75b6b0d4c1,hit,,,1,0,0,0,1,1
+ACCUMULO-3814,accumulo,logger,,,5,4,e823ce16098b5e6782d0507caaf52c7aa1a9c1153ece7104d4d44abcf550808a,ranking_miss,,,0,0,0,1,0,0
+ACCUMULO-3849,accumulo,logger,,log mutation config,3,0,a7ec22eaca548f0d45dc79689eb1e953092ec20d13b0959a927a5e83639b8a6b,ranking_miss,,,0,1,0,1,1,0
+ACCUMULO-3878,accumulo,adjacent,,mutation config,6,2,9487e07400bef0af5427bcce8a76a03671f50d61ed6920c84bf9df853f1f8481,ranking_miss,,,0,0,0,0,0,0
+ACCUMULO-3880,accumulo,same_file,,boundary handling config,0,11,849273d8c58565e616fb98703be504d33365c5f49d0a8d20c382633a0cd67c4e,ranking_miss,,,0,0,0,1,1,0
+ACCUMULO-3945,accumulo,unresolved,,boundary mutation config,3,0,87a43c8439e164803011f0370a8c361f389bcebac61f4e2c0978ac039f237cb0,ranking_miss,,,0,0,0,0,0,0
+ACCUMULO-3954,accumulo,logger,,async log network,1,1,5248affcc07b2aa2036755f666aa46383bc06da1184f041682f3ab5dd1120939,ranking_miss,,,1,1,1,1,1,0
+ACCUMULO-4117,accumulo,remote,,boundary config,12,1,b7a9c12e34bb40541db257af64430bd49602e2c57c90b0a5e2ca9715306b73ec,hit,,,1,0,0,1,1,1
+ACCUMULO-4163,accumulo,unresolved,,async handling,14,11,aa19eea9e1ae778f9c0d5ed595249d811fbda7175bf74281854a875fd20ee1e0,hit,,,1,1,1,1,1,1
+ACCUMULO-4362,accumulo,unresolved,,boundary,2,0,c10abc96bb5b15a1dcb0b3c5c9c00c100e455414a705dbeddc481d2e279bdcf9,ranking_miss,,,0,0,0,0,0,0
+ACCUMULO-4387,accumulo,unmapped,,,0,0,ccb65215a0c83be9de97280a3eff7fd978e8f5c2495528e26a15408e6bee5dd3,unmapped,,,0,0,0,0,0,0
+ACCUMULO-4410,accumulo,logger,,async cleanup boundary log mutation network,43,45,ec5b73eb9024ae46928234355023cece00a6ea17a80a7ae49714145cbd346f9d,ranking_miss,,,0,1,1,1,1,0
+ACCUMULO-4414,accumulo,logger,,log,2,2,68ff10b7177a81beed912095cfcac001a95093c9f6633f8cb440b2906e4ab692,ranking_miss,,,0,1,1,1,1,0
+ACCUMULO-4444,accumulo,remote,,boundary,3,1,4b2dedddd37d035a0618a3dcd5bf8749c014fdf53b8ab9f3a9e69b3531ce7383,hit,,,1,0,0,1,1,1
+ACCUMULO-4506,accumulo,remote,,handling log representation network,17,12,94d2e511773a70a6a5f3f18501065708f487a356db41d83cea2d71545913e918,hit,,,0,1,1,1,1,1
+ACCUMULO-4541,accumulo,remote,,async cleanup boundary handling mutation representation config network,55,53,65942efbbe81cea4690c5d5ee57379e330bcbc0d0d0a54a1d8965c32d3df3d40,retrieval_miss,,,0,0,0,0,0,0
+ACCUMULO-4597,accumulo,remote,,boundary handling mutation config,26,5,c7478dbb89b9cac3f6e1c19bdc94031128f4885ab9ce1c4b8edada96ffb7d7e4,hit,,,1,0,0,1,1,1
+ACCUMULO-4758,accumulo,unresolved,,async boundary handling,13,3,8b6904afb8faedb469038b469ce05f8d46f557233eb4e3cafc2abf2322fe0868,ranking_miss,,,0,0,0,0,0,0
+ACCUMULO-4760,accumulo,unresolved,,,1,1,94db8283a9c94dbb8bd3a1af23d168f91d79996b6ff3deb03788d7945d919bff,hit,,,1,0,0,1,1,1
+ACCUMULO-4832,accumulo,unresolved,,cleanup boundary log network,35,12,20c35e1bd191d125de9357e9e8d39bd80dd026208fa18789d56981f6bbd1b59b,hit,,,0,1,1,1,1,1
+ACCUMULO-605,accumulo,unresolved,,boundary state mutation network,68,66,c0ce73f8eadb5bd28246c65e92bf9b6717544d1c7707dbf470510cc9be6ebdb4,hit,,,1,1,1,1,1,1
+ACCUMULO-854,accumulo,unresolved,,async cleanup boundary handling mutation representation config,0,64,d92793896b478d4017fee49fc484e3edb535e63f173d92922bf289a62219f95f,hit,,,1,0,0,1,1,1
+ACCUMULO-88,accumulo,unmapped,,,1,1,b6430e3e73f3f2040b68be1f36d78013e8c513e217dc5b76624d669922b6763d,unmapped,,,0,0,0,0,0,0
+ACCUMULO-881,accumulo,unmapped,,boundary mutation,3,1,908bf735bb56807a20712395b06254c4451b67c94aefa0bf82aa0d2fab53b3bc,unmapped,,,0,0,0,0,0,0
+ACCUMULO-888,accumulo,remote,,cleanup boundary handling,9,0,2936e4c124a74ee7dfb4f9290760294a3a2fcee02bcc1ebb1819c5aa861170cb,hit,,,1,0,0,1,1,1

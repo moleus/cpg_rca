@@ -1,6 +1,6 @@
 import re, subprocess, hashlib
 from collections import defaultdict, Counter
-from .fresh import cache, build, configure
+from .fresh import cache, build, configure, original, dataset
 from .data import queries, root
 from .report import read, save
 
@@ -35,6 +35,10 @@ def main():
     pairs = [(p, r) for p in ("kafka", "flink", "zookeeper") for r in read(p)] + [
         (r["repo"], r) for r in read("external-pairs")
     ]
+    if dataset == "reserve":
+        build.PROJECTS = {k: p for k, (p, sha) in original.items()}
+        fields.update(build.reports(root / "fresh"))
+        pairs.extend((r["repo"], r) for r in read("reserve-pairs"))
     out = []
     for p, r in pairs:
         k = r["issue"]
@@ -62,7 +66,7 @@ def main():
                 if p != item["repo"]
             }
             item[name] = " ".join(sorted(k for _, k in peers))
-    save("external-overlap", out)
+    save(dataset + "-overlap", out)
     print(len(out), Counter((r["repo"], name) for r in out for name in seen if r[name]))
 
 

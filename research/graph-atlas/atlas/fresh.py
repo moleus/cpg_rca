@@ -1,4 +1,5 @@
-import re, json, subprocess
+import re, json, subprocess, sys
+from .sets import additional, collection
 from collections import defaultdict, Counter
 from datetime import datetime
 from .data import root, rows
@@ -12,7 +13,11 @@ projects = {
     "ACCUMULO": ("accumulo", "b7c826ee4d2aefba3bb17920e1544e8309a79071"),
     "HDDS": ("ozone", "ce7edefba028ebbdfb31b2b30501cc9e0fd612b0"),
 }
-cache = root / "fresh"
+original = projects
+dataset = collection(sys.argv[2] if len(sys.argv) > 2 else "")
+if dataset == "reserve":
+    projects = additional
+cache = root / ("fresh" if dataset == "external" else "reserve")
 
 
 def configure():
@@ -32,6 +37,15 @@ def main():
         excluded.update(v["base"] for v in json.loads((root / p).read_text()).values())
     for r in rows(root / "research/rca-evidence/apache/cases.csv"):
         excluded.update([r["issue"], r["fix"], r["parent"]])
+    if dataset == "reserve":
+        for path in [
+            root / "research/rca-evidence/deep/fresh/cases.csv",
+            "results/external-pairs.csv",
+        ]:
+            for r in rows(path):
+                excluded.update([r["issue"], r["fix"], r["parent"]])
+        for r in rows(root / "research/rca-evidence/deep/sample.csv"):
+            excluded.update([r["key"], r["parent"]])
     links = defaultdict(list)
     for repo, sha in projects.values():
         clone = cache / (repo + ".git")
@@ -73,8 +87,8 @@ def main():
         )
     assert len({r["issue"] for r in inventory}) == len(inventory)
     assert len({r["fix"] for r in pairs}) == len(pairs)
-    write("external-inventory", inventory)
-    write("external-pairs", pairs)
+    write(dataset + "-inventory", inventory)
+    write(dataset + "-pairs", pairs)
     print(
         len(inventory),
         sum(r["strict"] for r in inventory),

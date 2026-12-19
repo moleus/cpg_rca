@@ -1,0 +1,26 @@
+{
+  "TEZ": [
+    "tez",
+    "039fe0aa07181fe8f44c513b4eff8614a0fb2f5f"
+  ],
+  "OAK": [
+    "jackrabbit-oak",
+    "951bf4dbc5a93c89a6c3f96e18322f145f0118ed"
+  ],
+  "IOTDB": [
+    "iotdb",
+    "d57f9abcde637eaf4544f6aa1e62012b494da360"
+  ],
+  "ATLAS": [
+    "atlas",
+    "838d61fd49aa8f1ada706ef25348501a775fa54b"
+  ],
+  "BOOKKEEPER": [
+    "bookkeeper",
+    "85a4c71a9ede1df696609d67ae9e30c6ca839e3d"
+  ],
+  "FLUME": [
+    "flume",
+    "b4195d217b3d32cd74707da6d2147ca857a46b1c"
+  ]
+}

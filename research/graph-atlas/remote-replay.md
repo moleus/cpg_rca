@@ -69,3 +69,51 @@ for q in State Transfer; do
 done
 python3 -Bm atlas.flowcheck "$W"
 ```
+
+## Reproduce the producer study
+
+Offline, use W from the numeric replay above. The study command fits four folds. The independent batches use identical training data and parameters. Run each published archive once.
+
+```sh
+for f in producer-*.zip; do unzip -q "$f" -d "$W"; done
+for wave in study systems storage; do
+    if test -f "producer-$wave.zip"; then
+        python3 -Bm atlas.experiment "$W" "$wave"
+        python3 -Bm atlas.scorecard "$W" "$wave"
+    fi
+done
+python3 -Bm unittest atlas.test_report atlas.test_remote atlas.test_study
+git diff --exit-code -- results
+```
+
+For full extraction use the earlier source replay first. Use a full fetch of the peer evidence branch so the pinned commits are present.
+
+```sh
+git -C ../.. archive 8f067e3ed665cee70688ad40900f93f15598f4f5 research/rca-evidence/deep/fresh/cases.csv research/rca-evidence/deep/fresh/sample.csv | tar -xf - -C "$W"
+python3 -Bm atlas.lineage "$W"
+mkdir -p "$W/reserve"
+(cd "$W/reserve" && python3 -B -c 'import sys,pathlib; sys.path.insert(0,"../research/rca-evidence/apache"); from fetch import fetch; [fetch(pathlib.Path("."),p) for p in ["TEZ","OAK","IOTDB","ATLAS","BOOKKEEPER","FLUME"]]')
+for p in tez jackrabbit-oak iotdb atlas bookkeeper flume; do
+    git clone --single-branch --no-tags --bare "https://github.com/apache/$p.git" "$W/reserve/$p.git"
+    ln -s "reserve/$p.git" "$W/$p.git"
+done
+python3 -Bm atlas.fresh "$W" reserve
+python3 -Bm atlas.overlap "$W" reserve
+for p in tez jackrabbit-oak iotdb atlas bookkeeper flume; do
+    python3 -Bm atlas.prepare_external "$W" "$p"
+    python3 -Bm atlas.remote "$W" "$p"
+done
+for p in flink zookeeper storm accumulo tez jackrabbit-oak iotdb atlas bookkeeper flume; do
+    python3 -Bm atlas.producer "$W" "$p"
+done
+for wave in systems storage; do
+    for m in compare snapshot changes verify_remote; do python3 -Bm "atlas.$m" "$W" "$wave"; done
+done
+for wave in dev wave1 brokers ozone systems storage; do python3 -Bm atlas.substance "$W" "$wave"; done
+for wave in study systems storage; do
+    python3 -Bm atlas.experiment "$W" "$wave"
+    python3 -Bm atlas.scorecard "$W" "$wave"
+done
+```
+
+Use atlas.casebook locally with W, a wave and optional ticket IDs to inspect the descriptions, affected symbols and changes. The review CSVs contain paraphrased interpretations. Reclassification must stay separate from the model inputs.

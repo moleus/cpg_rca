@@ -1,0 +1,21 @@
+issue,hypothesis,patch_observation
+STORM-2231,concurrency,Queue changed from one producer to multiple producers
+STORM-2879,lifecycle,Recovery now requires the assigned topology files to exist
+STORM-2987,failure_handling,InterruptedException is distinguished from heartbeat failures
+STORM-3073,concurrency,Queue capacity changed in a field initializer and the getter changed only in whitespace
+STORM-3132,validation_config,Values handles a null vararg array and the escaped constructor was missing from parsed frames
+STORM-3527,validation_config,Blank file contents no longer end worker name lookup
+STORM-3622,concurrency,Thread metrics registration drops the cached implementation
+STORM-3631,conversion_schema,Configuration accepts a string or list and normalizes it
+STORM-3728,validation_config,Worker overrides the configured heartbeat client mode
+STORM-3735,conversion_schema,Serializer registration adds the missing NodeInfo type
+ACCUMULO-128,validation_config,Range start inclusivity depends on absence of prior row
+ACCUMULO-1735,coordination,Shutdown counts separate root and metadata tablets
+ACCUMULO-1740,conversion_schema,Scan range translation switches from shared to new translator instances
+ACCUMULO-2092,coordination,Namespace handling spans cache invalidation and table operations
+ACCUMULO-2388,failure_handling,Update handling changes missing session and timed out flush paths
+ACCUMULO-3296,lifecycle,Recursive deletion now returns on an extra branch
+ACCUMULO-3597,coordination,Tablet assignment changes how a load request is sent
+ACCUMULO-3609,coordination,Delete readiness removes a previous extent consistency check
+ACCUMULO-4506,network_retry,Replication client receives an explicit timeout
+ACCUMULO-4541,lifecycle,Output file becomes AutoCloseable and commands use try with resources

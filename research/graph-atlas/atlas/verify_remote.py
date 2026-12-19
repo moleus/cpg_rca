@@ -1,3 +1,4 @@
+from .sets import collection
 import base64, json, gzip, re, sys, subprocess
 from collections import Counter
 from functools import lru_cache
@@ -14,7 +15,7 @@ def check(wave):
         stdout=subprocess.PIPE,
     )
     refs = (
-        by_key("external-pairs")
+        by_key(collection(wave) + "-pairs")
         if wave != "dev"
         else by_key("zookeeper") | by_key("flink")
     )

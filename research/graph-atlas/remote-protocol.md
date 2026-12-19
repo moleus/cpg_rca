@@ -1,5 +1,7 @@
 # Locating a fix far from the log
 
+See the [subsequent overlap audit and new freeze](producer-protocol.md) before interpreting the original split.
+
 The earlier 363-ticket experiment is closed. This follow-up uses its 271 indirect misses **at the seed stage** for development. Predictions on these tickets are exploratory. We need a new test with no shared projects. No overall success claim is warranted.
 
 ## Freeze before inspecting external ranks

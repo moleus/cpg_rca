@@ -1,3 +1,4 @@
+from .sets import collection
 import re, subprocess, hashlib, sys
 from .data import root, rows
 from .report import by_key, save, hit
@@ -55,7 +56,7 @@ def inspect(wave):
         refs = by_key("zookeeper") | by_key("flink")
         assert tags.keys() == ranks.keys() == links.keys()
     else:
-        refs = by_key("external-pairs")
+        refs = by_key(collection(wave) + "-pairs")
     out = []
     for k, r in ranks.items():
         p = r["repo"]

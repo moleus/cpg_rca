@@ -1,3 +1,4 @@
+from .sets import collection
 import os, pickle, zlib
 from .fresh import projects, cache
 from .data import rows
@@ -6,7 +7,11 @@ import subprocess
 
 
 def prepare():
-    selected = [r for r in rows("results/external-pairs.csv") if r["repo"] == repo]
+    selected = [
+        r
+        for r in rows("results/" + collection(repo) + "-pairs.csv")
+        if r["repo"] == repo
+    ]
     head = dict(projects.values())[repo]
     history = set(
         subprocess.check_output(

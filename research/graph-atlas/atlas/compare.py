@@ -1,3 +1,4 @@
+from .sets import collection
 import gzip, sys, json
 from collections import Counter
 import numpy as np
@@ -11,6 +12,8 @@ waves = {
     "wave1": ["storm", "accumulo"],
     "brokers": ["activemq", "activemq-artemis"],
     "ozone": ["ozone"],
+    "systems": ["tez", "flume", "bookkeeper", "atlas"],
+    "storage": ["jackrabbit-oak", "iotdb"],
 }
 
 columns = {
@@ -85,7 +88,7 @@ def score(models, groups):
             trace=len(r["stack"]),
             on_stack=int(any(y & (x[:, 32] > 0.001))),
             anchors=len(r["anchors"]),
-            frame_file=int(any(y & (x[:,29]>0))),
+            frame_file=int(any(y & (x[:, 29] > 0))),
             lex_pool=int(y[mask(x, "logs")].sum()),
         )
         for m, v in scores.items():
@@ -114,14 +117,16 @@ def main():
                 out.append(r)
         save("mechanism-dev", out)
     else:
-        expected = Counter(r["repo"] for r in read("external-pairs"))
+        expected = Counter(r["repo"] for r in read(collection(sys.argv[2]) + "-pairs"))
         test = []
         for p in waves[sys.argv[2]]:
             n = expected[p]
             g = load(p)
             assert len(g) == n
             assert {a[0]["issue"] for a in g} == {
-                r["issue"] for r in read("external-pairs") if r["repo"] == p
+                r["issue"]
+                for r in read(collection(sys.argv[2]) + "-pairs")
+                if r["repo"] == p
             }
             test += g
         out = list(score(train(dev["flink"] + dev["zookeeper"]), test))
