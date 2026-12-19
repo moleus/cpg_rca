@@ -59,9 +59,9 @@ def probes():
             r = overlay.inspect(worker, *case)
             rows = worker.rows
             (origin,) = [t[1] for t in rows if t[0] == "R" and t[2].endswith(" origin")]
-            table = {t[1]: list(map(int, t[2:])) for t in rows if t[0] == "U"}
+            table = {t[1]: list(map(int, t[2:])) for t in rows if t[0] == "DIST"}
             r.update(zip(modes, table.get(origin, [-1] * len(modes)), strict=True))
-            r["before_init"] = sum(t[0] == "H" for t in rows)
+            r["before_init"] = sum(t[0] == "EARLY" for t in rows)
             r["false_positive"] = int(r["both"] > 0 and not r["changed"])
             records.append(r)
     finally:
@@ -74,6 +74,10 @@ def probes():
             assert r["base"] < 0 and r["elements"] > 0, k
         if k in {"other", "late", "size"}:
             assert r["both"] < 0, k
+        if k == "ready":
+            assert r["both"] > 0 and r["changed"] == 1
+        if k in {"early", "overwritten"}:
+            assert r["changed"] == 0
 
 
 def run():
@@ -81,6 +85,8 @@ def run():
         r["issue"] for r in overlay.read(dest / "eligibility.csv") if int(r["primary"])
     ]
     assert len(set(keys)) == len(keys) == (32 if wave == "ninth" else 41)
+    # Replay the two mechanism checks first. Order has no effect on evaluation.
+    keys.sort(key=lambda k:k not in {"GOBBLIN-905","FALCON-1402"})
     cases = by_key(wave + "-census")
     classes = Path(os.environ["WHOLE_CLASSES"])
     sha = hashlib.sha256()
@@ -128,7 +134,7 @@ def run():
             raw = bytearray()
 
             def emit(line, buf=raw):
-                if line.startswith((b"U\t", b"H\t")):
+                if line.startswith((b"DIST\t", b"EARLY\t", b"LINK\t")):
                     buf.extend(line)
 
             files = sources(row)
@@ -169,7 +175,9 @@ def evaluate():
     with (
         lzma.open(published / "methods.tsv.xz", "rt") as f,
         overlay.zipped(work / "distances.tsv.gz") as out,
+        overlay.zipped(work / "links.tsv.gz") as links,
     ):
+        links.writerow(["issue","kind","from_node","from_method","from_line","to_node","to_method","to_line"])
         reader = csv.reader(f, delimiter="\t")
         headers = {name: i for i, name in enumerate(next(reader))}
         out.writerow(["issue", "id", *modes, "before_init"])
@@ -184,13 +192,19 @@ def evaluate():
             assert meta["digest"] == ref[k]["digest"]
             builds.append(meta)
             dist, early = {}, set()
+            edge_count=Counter()
             for line in gzip.decompress(raw).decode().splitlines():
                 kind, index, *rest = line.split("\t")
-                if kind == "H":
+                if kind == "LINK":
+                    assert index in {"element","beforeInit"} and len(rest)==6
+                    edge_count[index]+=1
+                    links.writerow([k,index,*rest])
+                elif kind == "EARLY":
                     early.add(index)
                 else:
-                    assert kind == "U" and index not in dist and len(rest) == len(modes)
+                    assert kind == "DIST" and index not in dist and len(rest) == len(modes)
                     dist[index] = list(map(int, rest))
+            assert edge_count["element"]==meta["element_edges"] and edge_count["beforeInit"]==meta["early_edges"]
             rows = list(it)
             assert len(rows) == int(ref[k]["pool"])
             ids = {r[1] for r in rows}

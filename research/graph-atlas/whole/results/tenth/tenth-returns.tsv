@@ -1,0 +1,2 @@
+issue	method	receiver	origin	cache	prior_rank	distance_rank	target
+SCB-753	service-registry/src/main/java/org/apache/servicecomb/serviceregistry/registry/AbstractServiceRegistry.java:232-272 findServiceInstances	2	local	0	9	6	0

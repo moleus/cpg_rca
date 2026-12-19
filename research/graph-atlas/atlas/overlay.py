@@ -47,8 +47,10 @@ additional = [
 
 def build(carriers=False):
     dest.mkdir(exist_ok=True, parents=True)
-    classes = dest / ("carrier-classes" if carriers else "classes")
-    classes.mkdir(exist_ok=True)
+    # Independent class directories allow ninth and tenth to run concurrently.
+    classes = (work / "carriers" / os.environ.get("ATLAS_INTAKE","ninth") / "classes"
+               if carriers else dest / "classes")
+    classes.mkdir(exist_ok=True,parents=True)
     visitor = Path("runtime/VariableGraph.java").read_bytes()
     assert (
         hashlib.sha256(visitor).hexdigest()
@@ -107,7 +109,7 @@ class Capture(Worker):
         self.rows = []
 
         def accept(line):
-            if line.startswith((b"V\t", b"R\t", b"L\t", b"U\t", b"H\t")):
+            if line.startswith((b"V\t", b"R\t", b"L\t", b"DIST\t", b"EARLY\t", b"LINK\t")):
                 self.rows.append(line.decode().rstrip("\n").split("\t"))
             write(line)
 

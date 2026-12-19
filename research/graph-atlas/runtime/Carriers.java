@@ -17,16 +17,19 @@ final class Carriers extends Overlay {
     final Map<Element,List<Read>> readsInCtor=new IdentityHashMap<>();
     final List<Init> writesInCtor=new ArrayList<>();
     final Edges items=new Edges(),early=new Edges();
-    final TypeMirror collections;
+    private TypeMirror collections;
     final Set<String> copy=Set.of("return","yield","use","load","store","assign","argument","overrideResult","overrideArgument");
 
     Carriers(JavacTask task,Seeds seeds,PrintStream out,boolean dump) throws Exception {
         super(task,seeds,out,dump);
-        collections=types.erasure(elements.getTypeElement("java.util.Collection").asType());
     }
 
     boolean collection(TypeMirror t) {
-        return t!=null && t.getKind()==TypeKind.DECLARED && types.isSubtype(types.erasure(t),collections);
+        // Resolving a symbol in the constructor implicitly parses the task on JDK 21.
+        // Delay it until after Whole has parsed, inventoried and attributed the units.
+        if (t==null || t.getKind()!=TypeKind.DECLARED) return false;
+        if (collections==null) collections=types.erasure(elements.getTypeElement("java.util.Collection").asType());
+        return types.isSubtype(types.erasure(t),collections);
     }
     boolean inConstructor;
     public Integer visitMethod(MethodTree t,Void v) {
@@ -113,7 +116,7 @@ final class Carriers extends Overlay {
             if(p.owner()!=w.owner() || p.site()>=w.after())continue;
             for(Read r:readsInCtor.getOrDefault(p.parameter(),List.of()))if(accessor(r,w.field())) {
                 link(early,p.site(),r.site(),"beforeInit");
-                outStream.println("H\t"+p.owner()+"\t"+p.site()+"\t"+r.site()+"\t"+w.after());
+                outStream.println("EARLY\t"+p.owner()+"\t"+p.site()+"\t"+r.site()+"\t"+w.after());
             }
         }
     }
@@ -138,14 +141,29 @@ final class Carriers extends Overlay {
             }
         }
     }
+    // Emit explicit endpoint coordinates. Compiler detail already uses H and U.
+    void witnesses(Edges overlay, String relation) {
+        for(int to=1;to<nodes.size();to++) {
+            for(int p=overlay.first(to);p!=0;p=overlay.link[p]) {
+                int from=overlay.to[p];
+                Node a=nodes.get(from), b=nodes.get(to);
+                outStream.println("LINK\t"+relation+"\t"+from+"\t"+a.owner()+"\t"+a.line()+
+                    "\t"+to+"\t"+b.owner()+"\t"+b.line());
+            }
+        }
+        if(overlay.count!=totals.getOrDefault("overlay_"+relation,0L))
+            throw new IllegalStateException("mismatched carrier count");
+    }
     void connectOverrides() {
         super.connectOverrides();
         capture();
         elements();
+        witnesses(items,"element");
+        witnesses(early,"beforeInit");
         int[][] best={walk(rev),walk(rev,virtual),walk(rev,virtual,items),walk(rev,virtual,early),walk(rev,virtual,items,early)};
         for(int i=1;i<methods.size();i++) {
             if(best[4][i]<0 && best[0][i]<0)continue;
-            var line=new StringBuilder("U\t"+i);
+            var line=new StringBuilder("DIST\t"+i);
             for(int[] d:best) {
                 if(d[i]>0 && (best[4][i]<0 || best[4][i]>d[i]))throw new IllegalStateException("lost route");
                 line.append('\t').append(d[i]);
