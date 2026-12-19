@@ -20,6 +20,24 @@ The builds record 691,840 local, 686,724 parameter, 157,251 instance-field and 1
 
 The final column is a label-informed ceiling for a restricted policy. It assumes unlimited promotion, perfect choice of when to abstain and no displacement of prior hits. It cannot be reported as a ranker. To reach 59/73 using only the expanded value traversal, one would have to rescue at least 36 of the 38 available prior misses while preserving all 23 prior hits. On tenth alone the corresponding ceiling is 33/41, exactly the threshold. Prior and expanded-distance both hit 23/73. LENS-342 enters and FALCON-829 leaves. Seven initial hits have no path even in the expanded traversal. Hard receiver filtering hits 15/73.
 
+## Can an early shortlist fit the goal?
+
+The [joint coverage table](results/shortlist.csv) replays each of the 456 edited declarations. Keep every prior Top-10 hit for free. For a miss, allow an oracle to promote an edited method only if **that same method** is within both the path depth and the initial rank limit. Use the existing worst rank among ties. A tie straddling a limit is ineligible as a group. These limits concern this particular shortlist convention. A different tie rule or a new candidate score can change them.
+
+| Maximum possible hits on 73 | First 100 | First 500 | First 1,000 | All candidates |
+|---|---:|---:|---:|---:|
+| No path requirement | 41 | 56 | 63 | 73 |
+| Receiver paths, 24 steps | 34 | 36 | 41 | 42 |
+| Receiver paths, unlimited | 35 | 44 | 49 | 53 |
+| With overrides, 24 steps | 36 | 41 | 46 | 47 |
+| With overrides, unlimited | 38 | 49 | 56 | 61 |
+
+With no path requirement the minimum initial rank limit for 59 possible hits is 543. With overrides the first feasible depth is 56 steps and needs rank 18,718. At 71 steps the required rank drops to 5,116. More steps never lower it further. On tenth alone the 33rd possible hit requires both 90 steps and a limit of 18,718. FALCON-2125 needs the depth for onEnd. BROOKLYN-108 needs the full zero-score tie for getInstallDir or getExpandedInstallDir. This does not recommend long paths as explanations.
+
+The [FALCON-2125 review](tenth-reviews.csv) found only a logging and exception reporting change in production Java. It remains in the denominator. The 90-step requirement is a property of the edited-method benchmark. It provides no evidence that the underlying fault propagated through 90 steps.
+
+ODE-65 illustrates the join. The best initialized target, createScope, is at position 536 but needs 43 steps. A shorter path to getProcess takes 17 steps and has position 796. Combining the best rank with the shortest distance would count a false recovery at 24 steps with a limit of 600. The [calculation](atlas/shortlist.pl) checks distinct target IDs and both cohorts' published target counts before searching. Reproduce with `perl atlas/shortlist.pl | cmp - results/shortlist.csv`. The table retains depth 24, every decrease in the minimum feasible rank limit and the unrestricted endpoint.
+
 ## Where the 50 prior misses go
 
 The mutually exclusive diagnosis first checks old-line contact, then method contact, then longer paths, then dispatch and finally call connectivity. A path is a static possibility. The distances may pass through a guard or an unexecuted branch.
