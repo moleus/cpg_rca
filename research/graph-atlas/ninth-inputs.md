@@ -6,6 +6,8 @@ These are unscored inputs from nine new repositories. Of 5,210 public fixed Jira
 
 The [metadata implementation](atlas/link_inputs.pl) uses the project mapping and pinned non-merge history. It matches issue keys in non-revert subjects and requires one key in that repository. Diffs use modified paths without rename inference. Creation time includes the recorded offset. Unparseable timestamps stop the run. [Field hashing and log recognition](atlas/ApacheFields.pm) reproduce the previous 51 Sqoop input rows byte for byte, including field hashes and production file counts. No issue body, report title or log text is published.
 
+The [source census](results/ninth-census.csv) checks every direct parent and records its tree and SHA-256 over sorted blob IDs and full paths. It counts 137,749 regular Java paths across the 215 snapshots including repeats, with no Java symlinks or submodules. Counts include test and checked-in generated files. The 94 symlinks in these trees are outside the Java manifest. Blank selection columns mean that the historical restricted compiler stage is not part of this inventory. Graph extraction must match these manifests independently.
+
 ## Separation
 
 The [audit](atlas/check_inputs.pl) verifies the 9,066-entry [peer catalogue and its 3,356-entry casebook](peer-ledger.md) and 3,285 earlier Atlas inputs. It rejects a shared project, key, revision in either role or available field digest. All 215 new keys, parents, fixes and field digests are distinct within their own columns. Five fixes also serve as later parents inside this intake. Keep repositories together and never fit on an earlier test case while scoring a later one.
@@ -28,4 +30,6 @@ diff -u results/ninth-link.csv "$W/intake.csv" &&
 diff -u results/ninth-pairs.csv "$W/pairs.csv"
 perl atlas/check_inputs.pl "$W" "$W/peer-hard-audit.csv" "$W/casebook-peer.txt" > "$W/overlap.csv" &&
 diff -u results/ninth-overlap.csv "$W/overlap.csv"
+perl atlas/project_census.pl "$W/ninth" 0 ninth > "$W/census.csv" &&
+diff -u results/ninth-census.csv "$W/census.csv"
 ```

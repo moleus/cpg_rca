@@ -3,8 +3,9 @@ use warnings;
 use Digest::SHA;
 use Time::HiRes qw(sleep);
 
-my ($root, $pause) = @ARGV;
+my ($root, $pause, $group) = @ARGV;
 die "expected mirror root\n" unless defined $root;
+die "expected ninth or no group" if defined $group && $group ne 'ninth';
 $pause //= 0;
 $ENV{GIT_NO_LAZY_FETCH} = 1;
 $ENV{GIT_NO_REPLACE_OBJECTS} = 1;
@@ -19,13 +20,18 @@ sub read_table {
     }
     close $in or die $!;
 }
-read_table('results/through-eight.csv', qr/,/, sub {
+read_table($group ? 'results/ninth-pairs.csv' : 'results/through-eight.csv', qr/,/, sub {
     my ($k, $p, $wave) = @_;
+    if ($group) {
+        $wave = $group;
+        $selected{$k} = {};
+        $budget{$k} = 0;
+    }
     die $k if exists $cases{$k} or $p !~ /^[a-z0-9.-]+$/;
     push @order, $k;
     $cases{$k} = [$p, $wave];
 });
-for my $wave (qw(reserve next fourth fifth sixth seventh eighth)) {
+for my $wave ($group ? ($group) : qw(reserve next fourth fifth sixth seventh eighth)) {
     read_table("results/$wave-pairs.csv", qr/,/, sub {
         my ($k, $p, $parent, $fix) = @_[0, 1, 6, 7];
         return unless exists $cases{$k};
@@ -34,7 +40,7 @@ for my $wave (qw(reserve next fourth fifth sixth seventh eighth)) {
         $pins{$k} = [$parent, $fix];
     });
 }
-for my $which (qw(past new)) {
+for my $which ($group ? () : qw(past new)) {
     my $has_blob = $which eq 'new';
     read_table($has_blob ? 'eighth-files.tsv' : 'receiver-files.tsv', qr/\t/, sub {
         my ($k, $name, $blob) = @_;
@@ -86,7 +92,8 @@ for my $k (@order) {
     die "missing files in $k" unless $java and $found == $budget{$k} and keys %files == $java;
     my $hash = Digest::SHA->new(256);
     $hash->add("$files{$_}  $_\n") for sort keys %files;
+    my @prior = $group ? ('','','') : ($found, $blobs, $java - $found);
     print join(',', $k, $repo, $wave, $parent, $tree, $entries, $java, $other, $links, $modules,
-               $found, $blobs, $java - $found, $hash->hexdigest), "\n";
+               @prior, $hash->hexdigest), "\n";
     sleep $pause if $pause;
 }
