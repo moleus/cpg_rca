@@ -63,3 +63,63 @@ All 41 primary snapshots matched the stored graph and receiver distances. The 45
 
 * GOBBLIN-905 has the only construction-order link across both intakes. It connects method 13936 at line 173 to method 13965 at line 61. The target already ranked second. Reading the field before the later assignment is distinct from propagating the assigned value.
 * FALCON-1402 goes from rank 113 to 76 with dispatch and to 77 with collection elements. The original visitor misses the chain from the static factory call to the result of buildCoords. The extra reachable declarations can dilute the rank even as they improve graph coverage. See the [original review](../tenth-review.md).
+
+## A ceiling imposed by the ranking formula
+
+[Bounds for 32 reports](results/ninth/elements/ceilings.csv) · [Bounds for 41 reports](results/tenth/elements/ceilings.csv) · [Verification](element_check.py)
+
+Changing the graph alone cannot achieve 80% with the existing prior and the positive-distance term. The formula adds 0.32 / (3 + d) for d ≥ 1 and zero otherwise. Its largest possible increment is 0.08. Even an oracle that knows the patch, gives one edited method this maximum and gives its competitors zero cannot move a target into the first ten in 45 of 73 reports. This leaves an upper bound of 28/73 (38.4%) with 59 required for 80%. It applies to the present labels, pool, prior and worst-tie convention. New observations used to recompute the prior, new scoring rules or different tasks could change it.
+
+| Top-10 calculation | Ninth | Tenth |
+|---|---:|---:|
+| Unchanged prior |11/32|12/41|
+| Observed with all extensions including factories |12/32|11/41|
+| Give only one target its actual path bonus |13/32|13/41|
+| Give only one reachable target the maximum bonus |13/32|14/41|
+| Give any one target the maximum bonus, even without a path |14/32|14/41|
+| Keep prior hits and allow arbitrary promotion of any reachable target |28/32|33/41|
+
+The last four rows are label-informed diagnostics. The last row allows unrestricted reranking and identifies the limit of reachability with these roots. It does not show how to pick the right method from thousands of reachable declarations. None of these hypothetical ranks is used for model selection.
+
+For each eligible target, leave all other scores at their prior values. Its best possible worst-tie rank equals one plus the number of other scores at least as large as its prior plus the applicable bonus. Take the minimum over targets. This bounds every real outcome because all increments are nonnegative. The offline checker compares binary search against a direct scan for zero and maximal bonus for every mapped target. It also recovers the original initialized rank.
+
+## Additional experiment on missing factory calls
+
+[Java visitor](Chain.java) · [Runner](chain_replay.py) · [Isolated controls](chain_probes.py) · [Outputs](results/chain-probes.csv)
+
+This extension was designed after inspecting FALCON-1402. It operates on an unresolved receiver when the preceding static source method has a declared return type. Look up an unambiguous public instance method of the right name and arity on that type. Require a collection return and a source declaration. Abstain on competing overloads of that arity, applicable varargs and incompatible known arguments. Missing argument types remain uncertain. Transfer only the return into the virtual overlay. The original visitor, graph and scores are unchanged.
+
+Each synthetic program is analyzed with and without a single parameter type. Only complete, valid programs are executed, with the input set to zero and one. The complete versions of all six valid examples have a five-edge route. Removing the type loses all six original routes. Recovery restores a true influence in the simple case, and a false positive when a different implementation always returns seven. It abstains on four valid cases with an overload, varargs, package visibility or instance factory. A seventh program with an incompatible argument fails compilation as intended and gets no link. Missing types can destroy useful paths. Reconstructing the declared type alone does not establish which implementation ran.
+
+| Observations | Ninth | Tenth |
+|---|---:|---:|
+| Candidates checked |213,988|443,014|
+| Mapped edited methods |212|244|
+| Additional factory return links |2|65|
+| Additional producer to consumer links |0|19|
+| Reports with a shorter route to an edited method due to factory recovery |0|1|
+| Best edited-method rank changed by factory recovery |0|0|
+
+* [Ninth builds and distances](results/ninth/elements/chains/) · [New links](results/ninth/elements/witnesses.csv) · [Per-target ranks](results/ninth/elements/target-distances.csv) · [Paired changes](results/ninth/elements/changes.csv)
+* [Tenth builds and distances](results/tenth/elements/chains/) · [New links](results/tenth/elements/witnesses.csv) · [Per-target ranks](results/tenth/elements/target-distances.csv) · [Paired changes](results/tenth/elements/changes.csv)
+
+In FALCON-1402 the added return links go to lines 44 and 49 in FeedBundleBuilder. The rule cannot distinguish the retention and replication branches. An extra element link now connects FeedReplicationCoordinatorBuilder line 93 to OozieBundleBuilder line 77. The buildCoords route shortens from six to three steps and its rank improves from 238 to 141. The second target doBuild stays at rank 77. Even with an exclusive one-hop bonus their ranks could reach only 43 and 22 respectively. The other 18 new element links repeat the mechanism across Falcon revisions. These are correlated observations.
+
+Dispatch adds 7/32 and 2/41 reports with a path, with exact project sign probabilities 0.125 and 0.50. Adding elements to dispatch increases the total reached by 746 and 1,728 declarations across reports. It improves zero best-target ranks and worsens eight and nine respectively. No primary report enters or exits Top-10 relative to the unlimited receiver search in either series. The beforeInit field records an identified early exposure even in rows for arms without that edge. It does not imply a traversal reached the exposure. See [captured inputs](CAPTURE.md) and [root window controls](WINDOWS.md) for what the search actually observes.
+
+### Reproduce the extension
+
+Use the graph-atlas directory, JDK 21 and the same original RUN and W. The scratch copy of Carriers allows subclassing for this diagnostic. Neither test programs from the projects nor issue snippets are executed.
+
+```sh
+export PYTHONPATH="$PWD:$PYTHONPATH"
+for wave in ninth tenth
+do
+  RUN="$RUN/chains" ATLAS_INTAKE="$wave" python3 -B whole/chain_replay.py "$W" || exit 1
+done
+ORIGINAL_CLASSES="$RUN/carriers/ninth/classes" CHAIN_CLASSES="$RUN/chains/carriers/ninth/classes" python3 -B whole/chain_probes.py > "$RUN/chain-probes.csv"
+cmp "$RUN/chain-probes.csv" whole/results/chain-probes.csv
+(cd whole && python3 -B element_check.py)
+```
+
+The last command alone checks the published files offline. To regenerate, copy build.csv, probes.csv, ranks.csv, distances.tsv.gz and links.tsv.gz from each carriers intake directory to the corresponding results intake under elements or elements/chains, then run element_check.py with --write. It compares all 730 ranks and the original receiver distances, verifies archived graph identities and link counts, and checks that adding links never removes or lengthens a route.
