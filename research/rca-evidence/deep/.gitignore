@@ -1,0 +1,5 @@
+*.sqlite*
+*.z
+.cache/
+*.parquet
+raw/
