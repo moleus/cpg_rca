@@ -2,7 +2,7 @@ import re, subprocess, hashlib
 from collections import defaultdict, Counter
 from .fresh import cache, build, configure, original, dataset
 from .data import queries, root
-from .sets import additional, later
+from .sets import additional, later, fourth
 from .report import read, save
 
 
@@ -36,18 +36,22 @@ def main():
     pairs = [(p, r) for p in ("kafka", "flink", "zookeeper") for r in read(p)] + [
         (r["repo"], r) for r in read("external-pairs")
     ]
-    if dataset in ("reserve", "next", "fourth"):
+    if dataset in ("reserve", "next", "fourth", "fifth"):
         build.PROJECTS = {k: p for k, (p, sha) in original.items()}
         fields.update(build.reports(root / "fresh"))
         pairs.extend((r["repo"], r) for r in read("reserve-pairs"))
-    if dataset in ("next", "fourth"):
+    if dataset in ("next", "fourth", "fifth"):
         build.PROJECTS = {k: p for k, (p, sha) in additional.items()}
         fields.update(build.reports(root / "reserve"))
         pairs.extend((r["repo"], r) for r in read("next-pairs"))
-    if dataset == "fourth":
+    if dataset in ("fourth", "fifth"):
         build.PROJECTS = {k: p for k, (p, sha) in later.items()}
         fields.update(build.reports(root / "next"))
         pairs.extend((r["repo"], r) for r in read("fourth-pairs"))
+    if dataset == "fifth":
+        build.PROJECTS = {k: p for k, (p, sha) in fourth.items()}
+        fields.update(build.reports(root / "fourth"))
+        pairs.extend((r["repo"], r) for r in read("fifth-pairs"))
     out = []
     for p, r in pairs:
         k = r["issue"]

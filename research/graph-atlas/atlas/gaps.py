@@ -110,9 +110,7 @@ def override(g, k):
 def bindings(g, k, cache_files):
     path = sg.fileof(k)
     if path not in cache_files:
-        cache_files[path] = (
-            g.bb.get(g.files[path]).decode(errors="replace").split("\n")
-        )
+        cache_files[path] = g.bb.get(g.files[path]).decode(errors="replace").split("\n")
     m = g.mm[k]
     a, b, _ = m[7]
     text = sg.clean("\n".join(cache_files[path][a - 1 : b]))
@@ -248,7 +246,7 @@ def run():
         configure()
         q = dict(build.reports(cache))
         refs = [r for r in read(collection(repo) + "-pairs") if r["repo"] == repo]
-    if collection(repo) != "fourth":
+    if collection(repo) not in ("fourth", "fifth"):
         selected = {
             r["issue"] for w in batches for r in read("stages-" + w) if int(r["strict"])
         }

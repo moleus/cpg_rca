@@ -1,0 +1,26 @@
+{
+  "JAMES": [
+    "james-project",
+    "6f99aa615732150364c7a7e2f89a330e294e54d0"
+  ],
+  "TIKA": [
+    "tika",
+    "76c7d9be1a9de4572ffd4217d8ce699a8b43064e"
+  ],
+  "JCR": [
+    "jackrabbit",
+    "fb8a4f0c6172f1fa46dbc5d738d5717774a50e3e"
+  ],
+  "QPIDJMS": [
+    "qpid-jms",
+    "d7e2cc3063da60ac7a52516dce4c6ed6122ddec2"
+  ],
+  "FELIX": [
+    "felix-dev",
+    "df43e7bd1a75a915f887df94bd15a9ee598ef893"
+  ],
+  "SYNCOPE": [
+    "syncope",
+    "fbce5f81758b5deca5699edf951c5aa8ab5cc884"
+  ]
+}

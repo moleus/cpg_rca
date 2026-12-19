@@ -1,0 +1,232 @@
+issue,repo,scope,reason,signal,methods,names,path_count,targets,nearest,ranked,old_stack
+FLINK-10166,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,2,"[""flink-libraries/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:503-511 printExecutionException"",""flink-libraries/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:513-516 printExecutionError""]",219,0,-1,0,0
+FLINK-10204,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-10263,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,2,"[""flink-libraries/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:497-505 printExecutionException"",""flink-libraries/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:507-510 printExecutionError""]",162,4,2,0,0
+FLINK-10314,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-10390,flink,unresolved,dependency_or_application,,0,[],0,0,-1,0,0
+FLINK-10482,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-10715,flink,adjacent,original,,0,[],0,0,-1,0,1
+FLINK-10925,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-10946,flink,logger,original,,0,[],0,0,-1,0,1
+FLINK-1115,flink,unresolved,java_call,error,1,"[""flink-runtime/src/main/java/org/apache/flink/runtime/operators/DataSinkTask.java:111-235 invoke""]",689,0,-1,0,1
+FLINK-11171,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-11187,flink,unresolved,dependency_or_application,,0,[],0,0,-1,0,1
+FLINK-1119,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-11662,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-12399,flink,unresolved,dependency_or_application,,0,[],0,0,-1,0,0
+FLINK-12507,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-12512,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-12642,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-12768,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-12840,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-13124,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-13175,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-13279,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,2,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:585-593 printExecutionException"",""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:595-598 printExecutionError""]",300,2,4,0,1
+FLINK-13769,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-14315,flink,same_file,original,,0,[],0,0,-1,0,0
+FLINK-14316,flink,unresolved,named_unverified,,0,[],0,0,-1,0,0
+FLINK-1453,flink,unresolved,dependency_or_application,,0,[],0,0,-1,0,0
+FLINK-14544,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-14952,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-15059,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-15073,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,2,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:680-688 printExecutionException"",""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:690-693 printExecutionError""]",627,1,4,0,0
+FLINK-15091,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-15092,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,2,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:680-688 printExecutionException"",""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:690-693 printExecutionError""]",635,0,-1,0,0
+FLINK-15124,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,2,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:680-688 printExecutionException"",""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:690-693 printExecutionError""]",628,1,4,0,0
+FLINK-15152,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-15199,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-15308,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-15437,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-15468,flink,unresolved,console_literal,MESSAGE_UNKNOWN_SQL,1,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:241-247 parseCommand""]",185,4,1,1,0
+FLINK-15565,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,2,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:682-690 printExecutionException"",""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:692-695 printExecutionError""]",638,0,-1,0,0
+FLINK-15658,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,2,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:682-690 printExecutionException"",""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:692-695 printExecutionError""]",642,0,-1,0,0
+FLINK-15811,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-16262,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-16264,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-16467,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-16525,flink,same_file,original,,0,[],0,0,-1,0,0
+FLINK-16550,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-16583,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-1662,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-16626,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-17138,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-17189,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,2,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:746-754 printExecutionException"",""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:756-759 printExecutionError""]",673,0,-1,0,0
+FLINK-17341,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-17454,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-17645,flink,unresolved,named_unverified,,0,[],0,0,-1,0,1
+FLINK-17790,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-17822,flink,logger,original,,0,[],0,0,-1,0,1
+FLINK-18055,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,2,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:746-754 printExecutionException"",""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:756-759 printExecutionError""]",674,1,4,0,0
+FLINK-18241,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-18242,flink,same_file,original,,0,[],0,0,-1,0,0
+FLINK-1835,flink,same_file,original,,0,[],0,0,-1,0,0
+FLINK-18372,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-18461,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,2,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:658-666 printExecutionException"",""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:668-671 printExecutionError""]",336,0,-1,0,0
+FLINK-18821,flink,same_file,original,,0,[],0,0,-1,0,1
+FLINK-19012,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-19093,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-1922,flink,unresolved,scala_or_inherited,,0,[],0,0,-1,0,1
+FLINK-19401,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-19516,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-19552,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-19590,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-19740,flink,unresolved,dependency_or_application,,0,[],0,0,-1,0,1
+FLINK-19779,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,2,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:734-742 printExecutionException"",""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:744-747 printExecutionError""]",326,0,-1,0,0
+FLINK-19816,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-2009,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-20285,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-20383,flink,unresolved,unexpected_format,,0,[],0,0,-1,0,0
+FLINK-20547,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-20606,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,2,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:752-760 printExecutionException"",""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:762-768 printExecutionError""]",326,0,-1,0,0
+FLINK-20615,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-20646,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-20781,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-20944,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-21685,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-21740,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-21748,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-22001,flink,same_file,original,,0,[],0,0,-1,0,0
+FLINK-22003,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-22050,flink,unresolved,build_or_test,,0,[],0,0,-1,0,1
+FLINK-22443,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,1,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:634-640 printExecutionException""]",774,0,-1,0,0
+FLINK-22469,flink,same_file,original,,0,[],0,0,-1,0,1
+FLINK-22525,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,1,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:597-603 printExecutionException""]",740,0,-1,0,0
+FLINK-22548,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-22688,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-22820,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-22891,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-22966,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-23003,flink,unresolved,truncated,,0,[],0,0,-1,0,0
+FLINK-23233,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-23240,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-2331,flink,unresolved,dependency_or_application,,0,[],0,0,-1,0,0
+FLINK-23385,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,1,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:646-652 printExecutionException""]",663,0,-1,0,0
+FLINK-23420,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-23479,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-23647,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-23732,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-23866,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-24186,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,1,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:652-658 printExecutionException""]",468,0,-1,0,0
+FLINK-24233,flink,unresolved,named_unverified,,0,[],0,0,-1,0,1
+FLINK-24543,flink,adjacent,original,,0,[],0,0,-1,0,1
+FLINK-24550,flink,unresolved,named_unverified,,0,[],0,0,-1,0,0
+FLINK-24648,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,1,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:655-661 printExecutionException""]",741,0,-1,0,0
+FLINK-24789,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-24960,flink,unresolved,named_unverified,,0,[],0,0,-1,0,0
+FLINK-25026,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-25186,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-25215,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,1,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:652-658 printExecutionException""]",468,0,-1,0,1
+FLINK-25441,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-25454,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-25846,flink,same_file,original,,0,[],0,0,-1,0,0
+FLINK-25847,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-25941,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-26042,flink,unresolved,dependency_or_application,,0,[],0,0,-1,0,0
+FLINK-26107,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-26295,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,1,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:676-682 printExecutionException""]",683,0,-1,0,0
+FLINK-26616,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-26923,flink,unresolved,build_or_test,,0,[],0,0,-1,0,1
+FLINK-27148,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-27162,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-27368,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,1,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:676-682 printExecutionException""]",691,0,-1,0,0
+FLINK-27760,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-27944,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-28185,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-28274,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-28290,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-28357,flink,unresolved,named_unverified,,0,[],0,0,-1,0,0
+FLINK-28767,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-28817,flink,unresolved,named_unverified,,0,[],0,0,-1,0,1
+FLINK-28977,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-28984,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-29046,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-29114,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-29121,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-29274,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-29348,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-29576,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-29707,flink,same_file,original,,0,[],0,0,-1,0,1
+FLINK-2977,flink,unresolved,dependency_or_application,,0,[],0,0,-1,0,0
+FLINK-29816,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-30093,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,1,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:634-640 printExecutionException""]",848,0,-1,0,0
+FLINK-3021,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-30308,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-3032,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-30386,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,1,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:258-264 printExecutionException""]",992,0,-1,0,0
+FLINK-30677,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-30803,flink,unresolved,dependency_or_application,,0,[],0,0,-1,0,0
+FLINK-31091,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,1,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:258-264 printExecutionException""]",991,0,-1,0,0
+FLINK-31300,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,1,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:258-264 printExecutionException""]",995,0,-1,0,0
+FLINK-31839,flink,unresolved,truncated,,0,[],0,0,-1,0,0
+FLINK-31974,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-32043,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,1,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:259-265 printExecutionException""]",580,1,3,0,0
+FLINK-32049,flink,unresolved,build_or_test,,0,[],0,0,-1,0,1
+FLINK-32374,flink,unresolved,console_literal,MESSAGE_EXECUTE_STATEMENT,2,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/Printer.java:155-158 print"",""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/Printer.java:227-241 defaultPrint""]",1101,0,-1,0,0
+FLINK-32592,flink,unresolved,dependency_or_application,,0,[],0,0,-1,0,0
+FLINK-3260,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-32663,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-32681,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-32828,flink,unresolved,dependency_or_application,,0,[],0,0,-1,0,0
+FLINK-32945,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-33248,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-33323,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-3410,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-34225,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-34233,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-34272,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-3446,flink,same_file,original,,0,[],0,0,-1,0,1
+FLINK-34518,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-34644,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-35175,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-3534,flink,same_file,original,,0,[],0,0,-1,0,0
+FLINK-35446,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-35832,flink,unresolved,console_literal,MESSAGE_EXECUTE_STATEMENT,2,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/Printer.java:155-158 print"",""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/Printer.java:231-245 defaultPrint""]",1368,0,-1,0,0
+FLINK-36038,flink,unresolved,console_literal,MESSAGE_SQL_EXECUTION_ERROR,1,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/CliClient.java:274-280 printExecutionException""]",628,0,-1,0,0
+FLINK-36146,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-36710,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-36746,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-37093,flink,unresolved,console_literal,MESSAGE_EXECUTE_STATEMENT,2,"[""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/Printer.java:155-158 print"",""flink-table/flink-sql-client/src/main/java/org/apache/flink/table/client/cli/Printer.java:231-245 defaultPrint""]",1363,0,-1,0,0
+FLINK-37138,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-37686,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-37693,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-38098,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-38585,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-38704,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-39103,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-3914,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-39311,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-39330,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-39547,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-3962,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-4011,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-41247,flink,unresolved,build_or_test,,0,[],0,0,-1,0,0
+FLINK-4157,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-4905,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-4998,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-5553,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-6541,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-6610,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-6641,flink,unresolved,scala_or_inherited,,0,[],0,0,-1,0,0
+FLINK-6646,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-6652,flink,unresolved,named_unverified,,0,[],0,0,-1,0,1
+FLINK-6662,flink,unresolved,scala_or_inherited,,0,[],0,0,-1,0,1
+FLINK-7294,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-7523,flink,same_file,original,,0,[],0,0,-1,0,1
+FLINK-7540,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-7600,flink,unresolved,dependency_or_application,,0,[],0,0,-1,0,0
+FLINK-7674,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-7732,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-7978,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-8249,flink,unresolved,unexpected_format,,0,[],0,0,-1,0,0
+FLINK-8543,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-8740,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-8915,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-9057,flink,unresolved,dependency_or_application,,0,[],0,0,-1,0,0
+FLINK-9339,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-9427,flink,same_file,original,,0,[],0,0,-1,0,0
+FLINK-9458,flink,remote,original,,0,[],0,0,-1,0,0
+FLINK-9552,flink,remote,original,,0,[],0,0,-1,0,1
+FLINK-9684,flink,same_file,original,,0,[],0,0,-1,0,0
+FLINK-9769,flink,adjacent,original,,0,[],0,0,-1,0,0
+FLINK-9838,flink,logger,original,,0,[],0,0,-1,0,0
+FLINK-9842,flink,remote,original,,0,[],0,0,-1,0,0

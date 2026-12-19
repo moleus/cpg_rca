@@ -175,3 +175,23 @@ for p in curator openjpa wicket tajo kylin; do
     for m in prepare_external remote producer handoff; do python3 -Bm "atlas.$m" "$W" "$p"; done
 done
 ```
+
+## Fifth population
+
+[fifth.json](fifth.json) fixes the source heads for 7,779 reports, 3,825 single-link pairs meeting the time and modification tests, and [215 with log lines](results/fifth-pairs.csv). The [peer revision](https://github.com/moleus/cpg_rca/commit/25a568016e54501afa7c9b6c54b2d547d6f6f51a) adds attachment controls. Its 5,165-case catalogue has the same Git blob as before. [No projects, IDs, revisions or report digests overlap](results/fifth-lineage.csv). Across [2,676 cases](results/fifth-overlap.csv) no raw symptoms or touched parent blobs coincide between new and older projects. Exclude SYNCOPE-103 for normalized word overlap and keep the 45 Jackrabbit cases separate because Oak is already represented. This leaves 169 cases for the new-project audit before evaluating difficulty. A key, timestamp and diff link cannot prove which version produced a log.
+
+```sh
+mkdir -p "$W/fifth"
+(cd "$W/fifth" && python3 -B -c 'import sys,pathlib; sys.path.insert(0,"../research/rca-evidence/apache"); from fetch import fetch; [fetch(pathlib.Path("."),p) for p in ["JAMES","TIKA","JCR","QPIDJMS","FELIX","SYNCOPE"]]')
+for p in james-project tika jackrabbit qpid-jms felix-dev syncope; do
+    git clone --single-branch --no-tags --bare "https://github.com/apache/$p.git" "$W/fifth/$p.git"
+    ln -s "fifth/$p.git" "$W/$p.git"
+done
+python3 -Bm atlas.fresh "$W" fifth
+python3 -Bm atlas.overlap "$W" fifth
+git fetch origin research/rca-evidence-2026-12-19
+python3 -Bm atlas.fifth_lineage
+for p in james-project tika jackrabbit qpid-jms felix-dev syncope; do
+    for m in prepare_external remote producer handoff gaps; do python3 -Bm "atlas.$m" "$W" "$p"; done
+done
+```
