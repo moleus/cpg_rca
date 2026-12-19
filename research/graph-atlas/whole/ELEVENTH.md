@@ -116,3 +116,11 @@ The [frozen test-call comparison](../project-witness.md) uses recognized log con
 [Reports](results/ninth/witness.csv) · [Selected links](results/ninth/witness-links.csv) · [Paired comparisons](results/ninth/witness-summary.csv)
 
 All 32 report graphs reproduced, with 15,964 eligible test method occurrences and 55,813 distinct test-to-production pairs summed across parents. The approach finds evidence on 30 reports and selects 63 proposals on 26 reports. None is edited. The 11/32 initial hits stay unchanged. Rotating the test affinities also selects zero edited methods. Direct lexical retrieval selects an edit in three reports, including one initial miss, but its fixed bonus gains no hits. Distance alone and distance with a test bonus both give 12. Forcing test selections to the front loses a hit, giving 10. The test bonus stays at 11/30 on unique primary reports and 9/26 outside the broader frames.
+
+### Tenth control
+
+[Reports](results/tenth/witness.csv) · [Selected links](results/tenth/witness-links.csv) · [Paired comparisons](results/tenth/witness-summary.csv)
+
+All 41 graph digests and 451 ranks reproduced. There are 73,292 eligible test method occurrences and 327,143 test-to-production pairs summed across the revisions. All reports have some transferable evidence. The rule selects 86 proposals across 35 reports and misses every edited method. Rotated evidence selects 91 across 38 reports, also with no edited method. Test and rotated bonuses preserve the initial 12/41, and adding distance gives 11 for both, matching distance alone. Giving test selections priority loses two hits. Lexical retrieval selects an edit in five reports and its bonus gains one hit and loses one. The test bonus preserves 12/40 without repeats and 11/37 outside broader frames.
+
+Across these two historical controls the fixed selection returned 149 proposals but zero edits. Increasing the bonus cannot promote any edited method if no edit is selected. This conclusion concerns these particular log terms, test recognition rules, resolved direct calls and selection cutoff. It does not measure the potential of executing a reproducer.
