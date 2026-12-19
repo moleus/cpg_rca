@@ -4,10 +4,13 @@ use FindBin;
 use lib $FindBin::Bin;
 use ApacheFields qw(digest log_lines);
 use LogEvidence qw(evidence);
+use NamedLogs qw(named_files);
 use Time::HiRes qw(sleep);
 use JSON::PP;
 
-my ($root,$pace) = @ARGV;
+my ($root,$pace,$mode) = @ARGV;
+die "unexpected mode" if defined $mode && $mode ne '--names';
+$ENV{GIT_NO_LAZY_FETCH}=1;
 die "expected cache location\n" unless defined $root;
 $pace //= 0;
 die "expected nonnegative pause in milliseconds\n" unless $pace =~ /^\d+$/;
@@ -30,10 +33,10 @@ for my $name (qw(project ninth)) {
 }
 for my $wave (qw(reserve next fourth fifth sixth seventh eighth ninth)) {
     read_table("results/$wave-pairs.csv",sub {
-        my ($k,$repo,$sha,undef,undef,$count,$parent)=@_;
+        my ($k,$repo,$sha,undef,undef,$count,$parent,$fix,$files)=@_;
         return unless exists $cases{$k};
         die "pair $k" if exists $fields{$k} || "@{$cases{$k}}" ne "$repo $wave $parent";
-        $fields{$k}=[$sha,$count];
+        $fields{$k}=[$sha,$count,$fix,$files];
     });
 }
 for my $dir (sort keys %want) {
@@ -43,15 +46,17 @@ for my $dir (sort keys %want) {
         while (<$f>) {
             my ($k,$r)=@{decode_json($_)};
             die "hash $k" unless !exists $jira{$k} && digest($r) eq $fields{$k}[0];
-            my @e=evidence(log_lines($r->{description}));
-            die "logs $k $e[0] vs $fields{$k}[1]" unless $e[0]==$fields{$k}[1];
+            my @lines=log_lines($r->{description});
+            die "logs $k" unless @lines==$fields{$k}[1];
+            my @e=$mode ? named_files($root,$cases{$k},$fields{$k},\@lines) : evidence(@lines);
             $jira{$k}=\@e;
         }
         close $f or die $p;
         sleep($pace/1000);
     }
 }
-print "issue,repo,dataset,lines,distinct_lines,severities,full_dates,offset_dates,repeated_threads,repeated_ids,timed_ids,id_mentions,bracket_threads\n";
+print $mode ? "issue,repo,dataset,modified,stem,qualified,prefix,missing_package\n" :
+    "issue,repo,dataset,lines,distinct_lines,severities,full_dates,offset_dates,repeated_threads,repeated_ids,timed_ids,id_mentions,bracket_threads\n";
 for my $k (@order) {
     die "missing $k" unless exists $jira{$k};
     print join(',',$k,@{$cases{$k}}[0,1],@{$jira{$k}}),"\n";

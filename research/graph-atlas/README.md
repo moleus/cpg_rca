@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[Missed logger classes and an unreachable static write](project-names.md) · [Full-tree replay of additional edges](project-overlay.md#results-on-the-full-trees)
+
 [Pre-report co-change and method edit controls](project-history.md)
 
 [What log order can exclude across 556 reports](project-observations.md) · [Stack alignment controls](whole/OBSERVATIONS.md) · [Edge ablations](whole/EDGE.md)

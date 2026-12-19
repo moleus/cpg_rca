@@ -26,7 +26,8 @@ sub rows {
         die "bad key $path" if !$key || exists $data{$key};
         $data{$key}=\%r;
     }
-    die "missing cases $path" unless $index || keys(%data)==($path eq 'ninth-reviews.csv'?32:215);
+    my $expected=$path eq 'ninth-reviews.csv'?32:$path eq 'results/project-names.csv'?556:215;
+    die "missing cases $path" unless $index || keys(%data)==$expected;
     return \%data;
 }
 sub numeric {
@@ -43,6 +44,7 @@ my $alignment=rows('whole/results/ninth/alignment.csv');
 my $frames=rows('whole/results/ninth/alignment-frames.csv');
 my $input=rows("$folder/eligibility.csv");
 my $annotations=$reviews ? rows("ninth-reviews.csv") : {};
+my $names=$reviews ? rows("results/project-names.csv") : {};
 my @variants=qw(initialized distance stored supplied constant combined hard);
 my @models=qw(initialized shape graph shape_fusion fusion);
 my @paths=map { $_.'_targets' } qw(log values receiver wide exact calls backcall bothcall deep_values deep_receiver deep_bothcall raw_exact raw_methods prod_walk);
@@ -85,6 +87,15 @@ for my $k (sort keys %$pairs) {
         push @groups,($f->{relocated_wrong} ? 'primary_stale' : 'primary_other');
         if ($reviews) {
             my $label=delete $annotations->{$k} or die "missing review $k";
+            my $r=$names->{$k};
+            die "$k names" unless $r && $r->{repo} eq $p->{repo} && $r->{dataset} eq 'ninth';
+            numeric($r,qw(modified stem qualified prefix missing_package));
+            die "$k frequency" unless $r->{modified}==$p->{files} && $r->{modified}>=$r->{stem} &&
+                $r->{stem}>=$r->{qualified} && $r->{qualified}>=$r->{prefix};
+            for my $mode (qw(stem qualified prefix)) {
+                push @groups,"review/no_$mode" unless $r->{$mode};
+            }
+            push @groups,'review/no_stem_outside' if !$r->{stem} && $e->{outside};
             push @groups,'review/'.$label->{hypothesis};
             push @groups,'review/single_target' if $e->{gold}==1;
             push @groups,'review/represented' if $e->{retrieved}>0;

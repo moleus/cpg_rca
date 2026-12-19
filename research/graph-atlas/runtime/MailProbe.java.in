@@ -1,0 +1,67 @@
+import java.util.Date;
+import java.util.Properties;
+public final class MailProbe {
+    static boolean available, rejectLocal;
+    static String route;
+    static int probes, errors;
+    static final String PROP_MAIL_JNDI_NAME="jndi", DEFAULT_MAIL_JNDI_NAME="name", TRUE="true", FALSE="false";
+    static final Log log=new Log();
+    static class WikiEngine {
+        Properties getWikiProperties() { return new Properties(); }
+    }
+    static class Session {
+        final String origin;
+        Session(String source) { origin=source; }
+    }
+    static class MessagingException extends Exception {}
+    static class NamingException extends Exception {}
+    static class Log {
+        boolean isInfoEnabled() { return false; }
+        void info(String s) {}
+        void error(MessagingException e) { errors++; }
+    }
+    static class InternetAddress {
+        InternetAddress(String text) {}
+        static InternetAddress[] parse(String s, boolean strict) { return new InternetAddress[0]; }
+    }
+    static class Message {
+        enum RecipientType { TO }
+    }
+    static class MimeMessage {
+        final Session session;
+        MimeMessage(Session current) { session=current; }
+        void setFrom(InternetAddress address) {}
+        void setRecipients(Message.RecipientType role, InternetAddress[] addresses) {}
+        void setSubject(String subject) {}
+        void setText(String content, String encoding) {}
+        void setSentDate(Date date) {}
+    }
+    static Session getJNDIMailSession(String name) throws NamingException {
+        probes++;
+        if (!available) throw new NamingException();
+        return new Session("jndi");
+    }
+    static Session getStandaloneMailSession(Properties props) { return new Session("local"); }
+    static class Transport {
+        static void send(MimeMessage msg) throws MessagingException {
+            route=msg.session.origin;
+            if (rejectLocal && route.equals("local")) throw new MessagingException();
+        }
+    }
+@FLAG@
+@METHOD@
+    public static void main(String[] args) throws Exception {
+        available=Boolean.parseBoolean(args[0]);
+        rejectLocal=Boolean.parseBoolean(args[1]);
+        for (int i=1;i<=2;i++) {
+            boolean before=useJndi;
+            probes=errors=0;
+            route=null;
+            boolean failed=false;
+            try { sendMessage(new WikiEngine(),"target","sender","subject","body"); }
+            catch (MessagingException e) { failed=true; }
+            if (route==null || errors!=(failed?1:0)) throw new AssertionError();
+            System.out.printf("%d,%d,%d,%s,%d,%d%n",i,before?1:0,probes,route,errors,useJndi?1:0);
+        }
+    }
+}

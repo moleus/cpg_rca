@@ -26,6 +26,12 @@ The cloud [JVM results](whole/results/overlay-probes.csv) reproduce the first te
 
 Each of the three original misses is recovered, as is a new array test with a nonliteral index. The union still excludes the other array, distinct literal index, wrong handler and overload. It includes a read before the write, an intervening overwrite and a different implementation. The equal-output count describes two executions per fixture. It does not show that no other possible input could matter. These are authored diagnostic pairs and do not estimate project recall.
 
+## Results on the full trees
+
+The [paired replay](whole/DETAIL.md) checks all 280 original and expanded ranks. Across the 28 snapshots of seven projects, the three additions together reach 106,776 declarations, including 44 labeled methods in 17 reports. The unlimited reference reaches 72,969 declarations, including 31 labels in 14 reports. Only the overrides restore paths in additional reports. In SQOOP-481 and TAP5-2249 the new positions of 40 and 433 are still misses. SQOOP-3082 was already a hit. Every variant retains exactly the same eight hits in both pools.
+
+Join the [per-report outcomes](whole/results/overlay-ranks.csv) to the [expanded prior](results/project-new.csv) by issue and require identical pool sizes. Give one credit per report for either an initialized hit or any reached target. This optimistic limit for path-only promotion rises from 18 to 20 with all methods, and from 17 to 19 if the promotion requires a previously retrieved target. Even the larger limit falls short of 23. It says nothing about a method that can use other evidence to promote an unreached cause.
+
 ## Cloud replay
 
 From the atlas directory use JDK 21, the full [whole-source cache](whole/README.md) with absolute RUN and ATLAS, and a fresh RUN/overlay. Only the authored fixtures are executed. Apache project code is parsed without annotation processors.
