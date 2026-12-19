@@ -146,6 +146,8 @@ def run():
                 element_edges=stats.get("overlay_element", 0),
                 early_edges=stats.get("overlay_beforeInit", 0),
             )
+            if stats.get("overlay_return",0):
+                identity["factory_edges"]=stats["overlay_return"]
             data.write_bytes(gzip.compress(raw, mtime=0))
             identity.update(sha256=hashlib.sha256(data.read_bytes()).hexdigest())
             info.write_text(json.dumps(identity, sort_keys=True))
@@ -196,7 +198,7 @@ def evaluate():
             for line in gzip.decompress(raw).decode().splitlines():
                 kind, index, *rest = line.split("\t")
                 if kind == "LINK":
-                    assert index in {"element","beforeInit"} and len(rest)==6
+                    assert index in {"element","beforeInit","factory"} and len(rest)==6
                     edge_count[index]+=1
                     links.writerow([k,index,*rest])
                 elif kind == "EARLY":
@@ -205,6 +207,7 @@ def evaluate():
                     assert kind == "DIST" and index not in dist and len(rest) == len(modes)
                     dist[index] = list(map(int, rest))
             assert edge_count["element"]==meta["element_edges"] and edge_count["beforeInit"]==meta["early_edges"]
+            assert edge_count["factory"]==meta.get("factory_edges",0)
             rows = list(it)
             assert len(rows) == int(ref[k]["pool"])
             ids = {r[1] for r in rows}
