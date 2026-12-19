@@ -1,0 +1,85 @@
+independently verified 600 OB ranks
+RE2-OB 90 scenarios 30 available, target present, stack before, after 90 73 0 1
+target prior Counter({'checkoutservice': 18, 'currencyservice': 18, 'emailservice': 18, 'productcatalogservice': 18, 'recommendationservice': 18})
+random over observed, expected hits 7.27
+actual 12 32 0.30978 18
+post_only 1 25 0.231 17
+first_line 12 32 0.30978 18
+no_frame 12 32 0.30978 18
+sham 10 25 0.26385 21
+error_count 1 9 0.0537 81
+error_change 3 9 0.06481 81
+stack_change 0 0 0.0 90
+volume_change 13 27 0.29407 18
+volume_drop 7 24 0.18322 46
+omit_stack 12 32 0.30978 18
+RE2-SS 90 scenarios 30 available, target present, stack before, after 90 90 90 90
+target prior Counter({'carts': 18, 'catalogue': 18, 'orders': 18, 'payment': 18, 'user': 18})
+random over observed, expected hits 8.62
+actual 19 31 0.3664 4
+post_only 21 23 0.38115 0
+first_line 14 30 0.33816 4
+no_frame 8 27 0.29259 4
+sham 15 19 0.31373 3
+error_count 2 23 0.14463 63
+error_change 4 9 0.06667 81
+stack_change 15 16 0.17222 74
+volume_change 13 30 0.32363 4
+volume_drop 9 19 0.20299 41
+omit_stack 14 30 0.33631 4
+RE2-TT 90 scenarios 30 available, target present, stack before, after 89 78 8 16
+target prior Counter({'ts-auth-service': 18, 'ts-order-service': 18, 'ts-route-service': 18, 'ts-train-service': 18, 'ts-travel-service': 18})
+random over observed, expected hits 1.76
+actual 6 18 0.21041 12
+post_only 3 7 0.15802 13
+first_line 6 18 0.20869 12
+no_frame 10 19 0.23527 12
+sham 5 15 0.16942 19
+error_count 2 6 0.04259 84
+error_change 3 5 0.0463 84
+stack_change 2 6 0.04259 84
+volume_change 5 18 0.20571 12
+volume_drop 2 9 0.11688 36
+omit_stack 5 18 0.20498 12
+RE3-OB 30 scenarios 10 available, target present, stack before, after 30 30 11 20
+target prior Counter({'emailservice': 15, 'adservice': 9, 'cartservice': 3, 'currencyservice': 3})
+random over observed, expected hits 3.0
+actual 18 27 0.75556 0
+post_only 18 24 0.71556 0
+first_line 5 23 0.4881 0
+no_frame 5 24 0.49778 0
+sham 1 2 0.1934 1
+error_count 3 21 0.4 9
+error_change 6 21 0.45 9
+stack_change 18 18 0.6 12
+volume_change 20 25 0.77143 0
+volume_drop 18 19 0.63981 5
+omit_stack 10 27 0.62222 0
+RE3-SS 30 scenarios 9 available, target present, stack before, after 30 30 0 21
+target prior Counter({'carts': 12, 'front-end': 9, 'orders': 9})
+random over observed, expected hits 2.68
+actual 26 30 0.92778 0
+post_only 15 30 0.75 0
+first_line 23 30 0.87778 0
+no_frame 23 30 0.87778 0
+sham 6 11 0.35098 1
+error_count 3 18 0.42222 0
+error_change 7 25 0.46667 5
+stack_change 6 21 0.45 9
+volume_change 6 20 0.47643 0
+volume_drop 6 9 0.33921 6
+omit_stack 23 30 0.87778 0
+RE3-TT 30 scenarios 8 available, target present, stack before, after 30 30 0 29
+target prior Counter({'ts-auth-service': 15, 'ts-route-service': 15})
+random over observed, expected hits 0.67
+actual 1 11 0.28958 0
+post_only 1 11 0.28958 0
+first_line 2 17 0.35528 0
+no_frame 2 22 0.37306 0
+sham 0 0 0.05838 2
+error_count 1 12 0.31791 0
+error_change 1 12 0.30037 0
+stack_change 0 0 0.0 30
+volume_change 0 0 0.09577 0
+volume_drop 0 0 0.05224 15
+omit_stack 2 17 0.34972 0

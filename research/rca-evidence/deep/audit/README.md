@@ -49,3 +49,5 @@
 - **HDDS-6109, 9 → 11 до патча.** Подсказки из [PipelineReportHandler](https://github.com/apache/ozone/blob/05773afc893dadc8f4bc5e7c4560e586727f6531/hadoop-hdds/server-scm/src/main/java/org/apache/hadoop/hdds/scm/pipeline/PipelineReportHandler.java#L92-L113) и [Storage](https://github.com/apache/ozone/blob/05773afc893dadc8f4bc5e7c4560e586727f6531/hadoop-hdds/common/src/main/java/org/apache/hadoop/ozone/common/Storage.java#L83) заняли места 8 и 9. [Патч](https://github.com/apache/ozone/commit/66aadb02df2470c9e120e0efa92b2c88a101e676) меняет проброс исключения в [BlockOutputStream на строках 490 и 556](https://github.com/apache/ozone/blob/05773afc893dadc8f4bc5e7c4560e586727f6531/hadoop-hdds/client/src/main/java/org/apache/hadoop/hdds/scm/storage/BlockOutputStream.java#L490-L556).
 
 [Как повторить и прочитать таблицы](REPRODUCE.md). Связи объясняют происхождение кандидатов. Фактическое исполнение и первопричина по этим данным не установлены.
+
+[Отдельная проверка точных методов и влияния деклараций без тела](FLOW.md).

@@ -7,7 +7,7 @@ import re
 import subprocess
 from functools import lru_cache
 
-from replay import GROUP, OUT, REPOS, observations  # isort: skip
+from audit.replay import GROUP, OUT, REPOS, observations  # isort: skip
 
 from compare import first, hit, lexical
 from index_java import analyze
