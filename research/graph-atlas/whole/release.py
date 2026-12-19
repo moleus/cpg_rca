@@ -5,6 +5,7 @@ import csv
 import gzip
 import hashlib
 from pathlib import Path
+
 from score import save
 from source import work
 
@@ -47,14 +48,14 @@ def emit(root, label, dest, compiled):
             assert methods == int(r["methods"])
             assert nodes == int(r["visited_values"]) and graph == r["digest"]
             records.append(
-                dict(
-                    issue=key,
-                    methods=methods,
-                    values=nodes,
-                    graph=graph,
-                    bytes=path.stat().st_size,
-                    sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                )
+                {
+                    "issue": key,
+                    "methods": methods,
+                    "values": nodes,
+                    "graph": graph,
+                    "bytes": path.stat().st_size,
+                    "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                }
             )
     save(dest / "inventory.csv", records)
     print(

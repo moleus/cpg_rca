@@ -45,7 +45,7 @@ def run(args):
             == "90db5edf3b35351c5d4eac42a6c003b7d8cec216e61578b91cbfe9c2c7348543"
         )
         signatures = str(work / "lib" / artifact["filename"])
-    worker = Worker(args.heap, args.cpus, signatures, args.detail)
+    worker = Worker(args.heap, args.cpus, signatures, args.detail, args.extra)
     dest = work / args.out
     dest.mkdir(exist_ok=True, parents=True)
     for row in chosen:
@@ -123,7 +123,9 @@ def run(args):
                 traceback.print_exc()
                 print("FAILED", key, scope, flush=True)
                 worker.close()
-                worker = Worker(args.heap, args.cpus, signatures, args.detail)
+                worker = Worker(
+                    args.heap, args.cpus, signatures, args.detail, args.extra
+                )
         if args.restart:
             worker.close()
     worker.close()
@@ -139,6 +141,7 @@ if __name__ == "__main__":
     p.add_argument("--cpus", type=int, default=2)
     p.add_argument("--out", default="output")
     p.add_argument("--dump", action="store_true")
+    p.add_argument("--extra", action="store_true")
     p.add_argument("--detail", action="store_true")
     p.add_argument("--signatures", action="store_true")
     p.add_argument("--restart", action="store_true")

@@ -54,7 +54,8 @@ def files_for(files, scope, selected, prod):
 
 
 class Worker:
-    def __init__(self, heap=4096, cpus=2, signatures=None, detail=False):
+    def __init__(self, heap=4096, cpus=2, signatures=None, detail=False, extra=False):
+        self.extra = extra
         self.detail = detail
         self.signatures = signatures
         self.heap = heap
@@ -69,6 +70,7 @@ class Worker:
                     f"-Xmx{self.heap}m",
                     "-Xss4m",
                     *(["-Dwhole.detail=true"] if self.detail else []),
+                    *(["-Dwhole.extra=true"] if self.extra else []),
                     f"-XX:ActiveProcessorCount={self.cpus}",
                     "-XX:+UseParallelGC",
                     *(
@@ -77,7 +79,7 @@ class Worker:
                         else []
                     ),
                     "-cp",
-                    str(work / "classes"),
+                    str(os.getenv("WHOLE_CLASSES", work / "classes")),
                     "Whole",
                 ],
                 stdin=subprocess.PIPE,

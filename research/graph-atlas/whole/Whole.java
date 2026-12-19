@@ -89,6 +89,7 @@ public final class Whole extends VariableGraph {
     final MessageDigest digest;
     final boolean dump;
     final Detail detail;
+    final Extra extra;
     final PrintStream outStream;
     int current;
     final Set<String> parsed=new TreeSet<>();
@@ -98,6 +99,7 @@ public final class Whole extends VariableGraph {
         nodes.add(null); methods.add(null);
         this.outStream=outStream; this.dump=dump;
         detail=Boolean.getBoolean("whole.detail")?new Detail(this):null;
+        extra=Boolean.getBoolean("whole.extra")?new Extra(this,s):null;
         digest=MessageDigest.getInstance("SHA-256");
         for (Key k:s.logs) logKeys.computeIfAbsent(k.path,a->new ArrayList<>()).add(k);
         for (Key k:s.frames) stackKeys.computeIfAbsent(k.path,a->new ArrayList<>()).add(k);
@@ -327,6 +329,7 @@ public final class Whole extends VariableGraph {
             for (int j=0;j<MODES.length;j++) sb.append("\t").append(m.best[j]).append("\t").append(m.witness[j]);
             outStream.println(sb);
         }
+        if(extra!=null)extra.run();
         for (var e:totals.entrySet()) outStream.println("S\t"+e.getKey()+"\t"+e.getValue());
         outStream.println("D\t"+HexFormat.of().formatHex(digest.digest()));
         outStream.flush();
