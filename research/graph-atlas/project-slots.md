@@ -22,4 +22,17 @@ perl atlas/project_channels.pl --rank "$W" ninth tenth > "$RUN/slots-development
 perl atlas/project_channels.pl --rank "$W" eleventh > "$RUN/slots-eleventh.csv"
 ```
 
-This protocol is a checkpoint. Only executed full rankings can provide results.
+## Paired results
+
+The [development replay](whole/results/slots-development.csv) and [eleventh replay](whole/results/slots-eleventh.csv) reproduce all 118 initialized ranks, pool sizes and mapped label counts from the test-call experiment. All rows use worst ties. Outside means the broader frame files contain no edited method.
+
+| Reports | Initial | Names | Paths | Nearest | Joint | Joint with nearest |
+|---|---:|---:|---:|---:|---:|---:|
+| Development, 73 | 23 | 22 | 23 | 22 | 22 | 21 |
+| Outside, 63 | 20 | 19 | 20 | 19 | 19 | 18 |
+| Eleventh, 45 | 11 | 12 | 11 | 11 | 12 | 12 |
+| Outside, 37 | 8 | 9 | 8 | 8 | 9 | 9 |
+
+The joint rule loses FALCON-829 from 10 to 11 and gains SUREFIRE-1800 from 23 to 2. Switching to nearest also loses ZEPPELIN-2988 from 9 to 11 on development. The gain is explained by names alone, which put SUREFIRE-1800 first. Its [pre-fix file](https://github.com/apache/maven-surefire/blob/501896cf3022ec7becdfda63b6269a2be654e663/maven-surefire-common/src/main/java/org/apache/maven/plugin/surefire/extensions/SurefireForkChannel.java#L88-L90) binds the channel using the local hostname. The [fix](https://github.com/apache/maven-surefire/commit/1cf41ad71732db3b2c6ba048f202810e778399a3) selects loopback. The [recognized logs](results/eleventh-channels.csv) contain words matching both the class and the method despite the absence of a parsed frame.
+
+The third list selected candidates in 35 of the 45 reports and never selected an edit. On development, it selected edits in four of 66 reports with a proposal and added no hits. There is no observed incremental Top-10 gain from this list. These are secondary checks and leave the [primary score](eleventh-results.md) unchanged.

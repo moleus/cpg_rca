@@ -18,6 +18,8 @@ Within each file, look for a uniquely named map declaration with a simple key ty
 
 Only the two reports above produce proposals. One matches an edited method. Both are prior misses, with best target ranks 130 and 32. Moving each sole proposal to the front would therefore recover one known example and leave the other a miss. This is a diagnostic developed after inspecting ZEPPELIN-1833. It contributes no independent score and removes no candidate.
 
+The [14 cloud results](whole/results/ninth/pool-lifecycle.csv) were identical across three JVM invocations. With the same client and factory and capacity one, a wrapper lookup retained one open resource and the next allocation returned FULL. Unwrapping removed the entry, closed the resource and allowed that allocation. With capacity two, the leak remained but both allocations succeeded. With no earlier success, a refusal occurred for either key. Skipping cleanup or using a different factory or client exhausted the modeled pool for both keys. The distinction between retained state and visible failure is testable even when the reported failing call is identical.
+
 ## Replay
 
 The [synthetic Java probe](runtime/PoolLifecycleProbe.java) models one earlier allocation and one later attempt. It uses no sockets and no application code. It varies the key, whether an earlier creation and cleanup occurred, whether the factory and client agree, available capacity and an independent refusal. The physical resource is tracked independently of the map entry. FULL is a modeled capacity result. It cannot identify the operating system failure from ZEPPELIN-1833. Run the controls in a disposable cloud workspace using `java -XX:ActiveProcessorCount=1 runtime/PoolLifecycleProbe.java`.
