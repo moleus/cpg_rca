@@ -20,6 +20,8 @@ Only the two reports above produce proposals. One matches an edited method. Both
 
 ## Replay
 
+The [synthetic Java probe](runtime/PoolLifecycleProbe.java) models one earlier allocation and one later attempt. It uses no sockets and no application code. It varies the key, whether an earlier creation and cleanup occurred, whether the factory and client agree, available capacity and an independent refusal. The physical resource is tracked independently of the map entry. FULL is a modeled capacity result. It cannot identify the operating system failure from ZEPPELIN-1833. Run the controls in a disposable cloud workspace using `java -XX:ActiveProcessorCount=1 runtime/PoolLifecycleProbe.java`.
+
 Use the Git caches from the [intake](ninth-inputs.md#replay). Ensure the referenced parent blobs and the two post-change ClientFactory versions are present first. The replay disables lazy fetching and verifies blob identities.
 
 ```sh
