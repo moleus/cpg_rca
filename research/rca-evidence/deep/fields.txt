@@ -1,0 +1,72 @@
+dev n, with references, getter, other writer 1296 493 53 444
+n 1296 method top1 top10 top30 mrr30 vs writer won lost p
+named 144 314 426 0.1542 11 4 0.11847
+anchor 144 346 445 0.1568 47 8 8.0676e-08
+caller 144 310 427 0.1541 12 9 0.66362
+flow 144 299 425 0.1536 5 13 0.096252
+logging_file 144 332 432 0.1554 38 13 0.00062104
+all_writers 144 317 426 0.1542 16 6 0.052479
+all_mentions 144 307 426 0.154 11 11 1
+same_name 144 307 426 0.154 5 5 1
+rotated 144 309 426 0.154 5 3 0.72656
+assignment 144 311 427 0.1541 5 1 0.21875
+effects 144 312 428 0.1542 9 4 0.26685
+getter 144 312 426 0.1542 10 5 0.30176
+writer 144 307 428 0.1541 0 0 1
+all_writers candidates / any reached / new 13728 89 17
+all_mentions candidates / any reached / new 47716 152 30
+same_name candidates / any reached / new 7790 43 4
+rotated candidates / any reached / new 1300 18 1
+assignment candidates / any reached / new 1105 21 1
+effects candidates / any reached / new 825 9 2
+getter candidates / any reached / new 68 0 0
+writer candidates / any reached / new 1854 27 3
+on writer candidates and no edits to location
+n 333 method top1 top10 top30 mrr30 vs writer won lost p
+named 6 41 74 0.0522 7 3 0.34375
+logging_file 6 39 75 0.0524 8 6 0.79053
+caller 6 41 76 0.0528 8 4 0.3877
+all_writers 6 42 74 0.052 7 2 0.17969
+all_mentions 6 36 74 0.0517 5 6 1
+same_name 6 39 74 0.0519 5 3 0.72656
+rotated 6 37 74 0.0517 3 3 1
+assignment 6 38 75 0.0519 2 1 1
+effects 6 40 76 0.0525 6 3 0.50781
+getter 6 39 74 0.052 6 4 0.75391
+writer 6 37 76 0.0522 0 0 1
+test n, with references, getter, other writer 946 387 26 350
+n 946 method top1 top10 top30 mrr30 vs writer won lost p
+named 113 286 390 0.1791 8 8 1
+anchor 113 307 400 0.1811 28 7 0.00050826
+caller 113 290 392 0.1797 14 10 0.54126
+flow 113 277 390 0.1786 4 13 0.049042
+logging_file 113 292 393 0.1798 20 14 0.39153
+all_writers 113 284 391 0.1792 11 13 0.83882
+all_mentions 113 283 391 0.1791 10 13 0.67764
+same_name 113 283 394 0.1792 3 6 0.50781
+rotated 113 282 393 0.1792 0 4 0.125
+assignment 113 281 392 0.1791 1 6 0.125
+effects 113 287 393 0.1794 5 4 1
+getter 113 285 390 0.179 7 8 1
+writer 113 286 395 0.1795 0 0 1
+all_writers candidates / any reached / new 11305 102 22
+all_mentions candidates / any reached / new 39084 164 36
+same_name candidates / any reached / new 6719 79 16
+rotated candidates / any reached / new 1135 16 3
+assignment candidates / any reached / new 637 15 2
+effects candidates / any reached / new 843 25 6
+getter candidates / any reached / new 33 0 0
+writer candidates / any reached / new 1441 35 8
+on writer candidates and no edits to location
+n 220 method top1 top10 top30 mrr30 vs writer won lost p
+named 6 34 66 0.0633 3 5 0.72656
+logging_file 6 32 67 0.0634 4 8 0.3877
+caller 6 36 68 0.0653 6 6 1
+all_writers 6 33 67 0.0633 3 6 0.50781
+all_mentions 6 34 67 0.0637 5 7 0.77441
+same_name 6 33 70 0.0643 2 5 0.45312
+rotated 6 33 68 0.0638 0 3 0.25
+assignment 6 33 67 0.0635 1 4 0.375
+effects 6 36 69 0.065 2 2 1
+getter 6 33 66 0.0631 2 5 0.45312
+writer 6 36 70 0.0651 0 0 1

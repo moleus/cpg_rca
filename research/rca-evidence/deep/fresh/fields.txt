@@ -1,0 +1,36 @@
+fresh n, with references, getter, other writer 1114 402 40 356
+n 1114 method top1 top10 top30 mrr30 vs writer won lost p
+named 125 310 414 0.1656 4 6 0.75391
+anchor 125 337 430 0.168 32 7 7.0255e-05
+caller 125 308 416 0.1656 7 11 0.48068
+flow 125 309 416 0.1656 6 9 0.60724
+logging_file 125 334 423 0.1671 29 7 0.00031255
+all_writers 125 314 416 0.1659 9 7 0.80362
+all_mentions 125 314 415 0.1657 9 7 0.80362
+same_name 125 312 415 0.1657 3 3 1
+rotated 125 310 414 0.1655 1 3 0.625
+assignment 125 310 415 0.1656 1 3 0.625
+effects 125 310 415 0.1657 1 3 0.625
+getter 125 311 414 0.1656 5 6 1
+writer 125 312 416 0.1657 0 0 1
+all_writers candidates / any reached / new 11822 104 19
+all_mentions candidates / any reached / new 33573 160 34
+same_name candidates / any reached / new 4536 60 10
+rotated candidates / any reached / new 1072 24 0
+assignment candidates / any reached / new 778 20 1
+effects candidates / any reached / new 506 13 2
+getter candidates / any reached / new 114 1 0
+writer candidates / any reached / new 1228 30 3
+on writer candidates and no edits to location
+n 257 method top1 top10 top30 mrr30 vs writer won lost p
+named 9 33 69 0.0671 1 5 0.21875
+logging_file 9 41 71 0.0683 5 1 0.21875
+caller 9 33 71 0.0672 2 6 0.28906
+all_writers 9 36 70 0.0674 2 3 1
+all_mentions 9 37 70 0.0677 3 3 1
+same_name 9 39 70 0.0681 3 1 0.625
+rotated 9 35 69 0.0669 1 3 0.625
+assignment 9 35 70 0.0672 1 3 0.625
+effects 9 35 70 0.0677 0 2 0.5
+getter 9 33 69 0.067 1 5 0.21875
+writer 9 37 71 0.0679 0 0 1
