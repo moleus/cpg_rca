@@ -3,7 +3,7 @@ use strict;
 use warnings;
 use Exporter 'import';
 use ApacheFields qw(log_lines);
-our @EXPORT_OK=qw(terms channels target_terms contains_terms);
+our @EXPORT_OK=qw(terms channels target_terms contains_terms observations);
 my %skip=map {$_=>1} qw(org com net apache java lang impl abstract base default common exception error the that not this with and for get set has can from into you which new log test);
 
 sub terms {
@@ -17,7 +17,7 @@ sub terms {
     return \%words;
 }
 
-sub channels {
+sub observations {
     my ($s)=@_;
     $s//='';
     my @log=log_lines($s);
@@ -30,6 +30,15 @@ sub channels {
             push @frames,$1;
         }
     }
+    return (\@log,\@exceptions,\@frames);
+}
+
+sub channels {
+    my $s=shift // '';
+    my ($l,$x,$f)=observations($s);
+    my @log=@$l;
+    my @exceptions=@$x;
+    my @frames=@$f;
     return (
         [scalar @log,scalar @exceptions,scalar @frames],
         [map {terms($_)} join(' ',@log),join(' ',@log,@exceptions),join(' ',@log,@exceptions,@frames),$s]
