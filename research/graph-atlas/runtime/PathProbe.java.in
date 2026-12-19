@@ -1,0 +1,33 @@
+import java.net.*;
+import java.util.*;
+import java.util.regex.*;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+
+public class BasicURLNormalizer {
+    public static void main(String[] args) throws Exception {
+        BasicURLNormalizer n = new BasicURLNormalizer();
+        for (int i = 0; i < 128; i++) {
+            String input = Character.toString((char)i);
+            String escaped = n.escapePath(input);
+            String result = HexFormat.of().formatHex(escaped.getBytes(StandardCharsets.UTF_8));
+            System.out.printf("ascii,%d,%s,%d%n", i, result, legal(escaped));
+        }
+        String[] cases = {"/{{name}}", "/%7B%7Bname%7D%7D", "/[name]", "/name", "/a b", "/caf\u00e9"};
+        for (int i=0; i<cases.length; i++) {
+            String url = "https://example.invalid" + cases[i];
+            String value = n.normalize(url, "default");
+            if (!value.equals(n.normalize(value, "default"))) throw new AssertionError(i);
+            String path = new URL(value).getPath();
+            System.out.printf("path,%d,%s,%d%n", i, path, legal(path));
+        }
+    }
+
+    private static int legal(String s) {
+        try {
+            URI u = new URI("https://example.invalid/prefix/" + s + "/suffix");
+            return u.getRawPath().equals("/prefix/" + s + "/suffix") ? 1 : 0;
+        } catch (URISyntaxException ignored) {
+            return 0;
+        }
+    }

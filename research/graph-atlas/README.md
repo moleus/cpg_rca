@@ -6,7 +6,7 @@
 
 [Missed logger classes and an unreachable static write](project-names.md) · [Full-tree replay of additional edges](project-overlay.md#results-on-the-full-trees)
 
-[Following a returned value through two frames](project-returns.md) · [A stale local after a concurrent cache fill in Lens](project-cache.md) · [Pre-report co-change and method edit controls](project-history.md)
+[Exception wording and a missing URL transformation](project-actions.md) · [Following a returned value through two frames](project-returns.md) · [A stale local after a concurrent cache fill in Lens](project-cache.md) · [Pre-report co-change and method edit controls](project-history.md)
 
 [What log order can exclude across 556 reports](project-observations.md) · [Stack alignment controls](whole/OBSERVATIONS.md) · [Edge ablations](whole/EDGE.md)
 

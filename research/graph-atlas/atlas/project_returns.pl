@@ -8,8 +8,9 @@ use lib $FindBin::Bin;
 use ApacheFields qw(digest);
 use NamedLogs ();
 use ReturnedValue qw(traces candidates);
+use ReportedAction qw(messages coverage);
 
-my ($root,$wave,$proof)=@ARGV;
+my ($root,$wave,$proof,$action)=@ARGV;
 die "expected cache, intake and output path for witnesses" unless $proof && $wave=~/^(ninth|tenth)$/;
 my $dir="whole/results/$wave";
 my $pace=$ENV{ATLAS_PACE_MS}//0;
@@ -34,7 +35,7 @@ sub rows {
 }
 my %input=rows("results/$wave-pairs.csv");
 my %ref=rows("$dir/prior-audit.csv");
-my (%want,%trace,%labels,%done);
+my (%want,%trace,%labels,%done,%messages);
 die "intake" unless keys(%input)==($wave eq 'ninth'?215:180) && keys(%ref)==keys(%input);
 for my $k (sort keys %input) {
     die $k unless $k=~/^([A-Z0-9]+)-\d+$/ && $input{$k}{repo} eq $ref{$k}{repo};
@@ -48,6 +49,7 @@ for my $project (sort keys %want) {
             my ($k,$r)=@{decode_json($_)};
             die "hash $k" if exists $trace{$k} || digest($r) ne $input{$k}{fields_sha256};
             $trace{$k}=[traces($r->{description})];
+            $messages{$k}=messages($r->{description}) if $action;
         }
         close $f or die $!;
     }
@@ -62,9 +64,16 @@ while (<$g>) {
 }
 close $g or die $!;
 my @metrics=qw(initialized distance direct direct_distance stale stale_distance);
+push @metrics,qw(literal words words_distance both) if $action;
 open my $out,'>',$proof or die $!;
+my $detail;
+if ($action) {
+    open $detail,'>',$action or die $!;
+    print $detail join("\t",qw(issue method receiver literal prior_rank distance_rank target)),"\n";
+}
 print $out join("\t",qw(issue method receiver origin cache prior_rank distance_rank target)),"\n";
-print join(',',qw(issue repo primary unique outside pool mapped traces proposals cache proposed_targets cache_targets),@metrics),"\n";
+my @extra=$action?qw(messages literal_count word_count word_targets):();
+print join(',',qw(issue repo primary unique outside pool mapped traces proposals cache proposed_targets cache_targets),@extra,@metrics),"\n";
 
 sub propose {
     my ($case,$evidence,$rows)=@_;
@@ -99,6 +108,8 @@ sub evaluate {
     die $k if $done{$k}++ || @$rows!=$r->{pool} || !$r->{built};
     my $proposal=propose($input{$k},$trace{$k},$rows);
     my (%count,%idx,@scores,@hits);
+    my (%byname,%matched);
+    my ($raw,$correct)=(0,0);
     $count{$_->[1]}++ for @$rows;
     my ($n,$cache,$pos,$cpos)=(0)x4;
     for my $v (@$rows) {
@@ -116,6 +127,19 @@ sub evaluate {
         $idx{$name}=@scores if $direct;
         push @hits,scalar @scores if $hit;
         push @scores,[$p,$q,$p+$direct,$q+$direct,$p+$stale,$q+$stale];
+        if ($action) {
+            my ($method)=$name=~/ (\S+)$/;
+            my $match=0;
+            if ($eligible && $v->[2] && !$v->[4] && $v->[0]=~/^\d+$/ && defined $method) {
+                $match=$byname{$method}//=coverage($method,$messages{$k});
+            }
+            if ($match) {
+                $matched{$name}=[$#scores,0+($match==2)];
+                $raw+=($match==2);
+                $correct++ if $hit;
+            }
+            push @{$scores[-1]},$p+($match==2),$p+($match>0),$q+($match>0),$q+($match>0 || $direct);
+        }
     }
     my @ranks;
     for my $i (0..$#metrics) {
@@ -128,7 +152,13 @@ sub evaluate {
         my @old=map { rank(\@scores,$scores[$j][$_],$_) } (0,1);
         print $out join("\t",$k,$m,$rows->[$j][5],@{$proposal->{$m}},@old,$labels{$k}{$m}//0),"\n";
     }
-    print join(',',@$r{qw(issue repo primary unique outside pool mapped)},scalar(@{$trace{$k}}),$n,$cache,$pos,$cpos,@ranks),"\n";
+    for my $m (sort keys %matched) {
+        my ($j,$plain)=@{$matched{$m}};
+        my @old=map { rank(\@scores,$scores[$j][$_],$_) } (0,1);
+        print $detail join("\t",$k,$m,$rows->[$j][5],$plain,@old,$labels{$k}{$m}//0),"\n";
+    }
+    my @text=$action?(scalar(@{$messages{$k}}),$raw,scalar(keys %matched),$correct):();
+    print join(',',@$r{qw(issue repo primary unique outside pool mapped)},scalar(@{$trace{$k}}),$n,$cache,$pos,$cpos,@text,@ranks),"\n";
 }
 open my $h,'-|','xz','-dc',"$dir/methods.tsv.xz" or die $!;
 die "method schema" unless <$h>=~/^issue\tid\tmethod\tproduction\tprior_score\tprior_role\tprior_values\tprior_receiver\t/;
@@ -147,3 +177,4 @@ close $h or die $!;
 evaluate($current,\@batch);
 die "missing report" unless keys(%done)==keys(%input);
 close $out or die $!;
+close $detail or die $! if $action;
