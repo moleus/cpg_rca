@@ -5,7 +5,9 @@ use FindBin;
 use lib $FindBin::Bin;
 use ApacheFields qw(digest);
 use ReportChannels qw(channels target_terms contains_terms);
+use RouteSlots qw(select_slots evaluate_slots);
 
+my $rank=@ARGV && $ARGV[0] eq '--rank' ? shift : '';
 my $cache=shift or die 'expected Git and Jira cache root';
 my (%case,%queries,%counts,%want,%hash,%targets,%logs);
 my @waves=@ARGV ? @ARGV : qw(ninth tenth);
@@ -63,9 +65,58 @@ for my $wave (@waves) {
         my ($k,$name)=split /\t/;
         next unless exists $case{$k};
         die $k if exists $targets{$k}{$name};
-        $targets{$k}{$name}=target_terms($name);
+        $targets{$k}{$name}=$rank ? 1 : target_terms($name);
     }
     close $h or die $!;
+}
+
+if ($rank) {
+    my %done;
+    my @models=qw(names path nearest joint near_joint);
+    my @fields=('pool','mapped','initialized',map {($_,$_.'_n',$_.'_correct')} @models);
+    print join(',',qw(issue wave repo unique outside),@fields),"\n";
+    for my $wave (@waves) {
+        my $root="whole/results/$wave";
+        my %ref;
+        rows("$root/prior-audit.csv",sub {
+            my $r=shift;
+            $ref{$r->{issue}}=$r;
+        });
+        my $emit=sub {
+            my ($k,$rows)=@_;
+            my $r=$case{$k};
+            die "coverage $k" if $done{$k}++ || $r->{wave} ne $wave ||
+                !$ref{$k}{primary} || keys(%{$targets{$k}})!=$r->{gold};
+            my $proposals=select_slots($rows,$queries{$k}[2]);
+            my $results=evaluate_slots($rows,$proposals,$targets{$k});
+            for my $j (qw(pool mapped initialized)) {
+                die "reference $k $j" unless $results->{$j}==$ref{$k}{$j};
+            }
+            print join(',',$k,@$r{qw(wave repo unique outside)},@$results{@fields}),"\n";
+        };
+        open my $h,'-|','xz','-dc',"$root/methods.tsv.xz" or die $!;
+        chomp(my $header=<$h>);
+        my @cols=split /\t/,$header;
+        die 'schema' unless join(' ',@cols[0..4,15,18,20]) eq 'issue id method production prior_score all_role all_deep_values all_raw_exact';
+        my ($current,@batch);
+        while (<$h>) {
+            my ($k)=split /\t/,$_,2;
+            next unless exists $case{$k};
+            if (defined $current && $current ne $k) {
+                $emit->($current,\@batch);
+                @batch=();
+            }
+            $current=$k;
+            chomp;
+            my @row=split /\t/,$_,-1;
+            die "columns $k" unless @row==@cols;
+            push @batch,\@row;
+        }
+        close $h or die $!;
+        $emit->($current,\@batch) if defined $current;
+    }
+    die 'incomplete ranking' unless keys(%case)==keys(%done);
+    exit;
 }
 
 sub covered {
