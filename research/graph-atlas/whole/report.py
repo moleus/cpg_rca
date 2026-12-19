@@ -98,6 +98,15 @@ def prospective(wave):
     b = index(read(new / "prior-audit.csv"))
     other = index(read(new / "all-audit.csv"))
     f = index(read(new / "alignment-frames.csv"))
+    captured = index(read(new / "capture.csv"))
+    windows = defaultdict(dict)
+    if (new / "window-ranks.csv").exists():
+        for q in read(new / "window-ranks.csv"):
+            windows[q["issue"]][q["mode"] + q["stack"]] = [
+                int(q[key]) for key in ("targets", "distance")
+            ]
+        assert set(windows) == {k for k, q in e.items() if int(q["primary"])}
+        assert all(len(q) == 11 for q in windows.values())
     m = {} if later else index(read(new / "ninth-calibration.csv"))
     observed = defaultdict(dict)
     for r in [] if later else read(new / "observations-ranks.csv"):
@@ -141,6 +150,12 @@ def prospective(wave):
                 "shape": None if later else int(m[k]["shape_fusion"]),
                 "fusion": None if later else int(m[k]["fusion"]),
                 "frames": int(f[k]["frames"]),
+                "input": {
+                    name: int(value)
+                    for name, value in captured[k].items()
+                    if name not in ("issue", "repo")
+                },
+                "window": windows.get(k, {}),
                 "shifted": int(f[k]["shifted"]),
                 "overlap": sum(v[4] for v in edits[k]),
                 "obs": observed[k],
@@ -159,6 +174,7 @@ def render(destination, tenth=False):
     assert len({r["issue"] for r in records}) == len(records)
     data = {
         "records": records,
+        "coverage": read(folder / "capture-coverage.csv"),
         "factor": read(new / "factor-summary.csv"),
         "starts": read(new / "root-summary.csv"),
         "shuffles": read(new / "factor-shuffles.csv"),

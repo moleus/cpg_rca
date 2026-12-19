@@ -42,6 +42,14 @@ th,td{padding:7px}.controls>*{flex:1 1 180px}#listing{max-height:330px}.lead{fon
 <section><h2 id="title"></h2><p id="subtitle"></p><div class="kpis" id="kpi"></div><p class="lead" id="lead"></p><div class="tiny" id="scale"></div></section>
 <div class="grid"><div class="card"><h2>Куда доходит обход</h2><div id="reach"></div><p class="tiny">Для каждой строки считаем заявки, в которых найден хотя бы один изменённый метод. Связность по вызовам допускает движение в обе стороны. Лимит обычного обхода составляет 24 ребра.</p></div>
 <div class="card"><h2>Что видит инженер в Top‑10</h2><div id="rank"></div><p class="tiny" id="ranknote"></p></div></div>
+<section id="context"><h2>Что сохранилось в заявке</h2>
+<p id="observed"></p><div class="scroller" id="availability"></div>
+<p class="tiny">Порядок строк взят из описания Jira. Наличие времени у трёх сообщений не гарантирует, что они относятся к одному запросу. Строки стека считаем отдельно от сообщений с уровнем логирования.</p>
+<div id="windowPart"><h3>Как влияет объём журнала</h3><div id="window" class="scroller"></div>
+<p id="windowNote" class="tiny"></p></div>
+<details><summary>Насколько типичны короткие фрагменты</summary>
+<p>Во всех 395 заявках двух последних групп распознано 3 783 строки с уровнем логирования. Медиана — две строки. В анализ уже отобраны описания с распознанным сообщением и исправлением Java. Ограничение длины в 2 000 символов затронуло четыре строки в трёх заявках.</p>
+<div id="bounds" class="scroller"></div><p class="tiny">Интервалы рассчитаны по 20 000 повторным выборкам 19 проектов с возвращением. В каждой строке учитываются только проекты, в которых есть подходящие заявки. Долю утраченных при экспорте событий по этим данным оценить нельзя.</p></details></section>
 <section id="evidence"><h2>Что теряется вместе с наблюдениями</h2>
 <p>Меняется только набор начальных точек обхода. Начальный рейтинг уже использует информацию из заявки. Поэтому отключение стеков здесь измеряет их дополнительный вклад в поиск по графу.</p>
 <div class="scroller" id="arms"></div><p id="lines" class="box"></p></section>
@@ -66,11 +74,11 @@ th,td{padding:7px}.controls>*{flex:1 1 180px}#listing{max-height:330px}.lead{fon
 <script>
 'use strict';
 const data=JSON.parse(document.getElementById('data').textContent), $=i=>document.getElementById(i), fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2}), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), hit=n=>n>0&&n<=10;
-const tabs={primary:['Сложные · 32','Поиск за пределами стека','Заранее выделенные заявки из шести проектов. Метод исправления находится вне прямой подсказки стека и удовлетворяет критериям отбора. Для цели в 80% нужны 26 попаданий.'],intake:['Девятая · 215','Весь набор новых заявок','Восемь проектов. Включены и простые случаи с прямыми подсказками, и заявки без пригодных наблюдений. Сложные 32 входят в эту группу.'],new:['Проверка · 28','Восьмая группа','Семь проектов. Этот набор использовался при разработке. Измеряем эффект расширения исходников при фиксированном списке кандидатов.'],past:['Архив · 313','Исторические заявки','Измерения на 34 проектах. Проверяем, повторяется ли эффект расширения исходников в других проектах. Отдельные признаки и правила уже изучались на этих данных.']};
+const tabs={primary:['Девятая · 32 сложные','Поиск за пределами стека','Заранее выделенные заявки из шести проектов. Метод исправления находится вне прямой подсказки стека и удовлетворяет критериям отбора. Для цели в 80% нужны 26 попаданий.'],intake:['Девятая · 215','Весь набор новых заявок','Восемь проектов. Включены и простые случаи с прямыми подсказками, и заявки без пригодных наблюдений. Сложные 32 входят в эту группу.'],new:['Проверка · 28','Восьмая группа','Семь проектов. Этот набор использовался при разработке. Измеряем эффект расширения исходников при фиксированном списке кандидатов.'],past:['Архив · 313','Исторические заявки','Измерения на 34 проектах. Проверяем, повторяется ли эффект расширения исходников в других проектах. Отдельные признаки и правила уже изучались на этих данных.']};
 let tab,rows,active,fresh,main,later;
 const last=data.records.filter(r=>r.group==='tenth'),p10=last.filter(r=>r.primary);
 if(last.length){
- tabs.strict10=['Новые сложные · '+p10.length,'Независимая проверка на 11 проектах','В этой группе проверяем надбавку за расстояние. Правило выбрано по предыдущим проектам до вычисления рангов на этих заявках. Для цели в 80% нужно '+Math.ceil(.8*p10.length)+' попаданий.'];
+ tabs.strict10=['Десятая · сложные · '+p10.length,'Проверка расстояния на девяти новых проектах','В десятой выборке 11 проектов. В девяти есть сложные заявки. Правило выбрано по предыдущим проектам до вычисления рангов на этих заявках. Для цели в 80% нужно '+Math.ceil(.8*p10.length)+' попаданий.'];
  tabs.full10=['Десятая · 180','Все заявки десятой группы','Включая прямые подсказки, повторы и заявки без пригодного стека. Вклад Falcon велик, поэтому дополнительно проверяем результат без этого проекта.'];
 }
 $('size').textContent='Apache Java · '+data.records.length+' заявок · '+(last.length?4:3)+' выборки';
@@ -88,6 +96,8 @@ $('reach').innerHTML=(fresh?'':bar('Метод в отобранных файл�
 $('rank').innerHTML=bar('Начальный рейтинг',p,true)+bar('С расстоянием',success('dist'))+(fresh?bar('С передачей значения',success('comb'))+bar('Все совпадения',success('all'))+(later?'':bar('Модель без новых путей',success('shape'),true)+bar('Модель с путями',success('fusion'))):'')+bar('Жёсткий отбор',success('hard'));
 $('ranknote').textContent=(fresh?'Основной тест использует до шести методов логирования и десяти методов из стека. «Все совпадения» расширяет обе группы. ':'')+'Из '+fmt(total('sourceInvocations'))+' мест вызова '+fmt(total('siteSource'))+' связаны с объявлением в проекте, '+fmt(total('siteOther'))+' с другим символом, '+fmt(total('siteUncertain'))+' остались без разрешённой цели и '+fmt(total('unvisitedSites'))+' пропущены при обходе выражений.';
 for(let name of ['mechanisms','evidence']) $(name).classList.toggle('hidden',!fresh||later);
+$('context').classList.toggle('hidden',!fresh);
+if(fresh) showContext();
 if(fresh&&!later) showMore();
 if(later){
  const without=rows.filter(r=>r.repo!=='falcon');
@@ -95,6 +105,25 @@ if(later){
 }
 $('repo').innerHTML='<option value="">Все проекты</option>'+[...new Set(rows.map(r=>r.repo))].sort().map(v=>'<option>'+esc(v)+'</option>').join('');
 $('query').value=$('status').value='';active=k==='new'?'SQOOP-1400':k==='primary'?'LENS-342':(rows.find(r=>r.overlap)||rows.find(r=>r.path?.length)||rows[0]).issue;list()
+}
+function showContext(){
+const n=rows.length,c=fn=>rows.filter(r=>fn(r.input,r)).length,err=c(x=>x.errors),frames=rows.filter(r=>r.frames).length;
+$('observed').textContent='В '+c(x=>x.logs===1)+' из '+n+' заявок видна одна строка лога. Хотя бы три строки есть в '+c(x=>x.logs>=3)+'. Первое сообщение уровня ERROR или FATAL есть в '+err+' заявках.';
+let a=[['Перед первой ошибкой виден лог',c(x=>x.before),err],['После первой ошибки виден лог',c(x=>x.after),err],['Логи с обеих сторон ошибки',c(x=>x.bracket),err],['Все три строки с отметками времени',c(x=>x.clock_bracket),err],['Логи с обеих сторон стека',c((x,r)=>r.frames&&x.frame_bracket),frames]];
+$('availability').innerHTML=table(['Условие','Заявок','Из скольких','Доля'],a.map(([name,v,d])=>[name,v,d,d?fmt(100*v/d)+'%':'—']));
+let strict=tab==='primary'||tab==='strict10', available=rows.every(r=>r.window.template1);
+let groups={template:'Все строки',first:'Первая строка',error:'Только ERROR и FATAL',prefix:'До первой ошибки включительно',uncut:'Без ограничения длины'};
+$('windowPart').classList.toggle('hidden',strict&&!available);
+if(strict&&available){
+const get=(k,s,i)=>rows.filter(r=>i?hit(r.window[k+s][1]):r.window[k+s][0]>0).length;
+$('window').innerHTML=table(['Логи для обхода','Путь без стека','Путь со стеком','Top‑10 без стека','Top‑10 со стеком'],Object.entries(groups).map(([v,t])=>[t,get(v,0,0),get(v,1,0),get(v,0,1),get(v,1,1)]).concat([['Без логов','—',get('empty',1,0),'—',get('empty',1,1)]]));
+$('windowNote').textContent='Меняем только начальные точки графа. В исходном рейтинге остаются сведения из всей заявки. Здесь везде используется надбавка за расстояние. При отсутствии ошибки берём все строки для варианта «до первой ошибки».';
+}else if(!strict){
+$('window').innerHTML=table(['Прямой поиск по шаблонам','Найден метод лога','Top‑10 по всей группе','Top‑10 в '+err+' заявках с ошибкой'],Object.entries(groups).map(([v,t])=>[t,c(x=>x[v+'_methods']),c(x=>hit(x[v+'_rank'])),c(x=>x.errors&&hit(x[v+'_rank']))]));
+$('windowNote').textContent='В этом контроле ищем только методы, где печатаются сообщения. Учитываем их порядок в исходном поиске по шаблонам. Сложные заявки отобраны с исключением прямого совпадения. Это сравнение нельзя переносить на них.';
+}
+let labels={single:'Одна строка',three:'Хотя бы три строки',bracket:'Обе стороны ошибки',clock_bracket:'Обе стороны с отметками времени',frame_bracket:'Обе стороны стека'};
+$('bounds').innerHTML=table(['Во всех новых проектах','Заявки','Доля','95% интервал'],data.coverage.filter(q=>q.group===({single:'intake',three:'intake',bracket:'with_error',clock_bracket:'with_error',frame_bracket:'with_frames'})[q.measure]).map(q=>[labels[q.measure],q.after+' / '+q.n,fmt(100*q.delta)+'%',fmt(100*q.lower)+'–'+fmt(100*q.upper)+'%']));
 }
 function showMore(){
 const modes={prior:'До 6 логов и 10 кадров',all:'Все найденные методы',log:'Только методы логирования',stack_only:'Только стек',first_frame:'Первый метод стека',first_log:'Первый метод логирования',first_both:'По первому каждого вида',raw_methods:'Логи и методы по номеру строки',raw_exact:'Логи и точные строки стека',moved_exact:'Логи и строки с поправкой на версию'};
@@ -124,6 +153,11 @@ const git='https://github.com/apache/'+encodeURIComponent(r.repo),link=(f,lo,hi=
 let html='<h2>'+esc(r.issue)+' · '+esc(r.repo)+'</h2><p><a href="https://issues.apache.org/jira/browse/'+encodeURIComponent(r.issue)+'">Заявка Jira</a> · <a href="'+git+'/tree/'+r.parent+'">Код до исправления '+r.parent.slice(0,9)+'</a></p>';
 html+='<p>'+fmt(r.parsed)+' файлов Java, '+fmt(r.methods)+' объявлений, '+fmt(r.pool)+' кандидатов. В графе сопоставлено методов логирования — '+r.logMethods+', методов из стека — '+r.frameMethods+'. Начальная позиция '+rn(r.pre)+', с расстоянием '+rn(r.dist)+(fresh?', с передачей значения '+rn(r.comb)+(later?'':', с обученной моделью и путями '+rn(r.fusion)):'')+'.</p>';
 if(fresh)html+='<p class="tiny">Различимых кадров по имени файла, методу и номеру строки — '+r.frames+'. Смещённых номеров — '+r.shifted+'. Метод считается достигнутым при положительном расстоянии, даже если его изменённая строка не достигнута.</p>';
+if(fresh){
+const x=r.input;
+html+='<p>Строк лога — '+x.logs+', из них ERROR или FATAL — '+x.errors+', со временем — '+x.timed+'. '+(x.errors?(x.before?'Есть':'Нет')+' сообщений до первой ошибки, '+(x.after?'есть':'нет')+' после. ':'')+(x.clipped?'При разборе обрезано строк — '+x.clipped+', потеряно символов — '+fmt(x.removed)+'. ':'')+'Ранг прямого совпадения шаблона — '+rn(x.template_rank)+'.</p>';
+if(r.window.template1)html+='<details><summary>Ранг с разными наблюдениями</summary>'+table(['Набор логов','Без стека','Со стеком','Целей со стеком'],[['template','Все строки'],['first','Первая строка'],['error','Только ошибки'],['prefix','До ошибки включительно'],['uncut','Без обрезки'],['empty','Без логов']].map(([key,title])=>[title,r.window[key+'0']?rn(r.window[key+'0'][1]):'—',rn(r.window[key+'1'][1]),r.window[key+'1'][0]]))+'</details>'
+}
 if(!fresh)html+='<p class="tiny">В отобранных файлах сопоставлено целей — '+r.selected+', с путём — '+r.short+'. После обработки всего дерева сопоставлено '+r.mapped+', с путём — '+r.reach+'.</p>';
 if(r.issue==='LENS-342')html+='<p class="box">Пример неоднозначного успеха. В заявке — исключение на строке 459. Обход всех вызовов в методе берёт также LOG.info на строке 475. Сообщение с этой строки в описании отсутствует. По найденному пути значение true при неизменном объекте подавляет печать. При старте с указанных в стеке строк и логов позиция по комбинированному правилу меняется с 1 на 14. <a href="https://github.com/apache/lens/blob/4a5c02a02ae85ecab7d52d9f59c6238923d41593/lens-cube/src/main/java/org/apache/lens/cube/parse/CandidateTableResolver.java#L454-L476">Сравнить строки в коде</a></p>';
 if(r.path?.length){
@@ -149,5 +183,5 @@ $('proof').innerHTML=html;if(scroll){$('proof').focus({preventScroll:true});$('p
 $('tabs').addEventListener('click',e=>{if(e.target.dataset.k)choose(e.target.dataset.k)});
 $('listing').addEventListener('click',e=>{if(e.target.dataset.id){active=e.target.dataset.id;show(true)}});
 for(let el of ['query','repo','status'])$(el).addEventListener('input',list);
-choose('primary');
+choose(last.length?'strict10':'primary');
 </script></html>
