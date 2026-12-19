@@ -1,0 +1,11 @@
+repo,methods,ambiguous,unpaired,extra
+hive,1248,26,0,3158
+hadoop,4091,122,0,3920
+hbase,3956,27,0,3090
+cassandra,344,5,0,355
+ozone,1248,22,0,1927
+activemq,559,2,0,565
+accumulo,339,7,0,366
+storm,292,5,0,224
+nifi,781,48,0,2333
+ignite,418,10,0,1206

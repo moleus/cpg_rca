@@ -1,0 +1,7 @@
+group,n,outside,outside_target,newly_covered,rows_updated,rank_changed,top_before,top_after,won,lost,p
+all,3356,3372,0,0,3103,4,1876,1876,0,0,1
+transfer,2060,1648,0,0,1760,3,1191,1191,0,0,1
+hard,928,591,0,0,592,3,259,259,0,0,1
+dev,1296,1724,0,0,1343,1,685,685,0,0,1
+test,946,752,0,0,803,2,567,567,0,0,1
+fresh,1114,896,0,0,957,1,624,624,0,0,1
