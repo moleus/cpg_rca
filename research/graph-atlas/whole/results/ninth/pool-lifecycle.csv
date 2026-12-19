@@ -1,0 +1,15 @@
+scenario,key,capacity,retained,open,next
+cold,wrapper,1,0,0,OK
+cold,client,1,0,0,OK
+same,wrapper,1,1,1,FULL
+same,client,1,0,0,OK
+spare,wrapper,2,1,1,OK
+spare,client,2,0,0,OK
+refused,wrapper,1,0,0,REFUSED
+refused,client,1,0,0,REFUSED
+other_factory,wrapper,1,1,1,FULL
+other_factory,client,1,1,1,FULL
+other_client,wrapper,1,1,1,FULL
+other_client,client,1,1,1,FULL
+skipped,wrapper,1,1,1,FULL
+skipped,client,1,1,1,FULL
