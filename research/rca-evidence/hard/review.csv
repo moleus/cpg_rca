@@ -1,0 +1,49 @@
+issue,symptom,rating,note
+NIFI-8196,argument,supported,Отказ при отправке heartbeat с IllegalArgumentException
+HBASE-7635,argument,supported,Присутствует HadoopIllegalArgumentException
+HDDS-1558,argument,supported,При обработке сообщения есть IllegalArgumentException
+HBASE-29361,auth,supported,Запрет снимка и AccessDeniedException
+NIFI-13236,auth,spurious,Совпало имя фильтра Authentication в стеке при записи ответа
+NIFI-6178,auth,supported,Ошибка проверки сертификата
+HBASE-19728,bounds,mixed,Есть и выход за границы массива и ошибка аргумента
+AMQ-1667,bounds,mixed,Неактивная страница и выход за пределы индекса
+HBASE-12949,bounds,mixed,Исчерпание буфера и падение assert
+HBASE-12919,build,supported,Сообщение компилятора
+HBASE-22323,build,supported,Упал шаг компиляции Maven
+HBASE-22298,build,supported,Ошибка компиляции
+IGNITE-10891,concurrency,supported,Прерывание ожидания подтверждено именем исключения
+CASSANDRA-2072,concurrency,supported,Задача отклонена исполнителем
+HBASE-11589,concurrency,spurious,Сработал catch InterruptedException при описании отказа проверки доступа
+HBASE-2018,exception,supported,Повторные попытки исчерпаны без более узкой категории в словаре
+AMQ-2134,exception,spurious,Упоминание catch Exception в коде рядом с отладочной строкой
+NIFI-2824,exception,mixed,Есть RuntimeException и специфическое состояние кластера
+AMQ-2291,io,supported,Ошибка ввода-вывода при воспроизведении журнала
+HDDS-9804,io,mixed,IOException при получении соединения
+AMQ-6262,io,mixed,InactivityIOException и потеря транспорта
+AMQ-6894,memory,mixed,Сброс соединения и исчерпание памяти
+IGNITE-17805,memory,mixed,Повреждение структуры и исчерпание памяти
+CASSANDRA-2189,memory,supported,OutOfMemoryError при построении таблицы
+HBASE-29041,message,supported,Сообщение о неполученном подтверждении без заголовка исключения
+HDDS-9898,message,supported,Строка обработчика отчёта без заголовка исключения
+IGNITE-72,message,supported,Одна строка метрик без заголовка исключения
+HBASE-12263,network,supported,Ошибка разрешения имени хоста
+HBASE-7111,network,supported,В соединении отказано
+CASSANDRA-529,network,supported,Ошибка разрешения имени хоста
+HBASE-29313,null,supported,NullPointerException в команде
+NIFI-3787,null,supported,NullPointerException при запросе
+CASSANDRA-308,null,supported,NullPointerException в RPC
+NIFI-1574,parse,spurious,Разбор отмечен по имени deserialize в кадре при нескольких исключениях
+NIFI-14958,parse,supported,Ошибка формата числа
+CASSANDRA-266,parse,supported,Явно указан неверный формат
+HBASE-20043,state,mixed,Проверка утверждения и ошибка ввода-вывода
+CASSANDRA-4601,state,supported,Ошибка утверждения в потоке журнала
+CASSANDRA-3306,state,supported,Ошибка утверждения при уплотнении
+HDDS-9146,storage,spurious,Совпало поле fileChecksum с пустым значением в выводе теста
+HBASE-9639,storage,supported,Файл не найден при разбиении
+NIFI-1746,storage,supported,Файл уже существует
+IGNITE-17554,timeout,supported,Истекло время соединения
+NIFI-916,timeout,supported,Истекло время ожидания сокета
+CASSANDRA-17411,timeout,supported,Явный счётчик тайм-аутов
+HBASE-29550,type_link,supported,Ограничение доступа к полю через Java
+HBASE-12095,type_link,supported,Явно назван NoSuchMethodException
+CASSANDRA-4331,type_link,supported,Ошибка приведения типа
