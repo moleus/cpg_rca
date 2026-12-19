@@ -1,6 +1,5 @@
 import csv, json, lzma, zlib
 from collections import Counter
-from pathlib import Path
 from .data import root, source, rows
 
 lab = root / "graph-atlas"
