@@ -1,6 +1,6 @@
 # RCA graph atlas — 2026-12-19
 
-**Publication status: partial.** This branch currently contains the archive manifest and reproduction instructions only. The actual archives still need to be uploaded; a clone alone is not sufficient.
+All three original archives below are included verbatim. Their internal checks and SHA-256 digests passed. See [the protocol](protocol.md) for the new independent replay.
 
 ## Original research archives
 
@@ -10,9 +10,9 @@
 | `rca-1482-lab.zip` | `d7d94e20ce395055a528d9df5c28c69b02ddda679e448c994466187e82de0e2c` |
 | `rca-log-order-lab.zip` | `c7e9d0bfc12a93a4631ba8f98a8503d41a59fcef83f1f12310eeb27b31db7944` |
 
-The main archive contains 353 entries, including source scripts, case catalog, derived features, labels, negative controls, results, README, NOTICE, and SHA256SUMS. It covers 1,482 previously evaluated fixes and 1,018 newly analyzed fixes. The original source snapshots and raw logs are not included. See the archive NOTICE for attribution and CC BY 4.0 data terms. Review data for sensitive content before public upload.
+The main archive contains 353 entries, including source scripts, case catalog, derived features, labels, negative controls, results, README, NOTICE, and SHA256SUMS. It covers 1,482 previously evaluated fixes, including 1,018 reanalyzed fixes. The original source snapshots and raw logs are not included. See the archive NOTICE for attribution and CC BY 4.0 data terms. Review data for sensitive content before public upload.
 
-## Reproduction (after obtaining the archives)
+## Reproduction
 
 Extract the main archive into a separate directory. Run `python3 -B verify.py` for saved-result verification. For full recalculation of derived features and rankings, use Python 3.12, Linux, g++ C++17, `python3 -m pip install -r requirements.txt` and `bash rebuild.sh` in a separate extracted copy. See the archive README for reconstructing static features from upstream Git repositories.
 
@@ -21,3 +21,25 @@ Extract the main archive into a separate directory. Run `python3 -B verify.py` f
 Patch localization is not proof of root cause. The graph did not show robust general superiority. Exploratory subgroup selection is not independent confirmation. Keep negative results and project-held-out tests. Do not treat archive publication as a new experimental result.
 
 Sources: https://doi.org/10.5281/zenodo.24217071 ; https://doi.org/10.5281/zenodo.15719919 ; https://doi.org/10.5281/zenodo.17569722 .
+
+## Archive and Apache audit
+
+From this directory use Python 3.13 and an empty disposable directory outside Git. Pin the Apache export from the [evidence branch](https://github.com/moleus/cpg_rca/tree/4c10f7baa668937ce9f713f319784e390c38e898/research/rca-evidence/apache). No private query text is needed for this audit.
+
+```sh
+W=$(mktemp -d)
+git fetch origin research/rca-evidence-2026-12-19
+git -C ../.. archive 4c10f7baa668937ce9f713f319784e390c38e898 research/rca-evidence/apache | tar -x -C "$W"
+unzip -q rca-1482-lab.zip -d "$W/lab"
+unzip -q rca-log-order-lab.zip -d "$W/log-order"
+unzip -q rca-graph-atlas-lab.zip -d "$W/graph-atlas"
+(cd "$W/graph-atlas" && python3 -B verify.py)
+(cd "$W/log-order" && python3 -B verify.py)
+(cd "$W/lab" && bash reproduce.sh)
+(cd "$W/research/rca-evidence/apache" && python3 -B audit.py)
+python3 -Bm atlas.archive "$W"
+```
+
+[Coverage](results/coverage.csv) counts 384/1,018 hits in the reserved union of six frozen lists and 532 after capped expansion. Of 486 misses, 287 have a target path in the separate file pool. The union with all archived extra methods from predicted external files reaches 616, covering 1,454/3,572 target identifiers and all targets in 419 cases. This is a candidate ceiling, not a Top-10 result. In 96 misses no cap bound. For 390 other misses the archive lacks pre-cap identities. The counts alone cannot attribute those failures to the 230-slot cap. The producer is program/relations.py inside the atlas archive.
+
+[Order](results/paths.csv) preserves 21 of 21 bag hits across 359 pairs. Hard path filtering would retain a target on only 21 tickets. No common-request guarantee exists. [Overlap](results/overlap.csv) compares keys and both revisions independently against the two distinct archived label sets. Of 25,308 strict pairs, 2,956 have log lines. Among those, 453 keys match the atlas and 43 match the order study, with 495 matching fix SHAs in total. Keep these out of independent tests.

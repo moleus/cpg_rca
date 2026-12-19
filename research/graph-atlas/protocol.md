@@ -1,0 +1,5 @@
+# Evaluation protocol
+
+The order archive includes Kafka and HBase. Use Kafka for development only. Reserve ZooKeeper and Flink for a single frozen method ranking comparison. No ranks on either project have been computed for this study at design time. Previously published file experiments include these projects. Independence here concerns method model development only.
+
+Use all strict Java fixes with log lines on each project in the pinned Apache export. Count missing targets and failures as misses. Also report conditional results on mappable methods, an indirect subset excluding cases where the log anchor is a target, and a no-stack-in-report slice. Measure any changed parent method among ten positions per ticket. Never give the ranker issue identifiers, descriptions outside log lines, fix metadata, changed paths or labels. Report direct log matches separately. Count per-project results and pooled counts. Primary goal is at least 80% pooled and check consistency by project. No tuning on holdout. Archive audits and model selection on Kafka are exploratory.
