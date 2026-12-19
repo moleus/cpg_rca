@@ -4,7 +4,12 @@ from collections import defaultdict, Counter
 from datetime import datetime
 from .data import root, rows
 from .archive import write
-import build
+from importlib.util import module_from_spec, spec_from_file_location
+from .data import source
+
+spec = spec_from_file_location("atlas_apache_build", source / "build.py")
+build = module_from_spec(spec)
+spec.loader.exec_module(build)
 
 projects = {
     "AMQ": ("activemq", "1b26966887c8f2dfe393ad349434fc20f0ce99f5"),

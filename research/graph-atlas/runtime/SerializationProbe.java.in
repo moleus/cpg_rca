@@ -1,0 +1,85 @@
+package org.apache.wicket.markup.html.image.resource;
+
+import java.io.*;
+import java.util.*;
+import java.util.zip.*;
+import java.lang.ref.SoftReference;
+import java.awt.Font;
+
+class RenderedDynamicImageResource implements Serializable {
+    int w,h;
+    RenderedDynamicImageResource(int w,int h,String format){this.w=w;this.h=h;}
+    int getWidth(){return w;}
+    int getHeight(){return h;}
+    void invalidate(){}
+    void setWidth(int width){w=width;}
+    void setHeight(int height){h=height;}
+}
+
+public class SerializationProbe implements Serializable {
+    static boolean supportsCompression(){return true;}
+    static class ResourceStreamNotFoundException extends Exception {}
+    static class Time implements Serializable {}
+    static class Streams {
+        static void copy(InputStream in,OutputStream out) throws IOException { in.transferTo(out); }
+    }
+    interface IResourceStream extends Serializable {
+        default String getContentType(){return "text/plain";}
+        default Locale getLocale(){return Locale.ROOT;}
+        default Time lastModifiedTime(){return new Time();}
+        default long length(){return 3;}
+        default void setLocale(Locale locale){}
+        default void close() throws IOException {}
+        InputStream getInputStream() throws ResourceStreamNotFoundException;
+    }
+    @STREAM@
+    static class Fixed implements IResourceStream {
+        public InputStream getInputStream(){return new ByteArrayInputStream(new byte[]{1,2,3});}
+    }
+    class Local extends CompressingResourceStream {
+        protected IResourceStream getOriginalResourceStream(){return new Fixed();}
+    }
+    static Object roundTrip(Object obj) throws Exception {
+        var bytes = new ByteArrayOutputStream();
+        try(var output = new ObjectOutputStream(bytes)){output.writeObject(obj);}
+        try(var input = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))){return input.readObject();}
+    }
+    static void run(String test) throws Exception {
+        Object source;
+        String observed;
+        if(test.startsWith("stream")){
+            var stream = new SerializationProbe().new Local();
+            if(test.endsWith("warm"))stream.length();
+            source=stream;
+            var slot=CompressingResourceStream.class.getDeclaredField("cache");
+            observed=slot.get(stream).getClass().getName();
+        }else{
+            var resource=new DefaultButtonImageResource("demo");
+            if(test.endsWith("setter"))resource.setFont(new Font("Dialog",Font.PLAIN,14));
+            source=resource;
+            var slot=DefaultButtonImageResource.class.getDeclaredField("fontAttributes");
+            slot.setAccessible(true);
+            observed=slot.get(resource).getClass().getName();
+        }
+        String outcome="round_trip";
+        try {
+            var revived=roundTrip(source);
+            if(revived instanceof Local stream){
+                try(var gz=new GZIPInputStream(stream.getInputStream())){
+                    if(!Arrays.equals(gz.readAllBytes(),new byte[]{1,2,3}))throw new AssertionError();
+                }
+            }else if(!((DefaultButtonImageResource)revived).getFont().equals(((DefaultButtonImageResource)source).getFont())){
+                throw new AssertionError();
+            }
+        } catch(NotSerializableException e) {
+            outcome=e.getMessage();
+        } catch(NullPointerException e) {
+            if(!e.getStackTrace()[0].getMethodName().equals("getCompressedContent"))throw e;
+            outcome="null_cache";
+        }
+        System.out.println(test+" "+observed+" "+outcome);
+    }
+    public static void main(String[] args) throws Exception {
+        for(String t:List.of("stream_cold","stream_warm","font_default","font_setter"))run(t);
+    }
+}

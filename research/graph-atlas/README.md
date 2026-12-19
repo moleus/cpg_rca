@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[Fifth freeze and JVM serialization controls](values-protocol.md)
+
 [Source audit of all 271 original cases](origins.md) · [Fifth population](remote-replay.md#fifth-population)
 
 **Fourth model on new projects — 5/38 difficult cases.** [Outcomes and 208-case ledger](gaps-results.md) · [Frozen protocol](gaps-protocol.md)

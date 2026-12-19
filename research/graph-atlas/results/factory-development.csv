@@ -1,0 +1,6 @@
+arity,assigned,issue,line,method,name,owner,repo
+1,imageData,WICKET-1701,241,wicket-extensions/src/main/java/org/apache/wicket/extensions/markup/html/captcha/CaptchaImageResource.java:229-245 getImageData,SoftReference,SoftReference,wicket
+1,cache,WICKET-1701,159,wicket/src/main/java/org/apache/wicket/markup/html/CompressedPackageResource.java:138-170 getCompressedContent,SoftReference,SoftReference,wicket
+1,cache,WICKET-1701,142,wicket/src/main/java/org/apache/wicket/markup/html/JavascriptPackageResource.java:122-153 getFilteredContent,SoftReference,SoftReference,wicket
+1,imageData,WICKET-1701,167,wicket/src/main/java/org/apache/wicket/markup/html/image/resource/RenderedDynamicImageResource.java:155-171 getImageData,SoftReference,SoftReference,wicket
+0,fontAttributes,WICKET-819,212,jdk-1.4/wicket/src/main/java/org/apache/wicket/markup/html/image/resource/DefaultButtonImageResource.java:210-214 setFont,getAttributes,Font,wicket
