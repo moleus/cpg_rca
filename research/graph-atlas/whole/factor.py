@@ -99,22 +99,37 @@ def score(rows, idx, gold, header, data):
     for mask, f in [(7, "prior_values"), (15, "prior_receiver")]:
         original = np.array([max(0, int(r[idx[f]])) for r in rows[:n]])
         assert np.array_equal(dist[:, mask], original)
+    ranged = np.where(dist[:, :16] == 0, 255, dist[:, :16])
+    for bit in (1, 2, 4, 8):
+        assert np.all(ranged[:, np.arange(16) | bit] <= ranged)
+    return score_columns(
+        rows,
+        gold,
+        header,
+        dist,
+        visited,
+        counts,
+        15,
+        edge=(eligible, possible, changed),
+    )
+
+
+def score_columns(rows, gold, header, dist, visited, counts, ref_col, edge=None):
+    n = dist.shape[0]
+    size = len(rows)
     all_names = Counter(r[2] for r in rows)
     hit = [i for i, r in enumerate(rows) if r[2] in gold and all_names[r[2]] == 1]
     assert len(hit) == int(header["mapped"])
     real = [i for i in hit if i < n]
     prior = np.array([float(r[4] or 0.0) for r in rows])
     out = []
-    ranged = np.where(dist[:, :16] == 0, 255, dist[:, :16])
-    for bit in (1, 2, 4, 8):
-        assert np.all(ranged[:, np.arange(16) | bit] <= ranged)
     inc = np.array([0] + [0.32 / (3 + d) for d in range(1, 25)])
-    for col in range(N):
+    for col in range(dist.shape[1]):
         d = dist[:, col]
         boosted = prior.copy()
         boosted[:n] += inc[d]
         rank = int(np.count_nonzero(boosted >= boosted[hit].max())) if hit else 0
-        if col == 15:
+        if col == ref_col:
             assert rank == int(header["distance"])
         active = d[real]
         active = active[active > 0]
@@ -129,9 +144,15 @@ def score(rows, idx, gold, header, data):
                 "issue": header["issue"],
                 "repo": header["repo"],
                 "col": col,
-                "eligible_edges": eligible,
-                "movable": int(possible[col]),
-                "changed": int(changed[col]),
+                **(
+                    {
+                        "eligible_edges": edge[0],
+                        "movable": int(edge[1][col]),
+                        "changed": int(edge[2][col]),
+                    }
+                    if edge is not None
+                    else {}
+                ),
                 "nodes": int(visited[col]),
                 "methods": int(counts[col]),
                 "targets": len(active),
