@@ -135,6 +135,7 @@ void batch(const vector<const Doc *> &ds, Query &words, ostream &os,
   }
   os << '\n';
 }
+#ifndef RCA_NO_CLI
 int main(int argc, char **argv) {
   if (argc != 4)
     return 1;
@@ -185,3 +186,4 @@ int main(int argc, char **argv) {
       files.push_back(&docs.at(s.substr(0, 40)));
   }
 }
+#endif
