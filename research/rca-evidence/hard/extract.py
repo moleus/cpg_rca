@@ -15,8 +15,10 @@ assert not (INTAKE and BROAD)
 BINARY = TEMP / ("intake" if INTAKE else "walk" if BROAD else "resolve")
 
 
-def run(repo):
+def run(repo, focus=None):
     group = by(table("sample.csv"), "repo")[repo]
+    if focus is not None:
+        group = [r for r in group if r["key"] in focus]
     wanted = {r["key"] for r in group}
     data = json.loads((TEMP / "input.json").read_bytes())
     views = json.loads((TEMP / "intake.json").read_bytes()) if INTAKE else {}
@@ -40,6 +42,14 @@ def run(repo):
     con = sqlite3.connect(
         "file:" + str(dbroot(repo) / (repo + ".sqlite")) + "?mode=ro", uri=True
     )
+    sql = "select sha,source,defs,calls from blobs order by rowid"
+    if focus is not None:
+        con.execute("create temp table active(sha text primary key)")
+        con.executemany(
+            "insert into active values (?)",
+            [(s,) for s in sorted({s for r in group for s, p in tree(r)})],
+        )
+        sql = "select sha,source,defs,calls from blobs where sha in (select sha from active) order by rowid"
     target = TEMP / (
         repo + (".intake.gz" if INTAKE else ".wide.gz" if BROAD else ".pool.gz")
     )
@@ -56,9 +66,7 @@ def run(repo):
         ) as job,
     ):
         send = job.stdin.write
-        for sha, packed, definitions, calls in con.execute(
-            "select sha,source,defs,calls from blobs order by rowid"
-        ):
+        for sha, packed, definitions, calls in con.execute(sql):
             body = zlib.decompress(packed)
             defs = decode(definitions)
             cs = decode(calls)

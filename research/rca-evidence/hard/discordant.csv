@@ -1,0 +1,37 @@
+issue,kind,reason,repo,lex_w,graph_w,effect,also_walk_vs_fake,no_token,hard_clean,unmodified,fix_url
+AMQ-4392,behavior,Меняется обработка остановки транспорта,activemq,14,10,1,1,1,1,0,https://github.com/apache/activemq/commit/7b5f9563cd75955b59cd3d7e2b14f5671038d845
+AMQ-8275,behavior,Настройка SNI без прежней рефлексии,activemq,13,4,1,0,0,0,0,https://github.com/apache/activemq/commit/34c4e186fe3d71c82866e89afd2706a3619ca2b4
+CASSANDRA-2933,behavior,Проверка входных имён семейств столбцов при восстановлении,cassandra,7,13,-1,1,1,1,1,https://github.com/apache/cassandra/commit/3ac8f2fe5eb30d2c18bdd42c1c565da07968c16e
+CASSANDRA-3381,diagnostic,Замена формата и подстановок сообщений debug,cassandra,22,5,1,2,1,1,1,https://github.com/apache/cassandra/commit/9d455d1018e466de3766bf60c018141754a7e702
+CASSANDRA-3765,behavior,Добавлены проверки настройки начального адреса,cassandra,11,10,1,0,1,1,1,https://github.com/apache/cassandra/commit/27b818386cdb123691702726f35d3ed6876c8b25
+CASSANDRA-5107,behavior,Изменена инициализация состояния gossip,cassandra,11,8,1,1,1,1,1,https://github.com/apache/cassandra/commit/43c9e8156a5b9ae3fd5fce07f885365538d6ca50
+HBASE-1268,behavior,Разбор свойств ZooKeeper при запуске,hbase,13,7,1,1,1,1,0,https://github.com/apache/hbase/commit/d8bf82b9846fc607f337a5795e38b8df778876a1
+HBASE-1491,behavior,Очистка соединений при смене состояния,hbase,13,10,1,0,0,1,1,https://github.com/apache/hbase/commit/d6b1ba5b29aab0f4ae39cdb31a20cc9e3ff78595
+HBASE-19087,diagnostic,В строки выводятся значения внутри Optional,hbase,12,8,1,0,1,1,1,https://github.com/apache/hbase/commit/5000652e5e3fa9cfc6ea59c0415382b2e7b62f36
+HBASE-19165,behavior,Вместе с логами изменена обработка пустого состояния региона,hbase,8,15,-1,2,1,1,1,https://github.com/apache/hbase/commit/fd86de98e192d55f221f1891b712e927761736d9
+HBASE-2093,behavior,Декодирование URL перед разбором ключа,hbase,11,7,1,0,0,1,1,https://github.com/apache/hbase/commit/9039e79ec21b4f23766eafc698ceb7d465633a90
+HBASE-20966,behavior,Фильтрация завершённых снимков,hbase,9,11,-1,0,0,1,1,https://github.com/apache/hbase/commit/cf481d3b514450c024a2b0febfaef6dd19a83281
+HBASE-22298,build,Видимость doStart исправлена для прохождения сборки,hbase,9,14,-1,1,1,1,1,https://github.com/apache/hbase/commit/512bc844bb339cd5b63d31668c61b51da08fad34
+HBASE-29181,test_context,Частота опроса файлов TLS стала настраиваемой для теста,hbase,20,7,1,2,1,1,1,https://github.com/apache/hbase/commit/c979be846f73d226c59fb37f186b916ccf9bc9bc
+HBASE-29463,behavior,Проброс флага последовательной репликации в фильтры,hbase,9,11,-1,0,1,1,0,https://github.com/apache/hbase/commit/bea4272960e0c3a92eaf436ec6cc1c5a2527ffc3
+HBASE-428,behavior,Проверка границ региона и ключей,hbase,7,12,-1,1,1,1,1,https://github.com/apache/hbase/commit/377fb93ca793c9de4f6f7978cb317acb61dc07e7
+HBASE-4395,behavior,Изменены ожидание и повторное получение списка регионов,hbase,15,7,1,2,1,1,1,https://github.com/apache/hbase/commit/848748b1aea396ec6e29d41ece36195056df5cb9
+HBASE-5327,behavior,Проверка что корневой путь является каталогом и сообщение об ошибке,hbase,13,3,1,0,1,0,1,https://github.com/apache/hbase/commit/f2bb12c6bb97d5fffb280caad1b5616e575b5008
+HBASE-5486,diagnostic,Текстовый квалификатор вместо представления массива в предупреждении,hbase,12,6,1,0,1,1,1,https://github.com/apache/hbase/commit/4343a0a00d301715897a8f281a5e217cd0a310cb
+HBASE-5568,behavior,Проверка и захват состояния сброса кэша,hbase,7,29,-1,1,1,1,1,https://github.com/apache/hbase/commit/8e84390b376f02724da550241d3e7289cfc5514c
+HBASE-575,behavior,Проверка корневого пути перед стартом мастера,hbase,6,11,-1,1,0,1,1,https://github.com/apache/hbase/commit/baa84cb4a16c4ab4d118515d8faf689553d8a441
+HBASE-7635,behavior,Прокси добавляет интерфейс Closeable,hbase,12,7,1,0,1,1,1,https://github.com/apache/hbase/commit/e5ef0c2a041ac16ef3e5177ac04b8247ac14013a
+HBASE-9454,rename,Переименован аргумент и изменено его употребление,hbase,14,8,1,2,1,1,0,https://github.com/apache/hbase/commit/cf05666f032a33cfa84a78805fccb39f39f8ae37
+HBASE-9533,behavior,Добавлен класс Netty для поиска зависимостей,hbase,15,9,1,1,1,1,1,https://github.com/apache/hbase/commit/4e600b8e0ebcd2bed04efcbc4069b1fa5f742877
+HDDS-10547,behavior,Используется дубликат буфера при проверке контрольной суммы,ozone,13,10,1,0,1,1,0,https://github.com/apache/ozone/commit/8eca5b77c0ac56f30ab2b897af907b9d6ca09a20
+HDDS-14061,diagnostic,Добавлена диагностика размера ответа и типа операции,ozone,11,9,1,3,0,1,0,https://github.com/apache/ozone/commit/d646f60c0df870748e13bcf5d187e4f57559766f
+HDDS-3067,behavior,Восстановлено время создания конвейера при перезапуске,ozone,7,17,-1,3,1,1,1,https://github.com/apache/ozone/commit/c5a517264ea70309ef37debe6404c2899f716f79
+HDDS-3378,behavior,Изменена директория снимков Ratis,ozone,16,8,1,0,0,1,1,https://github.com/apache/ozone/commit/7f36990d879da96fb3190d87b8a4deea94f1d61d
+HDDS-5005,behavior,Изменено построение имени части при загрузке,ozone,12,9,1,1,0,1,1,https://github.com/apache/ozone/commit/31b2e6ac420945822c2654d00a807e559f250244
+HDDS-568,behavior,Разбор имени тома по URI,ozone,14,7,1,1,1,1,1,https://github.com/apache/ozone/commit/88645d6d0fb9e70baaa3ef1eec789021121ad996
+HDDS-6930,behavior,Код выхода при штатном завершении изменён с единицы на ноль,ozone,14,10,1,1,1,1,0,https://github.com/apache/ozone/commit/1fa6d02e8a025e99cbb9a8db4d4daa9072af0d98
+IGNITE-9858,test_context,Изменено поведение SPI для устранения нестабильности теста,ignite,7,14,-1,0,1,1,0,https://github.com/apache/ignite/commit/50dd28d28359930e020cf53d3000066965fc56b7
+NIFI-4632,behavior,Добавление локального имени в допустимые значения Host,nifi,12,9,1,1,0,1,1,https://github.com/apache/nifi/commit/cec276414051e99d704064799675f0504bd35cc1
+NIFI-5830,behavior,Изменена настройка клиента Redis для отдельного сервера,nifi,13,8,1,0,1,1,1,https://github.com/apache/nifi/commit/84c32f913780d585ba16960c3f23e83313e1bcab
+NIFI-9253,behavior,Чтение доступных байтов через TLS,nifi,21,7,1,1,1,1,0,https://github.com/apache/nifi/commit/defea610754a53abe71a2edd00c5485646d424f3
+STORM-2879,behavior,Проверка наличия файлов до восстановления контейнера,storm,9,18,-1,0,1,1,1,https://github.com/apache/storm/commit/9655d0dc8c4f01e17edc3ff823cf7446dbc9930e

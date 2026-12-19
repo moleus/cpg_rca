@@ -1,0 +1,6 @@
+subset,n,A,B,top,a,b,wins,losses,delta_pp,lo,hi,p_case,projects,positive,negative,p_project,templates,p_template
+all,928,lex_w,graph_w,10,262,276,25,11,1.5086,0.216,2.802,0.0288167196559,8,5,2,0.09375,834,0.02881671966
+sensitivity_no_diagnostics_or_rename,923,lex_w,graph_w,10,262,271,20,11,0.9751,-0.217,2.167,0.149612784386,8,5,2,0.1875,829,0.1496127844
+sensitivity_no_diagnostics_rename_build_test,920,lex_w,graph_w,10,260,270,19,9,1.087,0.0,2.174,0.0871585533023,8,5,1,0.125,826,0.0871585533
+without_any_logging_line,709,lex_w,graph_w,10,189,198,15,6,1.2694,0.0,2.539,0.0783538818359,8,5,1,0.125,643,0.07835388184
+untouched_no_keyword_no_frame_no_log_edit,411,lex_w,graph_w,10,102,105,7,4,0.7299,-0.73,2.433,0.548828125,8,3,1,0.5,383,0.548828125
