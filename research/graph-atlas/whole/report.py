@@ -99,6 +99,9 @@ def prospective(wave):
     other = index(read(new / "all-audit.csv"))
     f = index(read(new / "alignment-frames.csv"))
     captured = index(read(new / "capture.csv"))
+    chance = index(read(new / "chance.csv"))
+    assert chance.keys() == e.keys() == captured.keys()
+
     windows = defaultdict(dict)
     if (new / "window-ranks.csv").exists():
         for q in read(new / "window-ranks.csv"):
@@ -156,6 +159,19 @@ def prospective(wave):
                     if name not in ("issue", "repo")
                 },
                 "window": windows.get(k, {}),
+                "chance": {
+                    c: float(chance[k][c])
+                    for c in (
+                        "random",
+                        "same_budget",
+                        "root_files",
+                        "selected_files",
+                        "direct",
+                        "indirect",
+                        "graph",
+                        "direct_targets",
+                    )
+                },
                 "shifted": int(f[k]["shifted"]),
                 "overlap": sum(v[4] for v in edits[k]),
                 "obs": observed[k],

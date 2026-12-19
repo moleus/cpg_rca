@@ -42,6 +42,10 @@ th,td{padding:7px}.controls>*{flex:1 1 180px}#listing{max-height:330px}.lead{fon
 <section><h2 id="title"></h2><p id="subtitle"></p><div class="kpis" id="kpi"></div><p class="lead" id="lead"></p><div class="tiny" id="scale"></div></section>
 <div class="grid"><div class="card"><h2>Куда доходит обход</h2><div id="reach"></div><p class="tiny">Для каждой строки считаем заявки, в которых найден хотя бы один изменённый метод. Связность по вызовам допускает движение в обе стороны. Лимит обычного обхода составляет 24 ребра.</p></div>
 <div class="card"><h2>Что видит инженер в Top‑10</h2><div id="rank"></div><p class="tiny" id="ranknote"></p></div></div>
+<section id="probability"><h2>Что можно угадать за десять попыток</h2>
+<p>Здесь расстояние служит единственным признаком ранжирования. При равных расстояниях усредняем по всем перестановкам. Дробные числа — ожидаемое количество заявок с попаданием в десятку.</p>
+<div id="controlsTable" class="scroller"></div><p class="tiny" id="chanceNote"></p>
+<details><summary>Как проверить выбор метода внутри файла</summary><p>Сохраняем файлы, которые граф вывел в первую десятку, и число позиций на каждый файл. Выбираем методы внутри файлов случайно без возвращения. Для ничьих на границе десятки учитываем вероятность каждого распределения мест. Если найдено меньше десяти методов, оставляем столько же попыток. В колонке «Без прямой подсказки», если она показана, исключены заявки, в которых исправленный метод уже указан среди начальных совпадений. Эта группа известна лишь при оценке.</p></details></section>
 <section id="context"><h2>Что сохранилось в заявке</h2>
 <p id="observed"></p><div class="scroller" id="availability"></div>
 <p class="tiny">Порядок строк взят из описания Jira. Наличие времени у трёх сообщений не гарантирует, что они относятся к одному запросу. Строки стека считаем отдельно от сообщений с уровнем логирования.</p>
@@ -97,6 +101,7 @@ $('rank').innerHTML=bar('Начальный рейтинг',p,true)+bar('С ра
 $('ranknote').textContent=(fresh?'Основной тест использует до шести методов логирования и десяти методов из стека. «Все совпадения» расширяет обе группы. ':'')+'Из '+fmt(total('sourceInvocations'))+' мест вызова '+fmt(total('siteSource'))+' связаны с объявлением в проекте, '+fmt(total('siteOther'))+' с другим символом, '+fmt(total('siteUncertain'))+' остались без разрешённой цели и '+fmt(total('unvisitedSites'))+' пропущены при обходе выражений.';
 for(let name of ['mechanisms','evidence']) $(name).classList.toggle('hidden',!fresh||later);
 $('context').classList.toggle('hidden',!fresh);
+$('probability').classList.toggle('hidden',!fresh);
 if(fresh) showContext();
 if(fresh&&!later) showMore();
 if(later){
@@ -107,6 +112,11 @@ $('repo').innerHTML='<option value="">Все проекты</option>'+[...new Se
 $('query').value=$('status').value='';active=k==='new'?'SQOOP-1400':k==='primary'?'LENS-342':(rows.find(r=>r.overlap)||rows.find(r=>r.path?.length)||rows[0]).issue;list()
 }
 function showContext(){
+const remote=rows.filter(q=>!q.chance.direct_targets),sumFor=(items,k)=>fmt(items.reduce((s,r)=>s+r.chance[k],0));
+const policies={random:'Случайные десять методов',same_budget:'Случайно, столько же попыток',root_files:'Случайно в файлах начальных совпадений',selected_files:'Случайно в файлах, выбранных графом',direct:'Только методы логов и стека',graph:'По расстоянию в графе',indirect:'По расстоянию, исключив начальные методы'};
+$('controlsTable').innerHTML=table(['Способ выбора','Все '+rows.length,...(remote.length<rows.length?['Без прямой подсказки · '+remote.length]:[])],Object.entries(policies).map(([v,t])=>[t,sumFor(rows,v),...(remote.length<rows.length?[sumFor(remote,v)]:[])]));
+$('chanceNote').textContent=remote.length===rows.length?'В этой группе нет прямых подсказок среди начальных методов. Выборка обусловлена положением исправления.':'Прямое совпадение среди начальных методов есть в '+(rows.length-remote.length)+' заявках. Для поиска по расстоянию используем только достижимые методы, без начального рейтинга.';
+
 const n=rows.length,c=fn=>rows.filter(r=>fn(r.input,r)).length,err=c(x=>x.errors),frames=rows.filter(r=>r.frames).length;
 $('observed').textContent='В '+c(x=>x.logs===1)+' из '+n+' заявок видна одна строка лога. Хотя бы три строки есть в '+c(x=>x.logs>=3)+'. Первое сообщение уровня ERROR или FATAL есть в '+err+' заявках.';
 let a=[['Перед первой ошибкой виден лог',c(x=>x.before),err],['После первой ошибки виден лог',c(x=>x.after),err],['Логи с обеих сторон ошибки',c(x=>x.bracket),err],['Все три строки с отметками времени',c(x=>x.clock_bracket),err],['Логи с обеих сторон стека',c((x,r)=>r.frames&&x.frame_bracket),frames]];
