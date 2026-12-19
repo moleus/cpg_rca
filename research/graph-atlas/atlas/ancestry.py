@@ -89,13 +89,13 @@ def resolve(name, path, imports, lookup):
     return matches[0] if len(matches) == 1 else None
 
 
-def expand(row):
+def expand(row, variant="ancestors"):
     from build import prod
 
     seeds = source_files(row)
     if not seeds:
         return
-    dest = base / "ancestors" / row["issue"]
+    dest = base / variant / row["issue"]
     old = base / row["origin"] / row["issue"]
     manifest = dest / "seeds"
     key = "\n".join([row["parent"], *seeds]) + "\n"
@@ -141,7 +141,7 @@ def expand(row):
                 files.append(p)
     (dest / "paths").write_text("\n".join(files) + "\n")
     manifest.write_text(key)
-    if files != seeds:
+    if variant != "ancestors" or files != seeds:
         return dest
 
 

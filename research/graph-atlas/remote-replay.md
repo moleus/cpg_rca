@@ -237,3 +237,24 @@ for p in $projects; do
     for m in prepare_external remote producer handoff gaps valueflow carriers scenarios; do python3 -Bm "atlas.$m" "$W" "$p"; done
 done
 ```
+
+## Eighth population
+
+From [12 pinned source histories](eighth.json) across 13 Jira keys, the [inventory](results/eighth-inventory.csv) has 12,024 reports, 5,391 single qualifying links and [200 linked reports with log lines](results/eighth-pairs.csv). OPENEJB and TOMEE share a repository and must be indexed once. Aurora supplied no qualifying pair. The [peer comparison](results/eighth-lineage.csv) uses the same [9,066 reports](https://github.com/moleus/cpg_rca/tree/152337c3f85d616ad6dc585877a21825e92f8f5e/research/rca-evidence/hard) as the previous audit. Zero matches for the new cases by repository, issue, parent or fix, and report digest. [Against 3,285 cases](results/eighth-overlap.csv) no new raw symptom or touched production parent blob crossed projects. SQOOP-599 and MAHOUT-347 match each other after normalization. Keep both in raw sensitivity and remove both before difficulty selection for the primary test. This leaves 198, with eleven repositories contributing at least one pair. Re-fetching mutable reports requires verifying digests against the inventory.
+
+```sh
+mkdir -p "$W/eighth"
+(cd "$W/eighth" && python3 -B -c 'import sys,pathlib; sys.path.insert(0,"../research/rca-evidence/apache"); from fetch import fetch; [fetch(pathlib.Path("."),p) for p in ["CALCITE","SAMZA","SQOOP","TAP5","CAY","OPENEJB","TOMEE","MAHOUT","CRUNCH","OLINGO","OPENNLP","AIRAVATA","AURORA"]]')
+projects="calcite samza sqoop tapestry-5 cayenne tomee mahout crunch olingo-odata4 opennlp airavata aurora"
+for p in $projects; do
+    git clone --single-branch --no-tags --bare "https://github.com/apache/$p.git" "$W/eighth/$p.git"
+    ln -s "eighth/$p.git" "$W/$p.git"
+done
+python3 -Bm atlas.fresh "$W" eighth
+python3 -Bm atlas.overlap "$W" eighth
+git fetch origin research/rca-evidence-2026-12-19
+python3 -B -c 'from atlas.seventh_lineage import audit; audit("eighth")'
+for p in calcite samza sqoop tapestry-5 cayenne tomee mahout crunch olingo-odata4 opennlp airavata; do
+    for m in prepare_external remote producer handoff gaps valueflow carriers scenarios; do python3 -Bm "atlas.$m" "$W" "$p"; done
+done
+```

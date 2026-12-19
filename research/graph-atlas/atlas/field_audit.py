@@ -12,7 +12,16 @@ from .variable_audit import index, match, observed_roots
 
 def descriptions(keys):
     q = queries()
-    for folder in ("reserve", "next", "fourth", "fifth", "sixth", "seventh"):
+    for folder in (
+        "fresh",
+        "reserve",
+        "next",
+        "fourth",
+        "fifth",
+        "sixth",
+        "seventh",
+        "eighth",
+    ):
         for p in (root / folder / "jira").glob("*/*.json"):
             for item in json.loads(p.read_bytes())["issues"]:
                 if item["key"] in keys:

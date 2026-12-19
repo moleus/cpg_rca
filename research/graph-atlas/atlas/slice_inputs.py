@@ -22,6 +22,8 @@ def select(anchors, stack, features):
 
 
 def population(group):
+    if group == "eighth":
+        return read("eighth-pairs")
     if group == "test":
         return read("seventh-pairs")
     keys = {r["issue"] for r in read("through-six")} | {
@@ -92,10 +94,18 @@ def prepare(group):
     compile_graphs(output, group, todo)
 
 
-def compile_graphs(output, group, todo):
+def compile_graphs(output, group, todo, receivers=False):
     def batch(paths, retry=True):
         result = subprocess.run(
-            ["java", "-Xmx768m", "-cp", output, "VariableGraph", *paths],
+            [
+                "java",
+                "-Xmx768m",
+                "-Datlas.receivers=" + str(receivers).lower(),
+                "-cp",
+                output,
+                "VariableGraph",
+                *paths,
+            ],
             capture_output=True,
             text=True,
         )

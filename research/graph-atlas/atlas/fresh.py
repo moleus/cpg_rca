@@ -56,7 +56,7 @@ def main():
         for r in rows(root / "research/rca-evidence/deep/sample.csv"):
             excluded.update([r["key"], r["parent"]])
     links = defaultdict(list)
-    for repo, sha in projects.values():
+    for repo, sha in dict.fromkeys(map(tuple, projects.values())):
         clone = cache / (repo + ".git")
         if not (cache / repo).exists():
             (cache / repo).symlink_to(clone.resolve(), target_is_directory=True)

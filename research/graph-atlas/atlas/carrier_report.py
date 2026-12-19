@@ -4,8 +4,19 @@ from collections import Counter
 from .report import by_key, hit, save, exact
 
 
-def audit(scenarios=False):
-    if scenarios:
+def audit(scenarios=False, receivers=False):
+    if receivers:
+        from .receiver_rank import methods as models
+        from .receiver_features import channels
+
+        scenarios = True
+        dataset, prefix_name, waves, primary = (
+            "eighth",
+            "receivers",
+            ("analytics", "applications"),
+            "initialized",
+        )
+    elif scenarios:
         from .scenario_rank import methods as models
 
         dataset, prefix_name, waves, primary = (
@@ -43,13 +54,18 @@ def audit(scenarios=False):
             zipfile.ZipFile("producer-" + w + ".zip") as producer,
             zipfile.ZipFile(f"valueflow-{dataset}.zip") as value_archive,
             zipfile.ZipFile(
-                "carriers-seventh.zip" if scenarios else "carriers-test.zip"
+                f"carriers-{dataset}.zip" if scenarios else "carriers-test.zip"
             ) as links,
             ExitStack() as context,
         ):
             if scenarios:
-                tests = context.enter_context(zipfile.ZipFile("scenarios-test.zip"))
-                slices = context.enter_context(zipfile.ZipFile("slices-test.zip"))
+                tag = dataset if receivers else "test"
+                tests = context.enter_context(zipfile.ZipFile(f"scenarios-{tag}.zip"))
+                slices = context.enter_context(zipfile.ZipFile(f"slices-{tag}.zip"))
+                if receivers:
+                    extended = context.enter_context(
+                        zipfile.ZipFile("receivers-eighth.zip")
+                    )
             for k, r in by_key("stages-" + w).items():
                 a = ranking[k]
                 t = transfer[k]
@@ -132,6 +148,19 @@ def audit(scenarios=False):
                             feature = stem + "_" + col
                             assert int(a[feature]) == len(values)
                             assert int(a[feature + "_gold"]) == len(values & gold)
+                            extras[feature] = int(bool(values))
+                            extras[feature + "_gold"] = int(bool(values & gold))
+                    if receivers:
+                        e = json.loads(
+                            gzip.decompress(extended.read("receivers/" + prefix))
+                        )
+                        assert e["values"].keys() <= pool
+                        for idx, col in enumerate(channels):
+                            feature = "path_" + col
+                            values = {j for j, v in e["values"].items() if v[idx] > 0}
+                            assert int(a[feature]) == len(values) and int(
+                                a[feature + "_gold"]
+                            ) == len(values & gold)
                             extras[feature] = int(bool(values))
                             extras[feature + "_gold"] = int(bool(values & gold))
                     extras.update(

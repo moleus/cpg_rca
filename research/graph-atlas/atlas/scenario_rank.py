@@ -84,7 +84,7 @@ def slice_data(meta):
     return path, raw, item
 
 
-def evaluate(model, row, check):
+def evaluate(model, row, check, capture=False):
     r, names, y, previous = prepare(model, row, check)
     _, _, s = next(load([row]))
     path = r["repo"] + "/" + r["issue"] + ".gz"
@@ -160,6 +160,8 @@ def evaluate(model, row, check):
         or not y.any()
         or previous["light"][y].max() == 0
     )
+    if capture:
+        return r, full, labels, scores
     return r
 
 

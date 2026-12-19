@@ -24,6 +24,9 @@ sixth_projects = [p for p, sha in sixth.values()]
 seventh = json.loads(Path("seventh.json").read_text())
 seventh_projects = [p for p, sha in seventh.values()]
 
+eighth = json.loads(Path("eighth.json").read_text())
+eighth_projects = list(dict.fromkeys(p for p, sha in eighth.values()))
+
 datasets = {
     "reserve": additional,
     "next": later,
@@ -31,6 +34,7 @@ datasets = {
     "fifth": fifth,
     "sixth": sixth,
     "seventh": seventh,
+    "eighth": eighth,
 }
 
 
@@ -40,6 +44,8 @@ def predecessors(dataset):
 
 
 def collection(name):
+    if name in eighth_projects or name in ("eighth", "analytics", "applications"):
+        return "eighth"
     if name in seventh_projects or name in ("seventh", "engines", "tooling"):
         return "seventh"
     if name in sixth_projects or name in ("sixth", "libraries", "containers"):

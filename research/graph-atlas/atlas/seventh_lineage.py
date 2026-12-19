@@ -4,7 +4,7 @@ from .report import by_key, save
 revision = "152337c3f85d616ad6dc585877a21825e92f8f5e"
 
 
-def audit():
+def audit(dataset="seventh"):
     def peer(path):
         ext = ".csv.gz" if path == "hard/catalogue" else ".csv"
         data = subprocess.check_output(
@@ -31,7 +31,9 @@ def audit():
         def values(data, fields):
             return {r[f] for r in data for f in fields if r.get(f)}
 
-        for group in ("fourth", "fifth", "sixth", "seventh"):
+        for group in ("fourth", "fifth", "sixth", "seventh") + (
+            () if dataset == "seventh" else (dataset,)
+        ):
             rows = by_key(group + "-pairs")
             counts = {}
             for name, cols in [
@@ -55,9 +57,9 @@ def audit():
     assert all(
         not any(r[k] for k in ("keys", "projects", "revisions", "digests"))
         for r in records
-        if r["dataset"] == "seventh"
+        if r["dataset"] == dataset
     )
-    save("seventh-lineage", records)
+    save(dataset + "-lineage", records)
 
 
 if __name__ == "__main__":

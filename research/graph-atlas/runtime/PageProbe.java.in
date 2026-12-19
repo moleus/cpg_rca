@@ -1,0 +1,80 @@
+import java.nio.ByteBuffer;
+import java.util.Arrays;
+
+public final class PageProbe {
+    static final class HyracksDataException extends Exception {}
+    interface IExtraPageBlockHelper {}
+    static final class Page {
+        ByteBuffer data;
+        Page(int size) { data = ByteBuffer.allocate(size); }
+        ByteBuffer getBuffer() { return data; }
+    }
+    static final class IBufferCache {
+        final int size;
+        IBufferCache(int size) { this.size = size; }
+        int getPageSize() { return size; }
+        void resizePage(Page page, int multiplier, IExtraPageBlockHelper helper) {
+            page.data = ByteBuffer.wrap(Arrays.copyOf(page.data.array(), size * multiplier));
+        }
+    }
+
+    static class TreeIndexNSMFrame {
+        final Page page;
+        ByteBuffer buf;
+        final Slots slotManager = new Slots();
+        TreeIndexNSMFrame(int size) {
+            page = new Page(size);
+            buf = page.data;
+        }
+        final class Slots {
+            int getSlotStartOff() { return buf.capacity() - getSlotSize(); }
+            int getSlotSize() { return 4; }
+            int getSlotEndOff() { return buf.capacity(); }
+        }
+        Page getPage() { return page; }
+        ByteBuffer getBuffer() { return page.data; }
+        @HEADER@
+    }
+
+    static final class BTreeNSMLeafFrame extends TreeIndexNSMFrame {
+        BTreeNSMLeafFrame(int size) { super(size); }
+        void split(TreeIndexNSMFrame rightFrame, IExtraPageBlockHelper extraPageBlockHelper,
+                   IBufferCache bufferCache) throws HyracksDataException {
+            @COPY@
+        }
+        @GROWTH@
+    }
+
+    static void attempt(int size, int delta, String control) throws Exception {
+        IBufferCache cache = new IBufferCache(size);
+        var left = new BTreeNSMLeafFrame(size);
+        var right = new BTreeNSMLeafFrame(size);
+        left.buf.put(21,(byte)1);
+        left.buf.put(30,(byte)23);
+        left.growCapacity(null,cache,delta);
+        int initial = left.buf.get(21);
+        if (!control.equals("natural")) left.setLargeFlag(control.equals("set"));
+        int bits = left.buf.get(21);
+        int before = right.buf.capacity();
+        String outcome = "ok";
+        try {
+            left.split(right,null,cache);
+            if (!Arrays.equals(left.buf.array(),right.buf.array()) || right.buf.get(30)!=23)
+                throw new AssertionError();
+        } catch (ArrayIndexOutOfBoundsException error) {
+            var frames = Arrays.stream(error.getStackTrace()).map(StackTraceElement::getMethodName).toList();
+            if (!frames.contains("arraycopy") || !frames.contains("split") || frames.contains("growCapacity"))
+                throw new AssertionError(frames);
+            outcome = "ArrayIndexOutOfBoundsException";
+        }
+        System.out.println(size+"\t"+delta+"\t"+control+"\t"+initial+"\t"+bits+"\t"+
+            left.buf.capacity()+"\t"+before+"\t"+right.buf.capacity()+"\t"+outcome);
+    }
+
+    public static void main(String[] args) throws Exception {
+        for (int size : new int[]{64,4096,131072})
+            for (int delta : new int[]{-1,0,1,size,size+1})
+                for (String control : new String[]{"natural","set","clear"})
+                    attempt(size,delta,control);
+    }
+}

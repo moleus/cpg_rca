@@ -213,7 +213,14 @@ def extract():
         configure()
         q = dict(build.reports(cache))
         refs = [r for r in read(collection(repo) + "-pairs") if r["repo"] == repo]
-    if collection(repo) not in ("next", "fourth", "fifth", "sixth", "seventh"):
+    if collection(repo) not in (
+        "next",
+        "fourth",
+        "fifth",
+        "sixth",
+        "seventh",
+        "eighth",
+    ):
         selected = {
             r["issue"]
             for w in ["study", "systems", "storage"]

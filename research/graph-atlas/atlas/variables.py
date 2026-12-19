@@ -16,6 +16,16 @@ computations = identity | {
 effects = computations | {"control", "operand", "exception"}
 
 
+receiver_effects = effects | {
+    "receiver",
+    "unresolvedReceiver",
+    "voidReceiver",
+    "indexedBuffer",
+    "cell",
+    "mutation",
+}
+
+
 class Graph:
     def __init__(self, path):
         self.nodes = {}
@@ -48,7 +58,7 @@ class Graph:
             self.out.keys() <= self.nodes.keys()
             and self.back.keys() <= self.nodes.keys()
         )
-        assert {e.relation for e in self.edges} <= effects
+        assert {e.relation for e in self.edges} <= receiver_effects
 
     def search(self, seeds, allowed=identity, reverse=False, depth=None, skip=None):
         queue = deque(seeds)
@@ -76,7 +86,7 @@ class Graph:
         return match[0]
 
 
-def build(path, output):
+def build(path, output, receivers=False):
     path = path.resolve()
     output.mkdir(exist_ok=True, parents=True)
     names = sorted(str(p.relative_to(path)) for p in path.rglob("*.java"))
@@ -85,5 +95,15 @@ def build(path, output):
     subprocess.run(
         ["javac", "-proc:none", "-d", output, "runtime/VariableGraph.java"], check=True
     )
-    subprocess.run(["java", "-cp", output, "VariableGraph", path], check=True)
+    subprocess.run(
+        [
+            "java",
+            "-Datlas.receivers=" + str(receivers).lower(),
+            "-cp",
+            output,
+            "VariableGraph",
+            path,
+        ],
+        check=True,
+    )
     return Graph(path)

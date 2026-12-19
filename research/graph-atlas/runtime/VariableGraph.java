@@ -7,6 +7,8 @@ import java.io.*;
 import java.nio.file.*;
 
 public final class VariableGraph extends TreePathScanner<Integer, Void> {
+    final boolean receivers = Boolean.getBoolean("atlas.receivers");
+    final Map<Tree,Integer> objects = new IdentityHashMap<>();
     final Trees trees;
     final PrintWriter out;
     final Map<Element, Integer> symbols = new IdentityHashMap<>();
@@ -165,7 +167,8 @@ public final class VariableGraph extends TreePathScanner<Integer, Void> {
     }
 
     public Integer visitMemberSelect(MemberSelectTree t, Void v) {
-        scan(t.getExpression(),v);
+        Integer receiver = scan(t.getExpression(),v);
+        if (receivers && receiver != null) objects.put(t, receiver);
         return access(t,false,null);
     }
 
@@ -268,7 +271,23 @@ public final class VariableGraph extends TreePathScanner<Integer, Void> {
         var select = t.getMethodSelect();
         scan(select,v);
         String name = select instanceof MemberSelectTree m ? m.getIdentifier().toString() : select.toString();
-        return invoke(t,t.getArguments(),name);
+        int call = invoke(t,t.getArguments(),name);
+        Integer receiver = objects.remove(select);
+        if (receiver != null) {
+            var target = at(t);
+            if (!(target instanceof ExecutableElement f)) edge(receiver,call,"unresolvedReceiver");
+            else if (!f.getModifiers().contains(Modifier.STATIC)) {
+                edge(receiver,call,"receiver");
+                if (f.getReturnType().getKind() == javax.lang.model.type.TypeKind.VOID)
+                    edge(receiver,call,"voidReceiver");
+                if (f.getEnclosingElement().toString().equals("java.nio.ByteBuffer") &&
+                        ((name.equals("get") && t.getArguments().size()==1) ||
+                         (name.equals("put") && t.getArguments().size()==2)) &&
+                        f.getParameters().get(0).asType().toString().equals("int"))
+                    edge(receiver,call,"indexedBuffer");
+            }
+        }
+        return call;
     }
 
     public Integer visitNewClass(NewClassTree t, Void v) {

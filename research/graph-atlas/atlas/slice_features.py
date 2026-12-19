@@ -122,6 +122,20 @@ def signal(g, anchors, stack, keys, desc):
     )
 
 
+def candidates(d, h, more, val, c, s):
+    masked = (
+        set(c["frames"])
+        | {k for k, v in more["values"].items() if v[0]}
+        | {k for k, v in d["features"].items() if v[3] or v[4]}
+    )
+    return (
+        {k for k, v in h["values"].items() if v[0]}
+        | set(val["added"])
+        | set(c["added"])
+        | set(s["added"])
+    ) - masked
+
+
 def analyze(row, description):
     d, h, more, val, c, s = [
         artifact(row, k)
@@ -134,17 +148,7 @@ def analyze(row, description):
     actual = (dest / "paths").read_text().splitlines()
     dropped = sorted(set(names) - set(actual))
     assert len(dropped) <= 1 and actual == [p for p in names if p not in dropped]
-    masked = (
-        set(c["frames"])
-        | {k for k, v in more["values"].items() if v[0]}
-        | {k for k, v in d["features"].items() if v[3] or v[4]}
-    )
-    keys = (
-        {k for k, v in h["values"].items() if v[0]}
-        | set(val["added"])
-        | set(c["added"])
-        | set(s["added"])
-    ) - masked
+    keys = candidates(d, h, more, val, c, s)
     g = Graph(dest)
     return dict(
         **signal(g, d["anchors"], d["stack"], keys, description), dropped=dropped
@@ -155,7 +159,16 @@ def run(group):
     rows = population(group)
     active = {row["issue"] for row in rows}
     q = queries()
-    for folder in ("fresh", "reserve", "next", "fourth", "fifth", "sixth", "seventh"):
+    for folder in (
+        "fresh",
+        "reserve",
+        "next",
+        "fourth",
+        "fifth",
+        "sixth",
+        "seventh",
+        "eighth",
+    ):
         for p in (root / folder / "jira").glob("*/*.json"):
             for item in json.loads(p.read_bytes())["issues"]:
                 if item["key"] in active:
