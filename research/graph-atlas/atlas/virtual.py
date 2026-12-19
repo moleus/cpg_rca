@@ -1,7 +1,6 @@
 from collections import defaultdict, Counter
 from .variables import Edge, Graph
 from .receiver_graph import augment, augmented, trace
-from .variable_inputs import base
 
 virtual = augmented | {"dispatch"}
 extended = virtual | {"container"}
@@ -79,7 +78,10 @@ def enrich(g, folder):
 def columns(folder=None):
     from .report import save
 
-    folder = folder or base / "receiver" / "SQOOP-481"
+    if folder is None:
+        from .variable_inputs import base
+
+        folder = base / "receiver" / "SQOOP-481"
     g = augment(Graph(folder))
     enrich(g, folder)
 

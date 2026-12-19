@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[When a returned object causes an exception](path-limits.md) · [Sqoop paths](results/column-paths.csv) · [Cloud replay with verified parent sources](eighth-replay.md)
+
 [Frozen eighth evaluation — receivers, byte offsets and constructors](receivers-protocol.md) · [AsterixDB JVM controls](results/page.csv)
 
 [Field and inheritance audit across 584 reports](fields.md) · [Data paths](results/field-witnesses.csv) · [Wicket JVM controls](results/toolbar.csv)
