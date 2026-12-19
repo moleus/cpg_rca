@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[What log order can exclude across 556 reports](project-observations.md) · [Stack alignment controls](whole/OBSERVATIONS.md) · [Edge ablations](whole/EDGE.md)
+
 [Do paths touch the changed statements?](project-hunks.md) · [Prospective 32-case test and controls](whole/NINTH.md) · [Patch reviews for all 32 cases](ninth-reviews.csv)
 
 [What path bonuses can recover and how versions differ](project-limits.md) · [Unrestricted depth and call matching](whole/EXTENDED.md) · [Array, exception and dispatch tests](project-overlay.md) · [Prospective comparison with a learned control](project-calibration.md)
