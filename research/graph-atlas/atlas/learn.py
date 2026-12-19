@@ -28,11 +28,10 @@ def load(repo):
     return groups
 
 
-def fit(train, test):
+def train_models(train):
     x = np.concatenate([g[2] for g in train])
     y = np.concatenate([g[3] for g in train])
-    z = np.concatenate([g[2] for g in test])
-    scores = {}
+    models = {}
     for name, drop in [("plain", [11, 12, 13, 14, 29, 31]), ("learned", [])]:
         cols = [i for i in range(32) if i not in drop]
         model = HistGradientBoostingClassifier(
@@ -45,8 +44,21 @@ def fit(train, test):
             random_state=51,
         )
         model.fit(x[:, cols], y)
-        scores[name] = model.decision_function(z[:, cols])
+        models[name] = (model, cols)
+    return models
+
+
+def score(models, z):
+    scores = {
+        name: model.decision_function(z[:, cols])
+        for name, (model, cols) in models.items()
+    }
     scores["blend"] = 0.5 * (scores["plain"] + scores["learned"])
+    return scores
+
+
+def fit(train, test):
+    scores = score(train_models(train), np.concatenate([g[2] for g in test]))
     start = 0
     for issue, keys, v, hits in test:
         row = {"issue": issue}

@@ -17,7 +17,7 @@ def features(blob):
     ]
 
 
-def rank(files, logs):
+def rank(files, logs, *, exhaustive=False):
     raw = "\n".join(logs)
     words = set(tokens(raw))
     ids = set(re.findall(r"[a-zA-Z_$][a-zA-Z0-9_$]{2,}", raw))
@@ -127,7 +127,7 @@ def rank(files, logs):
     ]
     focus = set().union(*ranks)
     vectors = []
-    for i in sorted(focus):
+    for i in range(N) if exhaustive else sorted(focus):
         key, arity, tf, size, calls, sites, shared, cls = docs[i]
         p, a, b, n = key
         vec = [
