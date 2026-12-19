@@ -6,7 +6,7 @@ LAB = AD.parent
 HARD = LAB / "hard"
 sys.path.insert(0, str(HARD))
 sys.path.insert(0, str(LAB.parents[1]))
-from common_h import (
+from common_h import (  # noqa: F401 - shared imports for laboratory scripts
     read as old,
     indexed,
     by,

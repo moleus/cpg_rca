@@ -1,0 +1,16 @@
+group,old,new,extra,top10,top30,best,iid_upper95
+all,text,calls,32,3,15,3,0.22482
+all,calls,headers,249,93,154,1,0.42686
+all,headers,graph,585,367,466,1,0.66055
+all,jvm,graph,42,0,6,16,0.06884
+all,gate,gate_flow,20,14,20,3,0.86045
+clean,text,calls,16,1,6,7,0.26396
+clean,calls,headers,104,36,57,1,0.43032
+clean,headers,graph,127,16,40,2,0.18504
+clean,jvm,graph,33,0,5,16,0.08678
+clean,gate,gate_flow,20,14,20,3,0.86045
+strict,text,calls,0,0,0,0,1.0
+strict,calls,headers,61,20,36,1,0.43979
+strict,headers,graph,38,1,4,4,0.11885
+strict,jvm,graph,0,0,0,0,1.0
+strict,gate,gate_flow,3,2,3,5,0.98305

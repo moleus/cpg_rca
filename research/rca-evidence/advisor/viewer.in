@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Где теряется исправление · Apache</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d37;background:#f6f7f3;font:16px/1.49 system-ui,sans-serif}
+main,header>div{max-width:1180px;padding:24px;margin:auto}header{background:#113544;color:#eef6f1}header>div{padding-block:32px}
+h1,h2,h3,p{margin:0 0 .6em}h1{font-size:clamp(28px,4.2vw,48px);font-weight:620;letter-spacing:-.043em;line-height:1.04}
+h2{font-size:22px;letter-spacing:-.02em}h3{font-size:17px}header p{max-width:800px;margin-bottom:0;color:#ddede9}.tag{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:bold;color:#91dbba;margin-bottom:17px}
+nav,.flex{display:flex;align-items:end;gap:12px;flex-wrap:wrap}select,input,button{font:inherit;color:inherit;background:white;padding:9px 11px;border:1px solid #b5c5c6;border-radius:7px;max-width:100%}button{cursor:pointer;background:#126659;color:white;border:1px solid #126659}button:hover,a:hover{text-decoration:underline}select{display:block;margin-top:3px}label,small,.fine{font-size:13px;color:#516973}label{min-width:0}label>*{font-size:15px}
+nav{margin:0 0 18px}.box{padding:21px;border:1px solid #d5dfdd;border-radius:12px;background:white;min-width:0}section{margin-bottom:20px}
+.g2,.g3{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}.g3{grid-template-columns:repeat(3,1fr)}.large{font-weight:650;font-size:33px;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.25}
+.line{display:grid;grid-template-columns:160px 1fr 98px;gap:10px;align-items:center;font-size:14px;padding-block:6px}.line span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rail{height:13px;background:#eff2ed;border-radius:3px;overflow:hidden}.bar{height:100%;background:#13735e}.loss{background:#c97041}.focus{background:#295e89}
+a{color:#14598c;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e4e9e7;vertical-align:top}td:nth-child(2){overflow-wrap:anywhere}th{font-size:12px;color:#506469}tr:last-child td{border-bottom:0}.table{overflow:auto}tr.ok{background:#e5f4e9}.pill{display:inline-block;font-size:13px;font-weight:550;padding:4px 8px;color:#0f5a4f;background:#e4f3eb;margin:0 4px 4px 0;border-radius:5px}.muted{color:#647582}.aside{border-left:3px solid #c97041;margin:16px 0;padding:2px 0 2px 13px;font-size:15px}details{margin-top:16px}summary{cursor:pointer}#details{margin-top:18px}#query{width:166px}#issue{max-width:235px;display:inline;margin:0}.spacer{flex:1}
+@media(max-width:850px){.g2{grid-template-columns:1fr}.box{padding:14px}main{padding:15px}.line{grid-template-columns:128px 1fr 79px;gap:6px;font-size:13px}.large{font-size:26px}}
+@media(max-width:540px){.g3{grid-template-columns:1fr;gap:8px}.g3 .box{padding:10px 14px}.large{font-size:23px}.g2 .box{padding:13px}.g2{gap:10px}table{min-width:560px}}
+</style>
+<header><div><div class="tag">Apache · 10 проектов · поиск метода</div>
+<h1>Где теряется исправление</h1>
+<p>Что изменится, если оставить только методы на пути к сообщению об ошибке? Сравните результаты на одних и тех же заявках и откройте исходный код до исправления.</p></div></header>
+<main>
+<nav><label>Группа<select id="group"><option value="hard_clean">Сложные случаи</option><option value="all">Все заявки</option><option value="strict_clean">Строгий отбор</option><option value="clean">Сложные без имён и правок</option></select></label>
+<label>Проект<select id="repo"><option value="">Все проекты</option></select></label>
+<label>Условие<select id="cohort"><option value="all">Без ограничения</option><option value="high">Высокий приоритет</option><option value="new">Новые шаблоны</option><option value="unmatched">Без привязки лога</option><option value="extra">Цель добавили только связи</option><option value="lost">Фильтр исключил цель</option><option value="units">Числа с единицами или метриками</option></select></label>
+<label>Мест<select id="k"><option>1</option><option>3</option><option selected>10</option><option>30</option></select></label><div class="spacer"></div><button id="reset">Сбросить</button></nav>
+<section class="g3" id="numbers"></section>
+<section class="g2"><div class="box"><h2 id="metric"></h2><div id="ranks"></div><p class="fine">Попадание — в первых K есть хотя бы один изменённый метод из старой версии. При равенстве оценок берётся худшее место. Отсутствие правильного кандидата считается промахом.</p></div>
+<div class="box"><h2>До ранжирования</h2><div id="pools"></div><div class="aside" id="delta"></div><h3>Достаточно ли наблюдений?</h3><div id="observations"></div></div></section>
+<section class="box">
+<h2>Разбор одной заявки</h2><div class="flex"><input type="search" id="query" placeholder="Например, HBASE" aria-label="Поиск заявки"><select id="issue" aria-label="Номер заявки"></select><button id="next">Следующая →</button><div class="spacer"></div><button id="show">Сверить с исправлением</button></div>
+<div id="details"></div>
+</section>
+<section class="box"><h2>Локальные эксперименты на JVM</h2><p>Четыре специально выбранных примера. Запустили изолированный старый код на управляемых входах, меняли одно значение и повторяли опыт на исправлении Apache. Изменённые методы были известны до опыта.</p><div id="examples"></div><p class="fine">Кнопка открывает исходную выдачу. Для сравнения с методом из эксперимента нажмите «Сверить с исправлением».</p></section>
+<section class="box"><h2>Что именно измерено</h2>
+<p>Корпус содержит фрагменты из Jira. Видны строки, принятые правилами отбора, некоторые заголовки исключений и кадры. Объём потерянных при экспорте данных неизвестен. Одна заявка может содержать несколько запусков. Время закрытия не измеряет длительность аварии.</p>
+<p>Один проект целиком оставляли для проверки, на остальных девяти обучали модель. Метод отмечен по содержательной правке в Git. Изменение кода может быть сопутствующим. Граф здесь означает локальные вызовы и их признаки. Фильтр оставляет точки логирования, кадры и прямых соседей. Плюс поток данных добавляет статические пути распространения значений и условий.</p>
+<p>Сложная группа исключает цель прямо в точке печати и опознанном кадре. Строгая также исключает совпадения файлов и прямое соседство и требует привязку. Третий срез сложных требует неизменённого описания и отсутствия токена имени целевого метода или файла в запросе JVM. Срезы со знанием исправления доступны только при оценке.</p>
+<p>Новизна определяется по предыдущим решённым заявкам того же проекта в выборке. Высокий приоритет объединяет Blocker, Critical и Urgent. Значение взято из актуальной карточки. Группа «Цель добавили только связи» сравнивает достижимость при полном запросе JVM с рёбрами и без них.</p>
+<small>Открытие внешних ссылок требует сети. Вычисления и фильтры работают локально. Исходный текст обсуждений и логи не включены.</small></section></main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), num=x=>x.toLocaleString('ru-RU'), pct=(a,b)=>b?(a*100/b).toFixed(1).replace('.',',')+'%':'—', esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const m=[['text','Лог и точки печати'],['calls','Лог и вызовы'],['headers','Добавить заголовки'],['jvm','JVM без рёбер'],['graph','JVM с графом'],['shuffle','Рёбра перемешаны'],['gate','Жёсткий фильтр'],['gate_flow','Фильтр + данные'],['history','История и код'],['measures','Подсказки метрик'],['fusion','Сумма рангов¹']];
+const pop=[['can_calls','Лог и вызовы'],['can_headers','Плюс заголовки'],['can_jvm','JVM без рёбер'],['can_graph','JVM с графом'],['can_gate','После фильтра'],['can_gate_flow','Плюс поток данных']];
+const explain={site:'место печати',frame:'кадр',from_stack:'связь с кадром',to_stack:'связь с кадром',from_site:'связь с логом',to_site:'связь с логом',data_flow:'путь данных²',todo:'маркер в коде²',changes:'есть история²'};
+const runs=[
+['HBASE-13329','HBase','На строке 437 счётчик переходит с 32 767 на −32 768. Исключение видно на 435. Контроль с неверной длиной дал ту же строку без переполнения.','getMinimumMidpointArray',437],
+['CASSANDRA-2165','Cassandra','Байт FF даёт −1, как и конец потока. Одиночное чтение с исправлением возвращает 255. Проверенный десериализатор в Java 21 обходит этот вызов.','inputStream / read',364],
+['HDDS-8920','Ozone','Проверка пропускает полноширинную z по ветке строчных букв. Различающий признак — код символа вне ASCII.','isSupportedCharacter',130],
+['NIFI-9727','NiFi','При 93 разделах индекс 93 недопустим. Сбой виден на строке 53, значение создаётся на 73. Проверка границы на выходе позволяет различить входы.','findIndex',73]];
+let rows=[],shown=false;
+const ext=(url,l)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(l)+'</a>';
+function bar(title,n,total,type){return '<div class="line"><span>'+title+'</span><div class="rail"><div class="bar '+type+'" style="width:'+(total?n/total*100:0)+'%"></div></div><span>'+num(n)+' · '+pct(n,total)+'</span></div>'}
+function draw(){
+ const g=$('group').value,p=$('repo').value,t=$('cohort').value,K=+$('k').value;
+ const cuts={all:r=>true,high:r=>r.high,new:r=>r.novelty==='unseen',unmatched:r=>!r.anchored,extra:r=>!r.can_jvm&&r.can_graph,lost:r=>r.can_graph&&!r.can_gate,units:r=>r.hints};
+ rows=data.filter(r=>(g==='all'||(g==='clean'?r.hard_clean&&r.unmodified&&r.clean_name:r[g]))&&(!p||r.repo===p)&&cuts[t](r));
+ const n=rows.length,count=f=>rows.filter(f).length,hit=(r,x)=>r[x]>0&&r[x]<=K;
+ const ok=count(r=>hit(r,'graph')),pool=count(r=>r.can_graph),gate=count(r=>r.can_gate);
+ $('numbers').innerHTML=[[num(n),'заявок в группе'],[num(ok)+' / '+num(n),'попаданий с графом в Top-'+K],[num(pool-gate),'целей потеряно при отсеве']].map(([v,s])=>'<div class="box"><div class="large">'+v+'</div>'+s+'</div>').join('');
+ $('metric').textContent='Методы поиска · Top-'+K;
+ $('ranks').innerHTML=m.map(([x,l])=>bar(l,count(r=>hit(r,x)),n,x.startsWith('gate')?'loss':x==='graph'?'focus':'')).join('')+'<p class="fine">¹ Складываются обратные ранги с добавлением 10 к каждому месту.</p>';
+ $('pools').innerHTML=pop.map(([x,l])=>bar(l,count(r=>r[x]),n,x.includes('gate')?'loss':'')).join('');
+ $('delta').textContent='При добавлении рёбер к JVM в Top-'+K+' появилось '+count(r=>hit(r,'graph')&&!hit(r,'jvm'))+' попаданий и потеряно '+count(r=>hit(r,'jvm')&&!hit(r,'graph'))+'. Вне исходного списка с графом осталось '+(n-pool)+' заявок без цели.';
+ $('observations').innerHTML=[['Печать привязана',r=>r.anchored],['Одна строка',r=>r.log_lines===1],['Есть спорная точка',r=>r.ambiguous],['Есть признак ID',r=>r.request_hint]].map(([l,f])=>bar(l,count(f),n,'focus')).join('');
+ options();
+}
+function options(prefer){
+ const q=$('query').value.trim().toUpperCase(),s=$('issue'),prev=prefer||s.value;
+ s.replaceChildren();let visible=rows.filter(r=>r.issue.includes(q)).sort((a,b)=>a.issue.localeCompare(b.issue,undefined,{numeric:true}));
+ for(const r of visible)s.add(new Option(r.issue,r.issue));
+ if(visible.some(r=>r.issue===prev))s.value=prev;
+ shown=false;detail()
+}
+function detail(){
+ const d=$('details'),r=rows.find(x=>x.issue===$('issue').value);
+ $('show').disabled=$('next').disabled=!r;$('show').textContent=shown?'Скрыть ответ':'Сверить с исправлением';
+ if(!r){d.textContent='Нет заявок. Измените условия или очистите поиск.';return}
+ const root='https://github.com/apache/'+r.repo;
+ const place=x=>x||'—';
+ let html='<p>'+ext('https://issues.apache.org/jira/browse/'+r.issue,r.issue)+' · '+esc(r.priority)+' · строк лога '+r.log_lines+' · с точкой печати '+r.anchored+' · методов в списке '+r.n_graph+'</p>';
+ if(shown){html+='<p>'+ext(root+'/commit/'+r.fix,'Открыть исправление')+' · '+(r.can_graph?(r.can_gate?'Цель сохранилась после фильтра':r.can_gate_flow?'Фильтр потерял цель, путь данных вернул её в список':'Фильтр потерял цель, путь данных не вернул её'):'Цель отсутствует в списке с графом')+'</p><p>'+m.map(([k,t])=>'<span class="pill">'+t+' · '+place(r[k])+'</span>').join('')+'</p><p class="fine">Показано место первого изменённого метода. Прочерк означает отсутствие совпадения.</p>';
+ const run=runs.find(x=>x[0]===r.issue);if(run)html+='<div class="aside"><b>'+run[3]+'</b> · '+run[2]+'</div>'}
+ html+='<h3>Первая десятка модели с графом</h3><div class="table"><table><thead><tr><th>Место</th><th>Код до правки</th><th>Текстовый ранг<br>лог / заголовок / JVM</th><th>Наблюдения</th></tr></thead><tbody>';
+ for(const [rank,path,name,arity,a,b,match,flags,log,h,j] of r.cards){
+  const u=root+'/blob/'+r.parent+'/'+path.split('/').map(encodeURIComponent).join('/')+'#L'+a+'-L'+b;
+  html+='<tr class="'+(shown&&match?'ok':'')+'"><td>'+rank+'</td><td>'+ext(u,name+' · '+a+'–'+b)+'<br><small>'+esc(path.split('/').pop())+' · аргументов '+arity+'</small>'+(shown&&match?'<br><b>Изменён</b>':'')+'</td><td>'+[log,h,j].map(place).join(' / ')+'</td><td>'+([...new Set(flags.map(f=>explain[f]))].join(', ')||'Только признаки кода и текста')+'</td></tr>'}
+ d.innerHTML=html+'</tbody></table></div><p class="fine">Ранги трёх лексических запросов обрезаны на 150. При равенствах часть мест может оставаться пустой. ² Дополнительные наблюдения не входят в базовую модель с графом. Наличие признака само по себе не доказывает его вклад. Сверяйте диапазон и поведение метода.</p>';
+}
+for(const p of [...new Set(data.map(r=>r.repo))].sort())$('repo').add(new Option(p,p));
+for(const id of ['group','repo','cohort','k'])$(id).onchange=draw;
+$('query').oninput=()=>options(); $('issue').onchange=()=>{shown=false;detail()};
+$('show').onclick=()=>{shown=!shown;detail()};$('next').onclick=()=>{let s=$('issue');s.selectedIndex=(s.selectedIndex+1)%s.length;shown=false;detail()};
+function reset(){for(const k of ['group','repo','cohort'])$(k).selectedIndex=0;$('k').value='10';$('query').value='';draw()}
+$('reset').onclick=reset;
+for(const [id,p,t] of runs){const block=document.createElement('p'),btn=document.createElement('button');btn.textContent=p+' · '+id;btn.onclick=()=>{reset();options(id);$('issue').scrollIntoView({block:'center'})};block.append(btn,'  '+t);$('examples').append(block)}
+draw();options('NIFI-9727')
+</script></html>

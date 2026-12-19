@@ -3,7 +3,7 @@ Runs on every report before the retrospective cohort selection.
 """
 
 from common_a import AD, CACHE, read, write, indexed, by
-from cv import matrix, anyof, c, select, rankpoints, fast
+from cv import matrix, anyof, select, rankpoints, fast
 from risk import diff, hit
 import numpy as np, gzip, json
 
