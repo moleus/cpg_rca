@@ -25,3 +25,22 @@ WHOLE_CLASSES="$BUDGET/classes" ROOT_BUDGET=1 PYTHONPATH="$PWD:$PYTHONPATH" pyth
 cd whole
 python3 -B root_budget.py --work "$W"
 ```
+
+## Results for four policies
+
+[Independent observer](RootBudget.java) · [Graph identities](results/ninth/budget-build.csv) · [Ranks](results/ninth/budget-ranks.csv) · [Summary](results/ninth/budget-summary.csv) · [Target origins](results/ninth/budget-witnesses.csv) · [Compressed projections](results/ninth/budget-paths.tsv.gz)
+
+All 215 graph identities and original distances agree, yielding 860 paired searches. In the 32 primary reports the starting score gives 11 Top-10 hits. Keep both caps fixed in every row. The reached column counts reports with a reached edit method via receiver-augmented traversal.
+
+| Search roots | Reached | Value routes to target methods | Combined Top-10 | Distance Top-10 |
+|---|---:|---:|---:|---:|
+| Original |14|21|11|12|
+| Logger methods |5|4|10|11|
+| Stack methods |10|18|12|12|
+| Logger methods and exact frame expressions |10|16|10|11|
+
+Of 21 shortest values witnesses, 12 begin outside matched logger calls and outside indicated frame lines. There are three matched log origins and six origins on the indicated lines. In the whole intake, 169 of 253 witnesses lack either kind of direct support. A witness represents one selected shortest path per target method. A longer supported route might coexist with it. Logger and frame indicators can overlap. A frame method may be empty of candidate expressions. Reaching a method with no expression at a positive distance never counts as a hit on this measure.
+
+## A false constant in the historical rule
+
+The independent node-kind check initially disagreed for method 3547 in DELTASPIKE-618. The frozen [Perl rule](../atlas/project_rank.pl) and [Python reproduction](ninth_replay.py) search a formatted point including its path for /literal/. A package with this name makes the read of customDefaultFolderNameBuilderClassName in FolderLiteral.java at line 55 look like a literal. For the original policy four candidate bonuses across DELTASPIKE-618 and DELTASPIKE-656 are spurious. Neither case belongs to the hard 32. The original implementation is retained for comparability. The separate typed_combined column uses operation and name fields directly. All 215 original target ranks are unchanged with that fix. The restricted policies also retain identical Top-10 totals. The distance rule never checks literal flags.

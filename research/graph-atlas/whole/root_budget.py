@@ -92,19 +92,29 @@ def run_case(rows, headers, gold, ref, blocks):
     ]
     for view, roots, data in blocks:
         scores = []
+        canonical = []
+        mislabeled = false_bonus = 0
         distances = []
         n = nr = nv = ns = 0
         for i, r in enumerate(rows, 1):
             d, e, s, a, c, flags, owner, ln, ops = data.get(
                 i, (-1, -1, 0, 0, 0, 0, 0, 0, "")
             )
+            # Reproduce the frozen regexp over the whole point string separately.
+            legacy = int(c or (a and "/literal/" in r[2].rsplit(":", 1)[0]))
+            mislabeled += legacy - c
             if view == "prior":
-                assert [int(r[j]) for j in ix] == [d, e, s, a, c], (ref["issue"], i)
+                assert [int(r[j]) for j in ix] == [d, e, s, a, legacy], (
+                    ref["issue"],
+                    i,
+                )
             if int(r[headers["prior_role"]]) or not int(r[3]):
-                s = a = c = 0
+                s = a = c = legacy = 0
+            false_bonus += legacy - c
             ns += s
             base = float(r[4] or 0)
-            scores.append(base + 0.04 * s + 0.08 * a + 0.18 * c)
+            scores.append(base + 0.04 * s + 0.08 * a + 0.18 * legacy)
+            canonical.append(base + 0.04 * s + 0.08 * a + 0.18 * c)
             distances.append(base + (0.32 / (3 + e) if e > 0 else 0))
             if i in hit:
                 n += s
@@ -161,6 +171,9 @@ def run_case(rows, headers, gold, ref, blocks):
                 "boosted_targets": n,
                 "initialized": ref["initialized"],
                 "combined": combined,
+                "typed_combined": rank(canonical),
+                "false_literal": mislabeled,
+                "false_bonus": false_bonus,
                 "distance": dist,
             }
         )
@@ -217,13 +230,15 @@ def verify(folder):
                 "value_targets",
                 "receiver_targets",
                 "boosted_targets",
+                "false_literal",
+                "false_bonus",
             ):
                 row[col] = sum(r[col] for r in a)
                 row["cases_" + col] = sum(r[col] > 0 for r in a)
             for col in ("logger", "frame", "exact"):
                 row["origins_" + col] = sum(r[col] for r in w)
             row["unmatched_line"] = sum(not r["logger"] and not r["exact"] for r in w)
-            for col in ("initialized", "combined", "distance"):
+            for col in ("initialized", "combined", "typed_combined", "distance"):
                 row[col] = sum(0 < int(r[col]) <= 10 for r in a)
             summary.append(row)
     save(folder / "budget-summary.csv", summary)

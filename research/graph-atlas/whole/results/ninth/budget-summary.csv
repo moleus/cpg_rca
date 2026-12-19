@@ -1,0 +1,9 @@
+group,n,view,roots,cases_roots,reached,cases_reached,boosted,cases_boosted,value_targets,cases_value_targets,receiver_targets,cases_receiver_targets,boosted_targets,cases_boosted_targets,false_literal,cases_false_literal,false_bonus,cases_false_bonus,origins_logger,origins_frame,origins_exact,unmatched_line,initialized,combined,typed_combined,distance
+primary,32,prior,2583,32,18154,32,4321,25,21,11,34,14,13,7,0,0,0,0,3,18,6,12,11,11,11,12
+primary,32,logs,254,32,9359,32,2223,19,4,3,15,5,3,2,0,0,0,0,4,0,0,0,11,10,10,11
+primary,32,stack,2381,18,11207,18,2519,18,18,9,21,10,11,6,0,0,0,0,0,18,6,12,11,12,12,12
+primary,32,exact,497,32,12050,32,2699,23,16,8,28,10,10,5,0,0,0,0,3,5,13,0,11,10,10,11
+intake,215,prior,20701,187,123359,187,29231,168,253,138,289,144,58,29,4,2,4,2,51,210,33,169,36,35,35,39
+intake,215,logs,1182,148,37321,148,8188,94,89,57,116,65,17,10,0,0,0,0,89,35,0,0,36,35,35,36
+intake,215,stack,19899,149,106536,149,25008,142,219,118,242,122,51,25,4,2,4,2,8,219,33,178,36,37,37,39
+intake,215,exact,3231,186,66334,186,15818,153,204,116,233,122,50,23,1,1,0,0,67,71,137,0,36,32,32,38
