@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[What path bonuses can recover and how versions differ](project-limits.md) · [Unrestricted depth and call matching](whole/EXTENDED.md) · [Prospective comparison with a learned control](project-calibration.md)
+
 **Whole-project evidence.** [Ranking all 492,233 declarations](project-ranking.md) · [Independent parent census and stage checks](project-scope.md) · [Compiler graphs and controls](whole/README.md) · [Stack recovery and line checks](project-roots.md) · [Ninth intake and exclusions](ninth-inputs.md)
 
 **Outside the peer catalogue, 42/135 first-time Top-10 hits in 26 projects.** [Overlap, case selection and path losses](peer-ledger.md) · [File budgets and the failed evidence-transfer experiment](file-context.md)
