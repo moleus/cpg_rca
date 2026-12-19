@@ -1,15 +1,17 @@
 """Cloud stream. Checkpoint one complete graph projection at a time."""
 
 import argparse
+import csv
 import gzip
+import hashlib
 import json
 import os
 import time
 import traceback
 from pathlib import Path
 
-from source import cases, prod, sources, work, filehash, manifest
-from worker import Worker, roots, scopes, files_for
+from source import cases, filehash, manifest, prod, sources, work
+from worker import Worker, files_for, roots, scopes
 
 
 def run(args):
@@ -22,7 +24,16 @@ def run(args):
     ]
     if not chosen:
         raise ValueError("empty selection")
-    worker = Worker(args.heap, args.cpus)
+    signatures = None
+    if args.signatures:
+        paths = []
+        with Path("classpath.csv").open() as f:
+            for dep in csv.DictReader(f):
+                jar = work / "lib" / dep["filename"]
+                assert hashlib.sha256(jar.read_bytes()).hexdigest() == dep["sha256"]
+                paths.append(str(jar.resolve()))
+        signatures = os.pathsep.join(paths)
+    worker = Worker(args.heap, args.cpus, signatures)
     dest = work / args.out
     dest.mkdir(exist_ok=True, parents=True)
     for row in chosen:
@@ -96,7 +107,7 @@ def run(args):
                 traceback.print_exc()
                 print("FAILED", key, scope, flush=True)
                 worker.close()
-                worker = Worker(args.heap, args.cpus)
+                worker = Worker(args.heap, args.cpus, signatures)
         if args.restart:
             worker.close()
     worker.close()
@@ -112,5 +123,6 @@ if __name__ == "__main__":
     p.add_argument("--cpus", type=int, default=2)
     p.add_argument("--out", default="output")
     p.add_argument("--dump", action="store_true")
+    p.add_argument("--signatures", action="store_true")
     p.add_argument("--restart", action="store_true")
     run(p.parse_args())

@@ -3,15 +3,14 @@
 import argparse
 import csv
 import gzip
-import hashlib
 import io
 import json
 import random
-from collections import Counter
 from contextlib import contextmanager
 from pathlib import Path
+
 from source import cases, work
-from worker import scopes, modes
+from worker import modes, scopes
 
 
 @contextmanager
@@ -102,7 +101,7 @@ def compare(input_dir, r, scope, feature_rows, proof_rows, diagnostic_rows):
     stats, methods, paths, files, codes = projection(input_dir, issue, scope)
     assert r["parent"] == stats["parent"]
     for code, n in sorted(codes.items()):
-        diagnostic_rows.append(dict(issue=issue, scope=scope, code=code, n=n))
+        diagnostic_rows.append({"issue": issue, "scope": scope, "code": code, "n": n})
     frozen = json.loads(
         gzip.decompress((work / "input" / (issue + ".ranking.gz")).read_bytes())
     )
@@ -134,23 +133,23 @@ def compare(input_dir, r, scope, feature_rows, proof_rows, diagnostic_rows):
     eligible = gold.intersection(names)
     truth = [k in gold for k in names]
     assert rank(base, truth) == frozen["baseline"]
-    row = dict(
-        issue=issue,
-        repo=r["repo"],
-        cohort=r["cohort"],
-        scope=scope,
-        hypothesis=frozen["hypothesis"],
-        pool=len(names),
-        gold=len(gold),
-        eligible=len(eligible),
-        mapped_pool=sum(m is not None for m in lookup),
-        gold_file=sum(pathof(k) in files for k in gold),
-        gold_mapped=len(gold & methods.keys()),
-        eligible_mapped=len(eligible & methods.keys()),
-        gold_expr=sum(k in methods and methods[k][1] > 0 for k in gold),
-        baseline=frozen["baseline"],
-        shuffle=rank(scores["shuffle"], truth),
-    )
+    row = {
+        "issue": issue,
+        "repo": r["repo"],
+        "cohort": r["cohort"],
+        "scope": scope,
+        "hypothesis": frozen["hypothesis"],
+        "pool": len(names),
+        "gold": len(gold),
+        "eligible": len(eligible),
+        "mapped_pool": sum(m is not None for m in lookup),
+        "gold_file": sum(pathof(k) in files for k in gold),
+        "gold_mapped": len(gold & methods.keys()),
+        "eligible_mapped": len(eligible & methods.keys()),
+        "gold_expr": sum(k in methods and methods[k][1] > 0 for k in gold),
+        "baseline": frozen["baseline"],
+        "shuffle": rank(scores["shuffle"], truth),
+    }
     for j, mode in enumerate(modes):
         reachable = [d[j] > 0 for d in dist]
         row[mode] = rank(scores[mode], truth)
@@ -199,28 +198,28 @@ def summarize(rows, cohort):
             b = {r["issue"] for r in rr if hit(r["baseline"])}
             c = {r["issue"] for r in rr if hit(by_key[r["issue"], "selected"][mode])}
             out.append(
-                dict(
-                    cohort=cohort,
-                    scope=scope,
-                    model=mode,
-                    n=len(rr),
-                    mapped=sum(r["gold_mapped"] > 0 for r in rr),
-                    reached=sum(r[mode + "_targets"] > 0 for r in rr)
+                {
+                    "cohort": cohort,
+                    "scope": scope,
+                    "model": mode,
+                    "n": len(rr),
+                    "mapped": sum(r["gold_mapped"] > 0 for r in rr),
+                    "reached": sum(r[mode + "_targets"] > 0 for r in rr)
                     if mode in modes
                     else "",
-                    reached_eligible=sum(r[mode + "_eligible"] > 0 for r in rr)
+                    "reached_eligible": sum(r[mode + "_eligible"] > 0 for r in rr)
                     if mode in modes
                     else "",
-                    first=sum(r[mode] == 1 for r in rr),
-                    top10=len(w),
-                    gain=len(w - b),
-                    loss=len(b - w),
-                    gain_over_selected=len(w - c),
-                    loss_vs_selected=len(c - w),
-                    mrr30=round(
+                    "first": sum(r[mode] == 1 for r in rr),
+                    "top10": len(w),
+                    "gain": len(w - b),
+                    "loss": len(b - w),
+                    "gain_over_selected": len(w - c),
+                    "loss_vs_selected": len(c - w),
+                    "mrr30": round(
                         sum(1 / r[mode] for r in rr if 0 < r[mode] <= 30) / len(rr), 7
                     ),
-                )
+                }
             )
     return out
 

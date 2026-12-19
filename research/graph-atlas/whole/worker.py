@@ -55,7 +55,8 @@ def files_for(files, scope, selected, prod):
 
 
 class Worker:
-    def __init__(self, heap=4096, cpus=2):
+    def __init__(self, heap=4096, cpus=2, signatures=None):
+        self.signatures = signatures
         self.heap = heap
         self.cpus = cpus
         self.proc = None
@@ -69,6 +70,11 @@ class Worker:
                     "-Xss4m",
                     f"-XX:ActiveProcessorCount={self.cpus}",
                     "-XX:+UseParallelGC",
+                    *(
+                        [f"-Dwhole.signatures={self.signatures}"]
+                        if self.signatures
+                        else []
+                    ),
                     "-cp",
                     str(work / "classes"),
                     "Whole",
@@ -104,14 +110,14 @@ class Worker:
         declared = 0
         observed = 0
         invokes = 0
-        until = time.monotonic()
+        time.monotonic()
         while True:
             line = proc.stdout.readline()
             if not line:
                 raise RuntimeError(("compiler terminated", proc.poll()))
             write(line)
             if line.startswith(b"F\t"):
-                _, name, n, body, calls, nodes = line.decode().rstrip("\n").split("\t")
+                _, name, n, _body, calls, nodes = line.decode().rstrip("\n").split("\t")
                 assert name not in visited
                 visited.add(name)
                 declared += int(n)

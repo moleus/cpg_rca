@@ -1,8 +1,9 @@
 import io
 import unittest
-from source import oid, validate, prod
-from worker import Worker, files_for, modes
+
 from score import rank
+from source import oid, prod, validate
+from worker import Worker, files_for, modes
 
 
 class Proof(unittest.TestCase):
@@ -50,7 +51,7 @@ class Proof(unittest.TestCase):
                 "b/B.java": b"package a; class B {void error(int x){} void log(A a){int v=a.get();error(v+A.z);} }",
                 "c/C.java": b"package a; class C {void write(A a){a.set(37);} }",
             }
-            seeds = dict(anchors=["b/B.java:1-1 log"])
+            seeds = {"anchors": ["b/B.java:1-1 log"]}
 
             def run():
                 s = io.BytesIO()

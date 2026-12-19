@@ -368,7 +368,7 @@ public final class Whole extends VariableGraph {
         var compiler=ToolProvider.getSystemJavaCompiler();
         var errors=new Errors();
         try (var manager=compiler.getStandardFileManager(null,Locale.ROOT,StandardCharsets.UTF_8)) {
-            var options=List.of("-proc:none","-implicit:none","-classpath","/nonexistent-whole-graph-empty","-sourcepath","/nonexistent-whole-graph-empty","-Xmaxerrs","1000000");
+            var options=List.of("-proc:none","-implicit:none","-classpath",System.getProperty("whole.signatures","/nonexistent-whole-graph-empty"),"-sourcepath","/nonexistent-whole-graph-empty","-Xmaxerrs","1000000");
             var task=(JavacTask) compiler.getTask(null,manager,errors,options,null,units);
             var g=new Whole(Trees.instance(task),seeds,out,dump);
             List<CompilationUnitTree> parsed=new ArrayList<>();

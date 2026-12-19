@@ -50,20 +50,20 @@ def prepare():
             # Public compiler input contains only pre-fix information.
             write(
                 key + ".roots.gz",
-                dict(
-                    selected=sorted(selected[key]),
-                    anchors=d["anchors"][:6],
-                    stack=d["stack"][:10],
-                ),
+                {
+                    "selected": sorted(selected[key]),
+                    "anchors": d["anchors"][:6],
+                    "stack": d["stack"][:10],
+                },
             )
             inputs.append(
-                dict(
-                    issue=key,
-                    repo=row["repo"],
-                    parent=pairs[key]["parent"],
-                    cohort=cohort,
-                    methods=d["methods"],
-                )
+                {
+                    "issue": key,
+                    "repo": row["repo"],
+                    "parent": pairs[key]["parent"],
+                    "cohort": cohort,
+                    "methods": d["methods"],
+                }
             )
     assert len(inputs) == 341 and {i["issue"] for i in inputs} == rows.keys()
     inputs.sort(key=lambda i: (i["cohort"], int(i["methods"]), i["issue"]))
@@ -95,13 +95,13 @@ def prepare():
             )
             write(
                 key + ".ranking.gz",
-                dict(
-                    names=names,
-                    scores=base.tolist(),
-                    gold=truth,
-                    baseline=rank(base, y),
-                    hypothesis=row["hypothesis"],
-                ),
+                {
+                    "names": names,
+                    "scores": base.tolist(),
+                    "gold": truth,
+                    "baseline": rank(base, y),
+                    "hypothesis": row["hypothesis"],
+                },
             )
             checked.add(key)
         assert checked == known.keys()
