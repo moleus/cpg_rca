@@ -1,0 +1,13 @@
+revision,source,dataset,n,peer_rows,keys,projects,digests,revisions
+caca0d9cbe21b7b817a0a6fa032ba246c1e95016,hard/signals,fourth,225,9066,225,5,,
+caca0d9cbe21b7b817a0a6fa032ba246c1e95016,hard/signals,fifth,215,9066,0,0,,
+caca0d9cbe21b7b817a0a6fa032ba246c1e95016,hard/signals,sixth,163,9066,0,0,,
+caca0d9cbe21b7b817a0a6fa032ba246c1e95016,hard/patches,fourth,225,7861,0,,,
+caca0d9cbe21b7b817a0a6fa032ba246c1e95016,hard/patches,fifth,215,7861,0,,,
+caca0d9cbe21b7b817a0a6fa032ba246c1e95016,hard/patches,sixth,163,7861,0,,,
+caca0d9cbe21b7b817a0a6fa032ba246c1e95016,quality/catalog,fourth,225,5165,0,0,0,0
+caca0d9cbe21b7b817a0a6fa032ba246c1e95016,quality/catalog,fifth,215,5165,0,0,0,0
+caca0d9cbe21b7b817a0a6fa032ba246c1e95016,quality/catalog,sixth,163,5165,0,0,0,0
+caca0d9cbe21b7b817a0a6fa032ba246c1e95016,quality/atlas_reserve,fourth,225,225,225,5,225,436
+caca0d9cbe21b7b817a0a6fa032ba246c1e95016,quality/atlas_reserve,fifth,215,225,0,0,0,0
+caca0d9cbe21b7b817a0a6fa032ba246c1e95016,quality/atlas_reserve,sixth,163,225,0,0,0,0

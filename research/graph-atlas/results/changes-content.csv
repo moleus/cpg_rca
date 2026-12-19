@@ -1,0 +1,28 @@
+issue,repo,scope,hypothesis,delta_tags,added,removed,patch_sha256,stage,call_reached,union_reached,frames,logs,logpaths,incident,complete,distant
+JAMES-1861,james-project,unresolved,,mutation representation config,5,1,f8a567e21b3c736c512014341c367e031fe778b233e87cfd6836439acb76051f,ranking_miss,,,0,0,0,0,0,0
+JAMES-2384,james-project,unresolved,,boundary,9,0,804cba3b299d37e158526ca98742b4e751462991d41c4d1be399e602d8d301ea,hit,,,1,0,0,1,1,1
+JAMES-3026,james-project,remote,,cleanup boundary,27,39,940d801e9a44dece7b047da3f07bfa85eb55c485db6278b029f9f10b4ee9dc71,retrieval_miss,,,0,0,0,0,0,0
+JAMES-3453,james-project,same_file,,async state mutation representation config network,80,74,aff3da462b264ac8044444000fb2d781900943d9e2a70ed38bb73434e160974c,ranking_miss,,,0,0,0,0,0,0
+JAMES-3798,james-project,unresolved,,mutation representation,2,2,27bc607358ad0add1488dc8986459db1cb9bd422a65c64902ce198e07113000f,hit,,,1,0,0,1,1,1
+JAMES-3896,james-project,same_file,,boundary handling config,12,2,d14471075e1165079644bb4e7289a174490af6e96f8b33365efc696a2e3c1dc7,ranking_miss,,,0,0,0,0,0,0
+JAMES-3915,james-project,remote,,boundary,5,2,32b40cc7bcb5e6c9439cf408450927f6a173c1f78b3b0afefb6853b1ef9d89a5,hit,,,1,0,0,1,1,1
+JAMES-3921,james-project,remote,,boundary handling log mutation representation,2,13,272477ab128589e50c076e0fb2fc2530d997579d05121f6de27a7cb77d360ab0,hit,,,1,0,0,1,1,1
+JAMES-3922,james-project,remote,,boundary mutation config,10,6,ae17ad3c51aa7c29524fed35cf4e06cd9c37cc161867d8529c8f378edf4f215c,retrieval_miss,,,0,0,0,0,0,0
+JAMES-3941,james-project,remote,,config,5,1,894fd35b93e80ef197fd3e749e7b5a26e5c2e235e8d55f148690fb9625ce13ff,hit,,,1,0,0,1,1,1
+JAMES-4036,james-project,remote,,async boundary handling,13,0,60e8ec1f2cd0334fee37aaf73dcf38643e4340845a5482c616cbd7b27f1fc2f0,hit,,,1,0,0,1,1,1
+JAMES-4060,james-project,unresolved,,boundary handling log mutation representation config network,85,26,18110144c30b6c09ee741853e702757e5e3061d2864b1607fe3e01adda251bfb,hit,,,1,1,1,1,1,1
+JAMES-4238,james-project,unresolved,,cleanup boundary handling log state network,26,25,8d01d68bb1b6c02545ac14b2bb8009165fa706c6e7dd33a9eebea6537d93c2ba,hit,,,1,0,0,1,1,1
+TIKA-1548,tika,unresolved,,boundary handling mutation representation,9,4,48fefb6d5b5057febdb0ade8527ee393019f1ba37f1080e4a92d39cf5b2411ad,hit,,,0,1,1,1,1,1
+TIKA-1845,tika,same_file,,boundary mutation representation,6,2,d7efe70229a649f54f4612c9591861a1eb7f9a23f8898800f14d81aa5c006471,ranking_miss,,,0,0,0,0,0,0
+TIKA-2604,tika,unresolved,,boundary mutation config,12,6,28748332f8873e069165f7027288d28836a5d19436905a4cac80bf447e627521,ranking_miss,,,0,0,0,0,0,0
+TIKA-2795,tika,unresolved,,async cleanup boundary handling log mutation representation config network,108,69,d35928f196ff460fddfcea1e905a11be8997d7a42447f77c34867af59b03ad69,hit,,,1,0,0,1,1,1
+TIKA-2955,tika,unmapped,,boundary,8,0,96245d2a5e96b1c00b8b3664d5a98d25aaa6a50f15ac85e4c9ac2577caff9a86,unmapped,,,0,0,0,0,0,0
+TIKA-3035,tika,unresolved,,,1,1,f2559a698fc9488644584ad7687593354681e42c3f9d29aa40161613cb9f6795,retrieval_miss,,,0,0,0,0,0,0
+TIKA-3112,tika,unresolved,,boundary,3,0,1dca079bc92043bf0f023e327eddbe3fde68aa79e6d44c3cd3fb7072399e9598,hit,,,1,0,0,1,1,1
+TIKA-3589,tika,remote,,mutation config,2,1,28ec72cc3b8d6d0858ea70e29a900521012f6fb9912a9c0190dc5c1650468ee5,hit,,,0,0,0,1,1,1
+TIKA-386,tika,unresolved,,boundary handling,10,0,5dbf1cc8300a466387af707daeb6bc9fd763576a32e5edd805f4359e410567c6,hit,,,1,1,1,1,1,1
+TIKA-4475,tika,remote,,cleanup boundary,3,1,a5c5158f27bf65c2d69787070722e2661fef7a95522c60ffb8962163eb014a4f,hit,,,0,0,0,1,1,1
+TIKA-4721,tika,unresolved,,boundary handling log mutation representation network,9,16,08380765448da65d3874ccd049e59befc727deee09723de22fd8db2e2e16688f,ranking_miss,,,0,0,0,0,0,0
+TIKA-4739,tika,remote,,async boundary handling mutation representation config network,138,78,9a885797086f49a291e6c89b71a9a0a811504ccce3e851958393890955e5f9c9,hit,,,0,0,0,1,1,1
+TIKA-702,tika,unresolved,,boundary handling mutation representation,50,9,b6b8a7acc6307b373106dc2c68eb295471de60f965faaf22a49ad3a2c5811b33,ranking_miss,,,0,0,0,0,0,0
+TIKA-778,tika,unresolved,,boundary,2,7,596d7695a99ff1af4df6a8a2c573853ff15998addd2391a043d39cd462d60f47,retrieval_miss,,,0,0,0,0,0,0

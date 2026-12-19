@@ -1,0 +1,5 @@
+group,n,unmapped,unresolved,logger,same_file,adjacent,remote,strict,javac_errors,hunks,outside,javac,indexed,both,agree
+raw,215,9,80,20,19,8,79,36,0,1719,557,681,681,681,215
+new_raw,170,5,65,17,14,4,65,29,0,1374,431,555,555,555,170
+related,45,4,15,3,5,4,14,7,0,345,126,126,126,126,45
+clean,169,5,64,17,14,4,65,29,0,1363,424,554,554,554,169

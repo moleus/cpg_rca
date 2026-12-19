@@ -1,5 +1,5 @@
 import re, json, subprocess, sys
-from .sets import additional, collection, later, fourth, fifth
+from .sets import additional, collection, later, fourth, fifth, sixth
 from collections import defaultdict, Counter
 from datetime import datetime
 from .data import root, rows
@@ -28,6 +28,8 @@ if dataset == "fourth":
     projects = fourth
 if dataset == "fifth":
     projects = fifth
+if dataset == "sixth":
+    projects = sixth
 cache = root / ("fresh" if dataset == "external" else dataset)
 
 
@@ -42,7 +44,7 @@ def main():
     excluded = set()
     for p in ["lab/targets.json", "log-order/gold.json"]:
         data = json.loads((root / p).read_text())
-        if dataset in ("next", "fourth", "fifth"):
+        if dataset in ("next", "fourth", "fifth", "sixth"):
             assert set(projects).isdisjoint(k.split("-")[0] for k in data)
         excluded.update(data)
         excluded.update(v["fix"] for v in data.values())
@@ -50,21 +52,24 @@ def main():
         excluded.update(v["base"] for v in json.loads((root / p).read_text()).values())
     for r in rows(root / "research/rca-evidence/apache/cases.csv"):
         excluded.update([r["issue"], r["fix"], r["parent"]])
-    if dataset in ("next", "reserve", "fourth", "fifth"):
+    if dataset in ("next", "reserve", "fourth", "fifth", "sixth"):
         for path in [
             root / "research/rca-evidence/deep/fresh/cases.csv",
             "results/external-pairs.csv",
         ]:
             for r in rows(path):
                 excluded.update([r["issue"], r["fix"], r["parent"]])
-        if dataset in ("next", "fourth", "fifth"):
+        if dataset in ("next", "fourth", "fifth", "sixth"):
             for r in rows("results/reserve-pairs.csv"):
                 excluded.update([r["issue"], r["fix"], r["parent"]])
-        if dataset in ("fourth", "fifth"):
+        if dataset in ("fourth", "fifth", "sixth"):
             for r in rows("results/next-pairs.csv"):
                 excluded.update([r["issue"], r["fix"], r["parent"]])
-        if dataset == "fifth":
+        if dataset in ("fifth", "sixth"):
             for r in rows("results/fourth-pairs.csv"):
+                excluded.update([r["issue"], r["fix"], r["parent"]])
+        if dataset == "sixth":
+            for r in rows("results/fifth-pairs.csv"):
                 excluded.update([r["issue"], r["fix"], r["parent"]])
         for r in rows(root / "research/rca-evidence/deep/sample.csv"):
             excluded.update([r["key"], r["parent"]])

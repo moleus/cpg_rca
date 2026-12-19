@@ -195,3 +195,24 @@ for p in james-project tika jackrabbit qpid-jms felix-dev syncope; do
     for m in prepare_external remote producer handoff gaps; do python3 -Bm "atlas.$m" "$W" "$p"; done
 done
 ```
+
+## Sixth population
+
+[sixth.json](sixth.json) pins eight project heads. Of [18,976 fixed reports](results/sixth-inventory.csv), 4,121 had exactly one eligible link and [163 also had log lines](results/sixth-pairs.csv). The peer's [new 9,066-report audit](https://github.com/moleus/cpg_rca/tree/caca0d9cbe21b7b817a0a6fa032ba246c1e95016/research/rca-evidence/hard) now includes the fourth set. Its [225-row copy](https://github.com/moleus/cpg_rca/blob/caca0d9cbe21b7b817a0a6fa032ba246c1e95016/research/rca-evidence/quality/atlas_reserve.csv) shares all fourth IDs and field digests. [No fifth or sixth IDs](results/sixth-lineage.csv) occur in either table or in the 7,861 patch labels. Blank cells mean a comparison field is unavailable. The [2,839-case symptom and source audit](results/sixth-overlap.csv) finds two new normalized repeats across projects. Exclude AVRO-2817 and AXIS2-4389 from primary analysis. Keep the 163 raw rows for sensitivity. No raw lines or changed parent Java blobs coincide across projects for this set.
+
+```sh
+mkdir -p "$W/sixth"
+(cd "$W/sixth" && python3 -B -c 'import sys,pathlib; sys.path.insert(0,"../research/rca-evidence/apache"); from fetch import fetch; [fetch(pathlib.Path("."),p) for p in ["UIMA","AVRO","MYFACES","AXIS2","JENA","LOG4J2","OFBIZ","SLING"]]')
+projects="uima-uimaj avro myfaces axis-axis2-java-core jena logging-log4j2 ofbiz-framework sling-org-apache-sling-engine"
+for p in $projects; do
+    git clone --single-branch --no-tags --bare "https://github.com/apache/$p.git" "$W/sixth/$p.git"
+    ln -s "sixth/$p.git" "$W/$p.git"
+done
+python3 -Bm atlas.fresh "$W" sixth
+python3 -Bm atlas.overlap "$W" sixth
+git fetch origin research/rca-evidence-2026-12-19
+python3 -Bm atlas.sixth_lineage
+for p in $projects; do
+    for m in prepare_external remote producer handoff gaps valueflow; do python3 -Bm "atlas.$m" "$W" "$p"; done
+done
+```

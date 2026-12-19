@@ -1,0 +1,28 @@
+issue,repo,scope,hypothesis,delta_tags,strict,outside,substantive_display,stage,gold,changed,prior,retrieved,complete_pool,sliced,via,logs,logpaths,frames,distant,decoded,priority,history,routes,producers,paired,hidden,split
+JAMES-1861,james-project,unresolved,,mutation representation config,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JAMES-2384,james-project,unresolved,,boundary,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+JAMES-3026,james-project,remote,,cleanup boundary,1,1,0,retrieval,26,26,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JAMES-3453,james-project,same_file,,async state mutation representation config network,0,0,0,rank,62,62,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JAMES-3798,james-project,unresolved,,mutation representation,0,0,1,hit,2,2,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+JAMES-3896,james-project,same_file,,boundary handling config,0,0,0,rank,1,1,1,1,1,1,argument,0,0,0,0,0,0,0,0,0,0,0,0
+JAMES-3915,james-project,remote,,boundary,0,0,1,hit,2,2,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+JAMES-3921,james-project,remote,,boundary handling log mutation representation,0,0,1,hit,2,2,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+JAMES-3922,james-project,remote,,boundary mutation config,1,1,0,retrieval,3,3,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JAMES-3941,james-project,remote,,config,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+JAMES-4036,james-project,remote,,async boundary handling,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+JAMES-4060,james-project,unresolved,,boundary handling log mutation representation config network,0,0,1,hit,13,12,1,1,0,1,expression,1,1,1,1,1,1,1,1,1,1,1,1
+JAMES-4238,james-project,unresolved,,cleanup boundary handling log state network,0,0,1,hit,9,9,1,1,1,1,expression field,0,0,1,1,1,1,1,1,1,1,1,1
+TIKA-1548,tika,unresolved,,boundary handling mutation representation,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+TIKA-1845,tika,same_file,,boundary mutation representation,0,0,0,rank,3,3,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TIKA-2604,tika,unresolved,,boundary mutation config,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TIKA-2795,tika,unresolved,,async cleanup boundary handling log mutation representation config network,0,0,1,hit,7,6,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,1,1,1,1
+TIKA-2955,tika,unmapped,,boundary,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TIKA-3035,tika,unresolved,,,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TIKA-3112,tika,unresolved,,boundary,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+TIKA-3589,tika,remote,,mutation config,1,1,0,rank,2,2,1,1,0,0,,0,0,0,1,1,0,0,0,0,0,0,0
+TIKA-386,tika,unresolved,,boundary handling,0,0,1,hit,1,1,1,1,1,0,,1,1,1,1,1,1,1,1,1,1,0,1
+TIKA-4475,tika,remote,,cleanup boundary,1,1,0,rank,1,1,1,1,1,0,,0,0,0,1,0,0,0,0,0,0,0,0
+TIKA-4721,tika,unresolved,,boundary handling log mutation representation network,0,0,0,rank,3,3,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TIKA-4739,tika,remote,,async boundary handling mutation representation config network,1,1,0,rank,16,16,1,1,0,0,,0,0,0,1,0,0,0,0,0,0,0,0
+TIKA-702,tika,unresolved,,boundary handling mutation representation,0,0,0,rank,3,3,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TIKA-778,tika,unresolved,,boundary,0,0,0,retrieval,2,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0

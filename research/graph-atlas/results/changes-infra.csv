@@ -1,0 +1,144 @@
+issue,repo,scope,hypothesis,delta_tags,added,removed,patch_sha256,stage,call_reached,union_reached,frames,logs,logpaths,incident,complete,distant
+FELIX-1033,felix-dev,remote,,,1,1,93f86c63bed1deada3f99ad5d65c698a5b6876a5cf7685f17901f5fefd304981,ranking_miss,,,0,0,0,0,0,0
+FELIX-1152,felix-dev,unresolved,,handling,2,2,64ac8227464c90f4ba1706fe5cc33078899aaf63217463c2d58ca67a03bf5714,ranking_miss,,,0,0,0,0,0,0
+FELIX-1197,felix-dev,unresolved,,mutation,10,8,ec39c0f8c9f42d8a8ce49a818dbc5d8de7561c02e405067360c61a0c7357a8e0,hit,,,1,0,0,1,1,1
+FELIX-1203,felix-dev,logger,,boundary,13,0,5a87990f895057e460f49dc3e09bca098f9322450c6be734052425898d41a904,ranking_miss,,,1,1,1,1,1,0
+FELIX-1228,felix-dev,same_file,,boundary handling mutation,20,9,e9fcb1bfbeb8527dab9fa4a1c6d1b9c3abe7a8956bc70718e6a8ecb3b6324c3b,ranking_miss,,,1,1,1,1,1,0
+FELIX-1296,felix-dev,unresolved,,boundary config,39,2,a29e8afa5b29f60d1c5603452a2ef02f724dfdcda95d51c7433aa2af74d4a0fa,hit,,,1,0,0,1,1,1
+FELIX-1382,felix-dev,remote,,boundary,2,1,0e678fb23becd8c57b05a2caac1683a0744977f412f71feec1b39a818d420081,ranking_miss,,,0,0,0,0,0,0
+FELIX-1390,felix-dev,remote,,boundary mutation,4,4,c1b4319fd575f5dede4b199b1075e8138e2fe107f694aea8d4fe4fe5a4f497a9,ranking_miss,,,0,0,0,0,0,0
+FELIX-1433,felix-dev,remote,,representation,1,1,f8623a3f72e90d838013bed40f7ef54f36c8b905ee418e2ab55b15e2bb1e7114,ranking_miss,,,0,0,0,0,0,0
+FELIX-1439,felix-dev,unresolved,,mutation config,8,2,8730a00564f7ebca25166af9361fcc8be0c39200ebc92ea09e0b60fc11157c00,hit,,,0,1,1,1,1,1
+FELIX-1715,felix-dev,remote,,cleanup boundary handling log mutation representation,96,41,79f9a2d6b41a011c22362edd8a882e89b4e5699e5411651bdc81d4e934104cc3,ranking_miss,,,0,0,0,0,0,0
+FELIX-1753,felix-dev,unresolved,,async boundary handling,7,4,4d300976e4502b27d84b5d2a9f593131454ea7d9bb43e0b3f8fc0e0a669229b7,hit,,,1,0,0,1,1,1
+FELIX-1787,felix-dev,logger,,cleanup handling mutation,10,1,5c9f0999eaedf0e82a6ef302e37e9882e65c70de4cd82fba6de72a49dad87529,ranking_miss,,,1,0,0,1,1,0
+FELIX-1789,felix-dev,logger,,boundary handling mutation representation config,105,55,fd26d6e443a1612f946dd1932248064c106e9a39ee69ccdf266e82c3041d8146,hit,,,0,1,1,1,1,1
+FELIX-1847,felix-dev,remote,,,3,1,abb5c640c1e6b0abc8f91d73570806a1bf10c677b5ac8b01ae35dbaffa8410aa,ranking_miss,,,0,0,0,0,0,0
+FELIX-1938,felix-dev,remote,,boundary handling config,5,0,2fe1051eba35588b6ea4558ae9997233194f96404d73ce9ef89a88a15d050d41,ranking_miss,,,0,0,0,0,0,0
+FELIX-1985,felix-dev,logger,,boundary handling mutation,16,3,3200ea52cd32395078ea9a4b5242383325197803a59ccb312f806af859909729,ranking_miss,,,0,1,1,1,1,0
+FELIX-2034,felix-dev,unresolved,,boundary,4,0,c1e00c092ad317b99e4bf9b525dbad8e00183fe916dc9b0cf0f0414703c2c2b2,hit,,,0,0,0,1,1,1
+FELIX-2067,felix-dev,remote,,boundary mutation,40,7,156ca33fcb3c25f4ee39c3bbbf570230cca674afb07bc61d98b17b03a8bed21f,retrieval_miss,,,0,0,0,0,0,0
+FELIX-2089,felix-dev,remote,,async boundary handling mutation,49,27,f95b5f93ea5c2783ef2d405213ec995ccac2a5b067ca301f570e73e801b6f258,hit,,,1,0,0,1,1,1
+FELIX-2091,felix-dev,remote,,boundary handling,25,7,9badde438b1212f80ce8e86a89e6184d51531e360728fb41905513bdbde40f3b,hit,,,1,0,0,1,1,1
+FELIX-2191,felix-dev,unresolved,,handling,3,3,4ca5a202e5ff8ee1fcfc40fbe7a532d23b4ed5d9cc49b9d5a42fa5942cc0a8a8,ranking_miss,,,0,0,0,0,0,0
+FELIX-2338,felix-dev,unresolved,,boundary mutation config,57,19,53c077c4312a1f936264b4c1c9d2d06bb15f413bab8150b8faf9b2c646aecf45,retrieval_miss,,,0,0,0,0,0,0
+FELIX-2383,felix-dev,unresolved,,async boundary network,12,10,b6dbf7d8710331093516fcd75d74d1ae2efd90853634c38f47ca315edc52c0c8,ranking_miss,,,0,0,0,0,0,0
+FELIX-2403,felix-dev,same_file,,boundary handling mutation,4,0,8f1e997df85eedab7965ab505feca00ab63e04c24828434ecb233397b236ab48,ranking_miss,,,0,0,0,1,1,0
+FELIX-2492,felix-dev,unresolved,,boundary handling,18,6,35971d464145576acd833cbd256611ca0e768cfdd377975f9d9c1f1aa3515dc5,hit,,,1,0,0,1,1,1
+FELIX-2515,felix-dev,unresolved,,boundary,1,1,a9faeccb4f56ba220dc007e2b145773016fe70d3b317421cf6af0d019c15c3ba,hit,,,1,0,0,1,1,1
+FELIX-2596,felix-dev,unresolved,,boundary,3,0,3060d8e15bfa48b52e9d351344354d0a7bf4f62cac335613534414ba89fe3701,hit,,,1,0,0,1,1,1
+FELIX-2615,felix-dev,unresolved,,boundary,4,0,57fceae78528a92c64eab9f0aa952de50dc78bb599412dca482dde1d9d3e2b53,hit,,,0,0,0,1,1,1
+FELIX-2656,felix-dev,unmapped,,,0,0,ac0186c6bfe8077c68671b1265c38ec19dcc4251844ceab0d3fe602fb423fd64,unmapped,,,0,0,0,0,0,0
+FELIX-2722,felix-dev,same_file,,boundary mutation config,7,4,ed92ec31905e770479e8999b358e4cddab91b7049b055df288e5fd70e244a3dc,ranking_miss,,,1,0,0,1,1,0
+FELIX-2727,felix-dev,unresolved,,boundary handling,7,5,2a891efe1ddaffb0890513d61e4788d2a5955da5f5e71c4be375d0aa955a4356,ranking_miss,,,0,0,0,0,0,0
+FELIX-2881,felix-dev,remote,,async cleanup boundary mutation,28,10,61900407e585031006bf90fcdc16ebda0867cdbb5c6d6b0eb43b70a11686b5c7,hit,,,1,0,0,1,1,1
+FELIX-2980,felix-dev,unresolved,,boundary,4,3,de7e7b0c84f4ff2ac5f6964b6d33dc6314928eeea1416cbfd6abaeb239858e3e,hit,,,1,0,0,1,1,1
+FELIX-3031,felix-dev,logger,,boundary state mutation,8,1,880e9b9597e8af131d60dd07c60ca2eecef3735a0f24626ee2b57fbf81021280,ranking_miss,,,0,1,0,1,1,0
+FELIX-3070,felix-dev,unresolved,,boundary mutation,3,5,132b84e239947651a0982aa171368487e69148f0ed5a8e1bc973046e9ec7a583,hit,,,0,1,1,1,1,1
+FELIX-3117,felix-dev,unresolved,,boundary handling,8,7,6aaf75f3df263b21c1fc60f7eb6d0acaef5cf63a63403a10e01f590691630698,hit,,,1,0,0,1,1,1
+FELIX-3153,felix-dev,same_file,,boundary,6,0,fa315f8a889e0f0acaf72f2c3ecfee8b8915ee97f0cf51fa4914f4498f1c5ced,ranking_miss,,,1,1,0,1,1,0
+FELIX-3164,felix-dev,unresolved,,boundary handling config,5,3,3710235ab77ab92099fe0523307bcc3112a9e4528d74e038fb79296a666a9a9c,retrieval_miss,,,0,0,0,0,0,0
+FELIX-3172,felix-dev,unresolved,,boundary handling mutation config,55,15,c6fd5ebdcba17542c53f0af73acad45e17bc6406def25507e06b9e5d0b789183,ranking_miss,,,0,0,0,0,0,0
+FELIX-3173,felix-dev,remote,,,1,1,4e66ddaf9822517b453a8127bea75ac50f0ad4d0c741d659f9f33733877fe564,hit,,,1,0,0,1,1,1
+FELIX-3188,felix-dev,unresolved,,handling,4,4,9ca3176e2f0061d1d1b1385117d3c7b78ed6d405c0a99baa2c3f74ad52871c57,hit,,,0,1,1,1,1,1
+FELIX-3222,felix-dev,unresolved,,handling config,1,1,d9b41c0aa447395581fe277e38eb11ed98ebeca69fe0f333c4b86b9e0883bb55,hit,,,0,0,0,1,1,1
+FELIX-3273,felix-dev,remote,,async boundary mutation representation config,15,9,3a416a077a5c4d804e81d1ef91ea99b7ae6e87fa0f4599fb6127e22e484341be,hit,,,1,0,0,1,1,1
+FELIX-3391,felix-dev,remote,,,1,0,4da7c710dd5181d0ead1801d0490d5301fb4e548186d37b459d9a471007d337b,ranking_miss,,,0,0,0,0,0,0
+FELIX-3405,felix-dev,unresolved,,,1,1,15d5791f31dd184f61bd6bcae95d589e09a639c97b2fb3305060799167d96af1,hit,,,1,0,0,1,1,1
+FELIX-3414,felix-dev,unresolved,,async boundary handling mutation,31,7,3a9fbc50c8add09a1420fdf09682515ddc30429b12bba68785fc6c466b8d0969,ranking_miss,,,0,0,0,0,0,0
+FELIX-3427,felix-dev,unresolved,,boundary mutation network,5,1,d4a793c9b9753815e6d4a4538c9a8684b1727170e065380e84d28eb5ecfacbae,hit,,,1,0,0,1,1,1
+FELIX-352,felix-dev,remote,,boundary handling mutation,8,7,f0d10bc1b4ef4cd5f61ea2d76b11a9a63499b30c67ec9763d913ad9d1ddd3904,hit,,,1,1,1,1,1,1
+FELIX-3548,felix-dev,logger,,async boundary handling log mutation config,39,31,7f2c65005ed5bc4c98a34c7f09bdfe0e2dfd97bc32c67a498d82d2c01e61732a,ranking_miss,,,1,0,0,1,1,0
+FELIX-3567,felix-dev,unresolved,,boundary mutation config,8,1,bb60b12222ec8381160ff4a6eec54b47aa604b7a21f15acc94b4ec35c103c228,ranking_miss,,,0,0,0,0,0,0
+FELIX-3618,felix-dev,unresolved,,boundary handling,13,0,daac85e5a4fec0a2a3a12f81effa47622f878f105fec1a498afc8a8b886f1e6b,retrieval_miss,,,0,0,0,0,0,0
+FELIX-3619,felix-dev,logger,,async mutation representation,13,7,0b3e7f05b73ed4cd3f43efba9545146e031ddc2fe1ec759b96e53e972483ae1a,ranking_miss,,,1,1,1,1,1,0
+FELIX-3639,felix-dev,unresolved,,cleanup boundary handling mutation,19,24,63e6bb2bf6462d4c01f7ea9df10dfa251088d1843d93a6b83fc0c3d48a045641,hit,,,1,0,0,1,1,1
+FELIX-3672,felix-dev,unresolved,,async,12,4,c04b9c99d95caa4ac2b297affd5f03021fee18d0309ac2f224e2c3b46c5e3ae1,hit,,,1,0,0,1,1,1
+FELIX-3701,felix-dev,remote,,,5,1,870be84243682d574e9353dca4674285bd330a709527a3933cb17a34822a0943,retrieval_miss,,,0,0,0,0,0,0
+FELIX-3714,felix-dev,same_file,,boundary,2,1,c519e5a5e5ca0999c2c68a2cb795d1e879e4ba337e8b4b0819a1b5e5e2fab429,ranking_miss,,,1,0,0,1,1,0
+FELIX-3734,felix-dev,remote,,boundary representation,9,5,c6ee425a8999f189de16caaf6d2b9853dc1c98ec82a7cfbc78adc451070d5703,ranking_miss,,,0,0,0,0,0,0
+FELIX-3762,felix-dev,remote,,boundary mutation config,19,12,18dc7d2649481e5a3bc18a9973e025cc349a38419ab602924f1c4b45dac325b7,hit,,,1,0,0,1,1,1
+FELIX-3784,felix-dev,remote,,async boundary handling mutation representation config,14,185,86b887bad0e1b40fff1a72bbe4d8bc30d273d18ea3dac103d0e3f8747b83538a,hit,,,0,1,1,1,0,1
+FELIX-3827,felix-dev,adjacent,,boundary handling mutation config,74,3,44d57feed417f3feda41221bb1ab1d1cc3148899338d6dee9babdb4d984dbf7c,ranking_miss,,,0,0,0,0,0,0
+FELIX-3842,felix-dev,remote,,boundary,4,3,73484bf64c5a1559a43aaa048f1047d8a2c216bda1b5f253868f1fac264ae45a,hit,,,1,0,0,1,1,1
+FELIX-4063,felix-dev,unresolved,,mutation,11,9,a76a70b51095ff018c853a2afdfa5ec7670a74ced63ed9305ca3e307890576bc,hit,,,0,1,1,1,1,1
+FELIX-4069,felix-dev,remote,,async boundary mutation,32,14,97ff629d7dea4c92a0b0b5d7de76bc5dc3cd445d9c3dd1626ff2178c62b0b0f4,hit,,,1,0,0,1,1,1
+FELIX-4088,felix-dev,remote,,async cleanup boundary config,4,0,be1880ce9ee39c65d195dc61239f55b793227f722bb72b2613d4a37caa932609,retrieval_miss,,,0,0,0,0,0,0
+FELIX-4127,felix-dev,remote,,,1,0,d1d17b344f9286f9946ccf4c59ae3a71384145b6f684078680318ec80c5f1411,hit,,,1,0,0,1,0,1
+FELIX-4186,felix-dev,remote,,cleanup boundary,1,1,b7f4ad07c4caf0ec87203c80683975ede3af03577657a72f431932b5d99463e3,hit,,,1,0,0,1,1,1
+FELIX-4374,felix-dev,remote,,async cleanup boundary mutation config,58,36,aa7f1a83e6611c2111dc82967bc48b3c767b93adcf231a1c992501f4fc96d68a,hit,,,1,0,0,1,1,1
+FELIX-4488,felix-dev,same_file,,boundary log,7,2,a196e7ac141e534990cbefb72f67920781c69449d546986842f9c2a8e05e8523,ranking_miss,,,1,1,1,1,1,0
+FELIX-463,felix-dev,remote,,boundary handling,32,7,acaf96b9069fde565337311035c345f2aeafc2c4346ffedb52638b2dc7c434c5,ranking_miss,,,0,0,0,0,0,0
+FELIX-4642,felix-dev,unresolved,,boundary,1,1,9451bad4f4b2a73180b0099fd7d78e330067e0eea68e604ab3e37c8aeb5e427a,hit,,,1,0,0,1,1,1
+FELIX-4668,felix-dev,remote,,cleanup boundary handling mutation,29,2,06c106a68dbdf6c13eb422a4948814008a4fd775fbea3d3f4da9ee248f72e554,ranking_miss,,,0,0,0,0,0,0
+FELIX-4827,felix-dev,unresolved,,,1,1,3f5edbcd3b167f8d574c90952358b516805399929f419017c61cdf3647d66e41,hit,,,0,1,1,1,1,1
+FELIX-4952,felix-dev,unresolved,,,3,3,557130aeca5b73e9a5ef7d17f4098894347f4db590402efa2fc2335d0c19bdb2,hit,,,0,1,1,1,1,1
+FELIX-5041,felix-dev,unmapped,,,0,0,7fc32a2d27636761fb20a9218db3760117f745517d014587e19a457b200aa93e,unmapped,,,0,0,0,0,0,0
+FELIX-5249,felix-dev,remote,,boundary mutation,11,4,86678b4cc70f7f917ffdcf33e3a3a0a970dbf0c04803ad1e129a063a9bc8d494,hit,,,1,0,0,1,1,1
+FELIX-5273,felix-dev,logger,,representation,2,2,48da80af7c2d16a1cc4b1c5a05dc9fc48821e9aea7f49e055064beec3dcaf508,ranking_miss,,,0,1,1,1,1,0
+FELIX-5328,felix-dev,remote,,handling representation,6,2,f93b2225e25b2b490d869a775368707914e4940ac55e02850096cf0b7fd9aa6d,hit,,,1,0,0,1,1,1
+FELIX-5385,felix-dev,same_file,,handling representation config,35,12,02d99af1261e1584a390029c9f4da59fe5f72c091bdfc51ead816a1c3f6cc6dc,hit,,,1,0,0,1,1,1
+FELIX-5387,felix-dev,remote,,boundary,2,0,6a755c39ac2602c025b635dffac9428c6cc3b706395674d05a64c88464944b98,ranking_miss,,,0,0,0,0,0,0
+FELIX-5389,felix-dev,unresolved,,async boundary handling mutation,30,3,f5f62db59aed3f408fd51880f1f7088c0c0bf86cfdc5674786da18e653f5de19,hit,,,1,0,0,1,1,1
+FELIX-5416,felix-dev,logger,,async boundary handling state,40,6,766cb0d74bbab27d0c800b76a83535ee90389b921cf58b000e82b24aa2e0af9c,ranking_miss,,,1,1,1,1,1,0
+FELIX-5419,felix-dev,same_file,,log mutation,3,2,4021f161c8bdbca113962b9618ca8b8accd1b298088244de0ba7410a78a8a935,ranking_miss,,,0,0,0,0,0,0
+FELIX-5464,felix-dev,unresolved,,cleanup boundary,3,1,1ecad7e7b35df10f319cd59981e62bcf6f42474e07b4e87fe9ea09adf1e4783a,hit,,,1,0,0,1,1,1
+FELIX-5794,felix-dev,unresolved,,,1,1,3301324686681b2a973a338072654983f12d21810ae48cb9b61cd216e73ee12b,retrieval_miss,,,0,0,0,0,0,0
+FELIX-5858,felix-dev,unresolved,,async cleanup boundary,19,7,983930c6044c5f14d9f68cae1581f66cd7a97ea39431ec5c0defad6ff23064d5,hit,,,0,0,0,0,1,1
+FELIX-5886,felix-dev,logger,,,2,2,4766fa00398f5a4d80d95cecf130d9b672e08e36aae09d02111d906fea6a8eec,ranking_miss,,,0,1,1,1,1,0
+FELIX-5898,felix-dev,unmapped,,representation,2,1,0e2c4319093d11398a0889731eff113278bc0dea370090a1f420f5a0ae43502b,unmapped,,,0,0,0,0,0,0
+FELIX-6023,felix-dev,same_file,,,1,1,6b5de7b5e6cc0e1a144ad1b00f02ad4f0dad43764179a2b9c0ee7d92c5b82d01,ranking_miss,,,0,0,0,0,0,0
+FELIX-6030,felix-dev,unmapped,,,0,1,1427f6005a91bc0403c74b5277886cb28781e6296528942bc57d927a4bc0feaa,unmapped,,,0,0,0,0,0,0
+FELIX-606,felix-dev,logger,,,4,4,401a99f0956eea0cf2f721a3dbd3ca6e4864e4a6a975b9e48dfa8f71a4cd9a98,ranking_miss,,,1,0,1,1,1,0
+FELIX-6067,felix-dev,unresolved,,async boundary handling,17,6,11a154a3089b8ca6108ffb78f2895b5fb662fa0d823923f4d9a48eeeff3df2eb,hit,,,1,0,0,1,1,1
+FELIX-6072,felix-dev,remote,,boundary log mutation,5,3,90b33d6264798ccae5ef13e368d4d9e60916a312d1a01173f63a37bf710b38f5,hit,,,1,0,0,1,1,1
+FELIX-6106,felix-dev,same_file,,boundary mutation,4,2,88d0d3bf178e8aaa0a55d9610724e5bb36136c1b329078123966976c88adf136,ranking_miss,,,0,1,1,1,0,0
+FELIX-6160,felix-dev,adjacent,,async boundary representation,12,2,0336b40b8b784dd4859ea7b78005c1a090dde93256dd68407cdb457ddf832d27,ranking_miss,,,0,0,0,0,0,0
+FELIX-6180,felix-dev,remote,,async,2,1,aee5c3c0c0ba9c57142be40215e576c042cf1596cc9df6e17d4706c2440821c8,ranking_miss,,,0,0,0,0,0,0
+FELIX-6351,felix-dev,remote,,cleanup handling,7,1,08ca45ef281bf1c172994a4492a2460e06cfd835d7a8e547cd291f7b13edac4b,hit,,,1,0,0,1,1,1
+FELIX-6353,felix-dev,remote,,boundary handling config,5,1,16a805da34b4434f275190086abae83dfbcd15df5159e9eca493e3bcddb246e0,hit,,,1,0,0,1,1,1
+FELIX-6354,felix-dev,remote,,handling mutation,7,1,970af3a0fef5d83d076326a6864a36932b8f29c80fcaea444bc7018c393ae4a2,hit,,,1,0,0,1,1,1
+FELIX-6386,felix-dev,remote,,boundary mutation config,13,1,32867c402393ce8c79dfde8d7428fe0e534238f8d8b12c6a846deebcb3ad5262,ranking_miss,,,0,0,0,0,0,0
+FELIX-6388,felix-dev,remote,,async cleanup boundary handling mutation config,27,13,e52d65d4d62b074ec7706ab6e87686a3383e5a7fdaae906dd807538aeee2ce33,hit,,,1,0,0,1,1,1
+FELIX-6393,felix-dev,remote,,boundary,1,1,ab9c10745a28057060b8f52f344e67536a86c521aafc3667445233a87b913dfe,hit,,,1,0,0,1,1,1
+FELIX-6409,felix-dev,logger,,config,19,16,f5c2f4f283c1b8a240b3b1f60d42530d29c89c9fa44c7930a8a44f47a2a312b6,ranking_miss,,,0,1,1,1,1,0
+FELIX-6419,felix-dev,unresolved,,boundary mutation config,9,10,4a62ecdb54083f62c96c354a4bd9c06a498e58eaac880d6b63b20886af0caa40,hit,,,1,0,0,1,1,1
+FELIX-649,felix-dev,remote,,boundary,5,4,db7b5239f645991839244aae0527c7f4a5f75010506d736cb339578e99925598,ranking_miss,,,0,0,0,0,0,0
+FELIX-6514,felix-dev,remote,,boundary,2,1,312ddd98086fa7cbf6fdf8599a4e825c86fe962aec352f6a4caec3f29e67b551,hit,,,1,0,0,1,1,1
+FELIX-6548,felix-dev,unresolved,,boundary state,15,4,c5301994db419172b6a3c6aac1b43650f177e03e3466e5c84e313e41e7818b38,hit,,,1,1,1,1,1,1
+FELIX-6726,felix-dev,remote,,mutation,1,2,86ca68e7c7a3810408c5aa90c340553e215178197596b33f0628838ca741f136,hit,,,1,0,0,1,1,1
+FELIX-6727,felix-dev,remote,,mutation,1,0,77d228eed93ea71f2e338e579f6e6a7cb8155b8b318cf249bacd709b8bb914cc,hit,,,0,1,1,1,1,1
+FELIX-6747,felix-dev,unresolved,,,3,3,d7fafd16b09e64ad670efba970117eb361b0b0aabb7df1239bf5c33be41daad7,ranking_miss,,,0,0,0,0,0,0
+FELIX-676,felix-dev,unresolved,,boundary handling mutation representation config,85,76,da72c696a2aded2d63ed26ac332f951da4aa665f79e101087dda1f05f32aabf7,ranking_miss,,,0,0,0,0,0,0
+FELIX-6817,felix-dev,remote,,boundary,4,0,e3a146f83b0fe7afc7262e6b33f38f2623dafe70e8e3c23fa0ee6b2dd6b099a6,ranking_miss,,,0,0,0,0,0,0
+FELIX-696,felix-dev,logger,,boundary handling log mutation representation config,48,35,a384110b9fa9348c392cfcb7adeb6c063592c45ebece9e2d1aa912cfecb89cde,ranking_miss,,,1,1,1,1,1,0
+FELIX-730,felix-dev,unresolved,,async boundary mutation config,101,114,ab3b744a9ce9145fdf4df04d95731a1394fbf2f4b6edd03e29ebfc65ab9a2cbd,hit,,,0,1,1,1,1,1
+FELIX-819,felix-dev,remote,,cleanup handling mutation,20,20,8cc718d489eb125e09c8e27d50792df13aad5163f3eec64aa9394b7085171bfa,ranking_miss,,,0,0,0,0,0,0
+FELIX-861,felix-dev,remote,,boundary config,6,2,8fd19e4a6f4768b58e6e9d9d4a05b69f6bba388c1d7ecf97af748e0024c99c7e,hit,,,1,0,0,1,1,1
+FELIX-971,felix-dev,remote,,mutation,4,4,f36beca25fa748dd0802b4db14d94c311dffd5baeae3fb40ac1fb810147c7488,hit,,,0,1,1,1,1,1
+FELIX-973,felix-dev,remote,,async handling,2,2,12009500d93171816a2fe490db3bd24df8ce20d4276786a3fff72b32636a7249,hit,,,1,0,0,1,1,1
+FELIX-999,felix-dev,logger,,boundary mutation,13,2,da1e6aeb401ff17e915080568168b1944849925c12e0bfbc0757429150f46d84,ranking_miss,,,1,0,1,1,1,0
+SYNCOPE-103,syncope,unresolved,,log mutation network,9,2,67fbc90613e7c96bfee80080a32a925ec50cfe0db2111a2ab20918d15d473c65,ranking_miss,,,0,0,0,0,0,0
+SYNCOPE-11,syncope,logger,,log representation,2,2,814fc86716037bf6c487294f0cfb5d2e943d37b9b09558c0e48c02e14f1d3137,ranking_miss,,,1,1,1,1,1,0
+SYNCOPE-1205,syncope,unresolved,,network,1,7,27c266a570937dc648b213058f37c0a5c0517816f4e0a7066bec2ce940088623,ranking_miss,,,0,0,0,0,0,0
+SYNCOPE-1304,syncope,remote,,boundary mutation,19,16,7fd8d9dd5098188b27a3fd0f965437f7af79b6bd2632f652f717d20ed61c8862,retrieval_miss,,,0,0,0,0,0,0
+SYNCOPE-1387,syncope,logger,,boundary handling mutation representation,14,13,70116c9f38ad50803334280a02b2921efdf034937967bdf1f72d3c3e6f3b9e53,ranking_miss,,,1,0,0,1,1,0
+SYNCOPE-1485,syncope,adjacent,,boundary mutation representation config,33,9,b015123b6d71a7171cdfb1ee0dbcc2b9506f86afd5fb3a6a206614fbc8e8fb72,ranking_miss,,,1,0,0,1,1,0
+SYNCOPE-1849,syncope,remote,,state,3,1,8718eb1d0355c469404f5ec63e95196fde6d3741e3166905ad33d733c5e1594a,hit,,,1,0,0,1,1,1
+SYNCOPE-187,syncope,unresolved,,mutation,5,4,6058a49810d3c869fa2467592cf4d8bf62b8ebba6d056c27d4acb1ad3fc60f3b,ranking_miss,,,0,0,0,0,0,0
+SYNCOPE-1896,syncope,adjacent,,,2,2,a666c2a80148c011c3800540e50d1e896af39d21c59596ed55045619f7dea661,ranking_miss,,,1,1,1,1,1,0
+SYNCOPE-1963,syncope,remote,,boundary representation config,13,13,99586e5358cfc0366a6c6cf8552a45d8fb5a91f20ab1e9a0f474b2efd73de1da,hit,,,1,0,0,1,1,1
+SYNCOPE-321,syncope,unresolved,,cleanup representation network,11,11,52ee3d6fe4e3b7462455e4eaccf7dbc12f9652f5925b92b25438502a95fdb6d3,hit,,,0,1,1,1,1,1
+SYNCOPE-334,syncope,unresolved,,mutation,2,2,a37906c30cf24b341d2f9d49c0993ed991a1a15c930a608a5ce8d2469b7c2393,ranking_miss,,,0,0,0,0,0,0
+SYNCOPE-37,syncope,remote,,,1,1,124d707fe99f10292dd0dd79debbbf300a1a203d5f0ccb1f683890921ff49738,ranking_miss,,,0,0,0,0,1,0
+SYNCOPE-373,syncope,remote,,boundary mutation,19,27,b8d2784d78f343cd952a22d9786ecfb071bf65f58b3893ac374eb0bf7d73ca5b,hit,,,1,0,0,1,1,1
+SYNCOPE-574,syncope,remote,,representation,1,1,938ab8de7b24e4a9ae556d478ddff65aa919bbb63318fbe8221b09d2407e7e3e,hit,,,1,0,0,1,1,1
+SYNCOPE-598,syncope,logger,,boundary handling log mutation,33,33,d9cd69b347266dbab62bc68c31de5eb6e926442fa9fc1a417318cca40942f3f0,hit,,,1,1,1,1,1,1
+SYNCOPE-614,syncope,unresolved,,config,6,4,f737a6cb012f67b5d1418ac23b590a706e12e039d7aeebb061a6561a12eaad63,hit,,,1,0,0,1,1,1
+SYNCOPE-625,syncope,unresolved,,config,1,5,0ceb0625456ac9546521ab45520a29b544350f0c2427511df5dee1e6bb44e90e,ranking_miss,,,0,0,0,0,0,0
+SYNCOPE-875,syncope,unresolved,,mutation representation,9,4,79066a2c0e4587819f6e8dd867cc93290c0e43e0f0a44d7b948dc506ab3216e0,ranking_miss,,,0,0,0,0,0,0
+SYNCOPE-883,syncope,unresolved,,network,2,2,d9828285b32f5521536f7133ad7a65a283d7388137aa73a385e2922b6b81084b,ranking_miss,,,0,0,0,0,0,0
+QPIDJMS-243,qpid-jms,remote,,boundary network,3,1,395c76e5470ea170a2357913d813a71be1a098637c52b666bb2ecb4509af7517,hit,,,1,0,0,1,1,1
+QPIDJMS-49,qpid-jms,remote,,boundary,4,0,c69725115b98d0f5339e8e1db03e2a452aacce0c18fc898c151d5243d8636bd1,ranking_miss,,,0,0,0,0,0,0
+QPIDJMS-549,qpid-jms,same_file,,async boundary network,18,7,21363e50bfcf4ef39cdc4a83c49db2020025ae7a6845e90e824568702285427b,ranking_miss,,,0,0,1,1,1,0
+QPIDJMS-588,qpid-jms,remote,,boundary handling mutation representation,19,9,f31b607ee93da3621291b58b72f67cf099be2154e9bf0df1af98a5119de6b2c5,hit,,,1,0,0,1,1,1

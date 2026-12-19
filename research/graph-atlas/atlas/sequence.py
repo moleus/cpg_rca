@@ -3,13 +3,17 @@ from collections import Counter
 from .report import by_key, read, save
 
 
-def audit():
+def audit(fifth=False):
     history = []
     cohorts = [
         ("reserve", ["systems", "storage"], "producers"),
         ("next", ["batch", "services"], "mixed"),
         ("fourth", ["dataapps", "frameworks"], "state"),
     ]
+    title = "sequence"
+    if fifth:
+        cohorts.append(("fifth", ["content", "infra", "related"], "selective"))
+        title = "through-five"
     owners = {}
     for dataset, waves, primary in cohorts:
         with open(dataset + "-reviews.csv") as f:
@@ -24,11 +28,19 @@ def audit():
         audit = (
             stage
             if dataset == "reserve"
-            else by_key("handoff-audit" if dataset == "next" else "gaps-audit")
+            else by_key(
+                {
+                    "next": "handoff-audit",
+                    "fourth": "gaps-audit",
+                    "fifth": "values-audit",
+                }[dataset]
+            )
         )
         assert stage.keys() == labels.keys() == audit.keys()
         for k, r in stage.items():
             a = audit[k]
+            if dataset == "fifth" and not int(a["clean"]):
+                continue
             assert owners.setdefault(r["repo"], dataset) == dataset
             assert not any(overlap[k][x] for x in ["raw", "source", "words"])
             history.append(
@@ -51,7 +63,7 @@ def audit():
         and r["complete"] <= r["retrieved"]
         for r in history
     )
-    save("sequence", history)
+    save(title, history)
     out = []
 
     def group(level, name, rows):
@@ -75,8 +87,10 @@ def audit():
     for field in ("dataset", "hypothesis", "repo"):
         for name in sorted({r[field] for r in history}):
             group(field, name, [r for r in history if r[field] == name])
-    save("sequence-summary", out)
+    save(title + "-summary", out)
 
 
 if __name__ == "__main__":
-    audit()
+    import sys
+
+    audit("fifth" in sys.argv)

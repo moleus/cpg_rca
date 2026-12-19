@@ -1,0 +1,34 @@
+{
+  "UIMA": [
+    "uima-uimaj",
+    "7fc4344e073da36302cd6970634f90fd36d90caa"
+  ],
+  "AVRO": [
+    "avro",
+    "c5724efd903f9b2a30bb5236f5353f942d7ac1f2"
+  ],
+  "MYFACES": [
+    "myfaces",
+    "0c9080aa67b40168f355ee71e8b93172c03e74ea"
+  ],
+  "AXIS2": [
+    "axis-axis2-java-core",
+    "28bd7a3caece0faff5313fda79f18bb38fcc4839"
+  ],
+  "JENA": [
+    "jena",
+    "2c74486de5b7e82652d8a2ed6f2fce9ef188e30b"
+  ],
+  "LOG4J2": [
+    "logging-log4j2",
+    "3f259a78c54e222fb9ef063ba8e2edc5cbf17c06"
+  ],
+  "OFBIZ": [
+    "ofbiz-framework",
+    "7e99f12a67dc4a8690c86598b2df29e38f800673"
+  ],
+  "SLING": [
+    "sling-org-apache-sling-engine",
+    "b7f9533a68dfc0d46e1c61855b4a86c618c22fd3"
+  ]
+}

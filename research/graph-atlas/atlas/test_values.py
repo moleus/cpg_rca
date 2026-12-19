@@ -71,3 +71,42 @@ class Values(unittest.TestCase):
             self.assertLessEqual(int(r["previous"]), int(r["retrieved"]))
             self.assertLessEqual(int(r["retrieved"]), int(r["gold"]))
             self.assertLessEqual(hit(r, "selective"), int(r["retrieved"]) > 0)
+
+    def test_persistence(self):
+        rows = read("persist")
+        self.assertEqual(len(rows), 48)
+        fingerprints = {}
+        for r in rows:
+            key = tuple(r[k] for k in ("revision", "rep", "input", "mode"))
+            self.assertEqual(fingerprints.setdefault(key, r["sha256"]), r["sha256"])
+            old = r["revision"] == "parent"
+            special = r["input"].endswith(".OrderedDictionary")
+            self.assertEqual(r["alias"], "true" if old else "false")
+            self.assertEqual(r["stored"], r["input"] if old else "java.util.Hashtable")
+            if old and special and not int(r["visible"]):
+                self.assertEqual(
+                    (r["observed"], r["value"]),
+                    ("java.io.StreamCorruptedException", "unexpected_block_data"),
+                )
+            else:
+                self.assertEqual(r["observed"], r["stored"])
+                self.assertEqual(
+                    r["value"],
+                    "changed" if old and r["mode"] == "mutate" else "original",
+                )
+        self.assertEqual(len(fingerprints), 24)
+
+    def test_selection(self):
+        rows = by_key("values-audit")
+        self.assertEqual(len(rows), 36)
+        outcomes = by_key("values-test")
+        for key, r in rows.items():
+            self.assertEqual(
+                int(r["missing"]) + int(r["rank_miss"]) + int(r["selective"]), 1
+            )
+            self.assertEqual(int(r["retrieved"]), int(outcomes[key]["retrieved"]) > 0)
+            self.assertEqual(hit(outcomes[key], "selective"), int(r["selective"]))
+            self.assertLessEqual(int(r["complete"]), int(r["retrieved"]))
+        self.assertEqual(sum(int(r["clean"]) for r in rows.values()), 29)
+        self.assertEqual(set(by_key("factory-coverage-evaluation")), set(outcomes))
+        self.assertEqual(len(by_key("through-five")), 237)

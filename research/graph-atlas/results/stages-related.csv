@@ -1,0 +1,46 @@
+issue,repo,scope,hypothesis,delta_tags,strict,outside,substantive_display,stage,gold,changed,prior,retrieved,complete_pool,sliced,via,logs,logpaths,frames,distant,decoded,priority,history,routes,producers,paired,hidden,split
+JCR-1013,jackrabbit,same_file,,boundary state mutation network,0,0,0,rank,5,5,1,1,1,1,catch field,0,1,1,0,0,1,0,0,0,0,0,0
+JCR-1109,jackrabbit,unresolved,,boundary handling log mutation,0,0,1,hit,2,2,1,1,1,0,,1,1,1,1,1,1,1,1,1,1,1,1
+JCR-1345,jackrabbit,unresolved,,handling,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JCR-1449,jackrabbit,adjacent,,boundary mutation,0,0,0,rank,4,4,1,1,0,1,catch,0,0,1,0,0,1,0,0,0,0,0,0
+JCR-1499,jackrabbit,remote,,cleanup,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JCR-1518,jackrabbit,remote,,representation,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JCR-1532,jackrabbit,unresolved,,cleanup boundary,0,0,1,hit,1,1,1,1,1,1,argument,0,0,1,0,1,1,1,1,1,1,0,1
+JCR-1553,jackrabbit,same_file,,async cleanup boundary handling log config,0,0,0,rank,3,3,1,1,1,0,,1,0,1,0,0,1,0,0,0,0,0,0
+JCR-1573,jackrabbit,unresolved,,,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JCR-1646,jackrabbit,remote,,,1,1,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+JCR-1902,jackrabbit,logger,,boundary mutation,0,0,0,rank,1,1,1,1,1,1,expression,1,1,1,0,0,1,0,0,0,0,0,0
+JCR-1949,jackrabbit,remote,,boundary handling mutation,0,0,1,hit,5,5,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,1,1
+JCR-2009,jackrabbit,remote,,boundary mutation representation network,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,0
+JCR-2014,jackrabbit,logger,,cleanup boundary log,0,0,0,rank,5,5,1,1,1,1,argument field,1,1,0,0,0,0,0,0,0,0,0,0
+JCR-2015,jackrabbit,same_file,,boundary,0,0,0,rank,3,3,1,1,1,1,catch,1,0,1,0,0,1,0,0,0,0,0,0
+JCR-2129,jackrabbit,adjacent,,async cleanup boundary handling mutation,0,0,0,rank,6,6,1,1,0,1,argument,0,0,0,0,0,0,0,0,0,0,0,0
+JCR-221,jackrabbit,unresolved,,boundary mutation,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JCR-2325,jackrabbit,unresolved,,boundary,0,0,1,hit,1,1,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,0,1
+JCR-2576,jackrabbit,remote,,boundary handling log mutation representation,0,0,1,hit,13,8,1,1,0,0,,0,0,1,1,1,1,1,1,1,1,1,1
+JCR-2589,jackrabbit,unresolved,,,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+JCR-27,jackrabbit,remote,,boundary,0,0,1,hit,2,1,1,1,1,1,argument expression,1,1,1,1,1,1,1,1,1,1,0,1
+JCR-2787,jackrabbit,unmapped,,async cleanup,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JCR-2813,jackrabbit,adjacent,,async boundary handling mutation,0,0,0,rank,1,1,1,1,1,1,argument,0,1,0,0,0,0,0,0,0,0,0,0
+JCR-2870,jackrabbit,remote,,handling representation config network,0,0,1,hit,2,2,1,1,1,1,argument,0,0,1,0,1,1,1,1,1,1,0,0
+JCR-3236,jackrabbit,logger,,boundary handling log mutation config,0,0,0,rank,3,3,1,1,1,0,,1,1,1,0,0,1,0,0,0,0,1,1
+JCR-3262,jackrabbit,same_file,,network,0,0,0,rank,1,1,1,1,1,1,catch,0,0,1,0,0,1,0,0,0,0,0,0
+JCR-336,jackrabbit,adjacent,,async boundary handling mutation representation,0,0,1,hit,2,2,1,1,1,1,catch,1,1,1,1,1,1,1,1,1,1,0,1
+JCR-3570,jackrabbit,unresolved,,async boundary handling,0,0,0,rank,2,2,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JCR-3674,jackrabbit,remote,,boundary,1,1,0,rank,4,4,1,1,1,0,,0,1,0,1,1,0,0,0,0,1,1,1
+JCR-3726,jackrabbit,unresolved,,cleanup boundary mutation representation config network,0,0,0,retrieval,2,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JCR-3805,jackrabbit,unresolved,,async handling log mutation,0,0,1,hit,3,2,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+JCR-3873,jackrabbit,unresolved,,async cleanup boundary handling log mutation,0,0,1,hit,14,14,1,1,1,1,argument expression field,0,0,1,1,1,1,1,1,1,1,1,1
+JCR-3929,jackrabbit,remote,,boundary log,0,0,1,hit,1,1,1,1,1,1,argument expression,0,0,0,1,1,1,1,1,1,1,0,0
+JCR-4047,jackrabbit,unmapped,,async,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JCR-4149,jackrabbit,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JCR-4179,jackrabbit,unresolved,,,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JCR-4537,jackrabbit,unresolved,,mutation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,1,0,0,0,1,0,1,1,1
+JCR-4940,jackrabbit,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JCR-4957,jackrabbit,unresolved,,boundary handling mutation representation config network,0,0,1,hit,3,3,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+JCR-574,jackrabbit,remote,,handling log,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+JCR-648,jackrabbit,unresolved,,,0,0,0,rank,1,1,1,1,1,1,field,0,0,0,0,0,0,0,0,0,0,0,0
+JCR-773,jackrabbit,remote,,cleanup boundary handling log mutation config,1,1,0,rank,16,16,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JCR-778,jackrabbit,remote,,async cleanup boundary handling log,1,1,0,rank,6,6,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+JCR-888,jackrabbit,remote,,boundary mutation representation,1,0,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,1,1
+JCR-915,jackrabbit,same_file,,mutation,0,0,0,rank,1,1,1,1,1,0,,1,0,0,0,0,0,0,0,0,0,0,0

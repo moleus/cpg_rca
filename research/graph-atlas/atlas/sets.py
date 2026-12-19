@@ -17,7 +17,13 @@ fifth = json.loads(Path("fifth.json").read_text())
 fifth_projects = [p for p, sha in fifth.values()]
 
 
+sixth = json.loads(Path("sixth.json").read_text())
+sixth_projects = [p for p, sha in sixth.values()]
+
+
 def collection(name):
+    if name in sixth_projects or name in ("sixth", "libraries", "containers"):
+        return "sixth"
     if name in fifth_projects or name in ("fifth", "content", "infra", "related"):
         return "fifth"
     if name in fourth_projects or name in ("fourth", "dataapps", "frameworks"):

@@ -1,0 +1,46 @@
+issue,repo,scope,hypothesis,delta_tags,added,removed,patch_sha256,stage,call_reached,union_reached,frames,logs,logpaths,incident,complete,distant
+JCR-1013,jackrabbit,same_file,,boundary state mutation network,13,5,65457deb3845bf1f67b84be102b106c397d5885e92814eb662c433de82d48959,ranking_miss,,,1,0,1,1,1,0
+JCR-1109,jackrabbit,unresolved,,boundary handling log mutation,29,9,58cbc4f3742cc25394f3984fdb3d44bba7b993facebdc2e808a3a81be5c83026,hit,,,1,1,1,1,1,1
+JCR-1345,jackrabbit,unresolved,,handling,1,1,cd0f1e5ebcd668d4cea944d4d24da4c4a545f497eef5136e63cf1408797ef057,ranking_miss,,,0,0,0,0,0,0
+JCR-1449,jackrabbit,adjacent,,boundary mutation,19,18,00c30b67dcdceddd1c0603db424208ff03a24d17c1d43d3eae556efba99ad3a5,ranking_miss,,,1,0,0,1,1,0
+JCR-1499,jackrabbit,remote,,cleanup,1,1,4967e26578a97935bd96294b7cbafbb4bf04ec9a13506284935ea889993723db,ranking_miss,,,0,0,0,0,0,0
+JCR-1518,jackrabbit,remote,,representation,2,2,f6d778b9d541b363e46d1ec2796e25bdab823b9f55bf37bc857fd7bfd4b1b212,ranking_miss,,,0,0,0,0,0,0
+JCR-1532,jackrabbit,unresolved,,cleanup boundary,6,0,d95305aa29ffaf2a3355f22f9da90231ca5ba1a235a71bdb3c065dfa5ad807ff,ranking_miss,,,1,0,0,0,0,0
+JCR-1553,jackrabbit,same_file,,async cleanup boundary handling log config,26,7,b6c8a0cda9ae41ebc88510ecab30ff99fba5b61f694993e70158a904e89072d3,ranking_miss,,,1,1,0,1,1,0
+JCR-1573,jackrabbit,unresolved,,,1,1,a2e378da1d40e14b78dd3fe192c2341a0f4abe67a6869ca92bfd7a6abccbe325,ranking_miss,,,0,0,0,0,0,0
+JCR-1646,jackrabbit,remote,,,1,1,c99ee8fbc7b7990838d75079643a7203c41fc53cb405aa9bb9e8775994d7c2b1,ranking_miss,,,0,1,1,0,0,0
+JCR-1902,jackrabbit,logger,,boundary mutation,16,14,27fbcbf6805ef493ec9328cf8e4d049cab27075bcd352c5153b7955c3d5dc11b,ranking_miss,,,1,1,1,1,1,0
+JCR-1949,jackrabbit,remote,,boundary handling mutation,22,15,6013b91984fcbf8e3ef54644271b8ded4c5d9a52804fd4328acd31cd1ed58fc8,hit,,,1,0,0,1,1,1
+JCR-2009,jackrabbit,remote,,boundary mutation representation network,7,4,fe409beb25552e7c0fd01542896788ba9049c87aee46411e8e73506d6ad766e8,hit,,,1,0,0,1,1,1
+JCR-2014,jackrabbit,logger,,cleanup boundary log,19,10,5d38053efc5aded2e37e49b23b70f4df12ca4fb6443d6ef8653edaaadd5f92ed,ranking_miss,,,0,1,1,1,1,0
+JCR-2015,jackrabbit,same_file,,boundary,2,2,a07cdcab57be8eaf973797a99782bd7f0e6238599fc135fa1fab7b7f07786d32,ranking_miss,,,1,1,0,1,1,0
+JCR-2129,jackrabbit,adjacent,,async cleanup boundary handling mutation,36,11,381d1d33be7401d2b5829e05bd5124f67d73b7102d72a583be901d3d72b0e4c5,ranking_miss,,,0,0,0,0,0,0
+JCR-221,jackrabbit,unresolved,,boundary mutation,18,6,edf7fc24138388e163448b90607661e607692b59bb59bdbada12aa11f3b07386,retrieval_miss,,,0,0,0,0,0,0
+JCR-2325,jackrabbit,unresolved,,boundary,6,4,6c24aaf2add7ce326d544fa7b7c782985ce62a85a864535ee4fd6e1aed05db57,hit,,,1,0,0,1,1,1
+JCR-2576,jackrabbit,remote,,boundary handling log mutation representation,12,37,c1bfd7d70962f7be9d099440ee9ca4d6978690d5fc4fd9a21895ebda5028e423,hit,,,1,0,0,1,1,1
+JCR-2589,jackrabbit,unresolved,,,1,0,bda005ded5c4e2c973b33da51e8749f3048e85c154d70525c004b4e9299ae355,hit,,,1,0,0,1,1,1
+JCR-27,jackrabbit,remote,,boundary,2,1,394fb2b7cf88cc8bdb26ac4db1bd16041bf7a274ce498bee9fc24c8852454118,hit,,,1,1,1,1,1,1
+JCR-2787,jackrabbit,unmapped,,async cleanup,1,1,926c7fb622b2913f4d0fba8b8c2ce8eba5bc634c280a2960ba089d6f4ce3fc2c,unmapped,,,0,0,0,0,0,0
+JCR-2813,jackrabbit,adjacent,,async boundary handling mutation,26,9,e81073df2f2fb77ea5bd653dc60503e88200ed9014ac24439067318d2981327d,ranking_miss,,,0,0,1,0,0,0
+JCR-2870,jackrabbit,remote,,handling representation config network,10,1,df25e8e2798145477e7e2f2f63dc16dc4c3ecc2cf40542e5639da3c842d16b83,ranking_miss,,,1,0,0,0,0,0
+JCR-3236,jackrabbit,logger,,boundary handling log mutation config,69,40,0a3d079e8e4f00bf34778964b53ef0c7c6ab4601ff99f259601db158a2a8e36c,ranking_miss,,,1,1,1,1,1,0
+JCR-3262,jackrabbit,same_file,,network,3,2,3984c7d89f2e76fa982e3a30b7c8551bc7398497ef4d7d3bc760da9617a34b93,ranking_miss,,,1,0,0,1,1,0
+JCR-336,jackrabbit,adjacent,,async boundary handling mutation representation,23,12,26ea287cad77db9979f309606d5c621faadd31ab16a651e33530de9846b9c3b6,hit,,,1,1,1,1,1,1
+JCR-3570,jackrabbit,unresolved,,async boundary handling,21,2,7e4b581b47cef754f4e5ecdf3aa7014552c20ade168137c84b7004a884d9622d,ranking_miss,,,0,0,0,0,0,0
+JCR-3674,jackrabbit,remote,,boundary,8,11,ac6b616fa245c6fafd2cd942c3756bfd3a886b573b9aca50fd96eba1d152396a,hit,,,0,0,1,0,0,1
+JCR-3726,jackrabbit,unresolved,,cleanup boundary mutation representation config network,7,13,c33b5bd20e1864904b9cbba46536acac90db017cef1e86879c9b16fcc798e341,retrieval_miss,,,0,0,0,0,0,0
+JCR-3805,jackrabbit,unresolved,,async handling log mutation,31,23,e36fac1155b0cd83e3363e612b11fae8c8d1cf4cf2fe2e182bbb6fe4e65bc0e3,hit,,,1,0,0,1,1,1
+JCR-3873,jackrabbit,unresolved,,async cleanup boundary handling log mutation,48,29,76df04c00e04b6570e46bb32e430f0feffe9ad6f082eb5360fd1d4fe2f621829,hit,,,1,0,0,1,1,1
+JCR-3929,jackrabbit,remote,,boundary log,3,1,616326545e957d25dca7dfdec0bc6557595e18e8608e508287440b56e051f0bd,hit,,,0,0,0,0,0,1
+JCR-4047,jackrabbit,unmapped,,async,2,2,8ae8e338fc59df407f28da3aa6d574e828e9901e5915e0212da8f4efa00f8130,unmapped,,,0,0,0,0,0,0
+JCR-4149,jackrabbit,unmapped,,,1,0,e4d3c270046341befc62bde7a38a200f521536151f262236612474b1f1293d0a,unmapped,,,0,0,0,0,0,0
+JCR-4179,jackrabbit,unresolved,,,5,5,2a046bdd89730139df93e08c85ad2aa858a90dc19adc8c01408659abcf2f5fb1,ranking_miss,,,0,0,0,0,0,0
+JCR-4537,jackrabbit,unresolved,,mutation,1,1,483c4639065d74e420033fd88cbce070c963a062ff6d789c476714147265b6a3,hit,,,0,0,0,0,1,1
+JCR-4940,jackrabbit,unmapped,,,1,1,0d61052cb28991c71c1637632dc72a2a9a6e3c7aa819461ca025d79c34cf06b5,unmapped,,,0,0,0,0,0,0
+JCR-4957,jackrabbit,unresolved,,boundary handling mutation representation config network,81,64,e5c80afd89556a629d2a3bd23c00d5a270309489860bd59091cb34d127cd6818,hit,,,0,1,1,1,1,1
+JCR-574,jackrabbit,remote,,handling log,3,3,f984982c4f80bd5eee9c7adcb5ecbdc770b703c8091e3013d963a4d873030737,hit,,,1,0,0,1,1,1
+JCR-648,jackrabbit,unresolved,,,2,2,a52ef4be6d32cf7e5905250e59236ecba171319dfc4442f50e47a3230c13c154,ranking_miss,,,0,0,0,0,0,0
+JCR-773,jackrabbit,remote,,cleanup boundary handling log mutation config,86,49,69ff04320bbe6f6de7d55571ed21c0af09ea64c6bfa9a3f24610f49873385878,ranking_miss,,,0,0,0,0,0,0
+JCR-778,jackrabbit,remote,,async cleanup boundary handling log,40,1,aadc0196aa5b4c4e78c18b3af23d9335b5da58dce1a66760964f070af48e9c63,ranking_miss,,,0,0,0,0,0,0
+JCR-888,jackrabbit,remote,,boundary mutation representation,23,5,7e1922ab9ac8b5abf0267e4801e79c0d07da0c5925dd94decdc26cc23117c6b2,ranking_miss,,,0,0,0,0,0,0
+JCR-915,jackrabbit,same_file,,mutation,1,0,c4fbd18758df2ad03c3d129529352cc51077da89124b82bc69ed4882e914a862,ranking_miss,,,0,1,0,0,0,0

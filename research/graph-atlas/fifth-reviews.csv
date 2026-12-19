@@ -1,0 +1,37 @@
+issue,hypothesis,patch_observation
+JAMES-3026,lifecycle,The reported heap exhaustion has no allocation site in its log. JPA operations switch to a shared safe-close path
+JAMES-3922,validation_config,Property construction and the builder restrict null property values reaching persistence
+TIKA-3589,validation_config,The command line translator updates the logging configuration key and consumes a translated option
+TIKA-4475,failure_handling,A failed external process may leave no identifier for the cleanup step to release
+TIKA-4739,conversion_schema,The converter normalizes exclusion keys used to rewrite the configuration
+FELIX-1033,build_dependency,Archive opening inside a privileged action switches to the framework jar implementation
+FELIX-1382,validation_config,FileInstall must exclude the system location before selecting an artifact for removal
+FELIX-1390,build_dependency,The builder resolves a classpath entry against its own workspace project before conversion
+FELIX-1433,conversion_schema,The bundle version is parsed via parseVersion to handle whitespace in a property
+FELIX-1715,conversion_schema,The update path needs the transformed artifact URL to avoid treating the XML source as an archive
+FELIX-1847,build_dependency,A descriptor already in the service component header must not be appended again
+FELIX-1938,validation_config,Subscriber metadata must check the missing data key before using the configured data type
+FELIX-2067,coordination,A package and bundle of the same name can overwrite one another in a shared requirements map
+FELIX-3391,build_dependency,The plugin disables the extra annotation processing pass before assembling metadata
+FELIX-3701,coordination,The revision gets its fragments from its wiring to build the content path
+FELIX-3784,build_dependency,Console configuration support is separated from an optional metatype interface
+FELIX-4088,concurrency,Concurrent bundle shutdown can remove the bundle context before configuration deletion finishes
+FELIX-463,build_dependency,Parent lookup can return no resources and must allow local resolution under wildcard delegation
+FELIX-4668,build_dependency,Annotation inspection needs the supplied class loader to see types in another bundle
+FELIX-5387,validation_config,The console locale needs a fallback when no locale is available
+FELIX-6180,observability,The executor was built with an isolated logger before the component received its real logger
+FELIX-6386,checkpoint_state,The constructor retains a caller dictionary which later passes through custom serialization. The repair copies it into owned storage
+FELIX-649,conversion_schema,Generated accessor calls go straight to the downstream bytecode visitor instead of reentering the adapter
+FELIX-6727,coordination,The install handler must signal a completed response to prevent another rendering pass
+FELIX-6817,concurrency,A resource lookup can reach a closed revision with no content. The repair avoids caching the empty path across reopen
+FELIX-819,lifecycle,Framework shutdown changes the ordering of dispatch termination and bundle resource cleanup
+SYNCOPE-1304,conversion_schema,The search builder needs special ordering logic for owner and realm relationships
+SYNCOPE-37,validation_config,The console sorts reports by an unavailable property and switches to the identifier
+QPIDJMS-49,conversion_schema,An unannotated message with an unrecognized content type needs a fallback selected by body kind
+JCR-1499,lifecycle,The persistent manager changes shutdown ordering around the superclass close
+JCR-1518,conversion_schema,The property accessor exposes the configured size as text for bean property discovery
+JCR-1646,validation_config,The document reader must handle the end of the archive before inspecting a missing entry
+JCR-3674,coordination,Cluster-originated registrations carry an external flag through node type registration
+JCR-773,checkpoint_state,Journal append switches from passing a file to a stream with explicit length after reports of empty records
+JCR-778,concurrency,The index merger adds synchronization around startup and work while initialization can perform undo
+JCR-888,conversion_schema,An empty namespace URI needs reversible escaping for storage as a property key
