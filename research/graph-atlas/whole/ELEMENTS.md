@@ -48,3 +48,9 @@ ATLAS_INTAKE=tenth python3 -Bm atlas.element_paths "$W"
 ATLAS_INTAKE=ninth python3 -Bm atlas.element_paths "$W"
 (cd whole && python3 -B history_check.py --ninth)
 ```
+
+## Ninth element experiment
+
+[Graph identities](results/ninth/elements/build.csv) · [Ranks](results/ninth/elements/ranks.csv) · [Distances](results/ninth/elements/distances.tsv.gz) · [Links](results/ninth/elements/links.tsv.gz)
+
+On the 32 primary reports the unrestricted receiver search reaches a labeled method in 18. Virtual dispatch raises that number to 25. Elements and construction order add no further report. Every arm scores 12/32 in the first ten. The independent [historical replay](PAST-RANKING.md) also checks the literal-package issue separately.
