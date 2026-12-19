@@ -200,7 +200,7 @@ def run():
         configure()
         q = dict(build.reports(cache))
         refs = [r for r in read(collection(repo) + "-pairs") if r["repo"] == repo]
-    if collection(repo) not in ("fifth", "sixth", "seventh", "eighth"):
+    if collection(repo) not in ("fifth", "sixth", "seventh", "eighth", "ninth"):
         keep = {
             r["issue"]
             for w in [

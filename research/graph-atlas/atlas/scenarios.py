@@ -196,7 +196,7 @@ def run():
         configure()
         q = dict(build.reports(cache))
         refs = [r for r in read(collection(repo) + "-pairs") if r["repo"] == repo]
-    if collection(repo) not in ("seventh", "eighth"):
+    if collection(repo) not in ("seventh", "eighth", "ninth"):
         active = by_key("through-six").keys() | {
             r["issue"]
             for r in read("raw-frames")

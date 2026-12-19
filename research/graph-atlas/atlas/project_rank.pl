@@ -6,7 +6,8 @@ use FindBin;
 use lib $FindBin::Bin;
 use ApacheFields qw(production);
 
-my ($folder,$prefix,$issue,$output) = @ARGV;
+my ($folder,$prefix,$issue,$output,$scope) = @ARGV;
+die "unknown option" if defined $scope && $scope ne '--intake';
 die "expected projection folder, release prefix, issue and prediction path\n" unless defined $output;
 die "unexpected issue" unless $issue =~ /^[A-Z0-9]+-\d+$/;
 my (%base,%trace,%rows,%ids,%scores,%names);
@@ -28,7 +29,7 @@ stream("$prefix-features.tsv.gz",sub {
     die $name if exists $base{$name} or !defined $b or $b < 0;
     $base{$name} = $b;
 });
-die "missing initialized scores" unless keys %base;
+die "missing initialized scores" unless keys %base || defined $scope;
 my ($digest,$declared);
 stream("$folder/$issue.all.tsv.gz",sub {
     my ($line) = @_;
@@ -113,7 +114,7 @@ stream("$prefix-targets.tsv.gz",sub {
     my ($k,$name) = split /\t/,$_[0];
     $gold{$name} = 1 if $k eq $issue;
 });
-die "no evaluation targets" unless keys %gold;
+die "no evaluation targets" unless keys %gold || defined $scope;
 my @found = map { $ids{$_}[0] } grep { exists $ids{$_} && @{$ids{$_}} == 1 } keys %gold;
 my @ranks;
 for my $i (0..$#columns) {

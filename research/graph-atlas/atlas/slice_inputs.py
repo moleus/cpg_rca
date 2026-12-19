@@ -42,13 +42,14 @@ def population(group):
     return data
 
 
-def prepare(group):
+def prepare(group, rows=None):
     output = base / "slice"
     output.mkdir(exist_ok=True, parents=True)
     subprocess.run(
         ["javac", "-proc:none", "-d", output, "runtime/VariableGraph.java"], check=True
     )
-    rows = population(group)
+    if rows is None:
+        rows = population(group)
     todo = []
     for row in rows:
         key = row["issue"]

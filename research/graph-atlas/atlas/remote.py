@@ -240,6 +240,10 @@ def run():
             stack=stack[:10],
             features=vec,
         )
+        if collection(repo) == "ninth":
+            row["all_logs"] = anchors(g, list(lines(fields[k]["description"] or "")), None)
+            row["all_frames"] = stack
+            assert row["all_logs"][:10] == exact
         tmp = path.with_suffix(".tmp")
         tmp.write_bytes(
             gzip.compress(

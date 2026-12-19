@@ -15,7 +15,7 @@ mutate = re.compile(
 )
 
 
-def anchors(g, logs):
+def anchors(g, logs, limit=10):
     index = defaultdict(set)
     parsed = []
     for i, line in enumerate(logs):
@@ -44,7 +44,7 @@ def anchors(g, logs):
                     continue
                 q = 2 * named + min(12, len(phrase)) * 0.2 + int(lv == severity)
                 out[key] = max(q, out.get(key, 0))
-    return sorted(out, key=lambda k: (-out[k], k))[:10]
+    return sorted(out, key=lambda k: (-out[k], k))[:limit]
 
 
 def frames(g, text):
