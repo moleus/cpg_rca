@@ -1,5 +1,32 @@
 # Whole-source graph replay
 
+This directory contains the cloud builds, numerical projections, tests and independent rank checks. An issue report links observations to a pre-fix Git tree and a subsequent code change. It need not contain the complete application log or identify a single request. A source route can include unexecuted statements. The primary metric counts a report once when an edited method ranks in the first ten. The initializer includes earlier graph features, so the comparisons below measure the additional effect of this whole-source traversal.
+
+| Comparison | Inputs | Purpose |
+|---|---:|---|
+| [Historical](HISTORICAL.md) |313|Selected files, production files and all sources with fixed candidates|
+| [Eighth](EIGHTH.md) |28|Full source, example proof and [additional edges](DETAIL.md)|
+| [Ninth](NINTH.md) |215 including 32 primary|Prespecified transfer rule over all methods|
+| [Tenth](TENTH.md) |180 intake|Separate prespecified distance rule on 11 more projects|
+
+The 15 Sqoop examples are included in the 28. The [89 project-balanced controls](SAMPLE.md) are included in the 313. Do not pool overlapping groups. [Build limitations](RECOVERY.md), [depth and feasibility](EXTENDED.md), [site shuffles](PLACEBO.md), [edge ablations](EDGE.md), [line alignment](VERSIONS.md), [evidence loss](OBSERVATIONS.md), [unobserved roots](ROOTS.md), [patch lines](LINES.md), [learned rankers](CALIBRATION.md), [paired inference](INFERENCE.md) and [method inventory](PACKS.md) address separate questions.
+
+## Quick checks
+
+Use Python 3.13 for the numerical checks. The complete run uses NumPy 2.3.5. No network, external Git clones, JDK, fitted model or original Jira text is required for the numerical checks. A full replay from source uses JDK 21, the parent atlas dependencies and the cached inputs described in each protocol. Use Python with assertions enabled.
+
+```sh
+python3 -B audit_dump.py
+python3 -B offline.py --full
+python3 -B report.py /tmp/whole-graph.html
+```
+
+Omit --full when NumPy is unavailable. The standard library mode checks the historical inputs, method projection bundles, published rank tables, heuristic scores and path and line checks, and reads the summarized controls. Full mode additionally recomputes distance, rank and tie metrics for all original and randomized ninth projections and checks the matched learning tables. It does not retrain the models. The checker works in a temporary copy and can use around 600 MB of scratch space. It verifies regenerated result tables, comparing the decoded streams for compressed tabular output. Report generation embeds data locally. Links to the external source browsers require a connection.
+
+To export a clean Git revision, use bundle.py with a destination zip and the generated HTML file as arguments. The default bundle includes the code, atlas reference tables, numerical projections, report, revision and checksums. The --compact flag includes the report and the whole CSV tables only. External project code, raw Jira records and build inputs from previous project stages are excluded. The complete example below is the one published full graph. The rest are compressed method and path projections, with the original graph digests and scripts to rebuild them.
+
+## First source checkpoint
+
 [Plan](PLAN.md) · [Sqoop build checks](results/sqoop-build.csv) · [Method ranks](results/sqoop-ranks.csv) · [Paired results](results/sqoop-summary.csv) · [Paths](results/sqoop-paths.tsv.gz) · [Features](results/sqoop-features.tsv.gz) · [Evaluation targets](results/sqoop-targets.tsv.gz)
 
 First checkpoint, 15 Sqoop parents in the eighth cohort. All 8,483 Java blobs across the snapshots were read and parsed. They contain 66,801 explicit methods, 1,602,626 value nodes and 2,047,086 expression edges. There are also 136,281 source call edges between explicit methods. Counts repeat files shared by parents. Of 372,201 syntax call sites, 136,788 resolved to an explicit project method, 138,885 resolved to other executable elements and 96,528 did not resolve to an executable element. The 114,658 attribution diagnostics include missing dependencies. No syntax errors or unvisited call sites in this subset. This verifies source scope, not semantic completeness.
@@ -26,7 +53,7 @@ python3 -B score.py --projects sqoop
 
 Source retrieval reads public GitHub Git trees and codeload archives by immutable revision. It recomputes all tree IDs, verifies Java blob IDs and never unpacks archive paths onto disk. Java sees source bytes, logger and frame roots, and the selected files for the comparison. No annotation processing, repository builds or bytecode execution. Module descriptors are inventoried and parsed separately. The compiler shares a single classpath-free source scope across modules. External libraries, generated build outputs absent from Git, precise aliasing and runtime dispatch are incomplete. Path counts can include nonproduction bridges. The production flag uses the historic file predicate. Generated and test indicators are heuristics and may overlap.
 
-The unchanged VariableGraph visitor is subclassed by removing only its final class modifier at compilation. The subclass indexes all declarations, scopes local definitions by method, records call sites and streams counters, shortest path trees and a digest over method, node and edge records. Use --dump with a fresh --out directory to retain every graph record. Default outputs are projections. No full graph is uploaded. An invocation may resolve even when there is no explicit source method for its enclosing initializer. Compiler-added invocations are counted separately.
+The unchanged VariableGraph visitor is subclassed by removing only its final class modifier at compilation. The subclass indexes all declarations, scopes local definitions by method, records call sites and streams counters, shortest path trees and a digest over method, node and edge records. Use --dump with a fresh --out directory to retain every graph record. Default outputs are projections. A separate full dump of SQOOP-1400 is included for independent inspection. An invocation may resolve even when there is no explicit source method for its enclosing initializer. Compiler-added invocations are counted separately.
 
 Features contain one row per issue, scope and exact candidate ID. Missing mappings receive no bonus. Method IDs use file, inclusive lines and source name. Equal IDs are treated as ambiguous. Distances of -1 mean no positive route in 24 hops. Values uses dependence edges without receiver edges. Receiver adds typed and unresolved receiver links. Wide uses all calls and throws in both anchor sets. Log keeps logger calls only. Exact supplements logger calls with the available matching frame lines in the eighth wave. Calls, backcall and bothcall traverse method calls, their reverse and the union. Neither receiver mutation heuristics nor earlier virtual augmentation are assumed. Scores use the plan's fixed formula. Ranks of zero indicate absence. The hard control restricts to receiver-reachable candidates. The shuffled control reassigns the receiver bonus within each issue. Timings are descriptive warm worker measurements. Numeric labels and paths to the targets are separate evaluation artifacts.
 

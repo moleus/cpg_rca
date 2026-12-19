@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>От лога до исправления · Apache Java</title>
+<style>
+:root{--ink:#172e3e;--dim:#536879;--edge:#d9e3e4;--green:#00695c;--blue:#226495;--sand:#f3f6f5;--paper:#fff;--rust:#9b421e}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--sand);font:16px/1.53 system-ui,sans-serif}
+main,header>div{max-width:1180px;margin:auto;padding:0 28px}
+header{background:#102e3e;color:white;padding:38px 0 42px;border-top:6px solid #53cfb7}
+header p{max-width:820px;color:#d4e4eb;margin:0}h1{font-size:clamp(28px,5vw,52px);letter-spacing:-.04em;margin:.2em 0;line-height:1.18}
+h2,h3{line-height:1.24;margin:0 0 .65em;letter-spacing:-.02em}h2{font-size:25px}h3{font-size:18px}
+p{margin:.65em 0}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+section,article,.card{background:white;border:1px solid var(--edge);border-radius:14px;padding:24px;min-width:0}
+article,section,.grid{margin:20px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.13em;color:#8ce5ce;text-transform:uppercase}
+nav,.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
+button,input,select{font:inherit;border:1px solid #bacbd0;border-radius:8px;background:white;color:var(--ink);padding:9px 13px;max-width:100%}
+button,select{cursor:pointer}button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #eca01c;outline-offset:3px}
+button:hover{border-color:var(--green)}.tiny,small{font-size:14px;color:var(--dim)}.tiny{margin-top:12px}.lead{font-size:19px;max-width:940px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 12px;gap:15px}
+.kpis>div{border-left:3px solid #8cc4b6;padding:0 10px}.kpis b{display:block;font-size:clamp(22px,3vw,34px);line-height:1.25;color:var(--green);letter-spacing:-.045em}
+.line{display:grid;grid-template-columns:minmax(115px,44%) 1fr 64px;gap:8px;align-items:center;font-size:14px;margin:12px 0}
+.track{height:13px;border-radius:3px;background:#e8eeed;overflow:hidden}.track i{display:block;height:100%;background:var(--green)}.line b{text-align:right}
+.scroller{overflow-x:auto}table{width:100%;font-size:14px;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--edge);padding:10px 8px}th{font-size:13px;color:var(--dim);font-weight:550;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}tbody tr:hover,.marked{background:#e8f4f0}td button{font-weight:650;font-size:14px;border:0;background:transparent;color:var(--blue);padding:4px;text-align:left;white-space:nowrap}
+.good{color:var(--green);font-weight:750}.bad{color:var(--rust)}
+code{font:13px/1.46 ui-monospace,monospace;overflow-wrap:anywhere;white-space:normal}
+#proof{border-left:4px solid var(--green);scroll-margin-top:12px}#proof a{overflow-wrap:anywhere}
+.path li{margin:5px 0}.path small{padding-left:6px}summary{cursor:pointer;font-weight:650}details{margin-top:15px}
+.box{padding:14px 18px;border-radius:9px;background:#ecf4f1}.label{background:#e1eee9;color:var(--green);font-size:13px;padding:2px 6px;border-radius:4px}
+#listing{max-height:450px;margin-top:12px}#listing thead th{position:sticky;top:0;background:white;z-index:1}
+footer{padding:0 0 48px;line-height:1.7}.hidden{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}main,header>div{padding:0 12px}
+section,article,.card{padding:16px}nav button{flex:1 1 43%;font-size:14px}.line{grid-template-columns:42% 1fr 52px;font-size:13px;gap:5px}
+th,td{padding:7px}.controls>*{flex:1 1 180px}#listing{max-height:330px}.lead{font-size:17px}}
+</style>
+<header><div><div class="eyebrow"><span id="size">Apache Java</span></div>
+<h1>От лога до исправления</h1><p>Помогают ли связи в исходном коде найти метод, который изменил разработчик? В каждой заявке берём код до исправления, строим граф по всем Java-файлам и отдельно измеряем достижимость и точность поиска.</p></div></header>
+<main>
+<nav id="tabs" aria-label="Выборка"></nav>
+<section><h2 id="title"></h2><p id="subtitle"></p><div class="kpis" id="kpi"></div><p class="lead" id="lead"></p><div class="tiny" id="scale"></div></section>
+<div class="grid"><div class="card"><h2>Куда доходит обход</h2><div id="reach"></div><p class="tiny">Для каждой строки считаем заявки, в которых найден хотя бы один изменённый метод. Связность по вызовам допускает движение в обе стороны. Лимит обычного обхода составляет 24 ребра.</p></div>
+<div class="card"><h2>Что видит инженер в Top‑10</h2><div id="rank"></div><p class="tiny" id="ranknote"></p></div></div>
+<section id="evidence"><h2>Что теряется вместе с наблюдениями</h2>
+<p>Меняется только набор начальных точек обхода. Начальный рейтинг уже использует информацию из заявки. Поэтому отключение стеков здесь измеряет их дополнительный вклад в поиск по графу.</p>
+<div class="scroller" id="arms"></div><p id="lines" class="box"></p></section>
+<section id="mechanisms"><h2>Какие рёбра нужны для результата</h2>
+<p>Включаем четыре группы рёбер во всех 16 комбинациях. В таблице каждая строка убирает одну группу из полного графа. Сохраняем начальные точки, кандидатов и формулу надбавки за расстояние.</p>
+<div id="factors" class="scroller"></div><p id="nullnote" class="box"></p>
+<details><summary>Как устроены случайные контроли</summary><p>Случайный просмотр означает равномерный выбор десяти методов без возвращения. Для поиска только по расстоянию выбираем среди достигнутых методов. Когда на границе десятки есть равные расстояния, усредняем по всем перестановкам группы. Остальные рейтинги используют худшую позицию при равенстве.</p><p>В каждой из 99 перестановок меняем концы рёбер передачи аргумента, возврата, записи и чтения поля. Сохраняем число связей каждого вида у узлов и типы операций. Первый контроль также сохраняет пару файлов. Во втором достаточно совпадения признаков производственного кода. Так могут возникать невозможные пути. Эти перестановки показывают чувствительность поиска к устройству графа.</p></details></section>
+<section><h2>Разбор по заявкам</h2><p>Нажмите на ключ заявки, чтобы увидеть исходные файлы и проверить связь с исправлением. Поиск работает по ключу, названию проекта и изменённым методам.</p>
+<div class="controls"><input id="query" type="search" aria-label="Поиск по заявкам" placeholder="Например, SQOOP-1400"><select id="repo" aria-label="Проект"></select><select id="status" aria-label="Результат"><option value="">Все результаты</option><option value="gain">Вошли в десятку</option><option value="loss">Выпали из десятки</option><option value="miss">Есть путь, нет попадания</option><option value="none">Не найден путь</option><option value="hit">В десятке</option></select><b id="found" aria-live="polite"></b></div>
+<div class="scroller" id="listing"></div><p class="tiny">Фильтры действуют на список. Прочерк означает отсутствие ранга. Указана лучшая позиция среди изменённых методов. Зелёным выделены попадания.</p></section>
+<article id="proof" tabindex="-1"></article>
+<section><h2>Как читать эти измерения</h2>
+<p><b>Данные.</b> В Apache разработчики прикладывают фрагменты сообщений и стеков к заявке. Если сообщение отсутствует, в этих данных нельзя установить, печатала ли его программа. Патч может затрагивать несколько методов. Позиция изменённого метода не доказывает первопричину сбоя.</p>
+<p><b>Проверки графа.</b> Получение каждого Java-файла сверено с Git. Анализ компилятором даёт декларации и связи, доступные в исходниках. Генерация при сборке, зависимости библиотек, идентичность объектов и фактический порядок событий могут остаться неизвестными. В счётчики попадает один и тот же файл в разных снимках. Проекты не запускались.</p>
+<p><b>Полнота журналов.</b> В отдельном эксперименте RCAEval из 239 инъекций с логами и трассами в 28 целевой сервис активен в трассах, хотя за десять минут его сообщений нет. Это измерение отсутствия свидетельств о сервисе. Долю строк, потерянных при экспорте, без исходного журнала установить нельзя. <a href="https://github.com/moleus/cpg_rca/tree/research/rca-evidence-2026-12-19/research/rca-evidence/quality">Проверка по публичным данным</a></p>
+<p><b>Наблюдения.</b> В 159 из 215 заявок девятой группы есть хотя бы один нормализованный кадр. Среди 3 324 кадров 2 288 не имеют Java-файла с соответствующим именем в дереве проекта. Сюда могут входить платформенные и библиотечные кадры. Для 74 кадров из 35 заявок одинаковый метод сместился по строкам относительно предка на дату заявки. Точный код работающей версии неизвестен.</p>
+<p><b>Выборка.</b> 32 сложные заявки входят в 215 заявок девятой группы. Восьмая группа из 28 использовалась для разработки и содержит 15 случаев Sqoop. Результаты всех заявок нельзя усреднять как единую проверку. Заявки одного проекта зависимы. Небольшие разницы требуют независимого повторения.</p>
+<details><summary>Как считаются рейтинги и связи</summary><p>В исторических сравнениях используем прежний список кандидатов. В новых группах к нему добавляем все объявленные методы. Прежний рейтинг использует несколько признаков, в том числе графовые. Сравнение показывает дополнительную ценность новых путей. За положительное расстояние d начисляем 0,32 / (3 + d). В основной комбинации ценятся передача аргумента, сохранение и последующее чтение значения. При жёстком отборе остаются только достижимые кандидаты исходного списка.</p><p>Модель с дополнительными путями и её контроль обучены на 341 исторической заявке. Обе используют общий набор признаков, включая позицию в начальном рейтинге, свойства метода и наблюдаемые роли. Для объединения с начальным рейтингом складываются обратные величины рангов с добавлением десяти к знаменателям.</p></details></section>
+<footer class="tiny">Данные и графики доступны без сети. Ссылки на Jira и GitHub требуют подключения. <a href="https://github.com/moleus/cpg_rca/tree/research/rca-graph-atlas-2026-12-19/research/graph-atlas/whole">Код, протоколы и таблицы</a></footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent), $=i=>document.getElementById(i), fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2}), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), hit=n=>n>0&&n<=10;
+const tabs={primary:['Сложные · 32','Поиск за пределами стека','Заранее выделенные заявки из шести проектов. Метод исправления находится вне прямой подсказки стека и удовлетворяет критериям отбора. Для цели в 80% нужны 26 попаданий.'],intake:['Девятая · 215','Весь набор новых заявок','Восемь проектов. Включены и простые случаи с прямыми подсказками, и заявки без пригодных наблюдений. Сложные 32 входят в эту группу.'],new:['Проверка · 28','Восьмая группа','Семь проектов. Этот набор использовался при разработке. Измеряем эффект расширения исходников при фиксированном списке кандидатов.'],past:['Архив · 313','Исторические заявки','Измерения на 34 проектах. Проверяем, повторяется ли эффект расширения исходников в других проектах. Отдельные признаки и правила уже изучались на этих данных.']};
+let tab,rows,active,fresh,main,later;
+const last=data.records.filter(r=>r.group==='tenth'),p10=last.filter(r=>r.primary);
+if(last.length){
+ tabs.strict10=['Новые сложные · '+p10.length,'Независимая проверка на 11 проектах','В этой группе проверяем надбавку за расстояние. Правило выбрано по предыдущим проектам до вычисления рангов на этих заявках. Для цели в 80% нужно '+Math.ceil(.8*p10.length)+' попаданий.'];
+ tabs.full10=['Десятая · 180','Все заявки десятой группы','Включая прямые подсказки, повторы и заявки без пригодного стека. Вклад Falcon велик, поэтому дополнительно проверяем результат без этого проекта.'];
+}
+$('size').textContent='Apache Java · '+data.records.length+' заявок · '+(last.length?4:3)+' выборки';
+function table(head,body){return '<table><thead><tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function bar(label,v,base=false){return '<div class="line"><span>'+label+'</span><div class="track"><i style="width:'+100*v/rows.length+'%;background:'+(base?'var(--blue)':'var(--green)')+'"></i></div><b>'+fmt(v)+'</b></div>'}
+function choose(k){
+tab=k;later=['strict10','full10'].includes(k);fresh=later||['primary','intake'].includes(k);main=fresh&&!later?'comb':'dist';rows=later?(k==='strict10'?p10:last):data.records.filter(r=>fresh?r.group==='ninth'&&(k!=='primary'||r.primary):r.group===k);
+let n=rows.length,count=f=>rows.filter(f).length,flag=p=>count(r=>r[p]>0),total=p=>rows.reduce((s,r)=>s+r[p],0),success=p=>count(r=>hit(r[p])),p=success('pre'),q=success(main),up=count(r=>hit(r[main])&&!hit(r.pre)),down=count(r=>!hit(r[main])&&hit(r.pre));
+$('tabs').innerHTML=Object.entries(tabs).map(([v,t])=>'<button aria-pressed="'+(v===k)+'" data-k="'+v+'">'+t[0]+'</button>').join('');
+$('title').textContent=tabs[k][1];$('subtitle').textContent=tabs[k][2];
+$('kpi').innerHTML=[[n,'заявок'],[flag('mapped'),'нашли метод в коде'],[flag('reach'),'путь до исправления'],[q+' / '+n,'Top‑10 с графом']].map(([x,t])=>'<div><b>'+x+'</b><small>'+t+'</small></div>').join('');
+$('lead').textContent='Начальный рейтинг дал '+p+' попаданий. После добавления '+(main==='comb'?'признаков передачи значения':'надбавки за близость')+' в десятку вошли '+up+', выпали '+down+'. Итоговая доля попаданий составила '+fmt(100*q/n)+'%.';
+$('scale').textContent=fmt(total('parsed'))+' файлов Java · '+fmt(total('methods'))+' объявлений методов · '+fmt(total('nodes'))+' узлов значений · '+fmt(total('edges'))+' рёбер выражений';
+$('reach').innerHTML=(fresh?'':bar('Метод в отобранных файлах',flag('selected'),true)+bar('Путь в отобранных файлах',flag('short'),true))+bar('Метод во всех исходниках',flag('mapped'))+bar('Путь без объекта вызова',flag('values'))+bar('С объектом вызова',flag('reach'))+(fresh?bar('Без ограничения глубины',flag('deep')):'')+bar('Связь по вызовам',flag('via'))+(fresh?bar('Выражение на строке правки',flag('overlap')):'');
+$('rank').innerHTML=bar('Начальный рейтинг',p,true)+bar('С расстоянием',success('dist'))+(fresh?bar('С передачей значения',success('comb'))+bar('Все совпадения',success('all'))+(later?'':bar('Модель без новых путей',success('shape'),true)+bar('Модель с путями',success('fusion'))):'')+bar('Жёсткий отбор',success('hard'));
+$('ranknote').textContent=(fresh?'Основной тест использует до шести методов логирования и десяти методов из стека. «Все совпадения» расширяет обе группы. ':'')+'Из '+fmt(total('sourceInvocations'))+' мест вызова '+fmt(total('siteSource'))+' связаны с объявлением в проекте, '+fmt(total('siteOther'))+' с другим символом, '+fmt(total('siteUncertain'))+' остались без разрешённой цели и '+fmt(total('unvisitedSites'))+' пропущены при обходе выражений.';
+for(let name of ['mechanisms','evidence']) $(name).classList.toggle('hidden',!fresh||later);
+if(fresh&&!later) showMore();
+if(later){
+ const without=rows.filter(r=>r.repo!=='falcon');
+ $('ranknote').textContent+=' Без Falcon результат меняется с '+without.filter(r=>hit(r.pre)).length+' до '+without.filter(r=>hit(r.dist)).length+' попаданий на '+without.length+' заявках.'
+}
+$('repo').innerHTML='<option value="">Все проекты</option>'+[...new Set(rows.map(r=>r.repo))].sort().map(v=>'<option>'+esc(v)+'</option>').join('');
+$('query').value=$('status').value='';active=k==='new'?'SQOOP-1400':k==='primary'?'LENS-342':(rows.find(r=>r.overlap)||rows.find(r=>r.path?.length)||rows[0]).issue;list()
+}
+function showMore(){
+const modes={prior:'До 6 логов и 10 кадров',all:'Все найденные методы',log:'Только методы логирования',stack_only:'Только стек',first_frame:'Первый метод стека',first_log:'Первый метод логирования',first_both:'По первому каждого вида',raw_methods:'Логи и методы по номеру строки',raw_exact:'Логи и точные строки стека',moved_exact:'Логи и строки с поправкой на версию'};
+$('arms').innerHTML=table(['Что видит обход','Есть путь','Достигнуто методов','Top‑10 с расстоянием'],Object.entries(modes).map(([v,t])=>[t,rows.filter(r=>r.obs[v][0]>0).length,fmt(rows.reduce((s,r)=>s+r.obs[v][1],0)),rows.filter(r=>hit(r.obs[v][2])).length]));
+let changed=rows.filter(r=>r.shifted).length,reach=rows.filter(r=>r.reach).length,edits=rows.filter(r=>r.overlap).length;
+$('lines').textContent='Для '+changed+' заявок удалось сопоставить сместившиеся номера строк. При исходных наблюдениях путь до изменённого метода есть в '+reach+' заявках. В '+edits+' заявках начало достигнутого выражения совпадает со строкой, которую впоследствии удалили или заменили. Чистые вставки не имеют старой строки.';
+let a=data.factor.filter(r=>r.group===tab),row=n=>a.find(r=>+r.mask===n),names={15:'Все четыре группы',14:'Без аргументов и возвратов',13:'Без полей',11:'Без условий',7:'Без объекта вызова',0:'Только локальные связи'};
+$('factors').innerHTML=table(['Вариант','Достигнуто методов','Есть путь','Top‑10 с расстоянием','Только путь¹'],[15,14,13,11,7,0].map(n=>[names[n],fmt(+row(n).methods),row(n).coverage,row(n).hit,fmt(+row(n).uniform10)]));
+let control=v=>fmt(+data.shuffles.find(r=>r.group===tab&&r.metric==='uniform10'&&r.control===v).average);
+$('nullnote').textContent='¹ Если смотреть только на расстояние и случайно разрешать ничьи, за десять проверок на заявку ожидается '+fmt(+row(15).uniform10)+' попаданий по выборке. При случайном выборе из всех кандидатов ожидается '+fmt(+row(15).random10)+'. Для перемешанных рёбер среднее равно '+control('file_pair')+' при сохранении пары файлов и '+control('project')+' при перемешивании по проекту. При случайной замене самих начальных точек внутри тех же файлов результат равен '+fmt(+data.starts.find(r=>r.group===tab&&r.metric==='uniform10'&&r.control==='same_file').mean)+'.';
+}
+const rn=n=>n>0?'<span class="'+(hit(n)?'good':'')+'">'+fmt(n)+'</span>':'—';
+function list(){
+const q=$('query').value.toLowerCase().trim(),repo=$('repo').value,s=$('status').value;
+const match=r=>({gain:hit(r[main])&&!hit(r.pre),loss:!hit(r[main])&&hit(r.pre),none:!r.reach,miss:r.reach&&!hit(r[main]),hit:hit(r[main])})[s];
+let subset=rows.filter(r=>(!repo||r.repo===repo)&&(!s||match(r))&&(!q||[r.issue,r.repo,...r.targets.map(v=>v[0])].join(' ').toLowerCase().includes(q)));
+$('found').textContent=subset.length+' из '+rows.length;
+if(!subset.some(r=>r.issue===active))active=subset[0]?.issue;
+$('listing').innerHTML=table(['Заявка','Проект','Методов','Целей','С путём','До',main==='comb'?'Комбинация':'С расстоянием','Отбор'],subset.map(r=>['<button type="button" data-id="'+esc(r.issue)+'">'+esc(r.issue)+'</button>',esc(r.repo),fmt(r.methods),r.targets.length,r.reach,rn(r.pre),rn(r[main]),rn(r.hard)]));
+show(false)
+}
+function show(scroll){
+const r=rows.find(row=>row.issue===active);$('proof').classList.toggle('hidden',!r);
+for(let el of $('listing').querySelectorAll('button'))el.closest('tr').classList.toggle('marked',el.dataset.id===active);
+if(!r)return;
+const git='https://github.com/apache/'+encodeURIComponent(r.repo),link=(f,lo,hi='')=>git+'/blob/'+r.parent+'/'+f.split('/').map(encodeURIComponent).join('/')+'#L'+lo+(hi?'-L'+hi:'');
+let html='<h2>'+esc(r.issue)+' · '+esc(r.repo)+'</h2><p><a href="https://issues.apache.org/jira/browse/'+encodeURIComponent(r.issue)+'">Заявка Jira</a> · <a href="'+git+'/tree/'+r.parent+'">Код до исправления '+r.parent.slice(0,9)+'</a></p>';
+html+='<p>'+fmt(r.parsed)+' файлов Java, '+fmt(r.methods)+' объявлений, '+fmt(r.pool)+' кандидатов. В графе сопоставлено методов логирования — '+r.logMethods+', методов из стека — '+r.frameMethods+'. Начальная позиция '+rn(r.pre)+', с расстоянием '+rn(r.dist)+(fresh?', с передачей значения '+rn(r.comb)+(later?'':', с обученной моделью и путями '+rn(r.fusion)):'')+'.</p>';
+if(fresh)html+='<p class="tiny">Различимых кадров по имени файла, методу и номеру строки — '+r.frames+'. Смещённых номеров — '+r.shifted+'. Метод считается достигнутым при положительном расстоянии, даже если его изменённая строка не достигнута.</p>';
+if(!fresh)html+='<p class="tiny">В отобранных файлах сопоставлено целей — '+r.selected+', с путём — '+r.short+'. После обработки всего дерева сопоставлено '+r.mapped+', с путём — '+r.reach+'.</p>';
+if(r.issue==='LENS-342')html+='<p class="box">Пример неоднозначного успеха. В заявке — исключение на строке 459. Обход всех вызовов в методе берёт также LOG.info на строке 475. Сообщение с этой строки в описании отсутствует. По найденному пути значение true при неизменном объекте подавляет печать. При старте с указанных в стеке строк и логов позиция по комбинированному правилу меняется с 1 на 14. <a href="https://github.com/apache/lens/blob/4a5c02a02ae85ecab7d52d9f59c6238923d41593/lens-cube/src/main/java/org/apache/lens/cube/parse/CandidateTableResolver.java#L454-L476">Сравнить строки в коде</a></p>';
+if(r.path?.length){
+html+='<h3>Один из кратчайших путей</h3><ol class="path">';
+for(const [v,edge] of r.path){
+let m=v.match(/^\d+@(.+\.java):(\d+)\/([^/]*)\/(.*)$/);
+let src=m?'<a href="'+link(m[1],m[2])+'"><code>'+esc(m[1].split('/').pop())+' · '+m[2]+'</code></a> <code>'+esc(m[3]+' '+m[4])+'</code>':'<code>'+esc(v)+'</code>';
+html+='<li>'+src+(edge?' <small>→ '+esc(edge)+'</small>':'')+'</li>'}
+html+='</ol><p class="tiny">Такой путь возможен в статическом графе. Он может объединять разные экземпляры объекта или вызовы из разных запросов.</p>'}
+html+='<h3>Изменённые методы</h3>';
+const methods=r.targets.map(([name,edits,reached,d,overlap,insert])=>{
+let m=name.match(/^(.+):(\d+)-(\d+) (.+)$/);
+let label=m?'<a href="'+link(m[1],m[2],m[3])+'"><code>'+esc(name)+'</code></a>':'<code>'+esc(name)+'</code>';
+let text=overlap?'Есть общая строка':insert?'Только вставка':edits?'Нет общей строки':'Старая строка не определена';
+if(fresh)label+='<br><small>'+text+(d>0?' · расстояние '+d:' · нет пути')+'</small>';
+if(fresh&&(edits||reached))label+='<details><summary>Номера строк</summary><p>Удалены или заменены</p><code>'+esc(edits||'—')+'</code><p>Достигнутые выражения</p><code>'+esc(reached||'—')+'</code></details>';
+return '<li>'+label+'</li>'});
+html+=methods.length?'<ol>'+methods.slice(0,6).join('')+'</ol>':'<p>В этом отчёте нет подходящих меток.</p>';
+if(methods.length>6)html+='<details><summary>Остальные методы ('+(methods.length-6)+')</summary><ol start="7">'+methods.slice(6).join('')+'</ol></details>';
+html+='<details><summary>Проверка сборки графа</summary><p>'+fmt(r.nodes)+' узлов значений и '+fmt(r.edges)+' рёбер выражений. Диагностик синтаксиса — '+fmt(r.syntax)+', разрешения символов и типов — '+fmt(r.diagnostics)+'. Пропущено мест вызова — '+fmt(r.unvisitedSites)+'.</p><p>SHA‑256 потока графа</p><code>'+r.digest+'</code></details>';
+$('proof').innerHTML=html;if(scroll){$('proof').focus({preventScroll:true});$('proof').scrollIntoView({block:'start'})}
+}
+$('tabs').addEventListener('click',e=>{if(e.target.dataset.k)choose(e.target.dataset.k)});
+$('listing').addEventListener('click',e=>{if(e.target.dataset.id){active=e.target.dataset.id;show(true)}});
+for(let el of ['query','repo','status'])$(el).addEventListener('input',list);
+choose('primary');
+</script></html>
