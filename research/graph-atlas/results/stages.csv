@@ -1,0 +1,5 @@
+group,paths,with_paths,files,methods,parse_errors,gold,retained,focus_gold,unmapped,hunks,targets,common,javac_errors,ts_errors,pairs,exclusive,weak_log_support,base,typed,control,slice_hit,call_hit,typed_mapped,typed_wins,typed_losses,oracle,with_target,in_focus,focus_miss,ranking_miss,no_label,success
+kafka,2538,238,432425,4056275,576,774,774,328,535,1828,452,16925,0,0,13366,3457,1246,79,66,56,77,80,774,1,14,94,226,146,80,67,14,79
+zookeeper,551,56,22118,210384,14,235,235,125,136,570,128,4268,0,0,5444,561,62,30,24,24,30,30,235,4,10,37,61,50,11,20,1,30
+flink,2289,286,1779133,13788680,1131,1068,1068,360,835,2541,646,14059,0,0,16919,1357,405,77,66,60,58,67,1068,5,16,100,286,147,139,70,15,77
+transfer,2840,342,1801251,13999064,1145,1303,1303,485,971,3111,774,18327,0,0,22363,1918,467,107,90,84,88,97,1303,9,26,137,347,197,150,90,16,107

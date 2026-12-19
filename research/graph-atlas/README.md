@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+**Frozen method Top-10 reached 107/363 on ZooKeeper and Flink (estimated 29.5%). The 80% target remains open.** See [results and failure analysis](RESULTS.md), [offline and full reproduction](reproduction.md), and [per-ticket data](results).
+
 All three original archives below are included verbatim. Their internal checks and SHA-256 digests passed. See [the protocol](protocol.md) for the new independent replay.
 
 ## Original research archives
@@ -40,6 +42,6 @@ unzip -q rca-graph-atlas-lab.zip -d "$W/graph-atlas"
 python3 -Bm atlas.archive "$W"
 ```
 
-[Coverage](results/coverage.csv) counts 384/1,018 hits in the reserved union of six frozen lists and 532 after capped expansion. Of 486 misses, 287 have a target path in the separate file pool. The union with all archived extra methods from predicted external files reaches 616, covering 1,454/3,572 target identifiers and all targets in 419 cases. This is a candidate ceiling, not a Top-10 result. In 96 misses no cap bound. For 390 other misses the archive lacks pre-cap identities. The counts alone cannot attribute those failures to the 230-slot cap. The producer is program/relations.py inside the atlas archive.
+[Coverage](results/coverage.csv) counts 384/1,018 hits in the reserved union of six frozen lists and 532 after capped expansion. Of 486 misses, 287 have a target path in the separate file pool. The union with all archived extra methods from predicted external files reaches 616, covering 1,454/3,572 target identifiers and all targets in 419 cases. This is a candidate ceiling, not a Top-10 result. The [source reconstruction](results/reconstruction.csv) now separates 1 parsing miss, 416 retrieval misses and 69 cap losses. The [repaired inventory](results/universe.csv) retains all 3,572 labeled methods. The producer is program/relations.py inside the atlas archive.
 
 [Order](results/paths.csv) preserves 21 of 21 bag hits across 359 pairs. Hard path filtering would retain a target on only 21 tickets. No common-request guarantee exists. [Overlap](results/overlap.csv) compares keys and both revisions independently against the two distinct archived label sets. Of 25,308 strict pairs, 2,956 have log lines. Among those, 453 keys match the atlas and 43 match the order study, with 495 matching fix SHAs in total. Keep these out of independent tests.
