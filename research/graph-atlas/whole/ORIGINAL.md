@@ -21,3 +21,9 @@ The compiler inventoried all 23,218 files, 229,362 declarations, 6,238,240 nodes
 | Calls both ways | 26 | 100 | 1 | 9 | 6 |
 
 Removing the receiver depth limit finds 43 additional edited declarations but no additional report. On the 11 strict reports, receiver paths reach 9 and bidirectional calls reach 11. Neither gives a pessimistic Top-10 hit by distance. Exact frames plus log calls reach 8 and give one such hit. Reachability alone is a poor proxy for a short actionable list.
+
+## Flink
+
+[Case ledger](results/original/flink-cases.csv) · [Target ledger](results/original/flink-targets.csv)
+
+Interim snapshots include completed parents in census order. The first 26 include FLINK-41247 with all 15,169 Java files, 140,146 methods and 2,971,086 nodes. The scheduling order deliberately mixes revision sizes. An incomplete snapshot does not estimate overall performance. Work directories use separate output paths and the same compiler classes and sources. The aggregator verifies each key against runner code, class bytes, manifest, observed inputs, labels and prior order before combining rows.
