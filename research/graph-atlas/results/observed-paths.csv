@@ -1,0 +1,13 @@
+issue,revision,rep,input,actual,same_object,frames,sha256
+FELIX-6386,parent,0,org.apache.felix.cm.json.impl.OrderedDictionary,org.apache.felix.cm.json.impl.OrderedDictionary,true,Config.writeObject/ConfigList.writeObject/AbstractState.writeObject,a7e94a4cf646da0441d640ae0b3301cca262c936ce0a5eadc55e8eda99576ba3
+FELIX-6386,parent,1,org.apache.felix.cm.json.impl.OrderedDictionary,org.apache.felix.cm.json.impl.OrderedDictionary,true,Config.writeObject/ConfigList.writeObject/AbstractState.writeObject,a7e94a4cf646da0441d640ae0b3301cca262c936ce0a5eadc55e8eda99576ba3
+FELIX-6386,parent,2,org.apache.felix.cm.json.impl.OrderedDictionary,org.apache.felix.cm.json.impl.OrderedDictionary,true,Config.writeObject/ConfigList.writeObject/AbstractState.writeObject,a7e94a4cf646da0441d640ae0b3301cca262c936ce0a5eadc55e8eda99576ba3
+FELIX-6386,parent,0,java.util.Hashtable,java.util.Hashtable,true,Config.writeObject/ConfigList.writeObject/AbstractState.writeObject,a7ec1896645fd6f7f806c408d1aa9ee151ecad9f5c55cf718817fe977af0d7b8
+FELIX-6386,parent,1,java.util.Hashtable,java.util.Hashtable,true,Config.writeObject/ConfigList.writeObject/AbstractState.writeObject,a7ec1896645fd6f7f806c408d1aa9ee151ecad9f5c55cf718817fe977af0d7b8
+FELIX-6386,parent,2,java.util.Hashtable,java.util.Hashtable,true,Config.writeObject/ConfigList.writeObject/AbstractState.writeObject,a7ec1896645fd6f7f806c408d1aa9ee151ecad9f5c55cf718817fe977af0d7b8
+FELIX-6386,fix,0,org.apache.felix.cm.json.impl.OrderedDictionary,java.util.Hashtable,false,Config.writeObject/ConfigList.writeObject/AbstractState.writeObject,a7ec1896645fd6f7f806c408d1aa9ee151ecad9f5c55cf718817fe977af0d7b8
+FELIX-6386,fix,1,org.apache.felix.cm.json.impl.OrderedDictionary,java.util.Hashtable,false,Config.writeObject/ConfigList.writeObject/AbstractState.writeObject,a7ec1896645fd6f7f806c408d1aa9ee151ecad9f5c55cf718817fe977af0d7b8
+FELIX-6386,fix,2,org.apache.felix.cm.json.impl.OrderedDictionary,java.util.Hashtable,false,Config.writeObject/ConfigList.writeObject/AbstractState.writeObject,a7ec1896645fd6f7f806c408d1aa9ee151ecad9f5c55cf718817fe977af0d7b8
+FELIX-6386,fix,0,java.util.Hashtable,java.util.Hashtable,false,Config.writeObject/ConfigList.writeObject/AbstractState.writeObject,a7ec1896645fd6f7f806c408d1aa9ee151ecad9f5c55cf718817fe977af0d7b8
+FELIX-6386,fix,1,java.util.Hashtable,java.util.Hashtable,false,Config.writeObject/ConfigList.writeObject/AbstractState.writeObject,a7ec1896645fd6f7f806c408d1aa9ee151ecad9f5c55cf718817fe977af0d7b8
+FELIX-6386,fix,2,java.util.Hashtable,java.util.Hashtable,false,Config.writeObject/ConfigList.writeObject/AbstractState.writeObject,a7ec1896645fd6f7f806c408d1aa9ee151ecad9f5c55cf718817fe977af0d7b8

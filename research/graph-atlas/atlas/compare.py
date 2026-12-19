@@ -18,6 +18,13 @@ waves = {
     "content": ["james-project", "tika"],
     "infra": ["felix-dev", "syncope", "qpid-jms"],
     "related": ["jackrabbit"],
+    "libraries": ["uima-uimaj", "avro", "jena", "logging-log4j2"],
+    "containers": [
+        "axis-axis2-java-core",
+        "ofbiz-framework",
+        "myfaces",
+        "sling-org-apache-sling-engine",
+    ],
     "batch": ["ratis", "oozie", "giraph"],
     "services": ["karaf", "cxf"],
     "storage": ["jackrabbit-oak", "iotdb"],

@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[Sixth freeze, corrected stack exclusions and JVM ownership observations](carriers-protocol.md)
+
 **Fifth model — 7/29 strict cases.** [Audit and JVM reproduction of a cross-module restore failure](values-results.md) · [Fifth freeze and JVM serialization controls](values-protocol.md)
 
 [Source audit of all 271 original cases](origins.md) · [Fifth population](remote-replay.md#fifth-population)
