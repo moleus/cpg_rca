@@ -1,0 +1,61 @@
+issue,mechanism,patch_observation,contrast
+ZOOKEEPER-1271,exception_transfer,The socket path closes on connect failure and propagates the exception to the retry loop,Fail registration once then count socket creations
+ZOOKEEPER-1319,state_restore,Removing two comment delimiters restores assignment of the new epoch zxid to lastProposed under synchronization,Compare lastProposed with the new zxid before follower synchronization
+ZOOKEEPER-1496,lifecycle,Expiration marks a session closing before removal and the lookup rejects a closing session,Compare a request during expiry with one before expiry
+ZOOKEEPER-1807,registration,Election traffic uses voters from the current and next configurations instead of all known server IDs,Count destinations with voters only and with an extra observer
+ZOOKEEPER-1898,exception_transfer,The CLI records an exit code and returns it from the process after handling command errors,Compare the process status of a failing command and a successful command
+ZOOKEEPER-2172,state_restore,A matching commit-and-activate packet applies pending configuration before proceeding with the membership change,Compare the active configuration after ordinary commit and after role change
+ZOOKEEPER-2213,validation,The request preparation paths share path validation before state changes,Check that invalid input produces no state update
+ZOOKEEPER-2808,shared_state,The configuration node is constructed on insertion instead of reusing a member of the data tree,Compare object identity and reference counts across two tree initializations
+ZOOKEEPER-785,validation,The configuration reader clears a singleton server list and reports the invalid size,Compare empty and singleton and three-server lists
+ZOOKEEPER-786,shared_state,The client records local and remote addresses and later reads those fields instead of consulting the live socket key,Read diagnostic text during disconnect and while connected
+ZOOKEEPER-907,context_transfer,LearnerHandler gives both sync and ordinary requests an owner before submission in a patch with unrelated edits,Compare the owner on a sync request and an ordinary request from one learner
+FLINK-10204,representation,The stream copy branch transfers two longs instead of one int and marker equality compares operator IDs by value,Copy a latency marker followed by another record and verify both byte alignment and equality
+FLINK-10482,shared_state,Checkpoint counter updates use a guard on the in-progress count before decrementing,Compare completion and failure notifications when the count starts at zero and one
+FLINK-1119,configuration,The default task manager slot count becomes one and negative counts fall back to one,Compare omitted and explicitly positive slot counts
+FLINK-14952,configuration,The default blocking shuffle storage switches from automatic selection to files,Compare memory accounting under file and memory-mapped storage
+FLINK-15152,exception_transfer,The asynchronous error branch restarts the checkpoint scheduler after failed termination,Fail a stop attempt and check whether periodic checkpoint scheduling resumes
+FLINK-15308,configuration,Shuffle compression is gated on blocking partitions on both producer and consumer paths,Compare paired compressed and uncompressed transfers for blocking and pipelined partitions
+FLINK-15437,context_transfer,Decoded dynamic properties are written to the effective configuration used for deployment,Compare the final memory option with and without a command-line override
+FLINK-16262,context_transfer,Creation of the transactional producer runs under a captured context class loader,Compare context loaders before dispatch and inside the worker
+FLINK-16626,lifecycle,REST registration checks handler identity and termination stores the future,Register one instance twice versus two distinct instances and count close calls
+FLINK-17341,shared_state,Slot cleanup takes a set of allocation IDs instead of advancing the live slot iterator while freeing entries,Free one slot during iteration over two active allocations
+FLINK-19401,state_restore,Recovery skips repeated downloads if the initial checkpoint pointers are already present,Repeat recovery with unchanged pointers then replace one of them
+FLINK-19552,ordering,Retrieval of the preferred slot profile becomes synchronous before the physical slot request,Release a shared slot before delayed preferences complete and compare with immediate preferences
+FLINK-19816,ordering,Dispatcher job removal and termination registration follow the asynchronous cleanup decision,Delay termination and check when a new job can reuse the same ID
+FLINK-2009,configuration,Topology construction recognizes forced operator chaining when ordinary chaining is disabled,Compare time windows with ordinary chaining disabled and a required fused operator
+FLINK-20615,lifecycle,Connection creation no longer leaves a failed client future reusable for the same key,Fail the first connection then retry the same ID and compare with a fresh ID
+FLINK-20646,registration,ReduceTransformation registers the state backend as a managed memory use case,Compare the declared use cases for reduce and a different stateful operator
+FLINK-20944,configuration,Web monitor address resolution policy depends on the configured service exposure,Compare ClusterIP and externally exposed services before resolving the endpoint
+FLINK-21685,lifecycle,The Kubernetes client factory receives component identity and the client owns a blocking IO executor,Compare client and executor lifetimes across a restart and a fresh deployment
+FLINK-22966,representation,Two keyed state accessors return an empty list when no handles are present,Rescale a subtask with absent versus populated state handles
+FLINK-24789,lifecycle,Checkpoint cleaner ownership moves to the caller with closeAsync in the termination chain,Compare cleanup before and after the last outstanding checkpoint finishes
+FLINK-25454,ordering,Throughput measurement resumes directly instead of from an availability completion callback,Compare measurement timestamps for immediate and delayed availability
+FLINK-27944,registration,Input channel metrics are constructed outside individual input gate creation and passed to the gates,Compare metric registrations for one input and two union inputs
+FLINK-28274,configuration,Continuous file monitoring is forced to run without parallelism,Change job parallelism and observe the monitor parallelism
+FLINK-28984,lifecycle,The checkpoint stream and path become volatile and the close path changes when closed is set,Compare successful close with a flush failure and a concurrent cancellation
+FLINK-29576,shared_state,Parallel serialization produces futures grouped by job vertex instead of a shared mutable result list,Wait for parallel completions in reverse order and compare the resulting provider set
+FLINK-29816,exception_transfer,StreamTask tracks a restoring phase and handles errors in that phase as well as while running,Deliver the same exception before and after restore completes
+FLINK-3021,context_transfer,An input format is placed in a dedicated input format vertex and task configuration during job graph assembly,Compare loading a user input format in a worker and on the job manager
+FLINK-3032,uncertain,The modified production Java line only prints the classpath and does not by itself correct a dependency conflict,Compare packaged dependencies and the effective classpath separately
+FLINK-31974,exception_transfer,The fatal-exit handler unwraps a completion exception and checks for a Kubernetes client exception,Compare the same client error delivered directly and wrapped in a future
+FLINK-3260,lifecycle,A failure transition is ignored for finished vertices as well as canceled vertices,Deliver a late failure to finished and running vertices
+FLINK-32945,state_restore,Restored vertices are registered with the end-of-data listener,Compare listener membership for a restored vertex and a newly started one
+FLINK-33248,validation,Watermark argument handling checks a null or empty argument list before indexing,Compare zero arguments with one valid argument
+FLINK-33323,ordering,Batch shuffle shutdown stops the IO executor gracefully before destroying the read buffer pool,Delay an outstanding read during shutdown and record buffer release order
+FLINK-3410,configuration,The restart policy distinguishes an unspecified retry count from zero which selects no restart,Compare omitted and zero and positive retry counts
+FLINK-34518,state_restore,Suspension can override the archived execution status while the scheduler is restarting,Compare archived status and retained checkpoints when suspending during restart and during execution
+FLINK-38098,representation,The heartbeat request constructor binds expiredTimestamp to its JSON property,Round trip the heartbeat timestamp and compare it with the original
+FLINK-38585,context_transfer,Python interpreter setup recognizes an executable inside the target directory of a shipped archive,Compare the resolved interpreter for an archive alias and an absolute executable
+FLINK-38704,representation,Reporter configuration reads the object value and converts it to a string before falling back to defaults,Compare Integer and String port values and an absent key
+FLINK-4998,validation,The YARN resource check compares requested slots against configured virtual cores,Compare a slot count equal to the core count with a larger request
+FLINK-6541,lifecycle,Upload and temporary directory preparation creates missing parent directories,Compare a missing parent directory with an existing writable directory
+FLINK-6646,lifecycle,Deployment passes the application-specific directory through the environment and moves cleanup out of client shutdown,Close a client while the application still needs the staged files
+FLINK-7294,context_transfer,The Mesos framework role is passed into both scalar and range resource construction,Compare the assigned resource roles under default and named frameworks
+FLINK-7540,representation,Actor creation uses the canonical hostname to align with discovery,Compare discovery of the same host by mixed case and canonical names
+FLINK-7732,validation,The consumer filters sentinel offsets before delegating the commit and checks the processed offset,Compare a real offset of zero with an uninitialized partition
+FLINK-7978,shared_state,Transactional ID allocation accounts for the number of parallel subtasks when constructing the abort set,Compare ID intersections across subtasks at small and large parallelism
+FLINK-8740,lifecycle,The job manager obtains job metric groups through a factory when it creates a job,Resubmit the same job ID and check whether the new group is registered
+FLINK-9339,registration,The REST endpoint adds accumulator handlers with their own message headers,Compare registered job and subtask accumulator routes with the UI requests
+FLINK-9458,lifecycle,The slot usability check requires both a locked location and a live shared slot,Compare a missing shared slot with a released and a live one
+FLINK-9842,context_transfer,Blob client construction receives cluster configuration through the upload handler,Compare configuration identity at registration and upload with a nondefault option
