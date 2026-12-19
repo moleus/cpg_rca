@@ -8,15 +8,15 @@
 @media(max-width:800px){.lead{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.numbers{grid-template-columns:1fr 1fr}.bar{grid-template-columns:minmax(0,1fr) 85px 60px;column-gap:8px;row-gap:7px;padding:6px 8px;font-size:14px}.bar .track{grid-row:2;grid-column:1/-1}.axis span:nth-child(2){display:none}.tools{grid-template-columns:1fr 1fr}.tools button{grid-column:1/-1}.compare{grid-template-columns:1fr}header>div,main,footer{padding-left:15px;padding-right:15px}.card,section.block{padding:16px}.numbers b{font-size:22px}.controls label:first-child{grid-column:1/-1}td,th{padding:9px 5px}header .line{font-size:11px}.col-repo{display:none}header p{font-size:16px}.card strong{font-size:29px}h2{font-size:23px}.detail{padding:10px}.tools label,.controls label{font-size:12px}}@media(max-width:420px){.bar{font-size:13px;grid-template-columns:minmax(0,1fr) 74px 55px}.bar strong{font-size:12px}.numbers div{padding:10px}.badge{font-size:11px}table,td button{font-size:12px}select{font-size:14px}.line span{max-width:170px}.tools{grid-template-columns:1fr}.controls{gap:9px}}
 </style></head>
 <body><header><div>
-<div class="line"><span>RCA &nbsp; / &nbsp; 19 ДЕКАБРЯ 2026</span><a href="https://github.com/moleus/cpg_rca/tree/research/rca-evidence-2026-12-19/research/rca-evidence/deep" target="_blank" rel="noopener">Открыть исследование ↗</a></div>
+<div class="line"><span>RCA &nbsp; / &nbsp; 19 ДЕКАБРЯ 2026</span><a href="https://github.com/moleus/cpg_rca/tree/research/rca-evidence-2026-12-19/research/rca-evidence/deep" target="_blank" rel="noopener">Открыть исследование →</a></div>
 <h1>Где граф помогает<br>найти ошибку</h1>
-<p>3 356 заявок Apache и 360 запусков RCAEval. Для кода проверяем совпадение с правкой разработчика. В микросервисах известен сервис, где экспериментаторы внесли неисправность.</p>
+<p>3 356 заявок Apache и 360 запусков RCAEval. Для кода проверяем совпадение с правкой разработчика. В микросервисах известен сервис, где экспериментаторы внесли неисправность.</p><a style="color:#e6f4f2" href="#catalog">Перейти к каталогу 4 791 исправления в 20 проектах →</a>
 </div></header>
 <main>
 <section class="lead">
-<article class="card"><small>Статические вызовы · файлы</small><strong>618 → 625 из 1 114</strong><p>Переход к вызывающим методам добавил семь попаданий в первую десятку. Подсказка самого файла логгера дала 626. Два имени в тексте дали 625.</p><button data-jump="audit">Разобрать расхождения ↘</button></article>
-<article class="card"><small>Передача значений · методы</small><strong>158 → 158 из 929</strong><p>При исключении правок в методе печати поиск по именам и тексту, переход к вызывающему и поиск источников значений дали одинаковое число попаданий на шести новых проектах. Исходный протокол.</p><button data-jump="method">Проверить методы ↘</button></article>
-<article class="card"><small>Вложенные вызовы · сервисы</small><strong>80 → 104 из 120</strong><p>В Train Ticket вычитание ожидания дочерних запросов помогло при оценке по p95. Обычное среднее дало 106, агрегат без связей — 108, среднее с точными связями — 110.</p><button data-jump="tt">Сравнить время ↘</button></article>
+<article class="card"><small>Статические вызовы · файлы</small><strong>618 → 625 из 1 114</strong><p>Переход к вызывающим методам добавил семь попаданий в первую десятку. Подсказка самого файла логгера дала 626. Два имени в тексте дали 625.</p><button data-jump="audit">Разобрать расхождения →</button></article>
+<article class="card"><small>Передача значений · методы</small><strong>158 → 158 из 929</strong><p>При исключении правок в методе печати поиск по именам и тексту, переход к вызывающему и поиск источников значений дали одинаковое число попаданий на шести новых проектах. Исходный протокол.</p><button data-jump="method">Проверить методы →</button></article>
+<article class="card"><small>Вложенные вызовы · сервисы</small><strong>80 → 104 из 120</strong><p>В Train Ticket вычитание ожидания дочерних запросов помогло при оценке по p95. Обычное среднее дало 106, агрегат без связей — 108, среднее с точными связями — 110.</p><button data-jump="tt">Сравнить время →</button></article>
 </section>
 <section class="block" id="work">
 <div class="head"><h2>Сравнить на тех же случаях</h2><button id="reset">Сбросить</button></div>
@@ -42,6 +42,17 @@
 <p class="muted">Нажмите на ключ, чтобы увидеть детали. Поиск и фильтр исхода меняют только таблицу. Прочерк означает, что для правильного ответа нет сохранённого ранга.</p>
 <div class="scroller"><table><thead><tr><th>Случай</th><th class="col-repo">Проект</th><th class="num">Ранг А</th><th class="num">Ранг Б</th><th>Исход</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="between"><span id="paging" class="muted"></span><div class="nav"><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Вперёд">→</button></div></div>
+</section>
+<section class="block">
+<div id="catalog" class="head"><h2>Каталог исправлений Apache</h2><span id="found" class="muted"></span></div>
+<p class="dim">4 791 уникальное исправление с логами. 3 356 из них вошли в эксперименты выше. В каталоге также есть проекты Atlas и задачи, исключённые при проверке пересечений. Ссылки открывают карточку Jira, дерево до патча и сам патч.</p>
+<div class="controls">
+<label>Ключ или хеш коммита<input id="ticket" type="search" placeholder="Например, AMQ-9430"></label>
+<label>Проект<select id="project"></select></label>
+<label>Участие в эксперименте<select id="part"></select></label>
+<button id="downloadCases">Скачать выборку CSV ↓</button></div>
+<div class="scroller"><table><thead><tr><th>Заявка</th><th>Проект</th><th>Строк лога</th><th>Файлов</th><th>Код до правки</th><th>Патч</th><th>Группа</th></tr></thead><tbody id="inventory"></tbody></table></div>
+<div class="between"><span id="limits" class="muted"></span><div class="nav"><button id="back" aria-label="Предыдущие заявки">←</button><button id="forth" aria-label="Следующие заявки">→</button></div></div>
 </section>
 <section class="block">
 <h2>Как читать результаты</h2>
@@ -127,7 +138,7 @@ function filterRows(){
  list=sample.filter(r=>(!term||[r.k,r.s,r.p,...(r.paths||[])].join(' ').toLowerCase().includes(term))&&(eff==='all'||(eff==='changed'?['gain','loss'].includes(kind(r)):kind(r)===eff)));
  page=0;rows()
 }
-function link(h,t){return '<a target="_blank" rel="noopener noreferrer" href="'+esc(h)+'">'+esc(t)+' ↗</a>'}
+function link(h,t){return '<a target="_blank" rel="noopener noreferrer" href="'+esc(h)+'">'+esc(t)+' →</a>'}
 const pathURL=p=>p.split('/').map(encodeURIComponent).join('/');
 function detail(r){
  const c=r.c;
@@ -171,5 +182,32 @@ for(const id of ['cut','cohort','extra','left','right'])$(id).onchange=render;
 $('find').oninput=filterRows;$('effect').onchange=filterRows;
 $('prev').onclick=()=>{page--;rows()};$('next').onclick=()=>{page++;rows()};
 document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{configure(b.dataset.jump,true);$('work').scrollIntoView({block:'start'})});
-configure('audit')
+configure('audit');
+const role={'dev':'Разработка','test':'Первый перенос','fresh':'Второй перенос','':'Вне эксперимента'};
+opt('project',[['all','Все проекты'],...[...new Set(db.catalog.map(z=>z[1]))].sort().map(p=>[p,p])],'all');
+opt('part',[['all','Все заявки'],...Object.entries(role)],'all');
+let startCase=0, results=[];
+const browse=()=>{
+ const items=results.slice(startCase,startCase+12);
+ $('found').textContent=number(results.length)+' из 4 791';
+ $('inventory').innerHTML=items.map(([id,p,s,parent,fix,n,f])=>{
+ const root='https://github.com/apache/'+p;
+ return '<tr><td>'+link('https://issues.apache.org/jira/browse/'+id,id)+'</td><td>'+esc(p)+'</td><td>'+esc(n)+'</td><td>'+esc(f)+'</td><td>'+link(root+'/tree/'+parent,parent.slice(0,8))+'</td><td>'+link(root+'/commit/'+fix,fix.slice(0,8))+'</td><td>'+role[s]+'</td></tr>'
+ }).join('')||'<tr><td colspan="7">Нет подходящих заявок.</td></tr>';
+ $('back').disabled=startCase===0;$('forth').disabled=startCase+12>=results.length;$('downloadCases').disabled=!items.length;
+ $('limits').textContent=items.length?(startCase+1)+'–'+(startCase+items.length)+' из '+number(results.length):'0 строк';
+};
+const searchCatalog=()=>{
+ const p=$('project').value, q=$('ticket').value.trim().toLowerCase(), s=$('part').value;
+ results=db.catalog.filter(r=>(s==='all'||s===r[2])&&(p==='all'||p===r[1])&&(!q||[r[0],r[3],r[4]].some(x=>x.toLowerCase().includes(q))));
+ startCase=0;browse()
+};
+$('ticket').oninput=searchCatalog;$('project').onchange=searchCatalog;$('part').onchange=searchCatalog;
+$('back').onclick=()=>{startCase-=12;browse()};$('forth').onclick=()=>{startCase+=12;browse()};
+$('downloadCases').onclick=()=>{
+ const lines=['issue,repo,sample,parent,fix,log_lines,files,source,fields_sha256,issue_url,fix_url',...results.map(r=>[...r,'https://issues.apache.org/jira/browse/'+r[0],'https://github.com/apache/'+r[1]+'/commit/'+r[4]].map(v=>'"'+v.replaceAll('"','""')+'"').join(','))];
+ const href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=href;a.download='apache-'+results.length+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(href),2000)
+};
+searchCatalog()
 </script></body></html>

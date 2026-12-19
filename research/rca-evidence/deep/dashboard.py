@@ -179,7 +179,25 @@ def services():
 
 
 if __name__ == "__main__":
-    data = {"a": apache(), "r": services()}
+    catalog = [
+        [
+            r[k]
+            for k in (
+                "issue",
+                "repo",
+                "sample",
+                "parent",
+                "fix",
+                "log_lines",
+                "files",
+                "source",
+                "fields_sha256",
+            )
+        ]
+        for r in read(BASE / "catalog.csv")
+    ]
+    assert len(catalog) == 4791
+    data = {"a": apache(), "r": services(), "catalog": catalog}
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace(
         "<", "\\u003c"
     )

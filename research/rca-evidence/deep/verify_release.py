@@ -113,6 +113,9 @@ def main():
     )
     assert {r["k"] for r in content["a"]} == {r["key"] for r in splits}
     assert {r["k"] for r in content["r"]} == {r["case"] for r in cases}
+    assert {r[0] for r in content["catalog"]} == {
+        r["issue"] for r in read("catalog.csv")
+    }
     print("Interactive report includes all public case keys.")
 
 
