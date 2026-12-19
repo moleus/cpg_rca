@@ -1,0 +1,30 @@
+all 120 switch 37 control switch 17
+mean 78 vs mean (0, 0, 0, 0, 1.0)
+linked_mean 82 vs mean (5, 1, 3, 1, 0.5)
+fixed 30 vs mean (26, 74, 8, 27, 0.006231416133232415)
+gap 26 vs mean (25, 77, 8, 28, 0.0029315566644072533)
+gate 99 vs mean (25, 4, 8, 4, 0.02783203125)
+gate_linked 102 vs mean (28, 4, 9, 4, 0.01513671875)
+gate_linked vs gate (3, 0, 1, 0, 1.0)
+sim_switch 10 17.76 26
+sim_hit 61 66.05 72
+RE3-TT 30 switch 30 control switch 5
+mean 1 vs mean (0, 0, 0, 0, 1.0)
+linked_mean 0 vs mean (0, 1, 0, 1, 1.0)
+fixed 27 vs mean (26, 0, 8, 0, 0.0078125)
+gap 26 vs mean (25, 0, 8, 0, 0.0078125)
+gate 26 vs mean (25, 0, 8, 0, 0.0078125)
+gate_linked 26 vs mean (25, 0, 8, 0, 0.0078125)
+gate_linked vs gate (0, 0, 0, 0, 1.0)
+sim_switch 2 4.14 8
+sim_hit 0 0.79 3
+RE2-TT 90 switch 7 control switch 12
+mean 77 vs mean (0, 0, 0, 0, 1.0)
+linked_mean 82 vs mean (5, 0, 3, 0, 0.25)
+fixed 3 vs mean (0, 74, 0, 27, 1.4901161193847656e-08)
+gap 0 vs mean (0, 77, 0, 28, 7.450580596923828e-09)
+gate 73 vs mean (0, 4, 0, 4, 0.125)
+gate_linked 76 vs mean (3, 4, 1, 4, 1.0)
+gate_linked vs gate (3, 0, 1, 0, 1.0)
+sim_switch 7 13.62 20
+sim_hit 60 65.26 71

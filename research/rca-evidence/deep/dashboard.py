@@ -17,6 +17,8 @@ def nums(row, names):
 
 def apache():
     learning = indexed("learning.csv")
+    names = indexed("audit/names.csv")
+    ablation = indexed("ablation.csv")
     allrows = []
     for base, splits in [(BASE, ["dev", "test"]), (BASE / "fresh", ["fresh"])]:
         labels = {x["issue"]: x for x in records(base, "answers")}
@@ -65,7 +67,11 @@ def apache():
                     audit[k], "bm25 anchor caller pair pair12 arity unique outside stem"
                 )
             if k in learning:
-                vals["learn"] = nums(learning[k], "text location calls sources")
+                vals["learn"] = (
+                    nums(learning[k], "text location calls sources")
+                    + nums(names[k], "location8 location32 calls32")
+                    + nums(ablation[k], "onehop incoming outgoing fields")
+                )
             # Display only public Git paths. The current report text is never serialized.
             anchors = []
             for selection in sorted(x["sites"], key=lambda t: -t["weight"]):
@@ -109,6 +115,11 @@ def services():
     ob = indexed(rpc / "base.csv", "case")
     dynamic = indexed(rpc / "dynamic.csv", "case", "base")
     tt = indexed(rpc / "timing.csv", "case")
+    short = indexed(rpc / "gate.csv", "case")
+    early = defaultdict(dict)
+    for row in read(rpc / "onset.csv"):
+        if row["minimum"] == "20" and row["before"] == row["after"]:
+            early[row["case"]][int(row["after"])] = row
     service = defaultdict(list)
     for x in read(rpc / "train_features.csv"):
         if min(int(x["before_n"]), int(x["after_n"])) < 20:
@@ -135,6 +146,14 @@ def services():
             values["tt"] = nums(
                 tt[k], "raw time linked raw_avg mass time_avg linked_avg raw90 linked90"
             )
+            values["pause"] = nums(
+                short[k], "mean linked_mean fixed gap gate gate_linked"
+            )
+            values["window"] = [
+                int(early[k][n][tag])
+                for n in (60, 90, 105, 120, 180, 300)
+                for tag in ("mean", "linked_mean")
+            ]
             pool = service[k]
             keep = {r["service"]}
             for i, j in [(1, 2), (3, 4)]:
