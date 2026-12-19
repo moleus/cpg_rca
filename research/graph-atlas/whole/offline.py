@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 
@@ -16,7 +17,7 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def verify(full=False):
+def verify(full=False, jobs=1):
     if not __debug__:
         raise RuntimeError("Enable assertions")
     here = Path(__file__).resolve().parent
@@ -31,40 +32,71 @@ def verify(full=False):
             print("checking", *args, flush=True)
             subprocess.run([sys.executable, "-B", *args], cwd=base, check=True)
 
-        command("audit_dump.py")
-        for group in ("sqoop", "new", "past"):
-            command("verify.py", group)
-        command("verify_extra.py")
-        command("verify_overlay.py")
-        command("verify_placebo.py")
-        command("verify_placebo.py", "--sample")
-        command("pack.py", "--unpack", "../expanded")
-        command("verify_extra.py", "--sample", "--methods", "../expanded")
-        for group in ("new", "past"):
-            command("inference.py", group)
-        for job in (
-            "ninth_replay",
-            "alignment_stats",
-            "line_audit",
-            "observations",
-            "sensitivity",
-        ):
-            command(job + ".py")
-        command("prospective_stats.py")
-        if (base / "results/ninth/budget-build.csv").exists():
-            command("root_budget.py")
         later = (base / "results/tenth/tenth-gate.csv").exists()
-        if later:
+
+        def historical():
+            command("audit_dump.py")
+            for group in ("sqoop", "new", "past"):
+                command("verify.py", group)
+            for name in ("verify_extra.py", "verify_overlay.py", "verify_placebo.py"):
+                command(name)
+            command("verify_placebo.py", "--sample")
+            command("pack.py", "--unpack", "../expanded")
+            command("verify_extra.py", "--sample", "--methods", "../expanded")
+
+        def prospect(*args):
             for job in (
                 "ninth_replay",
                 "alignment_stats",
                 "line_audit",
                 "prospective_stats",
             ):
-                command(job + ".py", "--tenth")
-        if full:
-            for job in ("calibrate_groups", "factor", "random_roots"):
-                command(job + ".py")
+                command(job + ".py", *args)
+
+        def graph_controls():
+            # chance.py independently checks the published factor-ranks table.
+            if full:
+                command("factor.py")
+            command("chance.py")
+
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            tasks = [
+                pool.submit(historical),
+                pool.submit(prospect),
+                pool.submit(graph_controls),
+            ]
+            if full:
+                tasks.extend(
+                    pool.submit(command, j)
+                    for j in ("random_roots.py", "calibrate_groups.py")
+                )
+            if later:
+                tasks.extend(
+                    [
+                        pool.submit(prospect, "--tenth"),
+                        pool.submit(command, "chance.py", "--tenth"),
+                    ]
+                )
+                if (base / "results/tenth/window-build.csv").exists():
+                    tasks.append(pool.submit(command, "window_stats.py", "--tenth"))
+            tasks.extend(
+                pool.submit(command, "inference.py", g) for g in ("new", "past")
+            )
+            tasks.extend(
+                pool.submit(command, job)
+                for job in (
+                    "observations.py",
+                    "capture_stats.py",
+                    "root_budget.py",
+                    "window_stats.py",
+                )
+            )
+            for task in tasks:
+                task.result()
+        # This reader needs complete factor-ranks and root-ranks streams.
+        command("sensitivity.py")
+        if later:
+            command("inventory.py")
         command("report.py", "../report.html", *(["--tenth"] if later else []))
         scanned = 0
         for p in (here / "results").rglob("*"):
@@ -90,4 +122,12 @@ if __name__ == "__main__":
         action="store_true",
         help="include NumPy checks on all factor and observation simulations",
     )
-    verify(p.parse_args().full)
+    p.add_argument(
+        "--jobs",
+        type=int,
+        default=1,
+        choices=range(1, 9),
+        help="maximum concurrent numerical checks",
+    )
+    args = p.parse_args()
+    verify(args.full, args.jobs)
