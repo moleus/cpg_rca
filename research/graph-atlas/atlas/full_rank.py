@@ -9,15 +9,17 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
 from threadpoolctl import threadpool_limits
-from .report import by_key
+
 from .ninth import dest, write_csv
+from .report import by_key
 
 sys.path.insert(0, str(Path("whole").resolve()))
-from source import prod, work
 from rescue import PINS
+from source import prod, work
 
 published = Path("whole/results")
 historical = by_key("through-eight")
@@ -41,7 +43,11 @@ def worst(v):
 
 
 def lookup(folder, key, build):
-    folders = [folder, work / ("repaired" if key in PINS else "main")]
+    folders = [
+        folder,
+        work / "historical-methods",
+        work / ("repaired" if key in PINS else "main"),
+    ]
     for parent in folders:
         path = parent / (key + ".all.tsv.gz")
         if path.exists():

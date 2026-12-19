@@ -5,23 +5,31 @@ use File::Temp qw(tempdir);
 use IO::Compress::Gzip qw(gzip);
 use Digest::SHA;
 use Time::HiRes qw(usleep);
-my ($folder,$prefix,$work) = @ARGV;
+my ($folder,$prefix,$work,$archive) = @ARGV;
 die "expected method directory, release prefix and scratch directory\n" unless defined $work && -d $work;
 my $dir = tempdir(DIR=>$work,CLEANUP=>1);
 my $pace = $ENV{ATLAS_PACE_MS} // 0;
 die "invalid pace" unless $pace =~ /^\d+$/;
 my (%cases,%build,%rank,@keys);
-open my $inv,'<',"$folder/inventory.csv" or die $!;
-die "inventory header" unless <$inv> eq "issue,methods,values,graph,bytes,sha256\n";
+open my $inv,'<',($archive // "$folder/inventory.csv") or die $!;
+my $header_line=defined $archive ? "issue,repo,parent,methods,values,graph,sha256" : "issue,methods,values,graph,bytes,sha256";
+die "inventory header" unless <$inv> eq "$header_line\n";
 while (<$inv>) {
     chomp;
-    my ($k,$n,$v,$id,$size,$hash) = split /,/;
+    my ($k,$n,$v,$id,$size,$hash,$repo,$parent);
+    if (defined $archive) { ($k,$repo,$parent,$n,$v,$id,$hash) = split /,/ }
+    else { ($k,$n,$v,$id,$size,$hash) = split /,/ }
     die $k if exists $cases{$k} || $k !~ /^[A-Z0-9]+-\d+$/;
     my $path = "$folder/$k.all.tsv.gz";
-    open my $h,'<:raw',$path or die $!;
-    die $k unless -s $path == $size && Digest::SHA->new(256)->addfile($h)->hexdigest eq $hash;
+    my $h;
+    if (defined $archive) { open $h,'-|','gzip','-dc',$path or die $! }
+    else {
+        open $h,'<:raw',$path or die $!;
+        die $k unless -s $path == $size;
+    }
+    die $k unless Digest::SHA->new(256)->addfile($h)->hexdigest eq $hash;
     close $h or die $!;
-    $cases{$k}=[$n,$v,$id];
+    $cases{$k}=[$n,$v,$id,$repo,$parent];
     push @keys,$k;
 }
 die "empty inventory" unless @keys;
@@ -37,7 +45,8 @@ for my $tag (qw(build ranks)) {
         my $k=$r{issue};
         die "unspecified case $k" unless exists $cases{$k};
         if ($tag eq 'build') {
-            my ($n,$v,$id) = @{$cases{$k}};
+            my ($n,$v,$id,$repo,$parent) = @{$cases{$k}};
+            die "archive $k" if defined $archive && ($repo ne $r{repo} || $parent ne $r{parent});
             die "build $k" if $build{$k}++ || $n != $r{methods} || $v != $r{visited_values} || $id ne $r{digest};
         } else {
             die "ranks $k" if $rank{$k};

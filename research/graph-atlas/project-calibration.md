@@ -21,4 +21,11 @@ python3 -Bm atlas.full_rank "$W" development &&
 python3 -Bm atlas.full_rank "$W" ninth
 ```
 
-[Implementation](atlas/full_rank.py) · [Control tests](atlas/test_full_rank.py) · [All-method prior and store controls](project-ranking.md)
+For an offline historical replay, unpack the verified [project bundles](whole/results/past-methods) under RUN/historical-methods. The archived replay needs all 313 entries and the completed past build, rank, feature and target tables. Partial releases are checkpoints. The batch command checks the uncompressed projections against the bundle inventory and the compiler table before scoring.
+
+```sh
+(cd whole && python3 -B pack.py --unpack "$RUN/historical-methods") &&
+perl atlas/project_batch.pl "$RUN/historical-methods" whole/results/past "$RUN" whole/results/past-methods/inventory.csv > "$RUN/past-ranking.csv"
+```
+
+[Implementation](atlas/full_rank.py) · [Control tests](atlas/test_full_rank.py) · [All-method prior and store controls](project-ranking.md) · [Additional graph relations](project-overlay.md)

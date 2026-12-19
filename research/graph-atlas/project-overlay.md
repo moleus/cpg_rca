@@ -1,0 +1,25 @@
+# Recovering missed dependencies
+
+This exploratory protocol follows three negative results from [the intervention suite](whole/results/probes.csv). The [separate visitor](runtime/Overlay.java) extends reachability in a separate build directory. The regular visitor, stored rankings and test data are unchanged. The protocol is a checkpoint before JVM validation. It makes no claim of improved coverage or recall.
+
+| Mechanism | Edge under test | Remaining risk |
+|---|---|---|
+| Array writes | From the assigned expression to reads of the same array declaration, unless both indexes are known distinct integer literals | Aliases, loops, overwrites, order, compound writes and object identity |
+| Exception control | From an explicit throw in a directly called method to the first compatible handler parameter and calls in its block | Nested catches, implicit exceptions, rethrow, deferred execution and intervening handlers |
+| Virtual calls | From overriding results to base results, and from base parameters to overriding parameters, using compiler-checked overrides | The actual receiver may be a different implementation. Missing types can prevent a match. |
+
+The primary graph digest excludes the extra edges. Each additional relation is measured alone and in combination with the same unlimited receiver traversal. Every previously positive distance must be retained or shortened. Record all positive distances by method ID. For negative controls keep other slots, other arrays, overwritten cells, an earlier read, another implementation, an overload and an incompatible handler. Changing one input in an authored fixture checks that example only. A conservative static analysis may deliberately include a path that did not affect the two observed executions.
+
+Recompute the original 20 fixture observations and graph digests before crediting any recovery. Run all 28 earlier full-tree builds to compare every original unrestricted distance with the archived sparse table. Check input manifests, graph digests, node and edge counts, the original rank, reachable candidates and targets. Compare method ranks both on the original pool and on all declarations plus unmatched prior methods. Apply the same 0.32/(3+d) increment with worst ties. This experiment is developmental. It never replaces a frozen test.
+
+## Cloud replay
+
+From the atlas directory use JDK 21, the full [whole-source cache](whole/README.md) with absolute RUN and ATLAS, and a fresh RUN/overlay. Only the authored fixtures are executed. Apache project code is parsed without annotation processors.
+
+```sh
+python3 -Bm atlas.overlay probes &&
+python3 -Bm atlas.overlay graphs &&
+python3 -Bm atlas.overlay score
+```
+
+[The runner](atlas/overlay.py) writes probes.csv, distances.tsv.gz and ranks.csv under RUN/overlay. The graphs step accepts the existing whole/run.py project and issue selectors for resumption. Scoring requires all 28 builds. Use a fresh directory after changing the compiler. To retain every extra edge for one report, add --dump to a separate graphs run and inspect the L records.
