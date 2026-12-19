@@ -8,7 +8,11 @@
 #include <set>
 #include <tuple>
 using namespace std;
+#ifdef INTAKE
+constexpr int K = 12;
+#else
 constexpr int K = 5;
+#endif
 using Key = unsigned long long;
 struct Call {
   int sig, line;

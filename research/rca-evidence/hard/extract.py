@@ -10,17 +10,20 @@ def decode(blob):
 
 
 BROAD = "--broad" in sys.argv
-BINARY = TEMP / ("walk" if BROAD else "resolve")
+INTAKE = "--intake" in sys.argv
+assert not (INTAKE and BROAD)
+BINARY = TEMP / ("intake" if INTAKE else "walk" if BROAD else "resolve")
 
 
 def run(repo):
     group = by(table("sample.csv"), "repo")[repo]
     wanted = {r["key"] for r in group}
     data = json.loads((TEMP / "input.json").read_bytes())
+    views = json.loads((TEMP / "intake.json").read_bytes()) if INTAKE else {}
     seeds = {
         d["issue"]: d["sites"] for d in jsondata("features") if d["issue"] in wanted
     }
-    text = TEMP / (repo + ".queries")
+    text = TEMP / (repo + (".intake_queries" if INTAKE else ".queries"))
     with text.open("w") as f:
         print(
             "key",
@@ -33,11 +36,13 @@ def run(repo):
             file=f,
         )
         for k in sorted(wanted):
-            print(k, *data[k]["terms"], sep="\t", file=f)
+            print(k, *views.get(k, data[k]["terms"]), sep="\t", file=f)
     con = sqlite3.connect(
         "file:" + str(dbroot(repo) / (repo + ".sqlite")) + "?mode=ro", uri=True
     )
-    target = TEMP / (repo + (".wide.gz" if BROAD else ".pool.gz"))
+    target = TEMP / (
+        repo + (".intake.gz" if INTAKE else ".wide.gz" if BROAD else ".pool.gz")
+    )
     if BROAD:
         diagnostics = json.loads((TEMP / "file.json").read_bytes())
     tmp = target.with_suffix(".stage")
@@ -118,7 +123,7 @@ if __name__ == "__main__":
             "g++",
             "-O3",
             "-std=c++17",
-            *(["-DBROAD"] if BROAD else []),
+            *(["-DBROAD"] if BROAD else ["-DINTAKE"] if INTAKE else []),
             str(HERE / "probe.cpp"),
             "-o",
             str(BINARY),
@@ -129,7 +134,7 @@ if __name__ == "__main__":
         list(
             pool.map(
                 run,
-                [a for a in sys.argv[1:] if a != "--broad"]
+                [a for a in sys.argv[1:] if a not in ["--broad", "--intake"]]
                 or "storm cassandra hadoop hive hbase ignite nifi ozone accumulo activemq".split(),
             )
         )
