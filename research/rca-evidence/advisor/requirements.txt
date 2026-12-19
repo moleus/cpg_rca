@@ -1,0 +1,9 @@
+numpy==2.3.5
+scipy==1.17.0
+networkx==3.6.1
+pydot==4.0.1
+graphviz==0.21
+pyparsing==3.3.4
+scikit-learn==1.8.0
+tree-sitter==0.27.0
+tree-sitter-java==0.23.5

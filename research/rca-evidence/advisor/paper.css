@@ -1,0 +1,20 @@
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;color:#142f39;font:16px/1.41 'Liberation Sans',sans-serif}
+section{padding:14mm 17mm;width:210mm;height:296.8mm;break-after:page}
+section:last-of-type{break-after:auto}
+header{display:flex;justify-content:space-between;font:600 12px 'Liberation Sans',sans-serif;color:#25665b;letter-spacing:1.3px;padding-bottom:11px;border-bottom:1px solid #96b5ae;margin-bottom:21px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.015em;margin:0 0 .58em}
+h1{font-size:1.92em}
+section:first-child h1{font-size:2.55em;letter-spacing:-.028em;max-width:95%}
+h2{font-size:1.24em;color:#106757;margin-top:1.12em}
+p{margin:0 0 .76em}
+strong,b{color:#0a4f49}
+blockquote{border-left:4px solid #c67036;padding:13px 15px;color:#0f5050;background:#f0f5f2;font-weight:600;margin:1.2em 0;line-height:1.42}
+blockquote p{margin:0}
+table{width:100%;margin:1em 0;border-spacing:0;border-collapse:collapse;font:inherit;font-size:.88em}
+td,th{padding:.37em .55em;border-bottom:1px solid #d6e0e1}
+th{background:#154250;color:white;font-weight:600;text-align:left}
+tbody tr:nth-child(even){background:#f0f5f3}
+a{color:#006590;text-decoration:none}
+ul,ol{padding-left:1.3em} li{padding-left:.2em;margin-bottom:.3em}

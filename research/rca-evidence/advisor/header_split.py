@@ -104,7 +104,7 @@ def replay(repo, group, dataset, meta, answers, inputs, binary):
                 m[:, -len(TAIL) :] = x[:, 26:]
                 gold = flags(m, positive(answers[key]))
                 rec = dict(
-                    issue=key, repo=repo, donor=donor[key], n=len(dataset[key][1])
+                    issue=key, repo=repo, donor_issue=donor[key], n=len(dataset[key][1])
                 )
                 for tag, idx in zip(names, range(12), strict=True):
                     for col, a in [("logs", 0), ("add_headers", idx)]:
@@ -148,7 +148,7 @@ def rebuild():
     )
     records = {}
     for repo, g in sorted(by([meta[k] for k in data], "repo").items()):
-        path = CACHE / ("header_" + repo + ".json")
+        path = CACHE / ("header_v2_" + repo + ".json")
         if not (path.exists() and "--resume" in sys.argv):
             recs = replay(
                 repo, sorted(r["issue"] for r in g), data, meta, answers, inputs, binary
@@ -160,7 +160,7 @@ def rebuild():
     for k, r in meta.items():
         if k in records:
             continue
-        rec = dict(issue=k, repo=r["repo"], donor="", n=0)
+        rec = dict(issue=k, repo=r["repo"], donor_issue="", n=0)
         for tag in names:
             rec.update({tag: r["headers"], "can_" + tag: r["can_headers"]})
         records[k] = rec
