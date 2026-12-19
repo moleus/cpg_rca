@@ -1,0 +1,19 @@
+fresh 1114 aligned 692 lexical residue 610 repeated 385 different swaps 312
+n 692 method top1 top10 top30 mrr30 vs literal won lost p
+aligned 176 385 459 0.351 95 21 1.9726e-12
+literal 146 311 387 0.2854 0 0 1
+residue 87 273 358 0.2124 97 135 0.014954
+masked_residue 49 175 264 0.1298 64 200 1.7911e-17
+literal_masked 155 357 433 0.3138 71 25 2.8676e-06
+only_header 80 207 278 0.1722 43 147 1.6585e-14
+literal_header 164 341 407 0.3188 46 16 0.00017633
+aligned_header 195 402 476 0.3771 109 18 4.5696e-17
+unmatched 49 115 138 0.1011 35 231 1.3736e-36
+body 185 393 466 0.3647 107 25 2.7976e-13
+actual plus header vs static plus header (77, 16, 9.629776957272858e-11)
+n 385 method top1 top10 top30 mrr30 vs repeated_literal won lost p
+repeated 60 166 215 0.2457 64 12 1.0023e-09
+repeated_literal 38 114 157 0.1586 0 0 1
+repeated_residue 36 114 160 0.1565 66 66 1
+size / true Top10 / substituted mean and range 385 166 126.33 123 129
+size / true Top10 / substituted mean and range 312 136 96.33 93 99
