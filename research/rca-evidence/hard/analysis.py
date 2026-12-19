@@ -6,7 +6,21 @@ import sys
 from collections import Counter
 
 sys.path.insert(0, str(HERE.parent / "quality"))
-from statistics_paired import sign, interval
+from statistics_paired import sign
+
+
+def interval(rows, score):
+    # A stratified issue bootstrap is exactly a multinomial over the {-1, 0, 1} outcomes in each repository.
+    import numpy as np
+
+    rng = np.random.default_rng(20261219)
+    diff = np.zeros(20000)
+    for _, part in sorted(by(rows, "repo").items()):
+        v, c = np.unique([score(r) for r in part], return_counts=True)
+        diff += rng.multinomial(len(part), c / len(part), size=len(diff)) @ v
+    return [
+        round(float(z), 3) for z in np.percentile(100 * diff / len(rows), [2.5, 97.5])
+    ]
 
 
 def cases():
@@ -17,8 +31,20 @@ def cases():
     expanded = indexed(read("expanded.csv")) if (HERE / "expanded.csv").exists() else {}
     selector = indexed(read("selector.csv"))
     labels = indexed(read("labels_v2.csv"))
+    other = [
+        indexed(read(name + ".csv"))
+        for name in ("relaxed", "intake_counts", "stability", "intake")
+        if (HERE / (name + ".csv")).exists()
+    ]
     for r in rows:
         k = r["issue"]
+        for table in other:
+            assert all(r[j] == table[k][j] for j in r.keys() & table[k].keys())
+            r.update(table[k])
+        r["strict_original"] = int(
+            int(r["strict_clean"]) and int(r["unmodified"]) and int(r["no_token"])
+        )
+
         r.update(selector[k])
         r.update(labels[k])
         w = wide[k]
@@ -48,7 +74,15 @@ def split(rows):
     assert len(rows) == 2060 and len(hard) == 928 and len(by(rows, "repo")) == 8
     yield "group", "all", rows
     yield "group", "hard", hard
-    for name in ["strict", "unmodified", "no_token", "text_miss"]:
+    for name in [
+        "strict",
+        "hard_clean",
+        "strict_clean",
+        "strict_original",
+        "unmodified",
+        "no_token",
+        "text_miss",
+    ]:
         yield "group", name, [r for r in hard if int(r[name])]
     yield "group", "single_fix", [r for r in hard if r["targets"] == "1"]
     yield "group", "single_file", [r for r in hard if r["patch_files"] == "1"]
@@ -87,9 +121,7 @@ def pair(part, left, right, ci=False, cut=10):
     n = len(part)
     diff = 100 * sum(v) / n
     lo, hi = (
-        interval(
-            part, lambda r: hit(r, right, cut) - hit(r, left, cut), "issue", "repo"
-        )
+        interval(part, lambda r: hit(r, right, cut) - hit(r, left, cut))
         if ci
         else ("", "")
     )
@@ -156,6 +188,32 @@ def run():
             ("graph_w_no_expansion", "graph_w"),
             ("lex_w_mask", "graph_w_mask"),
         ]
+    controls += [
+        ("logs", "throw"),
+        ("throw", "diag"),
+        ("locations", "graph_w"),
+        ("lex_w", "local_w"),
+    ]
+    if "joint_walk" in data[0]:
+        for group in ("joint", "hive", "hadoop"):
+            a, b, c, d = [
+                group + "_" + key for key in ("local", "fake", "walk", "graph")
+            ]
+            models.extend([a, b, c, d])
+            controls.extend([(a, c), (b, c), (a, d), (c, d)])
+    if "add_headers" in data[0]:
+        variants = "error_only first uncapped expanded_format add_frames add_types add_headers add_jvm strict_jvm".split()
+        models += variants
+        controls.extend(("logs", k) for k in variants)
+        controls.extend(
+            [
+                ("add_headers", "throw"),
+                ("add_headers", "add_jvm"),
+                ("add_jvm", "diag"),
+                ("add_frames", "diag"),
+                ("strict_jvm", "add_jvm"),
+            ]
+        )
     totals = []
     pairs = []
     stages = []
@@ -206,7 +264,10 @@ def run():
             )
         for left, right in controls:
             for cut in (
-                [1, 10] if group == "group" and k in ["hard", "all", "strict"] else [10]
+                [1, 10]
+                if group == "group"
+                and k in ["hard", "all", "strict", "hard_clean", "strict_clean"]
+                else [10]
             ):
                 pairs.append(
                     dict(
@@ -216,7 +277,8 @@ def run():
                             left,
                             right,
                             group == "group"
-                            and k in ["hard", "all", "strict"]
+                            and k
+                            in ["hard", "all", "strict", "hard_clean", "strict_clean"]
                             and cut == 10,
                             cut,
                         ),
