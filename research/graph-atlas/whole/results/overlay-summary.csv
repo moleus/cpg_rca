@@ -1,0 +1,6 @@
+mode,reports,reached,eligible,targets,eligible_targets,cases_targets,cases_eligible_targets,candidate_rank_top10,candidate_rank_gain,candidate_rank_loss,rank_top10,rank_gain,rank_loss
+base,28,72969,11892,31,19,14,13,8,0,0,8,0,0
+cell,28,75110,12218,31,19,14,13,8,0,0,8,0,0
+handler,28,73238,11930,31,19,14,13,8,0,0,8,0,0
+dispatch,28,106431,18578,44,25,17,16,8,0,0,8,0,0
+union,28,106776,18635,44,25,17,16,8,0,0,8,0,0

@@ -21,3 +21,17 @@ Run `python3 -B probes.py` to compile only the authored snippets and run each in
 ## Additional edges, first test
 
 The peer [additional-edge implementation](../project-overlay.md) at 02acb5f compiled on OpenJDK 21. The [28 fixture observations](results/overlay-probes.csv) preserve the earlier 20 digests and outputs. Of the original three misses, array writes recover array_store in four steps, virtual calls recover dispatch in six and exception control recovers indirect_exception in eight. All three are constructed positive examples. The extended control group still exposes spurious routes after overwriting a cell, reading it before writing, and invoking a different implementation. Other literal slots, other arrays, an overload and an incompatible handler remain disconnected. This JVM check provides no evidence yet of a better ranking on project code.
+
+## Additional edges on all 28 real parents
+
+Replayed the three [peer additions](../project-overlay.md) at 02acb5f and checked all 280 ranks independently using verify_overlay.py. The experiment keeps the same roots, source files and compiler graph as the full eighth replay. It uses unrestricted depth. The comparable original receiver search reaches 14 fixes at unrestricted depth and nine through 24 hops. Project totals count each method once per case. See the [summary](results/overlay-summary.csv), [cases](results/overlay-ranks.csv) and [distances](results/overlay-distances.tsv.gz).
+
+| Rule | Reached methods | Reached targets | Reports with a path | Top-10 |
+|---|---:|---:|---:|---:|
+| Original unrestricted |72,969|31|14|8|
+| Array cells |75,110|31|14|8|
+| Exception handlers |73,238|31|14|8|
+| Overrides |106,431|44|17|8|
+| All three |106,776|44|17|8|
+
+The same eight hits survive in the expanded pool and the original pool for every rule. With all three additions SQOOP-481 improves from rank 114 to 40, SQOOP-3082 improves from 10 to 7, and TAP5-2249 from 670 to 433. The latter gains a 25-step path and the reached set expands from 261 to 6,620. In SQOOP-1400 the best distance remains ten but the expanded rank falls from 207 to 230. The three extra cases with a route are also the only new ones for overrides alone. The extra feasibility assumptions and large number of new candidates preclude treating these as confirmed runtime paths.
