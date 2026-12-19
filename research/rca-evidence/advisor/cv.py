@@ -42,6 +42,9 @@ PANELS = {
     "headers": T + L + E,
     "jvm": T + E + J,
     "graph": T + L + E + J + S,
+    "markers": T + L + E + J + S + ["todo", "file_todo"],
+    "edits": T + L + E + J + S + D[:5],
+    "structure": T + L + E + J + S + D[-2:],
     "history": T + L + E + J + S + D,
     "measures": T + L + E + J + S + D + M,
 }
@@ -68,6 +71,9 @@ def masks(a):
         headers=h,
         jvm=(t | j | (c(a, "add_headers") > 0)),
         graph=broad,
+        markers=broad,
+        edits=broad,
+        structure=broad,
         history=broad,
         measures=broad,
     )
