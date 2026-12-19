@@ -1,6 +1,6 @@
 # Ranking every source declaration
 
-[Per-report ranks](results/project-new.csv) · [Graph projections](whole/results/new-methods/inventory.csv) · [Fixed-pool scores](whole/results/new-ranks.csv) · [Ranker](atlas/project_rank.pl) · [Batch check](atlas/project_batch.pl)
+[Per-report ranks](results/project-new.csv) · [Graph projections](whole/results/new-methods/inventory.csv) · [Fixed-pool scores](whole/results/new-ranks.csv) · [Ranker](atlas/project_rank.pl) · [Batch check](atlas/project_batch.pl) · [Path selectivity experiment](project-calibration.md)
 
 These 28 difficult reports in seven repositories have been examined before. They are development evidence for this change. A hit means a method touched by the fix reached the first ten. It does not certify the explanation.
 
