@@ -10,6 +10,12 @@ The [independent census](results/project-census.csv) covers 341 distinct direct 
 
 The [join](atlas/project_gate.awk) checks parent and tree IDs, the full manifest and the actual compiler input, scope sizes, sum of edge types, the partition of syntactic calls, the baseline and target counts. It rejects a substituted manifest and a changed baseline. An earlier capture with the same number of files is insufficient.
 
+## Matched comparison across seven projects
+
+The [28 complete builds](whole/EIGHTH.md) match all 38,444 Java entries from the independent census. All 59 logger and 99 frame seeds used by the control match source declarations. [Additional frame observations](project-roots.md) are measured separately. The change from 442 selected files to all tracked Java maps 228 of 228 target methods, up from 14 in nine reports. Only 227 have an expression in the graph. The original scoring pool contains 76 of the 228, covering 26 reports. Values reach eleven target methods in eight reports. Receivers reach 15 in nine reports, including 14 targets in the pool. Across all reports, five of eight prior hits have no path to a target in the pool. Even a perfect promotion limited to reached targets while preserving all eight hits could cover at most 14 of 28. This limit applies to this search and promotion policy.
+
+The 492,233 explicit methods include 491,087 bound methods. There are 406,264 local, 492,865 parameter, 92,609 instance and 90,867 static declarations. The graph links 3,257,224 read/write nodes to declarations and leaves 95,753 without a source declaration. Among 2,161,870 syntax call sites, the visitor missed 1,354. The compiler produced 27 syntax and 804,802 attribution diagnostics. JVM [controlled changes](whole/results/probes.csv) expose both missed real dependencies and spurious transfer between objects or calls.
+
 ## First paired checkpoint, Sqoop
 
 All 8,483 Java inputs in the 15 [Sqoop builds](whole/results/sqoop-build.csv) match the independent manifest. The compiler saw 66,801 explicit methods, 88,186 local declarations, 75,393 parameters, 10,922 instance fields and 17,534 static fields. At 500,452 read or write nodes the graph has a declaration in source. Another 21,247 lack that link. In the [signature control](whole/DEPENDENCIES.md) these counts are 500,458 and 24,399. An external variable can resolve to an element with no project declaration. This counter measures source binding and does not count every expression the visitor may have skipped.
@@ -41,6 +47,8 @@ Run from research/graph-atlas. W contains bare mirrors named REPO.git and dispos
 perl atlas/project_census.pl "$W" > "$W/census.csv" &&
 diff -u results/project-census.csv "$W/census.csv"
 LC_ALL=C awk -f atlas/project_gate.awk results/project-census.csv results/file-budget-past.csv results/file-budget-new.csv whole/results/sqoop-build.csv whole/results/sqoop-ranks.csv > "$W/sqoop-gate.csv"
+LC_ALL=C awk -f atlas/project_gate.awk results/project-census.csv results/file-budget-past.csv results/file-budget-new.csv whole/results/new-build.csv whole/results/new-ranks.csv > "$W/new-gate.csv" &&
+diff -u results/project-gate.csv "$W/new-gate.csv"
 prove atlas/project_rank.t
 perl atlas/project_rank.pl whole/results whole/results/sqoop SQOOP-1400 "$W/predictions.tsv" > "$W/ranks.csv" &&
 diff -u results/project-1400.csv "$W/ranks.csv" &&

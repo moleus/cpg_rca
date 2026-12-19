@@ -1,6 +1,7 @@
 use strict;
 use warnings;
 use List::Util qw(max);
+use Time::HiRes qw(usleep);
 use FindBin;
 use lib $FindBin::Bin;
 use ApacheFields qw(production);
@@ -9,10 +10,16 @@ my ($folder,$prefix,$issue,$output) = @ARGV;
 die "expected projection folder, release prefix, issue and prediction path\n" unless defined $output;
 die "unexpected issue" unless $issue =~ /^[A-Z0-9]+-\d+$/;
 my (%base,%trace,%rows,%ids,%scores,%names);
+my $pace = $ENV{ATLAS_PACE_MS} // 0;
+die "invalid pace" unless $pace =~ /^\d+$/;
 sub stream {
     my ($file,$fn) = @_;
     open my $from, '-|', 'gzip','-dc',$file or die "$file $!";
-    while (<$from>) { chomp; $fn->($_) }
+    while (<$from>) {
+        usleep($pace*1000) if $pace && $. % 1000 == 0;
+        chomp;
+        $fn->($_);
+    }
     close $from or die "broken stream $file";
 }
 stream("$prefix-features.tsv.gz",sub {
@@ -66,9 +73,14 @@ for my $name (sort keys %base) {
     $names{$id} = $name;
     $ids{$name} = [$id];
 }
-open my $out,'>',$output or die $!;
-print $out join("\t",qw(issue id method prior production role values receiver store argument literal),@columns),"\n";
+my $out;
+if ($output ne '-') {
+    open $out,'>',$output or die $!;
+    print $out join("\t",qw(issue id method prior production role values receiver store argument literal),@columns),"\n";
+}
+my $processed = 0;
 for my $id (sort keys %names) {
+    usleep($pace*1000) if $pace && ++$processed % 1000 == 0;
     my $name = $names{$id};
     my $prior = exists $base{$name};
     my $original = $base{$name} // 0;
@@ -91,10 +103,11 @@ for my $id (sort keys %names) {
     my @rank = ($original,$original+$simple,$original+0.20*$evidence,$original+0.25*$writer,
                 $original+0.30*$fixed,$original+0.04*$evidence+0.08*$writer+0.18*$fixed);
     $scores{$id} = \@rank;
+    next unless $out;
     print $out join("\t",$issue,$id,$name,0+$prior,$prod,$role,$d,$rd,$store,$supply,$constant,
                    map { sprintf("%.17g",$_) } @rank),"\n";
 }
-close $out or die $!;
+if ($out) { close $out or die $! }
 my %gold;
 stream("$prefix-targets.tsv.gz",sub {
     my ($k,$name) = split /\t/,$_[0];
