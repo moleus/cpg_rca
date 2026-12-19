@@ -1,0 +1,10 @@
+prefix,repo,issues,with_logs,unique_link_with_logs,chronological,production_change
+DELTASPIKE,deltaspike,349,13,10,10,5
+GORA,gora,163,11,5,5,5
+JSPWIKI,jspwiki,448,22,13,13,10
+LENS,lens,422,74,53,53,49
+NUTCH,nutch,916,74,37,37,34
+ODE,ode,435,84,27,27,25
+OWB,openwebbeans,764,15,7,7,4
+SIS,sis,114,1,0,0,0
+ZEPPELIN,zeppelin,1599,144,112,111,83

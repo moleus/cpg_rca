@@ -1,0 +1,50 @@
+# From the parent tree to the ranked method
+
+The [independent census](results/project-census.csv) covers 341 distinct direct parents in 41 Apache repositories. The original slice and ancestry manifests selected 5,731 of 765,547 tracked Java files across those parents. Repeated files count once per checkout. None of the 341 selections covered the entire Java tree. The earlier retrieval stage could still score methods outside these files. The loss applies to the compiler evidence available for reranking.
+
+## What the check proves
+
+[The census](atlas/project_census.pl) resolves each fix's first parent in a separate bare Git mirror, verifies it against the published pair, then lists that parent's tree with NUL termination. It matches every selected name and all 442 available eighth-wave object IDs. For older selections only the names were archived. The independent digest is SHA-256 over records in path byte order, each formed from the 40-byte ASCII object ID, two spaces, path and LF. There were no nonregular Java entries. Gitlinks are recorded separately. Nested repositories, build-generated sources absent from Git, external binaries and other programming languages are outside this source universe.
+
+[The stage table](results/project-gate.csv) always retains all 341 cases. A zero in verified means the matched three-build evidence is absent from this release. Blank cells are unknown. This flag marks a successful reconciliation of the published records, including the complete input manifest. It says nothing about semantic completeness. Counts for declarations, reads and writes, call sites, roots and methods are separate. Columns ending in path count **target methods** reached, not distinct paths. Pool and soft scores refer to the unchanged historical ranking set. A zero rank means no target survived in that set. Hard is a diagnostic that discards candidates without a receiver path.
+
+The [join](atlas/project_gate.awk) checks parent and tree IDs, the full manifest and the actual compiler input, scope sizes, sum of edge types, the partition of syntactic calls, the baseline and target counts. It rejects a substituted manifest and a changed baseline. An earlier capture with the same number of files is insufficient.
+
+## First paired checkpoint, Sqoop
+
+All 8,483 Java inputs in the 15 [Sqoop builds](whole/results/sqoop-build.csv) match the independent manifest. The compiler saw 66,801 explicit methods, 88,186 local declarations, 75,393 parameters, 10,922 instance fields and 17,534 static fields. At 500,452 read or write nodes the graph has a declaration in source. Another 21,247 lack that link. In the [signature control](whole/DEPENDENCIES.md) these counts are 500,458 and 24,399. An external variable can resolve to an element with no project declaration. This counter measures source binding and does not count every expression the visitor may have skipped.
+
+| Stage | Selected sources | Production | All Java |
+|---|---:|---:|---:|
+| Reports with at least one target mapped | 5 | 15 | 15 |
+| Mapped target methods out of 24 | 7 | 24 | 24 |
+| Reports with a receiver path | 1 | 5 | 5 |
+| Receiver targets out of 24 | 1 | 9 | 9 |
+| Top-10 with the fixed distance bonus | 4 | 4 | 4 |
+| Top-10 after requiring a path | 1 | 3 | 3 |
+
+The frozen pool contains 19 of the 24 target methods, at least one in 13 reports and all in 12. SQOOP-2779 and SQOOP-2864 have mapped targets yet no eligible target. Requiring a receiver path gains SQOOP-482 and loses SQOOP-474 and SQOOP-3082. Even a perfect promotion limited to reached targets could cover at most the four existing hits plus three additional cases in this setup. An undirected call path covers 14 reports and gives no direction of data transfer. The [library experiment](whole/DEPENDENCIES.md) substantially improves callable resolution without changing receiver ranks.
+
+## Expanded method experiment
+
+[The complete graph](whole/results/SQOOP-1400.all.tsv.gz) and [the ten-edge witness](whole/README.md#standalone-audits) motivated this rule. The parent sets a default in MySQLManager. The setter stores the argument on SqoopOptions. A getter supplies it to a later execute call. [The fix](https://github.com/apache/sqoop/commit/28f5aa03ba182a40e1609a02f389d490f9108147) removes the override. Object identity and actual branch execution are unknown. The last call in the witness is an expression in an observed method. The witness alone cannot establish the failing invocation.
+
+[The ranker](atlas/project_rank.pl) keeps every explicit method record plus any unmatched earlier candidates. It gives new declarations a zero prior. It ranks the worst position of tied scores and assigns no credit for ambiguous label matches. Only non-root production methods receive the new bonus. Along the shortest values witness it adds 0.04 for a store followed by a load, a further 0.08 when the first edge passes an argument upstream of that store, then 0.18 more when the supplying expression is a literal or reads an uppercase identifier. The uppercase heuristic can mistake an ordinary variable for a constant. Other declarations retain their priors. Absence of a witness never excludes a method. Scoring finishes before loading the target table.
+
+[The 4,955 predictions](results/project-1400.tsv.gz) include all 1,332 prior candidates and 3,623 newly considered declarations. [Worst-tie ranks](results/project-1400.csv) are 248 with the prior, 206 with a distance bonus on the extended pool, 33 with store evidence alone, 20 with argument evidence alone, 3 with the constant rule alone and 4 with the combined rule. The earlier distance rank of 184 used the smaller pool. Of the 4,955 methods, 139 meet the store condition, 72 also supply an argument, and ten also meet the constant condition. This is a **design case**. None of these ranks establishes improved independent recall.
+
+## Replay
+
+Run from research/graph-atlas. W contains bare mirrors named REPO.git and disposable outputs. The first checkpoint below uses just the Sqoop release. To extend it, append each additional disjoint build/rank pair to the awk inputs. The overlap check rejects duplicated cases across releases.
+
+```sh
+perl atlas/project_census.pl "$W" > "$W/census.csv" &&
+diff -u results/project-census.csv "$W/census.csv"
+LC_ALL=C awk -f atlas/project_gate.awk results/project-census.csv results/file-budget-past.csv results/file-budget-new.csv whole/results/sqoop-build.csv whole/results/sqoop-ranks.csv > "$W/sqoop-gate.csv"
+prove atlas/project_rank.t
+perl atlas/project_rank.pl whole/results whole/results/sqoop SQOOP-1400 "$W/predictions.tsv" > "$W/ranks.csv" &&
+diff -u results/project-1400.csv "$W/ranks.csv" &&
+gzip -dc results/project-1400.tsv.gz | cmp - "$W/predictions.tsv"
+```
+
+The matched file-scope control still uses six logger methods, ten stack methods and 24 traversal steps. A census cannot undo an upstream truncation of roots or a depth limit. The new ranking accepts arbitrary recorded witness lengths. Any wider search must be compared separately with identical inputs and a coverage ledger for lost and recovered methods.

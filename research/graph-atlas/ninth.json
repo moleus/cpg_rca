@@ -1,0 +1,11 @@
+{
+  "ZEPPELIN": ["zeppelin", "d0985321cb2f4878969e438e793696458a945766"],
+  "NUTCH": ["nutch", "5ca33ccec758dd1f1abd6db0ecef178887ace4a3"],
+  "GORA": ["gora", "cc01c182e9fbf839ac79f66142cf9cbd9f1596c5"],
+  "LENS": ["lens", "3126f2ea711ab9ea5d315993499adb02ba78811e"],
+  "JSPWIKI": ["jspwiki", "949a7046a36ffb9fc7f4e19f9d3e5549847b74a7"],
+  "ODE": ["ode", "a0c2d1a3c24268523c81b4ddc125eb05d758c6f5"],
+  "SIS": ["sis", "5c5fd8e69d6c7a10ef210b83d65a94f76c698da0"],
+  "OWB": ["openwebbeans", "552d90ee0968e7ec7ae83366965b1efaafe74c3c"],
+  "DELTASPIKE": ["deltaspike", "caaaa0d0135e7053713a1cb18c75976dfb23de85"]
+}

@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+**Whole-project evidence.** [Independent parent census and stage checks](project-scope.md) · [Compiler graphs and controls](whole/README.md) · [Ninth intake and exclusions](ninth-inputs.md)
+
 **Outside the peer catalogue, 42/135 first-time Top-10 hits in 26 projects.** [Overlap, case selection and path losses](peer-ledger.md) · [File budgets and the failed evidence-transfer experiment](file-context.md)
 
 **Eighth independent evaluation — 8/28 difficult cases.** [Outcomes, related fixes and limits](receivers-results.md) · [All seven first-time evaluations, 81/341](results/through-eight-summary.csv) · [Where file selection loses targets](file-budget.md)
