@@ -89,7 +89,7 @@ def resolve(name, path, imports, lookup):
     return matches[0] if len(matches) == 1 else None
 
 
-def expand(row, variant="ancestors"):
+def expand(row, variant="ancestors", *, ancestor_limit=16):
     from build import prod
 
     seeds = source_files(row)
@@ -137,7 +137,9 @@ def expand(row, variant="ancestors"):
         types, imports = parents(out.read_bytes())
         for s in types:
             p = resolve(s, name, imports, lookup)
-            if p and p not in files and len(files) < len(seeds) + 16:
+            if p and p not in files and (
+                ancestor_limit is None or len(files) < len(seeds) + ancestor_limit
+            ):
                 files.append(p)
     (dest / "paths").write_text("\n".join(files) + "\n")
     manifest.write_text(key)

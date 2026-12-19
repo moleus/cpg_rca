@@ -16,6 +16,19 @@ sys.path.insert(0, str(lab / "old/scripts"))
 sys.modules.pop("build", None)
 import slicegraph as sg
 
+# Java recognizes standalone CR as a line terminator. The legacy parser and
+# its token index count LF. Apply the same position-preserving conversion to
+# the index and its lazy reads. Never change CRLF, Git blobs or javac input.
+if repo in {"maven-surefire", "roller"}:
+    import re
+
+    _blob_get = sg.Blobs.get
+
+    def _java_lines(reader, oid):
+        return re.sub(rb"\r(?!\n)", b"\n", _blob_get(reader, oid))
+
+    sg.Blobs.get = _java_lines
+
 
 def tree(parent):
     data = subprocess.check_output(["git", "-C", str(link), "ls-tree", "-rz", parent])

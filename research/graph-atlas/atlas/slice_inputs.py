@@ -120,6 +120,36 @@ def compile_graphs(output, group, todo, receivers=False):
         )
         if result.returncode == 0:
             return
+        # Incomplete supertype chains can crash JDK 21 during attribution.
+        # Retry only this exact failure on the legacy receiver projection.
+        # The independent whole-project compiler already reads every file.
+        if (
+            retry
+            and group == "eleventh"
+            and receivers
+            and "java.lang.NullPointerException" in result.stderr
+            and "getTypeArguments()" in result.stderr
+            and "Types.sideCast" in result.stderr
+        ):
+            if len(paths) > 1:
+                mid = len(paths) // 2
+                batch(paths[:mid])
+                batch(paths[mid:])
+                return
+            from .ancestry import expand
+            from .report import by_key
+
+            folder = paths[0]
+            row = by_key(group + "-pairs")[folder.name]
+            previous = (folder / "paths").read_text().splitlines()
+            same = expand(dict(row, origin="slice"), "receiver", ancestor_limit=None)
+            current = (folder / "paths").read_text().splitlines()
+            assert same == folder and current[: len(previous)] == previous
+            if len(current) == len(previous):
+                raise RuntimeError(result.stderr[:1800])
+            print("javac sideCast", folder.name, len(previous), len(current), flush=True)
+            batch(paths, False)
+            return
         if (
             not retry
             or "visitYield" not in result.stderr

@@ -92,13 +92,16 @@ def load_snapshot(path, metadata):
     return out
 
 
-def extract(work, dest, tenth=False):
+COUNTS = {"ninth": 215, "tenth": 180, "eleventh": 313}
+
+
+def extract(work, dest, wave="ninth"):
     from source import prod
 
-    work = work / ("prospective-tenth" if tenth else "prospective")
+    work = work / ("prospective" if wave == "ninth" else "prospective-" + wave)
     stats = []
     meta = read(work / "eligibility.csv")
-    assert len(meta) == (180 if tenth else 215)
+    assert len(meta) == COUNTS[wave]
     with (
         lzma.open(dest / "methods.tsv.xz", "wt", preset=3, encoding="utf-8") as o,
         gzip.open(dest / "targets.tsv.gz", "wt") as labels,
@@ -238,13 +241,13 @@ def audit(rows, indices, targets, ref, v):
         assert observed == int(ref[col + "_targets"]), (ref["issue"], v, col)
 
 
-def verify(folder, tenth=False):
+def verify(folder, wave="ninth"):
     source = {r["issue"]: r for r in read(folder / "eligibility.csv")}
     values = {
         v: {r["issue"]: r for r in read(folder / (v + "-audit.csv"))} for v in views
     }
     stats = {(r["issue"], r["view"]): r for r in read(folder / "graphs.csv")}
-    assert len(source) == (180 if tenth else 215) and len(stats) == 2 * len(source)
+    assert len(source) == COUNTS[wave] and len(stats) == 2 * len(source)
     gold = {k: set() for k in source}
     for r in tsv(folder / "targets.tsv.gz"):
         gold[r["issue"]].add(r["method"])
@@ -311,11 +314,14 @@ def verify(folder, tenth=False):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--folder", type=Path)
-    p.add_argument("--tenth", action="store_true")
+    choice = p.add_mutually_exclusive_group()
+    for name in ("tenth", "eleventh"):
+        choice.add_argument("--" + name, action="store_const", const=name, dest="wave")
+    p.set_defaults(wave="ninth")
     p.add_argument("--extract", type=Path)
     args = p.parse_args()
     if not args.folder:
-        args.folder = Path("results/tenth" if args.tenth else "results/ninth")
+        args.folder = Path("results") / args.wave
     if args.extract:
-        extract(args.extract, args.folder, args.tenth)
-    verify(args.folder, args.tenth)
+        extract(args.extract, args.folder, args.wave)
+    verify(args.folder, args.wave)

@@ -1,0 +1,9 @@
+group,reports,logger,stack,frames,no_prior_root,no_all_root,frame_no_stack,expanded,old_hits
+intake,313,139,185,205,88,72,20,207,66
+clean,311,139,184,203,87,72,19,205,65
+no_repeats,299,134,172,191,87,72,19,193,64
+primary,45,45,24,28,0,0,4,29,11
+unique,43,43,22,26,0,0,4,27,10
+outside,37,37,16,20,0,0,4,21,8
+without_qpid,22,22,9,12,0,0,3,12,3
+qpid,23,23,15,16,0,0,1,17,8
