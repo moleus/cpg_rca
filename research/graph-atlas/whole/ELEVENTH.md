@@ -104,3 +104,15 @@ perl atlas/ninth_gate.pl --eleventh whole/results/eleventh prior all |
 (cd whole && python3 -B ninth_replay.py --eleventh --extract "$W" &&
  python3 -B eleventh_check.py)
 ```
+
+## Pre-fix tests as evidence
+
+The [frozen test-call comparison](../project-witness.md) uses recognized log content to match pre-existing tests. Only calls resolved from test methods to production declarations transfer evidence. It executes no project code. The comparison of interest is initialized plus this bonus versus initialized alone on the 45 primary eleventh reports. Ninth and tenth are historical controls. In all three, selecting at most three methods is part of the frozen rule. Missing evidence counts as abstention and keeps the original denominator.
+
+[Offline check](witness_check.py) joins the published sparse proposal ledgers to method positions and patch labels. It recomputes 11 ranks per report with worst ties and checks the graph digests, resolved call counts and the proposed methods. Use the commands in the protocol for full extraction. To verify the numerical results from whole, run `python3 -B witness_check.py --wave ninth`, changing the wave as needed.
+
+### Ninth control
+
+[Reports](results/ninth/witness.csv) · [Selected links](results/ninth/witness-links.csv) · [Paired comparisons](results/ninth/witness-summary.csv)
+
+All 32 report graphs reproduced, with 15,964 eligible test method occurrences and 55,813 distinct test-to-production pairs summed across parents. The approach finds evidence on 30 reports and selects 63 proposals on 26 reports. None is edited. The 11/32 initial hits stay unchanged. Rotating the test affinities also selects zero edited methods. Direct lexical retrieval selects an edit in three reports, including one initial miss, but its fixed bonus gains no hits. Distance alone and distance with a test bonus both give 12. Forcing test selections to the front loses a hit, giving 10. The test bonus stays at 11/30 on unique primary reports and 9/26 outside the broader frames.
