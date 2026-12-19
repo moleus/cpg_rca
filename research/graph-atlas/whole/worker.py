@@ -6,7 +6,6 @@ import os
 import re
 import struct
 import subprocess
-import time
 from pathlib import Path
 
 work = Path(os.environ["RUN"])
@@ -55,7 +54,8 @@ def files_for(files, scope, selected, prod):
 
 
 class Worker:
-    def __init__(self, heap=4096, cpus=2, signatures=None):
+    def __init__(self, heap=4096, cpus=2, signatures=None, detail=False):
+        self.detail = detail
         self.signatures = signatures
         self.heap = heap
         self.cpus = cpus
@@ -68,6 +68,7 @@ class Worker:
                     "java",
                     f"-Xmx{self.heap}m",
                     "-Xss4m",
+                    *(["-Dwhole.detail=true"] if self.detail else []),
                     f"-XX:ActiveProcessorCount={self.cpus}",
                     "-XX:+UseParallelGC",
                     *(
@@ -110,7 +111,6 @@ class Worker:
         declared = 0
         observed = 0
         invokes = 0
-        time.monotonic()
         while True:
             line = proc.stdout.readline()
             if not line:

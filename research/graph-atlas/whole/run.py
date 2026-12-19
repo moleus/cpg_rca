@@ -33,7 +33,7 @@ def run(args):
                 assert hashlib.sha256(jar.read_bytes()).hexdigest() == dep["sha256"]
                 paths.append(str(jar.resolve()))
         signatures = os.pathsep.join(paths)
-    worker = Worker(args.heap, args.cpus, signatures)
+    worker = Worker(args.heap, args.cpus, signatures, args.detail)
     dest = work / args.out
     dest.mkdir(exist_ok=True, parents=True)
     for row in chosen:
@@ -107,7 +107,7 @@ def run(args):
                 traceback.print_exc()
                 print("FAILED", key, scope, flush=True)
                 worker.close()
-                worker = Worker(args.heap, args.cpus, signatures)
+                worker = Worker(args.heap, args.cpus, signatures, args.detail)
         if args.restart:
             worker.close()
     worker.close()
@@ -123,6 +123,7 @@ if __name__ == "__main__":
     p.add_argument("--cpus", type=int, default=2)
     p.add_argument("--out", default="output")
     p.add_argument("--dump", action="store_true")
+    p.add_argument("--detail", action="store_true")
     p.add_argument("--signatures", action="store_true")
     p.add_argument("--restart", action="store_true")
     run(p.parse_args())

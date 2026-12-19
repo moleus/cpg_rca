@@ -88,6 +88,7 @@ public final class Whole extends VariableGraph {
         broadRoots=new ArrayList<>(), exactRoots=new ArrayList<>(), active=new ArrayList<>();
     final MessageDigest digest;
     final boolean dump;
+    final Detail detail;
     final PrintStream outStream;
     int current;
     final Set<String> parsed=new TreeSet<>();
@@ -96,6 +97,7 @@ public final class Whole extends VariableGraph {
         super(trees,null);
         nodes.add(null); methods.add(null);
         this.outStream=outStream; this.dump=dump;
+        detail=Boolean.getBoolean("whole.detail")?new Detail(this):null;
         digest=MessageDigest.getInstance("SHA-256");
         for (Key k:s.logs) logKeys.computeIfAbsent(k.path,a->new ArrayList<>()).add(k);
         for (Key k:s.frames) stackKeys.computeIfAbsent(k.path,a->new ArrayList<>()).add(k);
@@ -187,6 +189,7 @@ public final class Whole extends VariableGraph {
         String path=unit.getSourceFile().getName();
         int ln=line(unit,t);
         int id=++next;
+        if(detail!=null && op.equals("call"))detail.call=id;
         nodes.add(new Node(path,ln,current,op,name,decl));
         inventory.get(path)[3]++;
         if (decl<0 || decl>=id) throw new IllegalStateException("dangling declaration");
@@ -216,11 +219,14 @@ public final class Whole extends VariableGraph {
         if (a==null || b==null || a<=0 || b<=0 || a.equals(b)) return;
         if (a>next || b>next) throw new IllegalStateException("dangling edge");
         rev.add(b,a,label);
+        if(detail!=null)detail.register(label,rev.count);
         count("edge_"+label);
         emit("E\t"+a+"\t"+b+"\t"+label);
     }
     Integer invoke(Tree t,List<? extends ExpressionTree> args,String name) {
+        int prior=detail==null?0:detail.call;
         int site=super.invoke(t,args,name);
+        if(detail!=null) {detail.call=prior;detail.sites.remove(t);}
         Element e=at(t);
         int target=methodElements.getOrDefault(e,0);
         Method caller=methods.get(current);
@@ -374,12 +380,14 @@ public final class Whole extends VariableGraph {
             List<CompilationUnitTree> parsed=new ArrayList<>();
             for (var u:task.parse()) {
                 parsed.add(u);
+                if(g.detail!=null)g.detail.syntax(u,g.trees);
                 g.inventory(u,(files.get(u.getSourceFile().getName()).flags & 1)!=0);
             }
             if (!modules.isEmpty()) {
                 var aux=(JavacTask)compiler.getTask(null,manager,errors,options,null,modules);
                 for (var u:aux.parse()) {
                     String path=u.getSourceFile().getName();
+                    if(g.detail!=null)g.detail.syntax(u,Trees.instance(aux));
                     if (!g.parsed.add(path)) throw new IllegalStateException(path);
                     g.inventory.put(path,new int[4]);
                     g.count("moduleDescriptors");
@@ -394,6 +402,7 @@ public final class Whole extends VariableGraph {
             g.totals.put("syntax",(long)errors.syntax);
             g.totals.put("diagnostics",(long)errors.attribution);
             for (var e:errors.byCode.entrySet()) out.println("X\t"+e.getKey()+"\t"+e.getValue());
+            if(g.detail!=null) {g.detail.reconcile();g.detail.balance();}
             g.output();
         }
     }
