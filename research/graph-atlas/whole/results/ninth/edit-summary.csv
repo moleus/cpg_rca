@@ -1,0 +1,9 @@
+view,group,reports,targets,methods_mapped,cases_mapped,methods_any_edit,cases_any_edit,methods_insert_only,cases_insert_only,methods_reachable,cases_reachable,methods_reached_edit,cases_reached_edit,methods_nearest_overlap,cases_nearest_overlap,methods_shortest_overlap,cases_shortest_overlap,methods_all_overlap,cases_all_overlap,shifted_expected_methods
+prior,intake,215,710,710,207,627,185,83,55,289,144,246,127,69,43,69,43,179,110,133.993127
+prior,primary,32,212,212,32,188,28,24,13,34,14,22,10,9,4,9,4,12,6,4.885589
+prior,unique,30,209,209,30,186,26,23,12,32,13,21,9,9,4,9,4,12,6,4.752256
+prior,outside,26,192,192,26,174,23,18,12,19,10,13,7,7,3,7,3,7,3,1.638692
+all,intake,215,710,710,207,627,185,83,55,294,145,251,128,72,45,72,45,183,112,137.465571
+all,primary,32,212,212,32,188,28,24,13,34,14,22,10,9,4,9,4,12,6,4.885589
+all,unique,30,209,209,30,186,26,23,12,32,13,21,9,9,4,9,4,12,6,4.752256
+all,outside,26,192,192,26,174,23,18,12,19,10,13,7,7,3,7,3,7,3,1.638692
