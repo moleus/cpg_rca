@@ -9,11 +9,11 @@ use NamedLogs qw(named_files recover);
 use Time::HiRes qw(sleep);
 use JSON::PP;
 
-my $later=@ARGV && $ARGV[0] eq '--tenth' ? shift : '';
+my $later=@ARGV && $ARGV[0] =~ /\A--(?:tenth|eleventh)\z/ ? substr(shift,2) : '';
 my ($root,$pace,$mode) = @ARGV;
 die "unexpected mode" if defined $mode && $mode !~ /^--(?:names|sites|opaque|falcon)$/;
 my $falcon=($mode//'') eq '--falcon';
-die "tenth only" if $falcon && !$later;
+die "tenth only" if $falcon && $later ne 'tenth';
 $ENV{GIT_NO_LAZY_FETCH}=1;
 die "expected cache location\n" unless defined $root;
 $pace //= 0;
@@ -26,7 +26,7 @@ sub read_table {
     while (<$h>) { chomp; $fn->(split /,/,$_,-1) }
     close $h or die $!;
 }
-for my $name ($later?('tenth'):qw(project ninth)) {
+for my $name ($later?($later):qw(project ninth)) {
     read_table("results/$name-census.csv",sub {
         my ($k,$repo,$wave,$parent)=@_;
         die $k if exists $cases{$k} || $k !~ /^([A-Z0-9]+)-\d+$/;
@@ -35,7 +35,7 @@ for my $name ($later?('tenth'):qw(project ninth)) {
         push @order,$k;
     });
 }
-for my $wave ($later?('tenth'):qw(reserve next fourth fifth sixth seventh eighth ninth)) {
+for my $wave ($later?($later):qw(reserve next fourth fifth sixth seventh eighth ninth)) {
     read_table("results/$wave-pairs.csv",sub {
         my ($k,$repo,$sha,undef,undef,$count,$parent,$fix,$files)=@_;
         return unless exists $cases{$k};

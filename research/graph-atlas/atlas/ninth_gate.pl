@@ -6,7 +6,7 @@ my $later=@ARGV && $ARGV[0] =~ /\A--(?:tenth|eleventh)\z/ ? shift : '';
 my $wave=$later ? substr($later,2) : 'ninth';
 my %counts=(ninth=>215,tenth=>180,eleventh=>313);
 my %clean_counts=(ninth=>213,tenth=>179,eleventh=>311);
-my %review_counts=(ninth=>32,tenth=>41);
+my %review_counts=(ninth=>32,tenth=>41,eleventh=>45);
 my ($folder,@runs)=@ARGV;
 die "expected results folder and optional prior, all, calibration\n" unless $folder;
 my %run;
@@ -110,7 +110,8 @@ for my $k (sort keys %$pairs) {
             push @groups,'review/represented' if $e->{retrieved}>0;
             push @groups,'review/all_retrieved' if $e->{retrieved}==$e->{gold};
             if ($later) {
-                push @groups,'review/other_projects' unless $e->{repo} eq 'falcon';
+                my $largest=$wave eq 'eleventh' ? 'qpid-broker-j' : 'falcon';
+                push @groups,'review/other_projects' unless $e->{repo} eq $largest;
                 push @groups,'review/clearer_link' unless $label->{hypothesis} eq 'uncertain';
                 push @groups,'review/small_patch' if $e->{gold}<=5;
             }

@@ -7,7 +7,7 @@ use Time::HiRes qw(sleep);
 use JSON::PP;
 
 my ($root,$pace,$group) = @ARGV;
-die "expected tenth or no group" if defined $group && $group ne 'tenth';
+die "unknown group" if defined $group && $group !~ /\A(?:tenth|eleventh)\z/;
 die "expected cache location\n" unless defined $root;
 $pace //= 0;
 die "expected nonnegative pause in milliseconds\n" unless $pace =~ /^\d+$/;

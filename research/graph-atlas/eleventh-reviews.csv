@@ -1,0 +1,46 @@
+issue,hypothesis,patch_observation
+CONNECTORS-1010,conversion_schema,IncrementalIngester uses URI hashes in lock keys instead of incorporating arbitrarily long document URIs in synchronization filenames
+CONNECTORS-1518,uncertain,The Elasticsearch writer streams escaped characters instead of accumulating an entire string but the link to the reported Tika shutdown is indirect
+CONNECTORS-478,failure_handling,The Derby adapter recognizes SQL state 23505 even when its local inTransaction flag is false
+CONNECTORS-583,failure_handling,The MySQL adapter maps SQL state 41000 to a database transaction abort so a lock timeout has a retryable classification
+DIRSERVER-1894,coordination,LdapServer changes when replication consumers start and removes a one-minute wait on their completion latch
+DIRSERVER-624,concurrency,JdbmTable hands the enumeration an array snapshot rather than a live set iterator during concurrent updates
+KNOX-2641,checkpoint_state,The HA cookie follows the endpoint that served the outbound request because the active provider URL can rotate before the response
+QPID-1144,lifecycle,The transactional enqueue keeps a message reference until immediate delivery or return processing has finished
+QPID-2152,concurrency,The JMX factory synchronizes access to connector completion and handles timeout with neither a connection nor a published exception
+QPID-2349,checkpoint_state,The client copies the selected delegate protocol version into the protocol session so later frames use the negotiated version
+QPID-300,failure_handling,The blocked listener propagates the failover exception without wrapping it in a generic AMQ exception
+QPID-3498,lifecycle,IoNetworkConnection starts the sender before the receiver so the first inbound event can trigger an immediate reply
+QPID-5184,conversion_schema,The content header clears the expiration presence bit for zero instead of advertising an empty expiration field
+QPID-5205,conversion_schema,The management adapter resolves the alternate exchange by name in the configured object collection before returning it
+QPID-5372,lifecycle,A shared factory loader supplies descriptive types in place of loading every provider during repeated management queries
+QPID-5787,lifecycle,Registration with parents moves out of the base constructor so management cannot see an unfinished child through the registry
+QPID-5791,concurrency,The JSON configuration store serializes update with other mutations by synchronizing the update method
+QPID-6018,validation_config,The object registration generator honors the registration flag before exposing configured object types to management
+QPID-6066,validation_config,Client settings allow the legacy queue-depth path to skip a binding check that older brokers cannot handle
+QPID-6331,lifecycle,Message fragments use a soft reference with reconstruction from the stored message and a separately retained size
+QPID-6466,checkpoint_state,Consumer close coordinates rollback of pending messages and rejection of queued deliveries for that consumer tag
+QPID-6865,coordination,The protocol engine separates suspending assignment from notifying consumers about the state change
+QPID-6898,validation_config,FileHelper converts the store directory to an absolute path before processing a relative Derby location
+QPID-6968,checkpoint_state,Reset passes the saved mark through the buffer wrapper position method rather than applying it directly to the underlying buffer
+QPID-7196,concurrency,Derby logging setup avoids repeated writes to shared system properties when the log method is already configured
+QPID-7857,conversion_schema,Message conversion and routing distinguish the initial routing destination from the address in the message header
+QPID-8106,coordination,Exchange and queue recovery use an opened alternate destination instead of waiting for that object to attain its final state
+QPID-8130,conversion_schema,The log rollover comparator uses Long.compare to avoid narrowing a difference between two modification times to an int
+QPID-8344,conversion_schema,The registry dump exposes public getters for nested link and container maps for the serializer
+QPID-8477,uncertain,The public report concerns connection teardown and is retained in every evaluation without a separate mechanism assessment
+ROL-1916,validation_config,Planet persistence reads its own configuration for JPA initialization and JNDI lookup
+ROL-2075,conversion_schema,The root request path removes the final character only when the constructed URL actually ends with a slash
+SUREFIRE-1614,lifecycle,The JUnit platform provider starts console capture through the run listener before invoking the test set
+SUREFIRE-1800,validation_config,The fork channel binds to the loopback address instead of resolving the local host name to a machine interface
+SUREFIRE-1869,conversion_schema,Classpath entries pass through a file URI so spaces are encoded in class loader URLs
+SUREFIRE-2063,conversion_schema,The fork argument builder normalizes all whitespace including tabs after property interpolation
+SUREFIRE-2135,conversion_schema,The parent process checker decodes native command output using the native encoding with a file encoding fallback
+SYNAPSE-1015,concurrency,Pipe delegates buffer state transitions to ControlledByteBuffer in place of separate input-mode flags during concurrent message construction
+SYNAPSE-131,uncertain,The change adjusts trace and debug conditions across mediators and supplies little evidence for a distinct failing computation
+SYNAPSE-136,uncertain,The HTTP handler changes reporting for closed and reset connections without repairing the underlying disconnect
+SYNAPSE-692,lifecycle,The controller disables the listener shutdown hook outside the initialization branch so previously initialized managers are covered
+SYNAPSE-887,checkpoint_state,An enrich operation consults the existing property value before adding a child instead of replacing it unconditionally
+USERGRID-1056,checkpoint_state,The index filters by entity ID first and applies the marked version while aggregating scroll results
+USERGRID-644,conversion_schema,The marked edge deletion flag is ignored by JSON serialization on the concrete getter
+USERGRID-647,uncertain,The linked patch changes reverse traversal to always use the reverse filter but the relation to the reported unique-value exception is unclear
