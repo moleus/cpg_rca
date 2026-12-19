@@ -2,22 +2,25 @@ use strict;
 use warnings;
 use Digest::SHA qw(sha256_hex);
 my $cache=shift or die "expected working archive directory";
+my $wave=shift // 'ninth';
+die "intake" unless $wave eq 'ninth' || $wave eq 'tenth';
+my ($versions_file,$expected)=$wave eq 'ninth' ? ('project',215) : ('tenth',180);
 my %pins;
-open my $pairs,'<','results/ninth-pairs.csv' or die $!;
+open my $pairs,'<',"results/$wave-pairs.csv" or die $!;
 <$pairs>;
 while (<$pairs>) {
     my ($k,$repo,$parent)=(split /,/)[0,1,6];
     die $k if exists $pins{$k};
     $pins{$k}=[$repo,$parent];
 }
-open my $versions,'<','results/project-versions.csv' or die $!;
+open my $versions,'<',"results/$versions_file-versions.csv" or die $!;
 while (<$versions>) {
     my ($k,$repo,$dataset,$ancestor)=(split /,/)[0,1,2,7];
-    next unless $dataset eq 'ninth';
+    next unless $dataset eq $wave;
     die $k unless $pins{$k}[0] eq $repo && @{$pins{$k}} == 2 && $ancestor =~ /^[0-9a-f]{40}$/;
     push @{$pins{$k}},$ancestor;
 }
-my $folder="whole/results/ninth";
+my $folder="whole/results/$wave";
 open my $aligned,'<',"$folder/alignment.csv" or die $!;
 <$aligned>;
 my %seen;
@@ -25,12 +28,12 @@ while (<$aligned>) {
     my ($k,$repo,$ancestor,$parent)=split /,/;
     die $k if $seen{$k}++ || join(' ',@{$pins{$k}}) ne "$repo $parent $ancestor";
 }
-die "intake mismatch" unless keys(%seen)==215 && keys(%pins)==215;
+die "intake mismatch" unless keys(%seen)==$expected && keys(%pins)==$expected;
 my ($previous,$lines);
 sub source {
     my ($repo,$rev,$path)=@_;
     die $path unless $path =~ m{^[^:\r\n\t]+\.java$} && $rev =~ /^[a-f0-9]{40}$/;
-    open my $git,'-|','git','-C',"$cache/ninth/$repo.git",'cat-file','blob',"$rev:$path" or die $!;
+    open my $git,'-|','git','--no-replace-objects','-C',"$cache/$wave/$repo.git",'cat-file','blob',"$rev:$path" or die $!;
     my @text=<$git>;
     close $git or die "$rev:$path";
     s/\r?\n$// for @text;

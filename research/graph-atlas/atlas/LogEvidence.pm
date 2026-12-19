@@ -3,7 +3,7 @@ use strict;
 use warnings;
 use Exporter 'import';
 use Time::Local qw(timegm_modern);
-our @EXPORT_OK=qw(evidence);
+our @EXPORT_OK=qw(evidence opaque);
 sub instant {
     my ($s)=@_;
     my @t=substr($s,0,180)=~/(?<!\d)(\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d(?:[.,]\d{1,9})?(?:Z|[+-]\d\d:?\d\d)?)(?![\d.,+-])/g;
@@ -16,6 +16,42 @@ sub instant {
     return '' if $z =~ /^-00:?00$/;
     $epoch-=($sign eq '+'?1:-1)*($hh*3600+$mm*60) if defined $sign;
     return $epoch.'.'.substr(($ms//'').'000000000',0,9);
+}
+sub opaque {
+    my (%seen,%distinct,%tokens,%braces,%clock,%dated,%same);
+    my ($present,$ambiguous,$usable)=(0,0,0);
+    my $uuid=qr/(?<![a-zA-Z0-9])([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})(?![a-zA-Z0-9])/i;
+    my @months=qw(jan feb mar apr may jun jul aug sep oct nov dec);
+    my %month=map { $months[$_]=>$_+1 } 0..11;
+    for my $line (@_) {
+        next if $seen{$line}++;
+        my %ids;
+        while ($line=~/$uuid/g) {
+            my $v=lc $1;
+            next if $v=~/^[0-]+$/ || $v=~/^[f-]+$/;
+            $ids{$v}=1;
+        }
+        my @v=keys %ids;
+        next unless @v;
+        ++$present;
+        $distinct{$_}=1 for @v;
+        if (@v>1) { ++$ambiguous; next }
+        my $id=$v[0];
+        ++$tokens{$id};
+        ++$usable;
+        ++$braces{$id} if substr($line,0,180)=~/\[\Q$id\E\]/i;
+        my $head=substr($line,0,180);
+        $head=~s{\b(\d\d?) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})\b}{sprintf("%04d-%02d-%02d",$3,$month{lc $2},$1)}ige;
+        my $time=instant($head);
+        next unless defined $time;
+        ++$dated{$id};
+        next unless length $time;
+        ++$clock{$id}{$time};
+        ++$same{$id} if $clock{$id}{$time}>1;
+    }
+    return ($present,$ambiguous,$usable,scalar(keys %distinct),scalar(grep { $_>1 } values %tokens),
+        scalar(grep { $_>1 } values %braces),scalar(grep { $_>1 } values %dated),
+        scalar(grep { keys(%$_)>1 } values %clock),scalar(keys %same));
 }
 sub evidence {
     my (%distinct,%ids,%thread,%clock,%level,%bracket);

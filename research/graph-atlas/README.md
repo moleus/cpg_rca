@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[Request identity across 736 reports](project-requests.md) · [Falcon filter and layout checks](results/tenth-context.csv) · [Tenth frame relocation](results/tenth-relocation.csv)
+
 **Ninth prospective evaluation.** [11/32 primary Top-10 hits across six new projects](ninth-results.md) · [Paired stage checks](results/ninth-gate.csv) · [Training control](whole/CALIBRATION.md) · [Tenth evaluation protocol](tenth-project.md)
 
 **Whole-project development replay across 41 projects.** [341 reconciled builds per scope and 1,255 mapped targets](project-scope.md#complete-historical-replay) · [Which routes actually touch changed lines](project-hunks.md#full-historical-comparison) · [Limits of promoting reachable methods](project-limits.md#all-341-historical-reports) · [313 earlier reports](whole/HISTORICAL.md)

@@ -3,13 +3,17 @@ use warnings;
 use FindBin;
 use lib $FindBin::Bin;
 use ApacheFields qw(digest log_lines);
-use LogEvidence qw(evidence);
+use LogEvidence qw(evidence opaque);
+use FalconContext ();
 use NamedLogs qw(named_files recover);
 use Time::HiRes qw(sleep);
 use JSON::PP;
 
+my $later=@ARGV && $ARGV[0] eq '--tenth' ? shift : '';
 my ($root,$pace,$mode) = @ARGV;
-die "unexpected mode" if defined $mode && $mode ne '--names' && $mode ne '--sites';
+die "unexpected mode" if defined $mode && $mode !~ /^--(?:names|sites|opaque|falcon)$/;
+my $falcon=($mode//'') eq '--falcon';
+die "tenth only" if $falcon && !$later;
 $ENV{GIT_NO_LAZY_FETCH}=1;
 die "expected cache location\n" unless defined $root;
 $pace //= 0;
@@ -22,7 +26,7 @@ sub read_table {
     while (<$h>) { chomp; $fn->(split /,/,$_,-1) }
     close $h or die $!;
 }
-for my $name (qw(project ninth)) {
+for my $name ($later?('tenth'):qw(project ninth)) {
     read_table("results/$name-census.csv",sub {
         my ($k,$repo,$wave,$parent)=@_;
         die $k if exists $cases{$k} || $k !~ /^([A-Z0-9]+)-\d+$/;
@@ -31,7 +35,7 @@ for my $name (qw(project ninth)) {
         push @order,$k;
     });
 }
-for my $wave (qw(reserve next fourth fifth sixth seventh eighth ninth)) {
+for my $wave ($later?('tenth'):qw(reserve next fourth fifth sixth seventh eighth ninth)) {
     read_table("results/$wave-pairs.csv",sub {
         my ($k,$repo,$sha,undef,undef,$count,$parent,$fix,$files)=@_;
         return unless exists $cases{$k};
@@ -52,7 +56,15 @@ for my $dir (sort keys %want) {
                 $jira{$k}=recover($root,$cases{$k},\@lines);
                 next;
             }
-            my @e=$mode ? named_files($root,$cases{$k},$fields{$k},\@lines) : evidence(@lines);
+            if ($falcon) {
+                $jira{$k}=[];
+                next unless $cases{$k}[0] eq 'falcon' && (opaque(@lines))[4];
+                $jira{$k}=[FalconContext::audit($root,$cases{$k}[2],@lines)];
+                die "groups $k" unless $jira{$k}[2]==(opaque(@lines))[4];
+                next;
+            }
+            my @e=($mode//'') eq '--opaque' ? opaque(@lines) :
+                $mode ? named_files($root,$cases{$k},$fields{$k},\@lines) : evidence(@lines);
             $jira{$k}=\@e;
         }
         close $f or die $p;
@@ -67,9 +79,13 @@ if (($mode//'') eq '--sites') {
     }
     exit 0;
 }
-print $mode ? "issue,repo,dataset,modified,stem,qualified,prefix,missing_package\n" :
+my $header=$falcon ? "issue,repo,dataset,parent_layout,observed_layouts,repeated_ids,lines,compatible,multiple_sites,multiple_categories\n" :
+    ($mode//'') eq '--opaque' ? "issue,repo,dataset,with_uuid,ambiguous,usable,distinct_ids,repeated_ids,bracket_ids,dated_ids,timed_ids,tied_ids\n" :
+    $mode ? "issue,repo,dataset,modified,stem,qualified,prefix,missing_package\n" :
     "issue,repo,dataset,lines,distinct_lines,severities,full_dates,offset_dates,repeated_threads,repeated_ids,timed_ids,id_mentions,bracket_threads\n";
+print $header;
 for my $k (@order) {
     die "missing $k" unless exists $jira{$k};
+    next if $falcon && !@{$jira{$k}};
     print join(',',$k,@{$cases{$k}}[0,1],@{$jira{$k}}),"\n";
 }

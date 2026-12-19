@@ -1,0 +1,17 @@
+issue,repo,dataset,parent_layout,observed_layouts,repeated_ids,lines,compatible,multiple_sites,multiple_categories
+FALCON-2088,falcon,tenth,thread,thread,1,4,1,1,1
+FALCON-2048,falcon,tenth,thread,thread,1,2,1,1,1
+FALCON-1943,falcon,tenth,thread,thread,3,12,3,3,3
+FALCON-1782,falcon,tenth,thread,thread,1,2,1,1,0
+FALCON-1748,falcon,tenth,thread,thread,1,3,1,1,1
+FALCON-1743,falcon,tenth,thread,thread,1,2,1,0,0
+FALCON-1514,falcon,tenth,thread,thread,1,4,1,1,1
+FALCON-1465,falcon,tenth,thread,thread,1,9,1,1,1
+FALCON-1402,falcon,tenth,thread,thread,1,2,1,0,0
+FALCON-1331,falcon,tenth,thread,thread,1,3,1,0,0
+FALCON-1063,falcon,tenth,thread,ndc_head,1,2,0,0,0
+FALCON-1047,falcon,tenth,thread,ndc_tail,1,3,0,0,0
+FALCON-831,falcon,tenth,ndc_tail,ndc_tail,1,4,1,1,1
+FALCON-616,falcon,tenth,ndc_tail,ndc_tail,1,8,1,1,1
+FALCON-577,falcon,tenth,ndc_tail,ndc_tail,1,3,1,1,1
+FALCON-124,falcon,tenth,ndc_tail,ndc_tail,1,4,1,0,0

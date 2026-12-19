@@ -1,5 +1,7 @@
 # Which log events can support pruning?
 
+The [unnamed UUID check](project-requests.md) adds all 180 tenth reports and checks actual Falcon servlet filters and logging layouts.
+
 [Per-report measurements](results/project-observations.csv) · [Extraction](atlas/project_observations.pl) · [Parser](atlas/LogEvidence.pm) · [Counterexamples](atlas/log_evidence.t)
 
 The report is a container for observations. One report can interleave requests or show examples from several runs. Even a single request can execute a conditional repeatedly.
