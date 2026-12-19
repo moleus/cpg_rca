@@ -1,0 +1,5 @@
+hive 6626 23503
+hadoop 6475 13588
+flink 3499 8261
+zookeeper 567 1230
+Verified 17167 unique issue-fix pairs, 1659 with log-like lines

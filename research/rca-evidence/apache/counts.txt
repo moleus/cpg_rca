@@ -1,0 +1,8 @@
+HIVE {'reports': 9426, 'linked': 8379, 'strict': 6626, 'logs': 408}
+HDFS {'reports': 4134, 'linked': 3332, 'strict': 2281, 'logs': 299}
+YARN {'reports': 2755, 'linked': 2555, 'strict': 1795, 'logs': 320}
+MAPREDUCE {'reports': 2334, 'linked': 1375, 'strict': 921, 'logs': 129}
+HADOOP {'reports': 5287, 'linked': 2715, 'strict': 1478, 'logs': 140}
+ZOOKEEPER {'reports': 1304, 'linked': 1107, 'strict': 567, 'logs': 62}
+FLINK {'reports': 9427, 'linked': 6759, 'strict': 3499, 'logs': 301}
+Total {'reports': 34667, 'linked': 26222, 'strict': 17167, 'logs': 1659}
