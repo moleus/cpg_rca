@@ -14,19 +14,26 @@ def main():
 
     base = dest / "graphs-prior"
     root_test = os.getenv("WHOLE_PLACEBO") == "1"
-    out = dest / ("graphs-random" if root_test else "graphs-factor")
+    budget = os.getenv("ROOT_BUDGET") == "1"
+    assert not (budget and root_test)
+    out = dest / (
+        "graphs-budget" if budget else "graphs-random" if root_test else "graphs-factor"
+    )
     out.mkdir(exist_ok=True)
     records = by_key("ninth-census")
     classes = Path(os.environ["WHOLE_CLASSES"])
     fingerprint = hashlib.sha256()
     for c in sorted(classes.glob("*.class")):
         fingerprint.update(hashlib.sha256(c.read_bytes()).digest())
-    assert (classes / "Factor.class").exists() != root_test
+    assert (classes / "RootBudget.class").exists() == budget
+    assert (classes / "Factor.class").exists() == (not root_test and not budget)
     keep = (b"Q\t", b"Y\t", b"D\t") if root_test else (b"U\t", b"I\t", b"J\t", b"D\t")
+    if budget:
+        keep = (b"B\t", b"H\t", b"D\t")
     worker = Worker(heap=3072, cpus=1)
     failures = []
     keys = list(dict.fromkeys(sys.argv[2:] + list(records)))
-    if root_test:
+    if root_test or budget:
         start = int(os.getenv("ROOT_PART", "0"))
         step = int(os.getenv("ROOT_PARTS", "1"))
         assert 0 <= start < step
@@ -49,6 +56,11 @@ def main():
                 ).hexdigest(),
             }
             assert identity["roots_sha256"] == meta["roots_sha256"]
+            if budget:
+                seeds["lines"] = observations(k, "all")["lines"]
+                identity["lines_sha256"] = hashlib.sha256(
+                    json.dumps(seeds["lines"]).encode()
+                ).hexdigest()
             target = out / (k + ".tsv.gz")
             info = out / (k + ".json")
             if target.exists() and info.exists():

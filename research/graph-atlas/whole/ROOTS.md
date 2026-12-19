@@ -5,3 +5,23 @@ LENS-342 is the sole Top-10 gain of the primary combined transfer rule. After se
 For each of 215 pre-fix graphs use the same six logger and ten stack method matches at most. Supply the available frame triples to mark exact sites inside those original methods. Compare four searches. The original uses logger calls and all calls or throws in the matching stack methods. The second keeps just the logger calls. The third keeps just calls or throws in stack methods. The fourth keeps the logger calls and eligible expression nodes on indicated frame lines in those methods. Include unmatched or ambiguous frames as produced by this stem and method matcher. Do not equate exact line numbers with true execution. Require graph identity, receiver and values distances, and all three original transfer flags to agree for each declaration before scoring the variants. Inspect whether the original shortest values witness for a target starts at a matched logger call or elsewhere in a matched frame method. A matched logger method can contain multiple calls and an observed frame can be stale. Label these origins as source candidates only.
 
 Report the 32 primary cases separately. This diagnostic is prompted by the observed LENS-342 gain. It cannot provide independent confirmation of a new scoring rule.
+
+## The apparent LENS-342 win
+
+At the pinned [parent](https://github.com/apache/lens/tree/4a5c02a02ae85ecab7d52d9f59c6238923d41593) the path follows a boolean literal in [JoinResolver at line 1016](https://github.com/apache/lens/blob/4a5c02a02ae85ecab7d52d9f59c6238923d41593/lens-cube/src/main/java/org/apache/lens/cube/parse/JoinResolver.java#L1014-L1018), a parameter and [field assignment](https://github.com/apache/lens/blob/4a5c02a02ae85ecab7d52d9f59c6238923d41593/lens-cube/src/main/java/org/apache/lens/cube/parse/CubeQueryContext.java#L325-L347), then a field read, negation, conjunction and branch guarding an [info call at line 475](https://github.com/apache/lens/blob/4a5c02a02ae85ecab7d52d9f59c6238923d41593/lens-cube/src/main/java/org/apache/lens/cube/parse/CandidateTableResolver.java#L454-L476). A true flag on the same object would actually suppress this log until the state changes. The compiler tracks possible influence, not the sign of that influence.
+
+In the frozen description there is one NullPointerException, with the [stack frame at line 459](https://github.com/apache/lens/blob/4a5c02a02ae85ecab7d52d9f59c6238923d41593/lens-cube/src/main/java/org/apache/lens/cube/parse/CandidateTableResolver.java#L459). Neither a frame at 475 nor either of the two distinctive message fragments at that site occurs in the description. There is no evidence that the earlier exception and the later log happened on the same invocation. The [patch](https://github.com/apache/lens/commit/f57a9a149f0e670f47b586080f14113ccd533ed8) inserts a check after old line 1084. The successful graph witness starts from a different expression inside the right method. The method is a true positive under the benchmark label.
+
+With the original budget, full stack methods plus log roots or stack methods alone move LENS-342 from 13 to 1 under the combined rule. Log roots alone give 13. Log roots with frame-line expressions give 14. For ZEPPELIN-2988 the same four treatments give 80, 9, 80 and 80 against the initial 9. None of its three targets received a bonus. Higher-scoring competing methods explain the drop.
+
+## Replay
+
+From whole, build an isolated observer into a fresh BUDGET directory. Return to graph-atlas to run the original Worker with that classpath. The observer executes only after the main projection, and resets the visited counters before the graph is finalized. Omit --work on the last line to recheck the published evidence without a compiler.
+
+```sh
+RUN="$BUDGET" sh root-build.sh
+cd ..
+WHOLE_CLASSES="$BUDGET/classes" ROOT_BUDGET=1 PYTHONPATH="$PWD:$PYTHONPATH" python3 -B whole/factor_graph.py "$W"
+cd whole
+python3 -B root_budget.py --work "$W"
+```

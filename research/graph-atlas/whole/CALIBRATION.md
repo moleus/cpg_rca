@@ -13,3 +13,19 @@ The added paths restore three hits lost by fusion with the shape control on the 
 ## Exploratory mechanism check
 
 Given this one known example, retrain the matched estimator to separate call-only features from the first four expression channels. Also train on each single channel, retaining the counts of reachable channels over the channels actually supplied. Dropping all seven channels recovers the shape control. Include a group with per-file and project coverage alone (no individual distance or reached channel counts) and a group with individual proximity and ranks but without aggregate file and project coverage. Keep the weights, sample, order, estimator, fixed prior and rank fusion unchanged. Reproduce the original two endpoints exactly. No hyperparameter search. Record all 215 ranks separately. Interpret the decomposition as an exploratory explanation of an observed change, not validation of a chosen winner.
+
+## Matched retraining
+
+[All ranks](results/ninth/channel-ranks.csv) · [Groups](results/ninth/channel-summary.csv) · [Primary changes](results/ninth/channel-changes.csv)
+
+All 341 training reports contributed to 137,250 sampled rows. The two endpoints reproduced all 215 reference learned ranks and all 215 fusion ranks each. The 13 variants give 2,795 predictions, scored separately before and after fusion. The primary hits for shape alone after fusion are nine. The full model gives ten. Restricting the extension to calls alone also gives ten, expression relations give nine, and file and project coverage alone gives ten. With the log-only traversal features as the extension, this retrospectively inspected set has 11. No tested fusion beats the 36 original hits on the 215 inputs.
+
+For LENS-433 the original two fusion ranks of 36 and 2 are reproduced. The call-only group gives rank 1 and the four expression channels give rank 20. Aggregate coverage without any individual path features gives rank 2. The individual distances without the three aggregate features per channel give rank 5. The same hit can therefore arise from very different combinations. Retraining changes the decision function for every candidate. A single observed improvement does not identify a causal path or justify preferring one of 13 models.
+
+Reproduce from graph-atlas with the same inputs as the [peer calibration](../project-calibration.md). The last command checks the published ranking tables separately without refitting.
+
+```sh
+PYTHONPATH="$PWD:$PYTHONPATH" python3 -B whole/calibrate_groups.py "$W" whole/results/ninth
+cd whole
+python3 -B calibrate_groups.py
+```

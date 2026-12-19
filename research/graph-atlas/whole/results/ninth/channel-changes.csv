@@ -1,0 +1,12 @@
+issue,repo,mode,features,initialized,learned,fusion,shape_fusion
+LENS-433,lens,full,78,326,2,2,36
+LENS-433,lens,call_group,50,326,1,1,36
+ODE-482,ode,receiver,36,5,439,11,10
+LENS-433,lens,wide,36,326,3,4,36
+LENS-433,lens,log,36,326,2,3,36
+ZEPPELIN-3818,zeppelin,log,36,230,1,1,91
+LENS-433,lens,calls,36,326,3,5,36
+ZEPPELIN-2515,zeppelin,backcall,36,19,6,10,16
+LENS-433,lens,bothcall,36,326,2,3,36
+LENS-433,lens,file,48,326,2,2,36
+LENS-433,lens,individual,57,326,3,5,36
