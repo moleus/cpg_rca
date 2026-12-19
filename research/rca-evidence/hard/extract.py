@@ -1,0 +1,123 @@
+"""Feed old Java blobs to the method index. No patch data or Jira summaries."""
+
+from common_h import TEMP, dbroot, tree, by, HERE, table, jsondata
+import sys, json, zlib, sqlite3, subprocess
+from concurrent.futures import ProcessPoolExecutor
+
+
+def decode(blob):
+    return json.loads(zlib.decompress(blob))
+
+
+def run(repo):
+    group = by(table("sample.csv"), "repo")[repo]
+    wanted = {r["key"] for r in group}
+    data = json.loads((TEMP / "input.json").read_bytes())
+    seeds = {
+        d["issue"]: d["sites"] for d in jsondata("features") if d["issue"] in wanted
+    }
+    text = TEMP / (repo + ".queries")
+    with text.open("w") as f:
+        print(
+            "key",
+            "logs",
+            "diagnostic",
+            "exceptions",
+            "frames",
+            "priority",
+            sep="\t",
+            file=f,
+        )
+        for k in sorted(wanted):
+            print(k, *data[k]["terms"], sep="\t", file=f)
+    con = sqlite3.connect(
+        "file:" + str(dbroot(repo) / (repo + ".sqlite")) + "?mode=ro", uri=True
+    )
+    target = TEMP / (repo + ".pool.gz")
+    tmp = target.with_suffix(".stage")
+    with (
+        tmp.open("wb") as out,
+        subprocess.Popen(["gzip", "-1c"], stdin=subprocess.PIPE, stdout=out) as zipjob,
+        subprocess.Popen(
+            [str(TEMP / "resolve"), str(text)],
+            stdin=subprocess.PIPE,
+            stdout=zipjob.stdin,
+        ) as job,
+    ):
+        send = job.stdin.write
+        for sha, packed, definitions, calls in con.execute(
+            "select sha,source,defs,calls from blobs order by rowid"
+        ):
+            body = zlib.decompress(packed)
+            defs = decode(definitions)
+            cs = decode(calls)
+            send(f"{sha} {len(body)} {len(defs)} {len(cs)}\n".encode())
+            send(body)
+            send(b"\n")
+
+            def token(s):
+                return s if s and not any(x.isspace() for x in s) else "-"
+
+            send(
+                "".join(
+                    f"{token(owner)} {token(name)} {arity} {a} {b} {lo} {hi}\n"
+                    for owner, name, arity, a, b, lo, hi in defs
+                ).encode()
+            )
+            send(
+                "".join(
+                    f"{mid} {line} {token(owner)} {token(name)} {arity}\n"
+                    for mid, line, pos, owner, name, arity in cs
+                ).encode()
+            )
+        send(b"#\n")
+        for r in group:
+            k = r["key"]
+            obs = data[k]
+            files = tree(r)
+            send(f"{k} {len(files)} {len(obs['frames'])} {len(seeds[k])}\n".encode())
+            send(
+                "".join(
+                    f"{sha} {''.join(p.rsplit('/', 1)[-1].split())}\n"
+                    for sha, p in files
+                ).encode()
+            )
+            send(
+                "".join(
+                    f"{''.join(f.split())} {m} {line}\n" for f, m, line in obs["frames"]
+                ).encode()
+            )
+            send(
+                "".join(
+                    f"{x['anchor'][0]} {x['anchor'][1]} {x['line']}\n" for x in seeds[k]
+                ).encode()
+            )
+        job.stdin.close()
+        zipjob.stdin.close()
+        if job.wait() or zipjob.wait():
+            raise RuntimeError(repo)
+    con.close()
+    tmp.rename(target)
+    print("Done", repo, flush=True)
+
+
+if __name__ == "__main__":
+    subprocess.run(
+        [
+            "g++",
+            "-O3",
+            "-std=c++17",
+            str(HERE / "probe.cpp"),
+            "-o",
+            str(TEMP / "resolve"),
+        ],
+        check=True,
+    )
+    with ProcessPoolExecutor(2) as pool:
+        list(
+            pool.map(
+                run,
+                sys.argv[1:]
+                or "storm cassandra hadoop hive hbase ignite nifi ozone accumulo activemq".split(),
+            )
+        )
