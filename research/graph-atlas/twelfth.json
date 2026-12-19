@@ -1,0 +1,58 @@
+{
+  "PHOENIX": [
+    "phoenix",
+    "cc002566d81106c0da585e35d4168ad5dbbeea9b"
+  ],
+  "TEPHRA": [
+    "phoenix-tephra",
+    "8a3557c5d7188f36a7dd18cef45c9c3f43ccdbf9"
+  ],
+  "OMID": [
+    "phoenix-omid",
+    "df17e62303b42c5ca9cbe13629cfb19d354c22e1"
+  ],
+  "ROCKETMQ": [
+    "rocketmq",
+    "1ab8446135a9569bd9eeac8cf986d0585254f7d4"
+  ],
+  "CONFIGURATION": [
+    "commons-configuration",
+    "db4fd4e2a0848314bb9f694f4768de8ae2cd5bdd"
+  ],
+  "POOL": [
+    "commons-pool",
+    "739e2c0df4b0ecd0c198ac7f3824a520b50e07ae"
+  ],
+  "DBCP": [
+    "commons-dbcp",
+    "ee7727185ae9cf3a991015e10a69508c56750a69"
+  ],
+  "NET": [
+    "commons-net",
+    "e1687ec4c928db3fd690b248110fbbf890758206"
+  ],
+  "MCOMPILER": [
+    "maven-compiler-plugin",
+    "186f247aa7caed998ab5a13d1faf1372e890766a"
+  ],
+  "MRELEASE": [
+    "maven-release",
+    "9d2ea9628f77656a91c117a6afd941a0696b268e"
+  ],
+  "MSHADE": [
+    "maven-shade-plugin",
+    "24dce3ee2bdc1bb1d55d8a9a1105996c3aebf91a"
+  ],
+  "MASSEMBLY": [
+    "maven-assembly-plugin",
+    "a1d65aa79e45e055c6a0c623bdacd41b7c25fc16"
+  ],
+  "MTOMCAT": [
+    "tomcat-maven-plugin",
+    "9048d8fcccf666d0d26aed71346f76be4af43062"
+  ],
+  "CONTINUUM": [
+    "continuum",
+    "2a3bf5fc272606c8a23d2535afdb70dfc9772137"
+  ]
+}

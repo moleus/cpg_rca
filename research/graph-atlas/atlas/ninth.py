@@ -12,7 +12,9 @@ from .sets import datasets
 from .variable_inputs import artifact, base
 
 wave = os.environ.get("ATLAS_INTAKE", "ninth")
-expected, projects = {"ninth": (215, 8), "tenth": (180, 11), "eleventh": (313, 10)}[wave]
+expected, projects = {
+    "ninth": (215, 8), "tenth": (180, 11), "eleventh": (313, 10), "twelfth": (178, 11)
+}[wave]
 intake = datasets[wave]
 pairs = by_key(wave + "-pairs")
 repos = sorted({r["repo"] for r in pairs.values()})

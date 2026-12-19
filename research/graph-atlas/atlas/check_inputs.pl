@@ -11,8 +11,8 @@ use IPC::Open2;
 
 my ($root, $peer, $book, $group) = @ARGV;
 $group //= 'ninth';
-my @waves = qw(ninth tenth eleventh);
-my %count = (ninth => 215, tenth => 180, eleventh => 313);
+my @waves = qw(ninth tenth eleventh twelfth);
+my %count = (ninth => 215, tenth => 180, eleventh => 313, twelfth => 178);
 die "unknown intake" unless exists $count{$group};
 pop @waves until $waves[-1] eq $group;
 die "expected root and peer catalogue and casebook projections\n" unless defined $book;

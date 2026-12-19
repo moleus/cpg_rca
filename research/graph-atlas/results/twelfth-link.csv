@@ -1,0 +1,15 @@
+prefix,repo,issues,with_logs,unique_link_with_logs,chronological,production_change
+CONFIGURATION,commons-configuration,347,10,2,2,1
+CONTINUUM,continuum,985,117,53,53,36
+DBCP,commons-dbcp,265,5,2,2,2
+MASSEMBLY,maven-assembly-plugin,380,73,29,29,22
+MCOMPILER,maven-compiler-plugin,122,30,11,11,6
+MRELEASE,maven-release,293,62,27,27,19
+MSHADE,maven-shade-plugin,121,21,13,13,10
+MTOMCAT,tomcat-maven-plugin,78,14,8,8,8
+NET,commons-net,282,0,0,0,0
+OMID,phoenix-omid,77,8,7,7,4
+PHOENIX,phoenix,2417,146,95,95,68
+POOL,commons-pool,175,1,0,0,0
+ROCKETMQ,rocketmq,74,3,1,1,0
+TEPHRA,phoenix-tephra,82,7,2,2,2
