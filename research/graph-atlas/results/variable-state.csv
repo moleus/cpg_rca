@@ -1,0 +1,7 @@
+revision,source,identity_path,jvm_input_aliases,jvm_trials,trace
+parent,constructor_input,1,6,6,<init>@58.13/parameter/properties -use-> <init>@65.27/read/properties -assign-> <init>@65.9/write/properties -store-> @47.5/instance/properties -load-> writeObject@80.25/read/properties
+parent,constructor_write,1,6,6,<init>@65.9/write/properties -store-> @47.5/instance/properties -load-> writeObject@80.25/read/properties
+parent,restore_write,1,6,6,readObject@102.9/write/properties -store-> @47.5/instance/properties -load-> writeObject@80.25/read/properties
+fix,constructor_input,0,0,6,<init>@60.13/parameter/properties -use-> <init>@67.49/read/properties -operand-> <init>@67.27/call/getPrivateCopyOf -assign-> <init>@67.9/write/properties -store-> @49.5/instance/properties -load-> writeObject@82.25/read/properties
+fix,constructor_write,1,0,6,<init>@67.9/write/properties -store-> @49.5/instance/properties -load-> writeObject@82.25/read/properties
+fix,restore_write,1,0,6,readObject@120.9/write/properties -store-> @49.5/instance/properties -load-> writeObject@82.25/read/properties

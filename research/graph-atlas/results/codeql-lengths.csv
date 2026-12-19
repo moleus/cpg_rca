@@ -1,0 +1,25 @@
+kind,source,source_col,name,sink,sink_col,witness
+global,112,19,len,116,21,89 assign>87 use>97
+global,112,19,len,165,13,89 assign>87 use>97 argument>98 use>164
+global,112,19,len,165,24,89 assign>87 use>97 argument>98 use>167
+global,112,19,len,166,56,89 assign>87 use>97 argument>98 use>175
+global,123,19,len,127,21,111 assign>110 use>119
+global,123,19,len,165,13,111 assign>110 use>119 argument>98 use>164
+global,123,19,len,165,24,111 assign>110 use>119 argument>98 use>167
+global,123,19,len,166,56,111 assign>110 use>119 argument>98 use>175
+global,35,41,maxBuffer,78,18,5 assign>8 store>4 load>50
+global,35,41,maxBufferSize,165,30,5 assign>8 store>4 load>50 argument>51 use>57 assign>58 store>23 load>169
+global,41,13,configuredExtraMaxBuffer,42,13,11 assign>10 use>16
+global,41,13,configuredExtraMaxBuffer,46,30,11 assign>10 use>20
+global,41,13,extraMaxBuffer,78,29,11 assign>10 use>20 assign>21 store>9 load>52
+global,41,13,extraMaxBufferSize,165,46,11 assign>10 use>20 assign>21 store>9 load>52 argument>53 use>59 assign>60 store>24 load>170
+global,78,18,maxBufferSize,165,30,50 argument>51 use>57 assign>58 store>23 load>169
+global,78,29,extraMaxBufferSize,165,46,52 argument>53 use>59 assign>60 store>24 load>170
+global,96,16,len,127,21,72 yield>69 return>111 assign>110 use>119
+global,96,16,len,165,13,72 yield>69 return>111 assign>110 use>119 argument>98 use>164
+global,96,16,len,165,24,72 yield>69 return>111 assign>110 use>119 argument>98 use>167
+global,96,16,len,166,56,72 yield>69 return>111 assign>110 use>119 argument>98 use>175
+local,112,19,len,116,21,89 assign>87 use>97
+local,123,19,len,127,21,111 assign>110 use>119
+local,41,13,configuredExtraMaxBuffer,42,13,11 assign>10 use>16
+local,41,13,configuredExtraMaxBuffer,46,30,11 assign>10 use>20

@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[Where variables survive after a call returns](variables.md) · [271 reports, three file selections](results/variable-summary.csv) · [JVM counterexample and controls](results/counts.csv)
+
 **Sixth model — 7/21 difficult reports, 6/21 with substantive changes.** [Outcomes, version drift and the 255-case ledger](carriers-results.md) · [Sixth freeze, corrected stack exclusions and JVM ownership observations](carriers-protocol.md)
 
 **Fifth model — 7/29 strict cases.** [Audit and JVM reproduction of a cross-module restore failure](values-results.md) · [Fifth freeze and JVM serialization controls](values-protocol.md)
