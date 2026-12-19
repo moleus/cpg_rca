@@ -1,0 +1,8 @@
+scenario,expected_bytes,copied_bytes,next_input_tag,input_aligned,remaining_for_reader,reader
+unknown,28,16,127,0,16,short
+unknown,28,28,2,1,28,complete
+valid_zero,28,16,0,0,16,short
+valid_zero,28,28,2,1,28,complete
+same_as_next,28,16,2,0,16,short
+same_as_next,28,28,2,1,28,complete
+status,4,4,2,1,4,complete

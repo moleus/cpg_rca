@@ -1,0 +1,2 @@
+issue	wave	file	copy_line	tag	writer_line	reader_lines	copied	expected	bytes	expected_bytes	changed_method
+FLINK-10204	original	flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/streamrecord/StreamElementSerializer.java	157	TAG_LATENCY_MARKER	187	215 242	Long Int Int	Long Long Long Int	16	28	copy

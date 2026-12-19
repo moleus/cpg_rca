@@ -6,7 +6,7 @@
 
 **Eleventh evaluation.** [313 parent snapshots and overlap checks](eleventh-inputs.md) · [45 reports and three causal checks](eleventh-review.md) · [Frozen test-to-production experiment](project-witness.md) · [Route ranking controls](project-slots.md) · [Symptom coverage across 118 reports](project-symptoms.md)
 
-[Full-source protocol for the original 271 reports](original-graph.md) · [60 strict patch reviews](original-review.md) · [Parent revisions and off-root labels](results/original-pairs.csv) · [Typed exception protocol](project-handler.md)
+[Full-source protocol for the original 271 reports](original-graph.md) · [Cloud results](whole/ORIGINAL.md) · [60 strict patch reviews](original-review.md) · [Byte layout and corruption](project-streams.md) · [Parent revisions and off-root labels](results/original-pairs.csv) · [Typed exceptions](whole/HANDLER.md)
 
 **Where the difficult cases are lost.** [73 stage audits](path-diagnosis.md) · [A shared socket map across two incidents](project-maps.md) · [Expanded graph and scoring limits](whole/ELEMENTS.md) · [Log context controls](whole/CONTEXT.md) · [Logs, traces and author clues](project-channels.md) · [Earlier 313 full rankings](whole/PAST-RANKING.md)
 
