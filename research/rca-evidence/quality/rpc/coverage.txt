@@ -1,0 +1,27 @@
+all {'total': 20624369, 'blank': 58379, 'long_lines': 173998, 'edge': 2, 'replacement_chars': 0, 'ellipsis': 712356, 'multi': 29531, 'has_id': 0, 'uuid': 4043540, 'repeat_rows': 5150550, 'tied': 20459101} max_len 32726
+target runs, any, pre, post, both, nonblank, trace_pre_and_post, active_trace_no_logs, active_trace_no_logs_given_file 360 331 321 330 320 331 226 29 28
+service/case >=20 spans with log file, no log, services 3896 876 [('productcatalogservice', 117), ('ts-station-service', 116), ('ts-ticketinfo-service', 112), ('ts-consign-price-service', 110), ('ts-train-service', 109), ('ts-config-service', 108), ('ts-user-service', 95), ('ts-payment-service', 92)]
+RE2-OB {'total': 6332311, 'blank': 0, 'long_lines': 0, 'edge': 0, 'replacement_chars': 0, 'ellipsis': 537619, 'multi': 0, 'has_id': 0, 'uuid': 698881, 'repeat_rows': 4196247, 'tied': 6312661} max_len 410
+target runs, any, pre, post, both, nonblank, trace_pre_and_post, active_trace_no_logs, active_trace_no_logs_given_file 90 73 69 73 69 73 90 17 17
+service/case >=20 spans with log file, no log, services 630 89 [('productcatalogservice', 87), ('currencyservice', 2)]
+RE2-SS {'total': 3170095, 'blank': 58111, 'long_lines': 0, 'edge': 0, 'replacement_chars': 0, 'ellipsis': 51956, 'multi': 0, 'has_id': 0, 'uuid': 290255, 'repeat_rows': 304213, 'tied': 3124545} max_len 1263
+target runs, any, pre, post, both, nonblank, trace_pre_and_post, active_trace_no_logs, active_trace_no_logs_given_file 90 90 90 90 90 90 0 0 0
+service/case >=20 spans with log file, no log, services 0 0 []
+RE2-TT {'total': 8732743, 'blank': 268, 'long_lines': 162770, 'edge': 1, 'replacement_chars': 0, 'ellipsis': 31405, 'multi': 0, 'has_id': 0, 'uuid': 2652933, 'repeat_rows': 33479, 'tied': 8673405} max_len 32726
+target runs, any, pre, post, both, nonblank, trace_pre_and_post, active_trace_no_logs, active_trace_no_logs_given_file 90 78 72 77 71 78 90 12 11
+service/case >=20 spans with log file, no log, services 2319 582 [('ts-consign-price-service', 88), ('ts-station-service', 86), ('ts-ticketinfo-service', 83), ('ts-config-service', 81), ('ts-train-service', 79), ('ts-payment-service', 77), ('ts-user-service', 76), ('ts-price-service', 12)]
+RE3-OB {'total': 874628, 'blank': 0, 'long_lines': 0, 'edge': 0, 'replacement_chars': 0, 'ellipsis': 77925, 'multi': 2722, 'has_id': 0, 'uuid': 98110, 'repeat_rows': 500167, 'tied': 866793} max_len 1658
+target runs, any, pre, post, both, nonblank, trace_pre_and_post, active_trace_no_logs, active_trace_no_logs_given_file 30 30 30 30 30 30 16 0 0
+service/case >=20 spans with log file, no log, services 210 30 [('productcatalogservice', 30)]
+RE3-SS {'total': 964412, 'blank': 0, 'long_lines': 2267, 'edge': 0, 'replacement_chars': 0, 'ellipsis': 11980, 'multi': 23077, 'has_id': 0, 'uuid': 109819, 'repeat_rows': 115379, 'tied': 949430} max_len 11197
+target runs, any, pre, post, both, nonblank, trace_pre_and_post, active_trace_no_logs, active_trace_no_logs_given_file 30 30 30 30 30 30 0 0 0
+service/case >=20 spans with log file, no log, services 0 0 []
+RE3-TT {'total': 550180, 'blank': 0, 'long_lines': 8961, 'edge': 1, 'replacement_chars': 0, 'ellipsis': 1471, 'multi': 3732, 'has_id': 0, 'uuid': 193542, 'repeat_rows': 1065, 'tied': 532267} max_len 19647
+target runs, any, pre, post, both, nonblank, trace_pre_and_post, active_trace_no_logs, active_trace_no_logs_given_file 30 30 30 30 30 30 30 0 0
+service/case >=20 spans with log file, no log, services 737 175 [('ts-station-service', 30), ('ts-train-service', 30), ('ts-ticketinfo-service', 29), ('ts-config-service', 27), ('ts-consign-price-service', 22), ('ts-user-service', 19), ('ts-payment-service', 15), ('ts-price-service', 3)]
+RE2-OB frontend {'started': 687460, 'completed': 687058, 'same_second_starts': 687378, 'busy_seconds': 53587, 'explicit_request_id': 0}
+RE3-OB frontend {'started': 95206, 'completed': 95207, 'same_second_starts': 94127, 'busy_seconds': 16565, 'explicit_request_id': 0}
+RE2-OB GetQuote {'client_calls': 167379, 'started': 168566, 'completed': 168566} sum_abs_diff 1565 exact 13 of 90
+RE2-OB ShipOrder {'client_calls': 23836, 'started': 23989, 'completed': 23989} sum_abs_diff 237 exact 64 of 90
+RE3-OB GetQuote {'client_calls': 23467, 'started': 23451, 'completed': 23451} sum_abs_diff 30 exact 8 of 30
+RE3-OB ShipOrder {'client_calls': 3210, 'started': 3208, 'completed': 3208} sum_abs_diff 4 exact 26 of 30

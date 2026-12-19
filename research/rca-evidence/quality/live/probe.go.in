@@ -1,0 +1,76 @@
+// Feed a deterministic handler through the unmodified Online Boutique middleware.
+package main
+
+import (
+	"fmt"
+	"github.com/sirupsen/logrus"
+	"io"
+	"math/rand"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"strconv"
+	"sync"
+	"time"
+)
+
+const cookieMaxAge = 60 * 60 * 48
+const cookieSessionID = "shop_session-id"
+
+type ctxKeySessionID struct{}
+
+func main() {
+	rate, err := strconv.Atoi(os.Args[1])
+	if err != nil {
+		panic(err)
+	}
+	width := 20
+	n := rate * width
+	burst := os.Args[2] == "burst"
+	rng := rand.New(rand.NewSource(20261219))
+	delays := make([]time.Duration, n)
+	for i := 0; i < n; i++ {
+		delays[i] = time.Duration(10+rng.Intn(291)) * time.Millisecond
+	}
+	log := logrus.New()
+	log.Level = logrus.DebugLevel
+	log.Formatter = &logrus.JSONFormatter{FieldMap: logrus.FieldMap{logrus.FieldKeyTime: "timestamp", logrus.FieldKeyLevel: "severity", logrus.FieldKeyMsg: "message"}, TimestampFormat: time.RFC3339Nano}
+	log.Out = os.Stdout
+	inner := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		i, err := strconv.Atoi(r.URL.Query().Get("i"))
+		if err != nil || i < 0 || i >= n {
+			panic("index")
+		}
+		time.Sleep(delays[i])
+		if i%5 == 0 {
+			w.WriteHeader(503)
+		} else {
+			w.WriteHeader(200)
+		}
+	})
+	server := httptest.NewServer(ensureSessionID(&logHandler{log: log, next: inner}))
+	defer server.Close()
+	start := time.Now().Truncate(time.Second).Add(2 * time.Second)
+	var wg sync.WaitGroup
+	for i := 0; i < n; i++ {
+		when := start.Add(time.Duration(i) * time.Second / time.Duration(rate))
+		if burst {
+			when = start.Add(time.Duration(i/rate) * time.Second)
+		}
+		time.Sleep(time.Until(when))
+		wg.Add(1)
+		go func(i int) {
+			defer wg.Done()
+			res, err := server.Client().Get(fmt.Sprintf("%s/item?i=%d", server.URL, i))
+			if err != nil {
+				panic(err)
+			}
+			defer res.Body.Close()
+			io.Copy(io.Discard, res.Body)
+			if (res.StatusCode == 503) != (i%5 == 0) {
+				panic("unexpected status")
+			}
+		}(i)
+	}
+	wg.Wait()
+}

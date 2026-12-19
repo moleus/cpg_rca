@@ -1,0 +1,5 @@
+workload n with_ID_after FIFO_correct FIFO_correct_503 status_503_visible status_503_raw tied_starts FIFO_fraction
+1-steady 20 0 20 4 0 4 0 1.0
+6-steady 120 0 98 19 0 24 120 0.8167
+12-steady 240 0 116 25 0 48 240 0.4833
+12-burst 240 0 18 3 0 48 240 0.075

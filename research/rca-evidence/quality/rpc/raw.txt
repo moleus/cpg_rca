@@ -1,0 +1,7 @@
+all 360 359 {'rows': 49652771, 'index_rows': 49652771, 'unpaired': 0, 'time_diff': 0, 'service_diff': 0, 'message_diff': 139290, 'parquet_nulls': 139290, 'empty_to_null': 139290}
+RE2-OB 90 90 {'rows': 15053223, 'index_rows': 15053223, 'unpaired': 0, 'time_diff': 0, 'service_diff': 0, 'message_diff': 0, 'parquet_nulls': 0, 'empty_to_null': 0}
+RE2-SS 90 90 {'rows': 7566220, 'index_rows': 7566220, 'unpaired': 0, 'time_diff': 0, 'service_diff': 0, 'message_diff': 138351, 'parquet_nulls': 138351, 'empty_to_null': 138351}
+RE2-TT 90 89 {'rows': 21012021, 'index_rows': 21012021, 'unpaired': 0, 'time_diff': 0, 'service_diff': 0, 'message_diff': 934, 'parquet_nulls': 934, 'empty_to_null': 934}
+RE3-OB 30 30 {'rows': 2095206, 'index_rows': 2095206, 'unpaired': 0, 'time_diff': 0, 'service_diff': 0, 'message_diff': 0, 'parquet_nulls': 0, 'empty_to_null': 0}
+RE3-SS 30 30 {'rows': 2298238, 'index_rows': 2298238, 'unpaired': 0, 'time_diff': 0, 'service_diff': 0, 'message_diff': 5, 'parquet_nulls': 5, 'empty_to_null': 5}
+RE3-TT 30 30 {'rows': 1627863, 'index_rows': 1627863, 'unpaired': 0, 'time_diff': 0, 'service_diff': 0, 'message_diff': 0, 'parquet_nulls': 0, 'empty_to_null': 0}
