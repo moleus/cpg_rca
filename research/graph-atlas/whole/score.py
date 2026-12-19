@@ -224,7 +224,7 @@ def summarize(rows, cohort):
     return out
 
 
-def evaluate(group, compiled, output, subset=None):
+def evaluate(group, compiled, output, subset=None, repaired=None):
     rows = [
         r
         for r in cases()
@@ -262,8 +262,11 @@ def evaluate(group, compiled, output, subset=None):
         t.writerow(["issue", "method"])
         for r in rows:
             key = r["issue"]
+            folder = repaired if repaired and key == "MNG-8469" else compiled
             for s in scopes:
-                a, b = compare(compiled, r, s, f, p, diagnostics)
+                a, b = compare(folder, r, s, f, p, diagnostics)
+                if key == "MNG-8469" and repaired:
+                    assert a["resolver_api"] == "2.0.5"
                 stats.append(a)
                 ranks.append(b)
             for k in sorted(
@@ -287,5 +290,6 @@ if __name__ == "__main__":
     p.add_argument("--projects", nargs="+")
     p.add_argument("--compiled", type=Path, default=work / "main")
     p.add_argument("--output", type=Path, default=Path("results"))
+    p.add_argument("--repaired", type=Path)
     args = p.parse_args()
-    evaluate(args.cohort, args.compiled, args.output, args.projects)
+    evaluate(args.cohort, args.compiled, args.output, args.projects, args.repaired)

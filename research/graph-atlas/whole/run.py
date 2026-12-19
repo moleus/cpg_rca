@@ -33,6 +33,18 @@ def run(args):
                 assert hashlib.sha256(jar.read_bytes()).hexdigest() == dep["sha256"]
                 paths.append(str(jar.resolve()))
         signatures = os.pathsep.join(paths)
+    if args.resolver:
+        if args.signatures or [r["issue"] for r in chosen] != ["MNG-8469"]:
+            raise ValueError("the resolver rescue is restricted to MNG-8469")
+        from dependencies import resolve
+
+        (work / "lib").mkdir(exist_ok=True)
+        artifact = resolve("org.apache.maven.resolver:maven-resolver-api:2.0.5")
+        assert (
+            artifact["sha256"]
+            == "90db5edf3b35351c5d4eac42a6c003b7d8cec216e61578b91cbfe9c2c7348543"
+        )
+        signatures = str(work / "lib" / artifact["filename"])
     worker = Worker(args.heap, args.cpus, signatures, args.detail)
     dest = work / args.out
     dest.mkdir(exist_ok=True, parents=True)
@@ -90,7 +102,11 @@ def run(args):
                     stack=len(seeds["stack"]),
                     input_manifest=filehash({k: ids[k] for k in raw}),
                 )
-                report.write_text(json.dumps(total, sort_keys=True))
+                if args.resolver:
+                    total["resolver_api"] = "2.0.5"
+                stage = report.with_suffix(".json.writing")
+                stage.write_text(json.dumps(total, sort_keys=True))
+                stage.replace(report)
                 print(
                     "OK",
                     key,
@@ -126,4 +142,5 @@ if __name__ == "__main__":
     p.add_argument("--detail", action="store_true")
     p.add_argument("--signatures", action="store_true")
     p.add_argument("--restart", action="store_true")
+    p.add_argument("--resolver", action="store_true")
     run(p.parse_args())
