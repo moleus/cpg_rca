@@ -130,6 +130,14 @@ def run(worker, k, case, ref, description, census):
         row[tag + "_reachable"] = len(evidence[tag])
         row[tag + "_count"] = len(selected)
         row[tag + "_targets"] = len(selected.keys() & targets)
+        priority = {
+            i: (i in selected, selected.get(i, (0.0,))[0], value)
+            for i, value in base.items()
+        }
+        row[tag + "_first"] = ranks(priority, targets)
+        row[tag + "_cap"] = int(
+            0 < int(ref["initialized"]) <= 10 or bool(selected.keys() & targets)
+        )
         for label, score in (("", base), ("_distance", distance)):
             updated = score.copy()
             for i, (strength, _) in selected.items():

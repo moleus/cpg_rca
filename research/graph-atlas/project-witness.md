@@ -11,6 +11,8 @@ Use the [eleventh primary population](eleventh-inputs.md) with initialized plus 
 3. Transfer the score only across a compiler-resolved call from the test to a production declaration. Divide by the square root of the number of distinct such callees. Take the maximum per declaration. Give 0.20 times this evidence to candidates strictly above half the maximum and strictly above the fourth score. This allows at most three promotions and abstains on crowded ties. No candidate is removed.
 4. Rotate test affinities by one declaration within each file, retaining singletons, to check the contribution of the specific call. Separately match log terms directly against production source, using its own frequency distribution. Both controls use identical bonus and tie rules. Only after selecting all proposals, load labels and reproduce initialized and distance ranks before scoring.
 
+An additional diagnostic, specified after the historical bonus bound and before running this experiment, puts all selected methods first in decreasing evidence order, breaking ties by prior score. This removes any cap on the size of their promotion. It can displace an existing hit. The oracle control counts the union of prior hits and reports with a selected target. It is not a prediction. Neither changes the primary comparison.
+
 A test can cover the wrong scenario and dependencies can prevent call resolution. A test file with one eligible method cannot distinguish true from rotated assignment. The dynamic [probe controls](whole/ELEMENTS.md) are a different experiment.
 
 ## Cloud replay
