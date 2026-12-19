@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[Coverage, signal gaps and pruning on 118 off-stack reports](project-stages.md) · [Per-report measurements](results/project-stages.csv) · [Cloud verification on the latest 313 parents](whole/ELEVENTH.md)
+
 **Eleventh evaluation.** [313 parent snapshots and overlap checks](eleventh-inputs.md) · [45 reports and three causal checks](eleventh-review.md) · [Frozen test-to-production experiment](project-witness.md) · [Route ranking controls](project-slots.md) · [Symptom coverage across 118 reports](project-symptoms.md)
 
 [Full-source protocol for the original 271 reports](original-graph.md) · [Parent revisions and off-root labels](results/original-pairs.csv)
