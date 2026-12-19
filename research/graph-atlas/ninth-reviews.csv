@@ -1,0 +1,33 @@
+issue,hypothesis,patch_observation
+JSPWIKI-102,validation_config,The mail utility reverses the static JNDI default and the branch that overrides it
+JSPWIKI-1171,checkpoint_state,The indexing path must ask the provider for the full listing when pages or attachments exhaust cache capacity. Also a broad refactor
+JSPWIKI-932,concurrency,The attachment cache iterates over a snapshot to avoid concurrent modification
+LENS-296,validation_config,Two resolvers now check table registration failure before proceeding
+LENS-342,validation_config,Dimension resolution rejects mixed chained and unchained joins and missing references
+LENS-427,validation_config,CSV initialization checks whether the column list exists before splitting it
+LENS-433,conversion_schema,The query formatter recognizes primitive type nodes and the syntax tree for casts
+LENS-439,concurrency,Getters reload the cached object when a competing lookup populated the map
+LENS-703,conversion_schema,Partition update stores the substituted output format name in the storage descriptor
+LENS-92,conversion_schema,Result metadata maps arrays and other complex types to a printable type
+NUTCH-2386,conversion_schema,URL normalization extends the escape condition to both curly braces
+NUTCH-3174,network_retry,The HTTP client receives a limit for the entire call in addition to the per-read timeout
+ODE-176,concurrency,The latch increments nesting depth even if its state does not change
+ODE-177,conversion_schema,An empty message with no parts gets an explicit document before reply handling. The patch also changes diagnostics
+ODE-194,failure_handling,SOAP response conversion and reply propagation distinguish a fault from a regular response
+ODE-482,lifecycle,The service setup closes input streams even if metadata loading fails
+ODE-49,validation_config,Initialization only requests a local endpoint when the partner link defines that role
+ODE-601,conversion_schema,Assignment retains the outer XML node when constructing a service reference
+ODE-65,checkpoint_state,Route cleanup crosses the correlators for the affected process instance. The patch also reorganizes DAO methods
+ODE-894,checkpoint_state,Message creation explicitly persists the new entity
+OWB-1220,conversion_schema,Archive lookup decodes escaped URL text before deriving a location
+ZEPPELIN-135,coordination,The interpreter context runner pool moves from each interpreter to the shared interpreter process
+ZEPPELIN-1833,lifecycle,Socket cleanup uses the underlying client as the key in the socket map
+ZEPPELIN-2048,checkpoint_state,Paragraph creation registers the active user in personalized mode
+ZEPPELIN-2515,lifecycle,The R backend receives a configurable connection timeout and exposes its dead state
+ZEPPELIN-286,lifecycle,Process shutdown checks the final reference before tearing down shared resources
+ZEPPELIN-2988,failure_handling,The Livy client recognizes a dead session in a server error and reports a restart requirement
+ZEPPELIN-3818,uncertain,Changes include group identifier parsing and event server startup. The patch does not isolate a unique cause
+ZEPPELIN-4072,validation_config,Note removal checks for a missing object before notifying listeners
+ZEPPELIN-449,network_retry,Startup polling handles a temporarily unavailable interpreter endpoint and changes diagnostics
+ZEPPELIN-5049,coordination,The Python interpreter refreshes its current interpreter context on execution
+ZEPPELIN-5897,validation_config,Launchers drop a retained properties copy and read the properties of the current context

@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[Do paths touch the changed statements?](project-hunks.md) · [Prospective 32-case test and controls](whole/NINTH.md) · [Patch reviews for all 32 cases](ninth-reviews.csv)
+
 [What path bonuses can recover and how versions differ](project-limits.md) · [Unrestricted depth and call matching](whole/EXTENDED.md) · [Array, exception and dispatch tests](project-overlay.md) · [Prospective comparison with a learned control](project-calibration.md)
 
 **Whole-project evidence.** [Ranking all 492,233 declarations](project-ranking.md) · [Independent parent census and stage checks](project-scope.md) · [Compiler graphs and controls](whole/README.md) · [Stack recovery and line checks](project-roots.md) · [Ninth intake and exclusions](ninth-inputs.md)

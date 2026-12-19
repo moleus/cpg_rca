@@ -1,0 +1,13 @@
+run,group,reports,projects,need,java,methods,gold,retrieved,old_hits,files_mapped,declared,expr,mapped,cases_mapped,complete,with_log,with_stack,with_frames,shifted,wrong_line,values,receiver,unlimited,calls,hard_retained,hard_eliminates_hit,reachable_cap,deep_cap,initialized,distance,stored,supplied,constant,combined,hard,shape,graph,shape_fusion,fusion
+eligibility,review/all_retrieved,24,6,20,15404,,76,76,9,,,,,,,,,16,5,4,,,,,,,,,,,,,,,,,,,
+eligibility,review/checkpoint_state,4,3,4,3368,,102,61,1,,,,,,,,,2,2,2,,,,,,,,,,,,,,,,,,,
+eligibility,review/concurrency,3,3,3,1884,,8,7,1,,,,,,,,,2,0,0,,,,,,,,,,,,,,,,,,,
+eligibility,review/conversion_schema,7,4,6,5423,,20,14,1,,,,,,,,,4,1,1,,,,,,,,,,,,,,,,,,,
+eligibility,review/coordination,2,1,2,1082,,8,6,1,,,,,,,,,2,1,1,,,,,,,,,,,,,,,,,,,
+eligibility,review/failure_handling,2,2,2,1462,,13,12,2,,,,,,,,,1,0,0,,,,,,,,,,,,,,,,,,,
+eligibility,review/lifecycle,4,2,4,2226,,17,17,2,,,,,,,,,2,1,0,,,,,,,,,,,,,,,,,,,
+eligibility,review/network_retry,2,2,2,986,,6,6,1,,,,,,,,,1,1,1,,,,,,,,,,,,,,,,,,,
+eligibility,review/represented,31,6,25,21078,,211,156,11,,,,,,,,,20,6,5,,,,,,,,,,,,,,,,,,,
+eligibility,review/single_target,13,6,11,9732,,13,12,3,,,,,,,,,9,1,1,,,,,,,,,,,,,,,,,,,
+eligibility,review/uncertain,1,1,1,668,,8,4,0,,,,,,,,,1,0,0,,,,,,,,,,,,,,,,,,,
+eligibility,review/validation_config,7,4,6,4508,,30,29,2,,,,,,,,,5,0,0,,,,,,,,,,,,,,,,,,,

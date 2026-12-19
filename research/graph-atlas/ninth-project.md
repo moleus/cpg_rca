@@ -1,6 +1,6 @@
 # Prospective full-source experiment
 
-This is a protocol and cloud runner. No ninth outcome is claimed here. Use the [frozen intake, exclusions and endpoint](ninth-inputs.md). Do not inspect new scores before the scorer, inputs and controls are pinned.
+The [frozen intake, exclusions and endpoint](ninth-inputs.md) precede scoring. The [eligibility checkpoint](whole/NINTH.md) confirms the 32-report primary population. Keep the historical candidate pool separate from the enlarged comparison.
 
 ## What changes
 
@@ -40,4 +40,17 @@ Run the command below from this directory. Omit calibration until the [additiona
 
 ```sh
 perl atlas/ninth_gate.pl "$W/prospective" prior all calibration > "$W/ninth-gate.csv"
+```
+
+## What the pre-existing ranker missed
+
+The [32 patch reviews](ninth-reviews.csv) were written after inspecting the original ranks. These are hypotheses from the fixes, including an explicit uncertain case. They are excluded from model inputs. The [group audit](results/ninth-reviews.csv) checks that exactly one review covers each primary report. It also reports the overlapping subsets with a single label, any original retrieval and complete original retrieval.
+
+The earlier pool has 39,223 candidates across 32 reports, including 156 of 212 labels. At least one label appears in 31 reports and all labels appear in 24. JSPWIKI-932 is the sole retrieval miss. Its fix changes iteration over a mutable collection to iteration over a snapshot. Of 13 single-label reports, three are prior Top-10 hits. Five primary reports have a stale but unique frame location under the [version comparison](project-limits.md). All five are prior misses. These small groups cannot establish causation.
+
+In each of the two largest mechanism groups every case has at least one original candidate. One of seven conversion or schema cases makes the first ten. Two of seven validation or configuration cases do. The fixes include failing to escape braces, treating a missing column property as present and retaining properties from an earlier context. A path through any string or configuration object can connect many methods without distinguishing the relevant property, representation or lifetime.
+
+```sh
+perl atlas/ninth_gate.pl --reviews whole/results/ninth > "$W/ninth-reviews.csv" &&
+diff -u results/ninth-reviews.csv "$W/ninth-reviews.csv"
 ```
