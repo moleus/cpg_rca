@@ -70,3 +70,37 @@ python3 -Bm atlas.knox "$W" all
 * The receiver search starts from matching log calls and invocation or throw nodes in matched stack methods. Uncapping the observations changes at least one such count in 100 reports, including 18 primary (11 Qpid and seven elsewhere). The additional frame coordinates feed [separate exact-line controls](Whole.java). They do not automatically seed receiver traversal. In both runs 89 reports have no receiver seed, including KNOX-2641 where a matching logger method supplies no recognized log call. These cases stay in the denominator. The old initializer can still use stack and other signals.
 
 No comparison here estimates transport loss. The available log lines are excerpts from descriptions of fixed bugs. We do not have a paired application stream and export, nor known request boundaries.
+
+## Frozen graph results
+
+**The test misses its 36/45 target.** Every primary report has a mapped edit. The old pool contains 77 of 171 edited methods. Enlarging the pool maps all 171 but keeps 11 initial hits. Distance weighting loses QPID-5791 at the boundary (7 to 11), with no compensating gain. Removing Qpid leaves both rankings at 3/22.
+
+In each paired cell the left count uses prior roots and the right count uses all roots. Reachability counts any edited method at positive distance, first with up to 24 edges and then without the depth cap. It does not impose a Top-10 cutoff. Distance and hard filtering are Top-10 hits. The latter keeps only uniquely matched old candidates reachable by the receiver walk. Both initializers have the same hit count in each row.
+
+| Group | n | Required | Old / full prior | Reachable | Unlimited | Distance | Hard |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Primary | 45 | 36 | 11 / 11 | 12 / 14 | 15 / 17 | 10 / 10 | 5 / 5 |
+| Primary except Qpid | 22 | 18 | 3 / 3 | 6 / 7 | 7 / 8 | 3 / 3 | 2 / 2 |
+| Qpid primary | 23 | 19 | 8 / 8 | 6 / 7 | 8 / 9 | 7 / 7 | 3 / 3 |
+| Unique primary | 43 | 35 | 10 / 10 | 12 / 14 | 15 / 17 | 10 / 10 | 5 / 5 |
+| Outside broader frames | 37 | 30 | 8 / 8 | 7 / 9 | 10 / 12 | 8 / 8 | 4 / 4 |
+| Clean | 311 | 249 | 65 / 65 | 162 / 167 | 169 / 174 | 64 / 64 | 26 / 28 |
+| Intake | 313 | 251 | 66 / 66 | 163 / 168 | 170 / 175 | 65 / 65 | 27 / 29 |
+
+* Expanded observations give two additional primary receiver routes and remove none. QPID-6331 moves from 28,037 to 681 with distance scoring, SYNAPSE-1015 from 361 to 105. Neither crosses ten. Across all reports, distance versus initialized gains two and loses three in both views. The primary change is −2.2 percentage points with a 95% project bootstrap interval of −3.7 to 0.0 and an exact two-sided project sign-flip p of 1.0. There are only eight primary projects and one discordant report.
+* Among the 45, pure value reachability changes from 10 to 12, receiver reachability from 12 to 14 and bidirectional call reachability stays at 38. A call chain can connect endpoints without identifying the responsible value. Even giving credit for every reachable edit while keeping all initializer hits gives only 19 / 21 reports under the depth limit or 22 / 24 without it. This upper bound applies to positive bonuses restricted to those receiver routes.
+* Hard filtering gains ROL-1916 but loses seven primary hits, including five in Qpid. The baseline Top-10 count of 11 falls to five. Across all 313 reports the expanded hard filter gains six and loses 43. The project sign-flip p is 0.046875, exploratory and unadjusted for multiple comparisons.
+* Other primary Top-10 counts are 10 / 10 for stored values, 9 / 9 for argument supply, 11 / 10 for constant supply and 10 / 10 for their combination. Fourteen intake reports have no mapped target in the prior labeling process and remain misses. None of these comparisons identifies the standalone value of a graph over plain text. The historical initializer already combines signals.
+
+[Prior audit](results/eleventh/prior-audit.csv) · [Expanded audit](results/eleventh/all-audit.csv) · [Perl gate](results/eleventh/eleventh-gate.csv) · [Effects against initialized](results/eleventh/paired.csv) · [Changes from expanding input](results/eleventh/expanded-inputs.csv) · [Methods](results/eleventh/methods.tsv.xz) · [Targets](results/eleventh/targets.tsv.gz)
+
+The independent numerical replay checked 4,382 ranks across 4,633,179 candidate rows. The paired tables use exact discordant-pair tests and project sign flips plus 20,000 bootstrap draws over projects when any project has a nonzero change. A one-project interval is degenerate. Counts are more informative for Qpid. The two input views share the same prior, full pool and patch labels. Repeated revisions within a repository are not independent samples.
+
+After the two score runs copy the audit and summary CSVs to whole/results/eleventh. Extract the paired method table once with the following command. Omit the extraction option for offline verification of all released numerical tables.
+
+```sh
+perl atlas/ninth_gate.pl --eleventh whole/results/eleventh prior all |
+  cmp - whole/results/eleventh/eleventh-gate.csv
+(cd whole && python3 -B ninth_replay.py --eleventh --extract "$W" &&
+ python3 -B eleventh_check.py)
+```
