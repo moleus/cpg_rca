@@ -2,6 +2,8 @@
 
 **Frozen method Top-10 reached 107/363 on ZooKeeper and Flink (estimated 29.5%). The 80% target remains open.** See [results and failure analysis](RESULTS.md), [offline and full reproduction](reproduction.md), and [per-ticket data](results).
 
+The [remote fault study](remote-protocol.md) audits all 271 indirect cases and freezes a new project split. See the [Java probes, CodeQL queries and replay guide](remote-replay.md).
+
 All three original archives below are included verbatim. Their internal checks and SHA-256 digests passed. See [the protocol](protocol.md) for the new independent replay.
 
 ## Original research archives

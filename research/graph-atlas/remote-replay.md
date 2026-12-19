@@ -1,0 +1,71 @@
+# Reproduce the remote localization study
+
+Use Python 3.13 and the [pinned packages](requirements.txt) from this directory. The CSVs and numeric archives are the frozen artifacts. W holds disposable caches. Keep it separate from the checkout.
+
+## Offline
+
+```sh
+shasum -a 256 -c SHA256SUMS
+python3 -Bm unittest atlas.test_report atlas.test_remote
+W=$(mktemp -d)
+export PYTHONHASHSEED=0 LOKY_MAX_CPU_COUNT=1
+for f in remote-*.zip; do unzip -q "$f" -d "$W"; done
+python3 -Bm atlas.compare "$W" dev
+for wave in wave1 brokers ozone; do
+    if test -f "remote-$wave.zip"; then python3 -Bm atlas.compare "$W" "$wave"; fi
+done
+git diff --exit-code -- results
+```
+
+The archive holds per-method numeric features, paths, spans, candidate IDs, mapped change labels and group metadata. The model sees only the selected numeric columns. The reciprocal rank sentinel for an absent match is 0.001. Use the same candidate snapshots when comparing variants.
+
+## Extract from public sources
+
+Start with W from the [full replay](reproduction.md), including the typed caches, bare repositories and original Jira export. A fresh Jira search can change. Inspect any change in digests or membership and use the offline archives for exact comparisons. Never reuse extraction caches after parser or feature changes.
+
+```sh
+export PYTHONHASHSEED=0 LOKY_MAX_CPU_COUNT=1
+for p in zookeeper flink; do
+    python3 -Bm atlas.diagnose "$W" "$p"
+    python3 -Bm atlas.remote "$W" "$p"
+done
+mkdir -p "$W/fresh"
+(cd "$W/fresh" && python3 -B -c 'import sys,pathlib; sys.path.insert(0,"../research/rca-evidence/apache"); from fetch import fetch; [fetch(pathlib.Path("."),p) for p in ["AMQ","ARTEMIS","STORM","ACCUMULO","HDDS"]]')
+for p in storm accumulo activemq activemq-artemis ozone; do
+    git clone --single-branch --no-tags --bare "https://github.com/apache/$p.git" "$W/fresh/$p.git"
+    ln -s "fresh/$p.git" "$W/$p.git"
+done
+python3 -Bm atlas.fresh "$W"
+python3 -Bm atlas.overlap "$W"
+for p in storm accumulo activemq activemq-artemis ozone; do
+    python3 -Bm atlas.prepare_external "$W" "$p"
+    python3 -Bm atlas.remote "$W" "$p"
+done
+for wave in dev wave1 brokers ozone; do
+    if test -f "remote-$wave.zip"; then
+        python3 -Bm atlas.compare "$W" "$wave"
+        python3 -Bm atlas.changes "$W" "$wave"
+        python3 -Bm atlas.verify_remote "$W" "$wave"
+        python3 -Bm atlas.snapshot "$W" "$wave"
+    fi
+done
+```
+
+The Java parser check and runtime probes used Corretto 21.0.13.1. The probes use the ASM copy in that JDK. Instrumented and plain runs must agree on every result.
+
+## Check the data flow
+
+Use the [CodeQL bundle v2.27.7](https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.7) with java-all 9.3.6 under W/codeql. The macOS archive codeql-bundle-osx64.tar.zst used here had SHA-256 `677e4202b73c68033e41a082757ece04de17be016910847b2e36a34725ab53b8`. Follow the [Java data flow guide](https://codeql.github.com/docs/codeql-language-guides/analyzing-data-flow-in-java/). This experiment uses the public ZooKeeper source. It ships no CodeQL executable, pack or database.
+
+```sh
+python3 -Bm atlas.runtime "$W"
+mkdir -p "$W/qlsrc"
+parent=$(grep '^ZOOKEEPER-4843,' results/zookeeper.csv | cut -d, -f2)
+git -C "$W/zookeeper.git" archive "$parent" zookeeper-server/src/main/java zookeeper-jute/src/main/java | tar -xf - -C "$W/qlsrc"
+(cd "$W" && ./codeql/codeql database create qldb --language=java --build-mode=none --source-root=qlsrc --threads=2 --ram=3000)
+for q in State Transfer; do
+    "$W/codeql/codeql" query run "codeql/$q.ql" --database="$W/qldb" --threads=2 --ram=3400 --output="$W/$q.bqrs"
+    "$W/codeql/codeql" bqrs decode "$W/$q.bqrs" --format=csv --output="$W/$q.csv"
+done
+python3 -Bm atlas.flowcheck "$W"
+```

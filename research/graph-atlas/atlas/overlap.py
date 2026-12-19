@@ -1,0 +1,70 @@
+import re, subprocess, hashlib
+from collections import defaultdict, Counter
+from .fresh import cache, build, configure
+from .data import queries, root
+from .report import read, save
+
+
+def blobs(p, r):
+    raw = subprocess.check_output(
+        [
+            "git",
+            "-C",
+            str(root / (p + ".git")),
+            "diff",
+            "--raw",
+            "--no-abbrev",
+            "--no-renames",
+            "--diff-filter=M",
+            r["parent"],
+            r["fix"],
+        ],
+        text=True,
+    )
+    for line in raw.splitlines():
+        details, path = line.split("\t", 1)
+        if build.prod(path):
+            yield details.split()[2]
+
+
+def main():
+    configure()
+    fields = queries()
+    fields.update(build.reports(cache))
+    seen = defaultdict(lambda: defaultdict(set))
+    pairs = [(p, r) for p in ("kafka", "flink", "zookeeper") for r in read(p)] + [
+        (r["repo"], r) for r in read("external-pairs")
+    ]
+    out = []
+    for p, r in pairs:
+        k = r["issue"]
+        f = fields[k]
+        if "fields_sha256" in r:
+            assert r["fields_sha256"] == build.digest(f)
+        logs = "\n".join(build.lines(f["description"] or ""))
+        assert logs
+        norm = " ".join(re.findall("[a-z]{3,}", logs.lower()))
+        hashes = sorted(set(blobs(p, r)))
+        assert hashes
+        item = dict(issue=k, repo=p, blobs=len(hashes))
+        for name, values in [("raw", [logs]), ("words", [norm]), ("source", hashes)]:
+            keys = [hashlib.sha256(v.encode()).digest() for v in values if v]
+            for key in keys:
+                seen[name][key].add((p, k))
+            item[name] = keys
+        out.append(item)
+    for item in out:
+        for name in seen:
+            peers = {
+                (p, k)
+                for key in item[name]
+                for p, k in seen[name][key]
+                if p != item["repo"]
+            }
+            item[name] = " ".join(sorted(k for _, k in peers))
+    save("external-overlap", out)
+    print(len(out), Counter((r["repo"], name) for r in out for name in seen if r[name]))
+
+
+if __name__ == "__main__":
+    main()

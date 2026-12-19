@@ -1,0 +1,272 @@
+issue,repo,scope,hypothesis,delta_tags,added,removed,patch_sha256,stage,call_reached,union_reached,frames,logs,logpaths,incident,complete,distant
+FLINK-10166,flink,unresolved,build_dependency,boundary handling mutation representation config,73,7,9509ae6d5545430c2de60506087e3b4426e896f01a22e5f566dd262e175effe2,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-10204,flink,remote,conversion_schema,boundary mutation,3,2,b8cb1b770f14e5e1695e4bd072cea6da00874b1a322c4bd68e71f5d94ca13fcb,ranking_miss,0,0,0,0,0,1,0,0
+FLINK-10263,flink,unresolved,conversion_schema,async handling mutation config,25,9,33f29807815f3783bab5cbc29302aa12655b81daf2a169e8954c2302ab177f32,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-10314,flink,remote,concurrency,async cleanup boundary handling log state mutation config network,74,55,a6a108a47df0405b2e724f795bbc168d692bd2c057bd9f3ae4caadc644bfa8d7,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-10390,flink,unresolved,lifecycle,cleanup network,1,0,8b791073e9c2bb2032612d1d43395b2c602a9752f07f93f815fa10e95cb1072f,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-10482,flink,remote,coordination,async cleanup boundary handling log state,22,15,2f9e71ba3f49944830bfc4c294cb298770fb6c7c16910a9ef50b2fb13ff6e18d,hit,1,1,0,0,0,1,1,1
+FLINK-10715,flink,adjacent,concurrency,async handling,7,0,e83d67440814f15f5240bc3aa251bc4aaa3d744f2e39788e5772c2d3164851fc,ranking_miss,1,1,1,0,0,1,1,0
+FLINK-10925,flink,remote,lifecycle,cleanup boundary,3,1,284f479125201aff2db652166df4a9cdd3c65f6f885803fd6cce1c877eb05e8b,hit,1,1,1,0,0,1,1,1
+FLINK-10946,flink,logger,checkpoint_state,cleanup boundary handling log state,3,1,6cbf5359f45aa917432f64abb4d94050ee85362ca5228f76f30cff3c8ea409b2,ranking_miss,1,1,1,1,1,0,0,0
+FLINK-1115,flink,unresolved,lifecycle,handling,13,2,f4326519d4ab125805c86466a52eff4b4c873ecaf806418e332eb993f8fa1609,hit,0,0,1,0,0,1,1,1
+FLINK-11171,flink,remote,conversion_schema,async cleanup boundary handling state mutation representation config,80,142,78a0d3e0e12bd94311be1c049b59c809efa35e8176ed99e9053091a331cf8e42,hit,1,1,1,0,0,1,1,1
+FLINK-11187,flink,unresolved,network_retry,boundary handling mutation representation config network,13,13,08bf515560d28c87999ffdeea1ec8403363eee189ab20d736500a628d8c0acaf,hit,0,0,1,0,0,1,1,1
+FLINK-1119,flink,remote,concurrency,boundary config,4,1,d3cb1896a7990614e0f08cd9bc966f2f72e52f8de12dc949b1aa2869faf8e85e,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-11662,flink,remote,checkpoint_state,async boundary handling log state mutation config,43,52,e4887e1230685b7a8ae5a9ec240684bf536210053d136905f850b03864f9165e,hit,1,1,1,0,0,1,1,1
+FLINK-12399,flink,unresolved,conversion_schema,boundary representation,9,6,b9231c46421c67f28d4aa40c76782f75e29785d1b1efaf7779f733c13ad5aed8,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-12507,flink,unresolved,lifecycle,async mutation,4,1,68d1ed778b42eb6b117af2013a651782b6b12bec6b44b938ebdb22ae1b8750e9,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-12512,flink,unresolved,concurrency,,9,9,42035a612371f6ba5b980662a40e5becd76d107261d953af90f1ab47ca8c258f,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-12642,flink,remote,lifecycle,boundary,10,4,f7fc4a1d9c703cc6af215c542677e13780e9b526c6175b19cde1215fc46a8f83,hit,0,0,1,0,0,1,1,1
+FLINK-12768,flink,unresolved,concurrency,,5,10,ced84bbf4ad2b715142ec94d52fcb214e3ec3519e5e67e6856a4f6a95de251d3,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-12840,flink,remote,network_retry,boundary,6,0,65c2e0124d853105660bcd863436700a2ace837c019a37bb9889c716acd061d7,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-13124,flink,remote,lifecycle,,1,0,3e71ba3a42394a15e291d28c3fa4352fb90e7884c7f92eaf42c4e213f63107c5,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-13175,flink,unresolved,conversion_schema,boundary handling config,28,15,b23aad7eae816c08ed507b8ac87c262fc7d8f99344b79af1b5b9aa26655a012e,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-13279,flink,unresolved,conversion_schema,boundary mutation config,19,13,fed00fb3b54c6139b7e3a5b36f75ee1371dff31527a0d1a3b0273aed907c2d73,hit,0,0,1,0,0,1,1,1
+FLINK-13769,flink,unresolved,lifecycle,cleanup boundary network,5,5,3402882af47024b0f25776c8cb94682aa7b9732398fd61ca501d69692caa7ce8,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-14315,flink,same_file,lifecycle,async cleanup boundary network,25,43,0092e20d005443daae419e39123424ac1f3c5a1ed5bc11c835fb2495504adb13,ranking_miss,1,1,0,1,1,1,0,0
+FLINK-14316,flink,unresolved,concurrency,async cleanup boundary log representation network,28,25,74cc3d60dc365a71f1c1f5275df1882fc175ed0da930467bb3729799b0b8ab62,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-1453,flink,unresolved,build_dependency,,0,0,72620bacbcdecf0e39417f9ff4a745295118a35dd5a1f931457d0cf3df00f61c,hit,0,0,0,0,0,1,1,1
+FLINK-14544,flink,remote,checkpoint_state,async boundary handling,15,1,51159921f136cd8e8b6b400ff060e101c29646c88bcad017f1a4cddbf22f9b38,ranking_miss,0,0,1,0,0,0,0,0
+FLINK-14952,flink,remote,validation_config,async config,8,7,c65593bec8cee1897c8168d358e5fffb917da35d2ea8547fb556563b5605a08e,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-15059,flink,unresolved,build_dependency,,2,2,7e9867941ed86d378f0b24c1b4415c12cfbf1d3275d0de786cfb7b98ea8b398f,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-15073,flink,unresolved,lifecycle,handling mutation representation,8,2,a451e46aed9336bf583e8670f1a4ec65e4746593417a9af430fb4a994842c64a,ranking_miss,0,0,0,1,0,0,0,0
+FLINK-15091,flink,unresolved,conversion_schema,,2,1,440c4464fd7edddb5d1a6c5ccde63e5ca819dd4cc82af9a22ad0266ceb93211f,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-15092,flink,unresolved,conversion_schema,boundary handling representation,8,8,22fff3d4fbe16949a5e123dd1286d70be101521da1e8e9b0c1c198ffda9e8655,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-15124,flink,unresolved,conversion_schema,boundary mutation representation config,71,16,ed60ae2b9456e6769b20c4a6038990e85eff3c10bf11a1a1962a8595bbbf9556,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-15152,flink,remote,checkpoint_state,async boundary handling state,8,1,e63b4addd09451763f648ea71499ed43f0d04e5eb6f452504469a3c8b73d8e55,ranking_miss,1,1,0,0,1,0,0,0
+FLINK-15199,flink,unresolved,build_dependency,cleanup config,2,2,8297442e014273d5e1b09d5cc2ce8e777c1044f92b9dec057c239364341c3a20,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-15308,flink,remote,validation_config,async cleanup boundary handling mutation representation config network,29,83,d1afcbc6e0b48eed2116af15662c6ea281d589a2d648bb5af78dc5b34198345d,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-15437,flink,remote,validation_config,boundary mutation representation config,7,27,e50fb7e7fb12319c08665d0b86b6bf8b239d815aed5174395e7dbdc259ebfbb1,hit,1,1,0,1,1,1,1,1
+FLINK-15468,flink,unresolved,conversion_schema,boundary mutation representation,11,5,bc55ec78432d60295eba5350d4d83cdb6b2c1d4b3899306238c1311c42f6102d,hit,0,0,0,1,0,1,1,1
+FLINK-15565,flink,unresolved,conversion_schema,,15,0,073330b27e1108a49059c8f2fe745a91911aded373533a176a72769c00eab63d,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-15658,flink,unresolved,conversion_schema,,4,6,9a8b3e0f39f48787b533ecd72a75e5f96b21d5787f1ad52d5897b7b1710cf3cf,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-15811,flink,unresolved,concurrency,async cleanup boundary handling,5,3,69ae7128ac39419cd9c16686cb7e092be533a57e766b300971854649aef4fcd6,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-16262,flink,remote,build_dependency,async handling mutation config,9,6,f86efd691dc93c560a66890d278a9b08edf8bee744980b66c24a692a50da2165,hit,0,0,0,0,0,0,1,1
+FLINK-16264,flink,unresolved,conversion_schema,boundary mutation representation config,14,20,ff73970c97d0cb4be6f964b8e3bd10a60d3cb6c3f5e75d415591a049ac6e25c8,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-16467,flink,unresolved,conversion_schema,,1,0,d0bc1f98bc079358203aebd13972aaab1b67ee1ea8a806df24d96f0479ab8dfb,hit,0,0,0,1,0,1,1,1
+FLINK-16525,flink,same_file,observability,,1,1,cd91dade80f3f873a273e07200904afc578627e4400948c536f13047a2c3d482,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-16550,flink,unresolved,build_dependency,mutation representation,1,0,6a907cd430fa1ab0586609c4d958e9e67eaa5e6c7a1c7464b7fce5d30a5a6689,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-16583,flink,unresolved,build_dependency,boundary config,12,9,76254f006d6bc8ccd5fbb4e3136df7e12f1d52bfc6d6bd6a7cae6981fcac8228,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-1662,flink,remote,conversion_schema,mutation,1,0,63bb3be4110ea2f994dc7e16d5d61164ca27cd21f3cae9a7dcffcb7369d84b0c,hit,0,0,1,0,0,1,1,1
+FLINK-16626,flink,remote,lifecycle,async cleanup boundary handling log mutation config network,23,2,3ce482ef4923de1c41801d1d55dd700169f0354c3c954e6fff67862a963d8a2c,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-17138,flink,unresolved,lifecycle,cleanup boundary mutation,7,1,0a468af8f479aed0da746d7a073f3327afde99369206da1c7dde5832594d4f9a,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-17189,flink,unresolved,conversion_schema,representation config,39,14,40b55987ad58b8c1c2cc5654b523184c10708429c0134a71bd829e87ce894aa3,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-17341,flink,remote,concurrency,boundary handling mutation config network,15,34,68e7cb3427f330ee44f20146ab13086b38726fb58836189364dbbddc791bd37e,retrieval_miss,1,1,0,0,0,0,0,0
+FLINK-17454,flink,unresolved,build_dependency,async cleanup handling mutation representation,20,10,5aae20a827a259ed0dee1538253d6f39890c5753631ba654bda6489a70ae4cff,hit,0,0,0,1,1,1,1,1
+FLINK-17645,flink,unresolved,concurrency,async cleanup handling,13,4,b6affd4eadff799f5a95479df7b03ba3930c3defade2486384eba0fbc73e6965,hit,0,0,1,0,0,1,1,1
+FLINK-17790,flink,unresolved,build_dependency,,4,4,54296b211405a84a7446aba32864f20cd2bbfcd399e754308a9cabcbea53fa3e,ranking_miss,0,0,0,1,1,1,0,0
+FLINK-17822,flink,logger,build_dependency,handling mutation config,38,46,c59862553d95e430a64c69b9d076a5532ba7744d93654bbaca3f7f6f7509cffa,ranking_miss,1,1,1,0,0,1,1,0
+FLINK-18055,flink,unresolved,conversion_schema,representation,2,3,feccd539a4f555d3f7c12905959e2c45242db0c3ae3b1e60db4854fba6388367,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-18241,flink,remote,build_dependency,async config,24,8,47526bd1ef97ccdc3c14bca2c06cd0c14fe8afc71708adea89321d3c91d7148f,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-18242,flink,same_file,validation_config,boundary representation config,2,21,a7552577ded39e6d4de80e7139adeb354d69cfc8f9535a81db6de5dcc0be364c,ranking_miss,0,0,0,0,0,1,0,0
+FLINK-1835,flink,same_file,observability,async cleanup boundary handling log mutation,23,21,16bbb6e40cde23287095603994c7a659b5ca5bbd732166700b596259d7863982,ranking_miss,0,1,0,0,1,0,1,0
+FLINK-18372,flink,remote,concurrency,boundary config network,4,2,ec7454b8d586450f2b5944f13463b0abf600a56c700cf5252c4000773b09f448,hit,1,1,1,0,0,1,1,1
+FLINK-18461,flink,unresolved,conversion_schema,representation,1,1,eed4587b6ce2eb83ae45922656ee3741685240dc9731fa02cb84269e5bf4e260,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-18821,flink,same_file,network_retry,async handling network,8,1,fcbf488708c848ea3b19627937b02a4bbb2f0eacf5d248da7d1de0cab52e553a,ranking_miss,1,1,1,1,1,1,1,0
+FLINK-19012,flink,remote,concurrency,async cleanup boundary handling log state,9,1,001ed8202ccb116b6f0de5962bef5f38e02837c14f5a226980b58238bb87dc93,hit,0,1,1,0,0,1,1,1
+FLINK-19093,flink,remote,concurrency,async cleanup boundary state,2,3,38c566a6ba322f2edb1d1efe14a43d9dbf52c5be2738a6e894bf635124fca242,hit,0,1,1,0,0,1,1,1
+FLINK-1922,flink,unresolved,lifecycle,boundary handling representation,11,8,35fff0e166995d485a83a3e7e58dc77994d259f422ee9e4ac86c138479799766,hit,0,0,1,1,1,1,1,1
+FLINK-19401,flink,remote,checkpoint_state,boundary log state,16,0,eef96ed814e8e0dfd1ba83456076cd7dd61f963ddf8247162da97e342ff9310f,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-19516,flink,unresolved,lifecycle,async cleanup network,4,2,7815f03bdc7ec14f7784098d1a49f596a135f255a07e20f3a094cc655b103a33,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-19552,flink,remote,concurrency,async mutation config network,19,25,737fcc75d08304e0d2e46dd236cff32db5952bd41be79475277f9784a21b9ccb,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-19590,flink,unresolved,build_dependency,config,5,3,673ce41c8eeab08e0f74325b2681ede2149126b189ab06353100f78d09740775,ranking_miss,0,0,0,1,1,0,0,0
+FLINK-19740,flink,unresolved,conversion_schema,representation config,2,2,a13c5660cd069e41e706f0924b771901a4bcb5baf9b33e81b6eba9e7a67cc854,hit,0,0,1,0,0,1,1,1
+FLINK-19779,flink,unresolved,conversion_schema,boundary representation,26,20,eb5c82f6c1b8777a0db9943f14754e1fc4a2c506d7096d5fd0a1ff0858fff5d6,hit,0,0,0,0,0,1,1,1
+FLINK-19816,flink,remote,checkpoint_state,async cleanup boundary handling log state mutation,55,48,27405b97e086e801d2d23943d3639f49ac90abc838dd0231bd248d1ca5b708a9,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-2009,flink,remote,coordination,,16,11,0aa7cdecba3d8624673428d410ee55939ec918d41829234b8b25449d10675202,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-20285,flink,remote,concurrency,config,6,12,45b7046df93ab8cdb390baad15f92da8d825722b2a88e16198065ae6a782963f,hit,0,0,1,0,0,1,1,1
+FLINK-20383,flink,unresolved,concurrency,,2,0,0ba33ef2624736c28860723826273610a37701c89f7c69408603732645832448,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-20547,flink,remote,concurrency,async boundary,6,2,f66e743f963accdc370eacde9326034423835172402df3e0000ee074b8d58a71,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-20606,flink,unresolved,build_dependency,async,2,1,610680df2cefc1a5149ce186cb3acd97395b56aec42c3359a99cddf357891ee1,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-20615,flink,remote,network_retry,async boundary handling log mutation network,27,26,f478b02bde80f4554e83244b856c300e94db164a2ae502fdd01acf59192fb758,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-20646,flink,remote,conversion_schema,state,1,0,00af3e20cf234897cef1e888f4238900e34dac251c37fa09dff4d26d5a36e822,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-20781,flink,unresolved,lifecycle,cleanup boundary,3,2,44d28c570f5dd23634efe8629412b5b19883fda274859b9af722a04c08b36e3a,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-20944,flink,remote,validation_config,cleanup boundary handling log state config,16,5,a13ebce027af3736550a9a1177437362ebd8d6d0798911f5f39cd3cdc54bf507,hit,1,1,0,0,0,1,1,1
+FLINK-21685,flink,remote,validation_config,async cleanup boundary config,30,32,bb959ebfebaa4ee7b20a3429a44b337a2a64f4131a0c3b42198de8c6708253b6,retrieval_miss,1,1,0,0,0,0,0,0
+FLINK-21740,flink,unresolved,lifecycle,async handling,4,0,1007a3bf5579f22dde0ca7b04f656cda9d96f4803a7f85cf9a4048c9784ee1b5,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-21748,flink,unresolved,concurrency,async state,6,4,ec549b3d8733c84d7cc845d2e023b1b43c1cd288d9943cc648ff2f5a06b3f789,ranking_miss,0,0,0,0,0,1,0,0
+FLINK-22001,flink,same_file,failure_handling,async cleanup boundary handling state mutation representation config network,119,122,4b3d3e84bedb0c5260b394919137b4b1f283189e00975c3b092fbc84a01de835,ranking_miss,1,1,0,1,1,0,0,0
+FLINK-22003,flink,unresolved,checkpoint_state,boundary state,1,4,3125a749257a2a9cf2adab8b7c7a931df4d8ddab03b66a45c567837039c43278,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-22050,flink,unresolved,lifecycle,async cleanup boundary handling log,16,6,96254b11e6e378ccec7b4f338d42ed37e749f211820ad1777fbd3970eedc1ba7,hit,0,0,1,0,0,0,1,1
+FLINK-22443,flink,unresolved,validation_config,,3,3,72360802eb236e6895064c5323ffc7c8009acf05e60f9967155ea6b2ca556383,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-22469,flink,same_file,lifecycle,boundary handling,6,8,ab8ca7e8d475fa9eacc147a7403777962209c7cd4e422457bcc23277a3e760a5,hit,1,1,1,1,1,1,1,1
+FLINK-22525,flink,unresolved,validation_config,config,4,4,97cf158fa7111f880766a70162a79a533175e696831990e9b071b153692c87e3,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-22548,flink,unresolved,checkpoint_state,boundary state,1,9,96b475451e2ad579ac3f5cbaa14cca683444e06984093554a8f94e459e003bee,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-22688,flink,remote,failure_handling,boundary,2,3,4ae894b035a23e4ddb7dc1d8e2a2373024374393a77a10f8a730a3908adf36bc,hit,0,1,1,0,0,1,1,1
+FLINK-22820,flink,remote,lifecycle,,5,3,b80807d9285e07ddea5bfdb439d1418eee6150b2d9e4d045c2c697f3955d1ee7,hit,0,0,1,0,0,1,1,1
+FLINK-22891,flink,unresolved,coordination,async boundary,7,2,05b9777446d13d5eba3ea859042c06b59d79e422ffa50adf7f78072ef6f7b643,ranking_miss,0,0,0,0,1,1,0,0
+FLINK-22966,flink,remote,checkpoint_state,,2,2,cf44c3c188e7b9065c7c0365fccb3dd0224a66669c32216faa44feb3abbce8ac,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-23003,flink,unresolved,lifecycle,cleanup boundary state,13,2,253af4608f9280981b14ea2a6aaf901734048485fd8fca2303c16ef4f2558b0d,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-23233,flink,unresolved,concurrency,async handling,24,26,c81914e1bf822f1cf9a8eddbde7bd46e6ebb55b08d3bf40fdd2d310a9065f91c,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-23240,flink,unresolved,lifecycle,boundary config,8,6,4ef2e6aaa2b57f027f117b8adf9fcb57a2ab316cc199dc69ee9af56c32adabb7,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-2331,flink,unresolved,observability,boundary log,16,4,bef0474a9c367fbf760b26a7128cb0252b662cbd57d52bf092d29f8b2794d352,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-23385,flink,unresolved,conversion_schema,boundary,42,11,637e5bac3af53b5542289d2efe31005690b3cbe939ee07b8aaa6776d8f623527,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-23420,flink,remote,conversion_schema,boundary handling state mutation representation,82,16,9715cda3f3602be127fa7243664f84e45327f99de342bfe81d722c14bdafc67d,hit,0,0,1,0,0,1,1,1
+FLINK-23479,flink,unresolved,conversion_schema,boundary handling mutation representation,173,30,86d5a4d2f063a8490678c22918f4ec61a10df7c57ea522464ecce455b4167550,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-23647,flink,unresolved,lifecycle,async cleanup boundary state representation,43,16,a4ecaceef2e3cd76adf779c37ce7e849db8542642948a6233b8ededb341bbc0d,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-23732,flink,unresolved,build_dependency,mutation network,1,1,c0b00199143edc8f879afa3d37d3988484f2d69155ada762b738baff44d660a9,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-23866,flink,unresolved,coordination,,1,1,6a7f18e9ae89d30cb217924b0ad977c213ace04f77aa0c9a60af973675de0193,hit,0,0,0,1,0,1,1,1
+FLINK-24186,flink,unresolved,validation_config,boundary representation,11,8,fd02eb9e7b89902a0bc206796d233fafe65ed37bfd6be5a0cb7912d55c50a180,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-24233,flink,unresolved,concurrency,async boundary,4,1,8be3f925a957f73ea5c0903e77cc8a4f42c7a32433e7f8cbaf3a9dd6615bacc1,hit,0,0,1,0,0,1,1,1
+FLINK-24543,flink,adjacent,checkpoint_state,async boundary handling state mutation representation,25,23,f3b4b6fde655b3bfc5dd8ce8cb1cd788ab547bcdd484cbc088d631cf8427bb88,hit,1,1,1,0,0,1,1,1
+FLINK-24550,flink,unresolved,network_retry,representation network,6,4,46212234e59f0080e1541aada9faeb0e6930b09cd09d3bc008bee10c40541f06,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-24648,flink,unresolved,conversion_schema,,18,0,74da79a7e27c39e941101bf7f14b1c7b5b8a7079d3de16eb0b64e2fd4ec1162a,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-24789,flink,remote,concurrency,async cleanup boundary state,13,7,e12d153a7951386a277dd6388e3c838292ccbd45ce397b3f226269b7ccf1bc70,ranking_miss,0,0,0,0,1,0,0,0
+FLINK-24960,flink,unresolved,coordination,representation config,1,1,270ff5738315401282f23378cbb99d52ea8cd10e0e538ce2fd22daf9658b756d,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-25026,flink,unresolved,lifecycle,async boundary config network,46,11,55ec7d830ea6f4a1dcb5ca670e7294d52806870518122429fd4349ccf78d1485,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-25186,flink,unresolved,build_dependency,boundary handling mutation,15,28,1f7b45b11aeab3d9e65011df1f82064143e82b8aa1c0e1a3b40fc06ef7a0238a,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-25215,flink,unresolved,conversion_schema,handling,3,2,3e39c5cf428858ad617c36f165be1d53a12509531a854f947064bf527258d7f5,hit,0,0,1,0,0,1,1,1
+FLINK-25441,flink,remote,failure_handling,boundary handling network,6,4,00707405965b43fed3c78a86416a595fa24bb52e72910aa29680b729376d8e3a,hit,0,0,1,0,0,1,1,1
+FLINK-25454,flink,remote,coordination,async,1,5,05b6b161e95f0a27d1d87e4a64c2f2147643480119bb575b455b1a97003970bd,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-25846,flink,same_file,lifecycle,async cleanup boundary handling state,31,2,992261d38d8647140e16f088408dcff5a45e3c99b1863d12e4d046a691ff5ee7,ranking_miss,1,1,0,1,1,1,0,0
+FLINK-25847,flink,unresolved,concurrency,async log representation config,15,10,01c9279cc46e8b6fdc6312597de246fb1b9cf91aad53e5e38af5166f0ccf823d,ranking_miss,0,0,0,1,1,0,0,0
+FLINK-25941,flink,unresolved,checkpoint_state,async boundary state representation config,102,44,cba8cc19e10f7071bd35c61b730ad9fe90204d8a81b927a2cef621e4755ad205,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-26042,flink,unresolved,build_dependency,async boundary handling config,19,0,aca4a619667290b42d7ba0ca8607236bea59bb7e011a7a2acc442b24f1978b73,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-26107,flink,unresolved,concurrency,async cleanup handling config,30,19,92e7e3067369d3eafad4c9a5d545ceb1aba6ac281db6c5de45b92690ecc4866d,ranking_miss,0,0,0,1,0,0,0,0
+FLINK-26295,flink,unresolved,conversion_schema,config,5,5,021bfd768525877c43f8e5b0009bcc2a8b7b396b8c177f2ad7f601f9c6a39f69,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-26616,flink,unresolved,observability,cleanup config network,17,55,e5ea1d11f6d7598d7a880093a42d5f0d450c1f8c978e3fc949a399b68cb01287,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-26923,flink,unresolved,checkpoint_state,async cleanup boundary handling state representation,21,8,8094c7b45388c8c1af90944d5564d8aadda3f008fab566f2d46343c0602cb3f2,hit,0,0,1,0,0,1,1,1
+FLINK-27148,flink,unresolved,checkpoint_state,cleanup boundary state,6,0,47f13443d527048547ba30ceecfe0ca989cf370ea4b7274580127228402599bc,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-27162,flink,unresolved,checkpoint_state,async boundary state config network,12,6,889a3a5ecb49f6ad7d8d180feb698af7626a1c20395d8d214b7d92ffe743680a,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-27368,flink,unresolved,conversion_schema,,7,6,2a10e2bac9ff5e601b8485ad313fe42e870fb03bf488a60f4c858b6ac07ccc3b,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-27760,flink,remote,validation_config,boundary state,2,1,24804e17b192a2b3cc434fa7a7edc1b539cdff5ccb7e7fd6121a350b95376aba,hit,0,0,1,0,0,1,1,1
+FLINK-27944,flink,remote,coordination,network,9,4,9a958b696159b453add1cc06559b04af215ccb8c0716de44d632576420d2ad8f,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-28185,flink,remote,validation_config,boundary mutation,11,11,cb39bd700816647472e3151327d7defa93b10cf88407042f5d16bcb33efd1f58,hit,0,0,1,0,0,1,1,1
+FLINK-28274,flink,remote,validation_config,,1,0,f8448acf2e92f9bfd964be9054c9e5c4306ffc74682b8571d40818d94d1108a5,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-28290,flink,unresolved,concurrency,,1,0,48d6a709e5932b86574e05470a12d92673c591394d795a1c981f5501cddef026,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-28357,flink,unresolved,checkpoint_state,representation,4,1,a50cd8d73cb6fbf93933cd3f40d4385082497c436a1c4bdf961a8d3eb37a5df9,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-28767,flink,unresolved,concurrency,async handling log representation,5,0,e7970a6b5cb0067143c539701d56ccc15dbc12fef928466dea14bc9ba811d848,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-28817,flink,unresolved,checkpoint_state,,8,2,b2b01347f76ecfb8f107286713bafa4185cf235fda61562217dfe70e8a9fe7b8,hit,0,0,1,0,0,1,1,1
+FLINK-28977,flink,remote,lifecycle,cleanup boundary,3,1,9bb4ff440800070c58ab567588aae7108ef8e5ebe07e3dd431206a944ba1c915,hit,0,0,1,0,0,1,1,1
+FLINK-28984,flink,remote,lifecycle,async cleanup boundary handling log state mutation representation,47,48,d5c6c370a22e5f75c3809e30c17c731e497c475aebda99f1bd95ee95b2cfad7c,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-29046,flink,unresolved,build_dependency,,3,2,4bf225f6ee26e0e6b09745ccd8e83052973492c24449ce7683d0a1b6b821d7de,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-29114,flink,unresolved,concurrency,boundary handling mutation representation,38,27,df5e1bf0f1bdaf7fbd3373f6f5dec612024e1078af12263ec8267a823b0b5745,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-29121,flink,unresolved,conversion_schema,,1,1,57f572d504e82926fa7b3bbecf7031be08efab85e1196613df2b9f782a533663,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-29274,flink,unresolved,validation_config,mutation config,13,14,94ca5c2b716e6fa739bc191071b8c1687d507fec6934bea815bb14c661210f12,ranking_miss,0,0,0,0,0,1,0,0
+FLINK-29348,flink,remote,coordination,boundary handling log mutation,55,18,5f142bdab88e643abf8ac9b348489c65d0e0d84ff9002ffd3cf51bb9965dff65,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-29576,flink,remote,concurrency,async boundary handling mutation representation,30,6,1c91015d039dde86cc27a81325ce5e4fcb7d896354d633cbc7818db79a7882b3,retrieval_miss,1,1,0,0,0,0,0,0
+FLINK-29707,flink,same_file,conversion_schema,representation,15,13,32db5204a404181fc9a454680ce4152de7ff442df23acc8702895fb63a491f40,ranking_miss,1,1,1,0,0,1,1,0
+FLINK-2977,flink,unresolved,validation_config,boundary handling log mutation representation config,34,0,e2c0e2a48b59c4b77ec09d624f122644fb5b18aef40f826f7008da8e239d63ee,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-29816,flink,remote,failure_handling,async boundary,4,1,637dfe2a8522afe81cd68de6c611842731ebf8bbb220da487c3ad510fbbbcdc6,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-30093,flink,unresolved,build_dependency,boundary mutation representation config,63,64,18c68b3ea715dcc83c30aada4eea5a5d3afe77917abf9a0441b9a4f8b377d7a3,hit,0,0,0,0,0,1,0,1
+FLINK-3021,flink,remote,build_dependency,boundary mutation representation config,8,4,23499564be5980d47c10bbf08687ea32ce4b2331467512aa2817e2167d676a4e,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-30308,flink,remote,build_dependency,boundary mutation,15,13,c4750fa123855665ce9a4e48476bf1f3beb602ee4da6b9019232732b0c22c8a7,hit,0,0,1,0,0,1,1,1
+FLINK-3032,flink,remote,build_dependency,log,1,0,d25b0183c8456a949bff70064f9ef208d4755f38097fd9f67193afcbbc104043,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-30386,flink,unresolved,conversion_schema,boundary handling representation,23,48,af9c505d87b9d82c686473783953c36e173c1ab3edc9b688ec39d97236016999,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-30677,flink,unresolved,conversion_schema,boundary representation,26,16,93352f2d4b0bf8b2012e63037c0c6d94397a79833407fc1c9d21385733cb6cce,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-30803,flink,unresolved,build_dependency,mutation config,2,6,ce3dc4535c5e5e9a35d2f1a25b27284d1ae20e3705a38ee9c7bb11b37079be2d,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-31091,flink,unresolved,conversion_schema,boundary handling mutation representation config,49,0,28c392ef05b81b4726a9f967352ed2a70b6cadd5ea4c98519b9e17a324209418,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-31300,flink,unresolved,conversion_schema,config,3,5,008507f2c7317d9ab52170b3a1af67ba5a8bf207475d156cc336be5b94071954,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-31839,flink,unresolved,build_dependency,boundary log mutation representation config,25,4,bf307e2da7cc1783d049d50004b3279fc25f986d39ce64183c80b324d03066c9,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-31974,flink,remote,failure_handling,boundary handling network,5,1,e2ca5aa14d0aad109a797f61219398cdace259a96c36d608c549e96e10dfefe5,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-32043,flink,unresolved,validation_config,async config,2,2,d0f800ed1d9e7aeb81cb0c9c43be7a563b6b03f7b193aeb36316ed156ccf71c5,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-32049,flink,unresolved,concurrency,async boundary handling state network,46,31,7241339ac58de7470ca3a66c44482792355eca5c21619aed7893c8ffdaede348,hit,0,0,1,0,0,1,1,1
+FLINK-32374,flink,unresolved,conversion_schema,config,1,0,438cd9b8896212a0ee4d4ebf82e74e5569847c758666382ac2d1c14600f68293,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-32592,flink,unresolved,concurrency,async mutation,2,2,2c7df984a08596821df3bca495c4a970e184a8f898fb4ca40e1fd297d0180a68,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-3260,flink,remote,lifecycle,cleanup boundary handling log representation,5,3,f1519b319e3640e323a5c3169dfe2ceab4791cc054cd0571fd6752bc7aff591a,hit,1,1,0,0,0,1,0,1
+FLINK-32663,flink,unresolved,checkpoint_state,boundary state config,7,4,25f93c298c2f24e312dda71d5b8cb09c6ad0bd6ab2b6646534e4fdafdf8395c1,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-32681,flink,unresolved,concurrency,async cleanup boundary handling state network,32,23,a6e07e99d08198306ec71d25fe00f2b7620c8fdf9f975d0df52e0fdf9627d7db,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-32828,flink,unresolved,checkpoint_state,mutation,4,3,9f8d3780b9e567bbaeb7763336f2d29ce4c4e58fb2769759babb1cd4d4b5cfcb,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-32945,flink,remote,checkpoint_state,state mutation,12,0,f729d374ebd128b5906728ebe96cad4f5a19567df0201b6f23fec7e3688f44cd,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-33248,flink,remote,validation_config,boundary config,3,0,0d78b9740229d11b6b827d7ea0f3b30ef244752082f73d6a69e2327fc8e9bfd3,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-33323,flink,remote,lifecycle,async cleanup log,4,4,483ac32f38de2249e0c1af40b0a93b454f9d5a982ada85782722b82415ed59f7,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-3410,flink,remote,validation_config,boundary config network,7,4,cde8364aa561b04048a75c707824754a323339a06f21016fd826947091624f11,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-34225,flink,unresolved,concurrency,async cleanup boundary log mutation representation,45,17,41a89a556922158807dbd250b05f55ebcb1f0fc847eb097d4a4968cd03ad7cbe,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-34233,flink,unresolved,lifecycle,async cleanup boundary mutation config network,23,31,f78fec3a23d4ed6a8977d7117e2371845bd8f4f4c65223f212124db27327ee22,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-34272,flink,unresolved,lifecycle,,1,1,6f05a84bf0d6dd4c05e93ef1944b3422e8ba9178077502e053b4f57459032b7f,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-3446,flink,same_file,lifecycle,async boundary mutation,16,11,3f72564c535a06a2c2e862ec62efa4857bca697663797933faf212e11662cfc5,ranking_miss,1,1,1,1,0,1,1,0
+FLINK-34518,flink,remote,checkpoint_state,,8,1,321161226389ce4c9f06c009cd51d62eb75fd7564290e87e9307dbea5846b3a7,retrieval_miss,1,1,0,0,0,0,0,0
+FLINK-34644,flink,unresolved,network_retry,network,2,2,2dc6b3a9f15d4184dceabf74a797fb7d0eb9a1db88b916232c1addb911017687,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-35175,flink,unresolved,build_dependency,boundary mutation,23,31,61e9e06977fbe6144608d8b634ae276a8c96ecd61cad6641b3912725a22b7373,ranking_miss,0,0,0,1,1,0,0,0
+FLINK-3534,flink,same_file,lifecycle,cleanup boundary,5,1,3b0b08ace272baa212176a45420def810f39c2b2531fe033ef712e36c580cfa7,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-35446,flink,unresolved,checkpoint_state,,5,4,66c34f927e9a6a771434abc11b8613e1a58098105bceaac7aea99cbbd09e3ce3,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-35832,flink,unresolved,conversion_schema,config,6,1,e57a725ab8b775e07cb39ff5e33c9822c0482b48682e9a4cff1429ec907d62a3,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-36038,flink,unresolved,conversion_schema,boundary mutation representation config,42,53,d3f316a6645975c3a107d4e2e347d1edd286d148e9887533322fcb1eb8e0851f,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-36146,flink,remote,concurrency,,2,1,470b93b46d615d8436de9a6f24d1b12ee7d44af0a3bd1f09d117ad89f2a0181c,hit,1,1,1,0,0,0,0,1
+FLINK-36710,flink,unresolved,observability,cleanup handling,8,4,f3707bd024953ea829cf81bc120890cd2c991aa65456ea9f041f42d72b445ac6,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-36746,flink,remote,concurrency,async boundary handling mutation representation,17,13,aefaeab7a529f558c99224c203dd80608f9aa6e1fe79fad1fe2190b8fcc98484,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-37093,flink,unresolved,validation_config,mutation,1,1,df2f29ed28a9d7dc11cb1860f3280b7d3963e5d7a5f7896b7eb020551f649b8c,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-37138,flink,unresolved,validation_config,config,2,3,b5721eb25880ab3fc52b0d16de697ca90390335b84d39ce85db6a8468ffbaff1,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-37686,flink,remote,checkpoint_state,boundary handling log mutation,17,1,b4c44054d57ca9e6be42f4f7358c10f50c9fa6e56de53d8d2a5d3fef5ebe2fca,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-37693,flink,remote,checkpoint_state,boundary handling,32,9,7a9825c37bb7be756285860cfce079af913363342b917289de3cc1a3acc46cfd,hit,1,1,1,0,0,1,1,1
+FLINK-38098,flink,remote,validation_config,network,1,1,9263ddb9e448a530e865a1d369e9f015bb295821065fb8034b6cbc55b9b9e416,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-38585,flink,remote,build_dependency,boundary handling log mutation representation config,59,5,d67398f88d73a139c401feb692f17f4961462b71f529dce6c7cffefbd2c46d0e,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-38704,flink,remote,validation_config,boundary representation config,5,1,92a1ab4709372fda228364de95b497ab7787b9c9aab33cbf9092f1b0d6642968,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-39103,flink,remote,lifecycle,cleanup boundary handling log state representation network,16,1,215f8177a0b1eb880b9aa36be2612722cdcadc479d6ce30cae5b93b6304f9e56,hit,0,0,1,0,0,0,1,1
+FLINK-3914,flink,remote,concurrency,boundary,1,1,a3e20a977b98895fe7d61336c9d81c93f19d81c552fbc18e140127970ac0d01e,hit,1,1,1,0,0,1,1,1
+FLINK-39311,flink,unresolved,concurrency,async,3,2,ff1ee7d2b98182f7dc09a0661454995d8c675ac897699b474d24698ed62cc03b,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-39330,flink,unresolved,lifecycle,async cleanup boundary,7,2,c3b4e579a337ab73338b040ffa9dce2bb8a342aa5003b7231be870a2535a7511,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-39547,flink,remote,build_dependency,,2,1,3a4e8963e8ad352ed8c7725887d2f5bb85be39df01db9ffdc735f4ecb82f70bc,hit,0,0,1,0,0,1,1,1
+FLINK-3962,flink,remote,lifecycle,,1,1,1379e8234fac6f9dd41f7b724517d4e35c3c1558a853945de6aa790839c4dc38,hit,0,1,1,1,1,1,1,1
+FLINK-4011,flink,remote,conversion_schema,handling,1,2,84b26537a774ea98da7e8465d631b8eb5439d6edcf9fbc81f17345a7de7f83b4,hit,0,1,1,0,0,1,1,1
+FLINK-41247,flink,unresolved,lifecycle,async cleanup boundary log mutation config network,27,9,ce84ee668b9768ee3c98254467734c32d694f283e2b03c7f79566152d3fe7d8c,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-4157,flink,remote,lifecycle,handling,1,1,a0c04d3063a812bf133ac43331739cbfd0541da220aaeccd5571bf9eb96beb60,hit,0,1,1,0,0,1,1,1
+FLINK-4905,flink,remote,lifecycle,boundary handling log state representation,14,4,8e928d1470e4b995ff1a9e94075f287c4356d091d8105f8f2ebb257f83382ba1,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-4998,flink,remote,validation_config,boundary handling representation config,6,0,51da4bd9972b9d4e6c5b2563a39b34a44a3081f14dfd6fba30468975c6a642ee,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-5553,flink,remote,concurrency,async boundary handling network,15,4,3d6da075b3caf109229678c391b5b0ca0c071ded7cdd96cdab73957d776d1d8c,hit,0,0,1,0,0,1,1,1
+FLINK-6541,flink,remote,validation_config,boundary handling,4,2,9fa903ed3e8f301d136d5d8c2aa8201b11d31822c2829e862d1d8bba7f43aee4,hit,1,1,0,1,1,1,1,1
+FLINK-6610,flink,remote,validation_config,boundary,2,2,9c06628b6e3b4f9a1c6986b52cbb88ebbc5f5d79109fac5d78b2e37528cb8f8e,hit,0,0,1,0,0,1,1,1
+FLINK-6641,flink,unresolved,lifecycle,cleanup,1,1,9be44c246455783f63f3fa5e18d7448f8ce73ea70ee126649784df37a7a2e10a,retrieval_miss,0,0,0,0,0,0,0,0
+FLINK-6646,flink,remote,validation_config,async cleanup boundary handling log mutation representation config,19,40,f0d371fd51bccc071bffa6c0b2216d7169a3412e85539e3d802c66cb96d2e081,hit,1,1,0,1,1,1,1,1
+FLINK-6652,flink,unresolved,validation_config,boundary handling,45,29,27021a75354c2d23dbb2981b4a026335a3bc153bbfa7774d1168f534879dba76,hit,0,0,1,0,0,1,1,1
+FLINK-6662,flink,unresolved,build_dependency,boundary handling state,34,11,95103187b891986cdc58ccb3de42c9506aac832a8e38e0b5265795e52376e43e,hit,0,0,1,0,0,1,1,1
+FLINK-7294,flink,remote,validation_config,mutation config network,7,5,6b250b4ea760522a974c578df296210de71e306f08940c26898a33c2b324ac7a,ranking_miss,0,1,0,0,0,0,0,0
+FLINK-7523,flink,same_file,lifecycle,async cleanup boundary handling log config network,124,147,3876cd4ecc743393a26f1192cd9b0ec318a216f0574f0391385ca7a3df69bc1b,hit,1,1,1,1,0,1,1,1
+FLINK-7540,flink,remote,network_retry,boundary handling log config network,11,16,587c0cd4f5b9003342bc216e62009298c01da97c1cab6ffbcd7271a0c115265d,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-7600,flink,unresolved,validation_config,mutation,1,0,ee49854eb8b70eb70b9acf52526dbe2fc2c46934616dfaacff0cb47ccc73a5e1,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-7674,flink,remote,lifecycle,async boundary state,5,3,b87728ba1fe8ac72c42731e58751f70731795c3d73d57f2205a825c7d4b73d41,hit,0,0,1,0,0,1,1,1
+FLINK-7732,flink,remote,validation_config,async boundary handling state,18,3,83d1b150f2f1ad4a9df8c8d07e8a1f78cd491234ec65427b0ae73b6f626c2a24,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-7978,flink,remote,checkpoint_state,boundary mutation,13,7,ecbc1686cb621f8fd635081cff7258cd9fc0dbd57bf8adcabb7ef848a036cb11,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-8249,flink,unresolved,validation_config,mutation config,1,0,07501763aa72909d8a43dc759fcbb60fd66657dc76a66e9e3f007ccffe900fe7,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-8543,flink,remote,lifecycle,cleanup boundary handling representation config,16,5,b9de8978a9ee98969e944e26374e34a3e7f4b153f040b68b2195712695969e43,hit,0,0,1,0,0,1,1,1
+FLINK-8740,flink,remote,checkpoint_state,boundary mutation config,11,11,4f3fb19d04ec0748e018b768a016d8dc814004361f855834c31389a0c62c6418,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-8915,flink,remote,observability,boundary handling state representation config,64,2,8c6233bba5e0a25bdac32f8d38b34973e75eb1d4824348b18774e2031c6661ca,hit,0,1,1,0,0,1,1,1
+FLINK-9057,flink,unresolved,lifecycle,async,1,1,88424b80288c5f429fda7b9fa8a4b3e1b2331a514d8d3252de6dc80ec765e92e,ranking_miss,0,0,0,0,0,0,0,0
+FLINK-9339,flink,remote,observability,cleanup boundary state mutation config,39,39,09c02fc0495a6ecb4fca048fe2ecbf137321106a2cc1c04f6e708def88e3a237,hit,0,1,0,1,1,1,1,1
+FLINK-9427,flink,same_file,network_retry,async cleanup boundary handling log mutation representation config network,119,94,59cf502a2cddbde8cf751f07af2addbe34b3e3ce5608d7c6c36fccef725fff95,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-9458,flink,remote,lifecycle,async,2,1,483854c0b08a71aae20a53596b586bb2e558b94c0a4183559727d3333cf504c9,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-9552,flink,remote,checkpoint_state,async state,8,4,6eee0c315f459b68e51625a60d7e3a87da63bc298aab34cc16ca1eeb68e7edd5,hit,0,0,1,0,0,1,1,1
+FLINK-9684,flink,same_file,validation_config,handling config,5,0,95c9d52a36cf16befc949d4ea548bdd01051cd03e02d4656d314d3db2479993e,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-9769,flink,adjacent,concurrency,config network,1,1,0e65232ea9b9e59611cb95465a9f484303abe0197c93ca0446b7803273357e39,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-9838,flink,logger,lifecycle,log network,2,3,8c1303cfd6d206e4bc6677c2bde2150e031cd1034e9a27a2578ed5466ecb1080,ranking_miss,1,1,0,0,0,0,0,0
+FLINK-9842,flink,remote,network_retry,async config,10,5,612e6e758bf67e55c0e0cf7b22030212f54c13ea932b334bb55cb1401ce018f0,ranking_miss,1,1,0,0,0,0,0,0
+ZOOKEEPER-1069,zookeeper,unresolved,checkpoint_state,,1,0,9f8e6f4d00f240ad8bcc29a40e80151365ffc72411c2c4440776ccd8f921a14a,ranking_miss,0,0,0,0,0,0,0,0
+ZOOKEEPER-1271,zookeeper,remote,network_retry,async boundary handling mutation network,18,9,930f5b00813edd578fdc1aa910dee2ae520e36660517f6c063f88e49b0965ef4,ranking_miss,1,1,0,0,0,0,0,0
+ZOOKEEPER-1294,zookeeper,unresolved,concurrency,cleanup boundary,4,6,53b0aad12674a03dc84dcbe120d5a3f5c930a53a55c034adf180ab08ee82daac,retrieval_miss,0,0,0,0,0,0,0,0
+ZOOKEEPER-1319,zookeeper,remote,checkpoint_state,,0,0,ba5ac48fa570449787e4d5791816513267d61842d8671fcc6d4c128daf89fbb7,ranking_miss,1,1,0,0,1,0,0,0
+ZOOKEEPER-1419,zookeeper,same_file,coordination,,3,3,329c83afa836930ee093c14b191c6bd21abf821b0560040f36d48e7464e41788,ranking_miss,1,1,0,0,0,0,0,0
+ZOOKEEPER-1496,zookeeper,remote,concurrency,boundary mutation,7,4,e4a849cc066f418f99c1ccedc52a0461f46dab7e843019b7ab743698da726aed,ranking_miss,1,1,0,0,0,0,0,0
+ZOOKEEPER-1513,zookeeper,unresolved,validation_config,boundary handling representation,2,10,433bba594c2d7ff0e67819c1d50a52c5779d7f7d9cadf861217d25c4c7ecfa5f,hit,0,0,1,0,0,1,1,1
+ZOOKEEPER-1683,zookeeper,unresolved,lifecycle,async cleanup boundary mutation config network,74,46,f888c182008eb835d3500d340e42c974b951812015159c85c78d87f632bdeded,hit,0,0,1,0,0,1,1,1
+ZOOKEEPER-1697,zookeeper,unresolved,network_retry,async log mutation,10,8,825c197b4ca3bc18f149237f3b9b7fba20f37e963be1e91b42374f95373b42a4,ranking_miss,0,0,0,0,0,0,0,0
+ZOOKEEPER-1807,zookeeper,remote,network_retry,async boundary mutation config network,24,19,2fdd58e9831ec3522747a6c0db9aa5444e5200d455c6ea82e3849738bb1f0c08,ranking_miss,1,1,0,0,0,0,0,0
+ZOOKEEPER-1840,zookeeper,same_file,network_retry,boundary state,1,1,f1286faa76a1c1d575414f675dd4d0e7f6c17b260d1bd98a7cb5121fe52f4282,ranking_miss,1,1,1,0,0,1,1,0
+ZOOKEEPER-1864,zookeeper,unresolved,validation_config,boundary representation config,7,6,3008838ad7f043589edcaf23c8f8b76e14bd73c35b67bb30f5ad9f6c18b273ee,ranking_miss,0,0,0,0,0,0,0,0
+ZOOKEEPER-1898,zookeeper,remote,failure_handling,async cleanup boundary handling mutation representation config,292,198,7c1a753a2847341a1a7afe99712460bdd308f5252c482030ab39cc431c88928e,ranking_miss,1,1,0,0,0,0,0,0
+ZOOKEEPER-1900,zookeeper,adjacent,checkpoint_state,boundary handling state,6,1,c85a8aa4b6cd26a7ec67450a98c41f2f8bfc2d0ad4bd6537f852589abfe93ec8,hit,1,1,1,0,0,1,1,1
+ZOOKEEPER-1936,zookeeper,unresolved,concurrency,boundary,2,2,8f900120208ec5f93e3786cce98e6a9f142a6f455d45cde37ab38034dab770e9,ranking_miss,0,0,0,0,0,0,0,0
+ZOOKEEPER-2172,zookeeper,remote,checkpoint_state,boundary handling state config,9,9,37ca23b4f317903d82b44693defb1c26cd517b6fb395b25039b1cd375a728e51,ranking_miss,1,1,0,1,0,0,0,0
+ZOOKEEPER-2212,zookeeper,unresolved,concurrency,cleanup boundary log config,12,7,d3c72942cd62b3ec6367d520507e82f27642a28a298e8ff50365dafca70b6abc,ranking_miss,0,0,0,0,0,0,0,0
+ZOOKEEPER-2213,zookeeper,remote,validation_config,boundary handling log network,13,7,6953bce89848e0dfa98d3f81d12314434403e8a1c1820871eb8aec1981d6f88c,ranking_miss,1,1,0,0,0,0,0,0
+ZOOKEEPER-2307,zookeeper,same_file,checkpoint_state,handling,3,3,e6345e1572d100cab14c99a85536a93ce5eae4cad70ba41924c086ce92e90459,ranking_miss,1,1,0,0,0,0,0,0
+ZOOKEEPER-2332,zookeeper,remote,checkpoint_state,boundary handling log state mutation,17,2,1a6aa575898a80e000f082d68997f5bd6a34c3d9f41d473162ff9b6c0ce54868,hit,0,0,1,0,0,1,1,1
+ZOOKEEPER-251,zookeeper,unresolved,checkpoint_state,boundary,9,1,c4ded65e6b25b397426f135bfb44fd865b2f02b0a97b1a6256c4c9bae73920b9,ranking_miss,0,0,0,0,0,0,0,0
+ZOOKEEPER-2539,zookeeper,remote,validation_config,boundary handling mutation config,9,6,e7d66fe62089521ee318b55ccf565166dca151857af25dae758dd4df3f98d244,hit,0,0,1,0,0,1,1,1
+ZOOKEEPER-2808,zookeeper,remote,checkpoint_state,log state mutation config,17,15,6141e3993fbc3d1f5d904c57684fd80568991ced63b4684c4ab4aeeb73c4c10a,hit,1,1,0,0,0,0,0,1
+ZOOKEEPER-2982,zookeeper,adjacent,network_retry,network,1,0,feaa2198006b705cec425297c916a510a36d5d99358a7cd708ed0135877b15d6,ranking_miss,1,1,0,0,0,0,0,0
+ZOOKEEPER-3039,zookeeper,unresolved,conversion_schema,boundary handling state,14,16,e459594fe11ff5b0d704e3fe93899913d58b9f1f795066c7637d163011671391,hit,0,0,1,0,0,1,1,1
+ZOOKEEPER-3756,zookeeper,same_file,network_retry,async cleanup boundary handling log representation config network,56,80,71f14fc9cb108a872b869ecea4e41352257063d10283d836369b4978293d0058,ranking_miss,1,1,1,1,1,1,1,0
+ZOOKEEPER-3979,zookeeper,unresolved,conversion_schema,boundary log mutation representation network,24,25,72d97b00e207b7ea3ff9f15da90a83581484fb26dac8848e01a0625a4c8a7d51,ranking_miss,0,0,0,0,0,0,0,0
+ZOOKEEPER-3991,zookeeper,same_file,network_retry,network,1,0,d1b84b11bc96c6dd24cda961de6aa33e645bc48513868364902916ccff7d92a0,ranking_miss,1,1,1,0,0,1,1,0
+ZOOKEEPER-433,zookeeper,same_file,validation_config,boundary,5,2,a76b13b3404125e1d7a27ad6c5711dc25ca1d7bfaaf1f81dc366d10be8c736fe,hit,1,1,0,0,0,1,1,1
+ZOOKEEPER-4708,zookeeper,same_file,network_retry,config network,15,2,583cba8fda388162e2007015016de58431dd36c02593eabf7f065e198d4fb9dd,ranking_miss,1,1,0,1,0,1,1,0
+ZOOKEEPER-4787,zookeeper,same_file,network_retry,representation,3,3,bc2cfb57768f2c2109b583d761f7385bb5c01ae3f63d9a467d52fea8f7d19509,ranking_miss,1,1,0,0,0,0,0,0
+ZOOKEEPER-483,zookeeper,remote,failure_handling,cleanup boundary handling log mutation network,20,2,7f3f35565ff4b846e863cb8d52246ff98a4dd5a1567bec9b468c0ba365428e6b,hit,1,1,1,0,0,0,0,1
+ZOOKEEPER-4843,zookeeper,unresolved,validation_config,boundary,7,5,cd68450807cae564a67431bbe1b7a5715fdddfc04d03a6a93aae2e13d9ef57f2,hit,0,0,1,0,0,1,1,1
+ZOOKEEPER-4921,zookeeper,unresolved,network_retry,network,1,1,fa23f7aebce8177dbe5541e54ada7546527e89d504e5116d96a08c8743ed1e31,hit,0,0,1,1,1,1,1,1
+ZOOKEEPER-4974,zookeeper,unresolved,build_dependency,async boundary mutation,4,13,2bd481dd9a0bf0afb2b6d08403e5b836ccf497edb856b2c55dcf436ea866f498,ranking_miss,0,0,0,0,0,0,0,0
+ZOOKEEPER-511,zookeeper,unresolved,failure_handling,cleanup handling log network,6,1,60fdb98362d9129442feabd2cc7c858b580f7ea864ea6492dcd638c86a095c50,ranking_miss,0,0,0,0,0,0,0,0
+ZOOKEEPER-512,zookeeper,unresolved,network_retry,async cleanup boundary handling log mutation network,48,27,6b980201b6adbba5e8e8b9d84009a9adca952bdf1dff232da348130d7c310c01,ranking_miss,0,0,0,0,0,0,0,0
+ZOOKEEPER-785,zookeeper,remote,validation_config,boundary log mutation config,8,1,87e8fcf36bb497e766d969e343d0d9b616c213d0cfb004f6c712ea11df5b6ac7,hit,1,1,0,1,1,0,1,1
+ZOOKEEPER-786,zookeeper,remote,lifecycle,async boundary handling network,11,15,a8b996f589a9e10bee1db99402d3984673e99c7ed1b68e8732c8d07a76511375,ranking_miss,0,0,0,0,0,0,0,0
+ZOOKEEPER-907,zookeeper,remote,failure_handling,async boundary handling mutation config network,21,8,73bdc355b9b925b05794d5f3ab923c9c5ae035bd6cab169f92997ac0bb100610,hit,1,1,0,1,1,0,0,1

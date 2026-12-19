@@ -1,0 +1,16 @@
+issue,evidence,mechanism,missing_link,falsification
+ZOOKEEPER-4843,paired_execution,Two positive limits overflow their signed sum and a valid short buffer is rejected,constructor arguments through fields into arithmetic,Repeat with small limits and a 16 byte payload on both revisions
+FLINK-38704,paired_execution,Properties.getProperty ignores an Integer port and returns the default,type of value stored in an inherited map,Use String and missing-key controls on both revisions
+ZOOKEEPER-1807,patch,Notification recipients included observers outside the voting set,collection membership across sender queue and connection manager,Hold membership fixed and count observer-to-observer attempts
+ZOOKEEPER-1271,patch_and_regression_test,connect closed the socket but swallowed IOException preventing the caller from retrying,exception propagation through the concrete socket implementation,Force registerAndConnect to fail and check that another socket is created
+FLINK-20615,patch,Exceptional client future remained cached for subsequent requests,per-key failure cleanup across retries and tasks,Fail first connection then retry the same ID and compare with a fresh ID
+FLINK-12840,patch,Bracketed IPv6 host required stripping before address normalization,transformation from representation to canonical address,Compare bracketed and unbracketed IPv6 and invalid bracketed input
+FLINK-9842,patch,Upload created a BlobClient from empty configuration instead of inherited cluster settings,origin of constructor argument across handler registration and upload,Compare SSL on and off using the same client and server settings
+FLINK-7540,patch,Actor creation and discovery disagreed on hostname normalization,comparing normalized identities across two paths,Use mixed and lower case hostnames for creation and lookup
+FLINK-4011,patch,Patch preserves userClassLoader across cleanup,matching other state or a shared error formatter does not establish a dependency,Check loader identity before and after cleanup
+FLINK-19012,patch,Checkpoint cleanup requires tracking runnable registration and close,shared timing field can supply an irrelevant path,Interleave close and registration and check release count
+FLINK-19093,patch,Checkpoint runnable lifecycle crosses coordinator and worker boundaries,a timestamp read does not identify resource ownership,Track ownership and cleanup when close overlaps the worker
+FLINK-7294,patch,Mesos role needs to reach scalar and range resource selection,parameter omission across object construction,Compare resources with the expected role and the default
+FLINK-3962,patch,Metric group initialization was moved relative to parent initialization,relative order of constructor effects,Assert parent is initialized when child metric registration runs
+FLINK-22688,path_counterexample,Reachability uses shared Preconditions.checkArgument,utility creates a false bridge,Drop utility pivot and look for shared task identity
+FLINK-8915,path_counterexample,Reachability uses shared checkNotNull,common validation does not imply shared state,Require provenance for the checked object
