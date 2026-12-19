@@ -1,0 +1,4 @@
+1-steady {'n': 100, 'fifo': 100, 'lifo': 100, 'ties': 0, 'ids': 0, 'errors': 20, 'visible': 0} FIFO each run [20, 20, 20, 20, 20]
+6-steady {'n': 600, 'fifo': 484, 'lifo': 250, 'ties': 600, 'ids': 0, 'errors': 120, 'visible': 0} FIFO each run [98, 96, 96, 96, 98]
+12-steady {'n': 1200, 'fifo': 571, 'lifo': 233, 'ties': 1200, 'ids': 0, 'errors': 240, 'visible': 0} FIFO each run [116, 115, 116, 107, 117]
+12-burst {'n': 1200, 'fifo': 97, 'lifo': 86, 'ties': 1200, 'ids': 0, 'errors': 240, 'visible': 0} FIFO each run [18, 19, 18, 22, 20]
