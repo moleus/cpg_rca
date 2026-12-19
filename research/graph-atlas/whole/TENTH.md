@@ -45,3 +45,11 @@ The primary loss is FALCON-829 at 10 to 11. No target is reachable in the standa
 A 24-edge traversal reaches an edit method in 17 primary reports. Looking across all reached expressions, 11 reports have a start line also deleted or replaced on the old side. Restricting to the shortest distance leaves six. Thirteen contain at least one purely inserted edit, which cannot have a deleted source line. A file, method, or line overlap gives no guarantee of a causal path.
 
 Even if we could keep every existing hit and convert every reachable miss into a hit, we could score at most 23/41 at 24 edges or 32/41 with unlimited depth. The required 33/41 exceeds both. This limit assumes the same roots, graph and candidates, no additional ranking changes for unreachable methods, and the original labels. It does not bound other algorithms.
+
+## Pre-report repository history
+
+[Method](../project-history.md) · [180 verified rows](results/tenth/tenth-history.csv) · [Paired checks](results/tenth/history-summary.csv)
+
+The separate pre-report history control preserved all pool sizes, mapped counts and initial ranks. On the primary 41, the combined history rule trades one gain for one loss and retains 12. Outside Falcon it remains at nine of 22. In the full intake it gives 47 instead of 42 with seven gains and two losses. Positive net changes come from only two projects (project sign p = 0.5). The recent-edit feature on its own produces exactly the same Top-10 decisions on all 180. Joint change history on its own gives 42. There is no demonstrated gain from the co-change term here.
+
+Use the last command in the [cloud protocol](../tenth-project.md) with the output directed to whole/results/tenth/tenth-history.csv. Run python3 -B history_check.py in whole to recheck the separate history summary offline.
