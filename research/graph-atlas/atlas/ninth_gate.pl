@@ -9,7 +9,7 @@ die "expected results folder and optional prior, all, calibration\n" unless $fol
 my %run;
 die "unknown or repeated run" if grep { !/^(?:prior|all|calibration)$/ || $run{$_}++ } @runs;
 die "prior required for calibration" if $run{calibration} && !$run{prior};
-die "tenth intake lacks review labels and calibration" if $later && ($reviews || $run{calibration});
+die "tenth intake lacks calibration" if $later && $run{calibration};
 sub rows {
     my ($path,$index)=@_;
     open my $h,'<',$path or die "$path $!";
@@ -29,7 +29,8 @@ sub rows {
         die "bad key $path" if !$key || exists $data{$key};
         $data{$key}=\%r;
     }
-    my $expected=$later?180:$path eq 'ninth-reviews.csv'?32:$path eq 'results/project-names.csv'?556:215;
+    my $expected=$path eq "$wave-reviews.csv" ? ($later?41:32) :
+        $later?180:$path eq 'results/project-names.csv'?556:215;
     die "missing cases $path" unless $index || keys(%data)==$expected;
     return \%data;
 }
@@ -46,8 +47,8 @@ my $overlap=rows("results/$wave-overlap.csv");
 my $alignment=rows($later?"$folder/root-counts.csv":'whole/results/ninth/alignment.csv');
 my $frames=$later?$alignment:rows('whole/results/ninth/alignment-frames.csv');
 my $input=rows("$folder/eligibility.csv");
-my $annotations=$reviews ? rows("ninth-reviews.csv") : {};
-my $names=$reviews ? rows("results/project-names.csv") : {};
+my $annotations=$reviews ? rows("$wave-reviews.csv") : {};
+my $names=$reviews ? rows($later?"results/tenth-names.csv":"results/project-names.csv") : {};
 my @variants=qw(initialized distance stored supplied constant combined hard);
 my @models=qw(initialized shape graph shape_fusion fusion);
 my @paths=map { $_.'_targets' } qw(log values receiver wide exact calls backcall bothcall deep_values deep_receiver deep_bothcall raw_exact raw_methods prod_walk);
@@ -92,7 +93,7 @@ for my $k (sort keys %$pairs) {
         if ($reviews) {
             my $label=delete $annotations->{$k} or die "missing review $k";
             my $r=$names->{$k};
-            die "$k names" unless $r && $r->{repo} eq $p->{repo} && $r->{dataset} eq 'ninth';
+            die "$k names" unless $r && $r->{repo} eq $p->{repo} && $r->{dataset} eq $wave;
             numeric($r,qw(modified stem qualified prefix missing_package));
             die "$k frequency" unless $r->{modified}==$p->{files} && $r->{modified}>=$r->{stem} &&
                 $r->{stem}>=$r->{qualified} && $r->{qualified}>=$r->{prefix};
@@ -104,6 +105,11 @@ for my $k (sort keys %$pairs) {
             push @groups,'review/single_target' if $e->{gold}==1;
             push @groups,'review/represented' if $e->{retrieved}>0;
             push @groups,'review/all_retrieved' if $e->{retrieved}==$e->{gold};
+            if ($later) {
+                push @groups,'review/other_projects' unless $e->{repo} eq 'falcon';
+                push @groups,'review/clearer_link' unless $label->{hypothesis} eq 'uncertain';
+                push @groups,'review/small_patch' if $e->{gold}<=5;
+            }
         }
     }
     $groups{$_}{$k}=1 for @groups;

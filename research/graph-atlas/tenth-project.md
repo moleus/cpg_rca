@@ -20,6 +20,8 @@ Use the [same eligibility and inputs](ninth-project.md) with no retraining on ni
 
 ## Replay
 
+[Manual patch review](tenth-review.md) covers every primary report. These annotations and changed class names are for evaluation only.
+
 From the atlas directory use the earlier [cache layout](ninth-inputs.md#replay) and the [cloud build prerequisites](ninth-project.md#replay-in-the-cloud). Set W and RUN to absolute directories. The linked report pages live under W/tenth/jira and bare mirrors under W/tenth. Git metadata suffices for the census and overlap checks. Full mirrors are required for compiler and history runs.
 
 ```sh

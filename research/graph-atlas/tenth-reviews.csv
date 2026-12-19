@@ -1,0 +1,42 @@
+issue,hypothesis,patch_observation
+BROOKLYN-108,checkpoint_state,The SSH driver reuses persisted installation and expanded directory attributes when rebinding a running service
+BROOKLYN-120,lifecycle,The management context and HA manager initialize final node identifiers at construction before the REST summary can receive a null map key
+BROOKLYN-268,checkpoint_state,An empty dynamic cluster explicitly publishes an empty map of service failure indicators
+BROOKLYN-278,coordination,The propagator rejects subscribing to all sensors on its own producer to prevent event feedback
+BROOKLYN-313,failure_handling,Effector execution throws the handled exception instead of silently returning null on a failed resize
+BROOKLYN-351,validation_config,Provider and API checks delegate to the jclouds loader after removing the static snapshots of discovered providers
+BROOKLYN-383,conversion_schema,The REST serialization layer adds a dedicated task serializer and changes adjunct references during recursive object serialization
+BROOKLYN-453,conversion_schema,Class renaming adds loader fallbacks and handles names with bundle prefixes during rebind
+BROOKLYN-72,concurrency,OSGi shutdown retries removal of a cache directory that may still be changing
+CHUKWA-487,concurrency,The collector bounds lock acquisition while terminating a sequence writer during a storage outage
+FALCON-1052,conversion_schema,The pipeline collection and its population change from a plural to a singular field for CLI grouping
+FALCON-1244,validation_config,The instance query carries the caller result count into date range selection when explicit dates are absent
+FALCON-1402,checkpoint_state,The replication builder now throws on disjoint date ranges and skips any null or empty coordinator properties
+FALCON-1487,validation_config,Table replication derives the source cluster from the workflow tag and adds the matching Hive configuration
+FALCON-1702,conversion_schema,The success notification handler derives the missing workflow operation from the application name
+FALCON-1716,network_retry,The database pool configuration adds a validation query for long idle connections
+FALCON-1743,conversion_schema,The summary result exposes collection accessors and maps null to an empty entity summary array for proxy aggregation
+FALCON-1758,lifecycle,The kill callback skips already absent cluster executors as part of broader cleanup of stale workflow state
+FALCON-1882,conversion_schema,The proxy query builder handles a list of lifecycle values when forwarding instance status requests
+FALCON-1969,failure_handling,The CLI buffers and reads the error response body for statuses beyond bad request
+FALCON-1986,conversion_schema,Instance status now constructs a console link where the response previously held an action identifier
+FALCON-2084,validation_config,The replication builder transfers Hive configuration entries to the workflow configuration instead of flat properties
+FALCON-2125,uncertain,The production Java edit only changes log severity and exception reporting. The other edits are test fixtures and do not establish how the missing workflow action was repaired
+FALCON-2280,validation_config,The mirroring extension distinguishes paths with filesystem authority from paths requiring an explicit cluster lookup
+FALCON-577,conversion_schema,Time expressions add weekday offset calculation for current and previous week functions
+FALCON-616,failure_handling,The cluster integration propagates shared library copy failures and treats an unsuccessful directory creation as an error
+FALCON-702,validation_config,The jailed filesystem resolves relative paths against the working directory before use
+FALCON-760,conversion_schema,The message producer parses the instance paths prefix and changes routing for eviction notifications
+FALCON-829,failure_handling,The cluster parser raises specific validation exceptions including the failing location and interface
+GOBBLIN-905,lifecycle,The scheduler initializes its instance job specification resolver before it constructs the directory listener that receives the scheduler reference
+HAMA-633,coordination,The BSP peer moves outgoing queue cleanup ahead of barrier exit and updates superstep synchronization
+HAMA-805,lifecycle,Pipe initialization delegates uplink reader construction to an overridable factory for the streaming implementation
+HAMA-950,uncertain,The issue names a Hadoop profile build failure. The Java edit guards vertex setup by iteration and adds diagnostics alongside a POM change
+HAMA-973,checkpoint_state,Fault tolerant message recovery adds explicit decoding of nested BSP message bundles
+JUDDI-91,conversion_schema,The namespace repair changes element creation across many XML handlers with 113 labeled methods
+JUDDI-985,uncertain,The linked commit updates a DDL generation tool for a Hibernate upgrade. Its Java edit does not establish a fix for the reported replication delete failure
+SCB-2255,network_retry,The WebSocket client passes the parsed service host and port to the socket factory wrapper
+SCB-2857,lifecycle,The endpoint keeps gauge and registry references for explicit meter removal during destruction
+SCB-699,validation_config,The mock registry reads schema identifiers from service configuration and applies them to the microservice
+TWILL-120,conversion_schema,The bytecode visitor switches from ASM4 to ASM5 and changes annotation and signature traversal for Java 8 applications
+WHIRR-363,checkpoint_state,The compute context cache key compares normalized overrides and includes them in its hash to avoid redundant contexts
