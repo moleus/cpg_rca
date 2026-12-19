@@ -33,7 +33,7 @@ def cases():
     labels = indexed(read("labels_v2.csv"))
     other = [
         indexed(read(name + ".csv"))
-        for name in ("relaxed", "intake_counts", "stability", "intake")
+        for name in ("relaxed", "intake_counts", "stability", "intake", "header_ranks")
         if (HERE / (name + ".csv")).exists()
     ]
     for r in rows:
@@ -137,13 +137,13 @@ def pair(part, left, right, ci=False, cut=10):
         delta_pp=round(diff, 4),
         lo=lo,
         hi=hi,
-        p_case=round(sign(v), 12),
+        p_case=float(f"{sign(v):.12g}"),
         projects=len(projects),
         positive=sum(x > 0 for x in projects.values()),
         negative=sum(x < 0 for x in projects.values()),
         p_project=round(sign(list(projects.values())), 10),
         templates=len(templates),
-        p_template=round(sign(list(templates.values())), 10),
+        p_template=float(f"{sign(list(templates.values())):.10g}"),
     )
 
 
@@ -214,6 +214,15 @@ def run():
                 ("strict_jvm", "add_jvm"),
             ]
         )
+    models += "header_text header_calls loose_text loose_calls".split()
+    controls.extend(
+        [
+            ("header_text", "header_calls"),
+            ("loose_text", "loose_calls"),
+            ("header_text", "loose_text"),
+            ("header_calls", "loose_calls"),
+        ]
+    )
     totals = []
     pairs = []
     stages = []
@@ -300,7 +309,7 @@ def run():
             last = 0
             for i, r in enumerate(ranked):
                 last = max(last, min(1, r["p_case"] * (len(ranked) - i)))
-                r["holm_symptom"] = round(last, 10)
+                r["holm_symptom"] = float(f"{last:.10g}")
     write("classes.csv", totals)
     write("paired.csv", pairs)
     write("stages.csv", stages)
