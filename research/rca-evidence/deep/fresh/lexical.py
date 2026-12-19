@@ -2,7 +2,10 @@
 
 import subprocess, tempfile, sys
 from pathlib import Path
-from bootstrap import TMP, ROOT, repos, inputs
+if __package__:
+    from .bootstrap import TMP, ROOT, repos, inputs
+else:
+    from bootstrap import TMP, ROOT, repos, inputs
 
 
 def rank(repo, queries, out):

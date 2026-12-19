@@ -5,8 +5,6 @@ import random
 import sys
 from collections import Counter, defaultdict
 
-from compare import display, first, rank
-from routing import Resolver
 from scope import (
     TMP,
     all_matches,
@@ -19,6 +17,8 @@ from scope import (
     tree,
     write,
 )
+from compare import display, first, rank
+from routing import Resolver
 from study import combine
 from views import parse
 

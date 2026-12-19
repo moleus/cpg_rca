@@ -11,9 +11,9 @@ import sys
 from inputs import cache_tree,read_tree,TMP, cases, read, root, tree, write
 
 
-def generate():
+def generate(repos=("hive", "hadoop", "cassandra", "hbase")):
     data = []
-    for repo in ("hive", "hadoop", "cassandra", "hbase"):
+    for repo in repos:
         home = root(repo)
         git = ["git", "-C", str(home / repo)]
         cache = TMP / "ancestors"

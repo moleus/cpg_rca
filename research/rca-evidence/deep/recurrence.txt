@@ -1,0 +1,72 @@
+dev coverage 730 1296
+phrase pairs/shared, last/shared, all paths remain/shared, one each/shared [(1881, 108), (368, 31), (340, 30), (123, 10)]
+source pairs/shared, last/shared, all paths remain/shared, one each/shared [(3274, 273), (509, 65), (485, 63), (189, 21)]
+method pairs/shared, last/shared, all paths remain/shared, one each/shared [(1911, 120), (378, 34), (361, 34), (132, 11)]
+site pairs/shared, last/shared, all paths remain/shared, one each/shared [(1403, 84), (338, 29), (322, 28), (117, 10)]
+exact pairs/shared, last/shared, all paths remain/shared, one each/shared [(227, 16), (88, 6), (86, 5), (31, 2)]
+two pairs/shared, last/shared, all paths remain/shared, one each/shared [(487, 29), (93, 12), (84, 11), (21, 4)]
+older pairs/shared, last/shared, all paths remain/shared, one each/shared [(1026, 56), (272, 25), (258, 24), (89, 7)]
+n 338 method top1 top10 top30 mrr30 vs popular won lost p
+bm25 66 165 218 0.2889 130 23 2.5441e-19
+popular 10 58 90 0.0722 0 0 1
+source 22 87 107 0.1239 59 30 0.0027853
+method 24 66 76 0.1102 46 38 0.4452
+site 22 60 66 0.1013 42 40 0.91216
+last 18 29 29 0.0638 22 51 0.00091427
+phrase 22 63 74 0.1052 42 37 0.65296
+two 7 19 22 0.0316 9 48 1.5202e-07
+exact 5 12 12 0.0213 7 53 7.6719e-10
+n 1296 method top1 top10 top30 mrr30 vs bm25 won lost p
+bm25 334 695 861 0.3485 0 0 1
+add_popular 334 687 876 0.3494 43 51 0.47049
+add_phrase 334 698 866 0.3489 13 10 0.67764
+add_source 334 699 865 0.349 18 14 0.59661
+add_method 334 698 866 0.349 11 8 0.64761
+add_site 334 698 867 0.3489 11 8 0.64761
+add_exact 334 698 864 0.3488 6 3 0.50781
+add_two 334 697 864 0.3489 6 4 0.75391
+add_older 334 698 866 0.3489 9 6 0.60724
+add_last 334 697 863 0.3487 5 3 0.72656
+n 338 method top1 top10 top30 mrr30 vs bm25 won lost p
+bm25 66 165 218 0.2889 0 0 1
+add_popular 66 162 225 0.2903 15 18 0.72833
+add_source 66 170 224 0.2909 15 10 0.42436
+add_method 66 168 224 0.2906 11 8 0.64761
+add_site 66 168 224 0.2905 11 8 0.64761
+add_last 66 167 220 0.2895 5 3 0.72656
+test coverage 557 946
+phrase pairs/shared, last/shared, all paths remain/shared, one each/shared [(1549, 126), (271, 44), (221, 44), (99, 16)]
+source pairs/shared, last/shared, all paths remain/shared, one each/shared [(3460, 584), (394, 93), (368, 90), (161, 35)]
+method pairs/shared, last/shared, all paths remain/shared, one each/shared [(1586, 152), (256, 49), (241, 48), (99, 16)]
+site pairs/shared, last/shared, all paths remain/shared, one each/shared [(1039, 96), (214, 37), (199, 37), (87, 13)]
+exact pairs/shared, last/shared, all paths remain/shared, one each/shared [(106, 15), (54, 9), (53, 9), (22, 4)]
+two pairs/shared, last/shared, all paths remain/shared, one each/shared [(100, 14), (42, 10), (30, 9), (8, 2)]
+older pairs/shared, last/shared, all paths remain/shared, one each/shared [(888, 88), (190, 32), (175, 32), (79, 11)]
+n 214 method top1 top10 top30 mrr30 vs popular won lost p
+bm25 54 127 152 0.367 58 15 4.0932e-07
+popular 31 84 105 0.2232 0 0 1
+source 34 75 91 0.2225 12 21 0.16276
+method 25 63 72 0.1761 10 31 0.0014505
+site 26 56 67 0.1685 11 39 9.0215e-05
+last 24 37 37 0.1317 7 54 4.3221e-10
+phrase 27 59 71 0.1773 11 36 0.000346
+two 4 10 10 0.0271 1 75 2.0382e-21
+exact 5 13 15 0.0359 6 77 8.4458e-17
+n 946 method top1 top10 top30 mrr30 vs bm25 won lost p
+bm25 308 579 698 0.4225 0 0 1
+add_popular 308 589 704 0.4237 40 30 0.28198
+add_phrase 308 581 701 0.4227 6 4 0.75391
+add_source 308 585 702 0.423 13 7 0.26318
+add_method 308 579 701 0.4226 5 5 1
+add_site 308 580 701 0.4227 5 4 1
+add_exact 308 582 698 0.4226 3 0 0.25
+add_two 308 579 698 0.4225 0 0 1
+add_older 308 580 701 0.4227 4 3 1
+add_last 308 580 699 0.4227 4 3 1
+n 214 method top1 top10 top30 mrr30 vs bm25 won lost p
+bm25 54 127 152 0.367 0 0 1
+add_popular 54 128 153 0.3679 8 7 1
+add_source 54 130 155 0.3681 7 4 0.54883
+add_method 54 128 155 0.3677 5 4 1
+add_site 54 128 155 0.3678 5 4 1
+add_last 54 128 153 0.3676 4 3 1

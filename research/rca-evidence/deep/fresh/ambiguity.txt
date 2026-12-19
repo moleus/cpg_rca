@@ -1,0 +1,61 @@
+fresh events 5483 known 1159
+n_files matched / ties / issues with ties 2702 393 193
+n_methods matched / ties / issues with ties 2702 469 245
+n_sites matched / ties / issues with ties 2702 565 278
+all class in set / known 766 1159
+unique class in set / known 724 805
+multiple class in set / known 42 66
+proxy all events / tickets 66 43
+macro within tickets [('equal', 0.3828), ('level', 0.3944), ('packet', 0.4903), ('nearby', 0.4961), ('before', 0.4961), ('after', 0.4147), ('types', 0.4845), ('context', 0.4961), ('shuffled', 0.4857), ('other', 0.3935), ('certain_level', 0.0698), ('certain_context', 0.2791)]
+one-sided order simulation 0.1
+proxy with context events / tickets 44 23
+macro within tickets [('equal', 0.3641), ('level', 0.3641), ('packet', 0.5435), ('nearby', 0.5543), ('before', 0.5543), ('after', 0.4022), ('types', 0.5326), ('context', 0.5543), ('shuffled', 0.5348), ('other', 0.3626), ('certain_level', 0.0), ('certain_context', 0.3913)]
+one-sided order simulation 0.1
+n 1114 method top1 top10 top30 mrr30 vs equal won lost p
+equal 196 284 285 0.2071 0 0 1
+level 195 283 284 0.2065 0 1 1
+packet 193 282 283 0.2052 0 2 0.5
+nearby 193 282 283 0.2052 0 2 0.5
+before 195 283 284 0.2063 0 1 1
+after 193 282 283 0.2052 0 2 0.5
+types 193 282 283 0.2052 0 2 0.5
+context 193 282 283 0.2052 0 2 0.5
+header 199 283 284 0.2088 0 1 1
+n 1114 method top1 top10 top30 mrr30 vs body_equal won lost p
+body 252 579 705 0.322 6 27 0.00032406
+body_equal 252 600 720 0.3241 0 0 1
+body_level 252 600 720 0.3241 0 0 1
+body_types 252 600 720 0.3241 0 0 1
+body_context 252 600 720 0.3241 0 0 1
+body_header 252 600 720 0.3241 0 0 1
+n 1114 method top1 top10 top30 mrr30 vs full_equal won lost p
+full 286 618 735 0.3511 8 14 0.28628
+full_equal 286 624 742 0.352 0 0 1
+full_level 286 625 742 0.352 1 0 1
+full_types 286 625 742 0.352 1 0 1
+full_context 286 625 742 0.352 1 0 1
+full_header 286 626 742 0.3521 2 0 0.5
+n 193 method top1 top10 top30 mrr30 vs equal won lost p
+equal 23 63 64 0.2004 0 0 1
+level 22 62 63 0.1969 0 1 1
+packet 20 61 62 0.1895 0 2 0.5
+nearby 20 61 62 0.1895 0 2 0.5
+before 22 62 63 0.1959 0 1 1
+after 20 61 62 0.1895 0 2 0.5
+types 20 61 62 0.1895 0 2 0.5
+context 20 61 62 0.1895 0 2 0.5
+header 26 62 63 0.2104 0 1 1
+n 193 method top1 top10 top30 mrr30 vs body_equal won lost p
+body 44 115 137 0.3511 4 6 0.75391
+body_equal 44 117 140 0.3528 0 0 1
+body_level 44 117 140 0.3529 0 0 1
+body_types 44 117 140 0.3529 0 0 1
+body_context 44 117 140 0.3529 0 0 1
+body_header 44 117 140 0.353 0 0 1
+n 193 method top1 top10 top30 mrr30 vs full_equal won lost p
+full 44 120 140 0.3584 5 3 0.72656
+full_equal 44 118 140 0.3586 0 0 1
+full_level 44 119 140 0.3586 1 0 1
+full_types 44 119 140 0.3586 1 0 1
+full_context 44 119 140 0.3586 1 0 1
+full_header 44 120 140 0.3587 2 0 0.5
