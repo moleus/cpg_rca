@@ -9,6 +9,10 @@ def decode(blob):
     return json.loads(zlib.decompress(blob))
 
 
+BROAD = "--broad" in sys.argv
+BINARY = TEMP / ("walk" if BROAD else "resolve")
+
+
 def run(repo):
     group = by(table("sample.csv"), "repo")[repo]
     wanted = {r["key"] for r in group}
@@ -33,13 +37,15 @@ def run(repo):
     con = sqlite3.connect(
         "file:" + str(dbroot(repo) / (repo + ".sqlite")) + "?mode=ro", uri=True
     )
-    target = TEMP / (repo + ".pool.gz")
+    target = TEMP / (repo + (".wide.gz" if BROAD else ".pool.gz"))
+    if BROAD:
+        diagnostics = json.loads((TEMP / "file.json").read_bytes())
     tmp = target.with_suffix(".stage")
     with (
         tmp.open("wb") as out,
         subprocess.Popen(["gzip", "-1c"], stdin=subprocess.PIPE, stdout=out) as zipjob,
         subprocess.Popen(
-            [str(TEMP / "resolve"), str(text)],
+            [str(BINARY), str(text)],
             stdin=subprocess.PIPE,
             stdout=zipjob.stdin,
         ) as job,
@@ -92,6 +98,11 @@ def run(repo):
                     f"{x['anchor'][0]} {x['anchor'][1]} {x['line']}\n" for x in seeds[k]
                 ).encode()
             )
+            if BROAD:
+                w = [
+                    item.replace(":", " ") for item in diagnostics[k].split(",") if item
+                ]
+                send((str(len(w)) + " " + " ".join(w) + "\n").encode())
         job.stdin.close()
         zipjob.stdin.close()
         if job.wait() or zipjob.wait():
@@ -107,9 +118,10 @@ if __name__ == "__main__":
             "g++",
             "-O3",
             "-std=c++17",
+            *(["-DBROAD"] if BROAD else []),
             str(HERE / "probe.cpp"),
             "-o",
-            str(TEMP / "resolve"),
+            str(BINARY),
         ],
         check=True,
     )
@@ -117,7 +129,7 @@ if __name__ == "__main__":
         list(
             pool.map(
                 run,
-                sys.argv[1:]
+                [a for a in sys.argv[1:] if a != "--broad"]
                 or "storm cassandra hadoop hive hbase ignite nifi ozone accumulo activemq".split(),
             )
         )

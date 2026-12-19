@@ -117,6 +117,9 @@ vector<int> top(const Scores &v, int limit) {
   sort(a.begin(), a.end(), cmp);
   return a;
 }
+#ifdef BROAD
+#include "wide.hpp"
+#endif
 void score(string k, int num, int frames, int sites) {
   rows.clear();
   vector<int> begin;
@@ -258,6 +261,12 @@ void score(string k, int num, int frames, int sites) {
           scores[__builtin_ctz(b)][i] += v;
       }
   }
+#ifdef BROAD
+  broad(k, num, scores);
+  for (auto [id, bits] : q)
+    mask[id] = 0;
+  return;
+#endif
   vector<int> kept(n);
   for (int c = 0; c < K; c++) {
     auto a = top(scores[c], c == 1 ? 350 : 150);
