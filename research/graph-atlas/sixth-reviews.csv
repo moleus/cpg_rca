@@ -1,0 +1,26 @@
+issue,hypothesis,patch_observation
+UIMA-5556,observability,The logging adapters choose formatting according to the placeholder conventions for each API
+UIMA-6240,build_dependency,Descriptor resolution creates a resource manager with the thread context class loader when available
+UIMA-941,observability,Process trace generation must represent a completed call even when both measured durations round to zero
+JENA-1136,lifecycle,The lock manager changes lock cleanup during normal termination. A container stop may have a different lifecycle
+JENA-1236,checkpoint_state,The dataset graph must be synchronized before committing so data survive a server restart
+JENA-1879,conversion_schema,Blank node labels and ordinary IRIs require different handling according to the active representation mode
+JENA-2308,validation_config,Without URL arguments the loader needs to direct the graph input through the stdin path
+LOG4J2-178,build_dependency,The test relied on an optional runtime capability. The mixed patch changes fixture setup and production plugin initialization
+LOG4J2-311,concurrency,The manager changes synchronization around flush and close of shared file streams
+LOG4J2-443,lifecycle,Reconfiguration must renew the JMX registrations for the active logger context
+AXIS2-4934,validation_config,The existing-file guard ignored the explicit override option on repeated generation
+AXIS2-5136,conversion_schema,The archive reader constructs an archive-relative WSDL base URI and handles protocol prefixes
+AXIS2-6014,conversion_schema,The source generator must emit a long literal suffix for the maximum length facet
+AXIS2-6095,conversion_schema,The lexer handles internal asterisks separately from the end of a block comment
+OFBIZ-10673,conversion_schema,The scaling path removes an obsolete directory substring operation on the input file location
+OFBIZ-1198,validation_config,Tax recalculation needs a billing location fallback for orders without a shipping address
+OFBIZ-2139,conversion_schema,Timestamp conversion adds a parser for ISO instants before trying the previous formats
+OFBIZ-2823,conversion_schema,The renderer prepares the display text using the configured encoder before template evaluation
+OFBIZ-2928,conversion_schema,Variable modifier resolution now also handles access through a map property
+OFBIZ-3026,conversion_schema,The record reader must check token availability when the last delimiter is absent
+OFBIZ-3790,validation_config,The message body template selection depends on the presence of a store-specific email configuration
+OFBIZ-4263,coordination,Party record linking has to update dependent store roles before removing the old association
+OFBIZ-9259,validation_config,Image scaling changes where it resolves the server path and URL settings
+MYFACES-3875,validation_config,Metadata binding must skip the special target attribute when configuring a converter
+MYFACES-4582,lifecycle,Hot reload separates one-time factory setup from model initialization that must run again

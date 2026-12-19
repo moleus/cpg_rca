@@ -1,0 +1,75 @@
+issue,repo,scope,hypothesis,delta_tags,added,removed,patch_sha256,stage,call_reached,union_reached,frames,logs,logpaths,incident,complete,distant
+UIMA-3853,uima-uimaj,unresolved,,boundary,5,5,eea3d6ea7afbdbed5a21333db7091fb95efdada02c41a4647c10549c97b2d24c,ranking_miss,,,0,0,0,0,0,0
+UIMA-5556,uima-uimaj,remote,,boundary representation config,116,91,41bb48a2e00372438583780f71a9fba3b6364c5bc557dbb5c33dbb4540378bcd,ranking_miss,,,0,0,0,0,0,0
+UIMA-5557,uima-uimaj,unresolved,,boundary config,13,7,7451f9470875c476dae416de81b2b927e7ee4bf0f50bbe2bc17487fd9c2363f6,hit,,,0,1,1,1,1,1
+UIMA-6240,uima-uimaj,remote,,async boundary config,7,1,173cfefe5e77d766f4019bdb749977b79080709ad570403e57f1630d174fad22,ranking_miss,,,0,0,0,0,0,0
+UIMA-941,uima-uimaj,remote,,boundary,2,1,ef2584fb2a198d3b3be0519bb515634a296a22957ddd54a9f418aa49f4adf12b,ranking_miss,,,0,0,0,0,0,0
+AVRO-1374,avro,unresolved,,handling,1,1,696ae74247e871d5f6a8363c0ea9bc0b64acd8da6c9d59933b9a38ba4a15c4f0,hit,,,0,1,1,1,1,1
+AVRO-1489,avro,unresolved,,,5,2,1b8ab4618bc953be1b7e7c81c0b1009cfbf7422fce971e8891f100c8745f7ad6,ranking_miss,,,0,0,0,0,0,0
+AVRO-1493,avro,unresolved,,representation,4,4,abdd51cbba9a9d0ab75ae4ef11cc8d4569279db1e9dd4f9c3cf4fa7e37700226,ranking_miss,,,0,0,0,0,0,0
+AVRO-2771,avro,unresolved,,boundary handling representation,2,2,39314befda8b099c135ac8ff0b82c5510bb25da7641ca27d08c706a32f00c964,retrieval_miss,,,0,0,0,0,0,0
+AVRO-2817,avro,unresolved,,mutation representation config,2,1,fcdb7bc452eddcb649ab254e9c7013ded7c6881075a4a0b0689b3c07260c136f,hit,,,0,0,0,1,1,1
+AVRO-3371,avro,unresolved,,mutation,1,1,1f4a593d069444d1d474788cb28ce05b06266c9b44751cf61151c77a8582a317,hit,,,0,0,0,1,1,1
+AVRO-780,avro,unresolved,,boundary,2,1,1cb968a1192b433c4208be843e4050ab4c86953601ae0c412c96ec6a14771dcf,hit,,,1,0,0,1,1,1
+JENA-1094,jena,unresolved,,boundary,2,0,c6e50f6ecfa8e9efd029366437a1ea63f168fc331d3a4ecabe02b745c849f766,ranking_miss,,,0,0,0,0,0,0
+JENA-1136,jena,remote,,async boundary handling mutation,6,7,f22e8801220fb84a61234ce7e6dcf413a5aa1b84b7d2701349269427b7e611c3,ranking_miss,,,0,0,0,0,0,0
+JENA-1236,jena,remote,,state,5,1,6176bc4844d7e82f4fec5814813462ceace78854e08bd934c0d2ed12d8cec403,retrieval_miss,,,0,0,0,0,0,0
+JENA-1312,jena,remote,,handling log representation network,8,6,00be22514d721a08d23a5dcb0e82496f23c59887e8a4631592083d57b3fa851e,hit,,,1,0,0,1,1,1
+JENA-1349,jena,unresolved,,async boundary handling representation config,46,28,9255956357b6e998932c9a2c30b90d2b6dcd0a039dd9be515c0c3ba0a75ce68a,ranking_miss,,,0,0,0,0,0,0
+JENA-1401,jena,unresolved,,async boundary handling log representation,13,4,273db4c6da797c6e107ebd2245ab6171cda75a66867f545da932ccc1918ac3e5,ranking_miss,,,0,0,0,0,0,0
+JENA-1772,jena,remote,,boundary mutation,6,3,b951a5326b16fbc96093e4cc4dcecb84d95939f8c135565761acf74afde3c94f,hit,,,1,0,0,1,1,1
+JENA-1879,jena,remote,,boundary representation,11,4,0d9adfaa2c8d035b5542727cb1ea3520e184dd19c436bbcdc5e6705bbb02834f,hit,,,0,1,1,1,1,1
+JENA-2055,jena,unresolved,,boundary handling network,34,6,02796f48941207843d868d3308ecb1508de7b84a6aa3e8815afd86189e4bba3b,hit,,,0,1,1,1,0,1
+JENA-2187,jena,logger,,boundary log representation config,34,19,fe38e173ff00eb21f51a601d75c26df47044cfa5e2d399e6f4c0ddf88c6448ef,ranking_miss,,,1,1,1,1,1,0
+JENA-2308,jena,remote,,boundary representation,41,15,fc6e3592ed1a16aec817ce0a2ac784e5a35869cd5f3665480a21d3b89ac0b5d5,ranking_miss,,,0,0,0,0,0,0
+JENA-465,jena,unresolved,,boundary handling mutation,9,2,d777bd93d4a9b8a1123529e19da840c505158b28a2c25f3dbce2e5248e086210,hit,,,1,0,0,1,1,1
+JENA-577,jena,unresolved,,boundary handling log mutation,62,79,91c26653a888de78bd0c9f13b969242b9f146f0cdf70e18d8dc02b09ac4c8bf7,ranking_miss,,,0,0,0,0,0,0
+JENA-844,jena,unresolved,,mutation config network,4,3,114c558ebf00f960f50491922c4f5a86fc3d30e18f80816678efa10a483584cd,retrieval_miss,,,0,0,0,0,0,0
+LOG4J2-107,logging-log4j2,unresolved,,,2,2,5b6537a2571088e3b00ec4a2470da6906361fb3d0c1bafafd916cab28f7f3965,retrieval_miss,,,0,0,0,0,0,0
+LOG4J2-1078,logging-log4j2,remote,,mutation representation,8,5,70998f3cfc38fc014611074d21b832c288d3ef9cb34ff026eaaf3958e0028d31,hit,,,1,0,0,1,1,1
+LOG4J2-1173,logging-log4j2,logger,,handling network,8,3,24da4b70791bb10474cf42a438fa01317d73514b4d3343542fcefc9020e0fcd8,ranking_miss,,,0,1,1,1,1,0
+LOG4J2-126,logging-log4j2,logger,,async cleanup boundary handling log mutation representation config network,145,64,da242fd984468f5f01f780332a1acf3d3aea742971f18a651a87fdbe941ec609,hit,,,1,1,1,1,1,1
+LOG4J2-1311,logging-log4j2,remote,,async cleanup boundary handling log mutation representation config network,60,24,c2407e298496f833141576b97fc67c1031665995873573a7859a12c44bfc623b,hit,,,1,0,0,1,1,1
+LOG4J2-139,logging-log4j2,remote,,network,4,2,c0b18ad14a8aec03c8a89dca9b35c16a5f0760994d3b2558de4ad642ab6d2001,hit,,,0,1,1,1,1,1
+LOG4J2-1407,logging-log4j2,unmapped,,representation config,270,4,ddc0bf777142e6ecc53db9599cd95b839a63b80518f0bfcaabe25c7be07ca0a7,unmapped,,,0,0,0,0,0,0
+LOG4J2-161,logging-log4j2,unresolved,,async boundary handling representation config,89,13,ab2f974f210d207eb1cfd6fc4e3fdb84c55e77dba4bcb4b91aadb48be0e421fe,retrieval_miss,,,0,0,0,0,0,0
+LOG4J2-1618,logging-log4j2,unresolved,,cleanup boundary,5,1,f5568bf8dfc9dba167a3a18d5c7952c85dd0af9f2d47c2cda97012e0c57ab0df,hit,,,1,0,0,1,1,1
+LOG4J2-1640,logging-log4j2,same_file,,async boundary handling log mutation representation config,31,0,ab68cf905dc79f7cc8ab91805305d08c779313f14b9f7042c704d3b4dc901900,hit,,,1,0,0,1,1,1
+LOG4J2-166,logging-log4j2,same_file,,boundary config,4,0,6bc8fd0b703629c82828410014dc945244dc8165dcdd64af1beaa481788912fa,ranking_miss,,,0,0,0,1,1,0
+LOG4J2-178,logging-log4j2,remote,,cleanup boundary handling log state mutation representation config network,37,28,d9133801e7abde0d4615cc3d4464d5581b3333a25091ea90176976c45ed7e4c7,ranking_miss,,,0,0,0,0,0,0
+LOG4J2-1798,logging-log4j2,same_file,,async boundary handling log state,17,7,6abf2b776e986988b46311a1416be19fec4b465636aee4494ae491c9bd580a48,ranking_miss,,,1,0,0,1,1,0
+LOG4J2-1833,logging-log4j2,unresolved,,boundary log,8,0,b7baf124c6da14c532315e535edb865461756e65bdd227a496498f90c2eb6be1,ranking_miss,,,0,0,0,0,0,0
+LOG4J2-1888,logging-log4j2,unresolved,,handling representation config,10,5,3a71aff6f9216de2845b3a790622d6c9ce7602c86c38a462277f021ad703ce50,hit,,,1,0,0,1,1,1
+LOG4J2-1920,logging-log4j2,unresolved,,boundary handling log mutation,8,3,1a0f5acf57cf1e236d44f84b0166d3bd4c45056a16a50068bd20e8a5243c3dae,hit,,,1,0,0,1,1,1
+LOG4J2-1928,logging-log4j2,logger,,cleanup boundary handling log mutation representation config,67,42,129141e2d9f186b7f32c2fe259679298d369f2b261c6c215a4f62b12acebbb60,hit,,,0,1,0,1,1,1
+LOG4J2-1987,logging-log4j2,unresolved,,mutation,8,1,f380a8a13874d22d2aca8e7cf5a76fbd2c4182c6d17d1d64947fede21a63dd9f,hit,,,1,0,0,1,1,1
+LOG4J2-2039,logging-log4j2,unresolved,,handling log mutation representation,7,2,e0b5574f131b0c8b3f81b86a9b1e85998d1b807e3712ad55fafc13f797e061ab,hit,,,1,0,0,1,1,1
+LOG4J2-2055,logging-log4j2,unresolved,,handling log,5,1,897f03f79b48b47293184319da42ecca29f8304a769706ddf04e707673435fa9,hit,,,1,0,0,1,1,1
+LOG4J2-2182,logging-log4j2,logger,,cleanup boundary handling log mutation representation config,34,11,8f1ccf3db840add45e6a6cabc232ecadb1763dcc43ff66d17af7bc11f7a50cc3,ranking_miss,,,1,1,1,1,1,0
+LOG4J2-224,logging-log4j2,same_file,,boundary handling log mutation representation config network,31,26,8da78da23db8199e312413b9f6d830a5a9c51ba012283891c28c44adaece29e8,ranking_miss,,,1,1,1,1,1,0
+LOG4J2-2243,logging-log4j2,logger,,log mutation representation,5,1,b41b958555cadba16774afeb86c111382cb81292c60c60255748c4f513ab1b6d,ranking_miss,,,0,1,1,1,1,0
+LOG4J2-2508,logging-log4j2,unresolved,,boundary mutation representation,11,8,41e935fc62920c768489fb0327e0a7b85d4888cbd759aa2b532695221fb76796,ranking_miss,,,0,0,0,0,0,0
+LOG4J2-255,logging-log4j2,unresolved,,representation config,1,1,d41e93ae8fe874d812bc092932699140db5589de1203b29f4d81f1646c0b0520,retrieval_miss,,,0,0,0,0,0,0
+LOG4J2-2612,logging-log4j2,unresolved,,cleanup boundary handling mutation config network,21,14,eeab56b828f41c807e1df936e0de44775274dd6533aff89f949f9b250e98f5fb,ranking_miss,,,0,1,1,0,0,0
+LOG4J2-2667,logging-log4j2,unresolved,,boundary,2,2,22d12b5ffda9655d5138d0bd5eccd4d645ebae673a926f88e1b20454f9175d7c,hit,,,1,1,1,1,1,1
+LOG4J2-2677,logging-log4j2,unmapped,,boundary handling log,19,0,3bc9b84af2e0556a7a833cb512ba0c1f783b3567d8d851f423ef3cb157775bf4,unmapped,,,0,0,0,0,0,0
+LOG4J2-269,logging-log4j2,logger,,cleanup boundary handling log state,12,2,41b3863d1414d1953ade1867b9a83873b608182ef9a579056e2cb015df51bffa,ranking_miss,,,0,1,1,1,1,0
+LOG4J2-2739,logging-log4j2,logger,,async boundary handling mutation network,9,8,8e47f52136e9ec0c20ad519a83495cdd023c1d42a9f00a7c036aa19ed0b4e8d8,ranking_miss,,,0,1,1,1,1,0
+LOG4J2-279,logging-log4j2,remote,,async cleanup boundary handling log state mutation,85,16,a387da04dd21faf2d4b3e188b4932b6fc0ed1c11f7ba973bc234ca9dc4b88dd6,hit,,,1,1,1,1,1,1
+LOG4J2-2793,logging-log4j2,remote,,,2,2,084ad3e3e2656348e5aed4311d2803bd5a21a8039abe12d2f4d39e6c629237e7,hit,,,1,0,0,1,1,1
+LOG4J2-2967,logging-log4j2,unresolved,,boundary mutation config,11,2,64605a4c822451c62f88e4c814766eebe20154d9478f5fdfd012d626565993b9,hit,,,1,0,0,1,1,1
+LOG4J2-311,logging-log4j2,remote,,async cleanup,6,6,97e7edf063b8efe1043eb98ee03ebfb66a5a5c733b7b9ede29767a810103c745,hit,,,0,1,0,0,1,1
+LOG4J2-3168,logging-log4j2,unresolved,,boundary mutation,4,2,5a2221f0b2a54c1fb61c2a15f3eb8a03104046ec6a959da51fdab5d845c6635b,retrieval_miss,,,0,0,0,0,0,0
+LOG4J2-3237,logging-log4j2,remote,,async mutation representation config,11,5,3c14229cd5cd59e54b3550bf44de04738cc7f7601ad4f5fab3d7a80f76a17123,hit,,,0,0,0,0,0,1
+LOG4J2-330,logging-log4j2,unmapped,,boundary mutation,11,0,b09bd5b214877f1ba17ae73bc55a0bf50a6be558d26e85231adeafe012a8327d,unmapped,,,0,0,0,0,0,0
+LOG4J2-3339,logging-log4j2,same_file,,log mutation,3,0,0094d1cd6eebc6b449b80cb82de3a588c698b5c527c6369f90fdf199abf3fb66,ranking_miss,,,0,0,0,0,0,0
+LOG4J2-443,logging-log4j2,remote,,async cleanup boundary handling log mutation representation config,84,41,9aa112998ff17d696bca1388a756fa6692a317e47177d5ea99116ab127023846,ranking_miss,,,0,0,0,0,0,0
+LOG4J2-669,logging-log4j2,adjacent,,async boundary handling mutation representation config,166,161,863e00cdb84f1217d264a7d60c907459c0621e16fd27857396158c39f684bb2f,ranking_miss,,,0,0,1,0,0,0
+LOG4J2-679,logging-log4j2,logger,,boundary,2,1,12bf8e30dd983eac7f7f2cbd7cc8a1b3ee6d0f2e0a0443b27a7865ac8c895ca1,ranking_miss,,,0,0,0,1,1,0
+LOG4J2-713,logging-log4j2,unresolved,,cleanup boundary handling,2,13,5623c02d9496606ef49b89a66cc36eabcc46f222390efa0d5abd4a302f60ca24,ranking_miss,,,0,0,0,0,0,0
+LOG4J2-719,logging-log4j2,unresolved,,async handling log mutation representation config,6,1,5d4ea233f4e7c5c839fdb56b42c0b5a6e9ac8c204d17388679c99520af5742ab,hit,,,1,1,1,1,1,1
+LOG4J2-799,logging-log4j2,remote,,representation,3,4,c5e86377e4eae41b6cb8f2a6a402f332660d99f96882ba6c22a68f2de213a6d4,hit,,,1,0,0,1,1,1
+LOG4J2-81,logging-log4j2,unresolved,,mutation representation config,23,23,036498558ef154b3d359cd6bb13b51a11c263e4056424b8ed852ade85ad39e7f,ranking_miss,,,0,0,0,0,0,0
+LOG4J2-914,logging-log4j2,remote,,representation,2,1,47946e8e50dd2a65fc4899d4f591066b8fc6fe540ebf493f3accb7242d89bc60,hit,,,1,0,0,1,1,1
+LOG4J2-931,logging-log4j2,unmapped,,,1,0,6d095e978dcdd752a0a274e34eadc88d50a24d93c6f68624cc1467783eca3e83,unmapped,,,0,0,0,0,0,0
+LOG4J2-993,logging-log4j2,logger,,async cleanup boundary handling log mutation representation config,40,32,a1592b5fec9a22e889d8bae9a897175e12a188c33f283f0594f7cf1523396560,ranking_miss,,,0,1,1,0,0,0

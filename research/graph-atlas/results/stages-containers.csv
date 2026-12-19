@@ -1,0 +1,90 @@
+issue,repo,scope,hypothesis,delta_tags,strict,outside,substantive_display,stage,gold,changed,prior,retrieved,complete_pool,sliced,via,logs,logpaths,frames,distant,decoded,priority,history,routes,producers,paired,hidden,split
+AXIS2-1469,axis-axis2-java-core,unresolved,,mutation representation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-1530,axis-axis2-java-core,unresolved,,representation,0,0,0,retrieval,2,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-1668,axis-axis2-java-core,unresolved,,mutation config,0,0,1,hit,1,1,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,0,1
+AXIS2-1929,axis-axis2-java-core,unresolved,,boundary mutation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-1990,axis-axis2-java-core,logger,,async cleanup boundary handling log mutation config,0,0,1,hit,12,11,1,1,0,1,field,1,1,1,1,1,1,1,1,1,1,1,1
+AXIS2-2085,axis-axis2-java-core,unresolved,,boundary mutation config,0,0,1,hit,1,1,1,1,1,1,argument,0,0,0,0,0,0,0,0,1,1,1,1
+AXIS2-2303,axis-axis2-java-core,unresolved,,config,0,0,0,retrieval,2,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-2313,axis-axis2-java-core,unresolved,,async boundary handling log config,0,0,1,hit,12,12,1,1,1,0,,0,0,0,0,1,0,1,1,1,1,0,0
+AXIS2-2330,axis-axis2-java-core,unresolved,,boundary representation,0,0,1,hit,1,1,1,1,1,1,argument,0,0,1,0,1,1,1,1,1,1,0,0
+AXIS2-2357,axis-axis2-java-core,unresolved,,network,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-2584,axis-axis2-java-core,logger,,representation,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+AXIS2-2977,axis-axis2-java-core,logger,,boundary log,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+AXIS2-3191,axis-axis2-java-core,logger,,boundary representation,0,0,1,hit,2,2,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+AXIS2-3270,axis-axis2-java-core,remote,,,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+AXIS2-3377,axis-axis2-java-core,unresolved,,log,0,0,1,hit,1,1,1,1,1,0,,0,0,0,0,1,0,1,1,1,1,1,1
+AXIS2-3545,axis-axis2-java-core,unresolved,,async boundary handling log mutation,0,0,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-3820,axis-axis2-java-core,unresolved,,,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-3856,axis-axis2-java-core,unresolved,,boundary handling mutation representation,0,0,0,retrieval,13,12,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-3922,axis-axis2-java-core,unresolved,,boundary mutation config,0,0,0,retrieval,2,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-3994,axis-axis2-java-core,unresolved,,boundary handling mutation representation,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+AXIS2-4247,axis-axis2-java-core,unresolved,,boundary mutation,0,0,1,hit,2,2,1,1,1,1,argument expression field,1,1,1,1,1,1,1,1,1,1,1,1
+AXIS2-438,axis-axis2-java-core,unmapped,,handling representation,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-4389,axis-axis2-java-core,unresolved,,boundary handling mutation representation config,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-4681,axis-axis2-java-core,unresolved,,boundary,0,0,1,hit,1,1,1,1,1,1,argument expression,0,0,0,0,0,0,0,1,1,1,1,1
+AXIS2-4779,axis-axis2-java-core,remote,,boundary handling mutation representation config,0,0,0,rank,14,13,1,1,0,1,argument expression,0,0,0,0,1,1,1,0,0,1,0,0
+AXIS2-4929,axis-axis2-java-core,logger,,mutation representation,0,0,0,rank,1,1,1,1,1,1,catch expression,1,1,1,0,0,1,0,0,0,0,0,0
+AXIS2-4931,axis-axis2-java-core,remote,,log mutation representation network,0,0,1,hit,2,2,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,0,1
+AXIS2-4934,axis-axis2-java-core,remote,,boundary,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-5058,axis-axis2-java-core,unresolved,,config,0,0,1,hit,1,1,1,1,1,1,argument expression,0,1,1,1,1,1,1,1,1,1,0,0
+AXIS2-5072,axis-axis2-java-core,unresolved,,,0,0,1,hit,1,1,1,1,1,1,argument expression field,0,0,1,1,1,1,1,1,1,1,0,1
+AXIS2-5136,axis-axis2-java-core,remote,,boundary mutation,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-5141,axis-axis2-java-core,unresolved,,boundary mutation representation config,0,0,1,hit,2,2,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+AXIS2-5207,axis-axis2-java-core,unresolved,,boundary,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-5361,axis-axis2-java-core,unresolved,,boundary,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-554,axis-axis2-java-core,unresolved,,boundary mutation config,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+AXIS2-564,axis-axis2-java-core,unresolved,,async boundary handling mutation representation config,0,0,0,rank,13,13,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-5716,axis-axis2-java-core,unresolved,,boundary mutation representation config,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-5720,axis-axis2-java-core,unresolved,,async boundary mutation config,0,0,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-5807,axis-axis2-java-core,same_file,,async mutation,0,0,0,rank,1,1,1,1,1,1,catch,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-5841,axis-axis2-java-core,unresolved,,mutation,0,0,1,hit,1,1,1,1,1,1,argument expression,1,1,1,1,1,1,1,1,1,1,0,0
+AXIS2-5935,axis-axis2-java-core,unresolved,,handling,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+AXIS2-6014,axis-axis2-java-core,remote,,mutation,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AXIS2-6095,axis-axis2-java-core,remote,,boundary handling,1,0,0,rank,1,1,1,1,1,0,,0,0,0,0,1,0,0,0,0,0,0,0
+OFBIZ-10673,ofbiz-framework,remote,,boundary,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OFBIZ-1198,ofbiz-framework,remote,,boundary,1,1,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,1,0,0,0,0
+OFBIZ-1598,ofbiz-framework,unresolved,,async cleanup handling mutation representation,0,0,0,rank,33,33,1,1,0,0,,1,0,0,0,0,0,0,0,0,0,0,0
+OFBIZ-1706,ofbiz-framework,same_file,,boundary handling,0,0,0,rank,1,1,1,1,1,1,argument,1,0,0,0,0,0,0,0,0,0,0,0
+OFBIZ-1775,ofbiz-framework,unresolved,,boundary handling mutation representation config,0,0,1,hit,22,2,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+OFBIZ-1809,ofbiz-framework,same_file,,mutation,0,0,0,rank,1,1,1,1,1,1,argument,0,0,0,0,0,0,0,0,0,0,0,0
+OFBIZ-1869,ofbiz-framework,logger,,,0,0,0,rank,2,2,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+OFBIZ-1957,ofbiz-framework,unresolved,,,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OFBIZ-2058,ofbiz-framework,unresolved,,boundary,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+OFBIZ-2139,ofbiz-framework,remote,,boundary handling representation,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OFBIZ-2142,ofbiz-framework,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OFBIZ-2511,ofbiz-framework,same_file,,,0,0,0,rank,1,1,1,1,1,1,field,0,0,0,0,0,0,0,0,0,0,0,0
+OFBIZ-2823,ofbiz-framework,remote,,boundary representation,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OFBIZ-2928,ofbiz-framework,remote,,boundary mutation representation config,1,1,0,rank,2,2,0,1,0,1,argument,0,0,0,0,0,0,0,0,0,0,0,0
+OFBIZ-3026,ofbiz-framework,remote,,boundary handling,1,1,1,hit,3,3,1,1,0,0,,0,0,0,0,0,0,0,1,1,1,0,0
+OFBIZ-3790,ofbiz-framework,remote,,boundary mutation config network,1,1,1,hit,1,1,1,1,1,0,,0,1,0,0,1,0,1,1,1,1,1,1
+OFBIZ-3886,ofbiz-framework,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OFBIZ-4263,ofbiz-framework,remote,,handling mutation,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,1,0,1,0,0,1,0,0
+OFBIZ-4335,ofbiz-framework,unresolved,,async config,0,0,0,rank,4,4,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OFBIZ-4712,ofbiz-framework,same_file,,boundary mutation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OFBIZ-5732,ofbiz-framework,unresolved,,mutation,0,0,1,hit,1,1,1,1,1,0,,0,0,0,1,1,0,1,1,1,1,1,1
+OFBIZ-6808,ofbiz-framework,remote,,handling state,0,0,1,hit,3,3,1,1,0,0,,0,0,1,1,1,1,1,1,1,1,0,1
+OFBIZ-750,ofbiz-framework,logger,,mutation representation network,0,0,0,rank,1,1,1,1,1,1,argument,1,1,0,0,0,0,0,0,0,0,0,0
+OFBIZ-9259,ofbiz-framework,remote,,config,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MYFACES-1770,myfaces,same_file,,boundary mutation network,0,0,0,rank,4,4,1,1,1,1,field guard value,0,0,0,0,0,0,0,0,0,0,0,0
+MYFACES-2149,myfaces,unresolved,,boundary handling config,0,0,1,hit,1,1,1,1,1,1,argument expression,0,1,1,1,1,1,1,1,1,1,0,1
+MYFACES-3526,myfaces,unmapped,,representation,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MYFACES-3847,myfaces,logger,,boundary representation network,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+MYFACES-3875,myfaces,remote,,,1,1,1,hit,1,1,1,1,1,1,argument,0,0,0,0,0,0,0,0,1,0,1,1
+MYFACES-3930,myfaces,unresolved,,,0,0,1,hit,1,1,1,1,1,1,expression,1,1,1,1,1,1,1,1,1,1,0,1
+MYFACES-3978,myfaces,unresolved,,boundary state mutation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MYFACES-4038,myfaces,unresolved,,,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MYFACES-4057,myfaces,unresolved,,boundary,0,0,0,rank,2,2,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MYFACES-4363,myfaces,unresolved,,boundary mutation representation config,0,0,0,rank,7,3,1,1,0,0,,1,1,0,1,1,0,1,0,0,0,1,1
+MYFACES-4582,myfaces,remote,,mutation,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MYFACES-4634,myfaces,remote,,boundary,0,0,1,hit,1,1,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,0,1
+MYFACES-4639,myfaces,same_file,,boundary handling,0,0,0,rank,5,5,1,1,1,1,argument catch,0,1,0,0,0,0,0,0,0,0,0,0
+MYFACES-4689,myfaces,logger,,log,0,0,0,rank,2,2,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+MYFACES-4775,myfaces,unresolved,,boundary handling state mutation representation config,0,0,0,rank,14,14,1,1,0,0,,0,0,0,1,0,0,0,0,0,0,0,0
+SLING-1217,sling-org-apache-sling-engine,unresolved,,network,0,0,1,hit,1,1,1,1,1,1,argument field,1,1,1,1,1,1,1,1,1,1,0,1
+SLING-13251,sling-org-apache-sling-engine,unresolved,,cleanup boundary handling mutation config,0,0,1,hit,6,6,1,1,1,1,expression,1,1,1,1,1,1,1,1,1,1,1,1
+SLING-1766,sling-org-apache-sling-engine,adjacent,,handling network,0,0,0,rank,1,1,1,1,1,1,argument catch expression,1,1,1,0,0,1,0,0,0,0,0,0
+SLING-2307,sling-org-apache-sling-engine,remote,,network,0,0,1,hit,2,2,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+SLING-2699,sling-org-apache-sling-engine,unresolved,,mutation representation network,0,0,1,hit,2,1,1,1,1,1,argument expression,1,1,1,1,1,1,1,1,1,1,0,1
+SLING-7492,sling-org-apache-sling-engine,logger,,boundary log network,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+SLING-868,sling-org-apache-sling-engine,unresolved,,boundary network,0,0,1,hit,3,1,1,1,1,1,argument expression guard,0,0,1,1,1,1,1,1,1,1,1,1

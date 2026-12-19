@@ -57,6 +57,10 @@ def audit(fifth=False):
                     substantive=int(a.get("substantive", r["substantive_display"])),
                 )
             )
+    summarize(title, history)
+
+
+def summarize(title, history):
     assert len(history) == len({r["issue"] for r in history})
     assert all(
         r["substantive"] <= r["hit"] <= r["retrieved"]

@@ -1,0 +1,90 @@
+issue,repo,scope,hypothesis,delta_tags,added,removed,patch_sha256,stage,call_reached,union_reached,frames,logs,logpaths,incident,complete,distant
+AXIS2-1469,axis-axis2-java-core,unresolved,,mutation representation,2,2,79f71f4dc9aed6007da3ac1f66eb1bcada96b34343e7561045c54ad1c88582fa,ranking_miss,,,0,0,0,0,0,0
+AXIS2-1530,axis-axis2-java-core,unresolved,,representation,3,3,cfbfdbdaa1eca4b2367b20fba9b55e8917776b600d45ec6914730e1e47223392,retrieval_miss,,,0,0,0,0,0,0
+AXIS2-1668,axis-axis2-java-core,unresolved,,mutation config,1,0,a92e5c581fbca5d1428aa53824da9b42d83d0572780fc9869e977ba48979797d,hit,,,1,0,0,1,1,1
+AXIS2-1929,axis-axis2-java-core,unresolved,,boundary mutation,8,2,fe3e64803e63b1c88b079f294bd670422afc3c8fd315b41e81fc6e01fdd5a85a,ranking_miss,,,0,0,0,0,0,0
+AXIS2-1990,axis-axis2-java-core,logger,,async cleanup boundary handling log mutation config,8,70,5d58fe5b463e55d4343c34921021f6a69bf54746785e5768d2855108f14716fa,hit,,,1,1,1,1,1,1
+AXIS2-2085,axis-axis2-java-core,unresolved,,boundary mutation config,9,6,313e16b2fc4e85986753f2ad284a673944089897dd4fb45356ec604e5df4c506,ranking_miss,,,0,0,0,0,0,0
+AXIS2-2303,axis-axis2-java-core,unresolved,,config,14,1,960c548723551493341ae7014809f6425dd9ccf50a87783c1e6c1ac20ac3146a,retrieval_miss,,,0,0,0,0,0,0
+AXIS2-2313,axis-axis2-java-core,unresolved,,async boundary handling log config,60,23,ed09c96f199695e79d1b16e50a3b4eb5a5b6f0d332cf4091301d011415007aa0,ranking_miss,,,0,0,0,0,0,0
+AXIS2-2330,axis-axis2-java-core,unresolved,,boundary representation,3,1,778b5a0d461a00b6dbb7fe0333548bfa9a83000a6c62b1eab78a99e33e0aa9f9,ranking_miss,,,1,0,0,0,0,0
+AXIS2-2357,axis-axis2-java-core,unresolved,,network,6,0,b30af9135ba7fe27c75518ca8536e3d64a110608c666f889343da96996a4c649,retrieval_miss,,,0,0,0,0,0,0
+AXIS2-2584,axis-axis2-java-core,logger,,representation,1,1,e605c10962317e0a100993438af72d08c576fbeacf59e82dc6872879d6227369,ranking_miss,,,0,1,1,1,1,0
+AXIS2-2977,axis-axis2-java-core,logger,,boundary log,8,2,e296584224f44049f99ea68916573c488b34c7b80ba1beeabdea6dc64204951f,ranking_miss,,,0,1,1,1,1,0
+AXIS2-3191,axis-axis2-java-core,logger,,boundary representation,3,3,4c38c5158e4744e2c0c8ddcaf74dea05d0da7f1ba09322b4ce46eefcebdff37f,hit,,,0,1,1,1,1,1
+AXIS2-3270,axis-axis2-java-core,remote,,,2,2,d7419525457630cd5b21772709e70e7eadbe041fb027291d7d58331aeccf3b1e,hit,,,1,0,0,1,1,1
+AXIS2-3377,axis-axis2-java-core,unresolved,,log,1,1,75ebe47eca4ddcaba44702147e725e1ca7e376a9d88b1e317413c1cc9e3f994f,ranking_miss,,,0,0,0,0,0,0
+AXIS2-3545,axis-axis2-java-core,unresolved,,async boundary handling log mutation,13,6,0aa222bbc3f8003a87880f9c6122fafeb8eb7f3fe659c78a12f2ba1dcd00e6d0,ranking_miss,,,0,0,0,0,0,0
+AXIS2-3820,axis-axis2-java-core,unresolved,,,2,1,351a83478782630331ce7d0d1fb949e87d791eb9325bcfc0aeef0d88c0e9b8bb,ranking_miss,,,0,0,0,0,0,0
+AXIS2-3856,axis-axis2-java-core,unresolved,,boundary handling mutation representation,48,27,51f1ce37dd0dc5b66ad862b58332abbbfe6c22f7e17a7045c75668f76cda65a6,retrieval_miss,,,0,0,0,0,0,0
+AXIS2-3922,axis-axis2-java-core,unresolved,,boundary mutation config,9,1,de08be9d46aa0e110c84bc258012236627a10d7e3a45859e2df74be21bd21857,retrieval_miss,,,0,0,0,0,0,0
+AXIS2-3994,axis-axis2-java-core,unresolved,,boundary handling mutation representation,18,0,7ac66ba95a2c2d745170183e6eaae1e0e1b500f8a55c8cc0d13aa1b6bb8c0f0c,hit,,,0,1,1,1,1,1
+AXIS2-4247,axis-axis2-java-core,unresolved,,boundary mutation,12,1,c7735a57a54664bdbde19bc13454c5561426b0f5c5bded18b66a04e798b07881,hit,,,1,1,1,1,1,1
+AXIS2-438,axis-axis2-java-core,unmapped,,handling representation,7,2,bd9267d91b451a9de534b172e18f829c848f931b9cbd873b6810072cc5edb605,unmapped,,,0,0,0,0,0,0
+AXIS2-4389,axis-axis2-java-core,unresolved,,boundary handling mutation representation config,86,112,3ede3a8ded83660ac1b8bdd01a133659912e12937ec8c13b8d17016aa71e18d4,retrieval_miss,,,0,0,0,0,0,0
+AXIS2-4681,axis-axis2-java-core,unresolved,,boundary,6,0,85fefbcd18c20cd5d2681f138d173de369d401a9ce41fe084257bbde3930f1c0,ranking_miss,,,0,0,0,0,1,0
+AXIS2-4779,axis-axis2-java-core,remote,,boundary handling mutation representation config,122,19,096c3b3db0596c19fe0aa03de46a1f6419394905aa172107a91dc8ad53ad7bba,ranking_miss,,,0,0,0,0,0,0
+AXIS2-4929,axis-axis2-java-core,logger,,mutation representation,5,1,fb9c643ca8af2dedbc1ccce89502034302140cea08a844f931c43a89d214f9c6,ranking_miss,,,1,1,1,1,1,0
+AXIS2-4931,axis-axis2-java-core,remote,,log mutation representation network,2,6,bbb1f3df837e845fdb0b8f37845f1dfa015475fc64c8c58d543d69dbd1903a67,hit,,,1,0,0,1,1,1
+AXIS2-4934,axis-axis2-java-core,remote,,boundary,1,1,41d893d0b1e837654a2dd5958f55888955b37e438b9b0dbf9cce79a2e91e9ab6,ranking_miss,,,0,0,0,0,0,0
+AXIS2-5058,axis-axis2-java-core,unresolved,,config,7,5,322768b0355db5abcc2e58de6a11bc5e1d42d148a0467cec09a2b27d0414f95b,hit,,,1,0,1,1,1,1
+AXIS2-5072,axis-axis2-java-core,unresolved,,,2,2,ddc82b165267fa7f9bfccb191ea708ab16c9faecdb173d7f4a6bec7bcc677b62,hit,,,1,0,0,1,1,1
+AXIS2-5136,axis-axis2-java-core,remote,,boundary mutation,15,3,5f417451a53faa705f410972a744df398fe79918fc0ad09cc9aee6506e744f61,ranking_miss,,,0,0,0,0,0,0
+AXIS2-5141,axis-axis2-java-core,unresolved,,boundary mutation representation config,9,3,a12eda4ba69953c9b318866ebecbed02197d4e25e91a168de119ac078f431d3a,hit,,,1,0,0,1,1,1
+AXIS2-5207,axis-axis2-java-core,unresolved,,boundary,1,1,365f96b3319c109c6fe748686bf3320494aabe0e5565f284f2ab406764f7d847,ranking_miss,,,0,0,0,0,0,0
+AXIS2-5361,axis-axis2-java-core,unresolved,,boundary,1,1,c1eec5dac85fe57927b9cf33dd7cf62f315895044d34654a477a8a2cbbf2c677,ranking_miss,,,0,0,0,0,0,0
+AXIS2-554,axis-axis2-java-core,unresolved,,boundary mutation config,10,5,bda3e251924f5018830cf169e1b3a0b8471d461347542b055c1cf2e05cb65551,hit,,,1,0,0,1,1,1
+AXIS2-564,axis-axis2-java-core,unresolved,,async boundary handling mutation representation config,42,41,ef621ec1836f2c996a545751122769e8a7568a6e3b40976cc83f457ab7223172,ranking_miss,,,0,0,0,0,0,0
+AXIS2-5716,axis-axis2-java-core,unresolved,,boundary mutation representation config,4,1,557df2130d2d7c60c370b15fff65816eca3d47cf40c63604d005487aebfbe26f,retrieval_miss,,,0,0,0,0,0,0
+AXIS2-5720,axis-axis2-java-core,unresolved,,async boundary mutation config,8,4,743b47605c1962f291622e2b51b4729f996ecbd20d7284ffe2e08f6cce2ac687,ranking_miss,,,0,0,0,0,0,0
+AXIS2-5807,axis-axis2-java-core,same_file,,async mutation,0,2,2a4603969ad5c91a7cbb7b877ef20663702cb3eea9f053ef9b5b29fd5f4ac5aa,ranking_miss,,,0,0,0,1,1,0
+AXIS2-5841,axis-axis2-java-core,unresolved,,mutation,1,1,97a87c067547d61d6d9f59c3b5b4f78670baf7ac40dd3e626e01dca02e295cc4,hit,,,1,1,1,1,1,1
+AXIS2-5935,axis-axis2-java-core,unresolved,,handling,22,1,b13698611db7c2c0651d50918b20ecb1445502ec612f053b03a8fa0ae7750386,ranking_miss,,,0,1,1,0,0,0
+AXIS2-6014,axis-axis2-java-core,remote,,mutation,2,2,c4b5f9acf96a1663f7a2f86ed809372a289e1d09a2b2fc6ccd22d73d7e731399,ranking_miss,,,0,0,0,0,0,0
+AXIS2-6095,axis-axis2-java-core,remote,,boundary handling,4,32,902907fd8549c516e918ce10239898f59990293d93af6bb8a873035f6df98c96,ranking_miss,,,0,0,0,0,0,0
+OFBIZ-10673,ofbiz-framework,remote,,boundary,0,3,de168444ab10c3f12f1483a1865584372637f9b3b24d8b5e248198c51a298b63,ranking_miss,,,0,0,0,0,0,0
+OFBIZ-1198,ofbiz-framework,remote,,boundary,9,0,8709f0a5d556691a5328205e74679d69d6e8543f77776ee5bf6517007880cea6,ranking_miss,,,0,1,1,0,0,0
+OFBIZ-1598,ofbiz-framework,unresolved,,async cleanup handling mutation representation,33,33,1803b3e34d28d8b52faa1bb835e964b2363326165acfcc9eb3390e3c282540ed,ranking_miss,,,0,1,0,0,0,0
+OFBIZ-1706,ofbiz-framework,same_file,,boundary handling,18,7,3de2a7dfc5d2409b9f14ef3f08af25ed340b8ed96e7e31de7d1ff042b6c7fa9d,ranking_miss,,,0,1,0,1,1,0
+OFBIZ-1775,ofbiz-framework,unresolved,,boundary handling mutation representation config,102,101,1c221308ad0c9a85ffbb4437c962e8b75d276612c425f6109b9ad304eb2ab1a9,hit,,,0,1,1,1,1,1
+OFBIZ-1809,ofbiz-framework,same_file,,mutation,1,0,1f9915866ac31e60899c308b8faead8c986c4ace7f91d4990d9c7c1d738f92f9,ranking_miss,,,0,0,0,0,0,0
+OFBIZ-1869,ofbiz-framework,logger,,,3,3,32f240b98a7cdb38bae615e6cf3215f2c0232e7d92b55448040e5270b389cb15,ranking_miss,,,0,1,1,1,1,0
+OFBIZ-1957,ofbiz-framework,unresolved,,,1,1,766bb62096637145631262933f553a3873e3c9fd25037b13bc217001f01ba090,retrieval_miss,,,0,0,0,0,0,0
+OFBIZ-2058,ofbiz-framework,unresolved,,boundary,6,1,45d8f9c7e81f93b965badf5a5177377aa2bd592556a4c7d470cf0d5875a4191e,hit,,,0,1,1,1,1,1
+OFBIZ-2139,ofbiz-framework,remote,,boundary handling representation,6,0,cc6836f7bf77b66861f4a2490946d261a2fc41e1442f85e8a9f64507df9224d4,retrieval_miss,,,0,0,0,0,0,0
+OFBIZ-2142,ofbiz-framework,unmapped,,,1,1,043f78b075d9a830c7900c9aa508050fae5dc0adcf8da9ec18ec3b506100249d,unmapped,,,0,0,0,0,0,0
+OFBIZ-2511,ofbiz-framework,same_file,,,1,1,b83ae156dc1653fce2343ddcc717430cfa989810726337186d2f7fc66117dca0,ranking_miss,,,0,0,0,0,0,0
+OFBIZ-2823,ofbiz-framework,remote,,boundary representation,6,0,6c23dc80c7c8165b825731e3c40a2f17736bb19ce92a6352da817107e094a35b,retrieval_miss,,,0,0,0,0,0,0
+OFBIZ-2928,ofbiz-framework,remote,,boundary mutation representation config,71,50,0082373ea95d1f1f1b7b7952f79ba1c1380af30592a4ba4b865368c69a1c8103,retrieval_miss,,,0,0,0,0,0,0
+OFBIZ-3026,ofbiz-framework,remote,,boundary handling,20,15,46be819659679087a7bf382f56795e5a69c6f95467f8a4a367bcd506bf4adfc1,ranking_miss,,,0,0,0,0,0,0
+OFBIZ-3790,ofbiz-framework,remote,,boundary mutation config network,13,19,c81727ac0757374b3e31966640c36efbec9ffeaf3e07402cbeedfdd10c17bdb5,ranking_miss,,,0,0,1,0,0,0
+OFBIZ-3886,ofbiz-framework,unmapped,,,0,0,86e63bc6dc6fdfeff3c774cd46b701cd38c90260f13ff3dfeec5f0d6df626da5,unmapped,,,0,0,0,0,0,0
+OFBIZ-4263,ofbiz-framework,remote,,handling mutation,14,0,2305da827d34fd8c884aa6a77dc820294bce433a3c4e1f30c51102bb995b25cc,ranking_miss,,,0,0,0,0,0,0
+OFBIZ-4335,ofbiz-framework,unresolved,,async config,1,17,d3f76347ff710181cd79572d190b5b0aebec195a9c62e4cf38cef49cefac5d03,ranking_miss,,,0,0,0,0,0,0
+OFBIZ-4712,ofbiz-framework,same_file,,boundary mutation,4,2,9e21ca7b5020d71200318144991088c3536256fb33e48209855a8a63d446c121,ranking_miss,,,0,0,0,0,0,0
+OFBIZ-5732,ofbiz-framework,unresolved,,mutation,1,0,3bdf06a61f0ce31efa49bf5db59024b81b420774369ee9bd101688618748f1a0,hit,,,0,0,0,1,1,1
+OFBIZ-6808,ofbiz-framework,remote,,handling state,27,0,aeb30af6ad43c47bdc923cd44c75a4254954c987dc4bed058cd68cae06c2c778,hit,,,1,0,0,1,1,1
+OFBIZ-750,ofbiz-framework,logger,,mutation representation network,1,0,b54eebdc2630dd4b63484dcf7e0e7b0571ebf07e28322e949b9da0efa61d2785,ranking_miss,,,0,1,1,1,0,0
+OFBIZ-9259,ofbiz-framework,remote,,config,2,2,0fa05944a7b744ef3ff0a15f05644d5597fdd274ad17e2adb51308a5e8ed77b5,ranking_miss,,,0,0,0,0,0,0
+MYFACES-1770,myfaces,same_file,,boundary mutation network,6,2,afced1e18430b04346c4c572c69037c4c15535ece4c283547bdadd6b6410d07a,ranking_miss,,,0,0,0,0,0,0
+MYFACES-2149,myfaces,unresolved,,boundary handling config,12,7,b1515f2ea9086845d0ac13274b19c63019a647ff14fc49b06ffae6692a2e72b1,hit,,,1,0,1,1,1,1
+MYFACES-3526,myfaces,unmapped,,representation,6,0,27a0e268ae7b318834275105d785210b64a80885c86e2cd93b62e3e62dcbd5f2,unmapped,,,0,0,0,0,0,0
+MYFACES-3847,myfaces,logger,,boundary representation network,13,1,bfc10797e96cf01feb22de8ed2dc0990e7c370f607efb35e5e4a0afb0b0bc231,ranking_miss,,,0,1,1,1,1,0
+MYFACES-3875,myfaces,remote,,,1,1,f6d2189421f7c6cf0aeb6afe58df019917bd42fd58e6822bb0442226e1f28b5d,ranking_miss,,,0,0,0,0,0,0
+MYFACES-3930,myfaces,unresolved,,,2,2,b26f76659a1e28d950459e4d40b4afaff998d712b036525f45d9b54e1964b933,hit,,,1,1,1,1,1,1
+MYFACES-3978,myfaces,unresolved,,boundary state mutation,36,2,430c6571efc57f427ef473f7844cf14cc7d2a3caa6d2123512bbde5dd7010bae,ranking_miss,,,0,0,0,0,0,0
+MYFACES-4038,myfaces,unresolved,,,1,1,2c13d9f2f44061c8d057a559e6c5468332b1dcb4aac4d17a369ebe28ac2f2153,ranking_miss,,,0,0,0,0,0,0
+MYFACES-4057,myfaces,unresolved,,boundary,7,3,8594ad9725f4f9e789c16e01a0e0e728a6d8c1a1dd2fff6084fcb288baf2c0b4,ranking_miss,,,0,0,0,0,0,0
+MYFACES-4363,myfaces,unresolved,,boundary mutation representation config,27,6,d001a334a7a7041e08ce4af93306d041ec88ab00f4ea1ab51bdb1e13558b258b,hit,,,0,1,1,1,1,1
+MYFACES-4582,myfaces,remote,,mutation,15,9,c90b13d3e52b8b2277202d0b39107442bfa377b34699a9c8ea31bebe9a8aca7b,ranking_miss,,,0,0,0,0,0,0
+MYFACES-4634,myfaces,remote,,boundary,1,1,1d4142ad9dcc89f056d1fd8521ff34e4b1115922916ef9d3aae0857d8560e8b9,hit,,,1,0,0,1,1,1
+MYFACES-4639,myfaces,same_file,,boundary handling,66,20,1a74e8bf24b5027aee4e9a56f263f6fc3608191e088b044cec899447354661ee,ranking_miss,,,0,0,1,1,1,0
+MYFACES-4689,myfaces,logger,,log,6,6,eed6a9374dee03e5a94c712fa335ff14510b50dcff221c35b621e8525f4c1634,ranking_miss,,,0,1,1,1,1,0
+MYFACES-4775,myfaces,unresolved,,boundary handling state mutation representation config,126,50,1776b7efab2e43a991446b241b8910547fcab23caac43a24095f373e67f3a76b,hit,,,0,0,0,1,0,1
+SLING-1217,sling-org-apache-sling-engine,unresolved,,network,4,4,55105bf00d77d1e694c62b35e0cbb87c9480a5225899bed0b40783dfafb47884,hit,,,1,1,1,1,1,1
+SLING-13251,sling-org-apache-sling-engine,unresolved,,cleanup boundary handling mutation config,29,32,e4c09838d75b9ca4f6db4603ca74869dde0f691e45fddb5090c16afbc5e5ee95,hit,,,1,1,1,1,1,1
+SLING-1766,sling-org-apache-sling-engine,adjacent,,handling network,1,1,2f0486cfb4a3af907d773e41a6a2a4f9f4e87574b6622e28394bea258ed0291e,ranking_miss,,,1,1,1,1,1,0
+SLING-2307,sling-org-apache-sling-engine,remote,,network,4,2,9b49520e2f26fd50a6ee62343efc79723721ad48fe0d6b327559aad583f94a72,hit,,,1,0,0,1,1,1
+SLING-2699,sling-org-apache-sling-engine,unresolved,,mutation representation network,2,2,eda686f36a4a5b80154decf1505355df3bbd1a0198e03d4d8efc6cf2cc96ae1d,hit,,,1,1,1,1,1,1
+SLING-7492,sling-org-apache-sling-engine,logger,,boundary log network,3,3,2a74db09235ff87d56b3f2fa2637b65bc5e51430ce3d476f25cdf9daabc060a6,ranking_miss,,,0,1,1,1,1,0
+SLING-868,sling-org-apache-sling-engine,unresolved,,boundary network,14,11,fb280f036a4530dd8d6ef62235ac04d170150bfedf7d99575b685ab964be74a8,hit,,,1,0,0,1,1,1

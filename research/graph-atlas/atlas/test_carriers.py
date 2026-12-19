@@ -81,3 +81,64 @@ class Carriers(unittest.TestCase):
                     self.assertLessEqual(int(r["before"]), int(r["retrieved"]))
         self.assertEqual(count, 234)
         self.assertEqual(by_key("carriers-fifth")["FELIX-6386"]["light"], "1")
+
+    def test_external(self):
+        rows = by_key("carriers-audit")
+        raw = by_key("carriers-test")
+        self.assertEqual(len(raw), 163)
+        self.assertEqual({k for k, r in raw.items() if int(r["strict6"])}, rows.keys())
+        self.assertEqual(
+            {k for k, r in rows.items() if int(r["missing"])},
+            {"JENA-1236", "OFBIZ-2139"},
+        )
+        self.assertEqual(
+            {k for k, r in rows.items() if r["light"] != r["substantive"]},
+            {"JENA-1136"},
+        )
+        for k, r in rows.items():
+            self.assertEqual(
+                sum(int(r[m]) for m in ("missing", "rank_miss", "light")), 1
+            )
+            self.assertEqual(int(r["light"]), int(0 < int(raw[k]["light"]) <= 10))
+            self.assertEqual(int(r["light"]), int(r["soft"]))
+            self.assertEqual(raw[k]["frame_gold"], "0")
+            self.assertEqual(raw[k]["clean"], "1")
+        primary = read("through-six-summary")[0]
+        self.assertEqual(
+            [
+                int(primary[m])
+                for m in ("n", "projects", "missing", "rank", "hit", "substantive")
+            ],
+            [255, 26, 43, 159, 53, 52],
+        )
+
+    def test_clock(self):
+        data = by_key("drift")
+        self.assertEqual(len(data), 526)
+        for k, r in data.items():
+            self.assertEqual(
+                int(r["targets"]),
+                sum(
+                    int(r[m])
+                    for m in ("unchanged", "shifted", "different", "absent", "unknown")
+                ),
+            )
+            self.assertGreaterEqual(int(r["fix_epoch"]), int(r["report_epoch"]))
+        self.assertEqual(data["OFBIZ-2139"]["absent"], "1")
+        self.assertEqual(data["JENA-1236"]["unchanged"], "1")
+        streams = {
+            (r["revision"], r["zone"], r["mode"]): r["observed"]
+            for r in read("timestamp")
+        }
+        self.assertEqual(len(streams), 42)
+        for zone in ("UTC", "GMT+03:00"):
+            for mode in ("utc", "offset"):
+                self.assertEqual(
+                    streams["report_ancestor", zone, mode], "ParseException"
+                )
+                self.assertEqual(streams["parent", zone, mode], "ParseException")
+                self.assertEqual(streams["fix", zone, mode], "2009-01-15T00:00:00Z")
+            for mode in ("local", "sql", "day", "blank", "bad"):
+                self.assertEqual(
+                    streams["parent", zone, mode], streams["fix", zone, mode]
+                )

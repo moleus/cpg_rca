@@ -1,0 +1,45 @@
+import java.sql.Timestamp;
+import java.text.*;
+import java.util.*;
+import java.time.Instant;
+import java.time.format.DateTimeParseException;
+
+public class TimestampProbe {
+    static class ConversionException extends Exception {
+        ConversionException(Exception cause) { super(cause); }
+    }
+    static class UtilValidate {
+@EMPTY@
+    }
+    static class UtilDateTime {
+@FORMAT@
+    }
+@CONVERT@
+
+    public static void main(String[] args) {
+        Locale.setDefault(Locale.US);
+        String[][] inputs = {
+            {"utc", "2009-01-15T00:00:00.000Z"},
+            {"offset", "2009-01-15T03:00:00.000+03:00"},
+            {"local", "2009-01-15T00:00:00.000"},
+            {"sql", "2009-01-15 00:00:00.000"},
+            {"day", "2009-01-15"},
+            {"blank", "  "},
+            {"bad", "not-a-timestamp"}
+        };
+        for (String id : new String[]{"UTC","GMT+03:00"}) {
+            TimeZone zone = TimeZone.getTimeZone(id);
+            TimeZone.setDefault(zone);
+            for (String[] row : inputs) {
+                String output;
+                try {
+                    Timestamp parsed = new TimestampProbe().convert(row[1], Locale.US, zone, null);
+                    output = parsed == null ? "null" : parsed.toInstant().toString();
+                } catch (ConversionException e) {
+                    output = e.getCause().getClass().getSimpleName();
+                }
+                System.out.println(id + "," + row[0] + "," + output);
+            }
+        }
+    }
+}
