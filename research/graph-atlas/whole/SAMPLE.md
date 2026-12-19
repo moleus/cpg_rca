@@ -11,3 +11,13 @@ export WHOLE_PLACEBO=1
 python3 -B run.py --detail --extra --scopes all --cohort past --out sample --rescue --issues TIKA-4739
 python3 -B run.py --detail --extra --scopes all --cohort past --out sample --issues $(python3 -B sample.py | tr ' ' '\n' | grep -v '^TIKA-4739$')
 ```
+
+After scoring all 313 with the matched API pins, retain the original past tables and run the secondary comparison in its own files. To replay the two audits offline, start at pack.py with RUN set to a fresh writable directory. The inventory must cover the selected cases.
+
+```sh
+python3 -B extra_score.py --sample
+python3 -B placebo.py --sample
+python3 -B pack.py --unpack "$RUN/historical-methods"
+python3 -B verify_extra.py --sample --methods "$RUN/historical-methods"
+python3 -B verify_placebo.py --sample
+```

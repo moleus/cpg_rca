@@ -44,9 +44,9 @@ def chance(before, tied, correct, k):
     return 1 - comb(tied - correct, left) / comb(tied, left)
 
 
-def evaluate(ref, prior):
+def evaluate(ref, prior, sample=False):
     key = ref["issue"]
-    path = work / "placebo" / (key + ".all")
+    path = work / ("sample" if sample else "placebo") / (key + ".all")
     meta = json.loads(Path(str(path) + ".json").read_text())
     assert (
         meta["digest"] == ref["digest"]
@@ -193,26 +193,36 @@ def summarize(samples):
     return out
 
 
-def run(root, output, subset):
+def run(root, output, subset, sample=False):
+    cohort = "past" if sample else "new"
+    label = "sample" if sample else "new"
+
+    from sample import ids
+
+    selected = set(ids()) if sample else None
     output.mkdir(exist_ok=True, parents=True)
-    by = {r["issue"]: r for r in read(root / "new-ranks.csv") if r["scope"] == "all"}
+    by = {
+        r["issue"]: r for r in read(root / f"{cohort}-ranks.csv") if r["scope"] == "all"
+    }
     cases = [
         r
-        for r in read(root / "new-build.csv")
-        if r["scope"] == "all" and (not subset or r["repo"] in subset)
+        for r in read(root / f"{cohort}-build.csv")
+        if r["scope"] == "all"
+        and (selected is None or r["issue"] in selected)
+        and (not subset or r["repo"] in subset)
     ]
     infos = []
     samples = []
     for r in cases:
-        info, rows = evaluate(r, by[r["issue"]])
+        info, rows = evaluate(r, by[r["issue"]], sample)
         infos.append(info)
         samples.append(rows)
-    with zipped(output / "new-placebo.tsv.gz") as out:
+    with zipped(output / f"{label}-placebo.tsv.gz") as out:
         out.writerow(samples[0][0].keys())
         for rows in samples:
             out.writerows(r.values() for r in rows)
-    save(output / "new-placebo.csv", infos)
-    save(output / "new-placebo-summary.csv", summarize(samples))
+    save(output / f"{label}-placebo.csv", infos)
+    save(output / f"{label}-placebo-summary.csv", summarize(samples))
 
 
 if __name__ == "__main__":
@@ -220,5 +230,6 @@ if __name__ == "__main__":
     p.add_argument("--root", type=Path, default=Path("results"))
     p.add_argument("--output", type=Path, default=Path("results"))
     p.add_argument("--projects", nargs="+")
+    p.add_argument("--sample", action="store_true")
     a = p.parse_args()
-    run(a.root, a.output, a.projects)
+    run(a.root, a.output, a.projects, a.sample)

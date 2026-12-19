@@ -239,18 +239,26 @@ def summary(rows):
     return out
 
 
-def run(root, output, subset):
+def run(root, output, subset, sample=False):
+    cohort = "past" if sample else "new"
+    label = "sample" if sample else "new"
+
     original = {
-        r["issue"]: r for r in read(root / "new-build.csv") if r["scope"] == "all"
+        r["issue"]: r for r in read(root / f"{cohort}-build.csv") if r["scope"] == "all"
     }
-    ref = {r["issue"]: r for r in read(root / "new-ranks.csv") if r["scope"] == "all"}
+    ref = {
+        r["issue"]: r for r in read(root / f"{cohort}-ranks.csv") if r["scope"] == "all"
+    }
+    from sample import ids
+
+    selected = set(ids()) if sample else None
     output.mkdir(exist_ok=True, parents=True)
     stats = []
     ranks = []
     with (
-        zipped(output / "new-extra.tsv.gz") as dist,
-        zipped(output / "new-missed.tsv.gz") as missed,
-        zipped(output / "new-balanced.tsv.gz") as paths,
+        zipped(output / f"{label}-extra.tsv.gz") as dist,
+        zipped(output / f"{label}-missed.tsv.gz") as missed,
+        zipped(output / f"{label}-balanced.tsv.gz") as paths,
     ):
         dist.writerow(["issue", "id", *EXTRA, "balanced"])
         missed.writerow(
@@ -268,14 +276,18 @@ def run(root, output, subset):
         )
         paths.writerow(["issue", "id", "method", "distance", "route"])
         for r in cases():
-            if r["cohort"] != "new" or (subset and r["repo"] not in subset):
+            if (
+                r["cohort"] != cohort
+                or (selected is not None and r["issue"] not in selected)
+                or (subset and r["repo"] not in subset)
+            ):
                 continue
             key = r["issue"]
             frozen = json.loads(
                 gzip.decompress((work / "input" / (key + ".ranking.gz")).read_bytes())
             )
             record, methods = collect(
-                work / "extended",
+                work / ("sample" if sample else "extended"),
                 key,
                 original[key],
                 set(frozen["gold"]),
@@ -290,9 +302,9 @@ def run(root, output, subset):
                     assert x["rank"] == int(ref[key][mode])
                     assert x["targets"] == int(ref[key][mode + "_targets"])
                 ranks.append(x)
-    save(output / "new-extra-build.csv", stats)
-    save(output / "new-extra-ranks.csv", ranks)
-    save(output / "new-extra-summary.csv", summary(ranks))
+    save(output / f"{label}-extra-build.csv", stats)
+    save(output / f"{label}-extra-ranks.csv", ranks)
+    save(output / f"{label}-extra-summary.csv", summary(ranks))
 
 
 if __name__ == "__main__":
@@ -300,5 +312,6 @@ if __name__ == "__main__":
     p.add_argument("--root", type=Path, default=Path("results"))
     p.add_argument("--output", type=Path, default=Path("results"))
     p.add_argument("--projects", nargs="+")
+    p.add_argument("--sample", action="store_true")
     a = p.parse_args()
-    run(a.root, a.output, a.projects)
+    run(a.root, a.output, a.projects, a.sample)

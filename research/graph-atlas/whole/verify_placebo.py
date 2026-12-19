@@ -15,16 +15,27 @@ def quantile(values, u):
     return a[j] + (i - j) * (a[j + 1] - a[j])
 
 
-def check(folder, source):
-    data = {r["issue"]: r for r in read(source / "new-placebo.csv")}
+def check(folder, source, sample=False):
+    cohort = "past" if sample else "new"
+    label = "sample" if sample else "new"
+
+    data = {r["issue"]: r for r in read(source / f"{label}-placebo.csv")}
+    if sample:
+        from sample import ids
+
+        assert set(ids()) == set(data)
     known = {
-        r["issue"]: r for r in read(folder / "new-ranks.csv") if r["scope"] == "all"
+        r["issue"]: r
+        for r in read(folder / f"{cohort}-ranks.csv")
+        if r["scope"] == "all"
     }
     graph = {
-        r["issue"]: r for r in read(folder / "new-build.csv") if r["scope"] == "all"
+        r["issue"]: r
+        for r in read(folder / f"{cohort}-build.csv")
+        if r["scope"] == "all"
     }
     records = defaultdict(dict)
-    for r in tsv(source / "new-placebo.tsv.gz"):
+    for r in tsv(source / f"{label}-placebo.tsv.gz"):
         k = r["issue"]
         mode = r["model"]
         draw = int(r["draw"])
@@ -62,7 +73,7 @@ def check(folder, source):
     assert len(records) == 399 and all(
         rows.keys() == data.keys() for rows in records.values()
     )
-    for z in read(source / "new-placebo-summary.csv"):
+    for z in read(source / f"{label}-placebo-summary.csv"):
         n = int(z["n"])
         m = z["metric"]
         assert n == len(data)
@@ -92,5 +103,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--folder", type=Path, default=Path("results"))
     p.add_argument("--source", type=Path, default=Path("results"))
+    p.add_argument("--sample", action="store_true")
     args = p.parse_args()
-    check(args.folder, args.source)
+    check(args.folder, args.source, args.sample)

@@ -9,29 +9,38 @@ from pathlib import Path
 from verify import place, read, tsv
 
 
-def verify_extra(folder, source):
-    catalog = {r["issue"]: r for r in read(folder / "new-methods/inventory.csv")}
-    builds = {r["issue"]: r for r in read(source / "new-extra-build.csv")}
+def verify_extra(folder, source, sample=False, methods=None):
+    cohort = "past" if sample else "new"
+    label = "sample" if sample else "new"
+
+    catalog = {r["issue"]: r for r in read(folder / f"{cohort}-methods/inventory.csv")}
+    builds = {r["issue"]: r for r in read(source / f"{label}-extra-build.csv")}
+    if sample:
+        from sample import ids
+
+        assert set(ids()) == set(builds)
     scores = {}
     targets = defaultdict(set)
-    for r in tsv(folder / "new-features.tsv.gz"):
+    for r in tsv(folder / f"{cohort}-features.tsv.gz"):
         if r["scope"] == "all" and r["issue"] in builds:
             scores.setdefault(r["issue"], {})[r["method"]] = float(r["initialized"])
-    for r in tsv(folder / "new-targets.tsv.gz"):
+    for r in tsv(folder / f"{cohort}-targets.tsv.gz"):
         targets[r["issue"]].add(r["method"])
     values = defaultdict(dict)
-    for r in tsv(source / "new-extra.tsv.gz"):
+    for r in tsv(source / f"{label}-extra.tsv.gz"):
         k = r.pop("issue")
         i = int(r.pop("id"))
         assert i not in values[k] and k in builds
         values[k][i] = {name: int(v) for name, v in r.items()}
-    models = {r["model"]: r for r in read(source / "new-extra-summary.csv")}
+    models = {r["model"]: r for r in read(source / f"{label}-extra-summary.csv")}
     assert len(models) == 16
-    ranks = {(r["issue"], r["model"]): r for r in read(source / "new-extra-ranks.csv")}
+    ranks = {
+        (r["issue"], r["model"]): r for r in read(source / f"{label}-extra-ranks.csv")
+    }
     assert len(ranks) == len(builds) * len(models)
-    missing = Counter(r["issue"] for r in tsv(source / "new-missed.tsv.gz"))
+    missing = Counter(r["issue"] for r in tsv(source / f"{label}-missed.tsv.gz"))
     proofs = {}
-    for r in tsv(source / "new-balanced.tsv.gz"):
+    for r in tsv(source / f"{label}-balanced.tsv.gz"):
         k = r["issue"]
         i = int(r["id"])
         route = r["route"].split(",")
@@ -49,8 +58,13 @@ def verify_extra(folder, source):
         assert (k, i) not in proofs
         proofs[k, i] = r["method"]
     for k, b in builds.items():
-        path = folder / "new-methods" / (k + ".all.tsv.gz")
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == catalog[k]["sha256"]
+        path = (methods if sample else folder / "new-methods") / (k + ".all.tsv.gz")
+        assert (
+            hashlib.sha256(
+                gzip.decompress(path.read_bytes()) if sample else path.read_bytes()
+            ).hexdigest()
+            == catalog[k]["sha256"]
+        )
         assert b["digest"] == catalog[k]["graph"]
         assert int(b["astNodes"]) == int(b["astEdges"]) + int(b["astRoots"])
         assert missing[k] == sum(
@@ -133,5 +147,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--folder", type=Path, default=Path("results"))
     p.add_argument("--source", type=Path, default=Path("results"))
+    p.add_argument("--sample", action="store_true")
+    p.add_argument("--methods", type=Path)
     args = p.parse_args()
-    verify_extra(args.folder, args.source)
+    verify_extra(args.folder, args.source, args.sample, args.methods)
