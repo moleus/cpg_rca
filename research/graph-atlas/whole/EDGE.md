@@ -7,3 +7,17 @@ Hold local expression links fixed. Toggle all 16 subsets of four families. Bit 1
 Run two additional diagnostic controls per report, 99 draws per control with a deterministic seed independent of the labels. Keep all nodes, roots, scores and method sets. Shuffle producer ends of argument, return, load and store links separately. Keep the producer and consumer operation kinds and degrees per relation. In the first control also preserve the producer and consumer file pair, in the second preserve only their production flags. Leave all other edges untouched. Count edge slots with changed producer IDs. A repeated producer may remain in place. The permutations may generate parallel edges, impossible paths or loops. These are artificial controls measuring sensitivity to correspondence, not samples of possible programs or tests of statistical significance.
 
 For a fixed review budget, also compare the graph alone. Review only reached methods. Order by distance. Report both the pessimistic tie rank and exact expected successes for a uniform permutation within the first tie containing a target. Compare with ten uniform choices from the full union without replacement. Keep the observed prior and a distance bonus evaluation separate. Do not equate any of these results to live log availability or to the chance of identifying one service in a small set. Retain all reports, missing roots, ties and methods that have no initial score. No changed line, target ID or outcome is passed to the JVM.
+
+## Replay
+
+Compile the isolated observer into a fresh directory, e.g. set FACTOR to a new absolute scratch path. Use the same W and RUN as the ninth graph run. Neither the baseline source nor its JVM classes are modified. A separate compilation inserts one observer after the original searches and before writing final counters. Run the tests and the replay from graph-atlas. Case IDs are optional priority requests. The runner always processes every intake case.
+
+```sh
+RUN="$FACTOR" sh whole/factor-build.sh
+(cd whole && WHOLE_CLASSES="$FACTOR/classes" python3 -Bm unittest test_factor)
+WHOLE_CLASSES="$FACTOR/classes" PYTHONPATH="$PWD:$PYTHONPATH" python3 -B whole/factor_graph.py "$W"
+cd whole
+python3 -B factor.py --work "$W"
+```
+
+For offline verification use factor.py without --work. NumPy is required. Each K record identifies the next case, I gives the column, changed producer count, visited nodes and reached declarations. J gives the first permutation column, eligible edge slots, potentially movable slots, root count and seed. Each U row has a one-based declaration ID and 214 unsigned bytes as hex. The first 16 are masks 0 through 15, followed by 99 file-pair shuffles and 99 project shuffles. Zero means no positive distance through 24 hops. Omitted declarations have only zeros. D is the original graph digest. The raw_sha256 value in the build index covers all bytes between K records excluding the K header. Shuffles cannot affect compiler attribution or the preceding primary analysis.
