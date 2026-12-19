@@ -1,0 +1,17 @@
+model,n,reachable,pool,reached,eligible,compared_to,added,removed,farthest,first,top10,gain,loss,mrr30
+values,28,12072,3129,8,8,receiver,0,1,24,4,8,0,0,0.1790533
+receiver,28,20502,4965,9,9,receiver,0,0,24,4,8,0,0,0.177466
+bothcall,28,296019,47345,26,24,receiver,17,0,24,4,8,0,0,0.1844529
+log,28,8513,1714,6,6,receiver,0,3,24,4,8,0,0,0.1741327
+exact,28,13699,2595,8,8,receiver,0,1,24,4,8,0,0,0.1727891
+deep_values,28,21748,4845,8,8,values,0,0,159,4,8,0,0,0.1790533
+deep_receiver,28,72969,11892,14,13,receiver,5,0,214,4,8,0,0,0.177466
+deep_bothcall,28,296019,47345,26,24,bothcall,0,0,24,4,8,0,0,0.1844529
+stack_only,28,13606,3805,6,6,receiver,0,3,24,4,8,0,0,0.1790533
+first_frame,28,3088,1054,5,5,receiver,0,4,24,4,8,0,0,0.1864938
+first_log,28,6411,1049,3,3,receiver,0,6,24,4,8,0,0,0.1742569
+first_both,28,9285,2023,8,8,receiver,0,1,24,4,8,0,0,0.1849065
+raw_exact,28,13698,2595,8,8,receiver,0,1,24,4,8,0,0,0.1727891
+raw_methods,28,19960,4511,9,9,receiver,0,0,24,4,8,0,0,0.177466
+prod_walk,28,14972,4888,9,9,receiver,0,0,24,4,8,0,0,0.177466
+balanced,28,12470,3328,8,8,receiver,0,1,24,4,8,0,0,0.177466
