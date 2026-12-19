@@ -124,3 +124,24 @@ All 32 report graphs reproduced, with 15,964 eligible test method occurrences an
 All 41 graph digests and 451 ranks reproduced. There are 73,292 eligible test method occurrences and 327,143 test-to-production pairs summed across the revisions. All reports have some transferable evidence. The rule selects 86 proposals across 35 reports and misses every edited method. Rotated evidence selects 91 across 38 reports, also with no edited method. Test and rotated bonuses preserve the initial 12/41, and adding distance gives 11 for both, matching distance alone. Giving test selections priority loses two hits. Lexical retrieval selects an edit in five reports and its bonus gains one hit and loses one. The test bonus preserves 12/40 without repeats and 11/37 outside broader frames.
 
 Across these two historical controls the fixed selection returned 149 proposals but zero edits. Increasing the bonus cannot promote any edited method if no edit is selected. This conclusion concerns these particular log terms, test recognition rules, resolved direct calls and selection cutoff. It does not measure the potential of executing a reproducer.
+
+### Eleventh primary result
+
+[Reports](results/eleventh/witness.csv) · [Selected links](results/eleventh/witness-links.csv) · [Paired comparisons](results/eleventh/witness-summary.csv)
+
+**Adding the test-call bonus leaves 11 hits out of 45. There are zero gains and zero losses.** The 45 rebuilt graphs reproduced the previous digests and baseline rankings. Across them the observer recognized 88,132 test method occurrences and 207,165 distinct test-to-production pairs summed over revisions. Some evidence reaches production in every report. None of the 95 selected methods across 40 reports is an edited declaration. With no selected edit, the union of initialized hits and selected edits is still 11/45. This upper bound for these promotions falls short of 36.
+
+| Group | Reports | With evidence | With selection | Proposals | With selected edit | Initialized hits | With bonus |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Primary | 45 | 45 | 40 | 95 | 0 | 11 | 11 |
+| Without Qpid | 22 | 22 | 18 | 37 | 0 | 3 | 3 |
+| Qpid | 23 | 23 | 22 | 58 | 0 | 8 | 8 |
+| No repeats | 43 | 43 | 38 | 91 | 0 | 10 | 10 |
+| Outside broader frames | 37 | 37 | 34 | 84 | 0 | 8 | 8 |
+
+* Rotating affinities selects 101 proposals across 41 reports and zero edited methods. Direct lexical retrieval selects 128 across all 45 reports. Its only report with a selected edit is QPID-5372, where it selects two edited methods and improves the best rank from third to second. The report was already a hit.
+* The test, rotated and lexical variants all produce 11 hits, also with their selections forced first. Distance gives 10 with or without each bonus. A project interval of zero width from no observed changes does not guarantee a zero effect in the population.
+* Across the three waves, 118 distinct reports in 23 projects account for 177,388 test method occurrences and 590,121 resolved test-to-production pairs. Evidence transfers in 116 reports. There are 244 selections across 101 reports and zero edited selections. Rotated evidence selects zero edits among 255 proposals. Direct lexical retrieval selects 10 edited methods among 339 proposals, in nine reports. These are repeated selections across related revisions. Treating them as independent trials would give misleading precision.
+* In that retrospective aggregate, initialized and the test bonus both give 34/118, forcing test selections first gives 31 and distance with or without the bonus gives 33. The public replay checked 1,298 ranks over the three waves. See the [independent stage audit](../project-stages.md) for what call connectivity alone can establish.
+
+The failure is at or before selection. These tables do not tell us how often the edited method was in the unfiltered set of related test callees. They cannot distinguish missing test coverage from a bad lexical match, unresolved calls or an overly selective cutoff. None of these diagnostics proves that real application logs would have supplied the missing signal.
