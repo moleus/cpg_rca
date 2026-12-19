@@ -1,0 +1,8 @@
+repo,n,outside_pool,no_mapping,no_route,reachable,baseline_hit,hit,hard_hit,selected_reached,production_reached,all_reached,any_call,gain,loss
+airavata,5,0,0,3,2,1,1,1,0,2,2,5,0,0
+calcite,1,0,0,1,0,1,1,0,0,0,0,1,0,0
+cayenne,2,0,0,1,1,1,1,0,0,1,1,2,0,0
+mahout,2,0,0,2,0,0,0,0,0,0,0,1,0,0
+sqoop,15,2,0,8,5,4,4,3,1,5,5,14,0,0
+tapestry-5,2,0,0,2,0,1,1,0,0,0,0,2,0,0
+tomee,1,0,0,0,1,0,0,0,0,1,1,1,0,0
