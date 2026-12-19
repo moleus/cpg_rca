@@ -79,10 +79,11 @@ def raw(key):
     return json.loads((TMP / "routes" / (key + ".json")).read_bytes())
 
 
-def run(split):
+def run(split, lexical=None):
     known = {r["issue"]: r for r in read(BASE / "cases.csv")}
     changed = json.loads((TMP / "changed.json").read_bytes())
-    lexical = lexical_parent()
+    if lexical is None:
+        lexical = lexical_parent()
     methods = []
     files = []
     solo = []
@@ -120,7 +121,8 @@ def run(split):
                 **{t: first(combine(base, f[t]), gold) for t in TAGS},
             }
         )
-        assert files[-1]["bm25"] == int(known[key]["bm25"])
+        if "bm25" in known[key]:
+            assert files[-1]["bm25"] == int(known[key]["bm25"])
         for b in (1, 2, 3, 5, 10):
             budgets.append(
                 dict(
