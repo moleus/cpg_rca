@@ -13,17 +13,24 @@ def main():
     from atlas.ninth_graph import Worker, by_key, dest, observations, prod, sources
 
     base = dest / "graphs-prior"
-    out = dest / "graphs-factor"
+    root_test = os.getenv("WHOLE_PLACEBO") == "1"
+    out = dest / ("graphs-random" if root_test else "graphs-factor")
     out.mkdir(exist_ok=True)
     records = by_key("ninth-census")
     classes = Path(os.environ["WHOLE_CLASSES"])
     fingerprint = hashlib.sha256()
     for c in sorted(classes.glob("*.class")):
         fingerprint.update(hashlib.sha256(c.read_bytes()).digest())
-    assert (classes / "Factor.class").exists()
+    assert (classes / "Factor.class").exists() != root_test
+    keep = (b"Q\t", b"Y\t", b"D\t") if root_test else (b"U\t", b"I\t", b"J\t", b"D\t")
     worker = Worker(heap=3072, cpus=1)
     failures = []
     keys = list(dict.fromkeys(sys.argv[2:] + list(records)))
+    if root_test:
+        start = int(os.getenv("ROOT_PART", "0"))
+        step = int(os.getenv("ROOT_PARTS", "1"))
+        assert 0 <= start < step
+        keys = keys[start::step]
     try:
         for i, k in enumerate(keys, 1):
             t = time.monotonic()
@@ -58,7 +65,7 @@ def main():
                 with gzip.open(tmp, "wb", compresslevel=3) as f:
 
                     def emit(line):
-                        if line.startswith((b"U\t", b"I\t", b"J\t", b"D\t")):
+                        if line.startswith(keep):
                             f.write(line)
 
                     stats = worker.run(files, seeds, prod, emit)
@@ -79,6 +86,9 @@ def main():
                     "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
                     "methods": stats["methods"],
                 }
+                if root_test:
+                    for col in ("forcedGlobal", "forcedLocal", "placeboSeed"):
+                        data[col] = stats[col]
                 stage = info.with_suffix(".writing")
                 stage.write_text(json.dumps(data, sort_keys=True))
                 stage.replace(info)
@@ -103,6 +113,6 @@ def main():
 
 
 if __name__ == "__main__":
-    if not __debug__ or os.getenv("WHOLE_PLACEBO") == "1":
+    if not __debug__:
         raise RuntimeError
     main()
