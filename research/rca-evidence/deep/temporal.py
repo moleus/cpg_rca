@@ -7,10 +7,8 @@ import json
 import subprocess
 import sys
 
-from trees import read_tree
-from trees import tree as cache_tree
 
-from inputs import TMP, cases, read, root, tree, write
+from inputs import cache_tree,read_tree,TMP, cases, read, root, tree, write
 
 
 def generate():

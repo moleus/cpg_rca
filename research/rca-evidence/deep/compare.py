@@ -5,9 +5,8 @@ import json
 import math
 import sys
 
-from trees import read_tree
 
-from inputs import BASE, TMP, cases, read, root, tree, write
+from inputs import read_tree,BASE, TMP, cases, read, root, tree, write
 
 
 def lexical(files):

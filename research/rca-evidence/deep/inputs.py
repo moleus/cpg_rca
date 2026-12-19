@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 BASE = HERE.parent / "apache"
 sys.path.insert(0, str(BASE))
 import build
+from trees import read_tree,tree as cache_tree # noqa: F401
 
 TMP = Path(os.environ.get("RCA_DEEP", "/tmp/deep"))
 TMP.mkdir(exist_ok=True, parents=True)
