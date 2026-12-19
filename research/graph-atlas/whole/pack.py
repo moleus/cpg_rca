@@ -7,6 +7,7 @@ import hashlib
 import json
 import lzma
 import re
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -89,36 +90,39 @@ def create(folder, repo, rows):
     from source import work
 
     path = folder / safe_name(repo)
-    stage = path.with_suffix(".xz.writing")
     infos = []
     if not path.exists():
-        options = [{"id": lzma.FILTER_LZMA2, "preset": 3, "dict_size": 32 << 20}]
-        with lzma.open(stage, "wb", filters=options) as out:
-            for r in rows:
-                key = r["issue"]
-                raw = work / ("repaired" if key in PINS else "main")
-                info = json.loads((raw / (key + ".all.json")).read_text())
-                assert info["parent"] == r["parent"] and info["scope"] == "all"
-                out.write(f"K\t{key}\t{repo}\t{r['parent']}\n".encode())
-                sha = hashlib.sha256()
-                with gzip.open(raw / (key + ".all.tsv.gz"), "rb") as f:
-                    for l in f:
-                        if l.startswith((b"P\t0\t", b"R\t", b"S\tmethods\t", b"D\t")):
-                            out.write(l)
-                            sha.update(l)
-                infos.append(
-                    {
-                        "issue": key,
-                        "repo": repo,
-                        "parent": r["parent"],
-                        "methods": str(info["methods"]),
-                        "values": str(info["visited_values"]),
-                        "graph": info["digest"],
-                        "sha256": sha.hexdigest(),
-                    }
-                )
-        assert unpack(stage) == infos
-        stage.replace(path)
+        with tempfile.TemporaryDirectory(dir=folder) as unique:
+            stage = Path(unique) / path.name
+            options = [{"id": lzma.FILTER_LZMA2, "preset": 3, "dict_size": 32 << 20}]
+            with lzma.open(stage, "wb", filters=options) as out:
+                for r in rows:
+                    key = r["issue"]
+                    raw = work / ("repaired" if key in PINS else "main")
+                    info = json.loads((raw / (key + ".all.json")).read_text())
+                    assert info["parent"] == r["parent"] and info["scope"] == "all"
+                    out.write(f"K\t{key}\t{repo}\t{r['parent']}\n".encode())
+                    sha = hashlib.sha256()
+                    with gzip.open(raw / (key + ".all.tsv.gz"), "rb") as f:
+                        for l in f:
+                            if l.startswith(
+                                (b"P\t0\t", b"R\t", b"S\tmethods\t", b"D\t")
+                            ):
+                                out.write(l)
+                                sha.update(l)
+                    infos.append(
+                        {
+                            "issue": key,
+                            "repo": repo,
+                            "parent": r["parent"],
+                            "methods": str(info["methods"]),
+                            "values": str(info["visited_values"]),
+                            "graph": info["digest"],
+                            "sha256": sha.hexdigest(),
+                        }
+                    )
+            assert unpack(stage) == infos
+            stage.replace(path)
     else:
         infos = unpack(path)
     assert [r["issue"] for r in rows] == [x["issue"] for x in infos]
@@ -147,10 +151,40 @@ def build(folder, partial):
             continue
         index.extend(create(folder, repo, rows))
     assert partial or len(index) == 313
-    with (folder / "inventory.csv").open("w", newline="") as stream:
+    with tempfile.NamedTemporaryFile(
+        mode="w", dir=folder, delete=False, newline=""
+    ) as stream:
         writer = csv.DictWriter(stream, fieldnames=index[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(index)
+    Path(stream.name).replace(folder / "inventory.csv")
+
+
+def compare(folder, builds):
+    from source import work
+
+    expected = {r["issue"]: r for r in read(builds) if r["scope"] == "all"}
+    records = read(folder / "inventory.csv")
+    assert len(records) == len(expected) == len({r["issue"] for r in records}) == 313
+    for r in records:
+        k = r["issue"]
+        ref = expected[k]
+        for a, b in (
+            ("parent", "parent"),
+            ("repo", "repo"),
+            ("graph", "digest"),
+            ("values", "visited_values"),
+            ("methods", "methods"),
+        ):
+            assert r[a] == ref[b], (k, a, r[a], ref[b])
+        sha = hashlib.sha256()
+        root = work / ("repaired" if k in PINS else "main")
+        with gzip.open(root / (k + ".all.tsv.gz"), "rb") as f:
+            for row in f:
+                if row.startswith((b"P\t0\t", b"R\t", b"S\tmethods\t", b"D\t")):
+                    sha.update(row)
+        assert sha.hexdigest() == r["sha256"], k
+    print("verified directly against", len(records), "compiler streams")
 
 
 def verify(folder, dest, projects):
@@ -180,8 +214,12 @@ if __name__ == "__main__":
     p.add_argument("--projects", nargs="+")
     p.add_argument("--build", action="store_true")
     p.add_argument("--partial", action="store_true")
+    p.add_argument("--compare", type=Path)
     a = p.parse_args()
     if a.build:
         build(a.folder, a.partial)
     else:
         verify(a.folder, a.unpack, a.projects)
+        if a.compare:
+            assert not a.projects
+            compare(a.folder, a.compare)

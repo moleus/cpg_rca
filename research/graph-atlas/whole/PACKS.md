@@ -10,3 +10,9 @@ python3 -B pack.py --unpack "$RUN/historical-methods" --projects tika
 ```
 
 Omit --projects to unpack everything in the inventory. To build from compiler output, use --build with a fresh --folder and the same RUN as run.py. Repeated runs reuse finished bundles. --partial includes only repositories with every case completed and can be used to stage work while other builds are running. The first release holds 183 cases with 1,930,632 declared methods.
+
+The final inventory covers all 313 reports, 34 repositories and 6,223,720 methods. Two writers once collided on a temporary James archive during a retry. The failing temporary stream was rejected. All final XZ archives were read back, unpacked and rechecked against the original compiler projections, including James. Builds now isolate each temporary directory and atomically replace the inventory. To recheck the complete inventory directly with the original RUN, execute the command below. It recomputes all 313 projections from the original full streams and compares the build table and the hashes of the uncompressed records.
+
+```sh
+python3 -B pack.py --compare results/past-build.csv
+```
