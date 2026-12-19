@@ -1,0 +1,17 @@
+reference,experiment,metric,rank_better,rank_worse,total_reached_before,total_reached_after,n,projects,before,after,gain,loss,delta,macro,plus_projects,minus_projects,lower,upper,omit_min,omit_max,p_pair,p_project
+original_base,original_dispatch,reach,8,8,37155,64585,32,6,18,25,7,0,0.21875,0.23737373737373738,4,0,0.06521739130434782,0.45,0.125,0.2857142857142857,0.015625,0.125
+original_base,original_dispatch,top10,8,8,37155,64585,32,6,12,12,0,0,0.0,0.0,0,0,0.0,0.0,0.0,0.0,1.0,1.0
+original_dispatch,original_elements,reach,0,8,64585,65331,32,6,25,25,0,0,0.0,0.0,0,0,0.0,0.0,0.0,0.0,1.0,1.0
+original_dispatch,original_elements,top10,0,8,64585,65331,32,6,12,12,0,0,0.0,0.0,0,0,0.0,0.0,0.0,0.0,1.0,1.0
+original_dispatch,original_capture,reach,0,0,64585,64585,32,6,25,25,0,0,0.0,0.0,0,0,0.0,0.0,0.0,0.0,1.0,1.0
+original_dispatch,original_capture,top10,0,0,64585,64585,32,6,12,12,0,0,0.0,0.0,0,0,0.0,0.0,0.0,0.0,1.0,1.0
+original_base,original_both,reach,8,9,37155,65331,32,6,18,25,7,0,0.21875,0.23737373737373738,4,0,0.06521739130434782,0.45,0.125,0.2857142857142857,0.015625,0.125
+original_base,original_both,top10,8,9,37155,65331,32,6,12,12,0,0,0.0,0.0,0,0,0.0,0.0,0.0,0.0,1.0,1.0
+original_dispatch,chains_dispatch,reach,0,0,64585,64585,32,6,25,25,0,0,0.0,0.0,0,0,0.0,0.0,0.0,0.0,1.0,1.0
+original_dispatch,chains_dispatch,top10,0,0,64585,64585,32,6,12,12,0,0,0.0,0.0,0,0,0.0,0.0,0.0,0.0,1.0,1.0
+original_both,chains_both,reach,0,0,65331,65331,32,6,25,25,0,0,0.0,0.0,0,0,0.0,0.0,0.0,0.0,1.0,1.0
+original_both,chains_both,top10,0,0,65331,65331,32,6,12,12,0,0,0.0,0.0,0,0,0.0,0.0,0.0,0.0,1.0,1.0
+chains_dispatch,chains_elements,reach,0,8,64585,65331,32,6,25,25,0,0,0.0,0.0,0,0,0.0,0.0,0.0,0.0,1.0,1.0
+chains_dispatch,chains_elements,top10,0,8,64585,65331,32,6,12,12,0,0,0.0,0.0,0,0,0.0,0.0,0.0,0.0,1.0,1.0
+original_base,chains_both,reach,8,9,37155,65331,32,6,18,25,7,0,0.21875,0.23737373737373738,4,0,0.06521739130434782,0.45,0.125,0.2857142857142857,0.015625,0.125
+original_base,chains_both,top10,8,9,37155,65331,32,6,12,12,0,0,0.0,0.0,0,0,0.0,0.0,0.0,0.0,1.0,1.0

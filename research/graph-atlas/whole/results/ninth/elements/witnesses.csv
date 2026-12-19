@@ -1,0 +1,3 @@
+issue,kind,multiplicity,added,source,source_id,source_node,source_line,source_target,sink,sink_id,sink_node,sink_line,sink_target
+NUTCH-2386,factory,1,1,src/plugin/subcollection/src/java/org/apache/nutch/collection/CollectionManager.java:177-192 getSubCollections,3045,95171,177,0,src/plugin/subcollection/src/java/org/apache/nutch/indexer/subcollection/SubcollectionIndexingFilter.java:91-100 addSubCollectionField,3067,95513,92,0
+NUTCH-3174,factory,1,1,src/plugin/subcollection/src/java/org/apache/nutch/collection/CollectionManager.java:173-188 getSubCollections,2986,107890,173,0,src/plugin/subcollection/src/java/org/apache/nutch/indexer/subcollection/SubcollectionIndexingFilter.java:85-94 addSubCollectionField,3008,108257,86,0
