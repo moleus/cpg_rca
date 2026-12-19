@@ -1,0 +1,150 @@
+issue,repo,scope,hypothesis,delta_tags,strict,outside,substantive_display,stage,gold,changed,prior,retrieved,complete_pool,sliced,via,logs,logpaths,frames,distant,decoded,priority,history,routes,producers,paired,hidden,split
+WW-1486,struts,remote,,handling,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WW-1507,struts,remote,,boundary log mutation config,1,1,1,hit,3,3,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+WW-1777,struts,unresolved,,representation config,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+WW-2862,struts,remote,,boundary handling mutation config network,1,1,1,hit,3,3,1,1,0,1,argument,0,0,0,1,1,0,1,1,1,1,1,1
+WW-3237,struts,unresolved,,boundary handling log mutation config network,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+WW-3363,struts,unresolved,,boundary network,0,0,1,hit,2,2,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+WW-3507,struts,unresolved,,,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WW-3558,struts,remote,,,1,1,0,rank,1,1,1,1,1,1,guard,0,0,0,0,0,0,0,0,0,0,0,0
+WW-3910,struts,unresolved,,representation config,0,0,1,hit,3,3,1,1,1,0,,0,0,0,1,1,0,1,1,1,1,1,1
+WW-3950,struts,remote,,handling mutation,1,0,0,rank,2,2,1,1,1,1,expression,0,0,0,0,0,0,0,0,0,0,0,0
+WW-3991,struts,adjacent,,,0,0,0,rank,1,1,1,1,1,1,argument,0,0,0,0,0,0,0,0,0,0,0,0
+WW-4019,struts,unresolved,,boundary representation config,0,0,1,hit,1,1,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,1,1,0,0
+WW-4255,struts,remote,,boundary mutation config network,1,1,0,rank,4,4,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WW-4263,struts,unresolved,,boundary handling log representation config network,0,0,1,hit,2,2,1,1,1,1,argument expression,1,1,1,1,1,1,1,1,1,1,0,1
+WW-4318,struts,logger,,handling config,0,0,0,rank,1,1,1,1,1,0,,0,1,0,0,0,0,0,0,0,0,0,0
+WW-4424,struts,logger,,handling log,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+WW-4456,struts,unresolved,,boundary handling,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,0
+WW-4733,struts,logger,,log config,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+WW-4758,struts,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-1232,maven,unresolved,,boundary config,0,0,1,hit,1,1,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,1,1,0,1
+MNG-1245,maven,remote,,mutation,1,1,0,rank,5,5,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-1320,maven,remote,,boundary handling,1,1,0,rank,4,4,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-1394,maven,remote,,boundary handling,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,1,1,0,1,1,0
+MNG-1415,maven,remote,,boundary mutation representation config,1,0,0,rank,1,1,1,1,1,1,argument expression guard,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-1697,maven,remote,,boundary mutation,0,0,1,hit,2,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+MNG-1900,maven,same_file,,config,0,0,0,rank,1,1,1,1,1,1,catch expression,0,0,1,0,0,1,0,0,0,0,0,0
+MNG-2037,maven,remote,,boundary,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+MNG-2282,maven,logger,,handling,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,1,0,0,0,0,0,0
+MNG-2408,maven,remote,,cleanup boundary,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-2746,maven,unresolved,,boundary handling,0,0,1,hit,1,1,1,1,1,1,argument,0,1,1,1,1,1,1,1,1,1,0,1
+MNG-2793,maven,unmapped,,boundary handling state mutation representation,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-2860,maven,same_file,,boundary,0,0,0,rank,1,1,1,1,1,0,,0,0,1,0,0,1,0,0,0,0,0,0
+MNG-2877,maven,remote,,async boundary handling mutation representation config,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-2880,maven,unresolved,,boundary handling mutation,0,0,0,rank,13,13,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-2934,maven,remote,,,1,1,0,rank,3,3,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-2935,maven,remote,,boundary handling representation config,1,1,0,rank,6,6,1,1,0,0,,1,1,0,1,1,0,0,0,0,0,0,0
+MNG-3194,maven,unresolved,,boundary handling mutation representation network,0,0,1,hit,4,4,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+MNG-3391,maven,remote,,,0,0,0,no_token_change,1,0,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+MNG-3616,maven,unresolved,,boundary handling mutation config,0,0,0,retrieval,3,3,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-3637,maven,logger,,boundary network,0,0,0,rank,3,1,1,1,1,1,argument,1,1,0,0,0,0,0,0,0,0,1,1
+MNG-4035,maven,unresolved,,boundary handling mutation representation config,0,0,1,hit,4,3,1,1,1,1,argument expression,0,0,0,1,1,1,1,1,1,1,0,0
+MNG-4426,maven,same_file,,boundary handling log,0,0,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-4427,maven,remote,,boundary mutation representation network,1,1,1,hit,2,2,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+MNG-4472,maven,remote,,,1,1,1,hit,1,1,1,1,1,0,,1,1,0,0,1,0,1,0,1,1,0,0
+MNG-4475,maven,remote,,boundary,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,1,0,0,0,0,0,0,0
+MNG-4511,maven,unmapped,,boundary handling mutation config,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-4518,maven,remote,,cleanup boundary mutation,1,1,0,retrieval,2,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-4571,maven,remote,,boundary config network,1,1,0,rank,5,5,1,1,0,0,,0,0,0,1,1,0,0,0,0,0,1,1
+MNG-4574,maven,unresolved,,boundary,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-4717,maven,remote,,boundary handling mutation representation config network,1,1,0,rank,7,7,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-4837,maven,unresolved,,boundary,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-4858,maven,unresolved,,boundary mutation,0,0,1,hit,2,2,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,1,1,0,0
+MNG-4864,maven,unresolved,,boundary mutation,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,0
+MNG-4933,maven,remote,,boundary mutation,0,0,0,rank,4,4,1,1,0,1,argument expression,0,0,0,0,1,1,1,0,0,0,0,0
+MNG-4996,maven,unmapped,,async,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-5023,maven,unresolved,,boundary mutation representation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,1,0,0,0,0,0
+MNG-5233,maven,unmapped,,handling,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-5349,maven,remote,,boundary mutation,1,1,0,rank,2,2,1,1,0,1,expression,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-5613,maven,unresolved,,mutation,0,0,1,hit,1,1,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,1,1,0,0
+MNG-5620,maven,unresolved,,mutation,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+MNG-5623,maven,unresolved,,boundary mutation,0,0,1,hit,1,1,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,1,1,0,1
+MNG-5629,maven,logger,,async cleanup boundary handling mutation network,0,0,0,rank,2,2,1,1,1,1,expression guard,1,1,1,0,0,1,0,0,0,0,0,0
+MNG-5816,maven,unresolved,,boundary mutation,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+MNG-592,maven,remote,,boundary,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-6105,maven,remote,,async boundary mutation config,0,0,1,hit,7,7,1,1,0,1,argument expression,0,0,1,1,1,1,1,1,1,1,0,0
+MNG-6117,maven,adjacent,,async mutation network,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-6171,maven,logger,,boundary,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+MNG-6261,maven,unresolved,,boundary,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-6636,maven,remote,,boundary mutation representation,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-6716,maven,unresolved,,boundary,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-6765,maven,unmapped,,config,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-6944,maven,unresolved,,boundary,0,0,0,rank,1,1,1,1,1,0,,0,0,0,1,0,0,0,0,0,0,1,1
+MNG-6946,maven,unresolved,,async boundary handling mutation representation config,0,0,0,retrieval,10,10,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-695,maven,unresolved,,boundary handling network,0,0,1,hit,5,5,1,1,1,1,argument expression field,0,0,1,0,1,1,1,1,1,1,0,0
+MNG-7055,maven,remote,,,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-7253,maven,logger,,boundary log mutation config,0,0,0,rank,2,2,1,1,0,0,,1,1,0,0,0,0,0,0,0,0,0,0
+MNG-7340,maven,remote,,mutation config,1,1,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+MNG-7511,maven,unresolved,,async boundary handling mutation representation config network,0,0,0,retrieval,5,5,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-754,maven,unresolved,,handling,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,0
+MNG-7544,maven,unresolved,,boundary handling mutation,0,0,1,hit,5,5,1,1,0,0,,0,0,0,0,1,0,0,0,1,1,0,0
+MNG-7642,maven,unmapped,,representation config,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-7920,maven,unresolved,,boundary handling log mutation config network,0,0,1,hit,5,5,1,1,0,0,,0,0,0,1,0,0,0,1,1,0,1,1
+MNG-8025,maven,unmapped,,mutation,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-8132,maven,remote,,,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-8182,maven,remote,,handling,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-8229,maven,remote,,async boundary handling mutation config network,1,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-8244,maven,remote,,boundary handling mutation representation config,1,1,1,hit,13,13,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+MNG-8293,maven,remote,,boundary,1,0,0,rank,1,1,0,1,1,1,expression guard,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-8296,maven,remote,,,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,0
+MNG-8306,maven,unresolved,,,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-8311,maven,remote,,boundary,1,1,1,hit,1,1,1,1,1,0,,0,0,0,1,1,0,1,1,1,1,1,1
+MNG-8336,maven,unresolved,,boundary network,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-8339,maven,unresolved,,,0,0,1,hit,1,1,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,0,1
+MNG-8340,maven,unresolved,,boundary handling mutation representation config network,0,0,1,hit,35,35,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+MNG-8349,maven,remote,,handling representation,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,0
+MNG-8372,maven,remote,,config,1,1,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+MNG-8389,maven,unresolved,,handling mutation config network,0,0,0,rank,4,3,1,1,0,0,,1,1,0,0,0,0,0,0,0,0,0,0
+MNG-8400,maven,unresolved,,boundary mutation representation config network,0,0,1,hit,4,4,1,1,0,0,,0,1,0,1,1,0,1,1,1,1,1,1
+MNG-8469,maven,remote,,boundary config network,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-8487,maven,unresolved,,async boundary handling config network,0,0,0,rank,5,5,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-8517,maven,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-8567,maven,logger,,boundary handling log mutation config network,0,0,0,rank,28,28,1,1,0,0,,1,1,0,0,0,0,0,0,0,0,0,0
+MNG-8629,maven,unresolved,,boundary network,0,0,0,rank,3,3,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-8645,maven,unresolved,,representation config,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-869,maven,unresolved,,,0,0,0,no_token_change,1,0,1,1,1,0,,1,1,0,1,0,0,0,0,0,0,0,0
+MNG-874,maven,logger,,cleanup boundary state mutation,0,0,0,rank,2,2,1,1,1,1,argument,0,0,0,0,0,0,0,0,0,0,0,0
+MNG-913,maven,logger,,boundary state,0,0,0,rank,2,2,1,1,1,1,argument,1,1,0,0,0,0,0,0,0,0,0,0
+MNG-929,maven,logger,,cleanup boundary mutation,0,0,0,rank,1,1,1,1,1,0,,1,0,0,0,0,0,0,0,0,0,0,0
+ARIES-1023,aries,remote,,boundary,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+ARIES-1040,aries,unresolved,,cleanup boundary state,0,0,1,hit,1,1,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,0,1
+ARIES-1060,aries,unresolved,,,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+ARIES-1253,aries,unresolved,,boundary handling,0,0,0,rank,2,1,1,1,1,0,,0,0,0,1,1,0,1,0,0,0,0,0
+ARIES-1412,aries,unresolved,,handling,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+ARIES-1498,aries,unresolved,,async boundary,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+ARIES-1567,aries,remote,,,1,0,1,hit,1,1,1,1,1,1,field,0,0,0,1,0,0,0,1,1,1,1,1
+ARIES-1720,aries,same_file,,boundary,0,0,0,rank,1,1,1,1,1,1,argument expression field,0,0,1,0,0,1,0,0,0,0,0,0
+ARIES-1860,aries,unresolved,,,0,0,0,rank,2,2,1,1,1,1,expression,0,0,0,0,0,0,0,0,0,0,0,0
+ARIES-204,aries,unresolved,,,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+ARIES-2250,aries,unresolved,,boundary handling mutation representation config,0,0,1,hit,1,1,1,1,1,1,expression field,0,0,1,1,1,1,1,1,1,1,0,1
+ARIES-484,aries,unresolved,,async boundary,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+ARIES-613,aries,unresolved,,cleanup handling log,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+ARIES-663,aries,logger,,async cleanup boundary handling mutation config,0,0,0,rank,9,9,1,1,1,1,argument expression field,1,1,1,0,0,1,0,0,0,0,0,0
+ARIES-802,aries,unresolved,,mutation,0,0,1,hit,1,1,1,1,1,1,argument,1,1,1,1,1,1,1,1,1,1,0,1
+ARIES-884,aries,unresolved,,boundary mutation representation,0,0,1,hit,2,2,1,1,1,1,field,0,0,1,1,1,1,1,1,1,1,1,1
+VFS-95,commons-vfs,unresolved,,async boundary handling mutation config,0,0,1,hit,3,3,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+MRM-1095,archiva,remote,,boundary log config,1,1,1,hit,1,1,1,1,1,0,,1,0,0,1,1,0,1,1,1,1,1,1
+MRM-1101,archiva,unresolved,,boundary mutation network,0,0,0,rank,16,16,1,1,0,0,,1,0,0,0,0,0,0,0,0,0,0,0
+MRM-1151,archiva,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MRM-1302,archiva,unresolved,,async cleanup boundary handling log mutation config network,0,0,1,hit,8,2,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,1,1,1,1
+MRM-1303,archiva,unresolved,,cleanup boundary config,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+MRM-1324,archiva,unresolved,,boundary handling log mutation representation config,0,0,0,rank,6,5,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MRM-1396,archiva,remote,,handling log,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,0
+MRM-1488,archiva,unmapped,,boundary mutation,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MRM-1625,archiva,unresolved,,,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MRM-1632,archiva,unresolved,,handling log network,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+MRM-1928,archiva,remote,,boundary handling config,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MRM-299,archiva,logger,,,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+MRM-370,archiva,unresolved,,boundary mutation,0,0,1,hit,1,1,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,0,0
+MRM-461,archiva,unresolved,,,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+MRM-510,archiva,unresolved,,async boundary state mutation,0,0,1,hit,7,7,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+MRM-790,archiva,unresolved,,boundary,0,0,0,rank,1,1,1,1,1,1,expression,0,0,0,0,0,0,0,0,0,0,1,0
+MRM-853,archiva,unresolved,,,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+MRM-884,archiva,logger,,,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+DIRMINA-1199,mina,logger,,async,0,0,0,rank,3,3,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+DIRMINA-275,mina,unresolved,,cleanup,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+DIRMINA-833,mina,unresolved,,network,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+DIRMINA-842,mina,unresolved,,cleanup boundary,0,0,1,hit,4,1,1,1,1,1,argument expression field,1,1,1,1,1,1,1,1,1,1,1,1
+DIRMINA-846,mina,unresolved,,mutation,0,0,1,hit,1,1,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,0,1
+DIRMINA-968,mina,logger,,async cleanup boundary handling log mutation config network,0,0,0,rank,24,18,1,1,1,1,argument expression field guard value,1,1,1,0,0,1,0,0,0,0,0,0

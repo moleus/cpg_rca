@@ -1,0 +1,98 @@
+issue,repo,scope,hypothesis,delta_tags,added,removed,patch_sha256,stage,call_reached,union_reached,frames,logs,logpaths,incident,complete,distant
+HUDI-1151,hudi,logger,,boundary,1,1,64a7450570ceb576abc5e5faf22705edf76196b40cea2148c14ee56db5806201,ranking_miss,,,0,0,0,0,0,0
+HUDI-1200,hudi,remote,,config,1,1,964f4985cbad580fe586fc2f2727b090c232ee69bbb685ae57f2df559fa29cf8,ranking_miss,,,0,0,0,0,0,0
+HUDI-1507,hudi,remote,,handling state mutation,11,0,e4857b9cd55dd8b58a3d106bc11cd23e56b5cfe7966a7c2d4749c1848b4b4ed5,hit,,,1,0,0,1,1,1
+HUDI-1690,hudi,unresolved,,async representation,12,3,3dbe60961a79dea6f1158f1deb4325e8a144102916ce51e6ab0bc1f0a869717e,retrieval_miss,,,0,0,0,0,0,0
+HUDI-2286,hudi,unresolved,,state,2,1,bda5129538d7122740f978be5d70562b6be46017dc7ae94bb4414683d6b1aa33,ranking_miss,,,0,0,0,0,0,0
+HUDI-2374,hudi,unresolved,,mutation representation config,1,0,5c7585f929bba10861d4f66dcfe7d181d82114a7800d5144935aab9536d35f1e,retrieval_miss,,,0,0,0,0,0,0
+HUDI-2515,hudi,remote,,cleanup handling,8,5,bf5249d9f4f35b3930aba710394dfd84de2c6d6f63f19674b04268bcba7d2599,hit,,,1,0,0,1,1,1
+HUDI-2674,hudi,logger,,log representation,0,2,8417fb8fdd9717a8081518d85bcb649c705797a9e9d41c0cd2fe6d9bc57b1c3f,ranking_miss,,,0,1,1,1,1,0
+HUDI-2800,hudi,remote,,boundary,0,1,62ca96e6772a43f965102d28bc977d17324c88d17ed4a02f9357537b52b3b151,ranking_miss,,,0,0,0,0,0,0
+HUDI-2880,hudi,logger,,boundary handling log mutation config,11,9,310951c39bec9f6c5767a99d09ddef544e329123a23e8348fba7493b22ecb5bb,ranking_miss,,,0,1,1,1,1,0
+HUDI-3486,hudi,remote,,mutation,10,10,17ab05275a88004629692dcee2fa207791b979776880279bee8480cd3b1d7cca,hit,,,0,1,0,1,1,1
+HUDI-3521,hudi,remote,,mutation representation config,6,6,e7e3fc8274a272eafb1b5a957d207f3871fe509777cd88977de41ea6308608fb,ranking_miss,,,0,1,1,0,0,0
+HUDI-3544,hudi,remote,,boundary handling log mutation representation config,18,11,20149131f19eaceedad68a9d2c7fb8f9425db1a15dd0e08d4f431748d3fdf053,ranking_miss,,,0,0,0,0,0,0
+HUDI-3549,hudi,remote,,boundary handling log state mutation representation config,0,59,39205193bd91f009bc3186112379b3808ac1dbb6e8c10847784b3f0b33bf169a,ranking_miss,,,0,0,0,0,0,0
+HUDI-3595,hudi,unresolved,,state mutation representation,3,1,d62bec4361dd1b5522407b546578cc37fa41044e158d429fe03eb42e7797ffee,retrieval_miss,,,0,0,0,0,0,0
+HUDI-3640,hudi,remote,,boundary config,7,2,d88cf5208e481cc7198327027c8b0e23595c31eb2237d7870b6f1859a9d72a04,hit,,,1,0,0,1,1,1
+HUDI-3643,hudi,unresolved,,boundary handling representation config,13,4,3177e025de55ae6be34827e89fe5efc3a91a143909588686c4edc057db1f4a4a,hit,,,1,0,0,1,1,1
+HUDI-3713,hudi,remote,,async boundary handling state config,35,16,3c73a8fe1d579df11c679148d6e929ccdef8e9a14cc60fb829f52593683db439,hit,,,1,0,0,1,1,1
+HUDI-3748,hudi,same_file,,boundary handling state mutation representation config,82,15,fba1c35d8b59b636e255e6a4817b9c0811af4886a98953342eacd5743d17e284,ranking_miss,,,0,0,0,0,0,0
+HUDI-3763,hudi,unresolved,,async mutation,1,0,caca21fa6accd123ff00935e6a563fd1b86992e3d9e269dc1e3f71833bee07cc,hit,,,1,0,0,1,1,1
+HUDI-4197,hudi,same_file,,boundary handling log mutation representation config network,47,22,3327f4776bfdfd73532a2488e034a32070c6ace5e6a0570ae442398df37712ea,hit,,,1,0,0,1,1,1
+HUDI-453,hudi,logger,,boundary state,4,0,6db890f5ef963815abd556932b93a1ae1cc27f1e5e19cdb455ca120218b7f78a,ranking_miss,,,1,0,1,1,1,0
+HUDI-4637,hudi,remote,,cleanup handling,8,2,03f641ee584417a97fad0f8bc12e8c874441989ddd4ef96fa8d01910e93ef0ea,hit,,,0,1,1,1,1,1
+HUDI-4952,hudi,unresolved,,boundary,6,2,b0ad791194d4e78490e39bc1e7c5d2bbca56e763c9624116954717bbeba2d751,ranking_miss,,,0,0,0,0,0,0
+HUDI-4991,hudi,unresolved,,boundary handling state mutation representation config network,42,5,64b7510eb7657b52456265cfc1f91dc99090d1f458c1e96ac92139f2da1c2fa8,ranking_miss,,,0,0,0,0,1,0
+HUDI-5025,hudi,remote,,async boundary mutation,5,2,8f22b296a4c830e383b6cf37de6537863f54ab89eec643e03dd2afd42c905cfa,hit,,,0,1,1,1,1,1
+HUDI-5034,hudi,unresolved,,boundary representation config,0,12,ed611b2237b808b5655ff6ccad2a428b803107ccf06c239383a9507e195df6b0,hit,,,0,1,1,1,0,1
+HUDI-5088,hudi,remote,,representation config,7,3,0af6ceaa96e82172ec5fcc3dbd1ff30081aef34c0f53926dbda4920d2bf4bea1,ranking_miss,,,0,0,0,0,0,0
+HUDI-5189,hudi,unresolved,,async boundary handling representation config,86,21,c66233bdc44d69216c9d7d9f31bd4d81710930c0ae5f2ba716f0fd581470a46f,hit,,,0,1,1,1,1,1
+HUDI-526,hudi,remote,,config,3,0,3bc6fad4b398bc689b848b8e21a0b961e6a5eceb6c3fe6f5f49dfe042992715c,ranking_miss,,,0,0,0,0,0,0
+HUDI-5276,hudi,unresolved,,handling mutation,14,11,2ebf1182b26c75a22ee762f345c48b55d028fdab3a5afb14d696b91d26e2491d,retrieval_miss,,,0,0,0,0,0,0
+HUDI-5381,hudi,unresolved,,,3,3,9fc96f280573b37a9ce1a57f023e649c6bff3367a50af7696446310aede9cc2c,ranking_miss,,,0,0,0,0,0,0
+HUDI-5632,hudi,unresolved,,boundary mutation,6,1,0b855e1d7d62f38482cc8d6b3a5b4d443c7554a3d1b6137582dce9799b31b1e2,ranking_miss,,,0,0,0,0,0,0
+HUDI-5689,hudi,unresolved,,mutation config,4,0,532eeec851a3ba22229389fc4ae2b73c6be4256e3354e4312c6883a11433db9a,hit,,,0,0,0,0,1,1
+HUDI-5758,hudi,remote,,mutation representation,1,11,5efc52539767ecc3c2f49d9ec9f64c24beee27431f62f48c226472c43cc1c16c,ranking_miss,,,0,0,0,0,0,0
+HUDI-5822,hudi,logger,,handling log mutation representation,8,8,8e31839eacd1d7db3eb1fe81e7a9670f6b199a3a81ab853a7682e76f206a741d,ranking_miss,,,0,0,0,0,0,0
+HUDI-5928,hudi,remote,,cleanup boundary log,5,2,6ae4d6761aa376540a823b8e57a3c751cf28b9d6bfd5f1397ad191c1984ecc63,hit,,,0,1,0,1,1,1
+HUDI-607,hudi,remote,,boundary representation,17,1,3ddbfcbfe1d733c7b3f152bd30a118ec2db368b428933c3e4ba465818a80844a,retrieval_miss,,,0,0,0,0,0,0
+HUDI-663,hudi,unresolved,,boundary state,1,1,d962a52d3d3b13307f3a97fe189f49d13e986a126e5f8b159bca454721ee2ee5,hit,,,0,1,1,1,1,1
+HUDI-6670,hudi,logger,,boundary log state,3,3,725a5e17bf9f0d152ee3daed9efc8c95738bb3ae32655be0347db68a828f9ab2,ranking_miss,,,1,0,1,1,1,0
+HUDI-6846,hudi,unresolved,,boundary,13,2,028a8afdb00d23b18d784232f3935aebf51f0d1cb15c3ea2e9db46f6d352fbbf,ranking_miss,,,0,0,0,0,1,0
+HUDI-7005,hudi,remote,,config,5,1,f7d26e51fe35611290e3e30e2679c4a7a09ce4ccbdc0d86f04a84866b584a36a,ranking_miss,,,0,0,0,0,0,0
+HUDI-7107,hudi,remote,,mutation,1,0,794a2a0b2aec26682971c68655cd6168a97ebd4f4f092f82b37760b148785966,hit,,,1,0,0,1,0,1
+HUDI-7390,hudi,unresolved,,config,1,1,e59ff7c3e83dff9cca449ec40431cc6c5295229d7803dd4ab4c413b3a49debc0,hit,,,1,0,0,1,0,1
+HUDI-7609,hudi,unresolved,,,1,1,db3396f9a5f27b2d0d4ecec80388ed5b6d2e82e04a632103e4ac810f32fca7e7,retrieval_miss,,,0,0,0,0,0,0
+HUDI-7711,hudi,same_file,,mutation config,2,0,0365d3561eeba64df04c294732b262222d09fd8bef558be89dbaf2bad0dd3b7d,ranking_miss,,,0,1,1,0,0,0
+HUDI-7763,hudi,remote,,boundary handling log config,23,9,3a81bc212e7b40e6dbd653efec603e60f0dbd404156e7f7e0bec3efa7c6b0444,hit,,,1,0,0,1,1,1
+HUDI-7807,hudi,unresolved,,boundary mutation config,5,1,5d4e57e77ee06ce4617f50137b7cf52cdc78717d942b145f1437226546c3cfe8,hit,,,1,0,0,1,1,1
+HUDI-8954,hudi,remote,,config,5,5,28cb6b5070a92c7d6788b7c6ee30c22f4e178985128983b7508b7a53e262b845,retrieval_miss,,,0,0,0,0,0,0
+HUDI-9016,hudi,unmapped,,config,1,1,514abb34bd22739ccfb59ed5ac8e1171c9ca0ac23cf1cf00f024da3bd17dfbf6,unmapped,,,0,0,0,0,0,0
+HUDI-9093,hudi,unmapped,,config,1,1,973e174d63fe6dd307484bf15afa7c1f4c524cc1012b195f3410cd3b591ef421,unmapped,,,0,0,0,0,0,0
+HUDI-9220,hudi,remote,,,3,1,d54412911dcbbb8b3934a53fb5165f26329492f20e330e67a13cf82e2ab74e5f,hit,,,1,0,0,1,1,1
+HUDI-9331,hudi,remote,,boundary,2,0,5fab9ecced8a1084e09d4123f300d5548550a4fd4a42b34f171b65775f5f3996,ranking_miss,,,0,0,0,0,0,0
+ASTERIXDB-1072,asterixdb,unresolved,,boundary,6,0,fa766ad852390d57d1ece877fe435c4ff0abf90b33c71d92f67b368fece2b5f6,hit,,,1,0,0,1,1,1
+ASTERIXDB-1089,asterixdb,same_file,,boundary handling config,10,1,d131e16bd3e647e0d68d254b4e6630aeee759f991d6e7db785bf927dad8bb0de,ranking_miss,,,1,1,1,1,1,0
+ASTERIXDB-1114,asterixdb,unresolved,,boundary mutation,18,13,9ef7d42dc7e45f9130d31dda604087d273032daee1cce0c798f5772e015179b2,hit,,,1,0,0,1,1,1
+ASTERIXDB-1118,asterixdb,unresolved,,async cleanup boundary handling mutation representation config network,104,197,1c88f64e9179aa6223f173b1b086795b50b6522a2bc89ae95922237bc47e8873,hit,,,1,0,0,1,1,1
+ASTERIXDB-1474,asterixdb,remote,,async cleanup boundary handling mutation representation config network,366,312,b41f9a0be4dc51df855fd9fbdc8a89069f98104c322effa9319eb05b66ef286e,hit,,,1,0,0,1,1,1
+ASTERIXDB-1481,asterixdb,remote,,,1,1,6fb15698c72208346c49855c05a3a1a1a1a097c7fb5a2d45fc8b0bd1eafbb194,ranking_miss,,,0,0,0,0,0,0
+ASTERIXDB-1494,asterixdb,unresolved,,boundary handling state mutation representation config network,169,133,b69e17a60415545bdd5c2b35c244271147ee4e94e3add27e0d25669851b58cc1,hit,,,1,1,1,1,1,1
+ASTERIXDB-1534,asterixdb,unresolved,,boundary handling mutation,36,29,22eca67d41901e19bcb13fbcee436cf88bcc0d0be14c2cef764680f4dd21e8b6,retrieval_miss,,,0,0,0,0,0,0
+ASTERIXDB-1954,asterixdb,remote,,async cleanup boundary handling mutation representation config network,78,30,3def90ad648a26f6a9c8ff7ffcd97fc3f567c7b4c27ac5ee6ba05ff122fd79f7,ranking_miss,,,0,0,0,0,0,0
+ASTERIXDB-1969,asterixdb,logger,,boundary handling state mutation representation,28,28,614c0a793cb7106f7373c4189720418d9ac246be58430398d12b7a383564589e,ranking_miss,,,1,0,0,1,1,0
+ASTERIXDB-2081,asterixdb,remote,,async cleanup boundary handling log mutation representation config,68,61,571ec72ab9ea2f4e2eceb723bee8d050e4924059b7cb14ae6dbc5205306823ed,hit,,,0,0,0,1,1,1
+ASTERIXDB-2083,asterixdb,remote,,async cleanup boundary handling mutation representation config,1161,616,2614884f390d857f59412b3950a39dbc710ebb662894eaed7eff9755062d0bde,hit,,,1,0,0,1,1,1
+ASTERIXDB-2129,asterixdb,remote,,boundary,3,2,58d0afda2c268458b516b3e16294ed5ea5fa620738b6e3c90b0989c093bd1b0a,hit,,,0,0,0,1,0,1
+ASTERIXDB-2230,asterixdb,logger,,async cleanup boundary handling log mutation network,51,40,819464d0224848b9a0394fcd867f12e4ccbe63057a8b000077f1472aac1e2731,hit,,,1,1,1,1,1,1
+ASTERIXDB-2296,asterixdb,unresolved,,boundary handling representation,8,3,41438a2e178b597ce7f3b47388f59cbdbf62b5a8f11dfbd6fd64a63a030856f5,hit,,,1,0,0,1,1,1
+ASTERIXDB-2525,asterixdb,unresolved,,cleanup mutation config,11,10,e3299e5ab09113c938b108e75da963befe9cf12716d60d5850715c37c149a27d,retrieval_miss,,,0,0,0,0,0,0
+ASTERIXDB-3406,asterixdb,same_file,,async handling,3,3,580d6f75206e7c2207fe6e29eb8710e817f5418f26767937450ca838446c2d74,ranking_miss,,,0,0,0,0,0,0
+ASTERIXDB-3419,asterixdb,unresolved,,boundary handling mutation config,31,8,9614f51fe2422d004e863926262ee807bd5c1bd2d04e66bf34d4c65f5a8605f9,retrieval_miss,,,0,0,0,0,0,0
+ASTERIXDB-3426,asterixdb,remote,,boundary log state mutation,6,6,9effd799fd77ae088f25f1d5f007453fa24de81acf07d7597d394f5e609163a4,ranking_miss,,,0,0,0,0,0,0
+ASTERIXDB-3443,asterixdb,remote,,,1,2,b5a63df016c7529c5fbd91fcb1cb7320e4cb44f5bedd2c2d169fdfd3f87c5999,retrieval_miss,,,0,0,0,0,0,0
+KUDU-1471,kudu,unresolved,,mutation,1,1,ad7689f5aa48def7fc0b0c523b80526a54b0f795af2543cee3e02287d0dc4852,ranking_miss,,,0,0,0,0,0,0
+KUDU-1962,kudu,unresolved,,async config network,9,6,b84773002773f5f86c58a0130483ae619bec6f43c2b816dda24617b2676b1bec,ranking_miss,,,0,0,0,0,0,0
+KUDU-2259,kudu,unresolved,,async boundary mutation,23,13,7cc4c0edfe070fcae31262a5f54f3622b5de38c8d2645983fc938026b7c79434,hit,,,1,1,1,1,1,1
+KUDU-2525,kudu,unresolved,,,3,1,7a0228f84a182b52d28b1cd8c7e5c6b9f562607fd3fbc133c1d1d7d238b06255,ranking_miss,,,0,0,0,0,0,0
+KUDU-302,kudu,same_file,,async boundary handling mutation config network,33,14,cdecc1adef79b1635baec2e35fbbfa8d4fb5b957e5cb8336c28c3c0cbcf77a15,hit,,,1,0,0,1,1,1
+KUDU-315,kudu,unresolved,,async boundary handling mutation representation network,38,96,3b48b9441147cf8f4bd081271f511930e32b4ddf5b146a6f839981176f098c9d,hit,,,1,1,1,1,1,1
+KUDU-3349,kudu,remote,,mutation representation network,30,22,6efa8e7c3e48cd7f0806510aa8de1bd86767f4dfc3f20408f2c5ffe88c9c1930,hit,,,0,1,1,1,1,1
+KUDU-3567,kudu,unresolved,,async mutation network,3,6,dabc13d4a348488b4f5ec2726c25aba417172ed0c95481be4a9ce58755d4b483,ranking_miss,,,0,0,0,0,0,0
+KUDU-748,kudu,logger,,log,1,1,a27c5a2f9f95f958900b65fbb74b141fe300fc4778bc2d6df7ea6dc5570961df,ranking_miss,,,0,1,1,1,1,0
+KUDU-822,kudu,unresolved,,async boundary handling log state network,9,5,743ef06d5d085bf925f292a95ff775a1267bcd3904433365ec34c851494962f4,hit,,,1,0,0,1,1,1
+OPENMEETINGS-1333,openmeetings,logger,,boundary handling log mutation representation config network,22,25,15968309b17ee7360ca8af02b753d75a36dcb1f799e3fe1fad1d59860a97c832,hit,,,1,1,1,1,1,1
+OPENMEETINGS-1346,openmeetings,unmapped,,,1,1,68af5fc171090e0a8d189f6402f1777fd270c69138c0c35acf359e35007ebfb6,unmapped,,,0,0,0,0,0,0
+OPENMEETINGS-1410,openmeetings,unresolved,,,4,4,98cefea48add39b76d6046b2e37713aba65b1a815fe62f0d3c9bb02ee65d6427,retrieval_miss,,,0,0,0,0,0,0
+OPENMEETINGS-1448,openmeetings,unresolved,,representation,1,0,5c5ec973a540dc2c128b29e2c9606e585cd86bb64942db4589b19853e4ff0b6e,hit,,,1,0,0,1,1,1
+OPENMEETINGS-1535,openmeetings,unresolved,,boundary handling mutation representation,9,47,e151373992f7c81d42b1cf824de14dc11faf3e099bed698c2ae36a9e2be0919f,retrieval_miss,,,0,0,0,0,0,0
+OPENMEETINGS-1603,openmeetings,unresolved,,boundary log,6,3,804fc1ed8c20462b9f7a752c62c0357468ac31b83ebaaf8d561a858ddbd26069,hit,,,1,0,0,1,1,1
+OPENMEETINGS-1853,openmeetings,remote,,,1,1,fb0610979ed2870bcafee5e0b8647ca7d914d17601032eba85893ce85acd98bd,retrieval_miss,,,0,0,0,0,0,0
+OPENMEETINGS-2110,openmeetings,logger,,boundary,5,1,a3296f5f84c576ebbcb0176522a64dd7203bf4eeea0927a0236294ee6fccc7bf,ranking_miss,,,1,1,1,1,1,0
+OPENMEETINGS-2127,openmeetings,unresolved,,boundary mutation representation,9,3,24b67bab7403b2c106d6a8df18176090fd98f432be3fd1814ae29cb3f5d696f3,hit,,,1,0,0,1,1,1
+OPENMEETINGS-2202,openmeetings,remote,,boundary,10,7,139281663e7e97b121d1e00ab1a912b93275a76bff9301fd1d2a64603e25061f,hit,,,1,0,0,1,1,1
+OPENMEETINGS-2411,openmeetings,unresolved,,boundary config,4,2,19d2fed5545fa20bc8a8ef31f0128149a3341c13cf217d2aa91fdd2cb0d48787,hit,,,1,1,1,1,1,1
+OPENMEETINGS-2525,openmeetings,unresolved,,boundary mutation representation config,10,14,c194201cfed201b4e2516ec76fa31152fd5b2731a5e874bbc5f15bc9fe36f08c,retrieval_miss,,,0,0,0,0,0,0
+OPENMEETINGS-2543,openmeetings,unresolved,,mutation,3,0,f9655941dc86d9b22a6cf7b6b9c53df017807129d1620244adb542cdc728ed25,ranking_miss,,,0,0,0,0,0,0
+OPENMEETINGS-2714,openmeetings,remote,,boundary mutation,6,0,efa7c0e0d30d64e43ec2ba23e1856b9e77f948b979e0c4a80ec20237444e60b4,ranking_miss,,,0,0,0,0,0,0

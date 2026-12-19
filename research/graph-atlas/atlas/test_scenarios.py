@@ -98,3 +98,45 @@ class Scenarios(unittest.TestCase):
             ],
             [66, 67, 69, 65, 65],
         )
+
+    def test_external(self):
+        ledger = by_key("through-seven")
+        self.assertEqual(len(ledger), 313)
+        self.assertEqual(sum(int(r["hit"]) for r in ledger.values()), 73)
+        data = [r for r in read("scenarios-audit") if int(r["clean"])]
+        self.assertEqual(len(data), 58)
+        self.assertEqual(
+            [
+                sum(int(r[m]) for r in data)
+                for m in "retrieved complete missing rank_miss upstream flow_path_gold flow_writer_gold".split()
+            ],
+            [55, 45, 3, 35, 20, 4, 2],
+        )
+        self.assertTrue(all(r["light"] == r["upstream"] for r in data))
+        self.assertEqual(
+            [r["issue"] for r in data if int(r["no_change"])], ["HUDI-1200"]
+        )
+        self.assertTrue(all(int(r["flow_consistent_gold"]) == 0 for r in data))
+        self.assertEqual(len(by_key("seventh-pairs")), len(by_key("scenarios-test")))
+
+    def test_serialized_inherited_field(self):
+        r = {(x["revision"], x["mode"]): x for x in read("transient")}
+        self.assertEqual(len(r), 12)
+        for rev in ("parent", "fix"):
+            for mode in ("original", "restore", "direct"):
+                self.assertEqual(r[rev, mode]["status"], "ok")
+            self.assertEqual(r[rev, "erase"]["status"], "NPE")
+            for mode in ("roundtrip", "twice"):
+                row = r[rev, mode]
+                self.assertIn(
+                    "KeyGenerator.java@44.3/instance/config", row["static_path"]
+                )
+                self.assertIn(
+                    "SimpleKeyGenerator.java@35.17/read/props", row["static_path"]
+                )
+                self.assertEqual(row["shared"], "false")
+                self.assertEqual(row["status"], "NPE" if rev == "parent" else "ok")
+                self.assertEqual(row["missing"], "true" if rev == "parent" else "false")
+                self.assertEqual(
+                    row["in_stream"], "false" if rev == "parent" else "true"
+                )

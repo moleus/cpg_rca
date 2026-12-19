@@ -1,0 +1,60 @@
+issue,hypothesis,patch_observation
+HUDI-1200,checkpoint_state,The only functional edit removes transient from KeyGenerator.config. A blank line in CustomKeyGenerator.getPartitionPath creates a spurious method label
+HUDI-2800,coordination,A result validation action could trigger clustering writes a second time
+HUDI-3486,conversion_schema,The column statistics constructor consumes counts in the wrong order. The builder names each value
+HUDI-3521,conversion_schema,Kafka deserializer property values change from class objects to their class names
+HUDI-3544,checkpoint_state,The metadata table bootstrap updates the populate-meta-fields setting
+HUDI-3549,build_dependency,Removal of the Spark Avro dependency changes several index update methods. The link to the reported read problem is uncertain
+HUDI-4637,lifecycle,The HBase index must stop its limiter thread even on failed work
+HUDI-5025,checkpoint_state,The rollback records the actual appended log file path after rollover
+HUDI-5088,conversion_schema,Hive field export now accounts for the operation column option
+HUDI-526,checkpoint_state,Append handle initialization creates partition metadata for later compaction
+HUDI-5758,conversion_schema,The deleted-key block format must remain readable across releases
+HUDI-5928,lifecycle,The termination branch must notify completion and shut down the ingestion service
+HUDI-607,conversion_schema,The nested field lookup uses its schema to convert the logical date value before sync
+HUDI-7005,build_dependency,The sync tool is selected by class name to decouple loading from the optional Glue bundle
+HUDI-8954,conversion_schema,The writer reconstructs its schema with the clustering operation type
+HUDI-9331,checkpoint_state,The running estimate of CDC record size needs updating as the in-memory set grows
+ASTERIXDB-1481,checkpoint_state,The large-page flag must be set on positive capacity growth as well as on an early return
+ASTERIXDB-1954,lifecycle,Index cleanup during canceled rebalance must tolerate an absent index
+ASTERIXDB-3426,checkpoint_state,Atomic rollback changes the selection of the checkpoint to discard by its saved identifier
+ASTERIXDB-3443,conversion_schema,The range pinning loop indexes the actual endpoint list in steps of two
+KUDU-3349,coordination,The client must recover the replica UUID from bytes to identify the leader to demote
+OPENMEETINGS-1853,lifecycle,Base dialog initialization must precede automatic opening on redirect
+OPENMEETINGS-2714,lifecycle,Invitation updates replace detached references with entities managed by the current persistence context
+WW-1486,validation_config,The showcase moves browsing out of the action method subject to validation without an input result
+WW-1507,lifecycle,The filter dispatch changes avoid repeating bean selection during initialization
+WW-2862,conversion_schema,Form rendering delegates URL generation to the servlet renderer to preserve the action suffix
+WW-3558,build_dependency,The JBoss VFS URL classifier accepts the additional vfs protocol
+WW-3950,build_dependency,The scanner expands physical resource URLs into a separate list when applications share a container
+WW-4255,build_dependency,Tag library implementations and their consumers restore the missing interface
+MNG-1245,build_dependency,The project reference lookup includes the requested version when selecting a reactor project
+MNG-1320,failure_handling,Metadata resolution changes how an empty repository response is handled
+MNG-1394,validation_config,Parent descriptor resolution treats a directory as a path requiring a file name
+MNG-1415,conversion_schema,The CLI cleans quoted input before handing arguments to the parser
+MNG-2408,checkpoint_state,The metadata writer skips unresolved meta-versions after a resolution error
+MNG-2877,build_dependency,Reactor resolution checks attached artifacts on the referenced project
+MNG-2934,build_dependency,Extension loading stops applying the consuming project's dependency management
+MNG-2935,validation_config,The CLI checks global and user settings validation before continuing
+MNG-4427,validation_config,Model normalization and validation change the handling of duplicate dependencies without a version
+MNG-4472,validation_config,The model validator makes a self-parent reference fatal before further resolution
+MNG-4518,conversion_schema,JDK profile comparisons pad and limit version components so a build suffix cannot change range membership
+MNG-4571,validation_config,The deployer injects repository session data for the alternative deployment target
+MNG-4717,validation_config,Repository identifiers must exclude characters illegal in local path names
+MNG-5349,validation_config,Lifecycle collection validates required identifiers before use
+MNG-592,checkpoint_state,Deployment publishes plugin mapping metadata even when the local update reports no change
+MNG-6636,conversion_schema,The report set merger handles absent source location information when merging reports
+MNG-7055,build_dependency,The default plugin lifecycle mapping changes to allow group metadata to reach the resolver
+MNG-7340,validation_config,The severity option consumes one argument to leave later CLI arguments intact
+MNG-8132,conversion_schema,Imported dependency exclusions are combined with client exclusions during model building
+MNG-8182,observability,The resolver propagates artifact resolution exceptions in addition to collection exceptions
+MNG-8229,conversion_schema,The builder carries interpolated version properties into the model pool. A frame reveals the target
+MNG-8244,coordination,The lifecycle graph incorporates the special all phase and ordering hooks
+MNG-8293,build_dependency,Reactor model resolution uses a version lookup that can include inherited values
+MNG-8311,validation_config,An empty settings element must not override the local repository default
+MNG-8372,observability,The settings warning identifies the legacy version and suggests a configuration action
+MNG-8469,validation_config,Interpolation changes property lookup precedence with special handling of basedir
+ARIES-1023,conversion_schema,The persistence namespace handler chooses the map namespace according to the document version
+ARIES-1567,lifecycle,The Spring application context must run the refresh preparation step during initialization
+MRM-1095,validation_config,Job scheduling checks whether scanning is enabled on the repository
+MRM-1928,conversion_schema,Redirect path construction respects the externally visible prefix behind a proxy

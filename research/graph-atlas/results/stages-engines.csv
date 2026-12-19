@@ -1,0 +1,98 @@
+issue,repo,scope,hypothesis,delta_tags,strict,outside,substantive_display,stage,gold,changed,prior,retrieved,complete_pool,sliced,via,logs,logpaths,frames,distant,decoded,priority,history,routes,producers,paired,hidden,split
+HUDI-1151,hudi,logger,,boundary,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-1200,hudi,remote,,config,1,0,0,no_token_change,1,0,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-1507,hudi,remote,,handling state mutation,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+HUDI-1690,hudi,unresolved,,async representation,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-2286,hudi,unresolved,,state,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-2374,hudi,unresolved,,mutation representation config,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-2515,hudi,remote,,cleanup handling,0,0,1,hit,4,3,1,1,1,1,expression field,0,0,1,1,1,1,1,1,1,1,1,1
+HUDI-2674,hudi,logger,,log representation,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+HUDI-2800,hudi,remote,,boundary,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-2880,hudi,logger,,boundary handling log mutation config,0,0,0,rank,3,2,1,1,1,1,argument catch,1,1,0,0,0,0,0,0,0,0,0,0
+HUDI-3486,hudi,remote,,mutation,1,1,1,hit,1,1,1,1,1,0,,1,0,0,1,1,0,1,1,1,1,1,1
+HUDI-3521,hudi,remote,,mutation representation config,1,1,0,rank,3,3,1,1,1,1,argument,1,1,0,0,0,0,0,0,0,0,1,1
+HUDI-3544,hudi,remote,,boundary handling log mutation representation config,1,1,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-3549,hudi,remote,,boundary handling log state mutation representation config,1,0,0,rank,5,5,1,1,0,0,,0,0,0,0,1,0,0,0,0,0,0,0
+HUDI-3595,hudi,unresolved,,state mutation representation,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-3640,hudi,remote,,boundary config,0,0,1,hit,2,2,1,1,0,1,argument expression,0,0,1,1,1,1,1,1,1,1,0,1
+HUDI-3643,hudi,unresolved,,boundary handling representation config,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+HUDI-3713,hudi,remote,,async boundary handling state config,0,0,1,hit,11,11,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,1,1
+HUDI-3748,hudi,same_file,,boundary handling state mutation representation config,0,0,0,rank,5,5,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-3763,hudi,unresolved,,async mutation,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,0,1,1,1,1,1,1
+HUDI-4197,hudi,same_file,,boundary handling log mutation representation config network,0,0,1,hit,4,4,1,1,1,1,argument expression guard,0,0,1,1,1,1,1,1,1,1,1,1
+HUDI-453,hudi,logger,,boundary state,0,0,0,rank,1,1,1,1,1,1,argument expression,0,1,1,0,0,1,0,0,0,0,0,0
+HUDI-4637,hudi,remote,,cleanup handling,1,1,0,rank,3,3,1,1,1,0,,1,1,0,1,1,0,0,1,0,0,0,0
+HUDI-4952,hudi,unresolved,,boundary,0,0,0,rank,1,1,1,1,1,1,expression,0,0,0,0,0,1,0,0,0,0,0,0
+HUDI-4991,hudi,unresolved,,boundary handling state mutation representation config network,0,0,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-5025,hudi,remote,,async boundary mutation,1,1,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+HUDI-5034,hudi,unresolved,,boundary representation config,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+HUDI-5088,hudi,remote,,representation config,1,1,0,rank,2,2,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-5189,hudi,unresolved,,async boundary handling representation config,0,0,1,hit,8,8,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+HUDI-526,hudi,remote,,config,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-5276,hudi,unresolved,,handling mutation,0,0,0,retrieval,5,5,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-5381,hudi,unresolved,,,0,0,0,rank,3,3,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-5632,hudi,unresolved,,boundary mutation,0,0,1,hit,1,1,1,1,1,0,,0,0,0,0,0,0,1,1,1,1,0,0
+HUDI-5689,hudi,unresolved,,mutation config,0,0,0,rank,1,1,1,1,1,0,,0,0,0,1,0,0,0,0,0,0,1,1
+HUDI-5758,hudi,remote,,mutation representation,1,0,0,rank,3,2,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-5822,hudi,logger,,handling log mutation representation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-5928,hudi,remote,,cleanup boundary log,1,1,1,hit,1,1,1,1,1,0,,1,0,0,1,1,0,1,1,1,1,1,1
+HUDI-607,hudi,remote,,boundary representation,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-663,hudi,unresolved,,boundary state,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+HUDI-6670,hudi,logger,,boundary log state,0,0,0,rank,1,1,1,1,1,1,expression guard,0,1,1,0,0,1,0,0,0,0,0,0
+HUDI-6846,hudi,unresolved,,boundary,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-7005,hudi,remote,,config,1,1,0,rank,1,1,1,1,1,1,argument,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-7107,hudi,remote,,mutation,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+HUDI-7390,hudi,unresolved,,config,0,0,0,rank,1,1,1,1,1,0,,0,0,1,1,1,1,1,0,0,1,0,0
+HUDI-7609,hudi,unresolved,,,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-7711,hudi,same_file,,mutation config,0,0,0,rank,2,2,1,1,1,1,argument,1,1,0,0,0,0,0,0,0,0,0,0
+HUDI-7763,hudi,remote,,boundary handling log config,0,0,1,hit,2,2,1,1,1,1,field,0,0,1,1,1,1,1,1,1,1,0,0
+HUDI-7807,hudi,unresolved,,boundary mutation config,0,0,1,hit,2,2,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,0,0
+HUDI-8954,hudi,remote,,config,1,1,0,retrieval,5,5,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-9016,hudi,unmapped,,config,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-9093,hudi,unmapped,,config,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+HUDI-9220,hudi,remote,,,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+HUDI-9331,hudi,remote,,boundary,1,0,0,rank,1,1,1,1,1,1,argument field,0,0,0,0,0,0,0,0,0,0,0,0
+ASTERIXDB-1072,asterixdb,unresolved,,boundary,0,0,1,hit,3,3,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+ASTERIXDB-1089,asterixdb,same_file,,boundary handling config,0,0,0,rank,1,1,1,1,1,0,,1,1,1,0,0,1,0,0,0,0,0,0
+ASTERIXDB-1114,asterixdb,unresolved,,boundary mutation,0,0,0,incidental,6,4,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,1,1,1,1
+ASTERIXDB-1118,asterixdb,unresolved,,async cleanup boundary handling mutation representation config network,0,0,1,hit,38,37,1,1,1,1,argument expression field guard,0,0,1,1,1,1,1,1,1,1,1,1
+ASTERIXDB-1474,asterixdb,remote,,async cleanup boundary handling mutation representation config network,0,0,1,hit,97,94,1,1,0,0,,0,0,1,1,1,0,1,1,1,1,1,1
+ASTERIXDB-1481,asterixdb,remote,,,1,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,1,1
+ASTERIXDB-1494,asterixdb,unresolved,,boundary handling state mutation representation config network,0,0,1,hit,50,44,1,1,0,1,argument expression field,1,1,1,1,1,1,1,1,1,1,1,1
+ASTERIXDB-1534,asterixdb,unresolved,,boundary handling mutation,0,0,0,rank,13,7,0,1,0,1,argument field,0,0,0,0,0,0,0,0,0,0,0,0
+ASTERIXDB-1954,asterixdb,remote,,async cleanup boundary handling mutation representation config network,1,1,0,rank,14,12,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+ASTERIXDB-1969,asterixdb,logger,,boundary handling state mutation representation,0,0,0,rank,3,3,1,1,1,1,expression,0,0,1,0,0,1,0,0,0,0,0,0
+ASTERIXDB-2081,asterixdb,remote,,async cleanup boundary handling log mutation representation config,0,0,1,hit,17,17,1,1,0,1,argument field,0,0,0,1,1,1,1,1,1,1,1,1
+ASTERIXDB-2083,asterixdb,remote,,async cleanup boundary handling mutation representation config,0,0,1,hit,140,139,1,1,0,0,,0,0,1,1,1,1,1,1,1,1,0,0
+ASTERIXDB-2129,asterixdb,remote,,boundary,0,0,0,rank,1,1,1,1,1,1,argument,0,0,0,1,1,1,1,1,0,1,0,0
+ASTERIXDB-2230,asterixdb,logger,,async cleanup boundary handling log mutation network,0,0,1,hit,13,12,1,1,1,1,catch expression field,1,1,1,1,1,1,0,1,1,1,1,1
+ASTERIXDB-2296,asterixdb,unresolved,,boundary handling representation,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+ASTERIXDB-2525,asterixdb,unresolved,,cleanup mutation config,0,0,0,retrieval,3,3,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+ASTERIXDB-3406,asterixdb,same_file,,async handling,0,0,0,rank,2,2,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+ASTERIXDB-3419,asterixdb,unresolved,,boundary handling mutation config,0,0,0,retrieval,4,4,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+ASTERIXDB-3426,asterixdb,remote,,boundary log state mutation,1,1,0,rank,3,3,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+ASTERIXDB-3443,asterixdb,remote,,,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KUDU-1471,kudu,unresolved,,mutation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,1,1
+KUDU-1962,kudu,unresolved,,async config network,0,0,0,rank,4,4,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KUDU-2259,kudu,unresolved,,async boundary mutation,0,0,1,hit,5,5,1,1,1,0,,1,1,1,1,1,1,1,1,1,1,0,1
+KUDU-2525,kudu,unresolved,,,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KUDU-302,kudu,same_file,,async boundary handling mutation config network,0,0,1,hit,6,6,1,1,0,1,argument expression,0,0,1,1,1,1,1,1,1,1,1,1
+KUDU-315,kudu,unresolved,,async boundary handling mutation representation network,0,0,1,hit,17,17,1,1,0,1,argument expression field,1,1,1,1,1,1,1,1,1,1,1,1
+KUDU-3349,kudu,remote,,mutation representation network,1,1,0,rank,1,1,1,1,1,1,argument,1,1,0,1,0,0,0,0,0,0,1,1
+KUDU-3567,kudu,unresolved,,async mutation network,0,0,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KUDU-748,kudu,logger,,log,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+KUDU-822,kudu,unresolved,,async boundary handling log state network,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+OPENMEETINGS-1333,openmeetings,logger,,boundary handling log mutation representation config network,0,0,1,hit,6,6,1,1,1,1,field,1,1,1,1,1,1,1,1,1,1,1,1
+OPENMEETINGS-1346,openmeetings,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OPENMEETINGS-1410,openmeetings,unresolved,,,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OPENMEETINGS-1448,openmeetings,unresolved,,representation,0,0,1,hit,1,1,1,1,1,1,guard,0,0,1,1,1,1,1,1,1,1,0,1
+OPENMEETINGS-1535,openmeetings,unresolved,,boundary handling mutation representation,0,0,0,retrieval,6,6,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OPENMEETINGS-1603,openmeetings,unresolved,,boundary log,0,0,1,hit,2,2,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,1,1,0,1
+OPENMEETINGS-1853,openmeetings,remote,,,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OPENMEETINGS-2110,openmeetings,logger,,boundary,0,0,0,rank,1,1,1,1,1,0,,1,1,1,0,0,1,0,0,0,0,0,0
+OPENMEETINGS-2127,openmeetings,unresolved,,boundary mutation representation,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+OPENMEETINGS-2202,openmeetings,remote,,boundary,0,0,1,hit,7,7,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+OPENMEETINGS-2411,openmeetings,unresolved,,boundary config,0,0,1,hit,1,1,1,1,1,0,,1,1,1,1,1,1,1,1,1,1,0,1
+OPENMEETINGS-2525,openmeetings,unresolved,,boundary mutation representation config,0,0,0,retrieval,2,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OPENMEETINGS-2543,openmeetings,unresolved,,mutation,0,0,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OPENMEETINGS-2714,openmeetings,remote,,boundary mutation,1,1,0,rank,1,1,1,1,1,1,expression,0,0,0,0,0,0,0,0,0,0,0,0
