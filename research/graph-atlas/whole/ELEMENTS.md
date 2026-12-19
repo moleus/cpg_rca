@@ -54,3 +54,12 @@ ATLAS_INTAKE=ninth python3 -Bm atlas.element_paths "$W"
 [Graph identities](results/ninth/elements/build.csv) · [Ranks](results/ninth/elements/ranks.csv) · [Distances](results/ninth/elements/distances.tsv.gz) · [Links](results/ninth/elements/links.tsv.gz)
 
 On the 32 primary reports the unrestricted receiver search reaches a labeled method in 18. Virtual dispatch raises that number to 25. Elements and construction order add no further report. Every arm scores 12/32 in the first ten. The independent [historical replay](PAST-RANKING.md) also checks the literal-package issue separately.
+
+## Tenth element experiment
+
+[Graph identities](results/tenth/elements/build.csv) · [Ranks](results/tenth/elements/ranks.csv) · [Distances](results/tenth/elements/distances.tsv.gz) · [Links](results/tenth/elements/links.tsv.gz)
+
+All 41 primary snapshots matched the stored graph and receiver distances. The 45,727 Java file occurrences include repeats across revisions. Reachability rises from 27 to 29 reports with dispatch and stays at 29 with 69,135 element links. All five arms achieve 11/41. These are counts of reports with a path to any mapped edit and reports with a hit in the first ten, respectively.
+
+* GOBBLIN-905 has the only construction-order link across both intakes. It connects method 13936 at line 173 to method 13965 at line 61. The target already ranked second. Reading the field before the later assignment is distinct from propagating the assigned value.
+* FALCON-1402 goes from rank 113 to 76 with dispatch and to 77 with collection elements. The original visitor misses the chain from the static factory call to the result of buildCoords. The extra reachable declarations can dilute the rank even as they improve graph coverage. See the [original review](../tenth-review.md).
