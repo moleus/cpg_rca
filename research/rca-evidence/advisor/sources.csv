@@ -1,0 +1,15 @@
+first_author,year,title,url
+Cunningham,1992,The WyCash portfolio management system,https://doi.org/10.1145/157709.157715
+Besker,2018,Technical debt cripples software developer productivity,https://doi.org/10.1145/3194164.3194178
+Coles,2001,An Introduction to Statistical Modeling of Extreme Values,https://doi.org/10.1007/978-1-4471-3675-0
+Pickands III,1975,Statistical Inference Using Extreme Order Statistics,https://doi.org/10.1214/aos/1176343003
+Schapire,1990,The strength of weak learnability,https://doi.org/10.1007/bf00116037
+Clauset,2009,Power-Law Distributions in Empirical Data,https://doi.org/10.1137/070710111
+Yamaguchi,2014,Modeling and Discovering Vulnerabilities with Code Property Graphs,https://doi.org/10.1109/sp.2014.44
+Du,2017,DeepLog,https://doi.org/10.1145/3133956.3134015
+Chen,2015,STAR: Stack Trace Based Automatic Crash Reproduction via Symbolic Execution,https://doi.org/10.1109/tse.2014.2363469
+Yuan,2011,Improving software diagnosability via log enhancement,https://doi.org/10.1145/1961296.1950369
+Cormack,2009,Reciprocal rank fusion outperforms condorcet and individual rank learning methods,https://doi.org/10.1145/1571941.1572114
+Buzhinsky,2017,Automatic Inference of Finite-State Plant Models From Traces and Temporal Properties,https://doi.org/10.1109/tii.2017.2670146
+Pnueli,1977,The temporal logic of programs,https://doi.org/10.1109/sfcs.1977.32
+Papadakis,2018,Are mutation scores correlated with real fault detection?,https://doi.org/10.1145/3180155.3180183
