@@ -12,12 +12,12 @@ from .sets import datasets
 from .variable_inputs import artifact, base
 
 wave = os.environ.get("ATLAS_INTAKE", "ninth")
-expected, projects = {"ninth": (215, 8), "tenth": (180, 11)}[wave]
+expected, projects = {"ninth": (215, 8), "tenth": (180, 11), "eleventh": (313, 10)}[wave]
 intake = datasets[wave]
 pairs = by_key(wave + "-pairs")
 repos = sorted({r["repo"] for r in pairs.values()})
 cache = root / wave
-dest = root / ("prospective" if wave == "ninth" else "prospective-tenth")
+dest = root / ("prospective" if wave == "ninth" else "prospective-" + wave)
 
 
 def descriptions():
@@ -246,7 +246,7 @@ def prior():
             and {r["issue"] for r in stages} == pairs.keys()
         )
         write_csv(dest / "eligibility.csv", sorted(stages, key=lambda x: x["issue"]))
-        if wave == "tenth":
+        if wave != "ninth":
             observations = []
             for key, pair in sorted(pairs.items()):
                 path = dest / "roots" / (key + ".gz")

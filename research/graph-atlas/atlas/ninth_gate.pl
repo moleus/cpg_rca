@@ -2,14 +2,17 @@ use strict;
 use warnings;
 use List::Util qw(sum min);
 my $reviews=@ARGV && $ARGV[0] eq '--reviews' ? shift : '';
-my $later=@ARGV && $ARGV[0] eq '--tenth' ? shift : '';
-my $wave=$later ? 'tenth' : 'ninth';
+my $later=@ARGV && $ARGV[0] =~ /\A--(?:tenth|eleventh)\z/ ? shift : '';
+my $wave=$later ? substr($later,2) : 'ninth';
+my %counts=(ninth=>215,tenth=>180,eleventh=>313);
+my %clean_counts=(ninth=>213,tenth=>179,eleventh=>311);
+my %review_counts=(ninth=>32,tenth=>41);
 my ($folder,@runs)=@ARGV;
 die "expected results folder and optional prior, all, calibration\n" unless $folder;
 my %run;
 die "unknown or repeated run" if grep { !/^(?:prior|all|calibration)$/ || $run{$_}++ } @runs;
 die "prior required for calibration" if $run{calibration} && !$run{prior};
-die "tenth intake lacks calibration" if $later && $run{calibration};
+die "$wave intake lacks calibration" if $later && $run{calibration};
 sub rows {
     my ($path,$index)=@_;
     open my $h,'<',$path or die "$path $!";
@@ -29,8 +32,8 @@ sub rows {
         die "bad key $path" if !$key || exists $data{$key};
         $data{$key}=\%r;
     }
-    my $expected=$path eq "$wave-reviews.csv" ? ($later?41:32) :
-        $later?180:$path eq 'results/project-names.csv'?556:215;
+    my $expected=$path eq "$wave-reviews.csv" ? $review_counts{$wave} :
+        $path eq 'results/project-names.csv'?556:$counts{$wave};
     die "missing cases $path" unless $index || keys(%data)==$expected;
     return \%data;
 }
@@ -47,8 +50,9 @@ my $overlap=rows("results/$wave-overlap.csv");
 my $alignment=rows($later?"$folder/root-counts.csv":'whole/results/ninth/alignment.csv');
 my $frames=$later?$alignment:rows('whole/results/ninth/alignment-frames.csv');
 my $input=rows("$folder/eligibility.csv");
+$review_counts{$wave} //= scalar grep { $_->{primary} } values %$input;
 my $annotations=$reviews ? rows("$wave-reviews.csv") : {};
-my $names=$reviews ? rows($later?"results/tenth-names.csv":"results/project-names.csv") : {};
+my $names=$reviews ? rows($later?"results/$wave-names.csv":"results/project-names.csv") : {};
 my @variants=qw(initialized distance stored supplied constant combined hard);
 my @models=qw(initialized shape graph shape_fusion fusion);
 my @paths=map { $_.'_targets' } qw(log values receiver wide exact calls backcall bothcall deep_values deep_receiver deep_bothcall raw_exact raw_methods prod_walk);
@@ -159,7 +163,7 @@ for my $k (sort keys %$pairs) {
         }
     }
 }
-die "overlap population" unless keys(%{$groups{clean}})==($later?179:213);
+die "overlap population" unless keys(%{$groups{clean}})==$clean_counts{$wave};
 die "unmatched reviews" if keys %$annotations;
 my %ref_groups=map { $_=>1 } (qw(intake clean primary unique outside),map { $_->{repo} } values %$pairs);
 for my $tag (grep { $_ ne 'calibration' } @runs) {

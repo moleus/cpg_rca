@@ -1,0 +1,13 @@
+{
+  "KNOX": ["knox", "2a2eae3b9eacd073372656db89a6f067e89b5f73"],
+  "PIVOT": ["pivot", "6d30e1dfb45b97f26a49833acb3ab8a7198eac5b"],
+  "USERGRID": ["usergrid", "e12fbcbea51e7564194e3a7dc13041e05e2e33d6"],
+  "SUREFIRE": ["maven-surefire", "ce04658e7f74b5e721d6fc3f9c8ea9f7c413f82d"],
+  "ROL": ["roller", "b064ce200daeb6c4e4fed5b7247e317744d96c33"],
+  "CONNECTORS": ["manifoldcf", "4d8924fa01e2c74e97f9213f28758a12480960a8"],
+  "SYNAPSE": ["synapse", "e801914edc04d600974c07b42738651d73ef7ecd"],
+  "DIRSERVER": ["directory-server", "e42812cde8952e82d290d8b418ec7ad3d47e2963"],
+  "QPID": ["qpid-broker-j", "14fee9e7eca9bf2b1fcefae3e758d74a3a356f9d"],
+  "GRIFFIN": ["griffin", "e293406f5756a9d375a1e123f32dbbdd72934130"],
+  "MRUNIT": ["mrunit", "aafb9ee07939093c809f4f7aa802cca7cfe2a5b6"]
+}

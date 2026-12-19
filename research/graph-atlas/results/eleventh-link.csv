@@ -1,0 +1,12 @@
+prefix,repo,issues,with_logs,unique_link_with_logs,chronological,production_change
+CONNECTORS,manifoldcf,761,91,55,55,40
+DIRSERVER,directory-server,969,75,19,19,13
+GRIFFIN,griffin,61,10,4,4,3
+KNOX,knox,1183,76,59,59,39
+MRUNIT,mrunit,51,3,3,3,2
+PIVOT,pivot,262,1,0,0,0
+QPID,qpid-broker-j,3966,221,117,117,110
+ROL,roller,846,53,16,16,12
+SUREFIRE,maven-surefire,706,126,73,73,58
+SYNAPSE,synapse,550,74,41,41,32
+USERGRID,usergrid,185,17,4,4,4

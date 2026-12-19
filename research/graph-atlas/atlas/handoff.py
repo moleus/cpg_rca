@@ -4,7 +4,7 @@ from .fresh import build, configure, cache
 from .remote import exception
 from .data import queries, root
 from .typed import base, tree, repo, sg, lines
-from .sets import collection
+from .sets import collection, prospective
 from .report import read
 
 read_op = re.compile(
@@ -220,8 +220,7 @@ def extract():
         "sixth",
         "seventh",
         "eighth",
-        "ninth",
-        "tenth",
+        *prospective,
     ):
         selected = {
             r["issue"]
@@ -253,7 +252,7 @@ def extract():
             {"anchors": remote["anchors"]},
             extra["values"],
             q[k]["description"] or "",
-            "" if collection(repo) in ("ninth", "tenth") else q[k]["summary"] or "",
+            "" if collection(repo) in prospective else q[k]["summary"] or "",
         )
         assert extra["values"].keys() <= out["values"].keys() <= g.mm.keys()
         out["issue"] = k

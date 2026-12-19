@@ -1,4 +1,4 @@
-from .sets import collection
+from .sets import collection, prospective
 import os, re, json, gzip, math
 from pathlib import Path
 from collections import Counter, defaultdict
@@ -240,7 +240,7 @@ def run():
             stack=stack[:10],
             features=vec,
         )
-        if collection(repo) in ("ninth", "tenth"):
+        if collection(repo) in prospective:
             row["all_logs"] = anchors(g, list(lines(fields[k]["description"] or "")), None)
             row["all_frames"] = stack
             assert row["all_logs"][:10] == exact

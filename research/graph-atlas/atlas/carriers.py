@@ -3,7 +3,7 @@ from collections import defaultdict, deque
 from .data import queries, root
 from .fresh import build, configure, cache
 from .typed import base, tree, repo, sg
-from .sets import collection
+from .sets import collection, prospective
 from .report import read
 from .raw_frames import positions
 from .valueflow import observe
@@ -250,7 +250,7 @@ def run():
         configure()
         q = dict(build.reports(cache))
         refs = [r for r in read(collection(repo) + "-pairs") if r["repo"] == repo]
-    if collection(repo) not in ("sixth", "seventh", "eighth", "ninth", "tenth"):
+    if collection(repo) not in ("sixth", "seventh", "eighth", *prospective):
         keys = {
             r["issue"]
             for r in read("raw-frames")

@@ -5,7 +5,7 @@ use Time::HiRes qw(sleep);
 
 my ($root, $pause, $group) = @ARGV;
 die "expected mirror root\n" unless defined $root;
-die "expected ninth, tenth or no group" if defined $group && $group ne 'ninth' && $group ne 'tenth';
+die "unknown intake" if defined $group && $group !~ /\A(?:ninth|tenth|eleventh)\z/;
 $pause //= 0;
 $ENV{GIT_NO_LAZY_FETCH} = 1;
 $ENV{GIT_NO_REPLACE_OBJECTS} = 1;

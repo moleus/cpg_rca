@@ -4,7 +4,7 @@ from .fresh import configure, cache, build
 from .typed import sg, tree, base, repo, lines
 from .data import queries, root
 from .report import read
-from .sets import collection
+from .sets import collection, prospective
 from .remote import exception
 from .diagnose import frame
 from .handoff import read_op, write_op
@@ -247,7 +247,7 @@ def run():
         q = dict(build.reports(cache))
         refs = [r for r in read(collection(repo) + "-pairs") if r["repo"] == repo]
     if collection(repo) not in (
-        "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"
+        "fourth", "fifth", "sixth", "seventh", "eighth", *prospective
     ):
         selected = {
             r["issue"] for w in batches for r in read("stages-" + w) if int(r["strict"])

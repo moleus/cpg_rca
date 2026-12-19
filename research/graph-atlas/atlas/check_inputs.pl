@@ -11,8 +11,10 @@ use IPC::Open2;
 
 my ($root, $peer, $book, $group) = @ARGV;
 $group //= 'ninth';
-die "expected ninth or tenth" unless $group eq 'ninth' || $group eq 'tenth';
-my $later = $group eq 'tenth';
+my @waves = qw(ninth tenth eleventh);
+my %count = (ninth => 215, tenth => 180, eleventh => 313);
+die "unknown intake" unless exists $count{$group};
+pop @waves until $waves[-1] eq $group;
 die "expected root and peer catalogue and casebook projections\n" unless defined $book;
 my (%repo, %sha, %rev, %proj, %known, %fix, %by_prefix, %hash, %data, %groups, %read, %new, %old, @order);
 sub table {
@@ -38,16 +40,21 @@ table('results/eighth-overlap.csv', sub {
     push @order, $k;
 });
 my %additional;
-if ($later) {
-    table('results/ninth-overlap.csv', sub {
+my $prior_count = 3285;
+my %sequence;
+for my $past (@waves) {
+    last if $past eq $group;
+    $prior_count += $count{$past};
+    $sequence{$past} = scalar(keys %sequence) + 1;
+    table("results/$past-overlap.csv", sub {
         my ($k,$p,@row) = @_;
         die $k if exists $old{$k} || @row != 7;
         $old{$k} = join(',',@row);
-        $additional{$k} = 1;
+        $additional{$k} = $past;
         push @order,$k;
     });
 }
-for my $wave (qw(kafka flink zookeeper external reserve next fourth fifth sixth seventh eighth ninth), $later ? ('tenth') : ()) {
+for my $wave (qw(kafka flink zookeeper external reserve next fourth fifth sixth seventh eighth), @waves) {
     my $core = $wave =~ /^(kafka|flink|zookeeper)$/;
     my $file = $core ? $wave : "$wave-pairs";
     my $directory = $core ? '.' : $wave eq 'external' ? 'fresh' : $wave;
@@ -69,7 +76,7 @@ for my $wave (qw(kafka flink zookeeper external reserve next fourth fifth sixth 
         $by_prefix{$directory}{$core ? 'core' : $prefix}{$k} = 1;
     });
 }
-die "different cohort" unless keys %repo == @order && keys %old == ($later ? 3500 : 3285) && keys %new == ($later ? 180 : 215);
+die "different cohort" unless keys %repo == @order && keys %old == $prior_count && keys %new == $count{$group};
 sub add {
     my ($key,$kind,$token) = @_;
     return unless length $token;
@@ -105,7 +112,7 @@ $ENV{GIT_NO_REPLACE_OBJECTS} = 1;
 for my $p (sort keys %fix) {
     my @ids = sort keys %{$fix{$p}};
     my $id = $fix{$p}{$ids[0]};
-    my $mirror = $new{$id} ? "$root/$group/$p.git" : $additional{$id} ? "$root/ninth/$p.git" : "$root/$p.git";
+    my $mirror = $new{$id} ? "$root/$group/$p.git" : $additional{$id} ? "$root/$additional{$id}/$p.git" : "$root/$p.git";
     while (@ids) {
         my @part = splice @ids, 0, 60;
         my $pid = open2(my $from, my $to, 'git','-C',$mirror,'-c','core.quotepath=false','diff-tree','--stdin',
@@ -132,7 +139,9 @@ sub peers {
     my %matches;
     for my $id (keys %{$data{$k}{$kind}}) {
         for my $other (keys %{$groups{$kind}{$id}}) {
-            next if $k eq $other || ($historic && ($new{$other} || (!$additional{$k} && $additional{$other})));
+            next if $k eq $other || ($historic && $new{$other});
+            next if $historic && $additional{$other} &&
+                (!$additional{$k} || $sequence{$additional{$k}} < $sequence{$additional{$other}});
             next unless ($repo{$k} eq $repo{$other}) == !!$within;
             $matches{$other} = 1;
         }

@@ -4,7 +4,7 @@ from .fresh import configure, cache, build
 from .typed import base, tree, repo, sg, lines
 from .data import queries, root
 from .remote import exception
-from .sets import collection
+from .sets import collection, prospective
 from .report import read
 
 lit = re.compile(rb'"(?:[^"\\\n]|\\.){4,155}"')
@@ -200,7 +200,7 @@ def run():
         configure()
         q = dict(build.reports(cache))
         refs = [r for r in read(collection(repo) + "-pairs") if r["repo"] == repo]
-    if collection(repo) not in ("fifth", "sixth", "seventh", "eighth", "ninth", "tenth"):
+    if collection(repo) not in ("fifth", "sixth", "seventh", "eighth", *prospective):
         keep = {
             r["issue"]
             for w in [
