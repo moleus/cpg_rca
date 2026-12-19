@@ -1,0 +1,9 @@
+# Follow-up plan for the 28 reports
+
+After seeing the fixed-depth and exact-line metrics, test three further explanations for missed paths. Keep the same all-source graph, candidate lists, initialized prior, tie handling and 0.32/(3+d) bonus. These are exploratory checks. Each replay must match the original graph digest.
+
+1. Does a depth cap hide paths? Remove the depth limit for values, receiver and undirected method calls. Check the original distances to 24 and every missing short path. Report the farthest shortest paths and the additional reachable targets and candidates.
+2. Is an observation missing? For the receiver search keep log roots only, stack methods only, the first available method in each archived list or both first methods. Order is the stored extraction order and need not be chronological. These interventions measure changes to the graph bonus only, since prior scores already contain evidence. They cannot estimate the exporter loss rate or replace a recollection of logs.
+3. Do file and line numbers in the reported frames help beyond the ten stack methods? Use every available distinct stem, method name and line in the eighth frame projection. Require a unique enclosing declaration across the source tree. Separate unresolved or ambiguous locations from lines with no eligible expression. Measure exact lines and all calls or throws within those matched declarations, each in combination with the original logger calls. Projected data omit package names and can come from different releases. A match does not establish a dynamic call.
+
+Check whether full graph paths use nonproduction source as an intermediary by restricting receiver traversal to the historical production predicate while retaining the all-source attribution. This differs from recompiling only production files. Keep all excluded methods in the ranking with zero bonus.
