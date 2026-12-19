@@ -1,0 +1,82 @@
+A B cutoff hitsA hitsB
+cluster_type count max_size positive negative min_delta max_delta sign_flip_p
+location sources 10 683 691
+issue 2060 1 40 32 -1 1 0.409579
+exact 1933 13 39 31 -1 1 0.402963
+site 1611 64 34 24 -3 2 0.436677
+phrase 1526 212 32 21 -3 2 0.412612
+project 8 768 5 3 -4 6 0.484375
+  net by project {'accumulo': -1, 'activemq': 4, 'cassandra': 2, 'hbase': -4, 'ignite': 2, 'nifi': 6, 'ozone': 2, 'storm': -3}
+  net excluding hbase 12
+location sources 1 347 329
+issue 2060 1 25 43 -1 1 0.0384601
+exact 1933 13 25 43 -1 1 0.0384601
+site 1611 64 19 35 -4 2 0.0429533
+phrase 1526 212 16 32 -4 3 0.0458621
+project 8 768 0 6 -5 0 0.03125
+  net by project {'accumulo': 0, 'activemq': -3, 'cassandra': -5, 'hbase': -1, 'ignite': 0, 'nifi': -1, 'ozone': -3, 'storm': -5}
+  net excluding hbase -17
+location onehop 10 683 702
+issue 2060 1 31 12 -1 1 0.00540157
+exact 1933 13 31 12 -1 1 0.00540157
+site 1611 64 27 12 -1 3 0.011709
+phrase 1526 212 26 8 -1 2 0.00243772
+project 8 768 6 1 -1 11 0.046875
+  net by project {'accumulo': 1, 'activemq': 2, 'cassandra': 2, 'hbase': 11, 'ignite': 2, 'nifi': 2, 'ozone': 0, 'storm': -1}
+  net excluding hbase 8
+location onehop 1 347 334
+issue 2060 1 16 29 -1 1 0.0724543
+exact 1933 13 16 29 -1 1 0.0724543
+site 1611 64 10 25 -2 2 0.0788611
+phrase 1526 212 8 21 -2 3 0.0651709
+project 8 768 1 6 -4 2 0.09375
+  net by project {'accumulo': -2, 'activemq': -3, 'cassandra': -2, 'hbase': -2, 'ignite': 2, 'nifi': -2, 'ozone': 0, 'storm': -4}
+  net excluding hbase -11
+location calls 10 683 702
+issue 2060 1 31 12 -1 1 0.00540157
+exact 1933 13 31 12 -1 1 0.00540157
+site 1611 64 27 11 -1 2 0.00755889
+phrase 1526 212 25 8 -1 2 0.0031159
+project 8 768 6 1 -1 11 0.046875
+  net by project {'accumulo': 1, 'activemq': 2, 'cassandra': 2, 'hbase': 11, 'ignite': 2, 'nifi': 2, 'ozone': 0, 'storm': -1}
+  net excluding hbase 8
+location calls 1 347 333
+issue 2060 1 16 30 -1 1 0.054076
+exact 1933 13 16 30 -1 1 0.054076
+site 1611 64 10 26 -2 2 0.0591697
+phrase 1526 212 8 22 -2 3 0.0475531
+project 8 768 1 7 -4 1 0.03125
+  net by project {'accumulo': -1, 'activemq': -3, 'cassandra': -2, 'hbase': -2, 'ignite': 1, 'nifi': -2, 'ozone': -1, 'storm': -4}
+  net excluding hbase -12
+location32 calls32 10 684 693
+issue 2060 1 19 10 -1 1 0.136046
+exact 1933 13 19 10 -1 1 0.136046
+site 1611 64 18 10 -1 2 0.150014
+phrase 1526 212 16 9 -1 3 0.165056
+project 8 768 4 3 -2 9 0.609375
+  net by project {'accumulo': 2, 'activemq': 0, 'cassandra': 1, 'hbase': 9, 'ignite': 1, 'nifi': -1, 'ozone': -2, 'storm': -1}
+  net excluding hbase 0
+location32 calls32 1 342 332
+issue 2060 1 12 22 -1 1 0.121449
+exact 1933 13 12 22 -1 1 0.121449
+site 1611 64 10 21 -1 2 0.121631
+phrase 1526 212 9 20 -1 2 0.110316
+project 8 768 1 5 -4 1 0.125
+  net by project {'accumulo': 0, 'activemq': -1, 'cassandra': -4, 'hbase': 1, 'ignite': -3, 'nifi': 0, 'ozone': -2, 'storm': -1}
+  net excluding hbase -11
+location32 calls 10 684 702
+issue 2060 1 34 16 -1 1 0.0153467
+exact 1933 13 33 15 -1 1 0.0132833
+site 1611 64 30 13 -1 2 0.0112039
+phrase 1526 212 28 11 -1 2 0.00775551
+project 8 768 5 1 -2 12 0.15625
+  net by project {'accumulo': 2, 'activemq': 0, 'cassandra': 1, 'hbase': 12, 'ignite': 2, 'nifi': 3, 'ozone': -2, 'storm': 0}
+  net excluding hbase 6
+location32 calls 1 342 333
+issue 2060 1 23 32 -1 1 0.28061
+exact 1933 13 23 32 -1 1 0.28061
+site 1611 64 19 29 -1 2 0.262779
+phrase 1526 212 16 26 -2 3 0.274088
+project 8 768 1 4 -4 1 0.1875
+  net by project {'accumulo': 1, 'activemq': -1, 'cassandra': -3, 'hbase': 0, 'ignite': 0, 'nifi': 0, 'ozone': -4, 'storm': -2}
+  net excluding hbase -9

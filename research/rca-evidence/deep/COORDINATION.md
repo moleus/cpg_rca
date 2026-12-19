@@ -15,3 +15,7 @@
 * [Репликация и контроль без рёбер](https://github.com/moleus/cpg_rca/commit/7b9134a23667190658ae5ce45b1fac43dbe2bf08#commitcomment-216139425)
 
 На момент проверки исходный чат выполнил свою задачу, прямой ответ в комментариях не обнаружен. Для дополнительного независимого разбора исходников и спорных попаданий выделен второй исследователь в этой работе. Это отдельная проверка от Atlas.
+
+## Новая волна Atlas
+
+Позднее появилась [заморозка 2c7ab06](https://github.com/moleus/cpg_rca/blob/2c7ab06a2821be2101cbebb4914e3086f1947719/research/graph-atlas/remote-protocol.md). Сверил [external-pairs.csv](https://github.com/moleus/cpg_rca/blob/2c7ab06a2821be2101cbebb4914e3086f1947719/research/graph-atlas/results/external-pairs.csv) с [fresh/cases.csv](fresh/cases.csv) и [сообщил о пересечении](https://github.com/moleus/cpg_rca/commit/2c7ab06a2821be2101cbebb4914e3086f1947719#commitcomment-216142746). У 653 из 787 совпадают ключ, хеш полей описания, патч и родитель. Это все 57 Storm, 67 Accumulo, 136 ActiveMQ и 393 Ozone. В основной проверке каждой ветки они новые относительно её собственного обучения. При сопоставлении двух работ это одни и те же задачи, складывать числа как независимые нельзя. Artemis (134) остаётся у Atlas. Свои новые проверки строим без чтения их прогнозов. Фильтр далёких ошибок в новой работе Atlas строже нашего исключения файлов логгера.
