@@ -1,0 +1,87 @@
+issue,repo,scope,gold,changed,unchanged,removed_fields,added_fields,parse_errors,substantive_hit,unchanged_keys
+TAP5-1090,tapestry-5,unresolved,6,6,0,0,1,0,1,[]
+TAP5-1630,tapestry-5,remote,1,1,0,0,0,0,1,[]
+TAP5-1727,tapestry-5,unresolved,1,1,0,5,1,0,0,[]
+TAP5-2249,tapestry-5,remote,2,2,0,0,0,0,0,[]
+TAP5-2396,tapestry-5,same_file,1,1,0,0,0,0,0,[]
+TAP5-2421,tapestry-5,remote,8,2,6,0,1,0,1,"[""plastic/src/main/java/org/apache/tapestry5/internal/plastic/MethodAdviceManager.java:346-354 doBuild"",""plastic/src/main/java/org/apache/tapestry5/internal/plastic/MethodAdviceManager.java:57-85 MethodAdviceManager"",""plastic/src/main/java/org/apache/tapestry5/internal/plastic/PlasticClassPool.java:447-460 getPlasticClassTransformation"",""plastic/src/main/java/org/apache/tapestry5/internal/plastic/PlasticClassPool.java:512-514 createTransformation"",""plastic/src/main/java/org/apache/tapestry5/internal/plastic/PlasticClassPool.java:516-565 createTransformation"",""plastic/src/main/java/org/apache/tapestry5/internal/plastic/PlasticClassPool.java:572-584 readClassNode""]"
+TAP5-2469,tapestry-5,same_file,1,1,0,0,0,0,0,[]
+TAP5-2531,tapestry-5,logger,1,1,0,0,0,0,0,[]
+TAP5-2605,tapestry-5,remote,1,1,0,0,0,0,0,[]
+TAP5-2661,tapestry-5,remote,3,3,0,2,1,0,1,[]
+TAP5-342,tapestry-5,unresolved,1,1,0,0,0,0,0,[]
+TAP5-413,tapestry-5,unresolved,3,3,0,0,2,0,1,[]
+TAP5-507,tapestry-5,unresolved,6,5,1,0,1,0,1,"[""tapestry-core/src/main/java/org/apache/tapestry5/internal/services/MarkupWriterImpl.java:131-134 ensureCurrentElement""]"
+TAP5-578,tapestry-5,unresolved,3,2,1,0,0,0,0,"[""tapestry-core/src/main/java/org/apache/tapestry5/internal/services/InternalClassTransformationImpl.java:1607-1623 makeReadOnly""]"
+TAP5-631,tapestry-5,logger,2,2,0,0,0,0,0,[]
+TAP5-871,tapestry-5,same_file,1,1,0,0,0,0,0,[]
+CAY-1050,cayenne,remote,3,3,0,0,2,0,1,[]
+CAY-1224,cayenne,remote,2,2,0,0,0,0,1,[]
+CAY-1245,cayenne,unresolved,11,11,0,0,0,0,1,[]
+CAY-1361,cayenne,unresolved,1,1,0,0,0,0,0,[]
+CAY-1444,cayenne,unresolved,1,1,0,0,0,0,0,[]
+CAY-2016,cayenne,same_file,5,5,0,0,0,0,0,[]
+CAY-2077,cayenne,unresolved,184,176,8,0,0,0,1,"[""cayenne-server/src/main/java/org/apache/cayenne/access/jdbc/RowDescriptorBuilder.java:63-89 getDescriptor"",""cayenne-server/src/main/java/org/apache/cayenne/access/jdbc/RowDescriptorBuilder.java:95-132 mergeResultSetAndPresetColumns"",""cayenne-server/src/main/java/org/apache/cayenne/access/types/ExtendedEnumType.java:127-136 register"",""cayenne-server/src/main/java/org/apache/cayenne/dba/hsqldb/HSQLQualifierTranslator.java:40-58 appendLikeEscapeCharacter"",""cayenne-server/src/main/java/org/apache/cayenne/dba/mysql/MySQLQualifierTranslator.java:36-54 appendLikeEscapeCharacter"",""cayenne-server/src/main/java/org/apache/cayenne/query/SelectQueryPrefetchRouterAction.java:62-121 startDisjointPrefetch"",""cayenne-server/src/main/java/org/apache/cayenne/remote/RemoteIncrementalFaultList.java:196-247 resolveInterval"",""modeler/cayenne-modeler/src/main/java/org/apache/cayenne/pref/CayenneProjectPreferences.java:38-49 CayenneProjectPreferences""]"
+CAY-2204,cayenne,unresolved,1,1,0,0,0,0,0,[]
+CAY-2318,cayenne,remote,19,18,1,3,7,0,0,"[""modeler/cayenne-modeler/src/main/java/org/apache/cayenne/modeler/editor/SQLTemplateScriptsTab.java:123-127 valueChanged""]"
+CAY-2429,cayenne,remote,1,1,0,0,0,0,1,[]
+OPENEJB-1049,tomee,logger,10,10,0,0,2,0,0,[]
+OPENEJB-1245,tomee,unresolved,2,2,0,0,0,0,0,[]
+OPENEJB-1300,tomee,unresolved,2,1,1,0,0,0,0,"[""container/openejb-core/src/main/java/org/apache/openejb/util/PassthroughFactory.java:27-29 create""]"
+OPENEJB-1441,tomee,unresolved,6,6,0,0,0,0,1,[]
+OPENEJB-1713,tomee,unresolved,2,0,2,0,0,0,0,"[""container/openejb-osgi/src/main/java/org/apache/openejb/core/osgi/impl/Deployer.java:115-131 registerService"",""container/openejb-osgi/src/main/java/org/apache/openejb/core/osgi/impl/Deployer.java:45-54 bundleChanged""]"
+OPENEJB-1717,tomee,remote,1,1,0,0,0,0,1,[]
+OPENEJB-259,tomee,same_file,3,3,0,0,0,0,1,[]
+OPENEJB-515,tomee,unresolved,4,4,0,0,7,0,1,[]
+OPENEJB-707,tomee,unresolved,1,1,0,0,0,0,0,[]
+OPENEJB-715,tomee,unresolved,1,1,0,0,0,0,0,[]
+OPENEJB-767,tomee,logger,20,19,1,0,0,0,1,"[""container/openejb-core/src/main/java/org/apache/openejb/config/DeploymentLoader.java:860-910 discoverModuleType""]"
+OPENEJB-804,tomee,same_file,1,1,0,0,0,0,0,[]
+OPENEJB-824,tomee,unresolved,1,1,0,0,0,0,1,[]
+OPENEJB-873,tomee,same_file,1,1,0,0,0,0,0,[]
+TOMEE-1013,tomee,unresolved,5,5,0,0,1,0,0,[]
+TOMEE-1265,tomee,unmapped,0,0,0,0,0,0,0,[]
+TOMEE-1521,tomee,logger,2,2,0,0,0,0,0,[]
+TOMEE-1828,tomee,unresolved,1,1,0,0,0,0,1,[]
+TOMEE-1983,tomee,unresolved,1,1,0,0,0,0,1,[]
+TOMEE-2050,tomee,unresolved,1,0,1,0,0,0,0,"[""container/openejb-core/src/main/java/org/apache/openejb/resource/GeronimoTransactionManagerFactory.java:56-121 create""]"
+TOMEE-2253,tomee,unresolved,3,3,0,0,0,0,1,[]
+TOMEE-27,tomee,unresolved,3,3,0,0,0,0,1,[]
+TOMEE-2968,tomee,unresolved,6,6,0,3,8,0,0,[]
+TOMEE-36,tomee,logger,2,2,0,0,0,0,0,[]
+TOMEE-3779,tomee,unresolved,1,1,0,0,0,0,1,[]
+TOMEE-3824,tomee,unmapped,0,0,0,0,1,0,0,[]
+TOMEE-4011,tomee,unresolved,1,1,0,1,1,0,0,[]
+TOMEE-4295,tomee,remote,1,1,0,1,0,0,0,[]
+TOMEE-4561,tomee,unresolved,3,3,0,1,1,0,0,[]
+TOMEE-4595,tomee,unresolved,1,1,0,0,0,0,0,[]
+TOMEE-515,tomee,unresolved,1,1,0,0,0,0,0,[]
+OLINGO-1280,olingo-odata4,unmapped,0,0,0,1,2,0,0,[]
+OLINGO-714,olingo-odata4,unresolved,27,26,1,0,0,0,1,"[""lib/server-tecsvc/src/main/java/org/apache/olingo/server/tecsvc/data/DataCreator.java:423-426 createETTwoKeyTwoPrimEntity""]"
+AIRAVATA-112,airavata,logger,3,2,1,0,0,0,0,"[""modules/ws-messenger/messagebroker/src/main/java/org/apache/airavata/wsmg/commons/storage/WsmgPersistantStorage.java:71-109 WsmgPersistantStorage""]"
+AIRAVATA-1164,airavata,logger,1,1,0,0,0,0,0,[]
+AIRAVATA-1266,airavata,unresolved,2,2,0,0,2,0,0,[]
+AIRAVATA-1495,airavata,same_file,3,3,0,0,0,0,1,[]
+AIRAVATA-151,airavata,unmapped,0,0,0,0,0,0,0,[]
+AIRAVATA-154,airavata,unresolved,1,1,0,0,0,0,0,[]
+AIRAVATA-182,airavata,unmapped,0,0,0,0,0,0,0,[]
+AIRAVATA-2276,airavata,unresolved,1,1,0,0,0,0,0,[]
+AIRAVATA-2290,airavata,remote,1,1,0,0,0,0,1,[]
+AIRAVATA-2294,airavata,logger,2,2,0,0,0,0,0,[]
+AIRAVATA-2594,airavata,unmapped,0,0,0,1,1,0,0,[]
+AIRAVATA-2664,airavata,logger,46,46,0,2,0,0,0,[]
+AIRAVATA-2665,airavata,unresolved,1,1,0,0,0,0,0,[]
+AIRAVATA-2820,airavata,unresolved,4,4,0,2,1,0,0,[]
+AIRAVATA-2822,airavata,remote,1,1,0,0,0,0,0,[]
+AIRAVATA-2825,airavata,adjacent,1,1,0,0,0,0,0,[]
+AIRAVATA-2981,airavata,remote,1,1,0,0,0,0,0,[]
+AIRAVATA-3022,airavata,unresolved,1,1,0,0,0,0,0,[]
+AIRAVATA-3269,airavata,unmapped,0,0,0,1,1,0,0,[]
+AIRAVATA-3293,airavata,unmapped,0,0,0,1,1,0,0,[]
+AIRAVATA-39,airavata,unresolved,2,1,1,1,1,0,0,"[""ws-messaging/messagebroker/src/samples/wse-multiple-producers-consumers-topics/src/wsmg/samples/wse/Producer.java:49-87 run""]"
+AIRAVATA-699,airavata,remote,128,128,0,0,0,0,0,[]
+AIRAVATA-711,airavata,unresolved,2,2,0,0,0,0,0,[]
+AIRAVATA-752,airavata,unresolved,28,25,3,11,15,0,0,"[""modules/gfac-core/src/main/java/org/apache/airavata/gfac/GFacException.java:25-27 GFacException"",""modules/gfac-core/src/main/java/org/apache/airavata/gfac/handler/GridFTPInputHandler.java:55-84 invoke"",""modules/gfac-core/src/main/java/org/apache/airavata/gfac/provider/impl/BESProvider.java:166-172 dispose""]"
+AIRAVATA-879,airavata,logger,4,3,1,1,6,0,1,"[""modules/registry/airavata-registry-service/src/main/java/org/apache/airavata/registry/services/RegistryService.java:95-153 initializeDB""]"
+AIRAVATA-882,airavata,remote,31,29,2,14,18,0,0,"[""modules/gfac-core/src/main/java/org/apache/airavata/gfac/provider/impl/SSHProvider.java:138-212 createShellScript"",""modules/gfac-core/src/main/java/org/apache/airavata/gfac/utils/GFacUtils.java:455-457 updateApplicationJobStatus""]"
+AIRAVATA-969,airavata,logger,1,1,0,0,0,0,0,[]

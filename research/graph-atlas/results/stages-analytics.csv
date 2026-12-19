@@ -1,0 +1,115 @@
+issue,repo,scope,hypothesis,delta_tags,strict,outside,substantive_display,stage,gold,changed,prior,retrieved,complete_pool,sliced,via,logs,logpaths,frames,distant,decoded,priority,history,routes,producers,paired,hidden,split
+CALCITE-1213,calcite,unresolved,,cleanup boundary handling state mutation representation config network,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CALCITE-1215,calcite,unresolved,,handling,0,0,1,hit,4,4,1,1,0,0,,0,0,0,0,0,0,1,1,1,1,1,1
+CALCITE-1325,calcite,unresolved,,network,0,0,1,hit,3,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+CALCITE-1327,calcite,unresolved,,boundary,0,0,0,rank,10,10,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CALCITE-1590,calcite,unresolved,,representation,0,0,0,rank,49,49,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CALCITE-1602,calcite,unresolved,,async boundary handling mutation representation,0,0,1,hit,61,58,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+CALCITE-1829,calcite,remote,,boundary representation,1,1,1,hit,2,2,1,1,1,1,guard,1,1,0,1,1,0,1,1,1,1,1,1
+CALCITE-2005,calcite,unresolved,,boundary,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CALCITE-2113,calcite,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CALCITE-2303,calcite,unresolved,,boundary,0,0,0,rank,3,3,1,1,0,0,,0,0,0,1,1,0,0,1,0,1,0,0
+CALCITE-2305,calcite,unmapped,,boundary representation config,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CALCITE-2932,calcite,unresolved,,,0,0,0,rank,1,1,1,1,1,0,,0,0,0,1,0,0,0,0,0,0,1,1
+CALCITE-3055,calcite,unresolved,,boundary mutation representation,0,0,0,retrieval,8,8,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CALCITE-3140,calcite,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CALCITE-3915,calcite,unresolved,,boundary handling mutation representation,0,0,1,hit,13,13,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+CALCITE-4491,calcite,unresolved,,boundary,0,0,0,retrieval,2,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CALCITE-4702,calcite,unresolved,,boundary mutation config,0,0,0,rank,3,3,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CALCITE-4861,calcite,unresolved,,boundary config,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CALCITE-5011,calcite,unresolved,,async boundary handling log mutation representation config network,0,0,0,rank,8,8,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CALCITE-5171,calcite,unresolved,,boundary handling mutation representation config,0,0,1,hit,4,4,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+CALCITE-6346,calcite,unresolved,,boundary,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CALCITE-6664,calcite,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CALCITE-7663,calcite,unresolved,,boundary mutation,0,0,0,retrieval,2,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CALCITE-913,calcite,unresolved,,cleanup boundary handling mutation representation config network,0,0,0,rank,37,9,1,1,0,0,,0,0,0,0,0,0,1,0,0,0,1,1
+CALCITE-983,calcite,unresolved,,boundary mutation representation network,0,0,0,rank,10,10,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SAMZA-1023,samza,logger,,async log config,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+SAMZA-1275,samza,unresolved,,boundary log mutation config,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+SAMZA-1282,samza,adjacent,,async cleanup boundary handling log mutation representation config network,0,0,1,hit,10,7,1,1,0,1,argument,1,1,1,1,1,1,1,1,1,1,1,1
+SAMZA-1359,samza,logger,,async cleanup boundary log mutation config network,0,0,0,rank,1,1,1,1,1,1,argument,1,1,0,0,0,0,0,0,0,0,0,0
+SAMZA-142,samza,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SAMZA-1523,samza,logger,,boundary handling log mutation config network,0,0,1,hit,10,10,1,1,1,1,argument expression field guard,1,1,1,1,1,1,1,1,1,1,1,1
+SAMZA-1824,samza,logger,,async boundary handling log mutation representation config,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SAMZA-1900,samza,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SAMZA-2510,samza,logger,,cleanup boundary handling log,0,0,0,rank,2,2,1,1,1,0,,0,1,0,0,0,0,0,0,0,0,0,0
+SAMZA-699,samza,adjacent,,,0,0,0,rank,1,1,1,1,1,1,guard,0,1,0,0,0,0,0,0,0,0,0,0
+SAMZA-723,samza,unresolved,,async cleanup boundary handling log mutation representation config,0,0,0,rank,8,7,1,1,0,0,,0,0,0,1,0,0,0,0,0,0,0,0
+SAMZA-789,samza,unresolved,,boundary log,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+SAMZA-846,samza,logger,,log representation network,0,0,0,rank,2,2,1,1,1,0,,1,1,0,1,1,0,1,0,0,1,1,1
+SAMZA-922,samza,unresolved,,boundary network,0,0,0,rank,2,2,1,1,1,0,,1,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-1117,sqoop,adjacent,,boundary handling,0,0,0,rank,1,1,1,1,1,0,,0,0,1,0,0,0,0,0,0,0,0,0
+SQOOP-1179,sqoop,unresolved,,config,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+SQOOP-1226,sqoop,remote,,cleanup handling,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-1329,sqoop,same_file,,handling log network,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-1370,sqoop,remote,,boundary handling log,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+SQOOP-1387,sqoop,remote,,boundary handling log,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+SQOOP-1400,sqoop,remote,,boundary log mutation config,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-1423,sqoop,logger,,boundary config,0,0,0,rank,1,1,1,1,1,1,expression,1,1,1,0,0,1,0,0,0,0,0,0
+SQOOP-1437,sqoop,unmapped,,mutation,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-1685,sqoop,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-1764,sqoop,remote,,async boundary mutation,0,0,0,rank,10,10,1,1,0,1,expression guard,0,0,0,1,1,1,1,0,0,1,1,1
+SQOOP-1890,sqoop,logger,,mutation config,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,1,0,0,0,0,0,0
+SQOOP-2103,sqoop,remote,,handling mutation representation,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+SQOOP-2290,sqoop,unresolved,,boundary handling,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+SQOOP-2349,sqoop,remote,,boundary handling state mutation representation config network,1,0,1,hit,6,4,1,1,0,0,,0,0,0,0,0,0,1,1,1,1,1,1
+SQOOP-2387,sqoop,unresolved,,boundary handling mutation representation,0,0,1,hit,14,12,1,1,0,1,expression field,0,0,1,1,1,1,1,1,1,1,1,1
+SQOOP-2399,sqoop,logger,,boundary handling config,0,0,1,hit,5,5,1,1,1,1,argument,1,1,1,1,1,1,1,1,1,1,0,1
+SQOOP-2535,sqoop,logger,,boundary handling mutation config,0,0,0,rank,3,3,1,1,1,1,argument expression,1,1,1,0,0,1,0,0,0,0,0,0
+SQOOP-2582,sqoop,remote,,boundary config,0,0,1,hit,1,1,1,1,1,1,expression guard,0,0,1,1,1,1,1,1,1,1,0,1
+SQOOP-2617,sqoop,unresolved,,log representation,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-2745,sqoop,remote,,,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-2779,sqoop,remote,,boundary config,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-2783,sqoop,unresolved,,representation config,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-2787,sqoop,remote,,boundary mutation config,1,1,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-2864,sqoop,remote,,boundary mutation representation,1,1,0,retrieval,3,3,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-2896,sqoop,remote,,boundary mutation config,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-2949,sqoop,unresolved,,boundary mutation representation,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-2990,sqoop,unresolved,,mutation,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-3061,sqoop,remote,,boundary handling config,0,0,1,hit,1,1,1,1,1,1,expression guard,0,0,1,1,1,1,1,1,1,1,0,1
+SQOOP-3082,sqoop,remote,,mutation representation,1,1,1,hit,1,1,1,1,1,0,,0,0,0,1,1,0,1,1,1,1,1,1
+SQOOP-3123,sqoop,same_file,,boundary mutation representation config,0,0,1,hit,8,8,1,1,0,0,,0,1,0,0,1,0,0,1,1,1,1,1
+SQOOP-3139,sqoop,same_file,,boundary mutation representation,0,0,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-3152,sqoop,unresolved,,mutation representation,0,0,1,hit,1,1,1,1,1,1,expression,1,1,1,1,1,1,1,1,1,1,0,1
+SQOOP-3159,sqoop,same_file,,boundary log mutation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-3243,sqoop,unresolved,,cleanup boundary,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+SQOOP-330,sqoop,adjacent,,boundary handling representation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-332,sqoop,remote,,mutation representation,0,0,1,hit,1,1,1,1,1,1,expression,1,0,1,1,1,1,1,1,1,1,0,1
+SQOOP-3330,sqoop,logger,,boundary config,0,0,0,rank,2,2,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+SQOOP-3435,sqoop,remote,,,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+SQOOP-359,sqoop,adjacent,,boundary handling,0,0,1,hit,2,2,1,1,1,1,argument,1,0,1,1,1,1,1,1,1,1,1,1
+SQOOP-392,sqoop,unresolved,,representation network,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-468,sqoop,remote,,boundary,1,1,1,hit,1,1,1,1,1,0,,1,1,0,1,0,0,1,1,1,1,1,1
+SQOOP-473,sqoop,same_file,,config,0,0,1,hit,12,12,1,1,1,1,argument expression field,0,0,1,1,1,1,1,1,1,1,0,1
+SQOOP-474,sqoop,remote,,boundary config,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,1,1,0,1,1,1
+SQOOP-481,sqoop,remote,,,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-482,sqoop,remote,,mutation representation,1,1,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-505,sqoop,remote,,mutation,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-585,sqoop,same_file,,,0,0,0,rank,4,4,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-599,sqoop,unresolved,,async handling log config,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+SQOOP-616,sqoop,unresolved,,boundary,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+SQOOP-891,sqoop,remote,,,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MAHOUT-1047,mahout,remote,,async cleanup boundary handling log mutation,1,1,0,rank,6,5,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MAHOUT-1077,mahout,remote,,,0,0,1,hit,1,1,1,1,1,1,argument,1,1,0,1,1,1,1,1,1,1,0,0
+MAHOUT-1349,mahout,remote,,boundary,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MAHOUT-1370,mahout,unresolved,,log,0,0,1,hit,1,1,1,1,1,0,,1,1,1,1,1,1,1,1,1,1,0,1
+MAHOUT-1380,mahout,logger,,,0,0,0,rank,1,1,1,1,1,1,argument expression,1,1,1,0,0,1,0,0,0,0,0,0
+MAHOUT-186,mahout,unresolved,,boundary mutation config,0,0,1,hit,2,2,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+MAHOUT-197,mahout,unresolved,,mutation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MAHOUT-339,mahout,unresolved,,boundary handling representation config,0,0,0,rank,3,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MAHOUT-347,mahout,unresolved,,,0,0,0,rank,1,1,1,1,1,1,argument expression,0,0,0,0,0,0,0,0,0,0,0,0
+MAHOUT-377,mahout,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MAHOUT-428,mahout,unresolved,,mutation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,1,0,0,0,0,0,0,0,0
+MAHOUT-461,mahout,logger,,handling representation config,0,0,0,rank,4,4,1,1,1,1,argument,1,1,1,0,0,1,0,0,0,0,0,0
+MAHOUT-546,mahout,unresolved,,boundary mutation,0,0,1,hit,2,2,1,1,1,0,,0,0,0,1,0,0,0,0,1,0,1,1
+MAHOUT-587,mahout,logger,,async handling representation config,0,0,0,rank,12,12,1,1,1,1,catch,1,1,1,1,1,1,0,1,0,0,1,1
+MAHOUT-632,mahout,logger,,async cleanup boundary handling mutation representation config,0,0,0,rank,17,14,1,1,1,1,argument value,1,1,0,0,0,0,0,0,0,0,0,0
+MAHOUT-784,mahout,unresolved,,boundary mutation representation config,0,0,0,rank,15,1,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+MAHOUT-816,mahout,unresolved,,,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+MAHOUT-871,mahout,remote,,,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+CRUNCH-138,crunch,remote,,config,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+CRUNCH-502,crunch,unresolved,,boundary state mutation config,0,0,1,hit,4,3,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+CRUNCH-53,crunch,unresolved,,,0,0,1,hit,4,4,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+CRUNCH-568,crunch,unresolved,,handling,0,0,0,retrieval,2,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CRUNCH-696,crunch,unresolved,,boundary handling log,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+OPENNLP-818,opennlp,unresolved,,handling config,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0

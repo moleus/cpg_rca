@@ -96,10 +96,18 @@ def prepare(group):
 
 def compile_graphs(output, group, todo, receivers=False):
     def batch(paths, retry=True):
+        large = any(
+            sum(
+                (folder / f).stat().st_size
+                for f in (folder / "paths").read_text().splitlines()
+            )
+            > 4 * 1024**2
+            for folder in paths
+        )
         result = subprocess.run(
             [
                 "java",
-                "-Xmx768m",
+                "-Xmx2560m" if large else "-Xmx768m",
                 "-Datlas.receivers=" + str(receivers).lower(),
                 "-cp",
                 output,

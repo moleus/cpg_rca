@@ -1,0 +1,29 @@
+issue,hypothesis,patch_observation
+CALCITE-1829,conversion_schema,Literal extraction for predicate implication now asks for the target type including temporal representations
+SQOOP-1226,lifecycle,The file loader closes a shared filesystem in finally. Later work sees a closed handle
+SQOOP-1400,validation_config,MySQL default fetch size forces streaming while metadata access needs another statement
+SQOOP-2349,validation_config,The metadata connection uses a fixed isolation level where an option is needed
+SQOOP-2745,conversion_schema,The Oracle datetime splitter overload no longer matches the superclass signature with a split limit
+SQOOP-2779,validation_config,Stored job arguments lose a schema option during child argument splitting
+SQOOP-2787,validation_config,The automatic streaming fetch size is inappropriate for some MySQL operations and driver combinations. Related to SQOOP-1400
+SQOOP-2864,conversion_schema,A quote in a database column name is copied into generated Java without escaping
+SQOOP-2896,validation_config,Job execution needs to merge invocation arguments with saved child options. The change revisits the same method as SQOOP-2779
+SQOOP-3082,conversion_schema,A resumed datetime split renders the last record value without literal delimiters
+SQOOP-468,conversion_schema,The bounding query needs to qualify the split column through a subquery alias
+SQOOP-474,validation_config,Specifying a split column generates a needless bounding query for a single mapper
+SQOOP-481,validation_config,A missing column key leaves a null for later unboxing. The replacement map reports the invalid key explicitly
+SQOOP-482,observability,The mapper uses multiple output writes per row and inflates the record count
+SQOOP-505,validation_config,An untrimmed jar path in connector configuration breaks file lookup
+SQOOP-891,conversion_schema,Extracting just the path drops the filesystem identity before split creation
+MAHOUT-1047,lifecycle,Model worker pools need explicit shutdown at the end of training
+MAHOUT-1349,conversion_schema,A dense array sized by entry count cannot hold the largest sparse dictionary index
+TAP5-2249,lifecycle,An empty conditional body disrupts the paired render and cleanup callbacks
+TAP5-2421,conversion_schema,Generated advice installs catch blocks for unchecked exceptions and produces a verification failure
+CAY-1050,validation_config,Adapter defaults and table creation need to respect the detected storage engine
+CAY-2318,checkpoint_state,Refreshing the document during editing can invalidate undo history. Multiple UI edits change together
+TOMEE-4295,build_dependency,The embedded container scan misses the location supplying the endpoint implementation
+AIRAVATA-2290,lifecycle,Input staging needs to prepare the destination directory subject to path and task state
+AIRAVATA-2822,checkpoint_state,Status persistence may build a composite key with a null status identifier
+AIRAVATA-2981,checkpoint_state,The clone carries process and status data into a new experiment with incomplete keys
+AIRAVATA-699,lifecycle,Registry clients do not retain the session across requests. Many client methods change together
+AIRAVATA-882,uncertain,The report describes startup port discovery but the linked patch also changes unrelated database and service initialization

@@ -120,7 +120,7 @@ def signal(g, anchors, stack, keys, desc):
     )
 
 
-def analyze(r, desc):
+def analyze(r, desc, dest=None):
     d, h, more, val, c, s = [
         artifact(r, k)
         for k in ("remote", "handoff", "producer", "valueflow", "carriers", "scenarios")
@@ -137,7 +137,7 @@ def analyze(r, desc):
             dropped=[],
             extra=0,
         )
-    dest = base / "receiver" / r["issue"]
+    dest = dest or base / "receiver" / r["issue"]
     actual = (dest / "paths").read_text().splitlines()
     dropped = sorted(set(names) - set(actual))
     assert len(dropped) <= 1

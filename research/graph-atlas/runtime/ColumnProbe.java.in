@@ -1,0 +1,100 @@
+import java.io.IOException;
+import java.sql.*;
+import java.util.*;
+import java.util.Date;
+import java.text.*;
+import javax.sql.rowset.*;
+import org.apache.commons.logging.*;
+import org.apache.sqoop.util.SqlTypeMap;
+
+public class ColumnProbe {
+    static final Log LOG = LogFactory.getLog("probe");
+    static final String SUBSTITUTE_TOKEN = "$CONDITIONS";
+    static class ConnManager {
+        public Map<String,Integer> getColumnTypes(String s) { throw new AssertionError(); }
+        public Map<String,Integer> getColumnTypesForQuery(String s) { throw new AssertionError(); }
+        public String[] getColumnNames(String s) { throw new AssertionError(); }
+        public String[] getColumnNamesForQuery(String s) { throw new AssertionError(); }
+        public String toHiveType(String table, String column, int type) {
+            if (type != Types.INTEGER) throw new AssertionError();
+            return "INT";
+        }
+    }
+    static class SqlManager extends ConnManager {
+        String key;
+        boolean released;
+        SqlManager(String key) { this.key=key; }
+        String getColTypesQuery(String table) { return table; }
+        ResultSet execute(String stmt) throws SQLException {
+            var meta = new RowSetMetaDataImpl();
+            meta.setColumnCount(1);
+            meta.setColumnType(1,Types.INTEGER);
+            meta.setColumnName(1,key);
+            meta.setColumnLabel(1,key);
+            meta.setSigned(1,true);
+            var results = RowSetProvider.newFactory().createCachedRowSet();
+            results.setMetaData(meta);
+            return results;
+        }
+        SqlManager getConnection() { return this; }
+        void commit() throws SQLException {}
+        void release() { released=true; }
+@PRODUCER@
+    }
+    static class Options {
+        String requested;
+        String[] getColumns() { return new String[]{requested}; }
+        Properties getMapColumnHive() { return new Properties(); }
+        String getSqlQuery() { return "query"; }
+        boolean doFailIfHiveTableExists() { return false; }
+        String getHivePartitionKey() { return null; }
+        char getOutputFieldDelim() { return ','; }
+        char getOutputRecordDelim() { return '\n'; }
+        String getCompressionCodec() { return null; }
+    }
+    static class HiveTypes {
+        static boolean isHiveTypeImprovised(int type) { return false; }
+    }
+    static class CodecMap {
+        static String LZOP="lzop";
+        static String getCodecClassName(String s) { throw new AssertionError(); }
+    }
+    static class TableDefWriter {
+        Options options = new Options();
+        ConnManager connManager;
+        String inputTableName="foo", outputTableName="out";
+        boolean commentsEnabled;
+        String getHiveOctalCharCode(int n) { return Integer.toOctalString(n); }
+@CONSUMER@
+    }
+    public static void main(String[] args) {
+        for (String mode : List.of("table","query","plain","checking"))
+            for (String key : List.of("I","i"))
+                for (String requested : List.of("I","i","other")) {
+                    var mgr=new SqlManager(key);
+                    var writer=new TableDefWriter();
+                    writer.connManager=mgr;
+                    writer.options.requested=requested;
+                    if (mode.equals("query")) writer.inputTableName=null;
+                    if (mode.equals("plain") || mode.equals("checking")) {
+                        Map<String,Integer> m=mode.equals("plain") ? new HashMap<>() : new SqlTypeMap<>();
+                        m.put(key,Types.INTEGER);
+                        writer.setColumnTypes(m);
+                    }
+                    String outcome="ok", site="-";
+                    try {
+                        String sql=writer.getCreateTableStmt();
+                        if (!sql.contains("`"+requested+"` INT")) throw new AssertionError();
+                    } catch (Exception ex) {
+                        outcome=ex.getClass().getSimpleName();
+                        var top=ex.getStackTrace()[0];
+                        if (ex instanceof IllegalArgumentException && !ex.getMessage().equals("column not found: "+requested))
+                            throw new AssertionError(ex);
+                        if (Arrays.stream(ex.getStackTrace()).anyMatch(e -> e.getMethodName().equals("getColumnTypesForRawQuery")))
+                            throw new AssertionError();
+                        site=top.getClassName().replaceFirst("^.*[.$]","")+"."+top.getMethodName()+"@"+top.getLineNumber();
+                    }
+                    System.out.println(String.join("\t",mode,key,requested,""+mgr.released,outcome,site));
+                }
+    }
+}

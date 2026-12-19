@@ -1,0 +1,87 @@
+issue,repo,scope,hypothesis,delta_tags,strict,outside,substantive_display,stage,gold,changed,prior,retrieved,complete_pool,sliced,via,logs,logpaths,frames,distant,decoded,priority,history,routes,producers,paired,hidden,split
+TAP5-1090,tapestry-5,unresolved,,boundary handling representation,0,0,1,hit,6,6,1,1,1,1,argument expression field,0,0,1,1,1,1,1,1,1,1,1,1
+TAP5-1630,tapestry-5,remote,,,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+TAP5-1727,tapestry-5,unresolved,,config,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,1,0,1,1,0,1,1,1
+TAP5-2249,tapestry-5,remote,,async,1,1,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAP5-2396,tapestry-5,same_file,,boundary handling,0,0,0,rank,1,1,1,1,1,1,argument,0,0,0,0,0,0,0,0,0,0,0,0
+TAP5-2421,tapestry-5,remote,,async boundary handling log mutation representation,1,1,1,hit,8,2,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+TAP5-2469,tapestry-5,same_file,,,0,0,0,rank,1,1,1,1,1,1,argument,0,0,0,0,0,0,0,0,0,0,0,0
+TAP5-2531,tapestry-5,logger,,boundary log representation,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+TAP5-2605,tapestry-5,remote,,handling representation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,1,0,0,0,0,0
+TAP5-2661,tapestry-5,remote,,boundary handling mutation representation config network,0,0,1,hit,3,3,1,1,0,1,expression,0,0,1,1,1,1,1,1,1,1,1,1
+TAP5-342,tapestry-5,unresolved,,,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAP5-413,tapestry-5,unresolved,,boundary network,0,0,1,hit,3,3,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,1,1,0,1
+TAP5-507,tapestry-5,unresolved,,boundary handling mutation,0,0,1,hit,6,5,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,1,1
+TAP5-578,tapestry-5,unresolved,,boundary handling representation config,0,0,0,rank,3,2,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAP5-631,tapestry-5,logger,,,0,0,0,rank,2,2,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+TAP5-871,tapestry-5,same_file,,mutation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CAY-1050,cayenne,remote,,boundary mutation config,1,1,1,hit,3,3,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+CAY-1224,cayenne,remote,,cleanup boundary handling mutation representation,0,0,1,hit,2,2,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+CAY-1245,cayenne,unresolved,,boundary,0,0,1,hit,11,11,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+CAY-1361,cayenne,unresolved,,mutation,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CAY-1444,cayenne,unresolved,,boundary state,0,0,0,rank,1,1,1,1,1,1,argument,0,0,0,0,0,0,0,0,0,0,1,1
+CAY-2016,cayenne,same_file,,boundary,0,0,0,rank,5,5,1,1,0,1,argument,1,1,0,0,0,0,0,0,0,0,0,0
+CAY-2077,cayenne,unresolved,,async cleanup boundary handling log state mutation representation config network,0,0,1,hit,184,176,1,1,0,1,argument expression field,1,1,1,1,1,1,1,1,1,1,0,1
+CAY-2204,cayenne,unresolved,,boundary,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CAY-2318,cayenne,remote,,boundary handling mutation config,1,1,0,rank,19,18,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CAY-2429,cayenne,remote,,,0,0,1,hit,1,1,1,1,1,1,expression guard,0,0,1,1,1,1,1,1,1,1,0,1
+OPENEJB-1049,tomee,logger,,async boundary handling mutation,0,0,0,rank,10,10,1,1,0,1,argument,1,1,1,0,0,1,0,0,0,0,0,0
+OPENEJB-1245,tomee,unresolved,,,0,0,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OPENEJB-1300,tomee,unresolved,,,0,0,0,rank,2,1,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OPENEJB-1441,tomee,unresolved,,cleanup handling,0,0,1,hit,6,6,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+OPENEJB-1713,tomee,unresolved,,cleanup,0,0,0,no_token_change,2,0,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,1,1
+OPENEJB-1717,tomee,remote,,boundary,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+OPENEJB-259,tomee,same_file,,config,0,0,1,hit,3,3,1,1,1,1,argument,1,1,0,1,1,0,1,1,1,1,1,1
+OPENEJB-515,tomee,unresolved,,boundary handling state mutation,0,0,1,hit,4,4,1,1,0,1,expression,1,1,1,1,1,1,1,1,1,1,0,1
+OPENEJB-707,tomee,unresolved,,boundary,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OPENEJB-715,tomee,unresolved,,handling log,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OPENEJB-767,tomee,logger,,boundary handling state mutation representation network,0,0,1,hit,20,19,1,1,0,1,argument guard value,1,1,0,1,1,0,1,1,1,1,1,1
+OPENEJB-804,tomee,same_file,,boundary,0,0,0,rank,1,1,1,1,1,1,argument expression,0,0,1,0,0,1,0,0,0,0,0,0
+OPENEJB-824,tomee,unresolved,,boundary state,0,0,1,hit,1,1,1,1,1,0,,0,0,0,1,1,0,1,1,1,1,1,1
+OPENEJB-873,tomee,same_file,,boundary,0,0,0,rank,1,1,1,1,1,1,expression guard,0,0,0,0,0,0,0,0,0,0,0,0
+TOMEE-1013,tomee,unresolved,,async cleanup boundary handling mutation config network,0,0,0,retrieval,5,5,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TOMEE-1265,tomee,unmapped,,handling,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TOMEE-1521,tomee,logger,,boundary mutation,0,0,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TOMEE-1828,tomee,unresolved,,boundary config,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+TOMEE-1983,tomee,unresolved,,boundary,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+TOMEE-2050,tomee,unresolved,,async boundary handling mutation config network,0,0,0,no_token_change,1,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TOMEE-2253,tomee,unresolved,,async cleanup boundary handling mutation,0,0,1,hit,3,3,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+TOMEE-27,tomee,unresolved,,boundary,0,0,1,hit,3,3,1,1,1,1,guard,0,0,1,1,1,1,1,1,1,1,0,0
+TOMEE-2968,tomee,unresolved,,boundary mutation representation config,0,0,0,retrieval,6,6,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TOMEE-36,tomee,logger,,boundary handling mutation config,0,0,0,rank,2,2,1,1,1,1,argument,0,0,1,0,0,1,0,0,0,0,0,0
+TOMEE-3779,tomee,unresolved,,boundary mutation config,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+TOMEE-3824,tomee,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TOMEE-4011,tomee,unresolved,,async representation,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TOMEE-4295,tomee,remote,,boundary handling mutation,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TOMEE-4561,tomee,unresolved,,mutation representation config network,0,0,0,rank,3,3,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TOMEE-4595,tomee,unresolved,,network,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TOMEE-515,tomee,unresolved,,,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OLINGO-1280,olingo-odata4,unmapped,,cleanup boundary handling representation network,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OLINGO-714,olingo-odata4,unresolved,,boundary mutation representation config,0,0,1,hit,27,26,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+AIRAVATA-112,airavata,logger,,cleanup boundary handling state mutation,0,0,0,rank,3,2,1,1,1,1,argument catch expression field guard,1,1,1,0,0,1,0,0,0,0,0,0
+AIRAVATA-1164,airavata,logger,,boundary mutation,0,0,0,rank,1,1,1,1,1,1,catch,1,1,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-1266,airavata,unresolved,,async representation config,0,0,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-1495,airavata,same_file,,boundary network,0,0,0,rank,3,3,1,1,1,1,argument,1,1,0,1,0,0,0,0,0,0,0,0
+AIRAVATA-151,airavata,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-154,airavata,unresolved,,boundary,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-182,airavata,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-2276,airavata,unresolved,,mutation,0,0,0,rank,1,1,1,1,1,1,expression,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-2290,airavata,remote,,boundary handling,1,1,1,hit,1,1,1,1,1,1,argument,0,0,0,1,1,0,1,1,1,1,1,1
+AIRAVATA-2294,airavata,logger,,handling mutation representation config,0,0,0,rank,2,2,1,1,1,1,expression,1,0,1,0,0,1,0,0,0,0,0,0
+AIRAVATA-2594,airavata,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-2664,airavata,logger,,cleanup boundary handling mutation representation config,0,0,0,rank,46,46,1,1,0,1,argument catch expression,1,1,1,0,0,1,1,1,0,1,0,0
+AIRAVATA-2665,airavata,unresolved,,,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-2820,airavata,unresolved,,,0,0,0,retrieval,4,4,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-2822,airavata,remote,,boundary mutation,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-2825,airavata,adjacent,,boundary mutation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-2981,airavata,remote,,boundary mutation,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-3022,airavata,unresolved,,boundary handling log mutation config,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-3269,airavata,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-3293,airavata,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-39,airavata,unresolved,,cleanup handling config network,0,0,0,retrieval,2,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-699,airavata,remote,,async mutation config network,1,1,0,rank,128,128,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-711,airavata,unresolved,,handling representation,0,0,0,rank,2,2,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-752,airavata,unresolved,,async cleanup boundary handling log mutation representation config network,0,0,0,rank,28,25,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-879,airavata,logger,,async boundary handling log mutation representation config network,0,0,1,hit,4,3,1,1,0,0,,1,0,1,1,1,1,1,1,1,1,0,1
+AIRAVATA-882,airavata,remote,,async cleanup boundary handling log state mutation representation config network,1,1,0,rank,31,29,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+AIRAVATA-969,airavata,logger,,boundary handling log,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0

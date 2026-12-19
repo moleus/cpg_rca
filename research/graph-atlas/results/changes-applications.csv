@@ -1,0 +1,87 @@
+issue,repo,scope,hypothesis,delta_tags,added,removed,patch_sha256,stage,call_reached,union_reached,frames,logs,logpaths,incident,complete,distant
+TAP5-1090,tapestry-5,unresolved,,boundary handling representation,22,9,145574a3c2b9640bc16a3467b0c02f53d7243ab97bf7c7bca22b80437f49870b,hit,,,1,0,0,1,1,1
+TAP5-1630,tapestry-5,remote,,,11,1,d085a0986bff191d82eab840f0b989add358e900529f89804acd444e35c5ee9d,hit,,,1,0,0,1,1,1
+TAP5-1727,tapestry-5,unresolved,,config,9,18,56e264ce77649c14fdc2f06acd170aed8a69e6a9f859b5648edaaeed2b6abeca,ranking_miss,,,0,1,1,1,0,0
+TAP5-2249,tapestry-5,remote,,async,6,3,759aa06cee33b1a42dcebac5c865f3ab018c7f2791e265ecbdba0159923159ab,ranking_miss,,,0,0,0,0,0,0
+TAP5-2396,tapestry-5,same_file,,boundary handling,1,1,90d5ced00030de7f9db560b57efd8ca9b34d084d217ab6497ef382a296ab641b,ranking_miss,,,0,0,0,0,0,0
+TAP5-2421,tapestry-5,remote,,async boundary handling log mutation representation,45,19,e94f5337d87a7afcc76fdda25a2190c722c9743e8f498b387eb54653d9b298b6,hit,,,0,1,1,1,1,1
+TAP5-2469,tapestry-5,same_file,,,1,1,8e0b62905828716997b57a656281cf9ae9990b009c5b93a125462a1a346a87d5,ranking_miss,,,0,0,0,0,0,0
+TAP5-2531,tapestry-5,logger,,boundary log representation,15,9,887830da2e83c137269121c4f5c37f4ca8ddc9d83ecc106084163e47ec903fba,ranking_miss,,,0,1,1,1,1,0
+TAP5-2605,tapestry-5,remote,,handling representation,3,2,250f8530771b853980e36d58c585b757cabd5e5b3b64383c0614ff20714b5c9c,ranking_miss,,,0,0,0,0,0,0
+TAP5-2661,tapestry-5,remote,,boundary handling mutation representation config network,18,12,5fdf861f1a207a63ee4856f220aaac98c33000a9176c11eaa0d0f5a9f779cd1b,hit,,,1,0,0,1,1,1
+TAP5-342,tapestry-5,unresolved,,,1,1,1264069b0994fc39a1d5b734a16b44f20d4c4a2fa6ef782b26d5d6a2aa9d4125,retrieval_miss,,,0,0,0,0,0,0
+TAP5-413,tapestry-5,unresolved,,boundary network,19,3,c9c3cbc12a49fd7de9e2c41fbe3f7214787c872a248816c857fba3c9f177c8e7,hit,,,1,0,0,1,1,1
+TAP5-507,tapestry-5,unresolved,,boundary handling mutation,61,10,0aab7920c02984e67f45648c8112684a3605abdbe857a36c1270cae41d204b86,hit,,,1,0,0,1,1,1
+TAP5-578,tapestry-5,unresolved,,boundary handling representation config,21,5,ed0a3dee1a74412fc89ae3a05284a276f7e1e8bc4d3883b7d47499376f9243a3,ranking_miss,,,0,0,0,0,0,0
+TAP5-631,tapestry-5,logger,,,1,0,30b95231596828041268ee56487d12eee3bdfb6a44ae65fe3ae2e405edad99f3,ranking_miss,,,0,1,1,1,1,0
+TAP5-871,tapestry-5,same_file,,mutation,1,1,d69327026fc3ff326dd4ef252569df0635f9746142870ea3a59619364abfddd0,ranking_miss,,,0,0,0,0,0,0
+CAY-1050,cayenne,remote,,boundary mutation config,22,7,e9982ecdbb7bf296e7713efe88a857e4f5421c5e6643dd08be16b10443e4f60b,hit,,,0,1,1,1,1,1
+CAY-1224,cayenne,remote,,cleanup boundary handling mutation representation,33,22,2999d853beaed51e0734f3262178295a5abb464576560c73a18407c1abc30e6f,hit,,,1,0,0,1,1,1
+CAY-1245,cayenne,unresolved,,boundary,30,10,7e3b753b9fe934a471fdb9f6969ac04ceb20b2571c2b843704780a6f2a7529f0,hit,,,1,0,0,1,1,1
+CAY-1361,cayenne,unresolved,,mutation,3,0,7dbac0fc369c15323e47fba41e9fc36f68fa0135ee6137816b3061f0210f2890,retrieval_miss,,,0,0,0,0,0,0
+CAY-1444,cayenne,unresolved,,boundary state,3,0,293337af71a6b939d1e42cf6a675128254098c10701961d583b96b9e0c4e7150,ranking_miss,,,0,0,0,0,0,0
+CAY-2016,cayenne,same_file,,boundary,3,20,f9cb50b2a9e6f3deaba2f84e6ee2bd1167c9e9a6292ceafb35770c401f46e98e,ranking_miss,,,0,1,1,0,0,0
+CAY-2077,cayenne,unresolved,,async cleanup boundary handling log state mutation representation config network,354,527,0e9fb8600127009baa7ba8b46f686db682ae3b1acbad3dbad25d620c991f0a9f,hit,,,1,1,1,1,1,1
+CAY-2204,cayenne,unresolved,,boundary,11,1,337d4a8a208a1bbe610c4a2a1bbdcf7d39367aa3b02bad08b494b4d5987f58a5,ranking_miss,,,0,0,0,0,0,0
+CAY-2318,cayenne,remote,,boundary handling mutation config,121,96,1ffa4fd7b5ab530dfb15e406229aa14f2d1ba141d40349c01e5b7d646b858341,ranking_miss,,,0,0,0,0,0,0
+CAY-2429,cayenne,remote,,,2,0,7acebff66092e0124379c5d46cc4f87a37585890040a36af3d058a5dd01a59e4,hit,,,1,0,0,1,1,1
+OPENEJB-1049,tomee,logger,,async boundary handling mutation,50,11,60fe291da69ad74e4af829e8a645b1916be5b9ee157aa9b0e1c67b5a24353ed9,ranking_miss,,,1,1,1,1,1,0
+OPENEJB-1245,tomee,unresolved,,,6,2,5030f9ff1f3893f05e800553d7b3d2cf158c303cca908e69726f85346c409975,ranking_miss,,,0,0,0,0,0,0
+OPENEJB-1300,tomee,unresolved,,,5,3,36fc1391a18b204515620a31b71db1c57a23d05e3267b6da6447633145c5f3fa,ranking_miss,,,0,0,0,0,0,0
+OPENEJB-1441,tomee,unresolved,,cleanup handling,6,6,a7d130f5ec6e8b6e1c8b648d6ce641e1d5b5d043726bbdf8f83bab4dfcb570e9,hit,,,0,1,1,1,1,1
+OPENEJB-1713,tomee,unresolved,,cleanup,8,8,cf653be8904572ed546d650e0b37738dba4c3bc03bb3510dc7c56bbadfe4ae2e,hit,,,1,0,0,1,1,1
+OPENEJB-1717,tomee,remote,,boundary,1,1,c5f946d4bb2ebd9e9e8c425852a1db69388cac634d347a08c9e9c87b8a836451,hit,,,1,0,0,1,1,1
+OPENEJB-259,tomee,same_file,,config,9,0,9c654b3fb4507ead09bf1bef2665abb93a93c20af61253a76cdb7b9e6c4c9636,hit,,,0,1,1,1,1,1
+OPENEJB-515,tomee,unresolved,,boundary handling state mutation,71,6,272a618139be47ccf84ea3d6118bbd601f0734f50ba8b1ad79b97eeb2a054164,hit,,,1,1,1,1,1,1
+OPENEJB-707,tomee,unresolved,,boundary,5,2,3807adf4f3f092d197b241f0e38a5a8a5a8af6fea1aacd47b9237222beb81902,ranking_miss,,,0,0,0,0,0,0
+OPENEJB-715,tomee,unresolved,,handling log,5,0,e47cd68f82ef26f9fa2d6c13274c34cb7da6b5fc6be5595d8aebe15bd6f21c46,ranking_miss,,,0,0,0,0,0,0
+OPENEJB-767,tomee,logger,,boundary handling state mutation representation network,32,34,f8839ce45c90753a0f271ea0bfafe3ae201bfbe54dfefadaac21d3728d825a04,hit,,,0,1,1,1,1,1
+OPENEJB-804,tomee,same_file,,boundary,1,1,f28f011e683adf6516bd646e601b723fce3812aa40befff12f9d7cb55de6a47d,ranking_miss,,,1,0,0,1,1,0
+OPENEJB-824,tomee,unresolved,,boundary state,2,1,23e44a71f5750708e30461d2e5dd5981ed62ffd48a4329fb5c8afe35387afc54,hit,,,0,0,0,1,1,1
+OPENEJB-873,tomee,same_file,,boundary,7,1,da3c18ccc05a1c500ce884151be62f062e6b9e277a4fc2bd5b857e4ab61a25c5,ranking_miss,,,0,0,0,0,0,0
+TOMEE-1013,tomee,unresolved,,async cleanup boundary handling mutation config network,44,4,14c484bb0ba804819f8e3a2b3172c86eb875c62121f87a114267b9893551b0fe,retrieval_miss,,,0,0,0,0,0,0
+TOMEE-1265,tomee,unmapped,,handling,6,0,8e594c078f5d7e2deba6eb91df81d3a3e6b5351342abe975b41de60f425036df,unmapped,,,0,0,0,0,0,0
+TOMEE-1521,tomee,logger,,boundary mutation,26,19,97ccbc8933b13284d27d864538e208b2767fbdff0a53defd0cb90d2a0f5b9c21,ranking_miss,,,0,0,0,0,0,0
+TOMEE-1828,tomee,unresolved,,boundary config,1,1,fa4371be56c39bae8c14e0de4d52614a1c16dec2601f482ea1a5a0ef5481a1e5,hit,,,1,0,0,1,1,1
+TOMEE-1983,tomee,unresolved,,boundary,3,0,a8c767ef4adbf4415b52154e93e87d909b61b40a1c6cb6c64ec25ccda8665ff8,hit,,,1,0,0,1,1,1
+TOMEE-2050,tomee,unresolved,,async boundary handling mutation config network,32,17,00515baaa105d98643981cf816e86956cf4cba553a078156c9103f662091cc9e,retrieval_miss,,,0,0,0,0,0,0
+TOMEE-2253,tomee,unresolved,,async cleanup boundary handling mutation,18,20,1f7f113ea9a005344e35096c1f895831c8a0343ed360b558fbc4a436483e505d,hit,,,1,0,0,1,1,1
+TOMEE-27,tomee,unresolved,,boundary,5,7,4a79cee236cdadab55a3cb56caf833558dff7e2e2aa38284d7042dad047e23e6,hit,,,1,0,0,1,1,1
+TOMEE-2968,tomee,unresolved,,boundary mutation representation config,46,30,3fe09eb9ce8541e51ebdbd16b8255cea610ae8090d2b11d03b5865a3208bc02a,retrieval_miss,,,0,0,0,0,0,0
+TOMEE-36,tomee,logger,,boundary handling mutation config,18,8,5835fa9461afc166b0d9aee0a1260fe75b98d835b2f82199fb092a08b8c9212b,ranking_miss,,,1,0,0,1,1,0
+TOMEE-3779,tomee,unresolved,,boundary mutation config,7,1,4ed0e5c045982ceb257c6ede21b3df4c58c86944ac94814a83fbd627a009cf59,hit,,,1,0,0,1,1,1
+TOMEE-3824,tomee,unmapped,,,5,0,c831398ea226a6fef3bba5c754698c36746f7a5a06ccf6849af93ac916013898,unmapped,,,0,0,0,0,0,0
+TOMEE-4011,tomee,unresolved,,async representation,2,2,7d70de82d09913b43651eab7012c634730474c09df807767c100d9fc10208e64,retrieval_miss,,,0,0,0,0,0,0
+TOMEE-4295,tomee,remote,,boundary handling mutation,1,14,5fedc8c79fcad15be63b60d9a0ef0369349105a52f0402d028d3d6428d53842e,ranking_miss,,,0,0,0,0,0,0
+TOMEE-4561,tomee,unresolved,,mutation representation config network,8,8,99cc839cc373b71864df3a45d77076ce2ddcad5f94f03973fffd000a91669a41,ranking_miss,,,0,0,0,0,0,0
+TOMEE-4595,tomee,unresolved,,network,1,1,209b2e7e2e85694e8c1da55a75631217318d74fa17aa1c44f6c4090a3dd0cb9f,retrieval_miss,,,0,0,0,0,0,0
+TOMEE-515,tomee,unresolved,,,0,0,d0f5b25473b0f0e539c5cff135c959b3b6676a62ad66b53f23ad448b49666007,retrieval_miss,,,0,0,0,0,0,0
+OLINGO-1280,olingo-odata4,unmapped,,cleanup boundary handling representation network,37,1,0b9647da85418a021609bb83fb6e5c5e5425d6902aaa298ddc4178213a4d2834,unmapped,,,0,0,0,0,0,0
+OLINGO-714,olingo-odata4,unresolved,,boundary mutation representation config,518,389,8d4132007231d5f46fe0b6b7fa676a85f650223dafaba99ecb6e2c167ade0960,hit,,,0,1,1,1,1,1
+AIRAVATA-112,airavata,logger,,cleanup boundary handling state mutation,7,3,8bb303d110a64c298b6aebccea2a4951b20c705da3399ff33c5c15e23f107ba6,ranking_miss,,,1,1,1,1,1,0
+AIRAVATA-1164,airavata,logger,,boundary mutation,5,2,07b3b12e384a178a470da0d5daf3db62d118ea85edeb2102266120f9a42ff414,ranking_miss,,,0,1,1,0,0,0
+AIRAVATA-1266,airavata,unresolved,,async representation config,8,2,88ac3521125a58e32adb666882b4921e8aaabbc28e2937652f9dfffac0f175e8,ranking_miss,,,0,0,0,0,0,0
+AIRAVATA-1495,airavata,same_file,,boundary network,8,4,806df6f1edeec1d15e03ae9df7fc71437244d261b0bf29c986060d88221872dc,hit,,,0,1,1,1,1,1
+AIRAVATA-151,airavata,unmapped,,,0,0,51d97904d45c3a75dede2168fa4229a4f1d091ecd74561df4f4fe136c3daeddc,unmapped,,,0,0,0,0,0,0
+AIRAVATA-154,airavata,unresolved,,boundary,1,1,5cc443580c29344618da3438e8629f050a4451ea51c2589a13b4db8985cfc346,retrieval_miss,,,0,0,0,0,0,0
+AIRAVATA-182,airavata,unmapped,,,0,0,16a3cbaef910eb45ded2246df3399a7ab7c482f282e48d7f71b53c1888c6b279,unmapped,,,0,0,0,0,0,0
+AIRAVATA-2276,airavata,unresolved,,mutation,1,1,dda1ab06b21602ac91cb537d9f6e2f77e9086e8d2a9d153fbec88ad372dcb7bb,ranking_miss,,,0,0,0,0,0,0
+AIRAVATA-2290,airavata,remote,,boundary handling,10,3,25c4e295017c923a56802ec7d44ac362729bd6da9f7aaac8569702e6bfb6cfb1,hit,,,0,0,0,0,1,1
+AIRAVATA-2294,airavata,logger,,handling mutation representation config,32,4,7d0b0d5b06d33fcea418ffc4b0cb47f3c58acaf4db54999f1eed7242ed5b4c0b,ranking_miss,,,1,1,0,1,1,0
+AIRAVATA-2594,airavata,unmapped,,,2,1,76a47f984c374abe42b75873293d14cb38cc18c24f06ad19360677d38eefb212,unmapped,,,0,0,0,0,0,0
+AIRAVATA-2664,airavata,logger,,cleanup boundary handling mutation representation config,283,166,772320c758e0a916887ae085676fcc29dea347c3017180361a189a77d1f849d4,ranking_miss,,,1,1,1,1,1,0
+AIRAVATA-2665,airavata,unresolved,,,1,1,0ef750854b44cb8d876fbd880c8b06d1af314d71a5519a7c3627cf45b8223d80,retrieval_miss,,,0,0,0,0,0,0
+AIRAVATA-2820,airavata,unresolved,,,3,11,fe8471238392ef72c85c8726f8984568e0ee41df1c453b79fa6f454364ea29ee,retrieval_miss,,,0,0,0,0,0,0
+AIRAVATA-2822,airavata,remote,,boundary mutation,8,0,49c67b056c29354c03b96eaed41704fe64bc8cc98e5d97ab4098a67a5a057c18,retrieval_miss,,,0,0,0,0,0,0
+AIRAVATA-2825,airavata,adjacent,,boundary mutation,8,0,3e62b33dd2b5b75cbbd17e499374c514c4701caf3a7f34de3f7b812a1292b5ba,ranking_miss,,,0,0,0,0,0,0
+AIRAVATA-2981,airavata,remote,,boundary mutation,3,3,cb489be4aa2f18eae245fb2de4dc17ee09bbdcb382470235cb4ca4ddd9cc2de0,ranking_miss,,,0,0,0,0,0,0
+AIRAVATA-3022,airavata,unresolved,,boundary handling log mutation config,18,11,e11cce726ea1dfc1123a632f10f48e55e695d360bcc0b309937cd2285a29d1d2,retrieval_miss,,,0,0,0,0,0,0
+AIRAVATA-3269,airavata,unmapped,,,2,2,1563f4c81640303c48ee45e142562269b47029422b5dcd832ed4a5f11275b001,unmapped,,,0,0,0,0,0,0
+AIRAVATA-3293,airavata,unmapped,,,5,2,df11144b5a325d9f5badfb7ab0e3b07748c011d3b896d090f2d47b6e342e72a6,unmapped,,,0,0,0,0,0,0
+AIRAVATA-39,airavata,unresolved,,cleanup handling config network,3,4,fb26c4d4b0ca003e3995ecce4e6abd3f8867731afa64a8da30759326ae096217,retrieval_miss,,,0,0,0,0,0,0
+AIRAVATA-699,airavata,remote,,async mutation config network,295,17,fd98020d1432f1878bfe99e8e3742c2699509d54229710bf27490408318ec7e4,ranking_miss,,,0,0,0,0,0,0
+AIRAVATA-711,airavata,unresolved,,handling representation,1,2,7f35a1d70861037793ca99e08402c6f89f88212601f762d80c1a77d904739b95,ranking_miss,,,0,0,0,0,0,0
+AIRAVATA-752,airavata,unresolved,,async cleanup boundary handling log mutation representation config network,255,173,e1af6688ce9ba86cd899838f27dff641c3ffece8dcee47fd52d684b826c7f876,ranking_miss,,,0,0,0,0,0,0
+AIRAVATA-879,airavata,logger,,async boundary handling log mutation representation config network,108,2,1a012445b5129536fd9521db44c236a0bd5d86723127cade76aa28c4f0613a87,hit,,,1,1,0,1,1,1
+AIRAVATA-882,airavata,remote,,async cleanup boundary handling log state mutation representation config network,651,228,8a52af677d085583008895734a0bca6869eee769d10c96f6ba372ad5512749bc,ranking_miss,,,0,0,0,0,0,0
+AIRAVATA-969,airavata,logger,,boundary handling log,2,5,b0da23cf7752e6f24d3a6824dc04146272eee5d3e526204d6ee4aa0409526b41,ranking_miss,,,0,1,1,0,1,0

@@ -11,6 +11,7 @@ public final class VariableGraph extends TreePathScanner<Integer, Void> {
     final Map<Tree,Integer> objects = new IdentityHashMap<>();
     final Trees trees;
     final PrintWriter out;
+    final Map<Element, TreePath> declarations = new IdentityHashMap<>();
     final Map<Element, Integer> symbols = new IdentityHashMap<>();
     final Map<Element, Set<Integer>> definitions = new IdentityHashMap<>();
     final Deque<Integer> guards = new ArrayDeque<>();
@@ -64,9 +65,29 @@ public final class VariableGraph extends TreePathScanner<Integer, Void> {
         return e.getKind().isField();
     }
 
+    void index(CompilationUnitTree u) {
+        new TreePathScanner<Void,Void>() {
+            void add() {
+                Element e = trees.getElement(getCurrentPath());
+                if (e != null) declarations.put(e, getCurrentPath());
+            }
+
+            public Void visitMethod(MethodTree t, Void v) {
+                add();
+                return super.visitMethod(t,v);
+            }
+
+            public Void visitVariable(VariableTree t, Void v) {
+                add();
+                return super.visitVariable(t,v);
+            }
+        }.scan(u,null);
+    }
+
     int symbol(Element e) {
         if (symbols.containsKey(e)) return symbols.get(e);
-        TreePath path = trees.getPath(e);
+        TreePath path = declarations.get(e);
+        if (path == null) path = trees.getPath(e);
         if (path == null) return 0;
         var old = unit;
         String oldName = method;
@@ -343,6 +364,9 @@ public final class VariableGraph extends TreePathScanner<Integer, Void> {
             var units = task.parse();
             task.analyze();
             var g = new VariableGraph(Trees.instance(task),pw);
+            for (var u : units)
+                if (Files.size(Path.of(u.getSourceFile().toUri())) >= 1024 * 1024)
+                    g.index(u);
             for (var u : units) g.scan(u,null);
             pw.println("D\t"+errors[0]);
             if (pw.checkError()) throw new IOException("incomplete graph");
