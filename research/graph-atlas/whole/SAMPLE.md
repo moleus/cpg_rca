@@ -21,3 +21,26 @@ python3 -B pack.py --unpack "$RUN/historical-methods"
 python3 -B verify_extra.py --sample --methods "$RUN/historical-methods"
 python3 -B verify_placebo.py --sample
 ```
+
+## Results of the 89 replays
+
+All [89 complete source graphs](results/sample-extra-build.csv) reproduced their original graph digests. The additional visitor counts 81,250,647 syntax occurrences, 169,972 file roots and 8,432,244 syntax sites. Of 12,591 sites absent from the value traversal, eight resolve to explicit source methods, 11 to other executable elements and 12,572 remain unknown. TAJO-1056 hit the separate limit of 500,000 matched-call states. Its truncated result stays in the denominator. The unbounded receiver traversal has no such limit.
+
+| Intervention | Reached methods | Reports with reachable fix | Top-10 |
+|---|---:|---:|---:|
+| Log roots only |42,776|18|24|
+| Stack roots only |135,922|28|24|
+| First method of each kind |87,113|27|25|
+| All prior roots with receivers |160,504|39|24|
+| Keep production nodes only |106,441|39|24|
+| Match calls and returns |82,988|28|24|
+| No depth limit |390,858|53|24|
+| Calls in both directions |1,062,692|82|23|
+
+[Search comparisons](results/sample-extra-summary.csv) · [Per-report ranks](results/sample-extra-ranks.csv) · [Randomized roots](results/sample-placebo-summary.csv) · [Draws](results/sample-placebo.tsv.gz)
+
+The initializer and receiver bonus both have 24 hits, trading one gain for one loss. Real observations reach fewer methods and fewer fixes than same-file replacements on average. Same-file shuffling yields 43.78 reachable reports and 24.35 Top-10 hits on average. 198 of the 199 draws reach or exceed 24 hits. With no prior and uniform tie breaking the expected Top-10 count from distance alone is 7.42. Replacements anywhere in the same project yield 2.53 and those in the same file yield 8.14. For a budget of 100 real observations yield 19.39 against 22.45 in the same-file control. Broad project permutations miss important file-level information. Actual and synthetic roots may overlap. The draws do not constitute independent new incidents.
+
+## Next check
+
+After seeing the ninth primary Top-10 counts but before reading any randomized-root results there, repeat the seeded Placebo.java control on those 215 graphs with the original restricted roots. Compare the same 32 primary reports and all 215. Retain all declarations and unmatched candidates in that experiment, including the zero-prior tie. The prior has access to observations. Compare graph-only distance at a budget of ten separately. Keep the 199 in-file and 199 global draws including coincidences, as well as root-free cases. These comparisons are exploratory.
