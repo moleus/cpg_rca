@@ -21,3 +21,22 @@ python3 -B factor.py --work "$W"
 ```
 
 For offline verification use factor.py without --work. NumPy is required. Each K record identifies the next case, I gives the column, changed producer count, visited nodes and reached declarations. J gives the first permutation column, eligible edge slots, potentially movable slots, root count and seed. Each U row has a one-based declaration ID and 214 unsigned bytes as hex. The first 16 are masks 0 through 15, followed by 99 file-pair shuffles and 99 project shuffles. Zero means no positive distance through 24 hops. Omitted declarations have only zeros. D is the original graph digest. The raw_sha256 value in the build index covers all bytes between K records excluding the K header. Shuffles cannot affect compiler attribution or the preceding primary analysis.
+
+## Results on 215 reports
+
+[16 combinations](results/ninth/factor-summary.csv) · [Contributions](results/ninth/factor-families.csv) · [Shuffled edges](results/ninth/factor-shuffles.csv) · [Per-report scores](results/ninth/factor-ranks.tsv.gz) · [Method distances](results/ninth/factor-projections.tsv.xz) · [Graph identities](results/ninth/factor-build.csv)
+
+There are 46,010 report and search combinations including the original. Every base receiver and values distance matches the archived original. The primary set has 32 reports with 212 targets. Top-10 uses the initial ranking with a distance increment in the last column. The third column counts reports with any positive-distance path.
+
+| Mask and intervention | Reached methods | Reports reached | Top-10 |
+|---|---:|---:|---:|
+| 15, original |18,154|14|12|
+| 14, no parameter or return links |345|1|11|
+| 13, no fields |8,038|7|11|
+| 11, no guards |15,617|12|11|
+| 7, no receivers |10,489|11|12|
+| 0, local |178|0|11|
+
+Averaged over the 24 orders, adding argument and return links contributes 8.5 reports with a path, fields 3.5, guards 0.67 and receivers 1.33. Several can be necessary at once. The sole extra hit is LENS-342, whose path requires calls, fields and guards. See the [observation caveat](ROOTS.md). With no distance prior, ranking by path length alone and resolving ties uniformly gives 2.606 expected hits on 32. Worst ties give two and ten uniform choices per expanded pool give 0.331. Only four reports contribute to 2.606. ODE-176 and ZEPPELIN-2515 each contribute one, LENS-92 contributes 2/7 and ODE-194 contributes 0.321.
+
+On each of 99 draws, the file-pair control changes about 933,206 of 1,355,346 eligible edge slots. It reaches 14.75 reports on average, with 1.892 expected distance-only Top-10 hits and 11.27 with the prior. Across-project-file shuffling within each repository reaches 21.19 reports and gives 0.304 distance-only and 11.71 with the prior. More paths can make a short review list less useful. No exchangeability claim applies to this diagnostic. On all 215 inputs the local-only graph already gives 105.07 expected hits. The full graph gives 112.24. Direct evidence in this easier population is a major difference.

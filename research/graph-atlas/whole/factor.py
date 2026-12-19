@@ -32,7 +32,7 @@ def odds(size, hits, budget=10):
 def extract(work, folder):
     base = work / "prospective/graphs-factor"
     rows = []
-    with gzip.open(folder / "factor-projections.tsv.gz", "wb", compresslevel=5) as f:
+    with lzma.open(folder / "factor-projections.tsv.xz", "wb", preset=1) as f:
         for report in read(folder / "eligibility.csv"):
             k = report["issue"]
             info = json.loads((base / (k + ".json")).read_bytes())
@@ -270,7 +270,7 @@ def verify(folder):
             gold[r["issue"]].add(r["method"])
     out = {}
     with (
-        gzip.open(folder / "factor-projections.tsv.gz", "rb") as vectors,
+        lzma.open(folder / "factor-projections.tsv.xz", "rb") as vectors,
         lzma.open(folder / "methods.tsv.xz", "rt") as f,
     ):
         reader = csv.reader(f, delimiter="\t")
