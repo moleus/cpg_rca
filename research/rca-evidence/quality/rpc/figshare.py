@@ -2,7 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from collections import deque
-import subprocess, hashlib, gzip, io, os, re, sys, tarfile, shutil, time
+import subprocess, hashlib, gzip, io, os, re, tarfile, shutil, time
 from pathlib import Path
 
 URL = "https://ndownloader.figshare.com/files/71725531"

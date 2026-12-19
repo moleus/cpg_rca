@@ -2,11 +2,11 @@
 
 import sys
 from pathlib import Path
-from collections import Counter, defaultdict
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import read, write, grouped, OLD, TMP, ROOT
+from common import read, write, grouped, OLD, ROOT
 from all_services import files, inventory
 from source import duckdb, paths
 from train_source import paths as trainpaths

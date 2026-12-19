@@ -1,0 +1,48 @@
+series mode A B hits_A B gain loss delta_pp bounds p
+all logs actual single 82 67 1 16 -4.167 -7.242 -1.389 0.046875
+all logs actual first_line 82 62 2 22 -5.556 -8.967 -2.473 0.00732421875
+all logs actual drop_blank 82 82 0 0 0.0 0.0 0.0 1
+all logs actual no_pre 82 59 5 28 -6.389 -10.468 -2.514 0.00531291962
+all logs actual remove60 82 52 5 35 -8.333 -12.672 -4.178 0.00111556053
+all logs actual symmetric60 82 68 11 25 -3.889 -7.692 -0.279 0.134160519
+all logs actual silent 82 0 0 82 -22.778 -28.011 -17.76 7.27595761e-12
+all logs actual error_only 82 54 6 34 -7.778 -11.944 -3.343 0.00247526169
+all logs actual limit64 82 64 1 19 -5.0 -8.219 -1.955 0.01171875
+all logs actual limit128 82 82 3 3 0.0 -2.479 2.479 1
+all logs actual limit512 82 82 0 0 0.0 0.0 0.0 1
+all logs actual limit2000 82 82 0 0 0.0 0.0 0.0 1
+RE2-OB logs actual single 12 12 0 0 0.0 0.0 0.0 1
+RE2-SS logs actual single 19 19 0 0 0.0 0.0 0.0 1
+RE2-TT logs actual single 6 6 0 0 0.0 0.0 0.0 1
+RE3-OB logs actual single 18 5 0 13 -43.333 -73.333 -13.333 0.0625
+RE3-SS logs actual single 26 23 0 3 -10.0 -32.143 0.0 1
+RE3-TT logs actual single 1 2 1 0 3.333 0.0 11.111 1
+all_OB actual logs scope 30 41 11 0 9.167 2.5 16.667 0.03125
+all_OB actual proto scope 39 41 2 0 1.667 0.0 5.0 1
+all_OB single logs scope 17 38 21 0 17.5 10.0 25.833 0.001953125
+all_OB single proto scope 36 38 2 0 1.667 0.0 5.0 1
+all_OB limit64 logs scope 15 35 20 0 16.667   0.00390625
+all_OB limit64 proto scope 33 35 2 0 1.667   1
+all_OB limit128 logs scope 27 38 11 0 9.167   0.03125
+all_OB limit128 proto scope 36 38 2 0 1.667   1
+all_OB limit512 logs scope 30 41 11 0 9.167   0.03125
+all_OB limit512 proto scope 39 41 2 0 1.667   1
+all_OB limit2000 logs scope 30 41 11 0 9.167   0.03125
+all_OB limit2000 proto scope 39 41 2 0 1.667   1
+all_OB cut untouched scope 41 38 0 3 -2.5 -7.5 0.0 1
+all_OB cut untouched proto 39 36 0 3 -2.5 -7.5 0.0 1
+all_OB cut untouched all_rpc 43 38 0 5 -4.167 -9.167 0.0 0.25
+RE2-OB cut untouched scope 16 16 0 0 0.0 0.0 0.0 1
+RE2-OB cut untouched proto 14 14 0 0 0.0 0.0 0.0 1
+RE2-OB cut untouched all_rpc 19 19 0 0 0.0 0.0 0.0 1
+RE3-OB cut untouched scope 25 22 0 3 -10.0 -30.0 0.0 1
+RE3-OB cut untouched proto 25 22 0 3 -10.0 -30.0 0.0 1
+RE3-OB cut untouched all_rpc 24 19 0 5 -16.667 -40.0 0.0 0.25
+series percentage top1_mean
+all 0.75/76.46 0.5/72.19 0.25/67.06 0.1/57.78 0.01/45.22
+RE2-OB 0.75/8.87 0.5/8.05 0.25/8.16 0.1/8.31 0.01/8.15
+RE2-SS 0.75/18.53 0.5/17.74 0.25/17.62 0.1/17.2 0.01/14.24
+RE2-TT 0.75/6.37 0.5/6.41 0.25/6.42 0.1/6.28 0.01/5.86
+RE3-OB 0.75/17.95 0.5/17.77 0.25/16.5 0.1/12.95 0.01/6.86
+RE3-SS 0.75/23.51 0.5/20.44 0.25/16.13 0.1/11.44 0.01/8.92
+RE3-TT 0.75/1.23 0.5/1.78 0.25/2.23 0.1/1.6 0.01/1.19

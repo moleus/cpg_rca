@@ -1,0 +1,10 @@
+RE2-OB 90 {'tokens': 698881, 'distinct_tokens': 28546, 'matches': 0, 'distinct_matches': 0}
+RE2-TT 89 {'tokens': 2775056, 'distinct_tokens': 16101, 'matches': 0, 'distinct_matches': 0}
+RE3-OB 30 {'tokens': 98110, 'distinct_tokens': 3835, 'matches': 0, 'distinct_matches': 0}
+RE3-TT 30 {'tokens': 199390, 'distinct_tokens': 1566, 'matches': 0, 'distinct_matches': 0}
+all 120 {'logs': 782666, 'spans': 777629, 'same_second': 656703, 'equal_seconds': 7469, 'best_count': 659831, 'fifo': 419001, 'start_ties': 618, 'end_ties': 10, 'within_second': 663026}
+best offset counts Counter({'-1': 63, '0': 57}) abs case difference 6413
+RE2-OB 90 {'logs': 687460, 'spans': 682368, 'same_second': 583305, 'equal_seconds': 4889, 'best_count': 586009, 'fifo': 331508, 'start_ties': 614, 'end_ties': 10, 'within_second': 571097}
+best offset counts Counter({'-1': 49, '0': 41}) abs case difference 6336
+RE3-OB 30 {'logs': 95206, 'spans': 95261, 'same_second': 73398, 'equal_seconds': 2580, 'best_count': 73822, 'fifo': 87493, 'start_ties': 4, 'end_ties': 0, 'within_second': 91929}
+best offset counts Counter({'0': 16, '-1': 14}) abs case difference 77

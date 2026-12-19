@@ -1,0 +1,8 @@
+phase,calls,not_found,records
+startup,0,0,2
+list,100,0,0
+get,100,0,0
+search,100,0,0
+not_found,100,100,0
+delay,100,0,0
+reload,20,0,40

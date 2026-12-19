@@ -1,0 +1,90 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"fmt"
+	pb "github.com/GoogleCloudPlatform/microservices-demo/src/productcatalogservice/genproto"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/status"
+	"google.golang.org/grpc/test/bufconn"
+	"net"
+	"testing"
+	"time"
+)
+
+func TestLogQuality(t *testing.T) {
+	t.Setenv("ALLOYDB_CLUSTER_NAME", "")
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	var captured bytes.Buffer
+	old := log.Out
+	log.SetOutput(&captured)
+	defer log.SetOutput(old)
+	svc := &productCatalog{}
+	if err := loadCatalog(&svc.catalog); err != nil {
+		t.Fatal(err)
+	}
+	if len(svc.catalog.Products) < 1 {
+		t.Fatal("no products")
+	}
+	id := svc.catalog.Products[0].Id
+	fmt.Printf("MEASURE startup,0,0,%d\n", bytes.Count(captured.Bytes(), []byte("\n")))
+	lis := bufconn.Listen(1 << 20)
+	srv := grpc.NewServer()
+	pb.RegisterProductCatalogServiceServer(srv, svc)
+	go func() { _ = srv.Serve(lis) }()
+	defer srv.Stop()
+	conn, err := grpc.NewClient("passthrough:///local", grpc.WithContextDialer(func(context.Context, string) (net.Conn, error) { return lis.Dial() }), grpc.WithTransportCredentials(insecure.NewCredentials()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	client := pb.NewProductCatalogServiceClient(conn)
+	for _, phase := range []string{"list", "get", "search", "not_found", "delay", "reload"} {
+		captured.Reset()
+		n := 100
+		extraLatency = 0
+		reloadCatalog = false
+		if phase == "delay" {
+			extraLatency = 15 * time.Millisecond
+		}
+		if phase == "reload" {
+			reloadCatalog = true
+			n = 20
+		}
+		errors := 0
+		start := time.Now()
+		for i := 0; i < n; i++ {
+			var err error
+			switch phase {
+			case "list", "delay", "reload":
+				_, err = client.ListProducts(ctx, &pb.Empty{})
+			case "search":
+				_, err = client.SearchProducts(ctx, &pb.SearchProductsRequest{Query: "hat"})
+			case "get":
+				_, err = client.GetProduct(ctx, &pb.GetProductRequest{Id: id})
+			case "not_found":
+				_, err = client.GetProduct(ctx, &pb.GetProductRequest{Id: "missing-product-for-observability-test"})
+			}
+			if phase == "not_found" {
+				if status.Code(err) != codes.NotFound {
+					t.Fatal("unexpected code")
+				}
+				errors++
+			} else if err != nil {
+				t.Fatal(err)
+			}
+		}
+		if phase == "delay" && time.Since(start) < 1500*time.Millisecond {
+			t.Fatal("delay not triggered")
+		}
+		count := bytes.Count(captured.Bytes(), []byte("\n"))
+		if phase == "reload" && count < 20 {
+			t.Fatal("positive control failed")
+		}
+		fmt.Printf("MEASURE %s,%d,%d,%d\n", phase, n, errors, count)
+	}
+}
