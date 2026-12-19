@@ -1,0 +1,6 @@
+issue,left,right,boundary,same_boundary,same_lines,same_visit_count,left_signal,right_signal
+HBASE-13329,overflow,invalid_length,exception_and_line,1,1,0,1,0
+CASSANDRA-2165,ff,empty,read,1,0,1,1,0
+HDDS-8920,fullwidth_z,ascii_z,accepted,1,1,1,1,0
+HDDS-8920,arabic_3,ascii_3,accepted,1,1,1,1,0
+NIFI-9727,limit_93,limit_94,raw_index,1,1,1,1,0

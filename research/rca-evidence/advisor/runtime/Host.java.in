@@ -1,0 +1,109 @@
+package PACKAGE;
+
+import java.io.*;
+import java.nio.ByteBuffer;
+import java.util.Arrays;
+
+/** Minimal fixtures at the boundaries of real methods. All inputs are fixed and in memory. */
+public final class Host {
+    public static int midpoint(int common) {
+        byte[] left = new byte[common + 1], right = left.clone();
+        right[common] = 2;
+        Cell mid = HFileWriterImpl.getMidpoint(new CellComparator(), new Cell(left), new Cell(right));
+        if (Arrays.compareUnsigned(left, mid.value()) >= 0 ||
+                Arrays.compareUnsigned(mid.value(), right) > 0) throw new AssertionError();
+        return mid.value().length;
+    }
+
+    public static int partition(String attribute, int n) {
+        QueuePartition[] slots = new QueuePartition[n];
+        for (int i = 0; i < n; i++) slots[i] = new QueuePartition(i);
+        var router = new CorrelationAttributePartitioner("fixed");
+        return router.getPartition(new FlowFileRecord(attribute), slots, slots[0]).position();
+    }
+
+    public static int deserialize(int words) throws IOException {
+        // Fully populated, small inputs only. No legacy deserialization path.
+        if (words != 1 && words != 128) throw new AssertionError();
+        ByteBuffer data = ByteBuffer.allocate(8 + 8 * words);
+        data.putInt(2).putInt(words);
+        long[] want = new long[words];
+        for (int i = 0; i < words; i++) {
+            want[i] = i == 0 ? -1L : i;
+            data.putLong(want[i]);
+        }
+        var input = new FileDataInput(data.flip());
+        var result = (BloomFilter) IndexHelper.defreezeBloomFilter(input, false);
+        if (result.hashes() != 2 || result.bits().length() != words ||
+                !Arrays.equals(result.bits().data(), want)) throw new AssertionError();
+        return result.bits().length();
+    }
+
+    public static int consumer(int kind) throws IOException {
+        var stream = ByteBufferUtil.inputStream(ByteBuffer.wrap(new byte[]{(byte) 255}));
+        return kind == 0 ? stream.available() : new DataInputStream(stream).readUnsignedByte();
+    }
+}
+
+// HBase. Fixed identical row and family, distinct sorted qualifiers only.
+record Cell(byte[] value) {
+    byte[] getRowArray() { return new byte[]{1}; }
+    int getRowOffset() { return 0; }
+    int getRowLength() { return 1; }
+    byte[] getFamilyArray() { return new byte[]{2}; }
+    int getFamilyOffset() { return 0; }
+    int getFamilyLength() { return 1; }
+    byte[] getQualifierArray() { return value; }
+    int getQualifierOffset() { return 0; }
+    int getQualifierLength() { return value.length; }
+}
+
+class CellComparator {
+    int compareRows(Cell a, Cell b) { return Arrays.compareUnsigned(a.getRowArray(), b.getRowArray()); }
+    static int compareFamilies(Cell a, Cell b) {
+        return Arrays.compareUnsigned(a.getFamilyArray(), b.getFamilyArray());
+    }
+    static int compareQualifiers(Cell a, Cell b) { return Arrays.compareUnsigned(a.value(), b.value()); }
+}
+class MetaCellComparator extends CellComparator {}
+class HConstants { static final byte[] EMPTY_BYTE_ARRAY = {}; }
+class CellUtil {
+    static String getCellKeyAsString(Cell c) { throw new AssertionError(); }
+    static Cell createCell(byte[] a) { throw new AssertionError(); }
+    static Cell createCell(byte[] row, int ro, int rn, byte[] fam, int fo, int fn,
+                           byte[] q, int off, int count) {
+        return new Cell(Arrays.copyOfRange(q, off, off + count));
+    }
+}
+
+// Cassandra. Input length is known. Only the new, fixed-width serializer is permitted.
+record FileDataInput(ByteBuffer input) {
+    int readInt() { return input.remaining(); }
+    ByteBuffer readBytes(int n) {
+        if (n != input.remaining()) throw new AssertionError();
+        return input;
+    }
+}
+interface Filter {}
+record OpenBitSet(long[] data, int length) {}
+record BloomFilter(int hashes, OpenBitSet bits) implements Filter {
+    static BloomFilterSerializer serializer() { return new BloomFilterSerializer(); }
+}
+class LegacyBloomFilter {
+    static BloomFilterSerializer serializer() { throw new AssertionError(); }
+}
+
+// NiFi. Keep the actual hash, index and subscript. No logger or queue implementation.
+record FlowFileRecord(String value) { String getAttribute(String key) { return value; } }
+record QueuePartition(int position) { String getSwapPartitionName() { throw new AssertionError(); } }
+enum CoreAttributes { UUID; String key() { throw new AssertionError(); } }
+class LoggerFactory { static Logger getLogger(Class<?> type) { return new Logger(); } }
+class Logger {
+    boolean isDebugEnabled() { return false; }
+    void debug(Object... values) { throw new AssertionError(); }
+}
+interface FlowFilePartitioner {
+    QueuePartition getPartition(FlowFileRecord record, QueuePartition[] slots, QueuePartition local);
+    boolean isRebalanceOnClusterResize();
+    boolean isRebalanceOnFailure();
+}
