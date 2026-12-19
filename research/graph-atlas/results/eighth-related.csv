@@ -1,0 +1,4 @@
+first,later,relation,blob,file
+SQOOP-468,SQOOP-474,fix_parent,f6422bdc9ae14b73f3c8746723335a6a33207a07,src/java/org/apache/sqoop/mapreduce/DataDrivenImportJob.java
+SQOOP-1400,SQOOP-2787,parent_parent,e1d5a36e195f3b8b16b7c3dfde5bff1d67554663,src/java/org/apache/sqoop/manager/MySQLManager.java
+SQOOP-2779,SQOOP-2896,fix_parent,2eafac342516ebeade6977b593a6e017db0ee9f9,src/java/org/apache/sqoop/tool/JobTool.java

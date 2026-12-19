@@ -1,6 +1,6 @@
 # Portable input checkpoint for the eighth evaluation
 
-The [scoring freeze](receivers-protocol.md) is fe1ecfb6da5fd59319e492476be67dce16b3a2a4. This checkpoint has no new receiver ranks. The [28 reviews](eighth-reviews.csv) precede the full raw-frame exclusions. Preserve all [200 reports](results/eighth-pairs.csv) at input, including two normalized symptom duplicates and 55 with no file seed. Use only the prespecified subset for the primary score.
+The [scoring freeze](receivers-protocol.md) is fe1ecfb6da5fd59319e492476be67dce16b3a2a4. The [completed replay](receivers-results.md) and [test features](receivers-eighth.zip) are now available. The [28 reviews](eighth-reviews.csv) precede the full raw-frame exclusions. Preserve all [200 reports](results/eighth-pairs.csv) at input, including two normalized symptom duplicates and 55 with no file seed. Use only the prespecified subset for the primary score.
 
 ## Inputs
 

@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+**Eighth independent evaluation — 8/28 difficult cases.** [Outcomes, related fixes and limits](receivers-results.md) · [All seven first-time evaluations, 81/341](results/through-eight-summary.csv) · [Where file selection loses targets](file-budget.md)
+
 [When a returned object causes an exception](path-limits.md) · [Sqoop paths](results/column-paths.csv) · [Cloud replay with verified parent sources](eighth-replay.md)
 
 [Frozen eighth evaluation — receivers, byte offsets and constructors](receivers-protocol.md) · [AsterixDB JVM controls](results/page.csv)

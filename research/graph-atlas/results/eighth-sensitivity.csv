@@ -1,0 +1,6 @@
+selection,n,projects,initialized,upstream,complete,missing
+all,28,7,8,8,20,2
+first,25,7,7,7,17,2
+later,25,7,7,7,18,1
+neither,22,7,6,6,15,1
+outside_sqoop,13,6,4,4,8,0
