@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apache • Где теряется метод исправления</title>
+<style>
+:root{--ink:#172e32;--muted:#4e6766;--teal:#086956;--blue:#415b94;--line:#d5dfd9;--pale:#e5efea;--red:#984921}*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f5f6f1;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header>div{max-width:1220px;margin:auto;padding:22px 26px}header{background:#123d38;color:#fff}
+.eyebrow{font-size:12px;letter-spacing:1.55px;font-weight:720;text-transform:uppercase;color:#b8e3cc}h1{font:500 clamp(31px,4vw,47px)/1.07 Georgia;letter-spacing:-.7px;margin:17px 0 15px}header p{max-width:840px;color:#e3efe8;margin:0 0 15px;font-size:16px}nav{display:flex;flex-wrap:wrap;gap:20px}nav a{color:#d8f6df}h2,h3,p{margin:0 0 10px}h2{font-size:21px;letter-spacing:-.35px}h3{font-size:16px}section{border:1px solid var(--line);border-radius:14px;background:white;padding:19px 21px;margin-bottom:15px;min-width:0}a{color:var(--teal);text-underline-offset:3px}label,small,.muted{color:var(--muted);font-size:13px}select,button,input{color:var(--ink);background:#fff;font:inherit;border:1px solid #b8c9c4;border-radius:7px;min-height:36px;padding:7px 10px;max-width:100%;min-width:0}
+label{display:flex;flex-direction:column;gap:4px;min-width:0}label>*{font-size:14px}button{cursor:pointer;background:var(--teal);color:white;border-color:transparent;font-size:14px}button:hover{background:#104a3f}button:disabled{opacity:.4;cursor:default}button.minor{background:#e2eee7;color:#12534a}button.minor:hover{background:#cedfd5}
+.smallrow,.title{display:flex;gap:9px;justify-content:space-between;align-items:center;flex-wrap:wrap}.title{margin-bottom:13px}.title>*{margin:0}.controls{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px 14px;align-items:end;margin:10px 0}.controls.twin{grid-template-columns:2fr 2fr 1fr}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.tiles>div{background:white;border:1px solid var(--line);padding:16px;border-radius:12px;min-width:0}.tiles strong{display:block;font-size:clamp(23px,3vw,34px);line-height:1.25;letter-spacing:-.9px}.tiles b{font-size:13px;overflow-wrap:anywhere}.green{color:var(--teal)}.blue{color:var(--blue)}.bad{color:var(--red)}.strong{font-weight:bold}.bar{position:relative;height:9px;background:#e8ede8;border-radius:3px;overflow:hidden;margin:5px 0 10px}.bar i{display:block;background:var(--teal);height:100%}.bar i.a{background:var(--blue)}.bar i.faded{background:#95b9a6}.chart .smallrow{font-size:13px;gap:5px}.scroll{overflow:auto}table{width:100%;font-size:13px;border-collapse:collapse;line-height:1.38}th,td{text-align:right;border-bottom:1px solid #e6ece8;padding:8px;white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:1px}th{font-weight:620;color:#536867;background:#fbfcfa}td a{font-weight:650}tfoot td{font-weight:700}.tag{display:inline-block;font-size:12px;background:var(--pale);color:var(--teal);padding:4px 8px;border-radius:6px}details{padding:10px 0 0}summary{cursor:pointer;color:var(--teal);font-weight:600}details p{max-width:84ch;margin:12px 0}#caseInfo{overflow-wrap:anywhere;max-height:440px;overflow:auto}#caseInfo p{margin:8px 0}#next,#prev{font-size:18px;padding:4px 13px}.tip{font-size:14px;padding:12px 15px;margin-top:12px;background:#edf3ee;border-radius:9px}.legend{font-size:13px;color:var(--muted);margin:8px 0}.match{font-weight:700;color:var(--teal)}.foot{padding:3px 0 30px}
+@media(max-width:850px){.controls{grid-template-columns:1fr 1fr}.grid{display:block}.tiles{grid-template-columns:1fr 1fr}section{padding:15px}main,header>div{padding:16px}.controls.twin{grid-template-columns:1fr 1fr}.controls.twin label:last-child{grid-column:span 2}}@media(max-width:540px){.controls,.controls.twin{display:flex;align-items:stretch;flex-direction:column}.tiles>div{padding:12px}.title{gap:7px}nav{gap:12px}main{padding:11px}header>div{padding:20px 14px}.smallrow{gap:6px}.chart .smallrow{align-items:flex-start}.chart span:first-child{max-width:62%}}@media print{body{background:white}.grid{display:block}section{break-inside:avoid}button,nav{display:none}}
+</style>
+<header><div><div class="eyebrow">Apache &nbsp; / &nbsp; Метод исправления &nbsp; / &nbsp; 30 репозиториев</div>
+<h1>Где теряется исправленный метод</h1>
+<p>Из 9 066 заявок для 3 356 построен индекс Java до исправления. В основной группе 928 сложных случаев. Широкий поиск включает нужный метод в список у 817, а в первую десятку выводит у 276.</p>
+<nav><a href="#filters">Выборка</a><a href="#pipeline">Потери</a><a href="#segments">Разрезы</a><a href="#registry">Заявки и патчи</a><a href="#notes">Методика</a></nav></div></header>
+<main>
+<section id="filters">
+<div class="title"><h2>Сравнение на одних и тех же заявках</h2><button class="minor" id="reset">Сбросить</button></div>
+<div class="controls">
+<label>Выборка<select id="scope">
+<option value="hard">928 · сложные, основной срез</option>
+<option value="hard_clean">879 · без нестандартных совпадений</option>
+<option value="strict">419 · за пределами файлов и соседей</option>
+<option value="strict_clean">398 · строгие с перепроверкой кадров</option>
+<option value="strict_original">253 · строгие без правок описания и имени*</option>
+<option value="transfer">2 060 · все восемь проверочных проектов</option>
+<option value="dev">1 296 · разработка на Hive и Hadoop</option>
+<option value="scored">3 356 · все с индексом методов</option>
+<option value="frames_only">3 676 · кадры без принятых строк</option>
+<option value="all">9 066 · весь реестр</option>
+</select></label>
+<label>Проект<select id="repo"></select></label>
+<label>Симптом v2<select id="symptom_v2"></select></label>
+<label>Тип правки<select id="patch_kind"></select></label>
+</div>
+<details id="more"><summary>Формат лога, привязка, расстояние и этап потери</summary>
+<div class="controls">
+<label>Вход<select id="signal"></select></label>
+<label>Точки в коде<select id="binding"></select></label>
+<label>Близость<select id="distance"></select></label>
+<label>Этап у локальной модели<select id="stage"></select></label></div></details>
+<div class="controls twin"><label>А · контроль<select id="left"></select></label><label>Б · проверяемый способ<select id="right"></select></label><label>Сколько первых мест<select id="cut"><option>1</option><option>3</option><option selected>10</option><option>30</option></select></label></div>
+<div class="muted" id="caption"></div></section>
+<div class="tiles" id="tiles"></div>
+<section><div class="title"><h2>Что изменилось в выдаче</h2><span id="delta" class="tag"></span></div><div id="pairs" class="chart"></div><div class="tip" id="hint"></div></section>
+<div class="grid" id="pipeline">
+<section><h2>От отчёта до кода</h2><p class="muted" id="stageNote"></p><div id="stages" class="chart"></div><div id="quality" class="tip"></div></section>
+<section><h2>От кандидатов до ответа</h2><p class="muted" id="poolNote"></p><div id="funnel" class="chart"></div><div class="tip" id="ceiling"></div></section>
+</div>
+<section><div class="title"><h2>Какой объём поиска нужен</h2><span class="tag">Восемь проверочных проектов</span></div>
+<p class="muted" id="curveNote"></p>
+<div class="scroll"><table><thead><tr><th>Источник оценки</th><th>10</th><th>100</th><th>350</th><th>500</th><th>1 000</th><th>2 000</th><th>3 000</th></tr></thead><tbody id="curves"></tbody></table></div></section>
+<section id="segments"><div class="title"><h2>Где меняется результат</h2><label>Сгруппировать по<select id="group">
+<option value="symptom_v2">Симптому v2</option><option value="repo">Проекту</option><option value="signal">Формату сообщения</option><option value="binding">Привязке к коду</option><option value="patch_kind">Виду правки</option><option value="distance">Расстоянию</option><option value="symptom">Симптому v1</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Группа</th><th>Всего</th><th>Оценено</th><th>А</th><th>Б</th><th>Б − А, п. п.</th><th>Выиграно</th><th>Потеряно</th></tr></thead><tbody id="groups"></tbody></table></div>
+<div class="legend">Победы и потери считаются попарно. Малые группы нестабильны. Тип правки и расстояние известны только после исправления.</div>
+</section>
+<section id="registry"><div class="title"><h2>Реестр заявок</h2><button id="save">Скачать выбранные CSV</button></div>
+<div class="smallrow"><input type="search" id="query" placeholder="Например, HBASE-30142" aria-label="Поиск по ключу"><select id="outcome" aria-label="Исход сравнения"><option value="">Любой исход</option><option value="win">Выиграл Б</option><option value="loss">Выиграл А</option><option value="both">Оба попали</option><option value="miss">Оба промахнулись</option><option value="na">Нет сравнения</option></select><span id="pages"></span><span><button id="prev" class="minor" aria-label="Назад">←</button> <button id="next" class="minor" aria-label="Вперёд">→</button></span></div>
+<div class="scroll"><table><thead><tr><th>Заявка</th><th>Симптом</th><th>Правка</th><th>Строки / кадры</th><th>Привязка</th><th>Целей</th><th>Место А</th><th>Место Б</th><th>GitHub</th></tr></thead><tbody id="items"></tbody></table></div>
+<div id="caseInfo" class="tip" aria-live="polite"></div><div class="legend">Нажмите на ключ заявки, чтобы открыть разбор и ссылки на исходники. × означает пропуск или позицию за пределом сохранённого списка, тире означает отсутствие оценки. Поиск по ключу и исходу фильтрует реестр и скачивание. Внешние ссылки требуют сети.</div></section>
+<section id="notes"><h2>Как читать эксперимент</h2>
+<p>Для попадания достаточно одного изменённого метода с телом, существовавшего в родительской ревизии. Изменения комментариев отфильтрованы эвристически. Сопутствующие правки остаются. Эталон не подтверждает, что именно этот метод вызвал сбой.</p>
+<details open><summary>Что означает сложность</summary>
+<p>В 928 случаях целевой метод не совпал с привязанным местом печати или с именем файла и метода в распознанном кадре. Проверка других форм записи оставила 879. Для 419 строгих нужен хотя бы один якорь, исключены файлы точек наблюдения и найденные непосредственные соседи. Перепроверка форматов оставила 398.</p>
+<p>* В 253 также нет следов правки описания в проверенной истории и совпадения имени метода длиной от пяти знаков с одним из извлечённых буквенных токенов. Это ограниченный тест утечки.</p></details>
+<details><summary>Что можно утверждать о данных</summary>
+<p>Доступны фрагменты в Jira. Их полноту относительно реального процесса измерить без парного полного журнала нельзя. Маркер пропусков включает сжатые Java-кадры, многоточия, слова об усечении и внутреннюю обрезку строк. Классы симптомов и правок определены правилами. Смена формата может менять метку.</p>
+<p>Покрытие вызовов делит число выражений с возможной целью на все учтённые вызовы. Большие проекты вносят больше выражений. Это статическая оценка. Исполнение конкретного перехода неизвестно.</p></details>
+<details><summary>Сравнения и ограничения</summary>
+<p>В дополнительной паре заново отобраны кандидаты и обучены модели. Вход с заголовками JVM дал 240 попаданий и 238 при добавлении вызовов. На более свободном входе результат составил 252 и 251. Из 22 побед свободного BM25 над поиском с заголовками и кадрами в 18 случаях дополнительные строки включали код или объяснения автора.</p>
+<p>Модели обучены на 1 296 заявках Hive и Hadoop. Результаты разработческой выборки относятся к обучению. Проверка на восьми других проектах уже использовалась для исследования гипотез. Главная исходная пара на сложных случаях дала 261 против 259 в десятке. Расширенная пара дала 262 против 276. Для второй пары p по проектам равно 0,094.</p>
+<p>Варианты с пометкой «Условно» предполагают, что прямую цель можно отбросить. При произвольном инциденте это заранее неизвестно. Для совпадения оценок выбран худший ранг. Результат в подгруппе требует новой независимой проверки.</p></details>
+</section><div class="foot muted">Apache Jira / Git • Числовые признаки и ссылки на исходные изменения • Отчёт работает локально</div>
+</main>
+<script>
+const data=__DATA__;
+
+const $=id=>document.getElementById(id), v=id=>$(id).value, html=(id,s)=>$(id).innerHTML=s
+const rows=data.rows.map(a=>Object.fromEntries(data.keys.map((k,i)=>[k,a[i]??''])))
+const sym={argument:'Аргументы',auth:'Доступ и сертификаты',bounds:'Границы',build:'Сборка',concurrency:'Параллельность',exception:'Иное исключение',io:'Ввод-вывод',memory:'Память',message:'Сообщение',network:'Сеть',null:'Null',parse:'Разбор и формат',state:'Состояние',storage:'Хранение',timeout:'Тайм-аут',type_link:'Типы и загрузка',no_header:'Нет заголовка'}
+const tr={symptom:sym,symptom_v2:sym,signal:{log:'Лог',frames:'Лог и кадры',frames_only:'Без строк лога',exception:'Лог и исключение'},binding:{log:'Лог',stack:'Стек',both:'Оба',neither:'Нет'},distance:{indirect:'Косвенная',unlinked:'Нет привязки',adjacent:'Сосед',same_file:'Тот же файл'},stage:{late_31_plus:'После 30',late_11_30:'11–30',pool_miss:'Вне списка',hit:'В десятке',on_stack:'Назван в стеке',logger:'Место печати',unmapped:'Без метода',weak_label:'Слабая метка'},patch_kind:{null_guard:'Проверка null',lock_thread:'Поток или блокировка',boundary:'Границы',time_retry:'Ожидание или повтор',lifecycle:'Завершение ресурса',mutation:'Изменение данных',assignment:'Присваивание',branch:'Условие',throw_catch:'Исключение',codec:'Формат',configuration:'Настройки',return:'Возврат',logging:'Логирование',logging_only:'Только логирование',other:'Иное',no_signal:'Нет признака'}}
+const label=(k,z)=>tr[k]?.[z]||z||'—', fmt=x=>x.toLocaleString('ru-RU'), pct=(n,d)=>d?(100*n/d).toFixed(1).replace('.',',')+'%':'—'
+const diff=(a,b,n)=>n?((b>a?'+':'')+(100*(b-a)/n).toFixed(2).replace('.',',')):'—'
+const total=(g,k)=>g.reduce((a,r)=>a+Number(r[k]||0),0), num=(g,k)=>g.filter(r=>r[k]>0).length
+const filters=['repo','symptom_v2','patch_kind','binding','signal','stage','distance']
+for(let k of filters){$(k).add(new Option('Все',''));for(let s of [...new Set(rows.map(r=>r[k]))].filter(Boolean).sort())$(k).add(new Option(label(k,s),s))}
+for(let k of ['left','right'])for(let [z,t] of Object.entries(data.labels))$(k).add(new Option(t,z))
+let page=0,selected=[],visible=[],left,right,cut
+const assessed=r=>r[left]!==''&&r[right]!=='', hit=(r,k)=>r[k]>0&&r[k]<=cut
+const outcome=r=>!assessed(r)?'na':hit(r,right)?hit(r,left)?'both':'win':hit(r,left)?'loss':'miss'
+function compare(g){
+ let e=g.filter(assessed),n=e.length,w=e.filter(r=>outcome(r)==='win').length,l=e.filter(r=>outcome(r)==='loss').length,a=e.filter(r=>hit(r,left)).length
+ return {n,a,b:a+w-l,w,l}
+}
+function bars(values,n){return values.map(([key,x,c])=>`<div class="smallrow"><span>${key}</span><b>${fmt(x)} · ${pct(x,n)}</b></div><div class="bar"><i class="${c||''}" style="width:${n?100*x/n:0}%"></i></div>`).join('')}
+function render(){
+ page=0;left=v('left');right=v('right');cut=+v('cut')
+ const scope=v('scope'),test=r=>['test','fresh'].includes(r.split)
+ selected=rows.filter(r=>(scope==='all'||(scope==='transfer'?test(r):scope==='hard'?test(r)&&r.cohort==='hard':scope==='dev'?r.split==='dev':['scored','frames_only'].includes(scope)?r.section===scope:test(r)&&r[scope]===1))&&filters.every(k=>!v(k)||v(k)===r[k]))
+ const g=selected,{n,a,b,w,l}=compare(g),p=g.filter(r=>r.section==='scored'),m=p.length,t=g.filter(r=>r.targets!==''),z=t.length
+ $('caption').textContent=`${fmt(g.length)} заявок в срезе. Оба ранга доступны у ${fmt(n)}. Пропуски поиска входят в знаменатель.`+(g.some(r=>r.split==='dev')?' Включены обучающие проекты.':'')+([left,right].some(k=>k.includes('mask')||k.includes('special'))?' Здесь используется условие отсутствия прямой цели.':'')
+ html('tiles',[[fmt(g.length),'Заявок',new Set(g.map(r=>r.repo)).size+' проектов',''],[pct(a,n),'А · Top-'+cut,fmt(a)+' из '+fmt(n),'blue'],[pct(b,n),'Б · Top-'+cut,fmt(b)+' из '+fmt(n),'green'],[diff(a,b,n),'Разница, п. п.',`+${w} / −${l} заявок`,b<a?'bad':'green']].map(([x,s,d,c])=>`<div><b>${s}</b><strong class="${c}">${x}</strong><small>${d}</small></div>`).join(''))
+ $('delta').textContent=`Top-${cut} · ${fmt(n)} пар`
+ html('pairs',n?bars([[data.labels[left],a,'a'],[data.labels[right],b]],n):'В этом срезе сравнивать ранги методов нельзя.')
+ $('hint').textContent=n?`Попали оба — ${a-l}. Только А — ${l}, только Б — ${w}. Пропустили оба — ${n-a-w}. Цель в 80% — ${Math.ceil(n*4/5)} из ${n}. До цели у Б осталось ${Math.max(0,Math.ceil(n*4/5)-b)}.`:'См. доступность входа и совпадения с кадрами ниже. Метрики ранжирования есть у 3 356 заявок с полным индексом.'
+ $('stageNote').textContent=`Все ${fmt(g.length)} заявок в срезе. Признаки могут пересекаться.`
+ html('stages',bars([['Есть принятый лог',num(g,'events')],['Есть кадры Java',num(g,'frames')],['Одна строка лога',g.filter(r=>r.events===1).length,'faded'],['Есть маркер сокращения',num(g,'cut_hint'),'faded'],['Есть идентификатор запроса*',num(g,'request_hint')]],g.length))
+ $('quality').textContent=`* Совпадение по формату. У ${fmt(z)} проверены правки. Имя файла и метод из кадра совпали в ${fmt(num(t,'stack_pair_rank'))}, строка внутри метода у ${fmt(num(t,'line_inside'))}. При подмене стека совпадений ${fmt(num(t,'other_rank'))}.`
+ $('poolNote').textContent=`Из ${fmt(m)} заявок с индексом. Последняя строка показывает фиксированную модель.`
+ html('funnel',m?bars([['Есть привязка лога или стека',p.filter(r=>r.binding!=='neither').length,'a'],['Есть маршрут от лога к правке',num(p,'code_connected'),'a'],['Цель в исходном списке',num(p,'covered')],['+ текст и вес файла',num(p,'base_text_covered')],['+ граф в отборе',num(p,'expanded_covered')],['Top-10 широкого графа',p.filter(r=>r.graph_w>0&&r.graph_w<=10).length]],m):'Для этих заявок полное ранжирование не проводилось.')
+ $('ceiling').textContent=m?`Из ${fmt(total(p,'calls'))} вызовов кандидат есть у ${pct(total(p,'resolved'),total(p,'calls'))}. Одна декларация с телом по типу, имени и числу аргументов у ${pct(total(p,'typed_body'),total(p,'calls'))}. Дерево без флага ошибки у ${pct(total(p,'parsed_clean'),total(p,'files'))} выбранных файлов.`:'Процент разрешения вызовов неизвестен.'
+ const sub=g.filter(r=>r.wide_bm!=='')
+ $('curveNote').textContent=sub.length?'Доля заявок с исправлением в первых k местах из '+fmt(sub.length)+'. Число мест задаёт верхнюю границу при ничьих.':'Для выбранных заявок этих оценок нет.'
+ html('curves',sub.length?['wide_bm','wide_file','wide_both','wide_rewire'].map(z=>'<tr><td>'+(data.labels[z]||'Текст диагностики')+'</td>'+[10,100,350,500,1000,2000,3000].map(limit=>{const x=sub.filter(r=>r[z]>0&&r[z]<=limit).length;return '<td class="'+(x/sub.length>=.8?'match':'')+'">'+pct(x,sub.length)+'</td>'}).join('')+'</tr>').join(''):'')
+ const d=new Map(),key=v('group')
+ g.forEach(r=>{let k=r[key]; if(!d.has(k))d.set(k,[]);d.get(k).push(r)})
+ html('groups',[...d].sort((a,b)=>b[1].length-a[1].length).map(([k,part])=>{
+ const {n,a,b,w,l}=compare(part)
+ return `<tr><td>${label(key,k)}</td><td>${fmt(part.length)}</td><td>${n}</td><td class="blue">${pct(a,n)}</td><td class="green">${pct(b,n)}</td><td class="${b<a?'bad':b>a?'match':''}">${diff(a,b,n)}</td><td>${w}</td><td>${l}</td></tr>`
+ }).join(''))
+ listing()
+}
+function listing(){
+ visible=selected.filter(r=>r.issue.includes(v('query').trim().toUpperCase())&&(!v('outcome')||outcome(r)===v('outcome')))
+ $('caseInfo').hidden=true
+ const from=page*18,to=Math.min(from+18,visible.length)
+ $('pages').textContent=visible.length?`${from+1}–${to} из ${fmt(visible.length)}`:'Нет совпадений'
+ $('prev').disabled=!page;$('next').disabled=to>=visible.length;$('save').disabled=!visible.length
+ const rank=(r,k)=>`<td class="${hit(r,k)?'match':''}">${r[k]===''?'—':r[k]||'×'}</td>`
+ html('items',visible.slice(from,to).map(r=>`<tr><td><button class="minor" data-key="${r.issue}">${r.issue}</button></td><td>${label('symptom',r.symptom_v2)}</td><td>${label('patch_kind',r.patch_kind)}</td><td>${r.events} / ${r.frames}</td><td>${label('binding',r.binding)}</td><td>${r.targets===''?'—':r.targets}</td>${rank(r,left)}${rank(r,right)}<td><a href="https://github.com/apache/${r.repo}/commit/${r.fix}" target="_blank" rel="noopener">${r.fix.slice(0,8)} ↗</a></td></tr>`).join(''))
+}
+$('items').onclick=e=>{
+ const id=e.target.dataset.key;if(!id)return
+ const r=visible.find(row=>row.issue===id),panel=$('caseInfo')
+ const methods=data.methods[id]||[]
+ const box=(tag,text)=>{const a=document.createElement(tag);a.textContent=text;panel.append(a);return a}
+ const link=(text,url)=>{const a=box('a',text);a.href=url;a.target='_blank';a.rel='noopener';return a}
+ panel.replaceChildren();panel.hidden=false
+ box('h3',id+' · '+label('symptom',r.symptom_v2))
+ link('Описание в Jira','https://issues.apache.org/jira/browse/'+id)
+ box('span','   ·   ')
+ link('Изменения в GitHub',`https://github.com/apache/${r.repo}/commit/${r.fix}`)
+ box('p','Признаки правки — '+(r.patch_tags||r.peer_hypothesis||'не определены')+'. '+(r.cue?'В дополнительных строках — '+r.cue+'. ':'')+(r.review_note?'Проверка v1 — '+r.review_note+'.':''))
+ if(r.stage)box('p',`Модель с локальными связями — ${label('stage',r.stage)}. Методов в снимке — ${fmt(r.bodies)}. Исходный список — ${fmt(r.pool)}, расширенный — ${fmt(r.expanded_pool)}. Привязка лога или стека — ${label('binding',r.binding)}.`)
+ if(r.extra_frame)box('p','В мягком разборе кадров есть прямое совпадение. Этот случай исключён из очищенного среза.')
+ if(methods.length)box('b','Изменённые методы до правки')
+ else box('p',r.targets===''?'Локальная разметка методов отсутствует.':'Содержательная правка в старом методе не найдена.')
+ for(let [path,lo,hi,name] of methods){
+    box('br','')
+    link(path.split('/').pop()+' · '+name+' · '+lo+'–'+hi,`https://github.com/apache/${r.repo}/blob/${r.parent}/${path.split('/').map(encodeURIComponent).join('/')}#L${lo}-L${hi}`)
+ }
+ panel.scrollIntoView({block:'nearest'})
+}
+$('save').onclick=()=>{
+ const quote=x=>'"'+String(x).replaceAll('"','""')+'"'
+ const result=[['comparison_a','comparison_b','top','outcome',...data.keys,'issue_url','fix_url'].join(','),...visible.map(r=>[left,right,cut,outcome(r),...data.keys.map(k=>r[k]),'https://issues.apache.org/jira/browse/'+r.issue,`https://github.com/apache/${r.repo}/commit/${r.fix}`].map(quote).join(','))]
+ const a=document.createElement('a');a.download='apache-'+visible.length+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff',result.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('prev').onclick=()=>{page--;listing()};$('next').onclick=()=>{page++;listing()}
+$('query').oninput=$('outcome').onchange=()=>{page=0;listing()}
+for(let id of [...filters,'scope','left','right','group','cut'])$(id).onchange=render
+function reset(){for(let k of [...filters,'query','outcome'])$(k).value='';$('scope').value='hard';$('left').value='lex_w';$('right').value='graph_w';$('cut').value='10';$('group').value='symptom_v2';$('more').open=false;render()}
+$('reset').onclick=reset;reset()
+</script></html>
