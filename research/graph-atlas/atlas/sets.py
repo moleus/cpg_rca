@@ -9,7 +9,13 @@ later = json.loads(Path("next.json").read_text())
 later_projects = [p for p, sha in later.values()]
 
 
+fourth = json.loads(Path("fourth.json").read_text())
+fourth_projects = [p for p, sha in fourth.values()]
+
+
 def collection(name):
+    if name in fourth_projects or name in ("fourth", "dataapps", "frameworks"):
+        return "fourth"
     if name in later_projects or name in ("next", "batch", "services"):
         return "next"
     return (

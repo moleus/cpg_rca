@@ -154,3 +154,24 @@ done
 ```
 
 For offline replay use only transfer in the inner loop. Run `python3 -Bm unittest atlas.test_remote atlas.test_report atlas.test_study atlas.test_transfer` after replay.
+
+For the third freeze, run `python3 -Bm atlas.handoff_report` after both groups. The audit uses frozen scores, the review file and the published ZIPs. Run `python3 -Bm atlas.marker "$W"` and `python3 -Bm atlas.occupancy "$W"` with JDK 21 and the Tez and Karaf bare clones. The outputs are results/marker.csv and results/occupancy.csv. The offline verification compared all three handoff ZIPs, all three transfer CSVs and all three handoff summary or audit CSVs byte for byte.
+
+## Additional inventory after the third freeze
+
+Use fourth.json for pinned revisions. The default Kylin 5 head f829ff95e159f111156d2533f54e113a5f06d451 yielded no qualifying pair among 2,133 reports. Its history contained only 1,006 commits. The historical kylin4 branch contained 8,800 commits and gave 65 eligible pairs. Helix yielded zero from 196 reports. Retain it in the inventory. Two Tajo reports share raw log lines with AMQ-3858 and WICKET-700 repeats a normalized symptom from earlier data. Exclude all cross-project symptom and blob matches from the clean test and show the unfiltered counts alongside it.
+
+```sh
+mkdir -p "$W/fourth"
+(cd "$W/fourth" && python3 -B -c 'import sys,pathlib; sys.path.insert(0,"../research/rca-evidence/apache"); from fetch import fetch; [fetch(pathlib.Path("."),p) for p in ["HELIX","CURATOR","TAJO","OPENJPA","KYLIN","WICKET"]]')
+for p in helix curator openjpa wicket tajo kylin; do
+    git clone --single-branch --no-tags --bare "https://github.com/apache/$p.git" "$W/fourth/$p.git"
+    ln -s "fourth/$p.git" "$W/$p.git"
+done
+git -C "$W/kylin.git" fetch --no-tags origin refs/heads/kylin4:refs/heads/kylin4
+python3 -Bm atlas.fresh "$W" fourth
+python3 -Bm atlas.overlap "$W" fourth
+for p in curator openjpa wicket tajo kylin; do
+    for m in prepare_external remote producer handoff; do python3 -Bm "atlas.$m" "$W" "$p"; done
+done
+```

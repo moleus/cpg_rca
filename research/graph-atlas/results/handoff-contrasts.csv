@@ -1,0 +1,6 @@
+model,control,wins,losses,both,neither,p_exact
+mixed,hidden,6,5,9,52,1.0
+mixed,producers,6,4,9,53,0.7539062
+mixed,names,3,5,12,52,0.7265625
+bridge,plain,4,0,12,56,0.125
+mixed,plain,3,0,12,57,0.25

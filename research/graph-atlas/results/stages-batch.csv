@@ -1,0 +1,150 @@
+issue,repo,scope,hypothesis,delta_tags,strict,outside,substantive_display,stage,gold,changed,prior,retrieved,complete_pool,sliced,via,logs,logpaths,frames,distant,decoded,priority,history,routes,producers,paired,hidden,split
+RATIS-1074,ratis,logger,,async boundary handling log mutation network,0,0,0,rank,4,4,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-1147,ratis,unresolved,,network,0,0,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-1163,ratis,unresolved,,async boundary config,0,0,1,hit,6,6,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+RATIS-1177,ratis,unresolved,,boundary representation,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+RATIS-119,ratis,logger,,cleanup handling log mutation representation,0,0,0,rank,5,5,1,1,1,1,field,1,1,1,0,0,1,0,0,0,0,0,0
+RATIS-1241,ratis,same_file,,boundary representation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-1300,ratis,unresolved,,,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+RATIS-1305,ratis,same_file,,boundary,0,0,0,rank,1,1,1,1,1,1,argument,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-1308,ratis,unresolved,,async cleanup boundary handling mutation representation config network,0,0,1,hit,36,36,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+RATIS-1369,ratis,same_file,,state,0,0,0,rank,2,2,1,1,1,1,guard value,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-1375,ratis,unresolved,,async boundary handling log mutation representation config,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,0
+RATIS-1381,ratis,logger,,cleanup boundary log mutation config,0,0,0,rank,4,4,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+RATIS-1418,ratis,remote,,async boundary log state mutation config network,1,1,1,hit,14,14,1,1,0,0,,0,0,0,1,1,0,1,1,1,1,1,1
+RATIS-1482,ratis,remote,,async boundary log state representation config,1,1,1,hit,1,1,1,1,1,0,,0,0,0,1,1,0,1,1,1,1,1,1
+RATIS-1490,ratis,logger,,,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-155,ratis,remote,,representation,1,0,1,hit,1,1,1,1,1,1,field,1,1,0,1,1,0,1,1,1,1,1,1
+RATIS-1577,ratis,logger,,async boundary state mutation representation network,0,0,1,hit,5,5,1,1,1,1,argument expression guard,1,1,1,1,1,1,1,1,1,1,1,1
+RATIS-1633,ratis,unresolved,,config,0,0,0,rank,3,3,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-1674,ratis,same_file,,async mutation representation config network,0,0,0,rank,4,4,1,1,1,1,expression field,0,0,1,0,0,1,0,0,0,0,0,0
+RATIS-1708,ratis,same_file,,async handling mutation config network,0,0,0,rank,7,7,1,1,1,1,argument field,1,1,0,0,0,0,0,0,0,0,0,0
+RATIS-1743,ratis,unresolved,,async mutation representation,0,0,0,rank,4,4,1,1,1,1,argument field,0,0,0,1,1,0,0,0,0,0,1,1
+RATIS-1802,ratis,logger,,cleanup boundary handling network,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+RATIS-193,ratis,unresolved,,cleanup boundary handling log network,0,0,0,rank,1,1,1,1,1,1,expression,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-1942,ratis,unresolved,,boundary log mutation network,0,0,1,hit,4,4,1,1,1,1,argument expression,0,0,1,1,1,1,0,1,1,0,1,1
+RATIS-2013,ratis,unresolved,,boundary log mutation network,0,0,0,rank,2,2,1,1,1,1,argument,0,0,0,1,1,0,1,0,0,1,0,0
+RATIS-203,ratis,same_file,,boundary handling log representation network,0,0,0,rank,2,2,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-2069,ratis,unresolved,,representation network,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-2074,ratis,unresolved,,async cleanup boundary handling log representation network,0,0,0,rank,3,3,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-2076,ratis,unresolved,,async cleanup,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-209,ratis,remote,,async handling log mutation,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-2131,ratis,unresolved,,boundary,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-2135,ratis,remote,,async boundary handling config network,1,1,0,rank,4,4,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-2137,ratis,remote,,async handling state mutation network,1,1,1,hit,3,3,1,1,1,0,,0,1,0,1,1,0,1,0,1,1,1,1
+RATIS-2140,ratis,logger,,,0,0,0,rank,2,2,1,1,1,1,argument,0,0,1,0,0,0,0,0,0,0,0,0
+RATIS-2145,ratis,logger,,mutation network,0,0,0,rank,2,2,1,1,1,1,guard value,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-2179,ratis,unresolved,,boundary state mutation,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+RATIS-2186,ratis,remote,,async boundary log,1,1,1,hit,3,3,1,1,1,0,,0,0,0,1,1,0,1,1,1,1,1,1
+RATIS-2194,ratis,remote,,async cleanup handling log,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-2274,ratis,remote,,,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-2278,ratis,same_file,,async boundary mutation,0,0,1,hit,2,2,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,0,0
+RATIS-228,ratis,remote,,cleanup boundary log mutation,0,0,1,hit,2,2,1,1,1,1,argument,1,0,1,1,1,1,1,1,1,1,0,1
+RATIS-2282,ratis,remote,,mutation,1,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-2283,ratis,remote,,boundary config,1,1,0,retrieval,3,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-2349,ratis,remote,,async cleanup boundary handling mutation network,1,1,0,rank,3,3,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-2418,ratis,unresolved,,async boundary log mutation network,0,0,1,hit,6,6,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+RATIS-2427,ratis,unresolved,,boundary log,0,0,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-2507,ratis,logger,,boundary mutation,0,0,1,hit,5,5,1,1,1,1,argument catch field,0,0,1,1,1,1,1,1,1,1,1,1
+RATIS-262,ratis,unresolved,,handling representation,0,0,0,rank,5,5,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-377,ratis,logger,,cleanup boundary handling log mutation representation config,0,0,1,hit,16,16,1,1,0,1,argument catch expression field,0,1,1,1,1,1,1,1,1,1,0,1
+RATIS-430,ratis,remote,,async cleanup boundary handling log mutation representation network,0,0,1,hit,15,15,1,1,1,1,argument expression field guard,0,0,1,1,1,1,1,1,1,1,1,1
+RATIS-475,ratis,remote,,,1,1,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-485,ratis,same_file,,async cleanup boundary log mutation representation config network,0,0,1,hit,12,12,1,1,0,1,argument expression field,0,0,1,1,1,1,1,1,1,1,1,1
+RATIS-502,ratis,remote,,state mutation,0,0,0,rank,3,3,1,1,1,1,argument expression,0,0,0,1,0,1,0,0,0,0,0,0
+RATIS-542,ratis,logger,,async cleanup boundary handling log state mutation representation config,0,0,1,hit,16,16,1,1,0,1,argument expression field guard,0,1,1,1,1,1,1,1,1,1,0,1
+RATIS-543,ratis,unresolved,,log,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,1,0,0,1,1
+RATIS-558,ratis,same_file,,async boundary mutation network,0,0,0,rank,2,2,1,1,1,1,argument catch expression,0,0,1,0,0,1,0,0,0,0,0,0
+RATIS-559,ratis,same_file,,boundary log state network,0,0,0,rank,2,2,1,1,1,1,expression,0,0,1,0,0,1,0,0,0,0,0,0
+RATIS-571,ratis,unresolved,,async cleanup boundary handling log mutation representation config network,0,0,1,hit,19,19,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+RATIS-577,ratis,remote,,boundary handling,0,0,1,hit,2,2,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,1,1,1,1
+RATIS-579,ratis,same_file,,async cleanup boundary handling log state config,0,0,0,rank,7,7,1,1,1,1,argument,0,1,0,0,0,0,0,0,0,0,1,0
+RATIS-677,ratis,unresolved,,cleanup boundary handling log representation config,0,0,1,hit,8,7,1,1,1,1,argument expression field guard,0,0,1,1,1,1,1,1,1,1,0,1
+RATIS-690,ratis,logger,,cleanup boundary handling network,0,0,0,rank,1,1,1,1,1,0,,1,0,0,0,0,0,0,0,0,0,0,0
+RATIS-703,ratis,unresolved,,boundary handling log network,0,0,0,rank,4,4,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-705,ratis,logger,,async cleanup boundary,0,0,0,rank,4,3,1,1,1,0,,1,1,1,0,0,1,0,0,0,0,0,0
+RATIS-707,ratis,unresolved,,async mutation network,0,0,0,rank,3,3,1,1,1,0,,0,1,0,0,0,0,0,0,0,0,0,0
+RATIS-718,ratis,unresolved,,async cleanup boundary log mutation config network,0,0,1,hit,11,11,1,1,1,1,argument expression field,1,1,1,1,1,1,1,1,1,1,1,1
+RATIS-758,ratis,remote,,cleanup boundary log,0,0,1,hit,2,2,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+RATIS-776,ratis,unresolved,,async cleanup boundary handling network,0,0,1,hit,2,2,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+RATIS-804,ratis,unresolved,,async,0,0,0,rank,4,4,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-815,ratis,same_file,,async cleanup boundary handling log mutation representation network,0,0,0,rank,16,16,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-977,ratis,remote,,async,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+RATIS-982,ratis,logger,,async boundary handling,0,0,0,rank,3,3,1,1,1,1,argument field,0,1,1,0,0,1,0,0,0,0,0,0
+OOZIE-1012,oozie,unmapped,,async cleanup boundary handling log mutation representation config,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-1051,oozie,logger,,async boundary,0,0,0,rank,1,1,1,1,1,0,,1,1,1,0,0,1,0,0,0,0,0,0
+OOZIE-1057,oozie,adjacent,,async mutation network,0,0,0,rank,1,1,1,1,1,1,argument,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-1130,oozie,unmapped,,boundary handling mutation representation,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-1211,oozie,remote,,,0,0,1,hit,2,1,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,1,1,0,1
+OOZIE-1272,oozie,same_file,,,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-1448,oozie,adjacent,,boundary handling,0,0,0,rank,6,6,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+OOZIE-1513,oozie,adjacent,,handling mutation representation,0,0,0,rank,1,1,1,1,1,1,argument,1,1,1,0,0,1,0,0,0,0,0,0
+OOZIE-1622,oozie,remote,,boundary mutation representation config,1,1,1,hit,1,1,1,1,1,1,argument,0,0,0,1,1,0,1,1,1,1,1,1
+OOZIE-1643,oozie,unresolved,,mutation,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-1732,oozie,unresolved,,boundary representation,0,0,1,hit,2,2,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,1,1
+OOZIE-1777,oozie,unresolved,,mutation,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+OOZIE-1821,oozie,remote,,cleanup boundary handling mutation,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-1834,oozie,remote,,boundary handling mutation representation,0,0,1,hit,3,3,1,1,1,1,argument,1,0,0,1,1,1,1,1,1,1,0,1
+OOZIE-1835,oozie,same_file,,boundary log,0,0,0,rank,1,1,1,1,1,1,argument catch expression,0,0,1,0,0,1,0,0,0,0,0,0
+OOZIE-1896,oozie,unresolved,,async cleanup boundary handling log mutation representation config network,0,0,0,rank,9,9,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-1909,oozie,unresolved,,mutation,0,0,0,rank,1,1,1,1,1,0,,0,1,0,1,0,0,0,0,0,0,0,0
+OOZIE-1939,oozie,logger,,async boundary handling mutation config,0,0,1,hit,76,76,1,1,0,1,field,1,1,0,1,1,0,1,1,1,1,1,1
+OOZIE-1940,oozie,logger,,async boundary handling log mutation representation config network,0,0,0,rank,30,30,1,1,0,1,argument guard,1,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-1997,oozie,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-2003,oozie,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-2104,oozie,remote,,async boundary handling log mutation representation config,0,0,1,hit,3,3,1,1,1,1,argument expression field,0,1,1,1,1,1,1,1,1,1,0,1
+OOZIE-2126,oozie,remote,,async boundary handling log config,0,0,1,hit,4,4,1,1,0,0,,0,0,1,1,1,1,1,1,1,1,1,1
+OOZIE-2136,oozie,remote,,boundary log,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-2178,oozie,unresolved,,,0,0,0,retrieval,6,6,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-2246,oozie,remote,,boundary handling,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,0
+OOZIE-2324,oozie,logger,,handling log mutation representation config,0,0,0,rank,2,2,1,1,1,1,argument,1,1,1,0,0,1,0,0,0,0,0,0
+OOZIE-2525,oozie,remote,,representation,0,0,1,hit,2,2,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,1,1
+OOZIE-2536,oozie,unmapped,,boundary handling state,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-2581,oozie,unresolved,,handling mutation,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+OOZIE-2583,oozie,remote,,boundary mutation config,1,1,0,rank,1,1,1,1,1,1,argument,1,1,0,1,1,0,0,0,0,1,0,0
+OOZIE-2608,oozie,remote,,mutation representation network,1,1,1,hit,1,1,1,1,1,0,,0,0,0,0,1,0,1,0,1,1,1,1
+OOZIE-2623,oozie,unresolved,,state mutation representation,0,0,0,rank,2,2,1,1,1,0,,1,1,0,1,0,0,0,0,0,0,0,0
+OOZIE-2654,oozie,unresolved,,async boundary network,0,0,0,rank,3,3,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-2672,oozie,same_file,,async boundary handling log mutation,0,0,0,rank,1,1,1,1,1,1,catch expression,0,0,1,0,0,1,0,0,0,0,0,0
+OOZIE-2684,oozie,logger,,boundary mutation,0,0,0,rank,4,4,1,1,0,1,guard,1,1,0,0,0,0,0,0,0,0,0,0
+OOZIE-2802,oozie,unresolved,,boundary handling mutation config,0,0,0,retrieval,3,3,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-2847,oozie,unresolved,,boundary state mutation representation,0,0,1,hit,1,1,1,1,1,0,,1,1,0,0,1,0,1,1,1,1,0,0
+OOZIE-3113,oozie,logger,,async cleanup boundary handling log mutation config network,0,0,0,rank,1,1,1,1,1,1,expression,1,1,1,0,0,1,0,0,0,0,0,0
+OOZIE-3157,oozie,unresolved,,boundary log mutation config,0,0,0,rank,5,5,1,1,1,0,,0,1,0,1,1,0,1,0,0,1,1,1
+OOZIE-3208,oozie,adjacent,,async cleanup handling log mutation representation config,0,0,1,hit,13,13,1,1,0,1,argument catch expression field,1,1,1,1,1,1,1,1,1,1,1,1
+OOZIE-3219,oozie,remote,,boundary,1,1,1,hit,3,3,1,1,0,0,,1,0,0,0,0,0,1,1,1,1,1,1
+OOZIE-3260,oozie,same_file,,async boundary handling log mutation config network,0,0,0,rank,2,2,1,1,1,1,catch field,0,0,1,0,0,1,0,0,0,0,0,0
+OOZIE-3304,oozie,remote,,async representation,0,0,1,hit,4,4,1,1,0,0,,0,0,1,1,1,1,1,1,1,1,0,0
+OOZIE-3373,oozie,logger,,async log representation,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+OOZIE-3386,oozie,remote,,boundary handling representation config network,0,0,1,hit,1,1,1,1,1,1,expression,1,1,1,1,1,1,1,1,1,1,0,1
+OOZIE-3389,oozie,remote,,boundary mutation,0,0,1,hit,2,2,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+OOZIE-3455,oozie,same_file,,mutation,0,0,0,rank,1,1,1,1,1,1,field,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-3516,oozie,logger,,log,0,0,0,rank,1,1,1,1,1,1,expression,1,1,1,0,0,1,0,0,0,0,0,0
+OOZIE-3529,oozie,remote,,boundary log mutation representation config,1,1,0,rank,2,2,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-3566,oozie,logger,,network,0,0,0,rank,1,1,1,1,1,0,,1,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-3584,oozie,remote,,boundary handling log,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,1,1,1,0,0,0,0,0
+OOZIE-3652,oozie,unresolved,,handling mutation representation config network,0,0,1,hit,2,2,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+OOZIE-739,oozie,unresolved,,async cleanup boundary handling mutation representation config,0,0,1,hit,2,2,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+OOZIE-826,oozie,remote,,log,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OOZIE-971,oozie,adjacent,,boundary handling mutation,0,0,1,hit,4,4,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,1,1
+GIRAPH-1070,giraph,remote,,,1,0,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+GIRAPH-1098,giraph,logger,,handling log config,0,0,0,rank,2,2,1,1,1,1,argument expression,1,1,1,0,0,1,0,0,0,0,0,0
+GIRAPH-114,giraph,unresolved,,mutation network,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+GIRAPH-130,giraph,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+GIRAPH-167,giraph,unresolved,,mutation config,0,0,0,incidental,2,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+GIRAPH-309,giraph,logger,,mutation,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+GIRAPH-353,giraph,adjacent,,async boundary mutation,0,0,1,hit,5,5,1,1,1,1,guard value,1,1,0,1,1,0,1,1,1,1,1,1
+GIRAPH-386,giraph,same_file,,cleanup boundary mutation config network,0,0,1,hit,48,47,1,1,0,0,,1,1,1,1,1,1,1,1,1,1,1,1
+GIRAPH-442,giraph,logger,,handling log,0,0,0,rank,1,1,1,1,1,0,,1,0,0,0,0,0,0,0,0,0,0,0
+GIRAPH-492,giraph,unresolved,,async cleanup boundary handling log state mutation,0,0,1,hit,15,15,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+GIRAPH-516,giraph,unresolved,,async mutation,0,0,0,rank,1,1,1,1,1,1,expression,0,0,0,0,0,1,0,0,0,0,0,0
+GIRAPH-580,giraph,unresolved,,boundary log representation,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+GIRAPH-653,giraph,unresolved,,cleanup handling state representation,0,0,1,hit,5,2,1,1,1,0,,1,1,0,0,1,0,1,1,1,1,1,1
+GIRAPH-659,giraph,unresolved,,,0,0,0,no_token_change,1,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+GIRAPH-797,giraph,logger,,boundary handling config,0,0,0,rank,1,1,1,1,1,0,,1,0,0,0,0,0,0,0,0,0,0,0
+GIRAPH-814,giraph,adjacent,,config,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+GIRAPH-819,giraph,same_file,,boundary handling,0,0,0,rank,1,1,1,1,1,1,expression,1,1,1,0,0,1,0,0,0,0,0,0
+GIRAPH-850,giraph,logger,,async cleanup boundary handling log mutation representation,0,0,1,hit,8,8,1,1,1,1,field,1,1,0,1,1,0,1,1,1,1,1,1
+GIRAPH-884,giraph,remote,,boundary,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,0
+GIRAPH-983,giraph,unresolved,,boundary log state,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+GIRAPH-992,giraph,unresolved,,async boundary handling log state,0,0,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0

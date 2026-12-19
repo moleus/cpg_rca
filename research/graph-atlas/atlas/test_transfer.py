@@ -76,3 +76,40 @@ class Transfer(unittest.TestCase):
                         self.assertTrue(all(h["values"][t][0] for t in top))
                         if hit(r, m):
                             self.assertTrue(set(d["gold"]).intersection(top))
+
+    def test_paired_results(self):
+        audit = by_key("handoff-audit")
+        self.assertEqual(len(audit), 72)
+        self.assertEqual(sum(int(r["mixed"]) for r in audit.values()), 15)
+        self.assertEqual(sum(int(r["retrieved"]) for r in audit.values()), 62)
+        for r in audit.values():
+            self.assertEqual(int(r["mixed"]), hit(r, "rank"))
+            self.assertGreaterEqual(int(r["retrieved"]), int(r["original"]))
+            self.assertFalse(int(r["expanded"]) and int(r["mixed"]))
+            self.assertEqual(r["substantive"], r["mixed"])
+        for r in read("handoff-contrasts"):
+            self.assertEqual(
+                sum(int(r[c]) for c in ["wins", "losses", "both", "neither"]),
+                len(audit),
+            )
+
+    def test_component_controls(self):
+        rows = read("occupancy")
+        self.assertEqual(
+            sum(int(r["null_paths"]) for r in rows if r["revision"] == "parent"), 844
+        )
+        self.assertTrue(
+            all(int(r["null_paths"]) == 0 for r in rows if r["revision"] == "fix")
+        )
+        self.assertTrue(all(int(r["other_instance"]) == 0 for r in rows))
+        streams = {(r["revision"], r["keys"], r["mode"]): r for r in read("marker")}
+        self.assertEqual(len(streams), 24)
+        for keys in ("AA", "AAA", "ABB", "AABB"):
+            self.assertEqual(
+                streams["fix", keys, "remove"]["hex"],
+                streams["parent", keys, "native"]["hex"],
+            )
+            self.assertEqual(
+                streams["parent", keys, "insert"]["hex"],
+                streams["fix", keys, "native"]["hex"],
+            )

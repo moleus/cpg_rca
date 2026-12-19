@@ -1,0 +1,73 @@
+issue,hypothesis,patch_observation
+RATIS-1418,coordination,Heartbeat accounting now distinguishes appends from heartbeats when scheduling the next send
+RATIS-1482,checkpoint_state,Snapshot advice derives the first available index from the leader log start instead of the last entry
+RATIS-155,observability,Timer naming now handles a missing server or server ID
+RATIS-209,coordination,Schedule the state machine write before publishing the entry in the cache
+RATIS-2135,validation_config,Require space for framing between the appender buffer and the gRPC message limit
+RATIS-2137,network_retry,Carry the first requested index across retries and reply handling
+RATIS-2186,checkpoint_state,Clamp the purge index with the configured preservation window
+RATIS-2194,lifecycle,Executor shutdown errors no longer interrupt later close operations
+RATIS-2274,coordination,Require the new follower to have replicated through the configuration entry
+RATIS-2282,concurrency,Move record publication within append so readers cannot observe it prematurely
+RATIS-2283,coordination,Derive catchup state again when the log appender restarts
+RATIS-2349,lifecycle,Handle asynchronous sends that encounter a closed client
+RATIS-475,lifecycle,Create a fresh state machine per service instead of sharing the previous instance
+RATIS-977,concurrency,Serialize concurrent reply handling on the gRPC service
+OOZIE-1622,coordination,Recovery excludes PREP actions from the branch that would resubmit a coordinator
+OOZIE-1821,lifecycle,Close the launcher output in a finally block after writing configuration
+OOZIE-2136,validation_config,Quote JDBC URLs for additional MySQL connection modes
+OOZIE-2583,validation_config,Resolve default variables before expression handling for dotted variable names
+OOZIE-2608,conversion_schema,Separate credentials from the comma-delimited connection properties
+OOZIE-3219,build_dependency,Update string helper calls for the Hadoop dependency version
+OOZIE-3529,validation_config,Extend the filesystem configuration for the selected URI scheme
+OOZIE-826,lifecycle,Reject a second kill when the job has already reached KILLED
+GIRAPH-1070,conversion_schema,Compare long edge and vertex counts without narrowing their difference
+KARAF-1216,lifecycle,Periodically request finalization during installation as a workaround for retained handles
+KARAF-2573,validation_config,Stop injecting two hard-coded boot features into child instance configuration
+KARAF-2694,validation_config,Skip missing bundle IDs when processing the uninstall selection
+KARAF-3812,conversion_schema,Use raw URI paths when setting repository location properties
+KARAF-3906,checkpoint_state,Clear reset the cursor and storage but left the occupancy flag set
+KARAF-4441,conversion_schema,Keep the instance suffix when passing the PID to configuration persistence
+KARAF-4655,conversion_schema,Split embedded repository options before resolving the artifact URL
+KARAF-4692,validation_config,Add an explicit opt-in for older bundle manifest versions
+KARAF-5422,conversion_schema,Keep separate URI properties for paths containing spaces
+KARAF-6170,validation_config,Accept HTTPS repository locations during artifact resolution
+CXF-1148,observability,Revise logging when normal startup uses optional configuration
+CXF-1591,conversion_schema,Propagate SOAP action into the response message for providers
+CXF-1709,lifecycle,Refresh the destination factory when the Spring context changes
+CXF-1949,conversion_schema,Resolve inherited HTTP method annotations through their annotation type
+CXF-1950,conversion_schema,Process binding definitions even when service metadata is missing
+CXF-1969,validation_config,Handle absent binding information explicitly during service construction
+CXF-2220,concurrency,Assign named work queues instead of reusing the default queue across contexts
+CXF-2419,conversion_schema,Change the binding and event sequence during WSDL operation initialization
+CXF-2448,conversion_schema,Skip untyped header parts when building invocation arguments
+CXF-2451,conversion_schema,Clear wrapper arguments when no actual parameters remain
+CXF-3136,lifecycle,Initialize the resource manager during post-processing before it is needed
+CXF-3218,coordination,Share the action verification state across interceptors
+CXF-3247,conversion_schema,Pass provider interface metadata into mapper resolution for raw types
+CXF-3383,conversion_schema,Include the buffer offset in the number of unread attachment bytes
+CXF-3624,conversion_schema,Collect multiple result entries for policy processing
+CXF-3704,checkpoint_state,Preserve the user namespace mapping on stream reader creation
+CXF-3763,conversion_schema,Exclude fault operations from the wrapper transformation
+CXF-4029,validation_config,Keep non-file WSDL options while merging generator settings
+CXF-4054,observability,Improve diagnostics for missing client configuration
+CXF-4117,conversion_schema,Find the matching output part by concrete name while initializing parameters
+CXF-4183,conversion_schema,Handle document nodes when creating a stream writer for DOM output
+CXF-4534,conversion_schema,Instantiate a compatible map for a sorted return type
+CXF-5110,conversion_schema,Condition adapter selection on the direction of the message
+CXF-5147,conversion_schema,Handle null holder values during generated primitive conversion
+CXF-5285,checkpoint_state,Return a mutable location map when subsequent code can populate it
+CXF-5436,validation_config,Consult transfer encoding before assuming an empty message body
+CXF-5686,validation_config,Apply the outbound schema option to provider source messages
+CXF-5791,conversion_schema,Derive the default port from the scheme when forming the host header
+CXF-5889,conversion_schema,Adapt the servlet request before WebSocket dispatch
+CXF-6274,coordination,Include the capture interceptor when building the reliable messaging chain
+CXF-6600,validation_config,Use configuration to select between metadata lookup and the configured client
+CXF-6896,lifecycle,Avoid duplicate provider registration while creating the CDI factory
+CXF-7029,failure_handling,Write the fault through the existing output stream
+CXF-7161,conversion_schema,Skip optional fields absent from a registration response
+CXF-7415,coordination,Change acknowledgement persistence for robust one-way messages
+CXF-8022,failure_handling,Propagate subscriber failures and coordinate completion of the asynchronous write
+CXF-8702,lifecycle,Respect context ownership when reacting to the shutdown event
+CXF-9162,concurrency,Guard reference acquisition against concurrent finalization at zero
+CXF-9195,build_dependency,Use the property namespace recognized by the newer JAXB implementation

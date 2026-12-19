@@ -1,5 +1,5 @@
 import re, json, subprocess, sys
-from .sets import additional, collection, later
+from .sets import additional, collection, later, fourth
 from collections import defaultdict, Counter
 from datetime import datetime
 from .data import root, rows
@@ -19,6 +19,8 @@ if dataset == "reserve":
     projects = additional
 if dataset == "next":
     projects = later
+if dataset == "fourth":
+    projects = fourth
 cache = root / ("fresh" if dataset == "external" else dataset)
 
 
@@ -33,7 +35,7 @@ def main():
     excluded = set()
     for p in ["lab/targets.json", "log-order/gold.json"]:
         data = json.loads((root / p).read_text())
-        if dataset == "next":
+        if dataset in ("next", "fourth"):
             assert set(projects).isdisjoint(k.split("-")[0] for k in data)
         excluded.update(data)
         excluded.update(v["fix"] for v in data.values())
@@ -41,15 +43,18 @@ def main():
         excluded.update(v["base"] for v in json.loads((root / p).read_text()).values())
     for r in rows(root / "research/rca-evidence/apache/cases.csv"):
         excluded.update([r["issue"], r["fix"], r["parent"]])
-    if dataset in ("next", "reserve"):
+    if dataset in ("next", "reserve", "fourth"):
         for path in [
             root / "research/rca-evidence/deep/fresh/cases.csv",
             "results/external-pairs.csv",
         ]:
             for r in rows(path):
                 excluded.update([r["issue"], r["fix"], r["parent"]])
-        if dataset == "next":
+        if dataset in ("next", "fourth"):
             for r in rows("results/reserve-pairs.csv"):
+                excluded.update([r["issue"], r["fix"], r["parent"]])
+        if dataset == "fourth":
+            for r in rows("results/next-pairs.csv"):
                 excluded.update([r["issue"], r["fix"], r["parent"]])
         for r in rows(root / "research/rca-evidence/deep/sample.csv"):
             excluded.update([r["key"], r["parent"]])

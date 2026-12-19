@@ -1,0 +1,150 @@
+issue,repo,scope,hypothesis,delta_tags,added,removed,patch_sha256,stage,call_reached,union_reached,frames,logs,logpaths,incident,complete,distant
+RATIS-1074,ratis,logger,,async boundary handling log mutation network,10,5,3902867d36aa1d68a44526dda4790af39e37a371511f1c1bcac61713a66b180f,ranking_miss,,,0,0,0,0,0,0
+RATIS-1147,ratis,unresolved,,network,2,2,68091d2d5832597e5a3f0edf4d7a8993c320d1bee9ab3030d40ad50d09caa59d,ranking_miss,,,0,0,0,0,0,0
+RATIS-1163,ratis,unresolved,,async boundary config,21,19,18337610e6fe0a6f137bff3ee3c6de6e71691c93bc9c93b97dc747d6a9e95e4e,hit,,,0,1,1,1,1,1
+RATIS-1177,ratis,unresolved,,boundary representation,6,1,97f1cd32c23541caf06a135bfb63939a41ee2e0dfaa1422f2a60b5114be06ae2,hit,,,1,0,0,1,1,1
+RATIS-119,ratis,logger,,cleanup handling log mutation representation,18,13,29010e15e770dd65ff04859ec37b80a7b287059ca1fb44144e202584acf7a932,ranking_miss,,,1,1,1,1,1,0
+RATIS-1241,ratis,same_file,,boundary representation,3,0,714bf994ad2d3ac8cb7c9844693a1e7165175e148556a55f0d6d5bdaee096475,ranking_miss,,,0,0,0,0,0,0
+RATIS-1300,ratis,unresolved,,,1,1,13c8962ce83b55b8c975345244c2b720af40a3edb919145d4599583c5fbd16e9,hit,,,1,0,0,1,1,1
+RATIS-1305,ratis,same_file,,boundary,7,2,005f17b74bc1700397166f5b4b1733d669b5fde8c72aecad6ff643d7689eca5f,ranking_miss,,,0,0,0,0,0,0
+RATIS-1308,ratis,unresolved,,async cleanup boundary handling mutation representation config network,66,35,c3691f77e86f15a7cc3737156e3561bb574e44a87cbb6ee92079ec53979d2811,hit,,,0,1,1,1,1,1
+RATIS-1369,ratis,same_file,,state,2,2,67b2667da24c6364a4798dfd36e8ec313c4a9dda371f88c099fc3bb6042d41fe,ranking_miss,,,0,0,0,0,0,0
+RATIS-1375,ratis,unresolved,,async boundary handling log mutation representation config,13,2,90dd9b3b0e3cf7d4f3eebf5de27a4133fb9275f2e91918890605229641d889d3,hit,,,1,0,0,1,1,1
+RATIS-1381,ratis,logger,,cleanup boundary log mutation config,15,5,b7fbba36b14928d3b6fa9f9fd601443216d99edec13ee2e82b3a54901d99e4a8,ranking_miss,,,0,1,1,1,1,0
+RATIS-1418,ratis,remote,,async boundary log state mutation config network,43,25,753f05b9b72575e9db1516e007da59847d5ab4d308da4f0a55a599051f91859a,hit,,,0,0,0,1,1,1
+RATIS-1482,ratis,remote,,async boundary log state representation config,7,15,583217cedf3bf710ba123a490bca9b9dc6e14146f2c4f48bfd07974e40d0a712,hit,,,0,0,0,0,0,1
+RATIS-1490,ratis,logger,,,1,0,4e1a25b25880379accd79a382887595befa6f3f9a21b32c21644ed3208479602,ranking_miss,,,0,0,0,1,1,0
+RATIS-155,ratis,remote,,representation,3,1,eaf1fd3a464d7300bbfcb5b95e4423899bc90ca6718fd422bb25a7a7141a6955,hit,,,0,1,1,1,1,1
+RATIS-1577,ratis,logger,,async boundary state mutation representation network,20,18,528529fb3da75696a610c3ecc2e336ceebebb391f85a40d5718d31f077fb2a9f,hit,,,1,1,1,1,1,1
+RATIS-1633,ratis,unresolved,,config,26,7,5a10852f448f974727d7c464e7455ad65416b54c60bfe713db0a6d2363ab92c2,ranking_miss,,,0,0,0,0,0,0
+RATIS-1674,ratis,same_file,,async mutation representation config network,19,2,4839e85b9e62f18c1adf6b3284be0c92268b17ef0fe2f44e9d8f8b30cd8758a3,ranking_miss,,,1,0,0,1,1,0
+RATIS-1708,ratis,same_file,,async handling mutation config network,13,18,d580529193026b574b6ca59464f3ecac8c24bb4bcbb9b559dc8b24702e969c8c,ranking_miss,,,0,1,1,1,1,0
+RATIS-1743,ratis,unresolved,,async mutation representation,4,4,6120271e4a5090ae2c6d9cb4391e6a98305c874ba69a96445ce6ce211e475bcd,hit,,,0,0,0,0,0,1
+RATIS-1802,ratis,logger,,cleanup boundary handling network,3,1,a50192c6c296de4cf89acb65740e7764e726bb9367a4f42e6926a7ad5d5fee00,ranking_miss,,,0,1,1,0,0,0
+RATIS-193,ratis,unresolved,,cleanup boundary handling log network,6,4,02b67234d60dbd55fb25f6f06e90838f598821573ba6b6534d4626d80958e3c8,ranking_miss,,,0,0,0,0,0,0
+RATIS-1942,ratis,unresolved,,boundary log mutation network,18,11,f0e3f07caf11ea216c83cf63db347b40c0e180bef0d173e70c4eb86785a210f9,hit,,,1,0,0,1,1,1
+RATIS-2013,ratis,unresolved,,boundary log mutation network,16,5,1fe23def626b00a3b84eada89eb0e7efbda65d0c153690ba311ae4ba2c2a1757,hit,,,0,0,0,1,1,1
+RATIS-203,ratis,same_file,,boundary handling log representation network,25,1,c99387e2131ca160dd23f4808701d32a201e8d3483c4e433c3f0e98d52cad5f3,ranking_miss,,,0,0,0,0,0,0
+RATIS-2069,ratis,unresolved,,representation network,1,1,4f9427544b72ca0b9d9524546f3357c1f8b8515b586af6c9ec3b2633d1e5f00d,retrieval_miss,,,0,0,0,0,0,0
+RATIS-2074,ratis,unresolved,,async cleanup boundary handling log representation network,29,8,4aa409eba6d1d0deebcaa83d3ffe3b99aff8140bd07b3e4b14df7d1575a4e887,ranking_miss,,,0,0,0,0,0,0
+RATIS-2076,ratis,unresolved,,async cleanup,1,1,012b33f8b53852590069a72447fcd76ce82ee79fd7524cd822d256042f5dcc2e,retrieval_miss,,,0,0,0,0,0,0
+RATIS-209,ratis,remote,,async handling log mutation,7,1,c2f5ca6aa598280f1b49fe5d03b56acae55f7fd3ebd7dca0503dcfe25ba7418b,ranking_miss,,,0,0,0,0,0,0
+RATIS-2131,ratis,unresolved,,boundary,5,2,9988c4c65abc310e3df2b65c2a7a67e43a4c9fe168fe79a821c45abdf2019970,retrieval_miss,,,0,0,0,0,0,0
+RATIS-2135,ratis,remote,,async boundary handling config network,7,13,4371328f629fda5383a38950c1fc0b29fc6f9b202b80e21ecd0ed2ac2b558f9c,ranking_miss,,,0,0,0,0,0,0
+RATIS-2137,ratis,remote,,async handling state mutation network,13,8,2ca439b73853e2672b0e41380f45320628f7e334637b8b852d0552883ec82d4b,hit,,,0,0,1,1,1,1
+RATIS-2140,ratis,logger,,,2,2,0e481ffb235747dad8a45bfa17a23ea8bd67b546f4f3b4fc0219de311e63f8ac,ranking_miss,,,1,0,0,1,1,0
+RATIS-2145,ratis,logger,,mutation network,1,4,880e357ff11799d076250de3fb65f5dc2243116692d0e3577fb3c17844136dc2,ranking_miss,,,0,0,0,0,0,0
+RATIS-2179,ratis,unresolved,,boundary state mutation,13,4,490cb6747c183559b7d1989536453e7e1220073fb98036b33238fb535015d363,hit,,,1,0,0,1,1,1
+RATIS-2186,ratis,remote,,async boundary log,20,8,be2392bcdba77185c4fb04fb48af8957f41bd520dd1f8ccb33954adb8a99bdf9,hit,,,0,0,0,1,1,1
+RATIS-2194,ratis,remote,,async cleanup handling log,5,5,6a27c4917a36c38c81246d8803970b7ce06cd028b1fa038a93933531cb669406,retrieval_miss,,,0,0,0,0,0,0
+RATIS-2274,ratis,remote,,,1,0,aabe90d6f52047a7ca1e9372fe8dab0231b20deb1c195dbfff31aec9b1f6f032,ranking_miss,,,0,0,0,0,0,0
+RATIS-2278,ratis,same_file,,async boundary mutation,14,7,dfe523d44affe32633e8236c58198f849a8048ab637e535aa6bc20e6a9eca93f,hit,,,1,0,0,1,1,1
+RATIS-228,ratis,remote,,cleanup boundary log mutation,11,4,a8b1295b34ccc2647587c56a1e27316810e1867a3a411ee96249ad78cc4aa535,hit,,,1,1,0,1,1,1
+RATIS-2282,ratis,remote,,mutation,1,1,3d0e81dfa1133b13adfb695b633ba102b12894ed311095ca06bcbcc84f214a53,ranking_miss,,,0,0,0,0,0,0
+RATIS-2283,ratis,remote,,boundary config,7,2,e6b0b7d659994804e0015c3af84e09561dbd88e67f89ab12dd07bab9acbdbc66,retrieval_miss,,,0,0,0,0,0,0
+RATIS-2349,ratis,remote,,async cleanup boundary handling mutation network,17,5,83ec4099ffec04dc402d1df8e4db4f0c45d6e76556b48425b30cf7bf9fe51b18,ranking_miss,,,0,0,0,0,0,0
+RATIS-2418,ratis,unresolved,,async boundary log mutation network,30,9,45918dad6a1ee8ee6e3312345228a014650e4126a67486adccb069c5191cc3b8,hit,,,0,1,1,1,1,1
+RATIS-2427,ratis,unresolved,,boundary log,8,3,3bf00731e1d1646dcc31e39b2d90281d3ffda94f8dadb852e456824cc7397395,ranking_miss,,,0,0,0,0,0,0
+RATIS-2507,ratis,logger,,boundary mutation,23,13,bf72ebb6b1b379bd287cd57d2409e167e408fc0a67ad419b1bdd0e72d2795a97,hit,,,1,0,0,1,1,1
+RATIS-262,ratis,unresolved,,handling representation,13,6,84a2b4b15de8a3133465f074ccafcfba5460cb7716dd0cf385ef812516ecefe7,ranking_miss,,,0,0,0,0,0,0
+RATIS-377,ratis,logger,,cleanup boundary handling log mutation representation config,85,58,35649fe7f05e0bf097571f4342d71dde55bbb5bd66c16da78d13bc59affc852e,hit,,,1,0,1,1,1,1
+RATIS-430,ratis,remote,,async cleanup boundary handling log mutation representation network,202,124,e35e7e6a55b6bd5da61bdfbee898de801f4a9a54e31e905799dcb78a0e2173c1,hit,,,1,0,0,1,0,1
+RATIS-475,ratis,remote,,,2,4,47d7f9f95dac93f35d07ec957adf8c8411c3c41d1e9e16ca3c68cdfafe5e50f7,ranking_miss,,,0,0,0,0,0,0
+RATIS-485,ratis,same_file,,async cleanup boundary log mutation representation config network,58,34,d201271d06867f5835dff3d8fea09f4372f8c82725b3e8abbbff58fee59b3afc,hit,,,1,0,0,1,1,1
+RATIS-502,ratis,remote,,state mutation,6,4,0986c2e66b6c6d516c511abcf9aaf1fc75e694566fa6a096b60267b8aad38352,hit,,,0,0,0,1,1,1
+RATIS-542,ratis,logger,,async cleanup boundary handling log state mutation representation config,96,89,e85c36c991bb6c30a58cfac47c0ce5082e93ed53740163f9c2bf08a05a5abe1e,hit,,,1,0,1,1,1,1
+RATIS-543,ratis,unresolved,,log,1,1,27e5446309049827fd910f148ce2385c876da88340b0e677d7b01a477aa35316,ranking_miss,,,0,0,0,0,0,0
+RATIS-558,ratis,same_file,,async boundary mutation network,4,9,bab637301020f48a2ff609135bc645b52b0399cad966de736d8678c095bb8d7c,ranking_miss,,,1,0,0,1,1,0
+RATIS-559,ratis,same_file,,boundary log state network,38,12,f661993052bcd1392d60576a9bc8d69edc7d64a1b56c3b96d83790737f32b75f,ranking_miss,,,1,0,0,1,1,0
+RATIS-571,ratis,unresolved,,async cleanup boundary handling log mutation representation config network,63,39,f8cc34523ac3b375c06fb92b7dd8ccb6f0c9cba8f362eba81a9e1737645c2230,hit,,,0,1,1,1,1,1
+RATIS-577,ratis,remote,,boundary handling,5,2,97213d647e109936d3f5120c8ee9f36c875c59ab4954280af0cbc71448df15d8,hit,,,1,0,0,1,1,1
+RATIS-579,ratis,same_file,,async cleanup boundary handling log state config,20,9,6bc08575c8d03b73abe1e4ff1c61fe821f3a15348be1d35b291f5cc7dcdc8632,ranking_miss,,,0,0,1,0,0,0
+RATIS-677,ratis,unresolved,,cleanup boundary handling log representation config,58,16,a0bdd9daf71e8e740899c657ec4f7ff42355b702a4bc7f22c3c20b3e7a885723,hit,,,1,0,0,1,1,1
+RATIS-690,ratis,logger,,cleanup boundary handling network,1,3,842703efa22d018934ac63e8072a92d7b68fef91d888beed10479b668ee25820,ranking_miss,,,0,1,0,0,0,0
+RATIS-703,ratis,unresolved,,boundary handling log network,8,18,ac7f378c97ed7179c577d35fc27976839c74bf5a3f0c3111ebcbfe323e077b44,ranking_miss,,,0,0,0,0,0,0
+RATIS-705,ratis,logger,,async cleanup boundary,8,3,1c3888ab2d0a906c539d19d392f9bff7ffb4e7a93f98495ae6db9ad5f7b2a07d,ranking_miss,,,1,1,1,1,1,0
+RATIS-707,ratis,unresolved,,async mutation network,1,7,3b8221cbd4729be8a801958c558b85ca00c12093982baeef71846c6122a1805d,ranking_miss,,,0,0,1,0,0,0
+RATIS-718,ratis,unresolved,,async cleanup boundary log mutation config network,44,42,522c197b191a59b1fc6fa9798c48215b80800dddc2b7d75404c15d6d136ab63a,hit,,,1,1,1,1,1,1
+RATIS-758,ratis,remote,,cleanup boundary log,23,4,2045a35c6ddebd509332e6d9f4c8cafc996351b6e784342a9f35fb385e09a40c,hit,,,1,0,0,1,1,1
+RATIS-776,ratis,unresolved,,async cleanup boundary handling network,11,2,caf6b60accf23715645a746c5fb47d03d4fa88723d42cfbd86376fb9ae21138a,hit,,,1,0,0,1,1,1
+RATIS-804,ratis,unresolved,,async,4,4,d4fcb2b3088d3c0267f849205a39a77c2adf1bcba0fe6ef1722f1d726f65757c,ranking_miss,,,0,0,0,0,0,0
+RATIS-815,ratis,same_file,,async cleanup boundary handling log mutation representation network,86,101,0d3d211b6d03eff84089028df022033978755e27c342335984ea1a5dbd4b82bd,ranking_miss,,,0,0,0,0,0,0
+RATIS-977,ratis,remote,,async,1,1,c31025b4348b1c2cd0a444619a7654099868184cb89867d9e4cd6a8324710d52,ranking_miss,,,0,0,0,0,0,0
+RATIS-982,ratis,logger,,async boundary handling,6,5,1b486531d501912cfc41bd7b8cc1d428d5ee086e673cf01feb860a4d1194ff96,ranking_miss,,,1,0,1,1,1,0
+OOZIE-1012,oozie,unmapped,,async cleanup boundary handling log mutation representation config,96,0,c0ef70acc8023223f502d1bbda08a8a52c280169712a3389deae03bf571b4903,unmapped,,,0,0,0,0,0,0
+OOZIE-1051,oozie,logger,,async boundary,1,1,ec59e3905318eb8f69021e122de392c7457192c43f9ca1a280b2f519d9e57981,ranking_miss,,,1,1,1,1,1,0
+OOZIE-1057,oozie,adjacent,,async mutation network,6,0,60bc32715df3241158749aec88544a2b52c6e6c96dc3fefcb639bac94e0ce534,ranking_miss,,,0,0,0,1,1,0
+OOZIE-1130,oozie,unmapped,,boundary handling mutation representation,113,0,e01861874cd761e8aafcf7d28136936ad6216df767861773b532ae3d224ebce8,unmapped,,,0,0,0,0,0,0
+OOZIE-1211,oozie,remote,,,1,0,f6bc0a027a0a907738e6362080691fffae9062266710878f5eabdfb249516e86,hit,,,1,0,0,1,1,1
+OOZIE-1272,oozie,same_file,,,5,0,9a0023c7293c82702396ab40e7f655b7c7628bab61edd354bb521eee9a9d4e61,retrieval_miss,,,0,0,0,0,0,0
+OOZIE-1448,oozie,adjacent,,boundary handling,16,6,b6665806c630886e6f1c92a3eeb3168feb7edd1cd8f080d6b7303893ab1aa59f,ranking_miss,,,0,1,1,1,1,0
+OOZIE-1513,oozie,adjacent,,handling mutation representation,1,1,9c18f8e9b3f8758edcad76f70961b60dc34e40b904d7f1afefd016d70b014e47,ranking_miss,,,1,1,1,1,1,0
+OOZIE-1622,oozie,remote,,boundary mutation representation config,11,13,984fb811896cfef8ba8df331a75a837a38abf1385e8003c5a1606bd4df5f943e,hit,,,0,0,0,0,0,1
+OOZIE-1643,oozie,unresolved,,mutation,4,0,0c78e202412921f079b06d41414e608ba10a05467abbfc93cc373568fea8c02d,retrieval_miss,,,0,0,0,0,0,0
+OOZIE-1732,oozie,unresolved,,boundary representation,5,2,1b4a31602e1c4fe8f6d70454bf2eeceda6aa43feee4f0035ef9245819d816d10,hit,,,1,0,0,1,1,1
+OOZIE-1777,oozie,unresolved,,mutation,1,0,98676a716141dfd4798a98fe466fa4073219e34d0a54dfade0c1d0cb77dea1dc,hit,,,0,1,1,1,1,1
+OOZIE-1821,oozie,remote,,cleanup boundary handling mutation,15,2,dbfdd4583debc36ad286f2b3de19e61b103a3a20f623ae3583901d1bb4c9667a,ranking_miss,,,0,0,0,0,0,0
+OOZIE-1834,oozie,remote,,boundary handling mutation representation,31,29,134ec3025d9b919392ed55b6964753cd07e8a2c80330f55828c321cd1f9cb6e1,hit,,,0,1,0,1,1,1
+OOZIE-1835,oozie,same_file,,boundary log,8,4,3ce0cdb0eebda94730d1e03cb64875377b4103038945c3bfb2626805905b9b26,ranking_miss,,,1,0,0,1,1,0
+OOZIE-1896,oozie,unresolved,,async cleanup boundary handling log mutation representation config network,101,57,694c9cf30e8824427b45b7390b6498a51342b44d6a5683f0571706c9bfa69f5f,ranking_miss,,,0,0,0,0,0,0
+OOZIE-1909,oozie,unresolved,,mutation,2,0,2aba27734005666fafd5bf9990d5d971c6c712f45f7abc92a4f057d9c112b77b,hit,,,0,0,1,0,1,1
+OOZIE-1939,oozie,logger,,async boundary handling mutation config,222,154,816fdd3f50c55c95ed6e818ec901bd77b263ba54f0c0bdac2c9c7bcdfe7e4d24,hit,,,0,1,1,1,1,1
+OOZIE-1940,oozie,logger,,async boundary handling log mutation representation config network,104,531,3c03efd0df32f9e0f60a629a1875118dc8dd3e255e7997dd62d696b95f7a73bf,ranking_miss,,,0,1,0,1,1,0
+OOZIE-1997,oozie,unmapped,,,1,1,fe400f61f3a909956b8fee2bbb6030f0676860d1e3d5450d4001b1dc5ac41916,unmapped,,,0,0,0,0,0,0
+OOZIE-2003,oozie,unmapped,,,0,0,c85097eaaa6dabf28da8d7f3886cd6a2bab3ff4de171ee50f323e2fa6daf071a,unmapped,,,0,0,0,0,0,0
+OOZIE-2104,oozie,remote,,async boundary handling log mutation representation config,42,12,4a37052115bd5d357ff340807938ef5e37c829ec02ea8b08412fd85a25c7c884,hit,,,1,0,1,1,1,1
+OOZIE-2126,oozie,remote,,async boundary handling log config,33,5,c1a55d06dc9a0e5d7eb3bae2b934de00b7907f9cbba43fa1f9a2b2522fe700be,hit,,,1,0,0,1,1,1
+OOZIE-2136,oozie,remote,,boundary log,1,4,7062ca0e6517c15a65bfe04b72e5f98bd7a4be9346a26ae233de84d3af2e3aa8,ranking_miss,,,0,0,0,0,0,0
+OOZIE-2178,oozie,unresolved,,,13,13,1f7b1aee2e1997da7ccd32f1be46a2bab627f70f706dba878918bec8a7206fd1,retrieval_miss,,,0,0,0,0,0,0
+OOZIE-2246,oozie,remote,,boundary handling,9,0,6e79965600ddf789574183ac16c75bc02a4fe8c9ba5ceab6dde94c38fa0e9d38,hit,,,1,0,0,1,1,1
+OOZIE-2324,oozie,logger,,handling log mutation representation config,12,9,a031029f4dc609326b57e0640a9dfaff664fb41c664bd2f7ab030c43562dfe6f,ranking_miss,,,1,1,1,1,1,0
+OOZIE-2525,oozie,remote,,representation,4,4,552a26cfb6d551b7dd3bf37027fb0a771c57b2517a4a837a7608932868023f81,hit,,,1,0,0,1,1,1
+OOZIE-2536,oozie,unmapped,,boundary handling state,12,0,2242f277825f15ca88ccddf5b6865f21d5d229841502f91d980be9e072cda129,unmapped,,,0,0,0,0,0,0
+OOZIE-2581,oozie,unresolved,,handling mutation,15,1,40fdc04875f328e08cc135ed04ac8a09874143bef42b84639dc23c10015f4fb4,hit,,,0,1,1,1,1,1
+OOZIE-2583,oozie,remote,,boundary mutation config,16,0,6c50f2bda8fc88740cf3f06cc45a60205a7c8663aa2acb9401541654a0987c36,hit,,,0,1,1,1,0,1
+OOZIE-2608,oozie,remote,,mutation representation network,4,2,57ce64fbee2044d020ef3ee7ce58b1e204ec2dc681a7e3cc56ed2427f028fa02,ranking_miss,,,0,0,0,0,0,0
+OOZIE-2623,oozie,unresolved,,state mutation representation,4,1,5bfc697f0479922dbccf8d74c32cb8d0702d7a013098a2adca4f0f3a0d050408,hit,,,0,1,1,1,1,1
+OOZIE-2654,oozie,unresolved,,async boundary network,3,5,9a7902795fc5b89243aae304923bf8e64e132f95e88ca727d3e813b1b4cc00f5,ranking_miss,,,0,0,0,0,0,0
+OOZIE-2672,oozie,same_file,,async boundary handling log mutation,12,1,df0ad5fa9ac2b13676c11ba0e021e70d6e92b25ed5d6c5f968054335da842157,ranking_miss,,,1,0,0,1,1,0
+OOZIE-2684,oozie,logger,,boundary mutation,5,17,dfcf242975c4037befbcd5b655c6c8266bfe02053af98a9b8dd9786b2ce0576c,ranking_miss,,,0,1,1,1,1,0
+OOZIE-2802,oozie,unresolved,,boundary handling mutation config,40,14,30c708ffa22eae338f2321adb807ea2ad75924528e9b631d71ca26bdb56c1a71,retrieval_miss,,,0,0,0,0,0,0
+OOZIE-2847,oozie,unresolved,,boundary state mutation representation,7,5,3793ecb7cb80cbf9dc891fd5a7ba83c9dd6c88d6c09def396a342d3b8ec4801b,ranking_miss,,,0,1,1,1,0,0
+OOZIE-3113,oozie,logger,,async cleanup boundary handling log mutation config network,26,8,bf3b199b16d896e83a6657f1ccebeb98f9e247d3186eb7f2caa578e1bf73b646,ranking_miss,,,1,1,1,1,1,0
+OOZIE-3157,oozie,unresolved,,boundary log mutation config,15,15,6836abc69aaf0d4a4a8f64745ad1c1d95cea1fb7423ebd733fdf21d5ac3df3ef,hit,,,0,0,1,1,0,1
+OOZIE-3208,oozie,adjacent,,async cleanup handling log mutation representation config,21,29,8f6b768e691af300c87f2a57b26e0899e3823c33121341db6d4cf4a6567f6028,hit,,,1,1,1,1,1,1
+OOZIE-3219,oozie,remote,,boundary,3,3,f03f3694b523d6d27150e0a1e87b2f9fd1ec1e722468b95d9c7d43c627a447d1,ranking_miss,,,0,1,0,0,0,0
+OOZIE-3260,oozie,same_file,,async boundary handling log mutation config network,47,8,3771d6acb5d5f01b61851bed564372fc17b373aece19d7f73b94b60b91516f6d,ranking_miss,,,1,0,0,1,1,0
+OOZIE-3304,oozie,remote,,async representation,11,5,4be449d7430f58ee5f64d24f5706577df6ac9e8273702ea42907aa8295a39b34,hit,,,1,0,0,1,1,1
+OOZIE-3373,oozie,logger,,async log representation,1,1,82ee21f99f052325a220057d3b2dd8038b1abc200aedb48871edd761adb62c19,ranking_miss,,,0,1,1,1,1,0
+OOZIE-3386,oozie,remote,,boundary handling representation config network,7,4,dbe1e740f3775be082684bcd0caec38827ded352a6565422eaabe91e24dc814b,hit,,,1,1,1,1,1,1
+OOZIE-3389,oozie,remote,,boundary mutation,11,7,695dc10ec986fdde0569de7714e62ece30f4be9295d83db164db948e7b830c27,hit,,,1,0,0,1,1,1
+OOZIE-3455,oozie,same_file,,mutation,5,1,0f3c2a7aa225972634165085b0910caadab94765b3afaa746557c91a898617d7,ranking_miss,,,0,0,0,0,0,0
+OOZIE-3516,oozie,logger,,log,2,1,e17c7abe8e2e506f98faa6839c8d6508a82abdba943bb7e51ee76dbf70e790fe,ranking_miss,,,1,1,1,1,1,0
+OOZIE-3529,oozie,remote,,boundary log mutation representation config,22,1,48e7a3ef3c5e149c501806c137cd7b9131446c89b7e1e1e94376a78037d87a4e,ranking_miss,,,0,0,0,0,0,0
+OOZIE-3566,oozie,logger,,network,2,2,8d4d9b58e9d3f2c8d4cfaf84cf79b67ff76475e521684b81e90c42270691670a,ranking_miss,,,0,1,0,1,1,0
+OOZIE-3584,oozie,remote,,boundary handling log,12,7,103637d87ad0ec64bf9eaf7beba668f2b729b4327d9b66ccff1485554b40ead3,ranking_miss,,,0,0,0,0,0,0
+OOZIE-3652,oozie,unresolved,,handling mutation representation config network,19,4,d3507b8f77deac09b3122291d1b208b3b0570c5a51543e0982675c2bb011bd95,hit,,,1,0,0,1,1,1
+OOZIE-739,oozie,unresolved,,async cleanup boundary handling mutation representation config,27,4,ef8fe4f1a026b2f94a330520eceff1e16d45a3d63d62a71fad29d673cd39c98e,hit,,,0,1,1,1,1,1
+OOZIE-826,oozie,remote,,log,3,2,42f8660518708ffeae04bd93350a09335697253790e480cbd97d1fed0af450a5,ranking_miss,,,0,0,0,0,0,0
+OOZIE-971,oozie,adjacent,,boundary handling mutation,11,9,47fb14a9eeb434658d5558fe7d51040107d5c0c0093bef5b716568dec83cb479,hit,,,1,0,0,1,1,1
+GIRAPH-1070,giraph,remote,,,2,2,65aac90d4832ab6f4f547f41af9f0e9fee749123af871134eead02c857b8bda1,ranking_miss,,,0,0,0,0,0,0
+GIRAPH-1098,giraph,logger,,handling log config,4,9,4617f6d5f00779afcbaf59b0616f4ecb63b6b0eead1ebd876a23abc0a04f506d,ranking_miss,,,1,1,1,1,1,0
+GIRAPH-114,giraph,unresolved,,mutation network,1,2,42ad0b493df366a35554c559244a5a4c324d9d99e8f25e913d2d980f23dc7be4,ranking_miss,,,0,0,0,0,0,0
+GIRAPH-130,giraph,unmapped,,,0,0,48745dea135b4e294a7719778454b6aa404a0f7da6b7bb1720d57aa70a80fe85,unmapped,,,0,0,0,0,0,0
+GIRAPH-167,giraph,unresolved,,mutation config,3,3,0dc394803a6204fb3b2c5da087452e389351a40a88d1c03846923850c57339c9,hit,,,0,1,1,1,1,1
+GIRAPH-309,giraph,logger,,mutation,3,3,054cd2173ce42807fa352e86939b8208a8a9df39e21c3a633df35d53db4f69c5,ranking_miss,,,0,1,1,1,1,0
+GIRAPH-353,giraph,adjacent,,async boundary mutation,16,10,b4e383c0774cb4ff247835685440d586766b94ae66acd00b68daa876d1e79119,hit,,,0,1,1,1,1,1
+GIRAPH-386,giraph,same_file,,cleanup boundary mutation config network,113,123,0a2bf8b67c90e4e1da095d545c4079c69648d3c2a179710bd72769ad8a488b0b,hit,,,1,1,1,1,1,1
+GIRAPH-442,giraph,logger,,handling log,8,0,c027bef13162a1d4e15c4ccc60ffa01ef8e4c281b83a0b0a8c74475f5de962e2,ranking_miss,,,0,1,0,0,1,0
+GIRAPH-492,giraph,unresolved,,async cleanup boundary handling log state mutation,91,34,b5d3572d29bb65e2cfec01b8debb775a4355f1c8d2c5dee0e3f2edf28c01c319,hit,,,0,1,1,1,1,1
+GIRAPH-516,giraph,unresolved,,async mutation,5,3,1145d9140cc10bebccb7e6b1471dd05e609325dfaddb0c01cddcde015e8fc1d6,ranking_miss,,,0,0,0,0,0,0
+GIRAPH-580,giraph,unresolved,,boundary log representation,4,2,7d3fc179fe57d40511d5987d259a8e3a917713366f05c85e7ae8aaa8193bad6a,hit,,,1,0,0,1,1,1
+GIRAPH-653,giraph,unresolved,,cleanup handling state representation,5,5,d508638213cc116e19386c5c97168bbc13884c942c6c7953b3041c9beec083b5,ranking_miss,,,0,1,1,0,0,0
+GIRAPH-659,giraph,unresolved,,,0,0,4827b28016b47d4323629e377de011657fb37488ae85a316fe2ea9877e337453,retrieval_miss,,,0,0,0,0,0,0
+GIRAPH-797,giraph,logger,,boundary handling config,12,0,84d433d35611aa6f7e55cf5464a2b733fb341db38081f23cf0b99814938760f9,ranking_miss,,,0,1,0,0,0,0
+GIRAPH-814,giraph,adjacent,,config,2,1,e204d21aa38e38bb4aa7a5914eb3f1f230942991bdf4d4b6692d938e50cde04d,ranking_miss,,,0,0,0,0,0,0
+GIRAPH-819,giraph,same_file,,boundary handling,3,9,a3809c3d4271ac6690d99fe89022ad9296101bf8839eb850e29280a22d9046ee,ranking_miss,,,1,1,1,1,1,0
+GIRAPH-850,giraph,logger,,async cleanup boundary handling log mutation representation,21,44,1682ef7aa3c9f7c7398af7d958f1b2fb57a2cc61ea1d950550f7b150f952b602,hit,,,0,1,1,1,1,1
+GIRAPH-884,giraph,remote,,boundary,5,1,09fe788ab5b39494fe5c48a98f5a2a31bd398854090603f87af3536865792928,hit,,,1,0,0,1,1,1
+GIRAPH-983,giraph,unresolved,,boundary log state,18,16,922dcd3cfd2a59653d7a68e327e483df85283d1bf71c2acf7f87130131c75b2c,hit,,,1,0,0,1,1,1
+GIRAPH-992,giraph,unresolved,,async boundary handling log state,16,2,18a64ac965ea59f7ccecf6fb852cdbfdd21c511f67e7350ee008b1b0122958ad,ranking_miss,,,0,0,0,0,1,0

@@ -1,0 +1,226 @@
+issue,repo,scope,hypothesis,delta_tags,added,removed,patch_sha256,stage,call_reached,union_reached,frames,logs,logpaths,incident,complete,distant
+KARAF-1212,karaf,remote,,boundary mutation config,8,6,39991996736c32725437f91353e24fa89e53ea2131dc76f493478062c0c72478,hit,,,1,0,0,1,1,1
+KARAF-1216,karaf,remote,,boundary,5,0,087a4968f54aa45eef2eb02013edd7108b5f3d636aa67ea46e67a4089a0df4a5,hit,,,0,1,1,1,1,1
+KARAF-1242,karaf,remote,,representation config,17,59,1b38ff075719990aa97ab48a5912fdeeedfa78874fc7086817776662a5969913,hit,,,1,0,0,1,1,1
+KARAF-1482,karaf,logger,,boundary config,1,1,a21b759ea17f413f9a0fcb9c09d824a62d2979f78e9b8abb2aea61d1b9cb8558,ranking_miss,,,1,1,1,1,1,0
+KARAF-1571,karaf,unresolved,,boundary mutation representation,0,25,b3d2ee4545bc4b68fba07b57b607165c36f8bb00da8ced55c41c7cfbe7c86f95,ranking_miss,,,0,0,0,0,0,0
+KARAF-1624,karaf,unmapped,,,0,0,7ec2850c9d1a7eaec36f68d9ff2f412d382e5a22b46376ed1abd4921b6a01646,unmapped,,,0,0,0,0,0,0
+KARAF-1845,karaf,unresolved,,handling log mutation,17,6,1d916b621c636afeb237fd49794203e1ea30e5ab7d506940488a095f0e30c9dd,hit,,,0,0,1,1,1,1
+KARAF-1853,karaf,unresolved,,mutation,1,3,b8de0c3cef7859edfe85bfd735f909432a8f68b375aad7b8a2f3b0cd18a58092,ranking_miss,,,0,0,1,0,0,0
+KARAF-1914,karaf,logger,,log,2,2,d1a008e98d0f5210526413bbba1293b52689d33384fc1eaab31b85bcb5a2de9d,ranking_miss,,,1,0,1,1,1,0
+KARAF-1973,karaf,unresolved,,boundary representation,1,1,1d4f40979455628e3bb2a52c69efd04d2af37d52087edfd8a44fc5164a449465,ranking_miss,,,0,0,0,0,0,0
+KARAF-2110,karaf,unmapped,,,1,1,89622d01ca497d0b4ead31bc2371ab1c2b586d24f8d5932b23f0ecbcc9dfe3f3,unmapped,,,0,0,0,0,0,0
+KARAF-2215,karaf,unresolved,,boundary mutation config,12,2,09b6015d40d784bdd064823b0af853b3c761a7476df3d8637901b993d9f74d5a,hit,,,0,1,1,1,1,1
+KARAF-2234,karaf,logger,,boundary handling log config,3,1,cc7580096d1ca4e1409ef80d4b2292a3654565f45a1a4849e8d60a56497bc5aa,ranking_miss,,,0,1,1,1,1,0
+KARAF-2363,karaf,logger,,boundary mutation,5,1,90b8cfc658c55d04ec50c9b87ab302befcc0f017fde61561824e25e2a2404420,ranking_miss,,,0,1,1,0,0,0
+KARAF-2395,karaf,unresolved,,cleanup boundary handling mutation representation config network,43,248,4c6bcb66c4772360429bd5dc2b8e7222cc31fba69d42bbab7df77f70a005a7df,hit,,,0,1,1,1,1,1
+KARAF-2421,karaf,remote,,boundary handling,3,0,078417daef28e59557427ce09b8f3551a414f9e96561587098119b5fa1eb9b73,hit,,,1,0,0,1,1,1
+KARAF-2516,karaf,unresolved,,async handling,1,0,d2b7186ce53821bbe9c75dfcd9d2ae37b29732e72fe4071e6231b83361c79554,ranking_miss,,,0,0,0,0,0,0
+KARAF-2573,karaf,remote,,config,0,2,9356118c51102e877050e870c26c973778e3751b8629faa78cae857310779c26,ranking_miss,,,0,0,0,0,0,0
+KARAF-265,karaf,logger,,boundary,4,0,795ec56ad6b722e922c745b028b8857be10d3a054066f2d019bc805a7d8bc167,ranking_miss,,,0,1,1,1,1,0
+KARAF-2694,karaf,remote,,boundary,3,0,c249862dcb0102a217c34224673dcc9cbffac38c955a4ebbf3efe6a6ce23a828,ranking_miss,,,0,0,0,0,0,0
+KARAF-2743,karaf,adjacent,,boundary,3,0,a487b6999a7ebd464ef1c054a4edef13f792174b273d3a1deb41131b7b001368,ranking_miss,,,0,1,1,0,1,0
+KARAF-2899,karaf,unresolved,,boundary mutation representation,3,1,e8ddd4dacb0d54910e61e7d1ea1aa1b939cdf65cff4a4a54c51e74bf2478a986,ranking_miss,,,0,0,0,0,0,0
+KARAF-3000,karaf,unresolved,,,1,1,9c2f9a874ce60b27c05d2a987204f9f42d6531aba68196f00ecc00272eb075d8,retrieval_miss,,,0,0,0,0,0,0
+KARAF-3103,karaf,unresolved,,config,12,12,9f1a57d610eaf81fe79623f9c4de245677680d0adc1cde40c242c6d800f7e5a1,hit,,,0,0,0,1,1,1
+KARAF-3150,karaf,remote,,boundary representation,12,3,b47bcebe8e7d8edcd41f17f58601c67bbd67c403185aad7a2a3262fae495c269,hit,,,1,0,0,1,1,1
+KARAF-330,karaf,unresolved,,async cleanup boundary mutation config,12,8,12109f71a8867e31832ab2695b70512f01a246965f80c004a58a8143fa23bd75,hit,,,1,0,0,1,1,1
+KARAF-3325,karaf,logger,,cleanup handling network,8,0,6254e597e19534eaf2c94038771583f042f1c008c87bc6e576c30e928456dc2d,ranking_miss,,,0,1,1,1,0,0
+KARAF-3487,karaf,remote,,boundary handling config,3,0,41da99e06bfb1752d306ebbcc9c2d5de95a887d631935593db4ba49b2ecaf2a6,hit,,,1,0,0,1,1,1
+KARAF-3506,karaf,unresolved,,handling mutation config,10,10,07eb9f6be701496ca8af566e31e287a0eed2000ad45533f5c15a76762bb3e102,hit,,,0,1,1,1,1,1
+KARAF-3638,karaf,unresolved,,boundary handling,7,2,f3b361c9a98ae8f6974c939a1165a3e8b1c968596f319a49db61beb745b06a30,ranking_miss,,,0,0,0,0,0,0
+KARAF-3659,karaf,adjacent,,cleanup boundary,3,1,cff7355a8783579b3181d53a0f375a9261d342654cb6a53af65e4359c893b160,ranking_miss,,,1,0,0,1,1,0
+KARAF-3660,karaf,unresolved,,boundary mutation,3,1,a7479b52b6ce5d43c7a622cd476857b5ea9e42fc7f20cae5b5ace42147ea2cee,hit,,,1,0,0,1,1,1
+KARAF-3798,karaf,unresolved,,async cleanup handling,8,3,8e59550e38f3ce9f239243b7541241b38170a315a3cf1b97d514f7e1111c7cbd,ranking_miss,,,0,0,0,0,0,0
+KARAF-3812,karaf,remote,,mutation,4,4,0cb866f5418cc96b615d0666d88d94502557aa63c31bba930fab08a36b362e6a,ranking_miss,,,0,0,0,0,0,0
+KARAF-3819,karaf,remote,,boundary config,10,8,1f1426c2f089204594f9648245165d6de980e973fac975aeaa58f7e8977d93f0,hit,,,1,0,0,1,1,1
+KARAF-3906,karaf,remote,,,1,0,13a99b899977a4238a3d3f7883b2ecfa5e61b41b969a328b090689a4f5b2d833,ranking_miss,,,0,0,0,0,0,0
+KARAF-3917,karaf,remote,,,1,1,451f97b413c66085396d5ec069520896f8fc55bcdc52a2f6467ce51465fbb034,hit,,,1,0,0,1,1,1
+KARAF-3994,karaf,logger,,boundary handling mutation representation config,75,63,400d94ecf78cbda281fd880bfaafd63e9bf38d671865ff83e963d0759afa9303,ranking_miss,,,0,1,1,1,1,0
+KARAF-4006,karaf,same_file,,mutation config,7,0,6edc2d519f4e28228170d79c70a252cc381bc779d5cae16a87f69e9343c9f2e8,ranking_miss,,,1,1,1,1,1,0
+KARAF-4011,karaf,remote,,boundary,3,0,a9a41a7b83f3a2a24348a9be4acebbd7fc9eea1364716c2fcdc628333b7444f8,hit,,,1,0,0,1,1,1
+KARAF-4174,karaf,remote,,boundary config,28,29,fa0c2e252aca113221cece747882001c3f128538d7b73f4d26a2f2e653764422,hit,,,1,0,0,1,1,1
+KARAF-4254,karaf,unresolved,,boundary mutation network,72,53,6c5ce87f9d992f1625d24cfb589bd32882fadd1ce6dda6d01f9c6e6a4937cc60,hit,,,1,0,0,1,1,1
+KARAF-440,karaf,same_file,,config,2,1,99848c41f379be7acf4b4f6b507a462c2b710f130c832a786bb5fc19adde9f7d,ranking_miss,,,1,1,0,1,1,0
+KARAF-4441,karaf,remote,,boundary handling config,10,5,f5e105aa7d124d650ff40c1e08322e91b6b61a888d494e326060115ef58bc562,hit,,,0,0,0,0,1,1
+KARAF-4596,karaf,adjacent,,async boundary,6,0,b2e675e2ada590758de33dd0f37c1315a580ed3a030609c71088688775be80d9,ranking_miss,,,1,0,0,1,1,0
+KARAF-4642,karaf,unresolved,,,1,1,d422eb978d72c6785c2b361c217ba86b6dd5d25f4946d9687c181e37c1b882da,retrieval_miss,,,0,0,0,0,0,0
+KARAF-4652,karaf,same_file,,async cleanup boundary mutation,27,24,2f40c8cf3899d63cb9f35c903c58f784672b82159f39524290b4f5b2ac7080be,hit,,,1,1,1,1,1,1
+KARAF-4655,karaf,remote,,boundary,7,3,80173c1927a37ee759a0654c40629d39a44c769d743256978d60def7a28a6353,hit,,,0,0,0,1,1,1
+KARAF-4692,karaf,remote,,boundary handling mutation representation config,19,4,92aa4fe1a562c28813d46f44c24e5a21b0c913082a8f783ede14bde36fe7e456,ranking_miss,,,0,0,0,0,0,0
+KARAF-4907,karaf,logger,,cleanup boundary representation network,5,3,05207f2badbf225b9966063a636ab5eeca3d710e5286643aee009bc03232839b,ranking_miss,,,0,1,1,1,1,0
+KARAF-4988,karaf,logger,,mutation,1,2,9a8b5a504f7742066ac39fd136e3eaf7645b9ae4acf7cc4fe3ebd973993474c6,ranking_miss,,,1,1,1,1,1,0
+KARAF-5096,karaf,unresolved,,,3,2,5c210482a538df4d333ef56c0d4772ca44ee73c8cac9428876789bf8ef47da7c,retrieval_miss,,,0,0,0,0,0,0
+KARAF-5181,karaf,remote,,boundary,12,10,340de8f30b3ebeb40645f290ab98bb34863cf6f5c03ac7a988ab1c141bd92f2b,hit,,,1,0,0,1,1,1
+KARAF-5211,karaf,unresolved,,boundary mutation,3,1,3a719cec7702dc2d5c6459cfc1657f28bd42bbd168ba869a204338edb799083c,hit,,,1,0,0,1,1,1
+KARAF-5250,karaf,unresolved,,,6,6,26ecc9d13f53b5003475001023660bb7c3d4d03627558187452be2476fba4519,retrieval_miss,,,0,0,0,0,0,0
+KARAF-528,karaf,same_file,,cleanup boundary handling log,11,7,cf54b11c90ebc731f7705abf64005ca239fed16e98ae852512f6458c0772e9dd,hit,,,1,0,0,1,1,1
+KARAF-5311,karaf,unresolved,,boundary mutation representation,11,8,4c1f0b5b240e6e84707b61a38b4eb04eb889b90e3023f4fac013e7cd2a35e350,hit,,,1,0,0,1,1,1
+KARAF-5355,karaf,logger,,handling config,8,4,d56d402a880adbd34b728abc6b91594e9bc9238d0528c4277b488fe05bce579a,ranking_miss,,,1,1,1,1,1,0
+KARAF-5394,karaf,logger,,boundary,1,1,d88d60bbaa9f12898b835de075d4c1ce3ce3ec8f4ed879996910efbb9f42338c,ranking_miss,,,1,1,1,1,1,0
+KARAF-5422,karaf,remote,,mutation,10,0,1e0dba7478f87e9c09feb7e03a31650fb5c9e011a86932a574f9d8a7f25e6aa4,ranking_miss,,,0,1,0,0,0,0
+KARAF-5473,karaf,unresolved,,boundary handling mutation representation config network,7,4,5f9de4372b38af722fa006fcb61e261359cebabb569e84ec828581760065e200,retrieval_miss,,,0,0,0,0,0,0
+KARAF-5610,karaf,unmapped,,,9,0,05f7f67e3988b5593d90ec48168545ad821888782fcb858d45732faeb2535d58,unmapped,,,0,0,0,0,0,0
+KARAF-5909,karaf,unresolved,,boundary mutation,66,12,a224bffd0338af1c5c606956b278ef67c34e7df0e299b7b821c13c99a4cba45a,ranking_miss,,,0,1,1,0,0,0
+KARAF-6170,karaf,remote,,boundary,1,1,cbc7c273bddda310c3c91bcfa950ad08eb38325fb3777b974c1967e90b90783f,hit,,,0,1,0,1,1,1
+KARAF-6229,karaf,unresolved,,boundary handling mutation,26,19,d5032eae8919eeeb0e36bef62ca6b7c39cbf9e6fac00710a4bc0b86692adf04c,hit,,,0,0,0,1,1,1
+KARAF-6252,karaf,same_file,,boundary handling mutation,5,1,fe3b9b53ca96bf2d98c5c2ff014e1d6b31e46c00043e02d60b2c5911c04c92c3,ranking_miss,,,0,0,0,1,1,0
+KARAF-6624,karaf,unresolved,,,3,0,5802088dfc85734cef1371e7fa679192145304bb8147bd328ee97c4d7d66293d,ranking_miss,,,0,1,1,0,0,0
+KARAF-6764,karaf,unresolved,,representation,2,2,bad783d359d1a3c47ec92d529b4773a209af8def063dc60c9850e7cdf3693623,ranking_miss,,,0,1,1,1,0,0
+KARAF-7113,karaf,unresolved,,boundary representation,8,2,c86790c4464dc9b23036ce014cb73f711fe83169a5f5ca3b3c4a3b9b79556214,hit,,,1,0,0,1,1,1
+KARAF-7255,karaf,logger,,boundary,1,1,e08b142315a4962fb44d441550736ba50d74bf1fcf0b7cf029fa3a1db34490cf,ranking_miss,,,1,1,1,1,1,0
+KARAF-7316,karaf,unresolved,,boundary handling,17,1,a76edb315a75c3a971bd9bb85ddffe02690b10362651a30a3d1645c0c0563ed6,retrieval_miss,,,0,0,0,0,0,0
+KARAF-7401,karaf,unmapped,,,12,5,31bcc8f8f3b3968b03d807f25a0a8717bf2ecc5b8e79d8f036c1329d716789a0,unmapped,,,0,0,0,0,0,0
+KARAF-7695,karaf,unresolved,,boundary mutation,3,1,09d9e4b097c53c8740b5a256fece480118bfde4c35a95a645635296aa8b31465,ranking_miss,,,0,0,0,0,0,0
+KARAF-8001,karaf,remote,,handling,1,0,a4f5005e72407e8680ddb0fabeba5653dcd0acd2ba796814332fd57757a9d8c4,hit,,,1,0,0,1,1,1
+KARAF-894,karaf,logger,,boundary handling log mutation,18,28,d5421af9c5fc174a726308ba3a4eb0ac1e718811127ec3c5a148c10999c341b4,ranking_miss,,,1,1,1,1,1,0
+KARAF-919,karaf,logger,,boundary log mutation,5,0,c164d5bc0f872e511d02e6e240addf156e6828767503849cc6b8f71d8fed4acd,ranking_miss,,,0,0,0,0,0,0
+CXF-1148,cxf,remote,,boundary,2,3,64cf0b3925ebbb9779921fdac11580811d9973ad8c793b5ea14da9f6037f6964,ranking_miss,,,0,1,1,0,0,0
+CXF-1471,cxf,unresolved,,boundary handling representation,5,0,0468a282cf871ffc9dffcbcda27affbb34c078de390f6848367f64fc983e4c85,retrieval_miss,,,0,0,0,0,0,0
+CXF-1591,cxf,remote,,boundary mutation network,6,0,8913a6e2d56c5ef04003e3bed4fcac1b2d4f3684e3266b14047e271686343236,ranking_miss,,,0,0,0,0,0,0
+CXF-1624,cxf,unresolved,,boundary,13,1,f5afebfb07fffec8b045280b957b7f6146bdcf4ba66e86bab6fd6a5f31e235ae,ranking_miss,,,0,0,0,0,0,0
+CXF-1696,cxf,unresolved,,boundary handling mutation,120,47,ecb2125db29fa579e5379fe58b843dcef6628b6bd8e6d3c2d86dfdbe2f7503fc,hit,,,0,1,1,1,1,1
+CXF-1707,cxf,unresolved,,boundary handling mutation,4,15,3cde7018fff7d9317aa94bd27e0b7cc406baf69549d39d20799e69fcf1737c75,hit,,,1,0,0,1,1,1
+CXF-1709,cxf,remote,,boundary handling mutation config,22,4,e5266be2523445d591dbd9523e80aeba789e53136122e1d7ccfddf397efa002e,ranking_miss,,,0,0,0,0,0,0
+CXF-1753,cxf,unresolved,,handling config,7,11,52b58bd68bb1c09d0c6eebea843223585e07bfe829dfd71b756eeb66bbb25d35,hit,,,1,1,1,1,1,1
+CXF-1864,cxf,remote,,boundary,11,10,93200b39893425b20d156bfdf5461ca4f8cbf69dd8911bb5ac75d4db12a4e973,hit,,,1,0,0,1,1,1
+CXF-1903,cxf,logger,,mutation,1,1,f7f10734169ea155abeff024953e24f6b054cdafb932d363691ff0a05a761cd8,ranking_miss,,,1,1,1,1,1,0
+CXF-1934,cxf,unresolved,,boundary handling,0,3,09124cfe95b9250e95d577476d6c158fb8df3dac7312f63fd2ab6d9cf8fa0e8e,retrieval_miss,,,0,0,0,0,0,0
+CXF-1949,cxf,remote,,boundary handling representation,14,2,806c5d68bbdd8361cd62dffe068c2110752a5c7eca1a18f69dd63e7b0771ec5a,ranking_miss,,,0,0,0,0,0,0
+CXF-1950,cxf,remote,,boundary handling,27,3,f694ecda2f480f5ca8ee6b20fd6b9c07df5c41826ffd16d2038a8eb7881ea1f0,ranking_miss,,,0,0,0,0,0,0
+CXF-1969,cxf,remote,,boundary handling,7,0,01d81560819d6165314238d4d60f2863c801b0ae0a7719cff5ff38e30d7fcdc5,ranking_miss,,,0,0,0,0,0,0
+CXF-1981,cxf,logger,,log,6,10,68b09864daf983df6d2a10d4eb22788223c6dd2413db986b45bb246d4f87e319,ranking_miss,,,0,1,1,1,1,0
+CXF-1996,cxf,unresolved,,boundary mutation config,4,0,d2197de26d0b96f589bef5177911455c3db6f13bafced1889574ef8852dedb67,hit,,,1,0,0,1,1,1
+CXF-2083,cxf,unresolved,,boundary mutation representation,10,2,4ee7b973943c3f35833cca80e965074ee2b500a8ddbc01ba5f5669156f60ed71,hit,,,1,0,0,1,1,1
+CXF-2089,cxf,remote,,,1,1,0b1d79688ec5ead90f287f6092d0523a3c61e4888a07071915812b7492d97dfe,ranking_miss,,,0,0,0,0,0,0
+CXF-2220,cxf,remote,,async boundary handling mutation config network,90,3,7fa22842cff676ec385373285f95c55094eab3834df42525d29cf27fbd8223db,retrieval_miss,,,0,0,0,0,0,0
+CXF-2221,cxf,unresolved,,boundary mutation,9,1,459973ffb08e3ef542d8f46bef000363fc26a9eaedc5e542f64653ee17ced62e,retrieval_miss,,,0,0,0,0,0,0
+CXF-2228,cxf,unresolved,,boundary handling,13,16,01ca1951bef81ccfceec404f52b56f913ea609f8fe2ba83cf52ac81a7cc491f1,ranking_miss,,,0,0,0,0,0,0
+CXF-2244,cxf,unresolved,,boundary,4,2,a53ba5479e5366853bfecd1a7c4043e1a1ccd1d5d82cf6d346192ae2d4bec176,retrieval_miss,,,0,0,0,0,0,0
+CXF-2295,cxf,remote,,boundary handling,31,0,3dbfe29befa3d916cc72010b23b4b274d36db8e516a308c283f753c9d6d1f8e7,hit,,,1,0,0,1,1,1
+CXF-2296,cxf,unresolved,,cleanup handling mutation representation config,14,17,ecbac766ccadbbcee5052327a0a4bd7c94d99ce3dda82c6b0fc80691ef8b2a9f,retrieval_miss,,,0,0,0,0,0,0
+CXF-2329,cxf,remote,,boundary,3,0,328bc00d78841ed0d29a09714a4a29c408b56545815483bace320278350fa580,hit,,,0,0,0,1,1,1
+CXF-2339,cxf,unresolved,,async boundary handling,44,6,37cbe47160cc7cb75eb8f0afbfbe5d61b76c1efac68ed447326557a48668ed2f,ranking_miss,,,0,1,0,0,0,0
+CXF-2419,cxf,remote,,,3,2,564e077712c3140f1ed7bd18847019805f14f3fa29837eab6bcf548dd6a8a651,retrieval_miss,,,0,0,0,0,0,0
+CXF-2448,cxf,remote,,boundary handling mutation,20,18,b15337e39976a3c06f60d3f7db705b2611799bf47bb49841c2d5fe23d5da97ff,ranking_miss,,,0,0,0,0,0,0
+CXF-2451,cxf,remote,,boundary mutation,6,1,8a630cc29f79fbc4972e0621359462a7aef58ca2d531c895ccc69589b9f016d0,ranking_miss,,,0,0,0,0,0,0
+CXF-2453,cxf,unresolved,,cleanup boundary handling mutation,17,0,24654440a9ee76ee256eb3ebf34de8d742687adab16a9869abd9d3d910d450ea,retrieval_miss,,,0,0,0,0,0,0
+CXF-2516,cxf,logger,,boundary handling mutation representation,57,37,f6c95912d6295a95eeb566dfb5f95aeb6cc1165a6dd7c1a5ae56990989ca5e8e,ranking_miss,,,0,0,0,1,1,0
+CXF-2549,cxf,unresolved,,boundary handling mutation,9,0,6dceaf8d47661b37e4605f8bdf80133d513914a1b62a177658cf9a38fcc295c1,retrieval_miss,,,0,0,0,0,0,0
+CXF-2554,cxf,unresolved,,mutation config,16,1,aa71c2378df5f05b57b1e196305b791e17124abae67e1d9d0f7a0f457f8cd1fe,ranking_miss,,,0,0,0,0,0,0
+CXF-2555,cxf,same_file,,boundary handling mutation,73,1,7268408401298a02ba259b04de6c08ea7b4097a6ef232354ff3fde6b8c941ecc,ranking_miss,,,1,0,0,1,1,0
+CXF-2587,cxf,unresolved,,boundary mutation representation,37,2,b68455bd2eb6ed579fc067d2020eb5850d553b018d52765b9196a60e5d27fc78,hit,,,0,0,0,1,1,1
+CXF-2593,cxf,unresolved,,boundary,7,0,e4332d6a189d417a71a8963de5c6241730f0f332b04a1f38448d18d8f1e412eb,retrieval_miss,,,0,0,0,0,0,0
+CXF-2599,cxf,unresolved,,boundary handling mutation representation,61,7,5a3ab32ef1f851cdb4799660bc98652cb5db8402136aa5356eaa572244788ec0,hit,,,1,0,0,1,1,1
+CXF-2633,cxf,unresolved,,boundary handling mutation representation network,23,13,7ebb9ee4a8d02d76c61dc5653f9170ae062a3d5e3467e288f35130a49969cebd,ranking_miss,,,0,0,0,0,0,0
+CXF-2663,cxf,unresolved,,boundary mutation,7,1,a10912f80b76e0b27444c64cfebdcb5c347fa29e1e516303fcc7ef4b3ee201ca,retrieval_miss,,,0,0,0,0,0,0
+CXF-2676,cxf,unresolved,,async boundary handling mutation,12,3,fe5732396d27c9000c9d1e1710b809deaa917623aed981bfde80623cd80f88ad,ranking_miss,,,0,1,1,0,0,0
+CXF-2708,cxf,logger,,async boundary handling mutation representation config,60,17,85de57f4cad484478da48ba506c3d1f36eea5f3256536ea7f25c321869c2a25b,hit,,,1,1,1,1,1,1
+CXF-2710,cxf,unresolved,,boundary mutation representation,9,5,95776447760af50ec9e59f9da9af55693103238614dbcfd141aead393516025b,retrieval_miss,,,0,0,0,0,0,0
+CXF-2922,cxf,unresolved,,,4,1,d2ee88d4aebdc0821e1e212c2d060505201faf67d9d1627dd2540e5e1fe912ce,ranking_miss,,,0,0,0,0,0,0
+CXF-2936,cxf,unmapped,,boundary handling mutation,21,0,c4f0db0072b3e1b3c020a1afe5086143eb894d11598bd157567b213914625949,unmapped,,,0,0,0,0,0,0
+CXF-3116,cxf,unresolved,,boundary,5,1,1733bde33a4eadfa8843171d766e968a632a333aeb3ac08ff5e8775902e02d2e,retrieval_miss,,,0,0,0,0,0,0
+CXF-3136,cxf,remote,,boundary mutation,4,0,0325c229849e11c1a9025ba93d04cefa860ba74b0ca29c07093097bd56f8276a,retrieval_miss,,,0,0,0,0,0,0
+CXF-3215,cxf,remote,,async boundary,7,1,f1bb1740644cb77e25573bb6a26d9840bcc352c4fa4f59c1622681d0d98029dd,hit,,,1,0,0,1,1,1
+CXF-3218,cxf,remote,,boundary mutation,6,1,32dc188e984878d62161a9f19e8b5b659204c43a5287c45d86421282fe4863e7,hit,,,0,0,0,0,0,1
+CXF-3247,cxf,remote,,boundary mutation config network,8,6,992a035a7cb42ed39d23a0f2a24ac0209351533a74d3efe7c2638685c852bde2,retrieval_miss,,,0,0,0,0,0,0
+CXF-3248,cxf,unresolved,,boundary handling mutation network,12,4,f9996d5f565c7c7943e3b727548b024a333fda53e7c413226282e119d49512a4,retrieval_miss,,,0,0,0,0,0,0
+CXF-3332,cxf,unresolved,,,4,12,f0ca043a82c48a5a1eeadd45a005fee48ce007c5cb645ee498e167a5b546c427,retrieval_miss,,,0,0,0,0,0,0
+CXF-3383,cxf,remote,,,1,1,b176c2f1b2524aed6a3b39599031f9b530e1ccfa5f500f217889eee89c585deb,retrieval_miss,,,0,0,0,0,0,0
+CXF-3447,cxf,unresolved,,boundary mutation config,8,6,2a50df75048e5d5cfe438d630e2c22add870b8f509399a7779c12b9d5267bc7b,ranking_miss,,,0,0,0,0,0,0
+CXF-3482,cxf,unresolved,,boundary,24,12,55b2a53c9d314e6e1f2dd772b6225a08210ea410e73a7af5406eef967ff9e347,retrieval_miss,,,0,0,0,0,0,0
+CXF-3499,cxf,remote,,boundary mutation representation,3,1,5a0b34bf2753146d7c75ef0d39fa225c1230b64a2c5d137e709fd69b3e26d626,hit,,,1,0,0,1,1,1
+CXF-3509,cxf,unresolved,,network,3,1,9c9aab4aaed73461c3eee53ab0da6bbb648e6247ab658449aa3eb072bae60e98,hit,,,0,1,1,1,1,1
+CXF-3573,cxf,unresolved,,boundary mutation,18,6,56cd1e472ce8fab37497bb4218469aff8c86a1cc788fea135514d405f29fdcc8,retrieval_miss,,,0,0,0,0,0,0
+CXF-3624,cxf,remote,,boundary handling mutation,95,32,adcbcd3c8b8ef47b56272fd982bd598a388693f6e314f5c60e0f90e10c036d76,retrieval_miss,,,0,0,0,0,0,0
+CXF-3704,cxf,remote,,mutation representation,1,1,cbf085d6a1ca2739017210b7a127ddc66e8e80b54b97350f6e6622898763c041,ranking_miss,,,0,0,0,0,0,0
+CXF-3759,cxf,unresolved,,network,1,1,3ab6d59cfc23e795337bf616c3c69d0cbd777bd7650f03d26ec3dda5c864b4e0,ranking_miss,,,1,0,0,0,0,0
+CXF-3763,cxf,remote,,boundary,1,1,dc3bbb4787fa16f7b93a7a361e6da70431d85119c642929f15824261a9830e79,ranking_miss,,,0,0,0,0,0,0
+CXF-3968,cxf,unresolved,,boundary handling mutation representation,26,6,fdf46f0dc0ca476958aabe19be316ab85ce85b3d9c0ffbf6ff99397137bdde9c,retrieval_miss,,,0,0,0,0,0,0
+CXF-4002,cxf,unmapped,,,0,0,fdf7fed3e17689aaf44e4949112f7753f250e157e5f3d88bb919695aff4efa1e,unmapped,,,0,0,0,0,0,0
+CXF-4029,cxf,remote,,boundary mutation,2,0,30c36ff5e565926ca3096f1c2c7d997c68c572bf99d41e5bfed752327be00163,ranking_miss,,,0,0,0,0,0,0
+CXF-4037,cxf,unresolved,,cleanup boundary handling mutation representation config,348,24,056bbe394ac2f2a6df660c62b57d68982c402c13dc17cb61370c24c114bce403,hit,,,1,1,1,1,1,1
+CXF-4054,cxf,remote,,boundary handling mutation config,38,26,b328d65279c3538993c6552df59a752f8dbf5ec325d3020c9f2a16e620dbc42b,ranking_miss,,,0,0,0,0,0,0
+CXF-4067,cxf,unresolved,,,1,3,6e883c8c808c54a1a3e2f9c5253d1a87216b1b94b5fb1d6348ddf215296dc225,hit,,,0,1,1,1,1,1
+CXF-4117,cxf,remote,,boundary,10,0,c05c835c77928e9bc788610755a98e07d1131fdf0b3c4a7bfb1624bfad43eeab,retrieval_miss,,,0,0,0,0,0,0
+CXF-4128,cxf,unmapped,,,2,1,2fc7045df98484f3f9dc0c73032393d92db17fd6af4ed25c46c2ce48a3a481a0,unmapped,,,0,0,0,0,0,0
+CXF-4140,cxf,unresolved,,async cleanup boundary mutation,20,5,0242763b0893f0351459def60d5b6b6ed5cb0141c42b462a5f18ba042ce2f11c,ranking_miss,,,0,0,0,0,0,0
+CXF-4183,cxf,remote,,boundary,11,0,b30aedfc9c425d70afa740bf7441b2a482550f14f4aa0b1ca1668203b0987131,ranking_miss,,,0,0,0,0,0,0
+CXF-4321,cxf,remote,,boundary,1,1,96567e2681df13be723f3079aaab048e01e2cb024e88378a79774b2477b4959c,hit,,,1,0,0,1,1,1
+CXF-4452,cxf,remote,,boundary,2,1,3e7b13aa4d224da5780f9fd2a557c099cedfb1db98792b2a3bd52f98fff15041,ranking_miss,,,0,0,0,0,0,0
+CXF-4470,cxf,unresolved,,mutation representation config,15,8,47a1a8829a9d6937ea4c72fc054ec5a2778f791e0a787ef08e439708a1012cb8,ranking_miss,,,0,0,0,0,0,0
+CXF-4487,cxf,unresolved,,boundary handling mutation representation,7,8,9fbe14362a99470ab8028622ff5e71a2880bbf204b2c28f9c151fad69b30cc05,retrieval_miss,,,0,0,0,0,0,0
+CXF-4534,cxf,remote,,async boundary,11,4,5cbc98b016d8915ede68699f55d03c4426de3a3c86b05d1bdd89448bb703f912,ranking_miss,,,0,0,0,0,0,0
+CXF-4550,cxf,logger,,mutation,3,3,2240497d55394042515eb0dc1a9a07df3a3cde6adbff0e8fa89e6e976a7392d2,hit,,,1,1,1,1,1,1
+CXF-4564,cxf,unresolved,,boundary handling representation,41,0,1147c94766c3bb9e4978099ea36806d2ce89afb28a0660ffa59210d590924e2f,retrieval_miss,,,0,0,0,0,0,0
+CXF-4598,cxf,unresolved,,,2,2,8d09fffed249a8436575338374b82e02532c50ac6c99df4de8aed418b2eeef48,ranking_miss,,,0,0,0,0,0,0
+CXF-4996,cxf,unresolved,,boundary config,30,19,4844924f2eb4847191b313a65cf7197caef2d3b774db9ec69cfaa0ef3ea1251d,retrieval_miss,,,0,0,0,0,0,0
+CXF-5110,cxf,remote,,boundary,7,0,dee9d27f4eeeddc14b9cfc7030870bd8f73bcfe0a54c6ee9f214f70b8ed52698,ranking_miss,,,0,0,0,0,0,0
+CXF-5147,cxf,remote,,mutation,33,3,5265d1c980763f9c791cc1207c8d2a1ddb253dc352d9625a4541a8be59f8b173,ranking_miss,,,0,0,0,0,0,0
+CXF-5285,cxf,remote,,,2,2,66c9b2e5255219aa327dde292cc64b8928bca0ab3e1bf4af5b14b57fe4c8687f,ranking_miss,,,0,0,0,0,0,0
+CXF-5347,cxf,unresolved,,boundary representation,24,5,90ab8eb3c8299960857d3fc57922b5964d79334bb0fa4783513f7d62fe791806,ranking_miss,,,0,0,0,0,0,0
+CXF-5415,cxf,unresolved,,mutation representation,2,2,49c8812d97e2bea2ad7b45f92c39013dfa87c54ff4d844279cf68de1b1523780,hit,,,0,0,0,1,1,1
+CXF-5436,cxf,remote,,,5,1,bf90f1f326d40e0d42dcb24476c659c168fefb5bb864b1f8ef28a2d4577aa0f7,retrieval_miss,,,0,0,0,0,0,0
+CXF-5546,cxf,unresolved,,cleanup boundary representation,8,13,046d776bda6535a7644eb308c7db1134449cc4836d13dea5b7aa6329667880c9,hit,,,1,0,0,1,1,1
+CXF-5686,cxf,remote,,boundary handling mutation representation network,73,8,5b97173194b99d0cda6b554f58df0d71d88119ee87ae72cf58c058448af0e92f,ranking_miss,,,0,0,0,0,0,0
+CXF-5699,cxf,unresolved,,mutation network,6,7,bc59f2747dd1cb7fc62a1062bc77c3885d2c374e149d4068bac8aed69ceddd9d,hit,,,1,1,1,1,1,1
+CXF-5700,cxf,remote,,handling network,4,8,a4b64dc046ef9b389b2a5e5001a9c09d33ceb0cbdbc0ab1bee4da1f419177e8d,hit,,,1,0,0,1,1,1
+CXF-5790,cxf,unresolved,,boundary mutation network,5,3,09b6bfe7fb9786162bd596a4aa9335c0287bf80860eb5d55db033f00a0ae41b1,retrieval_miss,,,0,0,0,0,0,0
+CXF-5791,cxf,remote,,mutation network,2,1,1f43292f6f910485621e35efe5586f48c6e3b1e0777c7ffaaff0e0dccfe61231,retrieval_miss,,,0,0,0,0,0,0
+CXF-5794,cxf,unresolved,,boundary representation,1,1,2787a5c83b344922ee0caa42cc3f181f52c6ef0e496aa47cb80052e1f4f35fb1,hit,,,1,0,0,1,1,1
+CXF-5808,cxf,unresolved,,boundary handling representation,26,14,c6cebaa56d0cf65fceb139947b60933884d020cad79cf3c6ae9b58ce581d6b16,ranking_miss,,,0,0,0,1,0,0
+CXF-5834,cxf,unresolved,,boundary handling,2,16,5e458a2f75c3d1555d074f2354251bd133f23c2edbda1ee2207f043990f9a95e,hit,,,1,0,0,1,1,1
+CXF-5889,cxf,remote,,network,15,1,bc81c47c25482a81a83f4bbedaee2399dee717fea73aa4b1fb85c6cfba04fc77,ranking_miss,,,0,0,0,0,0,0
+CXF-5966,cxf,unresolved,,boundary handling mutation network,8,7,377a0c455f2213b7892f8e668100cc44f2aa03334408b76dac82a3b6402a8b4a,ranking_miss,,,0,0,0,0,0,0
+CXF-6030,cxf,unresolved,,boundary,1,1,8e43882ebddfcd25d09dcb77fbaa985643f5476253b2f5fa90abe8711e5d8626,hit,,,1,0,0,1,1,1
+CXF-6094,cxf,logger,,async boundary config,28,9,a7968005427c85cc6cd097dad78a4edccbb218715812b17753f42cbd2afd6020,ranking_miss,,,0,1,1,1,1,0
+CXF-6176,cxf,unresolved,,,1,1,6766d3303b37cb6c031f4c1e7228390bce0c99f6b5b9dcda159a329514d62639,retrieval_miss,,,0,0,0,0,0,0
+CXF-6194,cxf,unresolved,,boundary,4,1,b07b81a24d77a04284cc9ca3a0bd8d0ed37f95e0a4c73480c65c3d3677d07d71,hit,,,1,0,0,1,1,1
+CXF-6241,cxf,unresolved,,boundary mutation config,7,0,ddc2d3858ec6b8f1368db4407c5d64fcf970960bdecda539c6b9c2725c367d4a,retrieval_miss,,,0,0,0,0,0,0
+CXF-6250,cxf,same_file,,boundary,9,1,1d2b769acfa6a081ff0fef9c87ea069a568334cce1bd6bb264fc4d222ceab114,ranking_miss,,,0,0,0,0,0,0
+CXF-6274,cxf,remote,,boundary mutation,5,0,c98b34e76608a149a5a7a8a51c3026c6924dd2b7ac095d91613c60e86cd550d9,retrieval_miss,,,0,0,0,0,0,0
+CXF-6295,cxf,remote,,boundary handling representation,25,2,7920031bf620cddc5fdd56b296622bd17ff99ad53d89b26884d9a2a770235ac1,hit,,,1,1,1,1,1,1
+CXF-6297,cxf,remote,,boundary,3,0,a9aba664dbfe9a8f2ffc911a9084f88eaa2ed2096c1d66bf5334ba283b86b3d3,hit,,,1,0,0,1,1,1
+CXF-6408,cxf,remote,,boundary network,6,1,49ca0cba95bb09b2516b54c8d1f797b879d2d339991b23c31a806ec25f8fb783,ranking_miss,,,0,0,0,0,0,0
+CXF-6463,cxf,remote,,boundary,3,0,b02f1b4c5137197b18502fd11b12961817278d4fb49a155c217e0d6edf6f9e41,ranking_miss,,,0,0,0,0,0,0
+CXF-6517,cxf,unresolved,,boundary,6,1,3cdea595c4f779d62e533e7db151f8c872c1ce8385edc77ea3a760af65c9af32,ranking_miss,,,0,0,0,0,0,0
+CXF-6535,cxf,unmapped,,,1,1,c0bf24cb56214d0ef60f20572e5e68828083349af3a14e885c7a8fa45c4db91c,unmapped,,,0,0,0,0,0,0
+CXF-6548,cxf,unresolved,,boundary config network,4,4,3ee78bee8a206a28e03328102a2e8dbd0977aee0be6542d47f2d4db84a5a8ea8,retrieval_miss,,,0,0,0,0,0,0
+CXF-6580,cxf,unresolved,,boundary representation,1,2,1dabd52c487539002f078aa0559e6a80934aeb5f3cecbb3dab50d763f596089b,retrieval_miss,,,0,0,0,0,0,0
+CXF-6600,cxf,remote,,boundary config,7,6,bbd5722543d5ae78894faacf5a20cc9d7f3f5d2bc700b45457013f3b2bc44f97,ranking_miss,,,0,0,0,0,0,0
+CXF-6806,cxf,unmapped,,,0,0,1d5e200833d8b54f7dd28c186f1142124f379c4e22d5c9739620dbd3c6644cdb,unmapped,,,0,0,0,0,0,0
+CXF-6880,cxf,remote,,boundary handling config,41,6,9aa2c6dc1862ffbe98d2fe2d65b33af2ccb2c025ea4d3505c935b6bb795f2f5b,hit,,,1,0,0,1,1,1
+CXF-6890,cxf,logger,,,1,1,8d97930647dae9354aad67db962c1788140fcd3e7f733cf7b01478aba680f5ad,ranking_miss,,,0,1,1,1,1,0
+CXF-6896,cxf,remote,,boundary mutation representation,0,21,e711aecc8316475afdd1d1da698008bf77fac685cf64f91465935dabffc9e2cd,retrieval_miss,,,0,0,0,0,0,0
+CXF-7029,cxf,remote,,mutation,3,2,1ce89db11bd189ed20b8e4e30946ce44a8898d187db6f01e52f8fe70865c6c0f,ranking_miss,,,0,0,0,0,0,0
+CXF-7083,cxf,unresolved,,boundary mutation representation config,13,33,170411549188c5b4fc50e79a6824de174b4f2303e5035643a26ed27e6c2ecc74,hit,,,1,1,0,1,1,1
+CXF-7142,cxf,unresolved,,handling mutation representation config,136,100,cc8133e28a600dedec8f614130b2fa57f9a1db0c2a3996d34f911668cc04b78f,hit,,,1,0,1,1,1,1
+CXF-7161,cxf,remote,,boundary mutation representation network,4,2,27cec08aaa722a65e466ccaa00234085b7a7280083bed8cda66a4602ffb0a00c,retrieval_miss,,,0,0,0,0,0,0
+CXF-7320,cxf,unresolved,,boundary representation config,11,2,50dcf56740c50c6e9862877f2b3f08381cb75c0d989f175790ecb206cc83acc6,ranking_miss,,,0,0,1,0,0,0
+CXF-7394,cxf,remote,,cleanup boundary handling mutation representation,36,10,13b8c8814534896d2d221b9f7f9d3ddeb4c78b697d854d6076b859c03c8e19aa,hit,,,1,0,0,1,1,1
+CXF-7415,cxf,remote,,boundary handling state mutation representation,16,27,ea381ce3f6dbc270e7fd7381e349fbcad0c9e81dbb0f76d9f585a31919b646fc,hit,,,0,1,1,1,1,1
+CXF-7454,cxf,unresolved,,boundary handling mutation representation,10,5,40f10fc46e49bffb99356e91cc7db34dd78daa8d00d2698d937146ced14a96e5,ranking_miss,,,0,0,0,0,0,0
+CXF-7459,cxf,unresolved,,boundary mutation representation,7,7,408ba71e3364f480cecdd52d81c5867cae5354f8acd34ca543fa5010cb3bc9d1,retrieval_miss,,,0,0,0,0,0,0
+CXF-7751,cxf,unresolved,,boundary mutation,4,1,d6e64db662f651ea692dec022eb81f9abe23a5615ddbea08b141a949f2fd4b99,retrieval_miss,,,0,0,0,0,0,0
+CXF-7775,cxf,unresolved,,,1,1,2ab89a9340ea362d7813b20f87a2febfac53dae6ff42f3c179c6838b1b8b551e,hit,,,1,0,0,1,1,1
+CXF-7871,cxf,unmapped,,mutation,3,0,a4742951e134c75281a880020b174f4b510ab815a419b65648be78f6f716f8f1,unmapped,,,0,0,0,0,0,0
+CXF-7905,cxf,remote,,boundary,1,1,93046bd344ad0fb0909c1402fb261198c61585edaa86b96ab958453b0d48e4e7,hit,,,1,0,0,1,1,1
+CXF-7973,cxf,unresolved,,async boundary mutation,3,1,f9ff7f15375ba0e86d9119dd9376d364a8579f1565146d11931ef13272e89193,hit,,,1,0,0,1,1,1
+CXF-8022,cxf,remote,,async cleanup boundary handling mutation network,33,6,faf7acbe22d866031110f76b8dd143c3af6885e0ab004fccbc5bf60b3e4327d3,retrieval_miss,,,0,0,0,0,0,0
+CXF-8027,cxf,unresolved,,async boundary handling representation,1,14,186849526a61ab787cf45764ec2e48281d534cb1945b0834eb7cad5fe1f1d661,hit,,,1,0,0,1,1,1
+CXF-8059,cxf,unresolved,,boundary config,8,0,1f585a90548a3dc88634df3d0c77bb45e9e81908b565983e02ec146477a04625,retrieval_miss,,,0,0,0,0,0,0
+CXF-8090,cxf,unresolved,,mutation,2,2,fd530e08041da152ced19c9c4fe3b08346c6e5ad21600ee36262096c7d6903ea,ranking_miss,,,0,0,0,0,0,0
+CXF-8184,cxf,unresolved,,async config,2,2,ae1354c58afea5731e8f914759c3cab530aea6afcf098814e63d12fa5ae08d9e,hit,,,1,0,0,1,1,1
+CXF-8187,cxf,logger,,async boundary handling mutation representation config,54,9,5924eaa914e964d48b8792eef2ab981e1581e9cbe3f925f5efdfc679b2768c53,ranking_miss,,,0,1,1,1,1,0
+CXF-8241,cxf,logger,,mutation,1,1,2ff80170a1a26e0f407810fa78812a953a8416b295cc19f249c39ba6ef3cfbb4,ranking_miss,,,0,1,1,1,1,0
+CXF-8254,cxf,logger,,boundary,6,3,cf84978f0208b8269bc13785a78b6fc3ddde77a6f7c532105badd2235992fe5d,ranking_miss,,,0,0,0,1,0,0
+CXF-8617,cxf,unresolved,,boundary,1,2,7bcbb945dcc95c9c810253d0d5645a9af0435990156c15f46db490f3c75f4ff2,retrieval_miss,,,0,0,0,0,0,0
+CXF-8702,cxf,remote,,cleanup boundary,7,1,8915069f6241b9af38570daa04223b32ba1afa53d56c145d29be9286ce08b260,retrieval_miss,,,0,0,0,0,0,0
+CXF-8936,cxf,unresolved,,boundary mutation network,2,2,570090ff0e16e5c7960fe6fc27fe50d93e9fb95d2779f14ddbfec2c29338b37d,hit,,,0,1,1,1,1,1
+CXF-8940,cxf,unresolved,,mutation,5,1,81dbd3c116d9437202474ff4d67c467209b2c5890b7bbfef886829b1cfa2d18d,ranking_miss,,,0,0,0,0,0,0
+CXF-9083,cxf,unresolved,,mutation representation,6,10,96e63921c714dbed5015f175073f162a4a25e177efe07396722e05beb493fa51,hit,,,0,1,1,1,1,1
+CXF-9140,cxf,unresolved,,async cleanup boundary mutation network,34,29,948ff711c30c41cb01f2d15e875b54a29d4ec5a0b01b9a058acaa834e52bf7d6,retrieval_miss,,,0,0,0,0,0,0
+CXF-9162,cxf,remote,,async cleanup boundary handling config,24,6,a0cc1d1f8ce158083b8ad02c35c3ededf1ffdd3bd09510f3992575be24f90627,retrieval_miss,,,0,0,0,0,0,0
+CXF-9195,cxf,remote,,mutation config,1,1,d1b0058e5fe0a8374a282407af80e78c4a943115c64be4811c3423fb18855019,hit,,,0,1,1,0,0,1
+CXF-9204,cxf,unresolved,,async boundary handling mutation representation network,9,12,95081d2a14e494086840bf4dc7791fab5ab8de36a7a1388428c7568037d50964,hit,,,1,0,0,1,1,1
+CXF-9275,cxf,unresolved,,async boundary mutation,8,2,12a80d468d2d2e9b38fae0cc1de416812348d259a70dd435acd19ce3a908c860,ranking_miss,,,0,0,0,0,0,0

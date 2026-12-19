@@ -1,0 +1,11 @@
+revision,capacity,paths,null_paths,first_clear_full,other_instance,changed_flag_on_first_null,shortest
+parent,1,1365,634,634,0,0,AC
+parent,2,1365,180,180,0,0,AAC
+parent,3,1365,28,28,0,0,AAAC
+parent,4,1365,2,2,0,0,AAAAC
+parent,5,1365,0,0,0,0,
+fix,1,1365,0,0,0,0,
+fix,2,1365,0,0,0,0,
+fix,3,1365,0,0,0,0,
+fix,4,1365,0,0,0,0,
+fix,5,1365,0,0,0,0,

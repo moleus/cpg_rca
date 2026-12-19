@@ -1,6 +1,6 @@
 # RCA graph atlas — 2026-12-19
 
-[Third freeze](handoff-protocol.md) tests cross-class state and event delivery on five further projects.
+**Five further projects — 15/72 difficult cases in ten.** [Outcomes, missing writes and runtime controls](handoff-results.md) · [Third freeze](handoff-protocol.md)
 
 **Hard independent test — 19/98 off-stack Top-10 hits across six new projects.** [Audit by stage, mechanism and project](producer-results.md). The candidate pool caps this result at 77/98 even with perfect ordering.
 

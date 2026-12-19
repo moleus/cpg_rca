@@ -3,6 +3,7 @@ import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
 from threadpoolctl import threadpool_limits
 from .compare import waves
+from .sets import collection
 from .data import root
 from .report import read, save, hit
 
@@ -20,7 +21,11 @@ def load(name):
     selected = (
         {r["issue"] for r in read("stages-" + name) if int(r["strict"])}
         if name in cohorts
-        else {r["issue"] for r in read("next-pairs") if r["repo"] in projects[name]}
+        else {
+            r["issue"]
+            for r in read(collection(name) + "-pairs")
+            if r["repo"] in projects[name]
+        }
     )
     result = []
     for p in projects[name]:

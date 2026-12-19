@@ -13,6 +13,8 @@ waves = {
     "brokers": ["activemq", "activemq-artemis"],
     "ozone": ["ozone"],
     "systems": ["tez", "flume", "bookkeeper", "atlas"],
+    "dataapps": ["curator", "tajo", "kylin"],
+    "frameworks": ["openjpa", "wicket"],
     "batch": ["ratis", "oozie", "giraph"],
     "services": ["karaf", "cxf"],
     "storage": ["jackrabbit-oak", "iotdb"],

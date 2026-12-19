@@ -1,0 +1,108 @@
+import java.io.*;
+import java.util.*;
+
+class MarkerProbe {
+    static final class WritableUtils {
+        static int getVIntSize(int n) {
+            if (n < -112 || n > 127) throw new IllegalArgumentException();
+            return 1;
+        }
+        static void writeVInt(DataOutput out, int n) throws IOException {
+            getVIntSize(n);
+            out.writeByte(n);
+        }
+        static int readVInt(DataInput in) throws IOException {
+            int n = in.readByte();
+            getVIntSize(n);
+            return n;
+        }
+    }
+
+    static void checkState(boolean ok, String fmt, Object... args) {
+        if (!ok) throw new IllegalStateException(String.format(fmt, args));
+    }
+
+    static class IFile {
+        @CONSTANTS@
+        static final Object REPEAT_KEY = new Object();
+        static class Counter {
+            void increment(int n) {}
+        }
+        static class Writer {
+            final int RLE_MARKER_SIZE = 1, V_END_MARKER_SIZE = 1;
+            long decompressedBytesWritten, rleWritten, totalKeySaving;
+            Counter serializedUncompressedBytes;
+            Object prevKey;
+            DataOutputStream out;
+            @WRITE@
+        }
+        static class Reader {
+            int currentKeyLength, currentValueLength, originalKeyLength, prevKeyLength, recNo = 1;
+            long bytesRead;
+            boolean eof;
+            @READ@
+        }
+    }
+
+    static class InMemoryWriter extends IFile.Writer {
+        @CLOSE@
+    }
+
+    static byte[] encode(String keys) throws IOException {
+        var stream = new ByteArrayOutputStream();
+        var writer = new InMemoryWriter();
+        writer.out = new DataOutputStream(stream);
+        int last = -1;
+        for (byte key : keys.getBytes(java.nio.charset.StandardCharsets.US_ASCII)) {
+            byte[] data = {key};
+            if (last == key) {
+                writer.writeValue(data, 0, 1);
+                writer.prevKey = IFile.REPEAT_KEY;
+            } else {
+                writer.writeKVPair(data, 0, 1, data, 0, 1);
+                writer.prevKey = data;
+            }
+            last = key;
+        }
+        writer.close();
+        return stream.toByteArray();
+    }
+
+    static void consume(String keys, String mode, byte[] bytes) throws IOException {
+        var r = new IFile.Reader();
+        var stream = new DataInputStream(new ByteArrayInputStream(bytes));
+        String status = "ok";
+        int pos = 0;
+        StringBuilder values = new StringBuilder();
+        try {
+            while (true) {
+                pos = bytes.length - stream.available();
+                if (!r.positionToNextRecord(stream)) break;
+                if (r.currentKeyLength != IFile.RLE_MARKER) stream.skipNBytes(r.currentKeyLength);
+                if (r.currentValueLength != 1) throw new AssertionError();
+                values.append((char)stream.readUnsignedByte());
+                r.recNo++;
+            }
+        } catch (IOException e) {
+            if (!e.getMessage().contains("Negative value-length: -1")) throw e;
+            status = "negative_length";
+        }
+        if (!values.toString().equals(keys)) throw new AssertionError();
+        System.out.printf("%s,%s,%s,%d,%d,%d,%d,%s%n",keys,mode,
+            HexFormat.of().formatHex(bytes),pos,stream.available(),
+            r.currentKeyLength,r.currentValueLength,status);
+    }
+
+    public static void main(String[] args) throws Exception {
+        for (String keys : List.of("", "A", "AB", "AA", "AAA", "AAB", "ABB", "AABB")) {
+            byte[] bytes = encode(keys);
+            consume(keys, "native", bytes);
+            if (keys.length() < 2 || keys.charAt(keys.length()-1) != keys.charAt(keys.length()-2)) continue;
+            boolean marked = bytes[bytes.length-3] == IFile.V_END_MARKER;
+            byte[] toggled = Arrays.copyOf(bytes, bytes.length + (marked ? -1 : 1));
+            if (!marked) toggled[toggled.length-3] = IFile.V_END_MARKER;
+            toggled[toggled.length-1] = toggled[toggled.length-2] = IFile.EOF_MARKER;
+            consume(keys, marked ? "remove" : "insert", toggled);
+        }
+    }
+}

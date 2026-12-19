@@ -1,0 +1,26 @@
+{
+  "HELIX": [
+    "helix",
+    "e02be4c729da50ec276b2d823aaee0485dc05442"
+  ],
+  "CURATOR": [
+    "curator",
+    "0d09f025051f3a4def75bdeb472b0e7a20a0b12b"
+  ],
+  "TAJO": [
+    "tajo",
+    "b68fc2e4de90dfe4d9cff3cebafe07deab6ef2de"
+  ],
+  "OPENJPA": [
+    "openjpa",
+    "992cf24aab4dbc962d102b9dfab899c7480f6508"
+  ],
+  "KYLIN": [
+    "kylin",
+    "a50eda0429a69cf61d63111ecf74179d0adc57e7"
+  ],
+  "WICKET": [
+    "wicket",
+    "53a0305339c77fb45783e4e6457846b3f114d410"
+  ]
+}
