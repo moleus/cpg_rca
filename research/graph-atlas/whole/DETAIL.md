@@ -17,3 +17,7 @@ For [TOMEE-4295](https://issues.apache.org/jira/browse/TOMEE-4295) the original 
 ## Executable probes
 
 Run `python3 -B probes.py` to compile only the authored snippets and run each in two fresh JVMs. The [observations](results/probes.csv) expose both false routes and missed routes. For example, two calls to identity produce a false transfer through the shared formal. Matching the sites removes it and keeps the single-call case. Distinct instances, a read before a write, an ignored argument, equal branch outputs and cancellation still yield paths without changing the observation. Interface dispatch, writing an array element and indirect exceptions change the output but have no route. These cases are chosen to exercise mechanisms. They give no estimate of real-world error rates.
+
+## Additional edges, first test
+
+The peer [additional-edge implementation](../project-overlay.md) at 02acb5f compiled on OpenJDK 21. The [28 fixture observations](results/overlay-probes.csv) preserve the earlier 20 digests and outputs. Of the original three misses, array writes recover array_store in four steps, virtual calls recover dispatch in six and exception control recovers indirect_exception in eight. All three are constructed positive examples. The extended control group still exposes spurious routes after overwriting a cell, reading it before writing, and invoking a different implementation. Other literal slots, other arrays, an overload and an incompatible handler remain disconnected. This JVM check provides no evidence yet of a better ranking on project code.
