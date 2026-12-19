@@ -117,3 +117,21 @@ done
 ```
 
 Use atlas.casebook locally with W, a wave and optional ticket IDs to inspect the descriptions, affected symbols and changes. The review CSVs contain paraphrased interpretations. Reclassification must stay separate from the model inputs.
+
+For the pooled checks run `python3 -Bm atlas.pooled` after both test batches. Run `python3 -Bm atlas.retry "$W"` against the full Flink bare repository for the offline cache fixture. The injected transport has no network access.
+
+The next project inventory uses the same pinned collector and separate caches. After the full source extraction above, run the following.
+
+```sh
+mkdir -p "$W/next"
+(cd "$W/next" && python3 -B -c 'import sys,pathlib; sys.path.insert(0,"../research/rca-evidence/apache"); from fetch import fetch; [fetch(pathlib.Path("."),p) for p in ["RATIS","OOZIE","GIRAPH","KARAF","CXF"]]')
+for p in ratis oozie giraph karaf cxf; do
+    git clone --single-branch --no-tags --bare "https://github.com/apache/$p.git" "$W/next/$p.git"
+    ln -s "next/$p.git" "$W/$p.git"
+done
+python3 -Bm atlas.fresh "$W" next
+python3 -Bm atlas.overlap "$W" next
+for p in ratis oozie giraph karaf cxf; do
+    for m in prepare_external remote producer; do python3 -Bm "atlas.$m" "$W" "$p"; done
+done
+```

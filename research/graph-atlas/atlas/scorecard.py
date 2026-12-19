@@ -16,7 +16,7 @@ def compare(name):
     assert baseline.keys() == ranks.keys() == audit.keys() == changes.keys()
     labels = {
         r["issue"]: r["hypothesis"]
-        for f in ["mechanisms.csv", "wave1-reviews.csv"]
+        for f in ["mechanisms.csv", "wave1-reviews.csv", "reserve-reviews.csv"]
         for r in rows(f)
     }
     hard = []

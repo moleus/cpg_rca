@@ -1,5 +1,5 @@
 import re, json, subprocess, sys
-from .sets import additional, collection
+from .sets import additional, collection, later
 from collections import defaultdict, Counter
 from datetime import datetime
 from .data import root, rows
@@ -17,7 +17,9 @@ original = projects
 dataset = collection(sys.argv[2] if len(sys.argv) > 2 else "")
 if dataset == "reserve":
     projects = additional
-cache = root / ("fresh" if dataset == "external" else "reserve")
+if dataset == "next":
+    projects = later
+cache = root / ("fresh" if dataset == "external" else dataset)
 
 
 def configure():
@@ -31,18 +33,23 @@ def main():
     excluded = set()
     for p in ["lab/targets.json", "log-order/gold.json"]:
         data = json.loads((root / p).read_text())
+        if dataset == "next":
+            assert set(projects).isdisjoint(k.split("-")[0] for k in data)
         excluded.update(data)
         excluded.update(v["fix"] for v in data.values())
     for p in ["graph-atlas/catalog.json", "log-order/records.json"]:
         excluded.update(v["base"] for v in json.loads((root / p).read_text()).values())
     for r in rows(root / "research/rca-evidence/apache/cases.csv"):
         excluded.update([r["issue"], r["fix"], r["parent"]])
-    if dataset == "reserve":
+    if dataset in ("next", "reserve"):
         for path in [
             root / "research/rca-evidence/deep/fresh/cases.csv",
             "results/external-pairs.csv",
         ]:
             for r in rows(path):
+                excluded.update([r["issue"], r["fix"], r["parent"]])
+        if dataset == "next":
+            for r in rows("results/reserve-pairs.csv"):
                 excluded.update([r["issue"], r["fix"], r["parent"]])
         for r in rows(root / "research/rca-evidence/deep/sample.csv"):
             excluded.update([r["key"], r["parent"]])
@@ -81,7 +88,7 @@ def main():
         if not strict or not n:
             continue
         r = found[0]
-        assert not {k, r["parent"], r["fix"]} & excluded
+        assert not {k, r["parent"], r["fix"]} & excluded, k
         pairs.append(
             dict(**item, parent=r["parent"], fix=r["fix"], files=len(r["modified"]))
         )

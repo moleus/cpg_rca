@@ -121,3 +121,39 @@ class Study(unittest.TestCase):
                     "substantive_display",
                 ]:
                     self.assertEqual(sum(int(s[m]) for s in group), int(r[m]))
+
+    def test_six_projects(self):
+        stages = read("stages-storage") + read("stages-systems")
+        group = [r for r in stages if int(r["strict"])]
+        self.assertEqual(len(stages), 472)
+        self.assertTrue(all(r["hypothesis"] for r in group))
+        self.assertEqual(
+            Counter(r["stage"] for r in group), {"retrieval": 21, "rank": 58, "hit": 19}
+        )
+        self.assertEqual(len(group), 98)
+        self.assertEqual(sum(int(r["sliced"]) for r in group), 18)
+        self.assertEqual(sum(int(r["retrieved"]) for r in group), 77)
+        self.assertTrue(
+            all(
+                int(r["agree"])
+                for w in ["systems", "storage"]
+                for r in read("boundaries-" + w)
+            )
+        )
+        next_pairs = by_key("next-pairs")
+        self.assertEqual(len(next_pairs), 374)
+        self.assertTrue(next_pairs.keys().isdisjoint(by_key("reserve-pairs")))
+        overlap = by_key("next-overlap")
+        self.assertFalse(
+            any(overlap[k][t] for k in next_pairs for t in ["source", "raw", "words"])
+        )
+
+    def test_retry(self):
+        data = read("retry")
+        self.assertEqual(len(data), 32)
+        for rev, expected in [("parent", ("error", "1")), ("fix", ("ok", "2"))]:
+            rows = [
+                r for r in data if r["revision"] == rev and r["case"] == "transient"
+            ]
+            self.assertEqual((rows[1]["result"], rows[1]["attempts"]), expected)
+            self.assertEqual(rows[2]["result"], "ok")

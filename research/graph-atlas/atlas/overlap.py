@@ -2,6 +2,7 @@ import re, subprocess, hashlib
 from collections import defaultdict, Counter
 from .fresh import cache, build, configure, original, dataset
 from .data import queries, root
+from .sets import additional
 from .report import read, save
 
 
@@ -35,10 +36,14 @@ def main():
     pairs = [(p, r) for p in ("kafka", "flink", "zookeeper") for r in read(p)] + [
         (r["repo"], r) for r in read("external-pairs")
     ]
-    if dataset == "reserve":
+    if dataset in ("reserve", "next"):
         build.PROJECTS = {k: p for k, (p, sha) in original.items()}
         fields.update(build.reports(root / "fresh"))
         pairs.extend((r["repo"], r) for r in read("reserve-pairs"))
+    if dataset == "next":
+        build.PROJECTS = {k: p for k, (p, sha) in additional.items()}
+        fields.update(build.reports(root / "reserve"))
+        pairs.extend((r["repo"], r) for r in read("next-pairs"))
     out = []
     for p, r in pairs:
         k = r["issue"]

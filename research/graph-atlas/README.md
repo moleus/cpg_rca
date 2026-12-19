@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+**Hard independent test — 19/98 off-stack Top-10 hits across six new projects.** [Audit by stage, mechanism and project](producer-results.md). The candidate pool caps this result at 77/98 even with perfect ordering.
+
 **Frozen method Top-10 reached 107/363 on ZooKeeper and Flink (estimated 29.5%). The 80% target remains open.** See [results and failure analysis](RESULTS.md), [offline and full reproduction](reproduction.md), and [per-ticket data](results).
 
 The [producer study](producer-protocol.md) records the later overlap audit, five replication projects and a locked six-project evaluation. The [remote fault study](remote-protocol.md) audits all 271 indirect cases and freezes a new project split. See the [Java probes, CodeQL queries and replay guide](remote-replay.md).

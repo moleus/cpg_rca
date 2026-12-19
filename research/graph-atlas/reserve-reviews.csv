@@ -1,0 +1,99 @@
+issue,hypothesis,patch_observation
+TEZ-1033,checkpoint_state,Vertex recovery changes how start is triggered while tasks await initialization
+TEZ-1118,observability,CPU accounting writes the adjusted time for reused containers
+TEZ-1634,lifecycle,The close branches prevent finishing the same compressed output twice
+TEZ-169,validation_config,Verification rejects a graph with no vertices
+TEZ-1851,observability,Counter display now uses a name that preserves the file system
+TEZ-1912,conversion_schema,Closing an in-memory shuffle writer adds the missing value marker
+TEZ-1924,network_retry,RPC registration derives a qualified host from the bound socket
+TEZ-1929,failure_handling,Internal preemption now counts as preemption when classifying task exit
+TEZ-203,validation_config,Legacy memory and shuffle options are translated to engine settings
+TEZ-2179,conversion_schema,Timeline conversion moves identifiers from relations to other information
+TEZ-2364,validation_config,Submission reads the resolved staging value from the AM configuration
+TEZ-2460,network_retry,Client adds a timeout for waiting on resource manager diagnostics
+TEZ-2488,validation_config,Initialization checks vertex resources before distributed execution
+TEZ-2552,failure_handling,Task output failure limits become configurable after repeated read failures
+TEZ-2630,network_retry,Child launch uses a qualified host for the task listener endpoint
+TEZ-2635,validation_config,Fetch construction bounds the number of outputs requested together
+TEZ-2798,validation_config,Launcher construction checks dependencies for null
+TEZ-3124,checkpoint_state,Recovery skip state controls writing the vertex initialization event
+TEZ-327,build_dependency,Submission sets a JVM compatibility property at startup
+TEZ-3337,observability,Task event rendering omits absent failure fields
+TEZ-3699,concurrency,Writer allocates a spill number before scheduling work
+TEZ-374,observability,Child failure reporting renders the complete throwable
+TEZ-539,lifecycle,The first finish timestamp requires an unset finish time
+TEZ-682,validation_config,Split grouping provides a fallback for an absent location
+TEZ-738,coordination,A late container event reaches an already completed attempt
+TEZ-898,coordination,Zero-input consumers request zero memory and signal readiness
+FLUME-1112,lifecycle,Append requires an existing destination file
+FLUME-1271,validation_config,Source configuration moves the empty channel check
+FLUME-286,network_retry,Thrift socket creation propagates a configurable timeout
+FLUME-515,build_dependency,Master startup loads output format plugins
+FLUME-71,validation_config,Configuration writes reject incomplete node information
+BOOKKEEPER-182,checkpoint_state,Entry log creation changes ID selection when stored state is missing
+BOOKKEEPER-193,coordination,Ledger cleanup compares local active entries with a separate metadata set
+BOOKKEEPER-242,conversion_schema,Configuration reads a server list in place of a single string
+BOOKKEEPER-956,coordination,Hierarchical ledger iteration sorts the children before traversal
+ATLAS-1310,validation_config,Initialization reads an explicit enablement flag
+ATLAS-1367,failure_handling,Setup broadens the failures handled at startup
+ATLAS-2900,conversion_schema,Export order incorporates processed lineage and is passed to the sink
+ATLAS-3058,conversion_schema,Profile conversion constructs an explicit reference to the owner
+ATLAS-3481,validation_config,Notification client construction propagates transport configuration
+ATLAS-4272,lifecycle,Import wraps file processing and glossary state cleanup
+ATLAS-4292,conversion_schema,The metrics endpoint declares its JSON response format
+ATLAS-4508,concurrency,Task dispatch uses a shared executor and synchronized access
+ATLAS-4536,validation_config,Matching handles multiline attribute values separately
+ATLAS-4548,conversion_schema,Hive events map empty query attributes to an explicit placeholder
+ATLAS-4838,lifecycle,Background operations clear request context in finally blocks
+ATLAS-4892,validation_config,Import validation checks whether an entity is incomplete
+ATLAS-5043,conversion_schema,Table conversion populates the missing name on a partial entity
+OAK-10814,checkpoint_state,Segment writes now repopulate the recovery cache
+OAK-11899,validation_config,Empty configuration properties fall back to defaults
+OAK-1409,checkpoint_state,Archive recovery stops at an entry extending past the available bytes
+OAK-1827,conversion_schema,Collision recording now uses a dedicated document helper and metadata representation
+OAK-2815,lifecycle,Compaction on close becomes opt-in to avoid blocking commits
+OAK-3062,validation_config,Version collection makes a database index hint optional
+OAK-4099,lifecycle,Tracker refresh closes previously opened indexes after compaction
+OAK-4909,lifecycle,Index retention changes the threshold for closing an older reader
+OAK-5034,network_retry,Segment reads allow more attempts before giving up
+OAK-6972,lifecycle,An atomic guard prevents repeatedly closing a shared directory
+OAK-716,build_dependency,Startup constructs a missing service provider
+OAK-8166,conversion_schema,Index configuration distinguishes function and property includes
+OAK-8528,checkpoint_state,Journal initialization fetches current blob attributes before checking limits
+OAK-9162,conversion_schema,Mapping groups multiple suggestion fields under one object
+IOTDB-1578,checkpoint_state,File import classifies the insertion position before renaming
+IOTDB-1619,checkpoint_state,Restart changes ordering of persisted log and index files
+IOTDB-1887,conversion_schema,CSV import checks whether type inference returned a value
+IOTDB-2301,coordination,Aligned column deletion uses the measurement identifier and current index
+IOTDB-2413,lifecycle,Device lookup scopes its reader with try-with-resources
+IOTDB-2476,concurrency,Replacing a child becomes synchronized
+IOTDB-2498,conversion_schema,The terminal reader derives a compact local identifier from the user name
+IOTDB-2693,checkpoint_state,Recovery accounts for an earlier compaction log naming convention
+IOTDB-2773,coordination,Chunk expansion respects scan direction when ordering sequence pages
+IOTDB-2943,concurrency,Termination waits release the monitor while other tasks finish
+IOTDB-3285,conversion_schema,Statement construction copies measurements from the request
+IOTDB-3340,conversion_schema,Function deserialization handles an absent attribute map
+IOTDB-3379,conversion_schema,Decoding changes the mapping from serialized node IDs to plan types
+IOTDB-3384,conversion_schema,Column decoders construct and return their own column values
+IOTDB-3392,coordination,Storage routing adds an explicit data region identifier
+IOTDB-3449,conversion_schema,Expression analysis and output names handle aliases
+IOTDB-3572,uncertain,Patch addresses fill types while the reported failure concerns altering a series
+IOTDB-3842,coordination,Rewriting switches to a fallback aggregation plan under a guard
+IOTDB-4047,lifecycle,Deleting the last chunk removes the empty device entry
+IOTDB-4117,validation_config,Cost estimation checks for zero chunks before division
+IOTDB-4152,coordination,Partition splitting checks range count before taking the single-partition shortcut
+IOTDB-4334,network_retry,Client dispatch factors out retry bounds alongside scheduling changes
+IOTDB-4435,conversion_schema,The operator uses node headers in place of path headers
+IOTDB-4448,coordination,Deletion stops early for empty regions and changes wildcard handling
+IOTDB-4544,coordination,Count merging tracks buffered blocks and a current index across calls
+IOTDB-4632,validation_config,Bulk measurement creation limits the size of internal requests
+IOTDB-4851,network_retry,Region leader changes use a bounded retry loop
+IOTDB-4945,failure_handling,The RPC wrapper preserves the original cause and message
+IOTDB-5027,coordination,Route selection sorts replicas by load score when choosing priority
+IOTDB-5052,lifecycle,Resource release changes the category of the reader reference being decremented
+IOTDB-5286,concurrency,Target closure defers publication of closed status during compaction
+IOTDB-5324,checkpoint_state,Consensus membership changes trigger recomputation of the safe deletion index
+IOTDB-5469,conversion_schema,Template name handling normalizes quoted measurements
+IOTDB-5617,validation_config,The path length guard now includes equality with the grouping level
+IOTDB-5668,conversion_schema,Export retrieves source series metadata for encoding
+IOTDB-805,checkpoint_state,Storage flush and path handling change for remote file systems

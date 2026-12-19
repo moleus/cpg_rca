@@ -1,0 +1,22 @@
+{
+  "RATIS": [
+    "ratis",
+    "a9be8d48ac0e4a78c89b01f612f378ea4cf24d28"
+  ],
+  "OOZIE": [
+    "oozie",
+    "8bdac8be4fa719a99612a83dcba86748486f9408"
+  ],
+  "GIRAPH": [
+    "giraph",
+    "14a74297378dc1584efbb698054f0e8bff4f90bc"
+  ],
+  "KARAF": [
+    "karaf",
+    "374146ce71612979127b01024763168a172e6bba"
+  ],
+  "CXF": [
+    "cxf",
+    "a04dd6a5d936bb3a113e45e52beb632ba5e82638"
+  ]
+}
