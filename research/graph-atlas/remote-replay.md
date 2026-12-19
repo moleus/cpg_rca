@@ -135,3 +135,22 @@ for p in ratis oozie giraph karaf cxf; do
     for m in prepare_external remote producer; do python3 -Bm "atlas.$m" "$W" "$p"; done
 done
 ```
+
+## Third freeze
+
+For an offline run extract all remote, producer and handoff ZIPs into a fresh W, preserving paths. Use the same pinned environment and working directory as above. The training archive holds only the 177 strict cases. Skip the source extraction loop for offline scoring.
+
+```sh
+export PYTHONHASHSEED=0 LOKY_MAX_CPU_COUNT=1
+for p in flink zookeeper storm accumulo tez flume bookkeeper atlas jackrabbit-oak iotdb ratis giraph oozie karaf cxf; do
+    python3 -Bm atlas.handoff "$W" "$p"
+done
+python3 -Bm atlas.transfer "$W" explore
+for w in batch services; do
+    for m in compare snapshot changes verify_remote substance experiment scorecard transfer; do
+        python3 -Bm "atlas.$m" "$W" "$w"
+    done
+done
+```
+
+For offline replay use only transfer in the inner loop. Run `python3 -Bm unittest atlas.test_remote atlas.test_report atlas.test_study atlas.test_transfer` after replay.
