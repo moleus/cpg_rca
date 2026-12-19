@@ -7,18 +7,16 @@ import os
 import subprocess
 import sys
 from pathlib import Path
-from .data import root
+from .ninth import cache, dest, expected, wave
 from .report import by_key
 
 sys.path.insert(0, str(Path("whole").resolve()))
 from source import filehash, prod
 from worker import Worker
 
-dest = root / "prospective"
-
 
 def sources(r):
-    git = ["git", "-C", root / "ninth" / (r["repo"] + ".git")]
+    git = ["git", "-C", cache / (r["repo"] + ".git")]
     tree = (
         subprocess.check_output(git + ["rev-parse", r["parent"] + "^{tree}"])
         .decode()
@@ -134,8 +132,8 @@ def main():
         raise RuntimeError("Enable assertions and unset WHOLE_PLACEBO")
     mode = sys.argv[2]
     assert mode in ("all", "prior", "source")
-    cases = by_key("ninth-census")
-    assert len(cases) == 215
+    cases = by_key(wave + "-census")
+    assert len(cases) == expected
     classes = Path(os.getenv("WHOLE_CLASSES", Path(os.environ["RUN"]) / "classes"))
     assert (classes / "Whole.class").is_file()
     fingerprint = hashlib.sha256()

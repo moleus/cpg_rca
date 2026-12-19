@@ -6,7 +6,8 @@ use ApacheFields qw(stamp digest production);
 use Time::HiRes qw(sleep);
 use JSON::PP;
 
-my ($root,$pace) = @ARGV;
+my ($root,$pace,$group) = @ARGV;
+die "expected tenth or no group" if defined $group && $group ne 'tenth';
 die "expected cache location\n" unless defined $root;
 $pace //= 0;
 die "expected nonnegative pause in milliseconds\n" unless $pace =~ /^\d+$/;
@@ -21,7 +22,7 @@ sub read_table {
     while (<$h>) { chomp; $fn->(split /,/,$_,-1) }
     close $h or die $!;
 }
-for my $name (qw(project ninth)) {
+for my $name ($group ? ($group) : qw(project ninth)) {
     read_table("results/$name-census.csv",sub {
         my ($k,$repo,$wave,$parent)=@_;
         die $k if exists $cases{$k} || $k !~ /^([A-Z0-9]+)-\d+$/;
@@ -30,7 +31,7 @@ for my $name (qw(project ninth)) {
         push @order,$k;
     });
 }
-for my $wave (qw(reserve next fourth fifth sixth seventh eighth ninth)) {
+for my $wave ($group ? ($group) : qw(reserve next fourth fifth sixth seventh eighth ninth)) {
     read_table("results/$wave-pairs.csv",sub {
         my ($k,$repo,$sha,undef,undef,undef,$parent,$fix,$count)=@_;
         return unless exists $cases{$k};
@@ -47,6 +48,7 @@ open my $g,'-|','gzip','-dc','results/project-roots.tsv.gz' or die $!;
 while (<$g>) {
     chomp;
     my ($k,$kind,$rank,$label)=split /\t/;
+    next if $group;
     die $k unless exists $cases{$k} && $label =~ /^(.+\.java):\d+-\d+ /;
     $roots{$k}{$kind}{$1}=1;
 }
@@ -91,7 +93,7 @@ for my $k (@order) {
     my $clock=int($created);
     @git=('git','-C',"$root/$wave/$repo.git");
     my %info;
-    for (split /\n/,git("show","-s","--no-walk=unsorted","--format=%H %at %ct %P",$parent,$fix)) {
+    for (split /\n/,git("log","--no-walk=unsorted","--format=%H %at %ct %P",$parent,$fix)) {
         my ($id,@m)=split / /;
         $info{$id}=\@m;
     }
@@ -105,7 +107,7 @@ for my $k (@order) {
     }
     my $epoch='';
     if ($at) {
-        $epoch=git("show","-s","--format=%ct",$at);
+        $epoch=git("log","-1","--format=%ct",$at);
         chomp $epoch;
         die "future $k" unless $epoch =~ /^\d+$/ && $epoch <= $clock;
     }
@@ -114,7 +116,7 @@ for my $k (@order) {
         git("diff-tree","--no-commit-id","--no-renames","--diff-filter=M","-r","-z","--name-only",$parent,$fix);
     die "modified $k" unless keys(%modified)==$expected;
     my @sets=(\%modified);
-    push @sets,map { $roots{$k}{$_} // {} } qw(log frame) unless $wave eq 'ninth';
+    push @sets,map { $roots{$k}{$_} // {} } qw(log frame) unless $wave eq 'ninth' || $group;
     my %paths=map { $_ => 1 } map { keys %$_ } @sets;
     my $now=blobs($parent,sort keys %paths);
     die "missing file $k" unless keys(%$now)==keys(%paths);
@@ -128,7 +130,7 @@ for my $k (@order) {
         }
         push @out,scalar(keys %$set),@n;
     }
-    push @out, ('') x 10 if $wave eq 'ninth';
+    push @out, ('') x 10 if $wave eq 'ninth' || $group;
     print join(',',@out),"\n";
     sleep($pace/1000);
 }

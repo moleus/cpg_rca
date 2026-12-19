@@ -5,7 +5,7 @@ use Time::HiRes qw(sleep);
 
 my ($root, $pause, $group) = @ARGV;
 die "expected mirror root\n" unless defined $root;
-die "expected ninth or no group" if defined $group && $group ne 'ninth';
+die "expected ninth, tenth or no group" if defined $group && $group ne 'ninth' && $group ne 'tenth';
 $pause //= 0;
 $ENV{GIT_NO_LAZY_FETCH} = 1;
 $ENV{GIT_NO_REPLACE_OBJECTS} = 1;
@@ -20,7 +20,7 @@ sub read_table {
     }
     close $in or die $!;
 }
-read_table($group ? 'results/ninth-pairs.csv' : 'results/through-eight.csv', qr/,/, sub {
+read_table($group ? "results/$group-pairs.csv" : 'results/through-eight.csv', qr/,/, sub {
     my ($k, $p, $wave) = @_;
     if ($group) {
         $wave = $group;

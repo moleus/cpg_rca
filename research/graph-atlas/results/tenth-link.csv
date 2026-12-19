@@ -1,0 +1,13 @@
+prefix,repo,issues,with_logs,unique_link_with_logs,chronological,production_change
+APEXCORE,apex-core,171,13,4,4,4
+BROOKLYN,brooklyn-server,229,67,35,35,30
+BVAL,bval,108,5,4,4,4
+CHUKWA,chukwa,294,19,13,13,9
+DATAFU,datafu,28,1,1,0,0
+FALCON,falcon,816,156,128,128,93
+GOBBLIN,gobblin,342,6,3,3,2
+HAMA,hama,195,29,14,14,12
+JUDDI,juddi,492,46,19,19,15
+SCB,servicecomb-java-chassis,468,21,9,9,7
+TWILL,twill,80,4,2,2,2
+WHIRR,whirr,168,7,3,3,2

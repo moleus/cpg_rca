@@ -2,11 +2,14 @@ use strict;
 use warnings;
 use List::Util qw(sum min);
 my $reviews=@ARGV && $ARGV[0] eq '--reviews' ? shift : '';
+my $later=@ARGV && $ARGV[0] eq '--tenth' ? shift : '';
+my $wave=$later ? 'tenth' : 'ninth';
 my ($folder,@runs)=@ARGV;
 die "expected results folder and optional prior, all, calibration\n" unless $folder;
 my %run;
 die "unknown or repeated run" if grep { !/^(?:prior|all|calibration)$/ || $run{$_}++ } @runs;
 die "prior required for calibration" if $run{calibration} && !$run{prior};
+die "tenth intake lacks review labels and calibration" if $later && ($reviews || $run{calibration});
 sub rows {
     my ($path,$index)=@_;
     open my $h,'<',$path or die "$path $!";
@@ -26,7 +29,7 @@ sub rows {
         die "bad key $path" if !$key || exists $data{$key};
         $data{$key}=\%r;
     }
-    my $expected=$path eq 'ninth-reviews.csv'?32:$path eq 'results/project-names.csv'?556:215;
+    my $expected=$later?180:$path eq 'ninth-reviews.csv'?32:$path eq 'results/project-names.csv'?556:215;
     die "missing cases $path" unless $index || keys(%data)==$expected;
     return \%data;
 }
@@ -37,11 +40,11 @@ sub numeric {
     }
 }
 sub hit { return $_[0]>0 && $_[0]<=10 ? 1:0 }
-my $pairs=rows('results/ninth-pairs.csv');
-my $trees=rows('results/ninth-census.csv');
-my $overlap=rows('results/ninth-overlap.csv');
-my $alignment=rows('whole/results/ninth/alignment.csv');
-my $frames=rows('whole/results/ninth/alignment-frames.csv');
+my $pairs=rows("results/$wave-pairs.csv");
+my $trees=rows("results/$wave-census.csv");
+my $overlap=rows("results/$wave-overlap.csv");
+my $alignment=rows($later?"$folder/root-counts.csv":'whole/results/ninth/alignment.csv');
+my $frames=$later?$alignment:rows('whole/results/ninth/alignment-frames.csv');
 my $input=rows("$folder/eligibility.csv");
 my $annotations=$reviews ? rows("ninth-reviews.csv") : {};
 my $names=$reviews ? rows("results/project-names.csv") : {};
@@ -66,6 +69,7 @@ for my $k (sort keys %$pairs) {
         die "$k identity" unless $r && $r->{repo} eq $p->{repo};
     }
     die "$k revision" unless $t->{parent} eq $p->{parent} && $v->{parent} eq $p->{parent};
+    numeric($v,qw(logger stack frames));
     numeric($e,@meta);
     die "$k unknown class" unless $e->{scope}=~/^(?:unmapped|unresolved|logger|same_file|adjacent|remote)$/;
     die "$k label scope" unless (!$e->{gold})==($e->{scope} eq 'unmapped') && (!$e->{strict} || $e->{scope} eq 'remote');
@@ -84,7 +88,7 @@ for my $k (sort keys %$pairs) {
     if ($primary) {
         push @groups,('primary',$e->{repo});
         push @groups,'outside' if $e->{outside};
-        push @groups,($f->{relocated_wrong} ? 'primary_stale' : 'primary_other');
+        push @groups,($f->{relocated_wrong} ? 'primary_stale' : 'primary_other') unless $later;
         if ($reviews) {
             my $label=delete $annotations->{$k} or die "missing review $k";
             my $r=$names->{$k};
@@ -149,7 +153,7 @@ for my $k (sort keys %$pairs) {
         }
     }
 }
-die "overlap population" unless keys(%{$groups{clean}})==213;
+die "overlap population" unless keys(%{$groups{clean}})==($later?179:213);
 die "unmatched reviews" if keys %$annotations;
 my %ref_groups=map { $_=>1 } (qw(intake clean primary unique outside),map { $_->{repo} } values %$pairs);
 for my $tag (grep { $_ ne 'calibration' } @runs) {
@@ -186,8 +190,10 @@ for my $tag (qw(eligibility),grep { $_ ne 'calibration' } @runs) {
             $v{retrieved}+=$e->{retrieved};
             $v{old_hits}+=hit($e->{initialized});
             $v{with_frames}+=($frames->{$k}{frames}>0);
-            $v{shifted}+=($frames->{$k}{shifted}>0);
-            $v{wrong_line}+=($frames->{$k}{relocated_wrong}>0);
+            unless ($later) {
+                $v{shifted}+=($frames->{$k}{shifted}>0);
+                $v{wrong_line}+=($frames->{$k}{relocated_wrong}>0);
+            }
             next if $tag eq 'eligibility';
             my $r=$audits{$tag}{$k};
             $v{methods}+=$r->{declarations};

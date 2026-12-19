@@ -28,6 +28,8 @@ eighth = json.loads(Path("eighth.json").read_text())
 eighth_projects = list(dict.fromkeys(p for p, sha in eighth.values()))
 ninth = json.loads(Path("ninth.json").read_text())
 ninth_projects = list(dict.fromkeys(p for p, sha in ninth.values()))
+tenth = json.loads(Path("tenth.json").read_text())
+tenth_projects = list(dict.fromkeys(p for p, sha in tenth.values()))
 
 datasets = {
     "reserve": additional,
@@ -38,6 +40,7 @@ datasets = {
     "seventh": seventh,
     "eighth": eighth,
     "ninth": ninth,
+    "tenth": tenth,
 }
 
 
@@ -47,6 +50,8 @@ def predecessors(dataset):
 
 
 def collection(name):
+    if name in tenth_projects or name == "tenth":
+        return "tenth"
     if name in ninth_projects or name == "ninth":
         return "ninth"
     if name in eighth_projects or name in ("eighth", "analytics", "applications"):

@@ -1,0 +1,14 @@
+{
+  "APEXCORE": ["apex-core", "f09bc61fd09441e6c8c7d8c3aa10def7e74eb160"],
+  "FALCON": ["falcon", "470e5e9f5de9ba1b6149dec60e87d3a04270eda3"],
+  "CHUKWA": ["chukwa", "38742d250275529d07c1ff4f912a29b73a5985fb"],
+  "TWILL": ["twill", "29bea3409ced14a269d07cf1d91d60aae872d49e"],
+  "BROOKLYN": ["brooklyn-server", "d7ce8d76425a17cbf410e50acf564336f7294528"],
+  "WHIRR": ["whirr", "a883f05853d8b60e56ca2ace4d57f5c9c83f69e1"],
+  "DATAFU": ["datafu", "7b30dcea7299790d3f7927d7c5fdafe60b27a10c"],
+  "BVAL": ["bval", "c56bca764ef9d7f3193d24f120ecd01ca8b0bc73"],
+  "HAMA": ["hama", "734a4d7337cbd132623c7dcb84c300de428d13bf"],
+  "JUDDI": ["juddi", "71a9028c839db876a52cc49b643360450748a390"],
+  "SCB": ["servicecomb-java-chassis", "1db6f7ae02fe7f750410fd1139909b3dfe65ac64"],
+  "GOBBLIN": ["gobblin", "1223e3af446b4857de20516acfdc82dc01a2b9e0"]
+}

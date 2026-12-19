@@ -1,4 +1,4 @@
-"""Replay pre-report Git history against the frozen ninth method inventory."""
+"""Replay pre-report Git history against the frozen method inventory."""
 
 import bisect
 import csv
@@ -14,7 +14,9 @@ from itertools import groupby
 from pathlib import Path
 
 day = 86400
-folder = Path("whole/results/ninth")
+wave = os.environ.get("ATLAS_INTAKE", "ninth")
+expected = {"ninth": 215, "tenth": 180}[wave]
+folder = Path("whole/results") / wave
 
 
 def table(path):
@@ -210,10 +212,11 @@ def evaluate(rows, labels, inputs, ref):
 
 
 def replay(root):
-    versions = table("results/project-versions.csv")
-    cases = table("results/ninth-census.csv")
+    version_set = "project" if wave == "ninth" else wave
+    versions = table(f"results/{version_set}-versions.csv")
+    cases = table(f"results/{wave}-census.csv")
     prior = table(folder / "prior-audit.csv")
-    assert len(cases) == 215 and cases.keys() == prior.keys()
+    assert len(cases) == expected and cases.keys() == prior.keys()
     labels = defaultdict(set)
     with gzip.open(folder / "targets.tsv.gz", "rt") as f:
         for r in csv.DictReader(f, delimiter="\t"):
@@ -238,9 +241,7 @@ def replay(root):
                 )
                 for r in group
             ]
-            state = history(
-                root / "ninth" / (repo + ".git"), versions[key], case["parent"]
-            )
+            state = history(root / wave / (repo + ".git"), versions[key], case["parent"])
             out[key] = dict(
                 issue=key, repo=repo, **evaluate(rows, labels[key], state, prior[key])
             )

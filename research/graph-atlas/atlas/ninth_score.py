@@ -7,7 +7,7 @@ import io
 import json
 import subprocess
 import sys
-from .ninth import dest, pairs, write_csv
+from .ninth import dest, expected, pairs, wave, write_csv
 from .report import by_key
 from .ninth_graph import observations
 from worker import modes
@@ -221,10 +221,11 @@ def main():
         raise RuntimeError("Enable assertions")
     mode = sys.argv[2]
     assert mode in ("prior", "all")
-    census = by_key("ninth-census")
+    census = by_key(wave + "-census")
     with (dest / "eligibility.csv").open() as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == len(pairs) == 215 and {r["issue"] for r in rows} == pairs.keys()
+    assert len(rows) == len(pairs) == expected
+    assert {r["issue"] for r in rows} == pairs.keys()
     for r in rows:
         k = r["issue"]
         r["old_rank"] = r.pop("initialized")

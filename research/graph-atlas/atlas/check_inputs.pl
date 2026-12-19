@@ -9,7 +9,10 @@ use JSON::PP;
 use Time::HiRes qw(sleep);
 use IPC::Open2;
 
-my ($root, $peer, $book) = @ARGV;
+my ($root, $peer, $book, $group) = @ARGV;
+$group //= 'ninth';
+die "expected ninth or tenth" unless $group eq 'ninth' || $group eq 'tenth';
+my $later = $group eq 'tenth';
 die "expected root and peer catalogue and casebook projections\n" unless defined $book;
 my (%repo, %sha, %rev, %proj, %known, %fix, %by_prefix, %hash, %data, %groups, %read, %new, %old, @order);
 sub table {
@@ -34,14 +37,24 @@ table('results/eighth-overlap.csv', sub {
     $old{$k} = join(',',@row);
     push @order, $k;
 });
-for my $wave (qw(kafka flink zookeeper external reserve next fourth fifth sixth seventh eighth ninth)) {
+my %additional;
+if ($later) {
+    table('results/ninth-overlap.csv', sub {
+        my ($k,$p,@row) = @_;
+        die $k if exists $old{$k} || @row != 7;
+        $old{$k} = join(',',@row);
+        $additional{$k} = 1;
+        push @order,$k;
+    });
+}
+for my $wave (qw(kafka flink zookeeper external reserve next fourth fifth sixth seventh eighth ninth), $later ? ('tenth') : ()) {
     my $core = $wave =~ /^(kafka|flink|zookeeper)$/;
     my $file = $core ? $wave : "$wave-pairs";
     my $directory = $core ? '.' : $wave eq 'external' ? 'fresh' : $wave;
     table("results/$file.csv", sub {
         my ($k,$p,$a,$b,$d) = $core ? ($_[0],$wave,$_[1],$_[2],undef) : @_[0,1,6,7,2];
         die $k if exists $repo{$k} or exists $fix{$p}{$b};
-        if ($wave eq 'ninth') {
+        if ($wave eq $group) {
             die "prior overlap $k" if $known{$k} || $proj{$p} || $sha{$d} || $rev{$a} || $rev{$b};
             $new{$k} = 1;
             push @order, $k;
@@ -56,7 +69,7 @@ for my $wave (qw(kafka flink zookeeper external reserve next fourth fifth sixth 
         $by_prefix{$directory}{$core ? 'core' : $prefix}{$k} = 1;
     });
 }
-die "different cohort" unless keys %repo == @order && keys %old == 3285 && keys %new == 215;
+die "different cohort" unless keys %repo == @order && keys %old == ($later ? 3500 : 3285) && keys %new == ($later ? 180 : 215);
 sub add {
     my ($key,$kind,$token) = @_;
     return unless length $token;
@@ -91,7 +104,8 @@ $ENV{GIT_NO_LAZY_FETCH} = 1;
 $ENV{GIT_NO_REPLACE_OBJECTS} = 1;
 for my $p (sort keys %fix) {
     my @ids = sort keys %{$fix{$p}};
-    my $mirror = $new{$fix{$p}{$ids[0]}} ? "$root/ninth/$p.git" : "$root/$p.git";
+    my $id = $fix{$p}{$ids[0]};
+    my $mirror = $new{$id} ? "$root/$group/$p.git" : $additional{$id} ? "$root/ninth/$p.git" : "$root/$p.git";
     while (@ids) {
         my @part = splice @ids, 0, 60;
         my $pid = open2(my $from, my $to, 'git','-C',$mirror,'-c','core.quotepath=false','diff-tree','--stdin',
@@ -118,7 +132,7 @@ sub peers {
     my %matches;
     for my $id (keys %{$data{$k}{$kind}}) {
         for my $other (keys %{$groups{$kind}{$id}}) {
-            next if $k eq $other || ($historic && $new{$other});
+            next if $k eq $other || ($historic && ($new{$other} || (!$additional{$k} && $additional{$other})));
             next unless ($repo{$k} eq $repo{$other}) == !!$within;
             $matches{$other} = 1;
         }
@@ -130,6 +144,7 @@ for my $k (@order) {
     my $n = keys %{$data{$k}{source}};
     die "missing evidence $k" unless $read{$k} && $n;
     my $row = join(',', $n, map { peers($k, $_, !$new{$k}) } qw(raw words source));
+    $row = join(',', $row, map { peers($k,$_,1,1) } qw(raw words source)) if $additional{$k};
     if ($new{$k}) { print join(',', $k, $repo{$k}, $row, map { peers($k,$_,0,1) } qw(raw words source)), "\n" }
     else { die "old overlap drift $k $row vs $old{$k}" if $row ne $old{$k} }
 }

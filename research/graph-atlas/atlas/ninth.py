@@ -8,19 +8,22 @@ import subprocess
 import sys
 from .data import root
 from .report import by_key
-from .sets import ninth
+from .sets import datasets
 from .variable_inputs import artifact, base
 
-pairs = by_key("ninth-pairs")
+wave = os.environ.get("ATLAS_INTAKE", "ninth")
+expected, projects = {"ninth": (215, 8), "tenth": (180, 11)}[wave]
+intake = datasets[wave]
+pairs = by_key(wave + "-pairs")
 repos = sorted({r["repo"] for r in pairs.values()})
-cache = root / "ninth"
-dest = root / "prospective"
+cache = root / wave
+dest = root / ("prospective" if wave == "ninth" else "prospective-tenth")
 
 
 def descriptions():
     from .fresh import build
 
-    build.PROJECTS = {p: v[0] for p, v in ninth.items()}
+    build.PROJECTS = {p: v[0] for p, v in intake.items()}
     fields = dict(build.reports(cache))
     for k, row in pairs.items():
         assert build.digest(fields[k]) == row["fields_sha256"], k
@@ -30,13 +33,13 @@ def descriptions():
 def fetch_reports():
     from fetch import fetch
 
-    for p in ninth:
+    for p in intake:
         fetch(cache, p)
     print("verified descriptions", len(descriptions()), flush=True)
 
 
 def mirror(repo):
-    pins = dict(ninth.values())
+    pins = dict(intake.values())
     path = cache / (repo + ".git")
     cache.mkdir(exist_ok=True)
     if not path.exists():
@@ -99,14 +102,14 @@ def project(repo):
                 "lines": sorted(positions),
             },
         )
-    prepare("ninth", rows)
+    prepare(wave, rows)
     out = base / "receiver"
     out.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         ["javac", "-proc:none", "-d", out, "runtime/VariableGraph.java"], check=True
     )
     todo = [p for r in rows if (p := expand(dict(r, origin="slice"), "receiver"))]
-    compile_graphs(out, "ninth", todo, True)
+    compile_graphs(out, wave, todo, True)
     for r in rows:
         k = r["issue"]
         for name, fn in (("slices", slices), ("receivers", receiver)):
@@ -160,14 +163,14 @@ def prior():
         assert len(training) == 387
         fitted = train(training)
         stages = []
-        check = by_key("ninth-overlap")
+        check = by_key(wave + "-overlap")
         known = by_key("receivers-test")
         assert set(pairs) == set(check) and not set(known).intersection(pairs)
         assert not {r[0]["repo"] for r in training}.intersection(repos)
         verified = set()
-        for phase in [*waves, "ninth"]:
+        for phase in [*waves, wave]:
             for row in assemble(phase):
-                old = phase != "ninth"
+                old = phase != wave
                 rec, names, labels, options = evaluate(
                     fitted, row, {} if old else check, True
                 )
@@ -239,10 +242,26 @@ def prior():
                     ["issue\tmethod\n", *(f"{k}\t{m}\n" for m in d["gold"])],
                 )
         assert (
-            len(stages) == len(pairs) == 215
+            len(stages) == len(pairs) == expected
             and {r["issue"] for r in stages} == pairs.keys()
         )
         write_csv(dest / "eligibility.csv", sorted(stages, key=lambda x: x["issue"]))
+        if wave == "tenth":
+            observations = []
+            for key, pair in sorted(pairs.items()):
+                path = dest / "roots" / (key + ".gz")
+                inputs = json.loads(gzip.decompress(path.read_bytes()))
+                observations.append(
+                    dict(
+                        issue=key,
+                        repo=pair["repo"],
+                        parent=pair["parent"],
+                        logger=len(inputs["anchors"]),
+                        stack=len(inputs["stack"]),
+                        frames=len(inputs["lines"]),
+                    )
+                )
+            write_csv(dest / "root-counts.csv", observations)
         print(
             "verified historical control",
             len(verified),
@@ -255,7 +274,7 @@ def prior():
 def main():
     if not __debug__ or os.getenv("PYTHONHASHSEED") != "0":
         raise RuntimeError("Enable assertions and set PYTHONHASHSEED=0")
-    assert len(pairs) == 215 and len(repos) == 8
+    assert len(pairs) == expected and len(repos) == projects
     stage = sys.argv[2]
     if stage == "fetch":
         fetch_reports()

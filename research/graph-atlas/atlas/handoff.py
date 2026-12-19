@@ -221,6 +221,7 @@ def extract():
         "seventh",
         "eighth",
         "ninth",
+        "tenth",
     ):
         selected = {
             r["issue"]
@@ -252,7 +253,7 @@ def extract():
             {"anchors": remote["anchors"]},
             extra["values"],
             q[k]["description"] or "",
-            "" if collection(repo) == "ninth" else q[k]["summary"] or "",
+            "" if collection(repo) in ("ninth", "tenth") else q[k]["summary"] or "",
         )
         assert extra["values"].keys() <= out["values"].keys() <= g.mm.keys()
         out["issue"] = k

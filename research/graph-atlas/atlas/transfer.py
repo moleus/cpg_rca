@@ -3,7 +3,7 @@ import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
 from threadpoolctl import threadpool_limits
 from .compare import waves
-from .sets import collection, ninth_projects
+from .sets import collection, ninth_projects, tenth_projects
 from .data import root
 from .report import read, save, hit
 
@@ -14,7 +14,12 @@ columns = {
     "hint": list(range(90)),
 }
 cohorts = ["study", "systems", "storage"]
-projects = {"study": waves["dev"] + waves["wave1"], "ninth": ninth_projects, **waves}
+projects = {
+    "study": waves["dev"] + waves["wave1"],
+    "ninth": ninth_projects,
+    "tenth": tenth_projects,
+    **waves,
+}
 
 
 def load(name):

@@ -240,7 +240,7 @@ def run():
             stack=stack[:10],
             features=vec,
         )
-        if collection(repo) == "ninth":
+        if collection(repo) in ("ninth", "tenth"):
             row["all_logs"] = anchors(g, list(lines(fields[k]["description"] or "")), None)
             row["all_frames"] = stack
             assert row["all_logs"][:10] == exact
