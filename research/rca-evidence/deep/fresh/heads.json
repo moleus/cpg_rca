@@ -1,0 +1,8 @@
+{
+  "ozone": "ce7edefba028ebbdfb31b2b30501cc9e0fd612b0",
+  "activemq": "1b26966887c8f2dfe393ad349434fc20f0ce99f5",
+  "accumulo": "b7c826ee4d2aefba3bb17920e1544e8309a79071",
+  "storm": "04639f4c0b0dd2c88415f32e0c518f49a6616022",
+  "nifi": "6f0d2249c62f82d9ed5746c7c155884e94affa3d",
+  "ignite": "58b77a44b0b7071733f20e03c6e53fdc492ced91"
+}
