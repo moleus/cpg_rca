@@ -1,0 +1,56 @@
+all 1659 median pool 4458
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 411 876 0.3387 0 0 1
+frequency 313 878 0.2967 55 53 0.9234
+together 347 901 0.3143 41 16 0.001264
+combined 316 885 0.2962 67 58 0.4744
+permuted 280 871 0.2838 44 49 0.6785
+static_frequency 309 887 0.295 67 56 0.3673
+explicit 552 median pool 4291.0
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 314 516 0.6998 0 0 1
+frequency 228 507 0.5886 9 18 0.1221
+together 254 520 0.6297 8 4 0.3877
+combined 227 504 0.5818 10 22 0.0501
+permuted 203 499 0.5586 3 20 0.0004883
+static_frequency 222 508 0.58 10 18 0.1849
+implicit 1107 median pool 4664
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 97 360 0.1586 0 0 1
+frequency 85 371 0.1511 46 35 0.2664
+together 93 381 0.157 33 12 0.002459
+combined 89 381 0.1538 57 36 0.03751
+permuted 77 372 0.1467 41 29 0.1882
+static_frequency 87 379 0.1528 57 38 0.06421
+flink 301 median pool 6451
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 56 138 0.2745 0 0 1
+frequency 37 136 0.221 7 9 0.8036
+together 41 139 0.2437 3 2 1
+combined 35 137 0.2192 8 9 1
+permuted 40 137 0.2284 5 6 1
+static_frequency 38 136 0.2263 11 13 0.8388
+hadoop 888 median pool 4720.0
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 270 536 0.4011 0 0 1
+frequency 203 533 0.35 27 30 0.7914
+together 233 543 0.3742 18 11 0.2649
+combined 207 532 0.3501 29 33 0.7035
+permuted 181 523 0.3342 19 32 0.09191
+static_frequency 202 539 0.3489 35 32 0.8072
+hive 408 median pool 3595.5
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 64 159 0.2341 0 0 1
+frequency 53 165 0.2184 18 12 0.3616
+together 59 173 0.2264 17 3 0.002577
+combined 56 171 0.2197 26 14 0.08069
+permuted 42 166 0.2009 16 9 0.2295
+static_frequency 49 169 0.2105 19 9 0.08716
+zookeeper 62 median pool 359.5
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 21 43 0.4448 0 0 1
+frequency 20 44 0.4153 3 2 1
+together 14 46 0.3777 3 0 0.25
+combined 18 45 0.4027 4 2 0.6875
+permuted 17 45 0.3753 4 2 0.6875
+static_frequency 20 43 0.4126 2 2 1

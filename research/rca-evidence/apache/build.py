@@ -1,10 +1,16 @@
 """Reconstruct the public Apache Jira to Git links without shipping report text."""
 
-import csv, hashlib, json, re, subprocess, sys
-from pathlib import Path
-from collections import defaultdict, Counter
+import csv
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from collections import Counter, defaultdict
 from datetime import datetime
-from fetch import PROJECTS
+from pathlib import Path
+
+from fetch import HOLDOUT, PROJECTS
 
 HEADS = {
     "hive": "f96e3ce3bb035db2f8ff07d18362773bcdc79c7f",
@@ -12,6 +18,8 @@ HEADS = {
     "flink": "60ea82f5d6f547dc00b7b4b1d197b67237615b8a",
     "zookeeper": "5fcecd59ad5135777b5256fbceb2f40f8d921703",
 }
+if HOLDOUT.exists():
+    HEADS = json.loads(HOLDOUT.read_text())
 KEY = re.compile(r"(?<![A-Z0-9])(" + "|".join(PROJECTS) + r")-(\d+)\b", re.I)
 TEST = re.compile(
     r"/(?:test[s]?|itest[s]?|test[^/]*-sources|examples?|benchmarks?|src/test[^/]*|test-classes|testutils|testkit|generated[^/]*)/|/(?:Test[A-Z]|ITCase)|(?:Tests?|ITCase|TestCase)\.java$"

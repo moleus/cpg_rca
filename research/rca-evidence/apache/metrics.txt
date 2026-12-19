@@ -1,0 +1,70 @@
+all 1659 median pool 4458
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+name 365 682 0.2864 57 251 3.402e-30
+bm25 411 876 0.3387 0 0 1
+directory 411 868 0.338 41 49 0.4608
+mentions 411 870 0.3383 54 60 0.6398
+imports 411 870 0.3381 45 51 0.6101
+importers 411 869 0.3379 35 42 0.4944
+both 411 872 0.3379 51 55 0.7709
+rotated 411 862 0.338 8 22 0.01612
+explicit 552 median pool 4291.0
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+name 351 547 0.7737 35 4 3.353e-07
+bm25 314 516 0.6998 0 0 1
+directory 314 513 0.6987 7 10 0.6291
+mentions 314 521 0.7013 15 10 0.4244
+imports 314 520 0.7009 14 10 0.5413
+importers 314 515 0.6995 7 8 1
+both 314 516 0.7 11 11 1
+rotated 314 515 0.6995 2 3 1
+implicit 1107 median pool 4664
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+name 14 135 0.0435 22 247 2.424e-49
+bm25 97 360 0.1586 0 0 1
+directory 97 355 0.1581 34 39 0.64
+mentions 97 349 0.1573 39 50 0.2891
+imports 97 350 0.1572 31 41 0.2888
+importers 97 354 0.1576 28 34 0.5258
+both 97 356 0.1574 40 44 0.7436
+rotated 97 347 0.1577 6 19 0.01463
+flink 301 median pool 6451
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+name 44 101 0.2028 12 49 1.97e-06
+bm25 56 138 0.2745 0 0 1
+directory 56 137 0.2744 7 8 1
+mentions 56 136 0.2739 9 11 0.8238
+imports 56 135 0.2726 5 8 0.5811
+importers 56 135 0.2733 4 7 0.5488
+both 56 135 0.2723 7 10 0.6291
+rotated 56 138 0.2747 3 3 1
+hadoop 888 median pool 4720.0
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+name 234 437 0.3448 30 129 7.918e-16
+bm25 270 536 0.4011 0 0 1
+directory 270 524 0.3998 15 27 0.08843
+mentions 270 527 0.3998 25 34 0.2976
+imports 270 531 0.4007 27 32 0.6029
+importers 270 528 0.4005 17 25 0.28
+both 270 529 0.4008 29 36 0.457
+rotated 270 529 0.4002 1 8 0.03906
+hive 408 median pool 3595.5
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+name 67 108 0.2008 14 65 5.195e-09
+bm25 64 159 0.2341 0 0 1
+directory 64 164 0.2344 17 12 0.4583
+mentions 64 165 0.2353 20 14 0.3915
+imports 64 162 0.2341 13 10 0.6776
+importers 64 163 0.2331 13 9 0.5235
+both 64 165 0.2333 14 8 0.2863
+rotated 64 153 0.2332 4 10 0.1796
+zookeeper 62 median pool 359.5
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+name 20 36 0.4195 1 8 0.03906
+bm25 21 43 0.4448 0 0 1
+directory 21 43 0.4446 2 2 1
+mentions 21 42 0.4487 0 1 1
+imports 21 42 0.4438 0 1 1
+importers 21 43 0.4446 1 1 1
+both 21 43 0.4448 1 1 1
+rotated 21 42 0.4423 0 1 1

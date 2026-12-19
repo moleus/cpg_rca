@@ -1,0 +1,60 @@
+all 1659 median pool 4458
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 411 876 0.3387 0 0 1
+freq 411 888 0.3399 48 36 0.2299
+pairs 411 901 0.3399 41 16 0.001264
+named_same 461 891 0.3658 23 8 0.01067
+named_freq 461 909 0.367 63 30 0.00081
+named_pairs 461 913 0.3669 53 16 9.095e-06
+explicit 552 median pool 4291.0
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 314 516 0.6998 0 0 1
+freq 314 516 0.6997 8 8 1
+pairs 314 520 0.6999 8 4 0.3877
+named_same 413 539 0.8462 23 0 2.384e-07
+named_freq 413 539 0.846 23 0 2.384e-07
+named_pairs 413 539 0.846 23 0 2.384e-07
+implicit 1107 median pool 4664
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 97 360 0.1586 0 0 1
+freq 97 372 0.1605 40 28 0.1818
+pairs 97 381 0.1603 33 12 0.002459
+named_same 48 352 0.1262 0 8 0.007812
+named_freq 48 370 0.1282 40 30 0.282
+named_pairs 48 374 0.128 30 16 0.05408
+flink 301 median pool 6451
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 56 138 0.2745 0 0 1
+freq 56 135 0.274 6 9 0.6072
+pairs 56 139 0.2748 3 2 1
+named_same 57 139 0.2761 4 3 1
+named_freq 57 137 0.2752 9 10 1
+named_pairs 57 144 0.2767 7 1 0.07031
+hadoop 888 median pool 4720.0
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 270 536 0.4011 0 0 1
+freq 270 536 0.4018 23 23 1
+pairs 270 543 0.4018 18 11 0.2649
+named_same 303 549 0.4355 15 2 0.00235
+named_freq 303 551 0.4364 32 17 0.04438
+named_pairs 303 550 0.4361 24 10 0.02431
+hive 408 median pool 3595.5
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 64 159 0.2341 0 0 1
+freq 64 171 0.2372 16 4 0.01182
+pairs 64 173 0.2367 17 3 0.002577
+named_same 77 159 0.2616 3 3 1
+named_freq 77 175 0.2648 19 3 0.0008554
+named_pairs 77 173 0.2643 19 5 0.006611
+zookeeper 62 median pool 359.5
+method Top1 Top10 MRR30 gained lost exact_p_vs_BM25
+bm25 21 43 0.4448 0 0 1
+freq 21 46 0.4488 3 0 0.25
+pairs 21 46 0.4472 3 0 0.25
+named_same 24 44 0.4881 1 0 1
+named_freq 24 46 0.4918 3 0 0.25
+named_pairs 24 46 0.4891 3 0 0.25
+pairs freq 41 28 0.14803218069275836
+named_pairs named_same 33 11 0.0012600338162656044
+named_pairs named_freq 32 28 0.6988834276200057
+199 shuffled pairs Top10 min/mean/max 851 866.4623115577889 884

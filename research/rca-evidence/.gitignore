@@ -1,2 +1,7 @@
 *.parquet
 /cache/
+
+**/expansion.txt
+**/raw_queries.tsv
+**/sources.raw
+**/snapshots.tsv

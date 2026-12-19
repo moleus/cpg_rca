@@ -2,9 +2,9 @@
 
 import argparse
 import json
-from pathlib import Path
 import subprocess
 import time
+from pathlib import Path
 from urllib.parse import urlencode
 
 PROJECTS = {
@@ -16,6 +16,11 @@ PROJECTS = {
     "ZOOKEEPER": "zookeeper",
     "FLINK": "flink",
 }
+
+
+HOLDOUT = Path("holdout.json")
+if HOLDOUT.exists():
+    PROJECTS = {repo.upper(): repo for repo in json.loads(HOLDOUT.read_text())}
 
 
 def fetch(root, project):

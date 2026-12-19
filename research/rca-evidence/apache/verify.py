@@ -1,8 +1,11 @@
 """Cross-check exported rows and actual git diffs, independently of Jira availability."""
 
-import csv, subprocess, sys
-from pathlib import Path
+import csv
+import subprocess
+import sys
 from collections import Counter, defaultdict
+from pathlib import Path
+
 from build import HEADS, prod
 
 

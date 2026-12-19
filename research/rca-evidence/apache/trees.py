@@ -1,8 +1,12 @@
 """Only production Java files in the exact parent. Local cache contains paths & blob ids."""
 
-import csv, subprocess, sys, zlib
-from pathlib import Path
+import csv
+import subprocess
+import sys
+import zlib
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
 from build import prod
 
 

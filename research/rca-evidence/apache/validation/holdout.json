@@ -1,0 +1,5 @@
+{
+  "kafka": "4292fc2646546dfe2dbca597d3f21779309ae5c7",
+  "hbase": "7664855167ab417a2c16666bd936098c18e9c781",
+  "cassandra": "ba45e191eeca3976024ff268b3ea8eea3c846feb"
+}
