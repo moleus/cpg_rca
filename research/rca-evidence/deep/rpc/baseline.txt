@@ -1,0 +1,66 @@
+RE2-OB 90 scenarios 30 visible 73 complete 88
+PAIRED vs proto: wins losses, positive/negative groups, exact two-sided p
+(2, 0, 1, 0, 1.0)
+scope vs logs (4, 0, 3, 0, 0.25)
+scope vs all (0, 3, 0, 2, 0.5)
+top1 top3 mrr missing
+logs 12 32 0.30978 18
+error 1 9 0.0537 81
+delta 3 9 0.06481 81
+stack 0 0 0.0 90
+volume 13 27 0.29407 18
+drop 7 24 0.18322 46
+all_rpc 19 32 0.3556 15
+scope 16 33 0.33627 17
+proto 14 34 0.32793 17
+only_scope 6 9 0.08333 81
+only_proto 6 6 0.06667 84
+only_all 0 0 0.02937 72
+scope_first 16 32 0.33005 20
+proto_first 16 29 0.31338 23
+omit_stack 12 32 0.30978 18
+omit_stack_rpc 16 33 0.33627 17
+votes 14 14 same targets 84
+checkoutservice 18 visible 18 Top1 logs all scope proto 5 5 5 5
+currencyservice 18 visible 16 Top1 logs all scope proto 3 6 3 3
+emailservice 18 visible 18 Top1 logs all scope proto 1 2 2 2
+productcatalogservice 18 visible 3 Top1 logs all scope proto 1 2 2 2
+recommendationservice 18 visible 18 Top1 logs all scope proto 2 4 4 2
+cpu 15 visible 12 Top1 logs all scope proto 3 3 3 3
+delay 15 visible 10 Top1 logs all scope proto 1 1 1 1
+disk 15 visible 12 Top1 logs all scope proto 3 3 3 3
+loss 15 visible 15 Top1 logs all scope proto 5 11 9 7
+mem 15 visible 12 Top1 logs all scope proto 0 1 0 0
+socket 15 visible 12 Top1 logs all scope proto 0 0 0 0
+RE3-OB 30 scenarios 10 visible 30 complete 30
+PAIRED vs proto: wins losses, positive/negative groups, exact two-sided p
+(0, 0, 0, 0, 1.0)
+scope vs logs (7, 0, 3, 0, 0.25)
+scope vs all (1, 0, 1, 0, 1.0)
+top1 top3 mrr missing
+logs 18 27 0.75556 0
+error 3 21 0.4 9
+delta 6 21 0.45 9
+stack 18 18 0.6 12
+volume 20 25 0.77143 0
+drop 18 19 0.63981 5
+all_rpc 24 28 0.88167 0
+scope 25 30 0.9 0
+proto 25 30 0.9 0
+only_scope 24 24 0.8 6
+only_proto 24 24 0.8 6
+only_all 0 0 0.15476 0
+scope_first 27 30 0.93333 0
+proto_first 27 30 0.93333 0
+omit_stack 10 27 0.62222 0
+omit_stack_rpc 22 30 0.85 0
+votes 24 24 same targets 30
+adservice 9 visible 9 Top1 logs all scope proto 6 9 9 9
+cartservice 3 visible 3 Top1 logs all scope proto 3 3 3 3
+currencyservice 3 visible 3 Top1 logs all scope proto 0 0 0 0
+emailservice 15 visible 15 Top1 logs all scope proto 9 12 13 13
+f1 9 visible 9 Top1 logs all scope proto 6 6 6 6
+f2 3 visible 3 Top1 logs all scope proto 3 3 3 3
+f3 6 visible 6 Top1 logs all scope proto 0 6 6 6
+f4 6 visible 6 Top1 logs all scope proto 3 3 4 4
+f5 6 visible 6 Top1 logs all scope proto 6 6 6 6
