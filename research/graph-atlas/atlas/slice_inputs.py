@@ -89,6 +89,10 @@ def prepare(group):
         todo.append(dest)
     print(group, len(rows), len(todo), flush=True)
 
+    compile_graphs(output, group, todo)
+
+
+def compile_graphs(output, group, todo):
     def batch(paths, retry=True):
         result = subprocess.run(
             ["java", "-Xmx768m", "-cp", output, "VariableGraph", *paths],

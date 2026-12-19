@@ -1,0 +1,10 @@
+cohort,mode,n,edits,extra,omitted,initial_errors,extended_errors,files,roots,bound,local,parameter,instance,static,local_upstream,parameter_upstream,instance_upstream,static_upstream,methods,computed_methods,instance_writers,static_writers,upstream_fields,computed_fields,identity_fields,transient_fields,suspects,instance_edited,static_edited,upstream_fields_edited,computed_fields_edited,identity_fields_edited,transient_fields_edited,suspects_edited
+original,initial,271,57,177,0,197,197,197,185,197,191,197,191,188,164,182,164,85,29,17,15,0,170,127,124,5,0,14,4,6,3,3,0,0
+original,extended,271,57,177,0,197,197,197,185,197,192,197,191,190,165,182,164,89,31,18,15,0,170,127,124,6,0,14,4,6,3,3,0,0
+original,union,271,57,177,0,197,197,197,185,197,192,197,191,190,165,182,164,89,31,18,15,0,170,127,124,6,0,14,4,6,3,3,0,0
+strict,initial,60,13,54,0,60,60,60,60,60,60,60,60,59,49,59,49,19,4,3,1,0,50,25,24,1,0,1,0,0,0,0,0,0
+strict,extended,60,13,54,0,60,60,60,60,60,60,60,60,60,49,59,49,21,4,3,1,0,50,25,24,1,0,1,0,0,0,0,0,0
+strict,union,60,13,54,0,60,60,60,60,60,60,60,60,60,49,59,49,21,4,3,1,0,50,25,24,1,0,1,0,0,0,0,0,0
+external,initial,313,31,301,0,313,313,313,305,313,313,313,313,311,269,275,217,150,20,12,11,0,230,153,152,10,0,6,7,4,1,1,0,0
+external,extended,313,31,301,0,313,313,313,305,313,313,313,313,312,270,277,221,163,24,14,12,1,234,155,154,12,1,7,7,5,2,2,1,1
+external,union,313,31,301,0,313,313,313,305,313,313,313,313,312,270,277,221,163,24,14,12,1,234,155,154,12,1,7,7,5,2,2,1,1

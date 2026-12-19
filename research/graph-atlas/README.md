@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[Field and inheritance audit across 584 reports](fields.md) · [Data paths](results/field-witnesses.csv) · [Wicket JVM controls](results/toolbar.csv)
+
 **Seventh evaluation — 20/58, no gain from slices.** [Outcomes and inherited field reproduction](scenarios-results.md) · [Seventh freeze — pre-existing tests and variable paths](scenarios-protocol.md) · [Ten new projects](remote-replay.md#seventh-population)
 
 [Where variables survive after a call returns](variables.md) · [271 reports, three file selections](results/variable-summary.csv) · [JVM counterexample and controls](results/counts.csv)
