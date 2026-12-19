@@ -1,0 +1,156 @@
+issue,repo,scope,hypothesis,delta_tags,strict,outside,substantive_display,stage,gold,changed,prior,retrieved,complete_pool,sliced,via,logs,logpaths,frames,distant,decoded,priority,history,routes,producers,paired,hidden,split
+CURATOR-224,curator,unresolved,,state,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CURATOR-369,curator,logger,,boundary log representation config,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+CURATOR-405,curator,logger,,,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+CURATOR-538,curator,remote,,,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+CURATOR-561,curator,unresolved,,async boundary mutation,0,0,0,rank,1,1,1,1,1,0,,0,1,0,0,0,0,0,0,0,0,0,0
+CURATOR-665,curator,remote,,handling,1,1,0,rank,4,4,1,1,1,0,,1,0,0,0,1,0,1,0,0,0,0,0
+TAJO-1024,tajo,adjacent,,async mutation network,0,0,0,rank,1,1,1,1,1,0,,0,0,1,0,0,1,0,0,0,0,0,0
+TAJO-1025,tajo,remote,,async cleanup boundary handling log network,0,0,1,hit,4,4,1,1,0,0,,0,0,1,1,1,1,1,1,1,1,0,0
+TAJO-1047,tajo,unresolved,,async boundary handling log mutation representation network,0,0,1,hit,7,7,1,1,1,1,expression field guard,0,0,1,1,1,1,1,1,1,1,1,1
+TAJO-1056,tajo,remote,,cleanup,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,1,0,0,0,0,0
+TAJO-1097,tajo,unresolved,,boundary network,0,0,1,hit,3,3,1,1,1,1,expression field,0,0,1,1,1,1,1,1,1,1,1,1
+TAJO-1099,tajo,unresolved,,boundary handling mutation representation,0,0,1,hit,5,5,1,1,0,1,argument,0,0,1,1,1,1,1,1,1,1,0,0
+TAJO-1111,tajo,unmapped,,mutation,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1166,tajo,remote,,async cleanup handling mutation representation config network,1,1,0,rank,71,65,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1183,tajo,remote,,cleanup boundary,1,1,0,retrieval,2,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1190,tajo,unresolved,,async boundary handling mutation representation,0,0,0,rank,6,5,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1223,tajo,unresolved,,boundary mutation representation,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+TAJO-1235,tajo,unresolved,,async boundary handling mutation network,0,0,1,hit,6,6,1,1,0,1,expression field,0,0,1,1,1,1,1,1,1,1,1,1
+TAJO-1244,tajo,unresolved,,boundary mutation config,0,0,0,rank,3,3,1,1,0,1,field,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1249,tajo,unresolved,,boundary mutation representation,0,0,0,retrieval,3,3,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1250,tajo,unresolved,,async boundary handling mutation config network,0,0,1,hit,11,11,1,1,0,1,argument field,0,0,1,1,1,1,1,1,1,1,1,1
+TAJO-1251,tajo,logger,,async cleanup boundary handling log mutation representation network,0,0,1,hit,11,10,1,1,1,0,,1,1,0,0,1,0,1,1,1,1,0,0
+TAJO-1289,tajo,logger,,async cleanup boundary handling log mutation representation config network,0,0,1,hit,20,20,1,1,0,1,argument expression,1,0,1,0,0,1,1,1,1,1,1,0
+TAJO-1312,tajo,remote,,mutation,1,1,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1316,tajo,unresolved,,boundary mutation,0,0,0,rank,1,1,1,1,1,1,argument,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1318,tajo,remote,,cleanup handling log,1,1,0,retrieval,2,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1319,tajo,unresolved,,boundary mutation config,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+TAJO-1336,tajo,adjacent,,async cleanup boundary handling mutation network,0,0,1,hit,8,8,1,1,0,1,argument,1,1,0,1,1,0,1,1,1,1,1,1
+TAJO-1368,tajo,unresolved,,async boundary mutation network,0,0,1,hit,4,4,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,0,1
+TAJO-1386,tajo,unresolved,,boundary handling representation,0,0,0,rank,5,5,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1387,tajo,unresolved,,,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-14,tajo,unresolved,,async boundary handling mutation representation,0,0,1,hit,1,1,1,1,1,0,,0,0,0,1,1,0,1,1,1,1,1,1
+TAJO-1467,tajo,unresolved,,boundary,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-15,tajo,unresolved,,async cleanup boundary handling log mutation representation network,0,0,1,hit,13,13,1,1,0,0,,1,0,0,1,1,0,1,1,1,1,1,1
+TAJO-152,tajo,logger,,boundary log,0,0,0,rank,1,1,1,1,1,0,,1,0,1,0,0,1,0,0,0,0,0,0
+TAJO-156,tajo,unresolved,,boundary log mutation network,0,0,1,hit,4,4,1,1,1,1,field,0,0,1,1,1,1,1,1,1,1,1,1
+TAJO-1560,tajo,logger,,async cleanup boundary handling log mutation representation config network,0,0,1,hit,19,18,1,1,0,0,,1,1,0,0,1,0,1,1,1,1,1,1
+TAJO-1580,tajo,unresolved,,boundary,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1586,tajo,unresolved,,async cleanup boundary handling log mutation representation config network,0,0,1,hit,31,30,1,1,0,1,argument expression field guard,1,1,1,1,1,1,1,1,1,1,1,1
+TAJO-159,tajo,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1605,tajo,unresolved,,async cleanup boundary handling log network,0,0,0,rank,3,3,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1610,tajo,remote,,boundary,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1621,tajo,unresolved,,async handling log,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1642,tajo,remote,,boundary handling log state mutation representation config network,0,0,1,hit,2,2,1,1,1,1,field,0,0,1,1,1,1,1,1,1,1,0,1
+TAJO-168,tajo,remote,,async cleanup boundary handling log mutation network,1,1,0,rank,15,15,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1697,tajo,unresolved,,boundary,0,0,1,hit,2,2,1,1,0,0,,0,0,1,1,1,1,1,1,1,1,0,1
+TAJO-1727,tajo,remote,,boundary handling,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1732,tajo,unresolved,,mutation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-174,tajo,unresolved,,mutation,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+TAJO-1752,tajo,remote,,async boundary,1,1,0,rank,3,3,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1753,tajo,unresolved,,boundary,0,0,1,hit,3,2,1,1,1,0,,1,1,1,1,1,1,1,1,1,1,1,1
+TAJO-1781,tajo,remote,,boundary mutation representation,1,1,0,retrieval,3,3,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1799,tajo,unresolved,,,0,0,1,hit,1,1,1,1,1,0,,1,1,1,1,1,1,1,1,1,1,0,1
+TAJO-1829,tajo,unresolved,,cleanup boundary mutation representation config,0,0,1,hit,3,3,1,1,1,1,field,0,0,1,1,1,1,1,1,1,1,0,1
+TAJO-1846,tajo,unmapped,,representation,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1861,tajo,unresolved,,mutation representation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1875,tajo,remote,,async cleanup boundary handling log,0,0,1,hit,2,2,1,1,1,0,,0,0,0,1,1,0,1,1,1,1,0,0
+TAJO-1903,tajo,unresolved,,async boundary handling representation config,0,0,1,hit,4,4,1,1,1,1,field,0,0,1,1,1,1,1,1,1,1,0,1
+TAJO-1912,tajo,unresolved,,async boundary mutation representation,0,0,1,hit,5,5,1,1,1,1,expression guard,0,0,1,1,1,1,1,1,1,1,0,1
+TAJO-1921,tajo,remote,,cleanup boundary handling mutation representation,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+TAJO-1928,tajo,unresolved,,cleanup boundary handling log mutation representation config,0,0,1,hit,6,6,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+TAJO-1954,tajo,unresolved,,cleanup boundary config,0,0,0,retrieval,5,5,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-1964,tajo,remote,,boundary network,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+TAJO-1977,tajo,unresolved,,boundary mutation representation,0,0,0,retrieval,2,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-2001,tajo,unresolved,,boundary handling log mutation network,0,0,1,hit,4,4,1,1,0,1,argument field,0,1,1,1,1,1,1,1,1,1,1,1
+TAJO-2013,tajo,unresolved,,async boundary mutation,0,0,1,hit,2,2,1,1,1,1,field,0,0,1,1,1,1,1,1,1,1,0,0
+TAJO-2038,tajo,unresolved,,async cleanup boundary handling log representation,0,0,1,hit,6,6,1,1,0,1,field,0,0,0,0,0,0,0,1,1,1,1,1
+TAJO-2080,tajo,unresolved,,boundary mutation representation network,0,0,0,rank,7,7,1,1,1,0,,1,1,0,0,1,0,0,0,0,0,1,1
+TAJO-2081,tajo,logger,,async cleanup boundary log mutation representation network,0,0,0,rank,12,12,1,1,1,1,argument,1,1,0,0,0,0,0,0,0,0,0,0
+TAJO-2100,tajo,unresolved,,cleanup handling log mutation representation network,0,0,1,hit,4,4,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+TAJO-241,tajo,unresolved,,cleanup boundary handling network,0,0,0,rank,32,32,1,1,0,0,,1,1,0,0,0,0,0,0,0,0,1,1
+TAJO-469,tajo,unresolved,,boundary handling mutation representation,0,0,1,hit,2,1,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,0,1
+TAJO-506,tajo,unresolved,,boundary mutation config,0,0,1,hit,5,5,1,1,0,1,argument,0,0,1,1,1,1,1,1,1,1,1,1
+TAJO-522,tajo,remote,,async cleanup boundary handling mutation config network,0,0,1,hit,4,4,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+TAJO-570,tajo,unresolved,,async cleanup boundary handling mutation representation config,0,0,0,rank,8,8,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-594,tajo,unresolved,,cleanup boundary handling log mutation representation config network,0,0,0,rank,4,4,1,1,1,1,field,1,1,0,0,0,0,0,0,0,0,1,0
+TAJO-640,tajo,remote,,boundary handling,0,0,1,hit,2,2,1,1,1,1,argument catch expression,1,0,1,1,1,1,1,1,1,1,0,1
+TAJO-641,tajo,unresolved,,async boundary mutation representation config,0,0,1,hit,6,4,1,1,0,0,,0,0,1,1,1,1,1,1,1,1,1,1
+TAJO-666,tajo,unresolved,,boundary representation config,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+TAJO-689,tajo,remote,,boundary mutation network,0,0,1,hit,2,2,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,1,1
+TAJO-713,tajo,remote,,boundary mutation,0,0,1,hit,3,3,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,1,1
+TAJO-719,tajo,unresolved,,boundary network,0,0,1,hit,2,2,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+TAJO-799,tajo,unresolved,,cleanup boundary mutation representation config network,0,0,1,hit,6,6,1,1,0,1,argument expression field,0,0,1,1,1,1,1,1,1,1,1,1
+TAJO-8,tajo,unresolved,,network,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-803,tajo,unresolved,,cleanup boundary handling log state mutation representation config network,0,0,1,hit,11,11,1,1,0,0,,0,0,1,1,1,1,1,1,1,1,0,1
+TAJO-806,tajo,unresolved,,boundary mutation representation network,0,0,0,incidental,5,4,1,1,0,1,field,0,0,0,1,0,0,0,1,1,1,1,1
+TAJO-852,tajo,remote,,async cleanup boundary handling mutation representation config,1,1,0,rank,8,8,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-862,tajo,unresolved,,mutation,0,0,0,retrieval,2,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+TAJO-975,tajo,unresolved,,boundary mutation,0,0,1,hit,1,1,1,1,1,0,,0,0,0,0,0,0,0,1,1,0,1,1
+TAJO-978,tajo,unresolved,,boundary handling mutation representation,0,0,0,retrieval,2,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-1303,kylin,unmapped,,mutation representation,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-1329,kylin,unresolved,,boundary,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+KYLIN-1346,kylin,remote,,representation,0,0,1,hit,1,1,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,1,1,0,1
+KYLIN-1402,kylin,remote,,boundary handling mutation config,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+KYLIN-1464,kylin,remote,,boundary,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,0
+KYLIN-1507,kylin,unresolved,,boundary handling mutation representation config,0,0,0,rank,2,1,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-1604,kylin,same_file,,async handling,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-1639,kylin,unresolved,,log,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+KYLIN-1650,kylin,remote,,cleanup log,1,1,0,rank,2,2,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-1696,kylin,remote,,handling log mutation representation network,0,0,1,hit,2,2,1,1,1,1,argument expression guard,0,0,1,1,1,1,1,1,1,1,1,1
+KYLIN-1777,kylin,remote,,boundary handling mutation,0,0,1,hit,2,2,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,1,1,0,1
+KYLIN-1787,kylin,unresolved,,boundary handling log mutation config network,0,0,0,rank,14,14,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-1828,kylin,unresolved,,boundary log mutation representation config,0,0,1,hit,4,3,1,1,1,0,,1,1,1,1,1,1,1,1,1,1,1,1
+KYLIN-1912,kylin,remote,,boundary log representation config,1,1,0,rank,2,2,1,1,1,0,,1,1,0,1,0,0,0,0,0,1,0,0
+KYLIN-2078,kylin,unresolved,,,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+KYLIN-2116,kylin,unresolved,,cleanup mutation representation,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-2154,kylin,remote,,boundary log representation,0,0,1,hit,3,3,1,1,0,0,,0,0,1,1,1,1,1,1,1,1,1,1
+KYLIN-2249,kylin,remote,,boundary representation,1,1,0,rank,9,2,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-2305,kylin,unresolved,,handling mutation config,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-2316,kylin,unresolved,,boundary mutation,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-2541,kylin,logger,,boundary handling log representation config,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-2834,kylin,unresolved,,async boundary handling log mutation representation config network,0,0,1,hit,9,9,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,1,1,1,1
+KYLIN-2915,kylin,unresolved,,representation,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-3028,kylin,remote,,boundary handling log mutation representation config,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-3055,kylin,remote,,boundary log,1,1,0,rank,2,2,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-3165,kylin,remote,,boundary,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+KYLIN-3219,kylin,remote,,boundary representation,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+KYLIN-3324,kylin,remote,,mutation representation,0,0,1,hit,6,6,1,1,0,1,argument,0,0,1,1,1,1,1,1,1,1,0,1
+KYLIN-3336,kylin,logger,,,0,0,0,rank,2,2,1,1,1,0,,1,1,1,0,0,1,0,0,0,0,0,0
+KYLIN-3347,kylin,remote,,boundary,1,1,0,rank,1,1,1,1,1,1,expression guard value,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-3348,kylin,remote,,boundary handling,0,0,1,hit,3,3,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,1,1
+KYLIN-3403,kylin,remote,,boundary,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-3404,kylin,remote,,cleanup handling mutation,0,0,1,hit,2,2,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,0,1
+KYLIN-3446,kylin,unresolved,,cleanup boundary handling log mutation representation config network,0,0,0,rank,12,5,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-3534,kylin,remote,,log mutation representation,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-3541,kylin,remote,,log network,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-3554,kylin,remote,,boundary log mutation,1,1,1,hit,1,1,1,1,1,0,,1,1,0,0,1,0,1,1,1,1,1,1
+KYLIN-3604,kylin,logger,,handling representation config,0,0,0,rank,1,1,1,1,1,0,,1,1,1,0,0,0,0,0,0,0,0,0
+KYLIN-3636,kylin,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-3644,kylin,unresolved,,boundary,0,0,0,rank,3,3,1,1,0,1,argument,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-3678,kylin,logger,,async state representation config,0,0,0,rank,2,2,1,1,1,0,,1,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-3693,kylin,unresolved,,async boundary handling mutation representation config,0,0,0,retrieval,17,17,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-3824,kylin,remote,,,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+KYLIN-3845,kylin,remote,,boundary log,0,0,1,hit,3,3,1,1,0,0,,0,0,1,1,1,1,1,1,1,1,0,1
+KYLIN-3874,kylin,unresolved,,mutation config,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-3880,kylin,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-3884,kylin,logger,,boundary state mutation,0,0,0,rank,1,1,1,1,1,1,argument,1,1,0,0,0,0,0,0,0,0,0,0
+KYLIN-3886,kylin,logger,,boundary handling log network,0,0,0,rank,4,4,1,1,1,1,argument guard,1,1,0,0,0,0,0,0,0,0,0,0
+KYLIN-3895,kylin,unresolved,,mutation network,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-3911,kylin,same_file,,boundary representation,0,0,0,rank,1,1,1,1,1,0,,0,0,1,0,0,1,0,0,0,0,0,0
+KYLIN-4017,kylin,logger,,boundary config,0,0,0,rank,1,1,1,1,1,1,expression,1,0,1,0,0,1,0,0,0,0,0,0
+KYLIN-4074,kylin,unresolved,,mutation config,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-4107,kylin,logger,,,0,0,0,rank,1,1,1,1,1,0,,1,1,1,0,0,1,0,0,0,0,0,0
+KYLIN-4153,kylin,same_file,,boundary handling log state representation network,0,0,1,hit,31,31,1,1,0,1,argument expression guard,0,0,1,1,1,1,1,1,1,1,0,1
+KYLIN-4250,kylin,logger,,boundary handling log,0,0,0,rank,2,2,1,1,1,0,,1,1,1,0,0,1,0,0,0,0,0,0
+KYLIN-4291,kylin,logger,,boundary handling log state mutation network,0,0,0,rank,2,2,1,1,1,1,expression,0,0,1,0,0,1,0,0,0,0,0,0
+KYLIN-4307,kylin,remote,,boundary handling log mutation network,1,1,1,hit,1,1,1,1,1,0,,0,0,0,1,1,0,1,1,1,1,0,0
+KYLIN-4370,kylin,unresolved,,config,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+KYLIN-4432,kylin,same_file,,boundary config network,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-4438,kylin,unresolved,,boundary,0,0,1,hit,2,2,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+KYLIN-5179,kylin,same_file,,boundary handling log mutation representation config,0,0,0,rank,7,6,1,1,0,1,guard value,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-5191,kylin,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+KYLIN-547,kylin,unresolved,,boundary handling log network,0,0,1,hit,4,4,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+KYLIN-626,kylin,unresolved,,representation,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+KYLIN-629,kylin,logger,,async boundary handling log mutation representation config,0,0,0,rank,2,2,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0

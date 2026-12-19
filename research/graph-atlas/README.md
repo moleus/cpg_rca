@@ -1,6 +1,6 @@
 # RCA graph atlas — 2026-12-19
 
-[Fourth freeze](gaps-protocol.md) tests missing writes in five more projects.
+**Fourth model on new projects — 5/38 difficult cases.** [Outcomes and 208-case ledger](gaps-results.md) · [Frozen protocol](gaps-protocol.md)
 
 **Five further projects — 15/72 difficult cases in ten.** [Outcomes, missing writes and runtime controls](handoff-results.md) · [Third freeze](handoff-protocol.md)
 

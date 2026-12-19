@@ -1,0 +1,71 @@
+issue,repo,scope,hypothesis,delta_tags,added,removed,patch_sha256,stage,call_reached,union_reached,frames,logs,logpaths,incident,complete,distant
+OPENJPA-142,openjpa,unresolved,,boundary mutation representation,7,2,b68874547938fa13912ea0b4ea5f831b4c21af78070a3ec936095c0710ffdbed,retrieval_miss,,,0,0,0,0,0,0
+OPENJPA-2286,openjpa,unresolved,,boundary handling representation,11,4,1872c75d096ec1bc8ab9a88e199be3bd9886b7be7d22327142fc95f73829ca27,ranking_miss,,,0,0,0,0,0,0
+OPENJPA-2470,openjpa,unresolved,,async,3,2,cafef1e4c71624ba1be0e892b1b5cad1e38de8a84e90156a4b736160faa6cc3b,ranking_miss,,,0,0,0,0,0,0
+OPENJPA-2505,openjpa,unresolved,,mutation config,4,2,4eb9741f734f724d18f824a65c5ebcbb07868227052e15daf5a0c8a5a32f695a,retrieval_miss,,,0,0,0,0,0,0
+OPENJPA-2707,openjpa,unresolved,,,1,1,013ab3905bfc9e3df6f8f4ad0f1c15997449fd8f31b8ab73a9198132378fe69b,retrieval_miss,,,0,0,0,0,0,0
+OPENJPA-76,openjpa,unresolved,,async cleanup boundary handling state mutation config network,199,189,ec314a26e76e7e4408ef6cbd8736acb97bdf3f99de8a6e28d03aa2af7f0a787f,ranking_miss,,,0,0,0,0,0,0
+OPENJPA-774,openjpa,unresolved,,boundary,4,1,082e98f3b63c72377e60858556831c9c02d34b067bdd6e726730a26f68d7f592,hit,,,1,0,0,1,1,1
+WICKET-1701,wicket,remote,,boundary,12,8,33d2b468bff631f796dccc34b8f5151facf2eb259c0f20691ece5388dc254d29,ranking_miss,,,0,0,0,0,0,0
+WICKET-1773,wicket,same_file,,async boundary mutation,5,2,e0beaf681095f611e368ae72308e4c83aec5c996b2e428622946ddafaa25f11b,ranking_miss,,,0,0,0,0,0,0
+WICKET-1857,wicket,logger,,mutation,1,0,f5f41088a89efb561ebdef3102303fa72053ac9ca44f4699fe70c326978ca0e8,ranking_miss,,,0,1,1,1,1,0
+WICKET-1916,wicket,unresolved,,boundary,1,1,79c674bc74e33c9372486d482a2001ca11883b13d80b380330fae825dc2a7d1e,retrieval_miss,,,0,0,0,0,0,0
+WICKET-1967,wicket,unresolved,,boundary mutation,23,0,6c6b34ef0f4802fc1ca298d9f1a690dfcc7d173a449c7ef85c4cc9dd11abe811,ranking_miss,,,0,0,0,0,0,0
+WICKET-1988,wicket,unmapped,,representation,2,2,ddcd8762ae33051e7387202033304d7114dd05f673fac8665de098d491047af5,unmapped,,,0,0,0,0,0,0
+WICKET-2045,wicket,remote,,cleanup boundary mutation,13,2,4b0a739e75980857a90ba83655b395c127aad71b6a54ce6263b57a04907ade6a,hit,,,1,0,0,1,1,1
+WICKET-2394,wicket,unresolved,,,1,1,0312613f623b021fd5583091bc7257040aa9f63aa7f0207e84bc08d657508a1e,hit,,,0,0,0,1,1,1
+WICKET-2419,wicket,unresolved,,async representation,2,2,beb87ab477d8b66c19ffeeb12896268f8e823ab6ab7fef21325136e0a467ecf1,ranking_miss,,,0,0,0,0,0,0
+WICKET-2663,wicket,unresolved,,mutation config network,3,1,078113e4abe1dbcd0b1e84fd5949d2b4c315d46a6fb8d5a176fcc21e04452389,retrieval_miss,,,0,0,0,0,0,0
+WICKET-2992,wicket,remote,,config,3,2,3b88ee160bacf6b5d66cad0f8761b9c092d7f6fdc4d449926318e48657ff2ed7,hit,,,1,1,1,1,1,1
+WICKET-3006,wicket,unresolved,,cleanup boundary config,7,1,c8d1bd6382f47ef3344cc4d48c2c9594af8803dd3a9a0662c6c038e995b0c9d1,hit,,,1,0,0,1,1,1
+WICKET-3031,wicket,logger,,handling network,4,4,b4d170686a667bdf5a961fc58915dc458e0b184236045d80ecc390dfc87a7b95,ranking_miss,,,0,1,1,0,0,0
+WICKET-3141,wicket,unresolved,,network,1,1,77eea40d14be7ab83f4d082995532856309e1e1c631ddf2a8a567c9e35c75334,ranking_miss,,,0,0,0,0,0,0
+WICKET-3168,wicket,unresolved,,async cleanup boundary handling mutation,12,10,21d680d5f6c96626e38c56fef488be571347d29e1d151068c59ddb5321341102,hit,,,1,0,0,1,1,1
+WICKET-3194,wicket,remote,,async boundary mutation network,40,2,ce04d88a3296e8375509c3d67543fcd9c32778b793687b73e5dfb61eb538a871,retrieval_miss,,,0,0,0,0,0,0
+WICKET-3336,wicket,remote,,boundary,4,0,0cd6bdaf8d1bf6d64336da22efe3ce437f040cdcddee6ff728c3e50607f8799d,ranking_miss,,,0,0,0,0,0,0
+WICKET-3387,wicket,remote,,,1,1,ebce37a55986fab4b7a793958ae05df07325c8dbbc1ac3a16015b31d3a36539c,ranking_miss,,,0,0,0,0,0,0
+WICKET-3400,wicket,unresolved,,,2,2,0fd339ab59ed471c7e812bbe2a2e15c00da75279d32a1860f5afd59d6d231eb9,hit,,,0,1,1,1,1,1
+WICKET-3618,wicket,remote,,,23,3,120b08e4b2095b1da41a0ecc5475e332ffddbc8ad47afcf2ebccd607338a9a57,hit,,,1,0,0,1,1,1
+WICKET-3627,wicket,logger,,boundary log representation,0,22,cdc44441570621e23bce08a934604f3c16bda60967b162b85ba3fcf9b052624b,ranking_miss,,,0,1,1,1,1,0
+WICKET-3736,wicket,remote,,boundary network,7,4,76302899584967a612cfc88de12294e98f66ced510a7d9e958ba975075776a82,hit,,,1,0,0,1,1,1
+WICKET-3758,wicket,unmapped,,,1,1,7a24b18af61f7ab9f568c1c0baebaff53c133026eb55a430b75465dd401449a1,unmapped,,,0,0,0,0,0,0
+WICKET-3910,wicket,unresolved,,async cleanup boundary handling log mutation,113,115,8e988926704ec8877b8cbdcbcfc563c2f00e190c69b0339f29408b627b22f60e,ranking_miss,,,0,1,1,0,0,0
+WICKET-3914,wicket,unresolved,,boundary handling mutation config network,21,17,03d373bc456e27016af3ec204f08f857270322176d3a4856bc8ef981fbdccb0f,hit,,,0,1,1,1,1,1
+WICKET-3949,wicket,same_file,,handling mutation representation,6,6,156ca3f12edd9345b2a4b4d567fa663d36475fc190d812a50a8e1299332f5a7f,ranking_miss,,,0,0,0,1,0,0
+WICKET-4077,wicket,unresolved,,async boundary log mutation representation config,23,5,c66562e87c3930a3801c1525f1e8080a17032e9bf1567b22a7f1b5401eff89f5,hit,,,1,0,0,1,1,1
+WICKET-4163,wicket,remote,,,1,1,fa0a464ff27c43c3d22936c8dac7d921734e802a499d90b8bcf3d5a4c794db31,ranking_miss,,,0,0,0,0,0,0
+WICKET-4175,wicket,unmapped,,network,1,1,537c00d666424bff4a07230f5a00cc1748aadb9c4d2db337aed793111f39e5c9,unmapped,,,0,0,0,0,0,0
+WICKET-4176,wicket,remote,,cleanup boundary handling log mutation network,17,8,2aa64a565e8fe5b5eba28c20cddd62ca9f2a8e5813fe61553361cf6ceddf953d,hit,,,1,0,0,1,1,1
+WICKET-4222,wicket,logger,,boundary handling log,6,2,5166ffd3174f7fd64837d53d3119d842a7f7950b529f595c4e5edbc59988fa5c,ranking_miss,,,1,1,1,1,1,0
+WICKET-4241,wicket,remote,,representation config network,6,3,13ba5f3e1c70f776bf872f7b6f5dfdf1a99c77d141278c1eee69332db9150605,retrieval_miss,,,0,0,0,0,0,0
+WICKET-4258,wicket,remote,,boundary,24,3,d2e16d3aef6934b9f85cef5f9654b757b3a7f27bcfa978dc85c12a0fa572b2b0,ranking_miss,,,0,1,1,0,0,0
+WICKET-4266,wicket,remote,,async representation,6,5,650516c750b93127d6a9dfe99fd4bde5c791fd49a2052c152192cf75557f5292,ranking_miss,,,0,0,0,0,0,0
+WICKET-4303,wicket,remote,,boundary mutation network,37,1,7eebc4f03bd7854c82c6f659db0ddc44d5be148fe5656900baddfa6d055e1132,hit,,,1,0,0,1,1,1
+WICKET-4361,wicket,remote,,boundary handling,8,34,1ff31cbb51f2c043d1037a5b38e576c7bcd6c03e52c2aca3ddbc915b3e695676,ranking_miss,,,0,0,0,0,0,0
+WICKET-4761,wicket,unresolved,,cleanup handling,2,2,d53997d60a5b88b5e6e31b1473f1e6cc122b5d1f5df03e9cb0f9bc4fcca11bd1,retrieval_miss,,,0,0,0,0,0,0
+WICKET-4780,wicket,remote,,network,2,2,63c3dfeebfa8ef907c3d0e3812befbb491f723b395cb29edbb3ce677b286ce3f,retrieval_miss,,,0,0,0,0,0,0
+WICKET-4928,wicket,logger,,mutation representation config network,8,0,1ab8716bd722de6a139bb80a0b5d691fc4be08474cccb1eff5b2e54bcbc657e8,ranking_miss,,,0,1,1,1,1,0
+WICKET-4973,wicket,remote,,boundary config network,5,4,a8a8411f3ad17c101a294621b1e07cfafc433df0ce8a9a964ebab1f29407d615,hit,,,1,0,0,1,1,1
+WICKET-5049,wicket,unresolved,,boundary,4,1,d8ee74a5539042db3f71f4c500004d4997ef9430a3fb1e4683382bbb1e72c6e7,hit,,,1,0,0,1,1,1
+WICKET-5104,wicket,unresolved,,cleanup boundary network,6,3,1282943b0f2624241fc2fadcc8e7bdef1f270d25c3dbb92858fcae326b08f235,ranking_miss,,,0,0,0,0,0,0
+WICKET-5163,wicket,remote,,,1,1,da3908fdbf22eeb1e7fb4dd89da57dc4abb19b682967e3af9b46e25f03885ee8,ranking_miss,,,0,0,0,0,0,0
+WICKET-5279,wicket,logger,,boundary log representation,5,2,f153ed26bb7b04edf20143928bef1b65911ee0b61e6a028a324236ed3260eb28,ranking_miss,,,0,1,0,1,1,0
+WICKET-5466,wicket,remote,,boundary handling log network,29,32,3c53ae69ace69e9cebc774d7064782cc1e7d505f22dbbc02b5361a4d2be483b5,hit,,,1,0,0,1,1,1
+WICKET-5500,wicket,adjacent,,boundary,13,3,515cd91d254f3d0fbb59b54cc36d34c6ce31d07730a5bc0cb3b8b0f4eab8872b,ranking_miss,,,1,0,0,1,1,0
+WICKET-5579,wicket,remote,,,1,1,537bcb35691ea65872bab0414ff87127e8530eaedce370641ce11e408a57a6ad,ranking_miss,,,0,0,0,0,0,0
+WICKET-6360,wicket,unresolved,,boundary mutation config network,25,1,d5d9d5a37e508853b40a69882533271f139de76e223d3ba4aa7780045a746408,hit,,,1,1,1,1,1,1
+WICKET-6599,wicket,unresolved,,async boundary handling state representation network,27,10,9a9a332fb505ee63c2eeb48034c6411ab258804ac2aa9154540f59b007509293,hit,,,1,1,1,1,1,1
+WICKET-6603,wicket,unresolved,,async boundary log mutation,40,48,a3015b41f389cb4645cddbaf17b9cc8277ddf0ce3db2769166bfa5ec31696805,hit,,,0,1,1,1,1,1
+WICKET-6690,wicket,remote,,boundary,2,1,08c484b44d723149a0e8a4763866c5c2b468ac14ee97eb4da2777c3f10c37834,hit,,,1,0,0,1,1,1
+WICKET-6706,wicket,logger,,boundary handling log network,8,1,1418dc647b9ffedb79a0c2618beb871705086e55a422cf4eed6f7bf560aee3d3,ranking_miss,,,0,1,1,1,1,0
+WICKET-6746,wicket,remote,,boundary,8,0,011d72de38a652090239c834cd8223ae2e76c37201763eebdb39ed973ef35a91,ranking_miss,,,0,0,0,0,0,0
+WICKET-6782,wicket,logger,,cleanup boundary network,6,2,ce455f26c115bc843361b77a4c7d14350f1f0ad151ccbd131b99595aff39ea40,ranking_miss,,,0,1,1,1,1,0
+WICKET-6810,wicket,unresolved,,async boundary handling mutation representation,7,2,27316c1dd6159222827b2a9717f4e88d190e906cb76222cbc41aa7bc2d8d079c,hit,,,1,0,0,1,1,1
+WICKET-685,wicket,remote,,,0,0,a7cab7776c14b8865d7a0d33d84428e0efd8e7b5d3d701b4e8b6c8910014fd9a,ranking_miss,,,0,0,0,0,0,0
+WICKET-6966,wicket,unmapped,,network,2,2,d093cb449ff9ac60032557012deb1c0abf7010c5abcee28bb9321164fac90ab3,unmapped,,,0,0,0,0,0,0
+WICKET-6971,wicket,remote,,cleanup boundary network,5,1,ccad213a1cc786545bbad853bb737bd94863afcad278cc49bd70241b2f5efa19,hit,,,1,0,0,1,1,1
+WICKET-700,wicket,unresolved,,,1,0,c236a4f4f2141fa78a0ad49e4a12d39fd5986534c8fcc2f487c7f7c9636ab7ed,retrieval_miss,,,0,0,0,0,0,0
+WICKET-790,wicket,unresolved,,cleanup boundary,2,1,e54c0e3f925eddfef567dd1eadd78cb89e866767bc2cbeaf6811ef69cb3bd337,hit,,,1,0,0,1,1,1
+WICKET-819,wicket,remote,,config,6,5,1a9cdd801ce9225d319e250da9741f4b7dbaf9bff01781415547d45e06faae27,ranking_miss,,,0,0,0,0,0,0
+WICKET-899,wicket,unresolved,,state mutation,0,1,089275e9d7b32278cd57769e633bdcb9ad40f5391fda8787072a113a7ccb3ab3,hit,,,1,0,0,1,1,1
+WICKET-929,wicket,unresolved,,boundary mutation network,18,12,fb16f33e692385f9acc03936554a294abb3c54c6ad2fcd4db4d9ac8489a5eb05,hit,,,0,0,0,1,1,1

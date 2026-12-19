@@ -84,3 +84,36 @@ class Gaps(unittest.TestCase):
             for w in ("dataapps", "frameworks"):
                 for r in read("stages-" + w):
                     self.assertEqual(test[r["issue"]]["strict"], r["strict"])
+
+    def test_outcomes(self):
+        if not Path("results/gaps-audit.csv").exists():
+            self.skipTest("awaiting fourth evaluation")
+        detail = by_key("gaps-audit")
+        predictions = by_key("rerank-test")
+        self.assertEqual(
+            set(detail), {k for k, r in predictions.items() if int(r["strict"])}
+        )
+        totals = read("gaps-population")
+        for r in totals:
+            self.assertEqual(
+                int(r["n"]),
+                sum(
+                    int(r[m])
+                    for m in "logger adjacent same_file unresolved unmapped remote".split()
+                ),
+            )
+            self.assertEqual(r["both"], r["javac"])
+            self.assertEqual(r["both"], r["indexed"])
+        for key, row in detail.items():
+            self.assertEqual(int(row["state"]), int(hit(predictions[key], "state")))
+            self.assertLessEqual(int(row["state"]), int(row["retrieved"]))
+            self.assertLessEqual(int(row["prior"]), int(row["slice_pool"]))
+            self.assertLessEqual(int(row["slice_pool"]), int(row["retrieved"]))
+        for row in read("gaps-contrasts"):
+            self.assertEqual(
+                sum(int(row[m]) for m in ("wins", "losses", "both", "neither")),
+                sum(
+                    row["population"] == "raw" or int(r["clean"])
+                    for r in detail.values()
+                ),
+            )

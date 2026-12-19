@@ -1,0 +1,156 @@
+issue,repo,scope,hypothesis,delta_tags,added,removed,patch_sha256,stage,call_reached,union_reached,frames,logs,logpaths,incident,complete,distant
+CURATOR-224,curator,unresolved,,state,1,1,d9e961e9cc8cf77d8c94db6ca1e04f7d8eba086591b5a82f8e8d59a2a1741d78,ranking_miss,,,0,0,0,0,0,0
+CURATOR-369,curator,logger,,boundary log representation config,4,1,e0ffee075f9d39df9df5e41603bddc35f50eb5f2e18ac91c7cd3ae52a11e912b,ranking_miss,,,0,1,1,1,1,0
+CURATOR-405,curator,logger,,,1,0,b852f124aa618ac199557a710e5c0ce90b62e2ec55f525f213ed6bbc899f7979,ranking_miss,,,0,1,1,1,1,0
+CURATOR-538,curator,remote,,,1,1,7a8b9830b9956375ae19e6da80edc2a66b65fd871002594729156fd1e51e4f69,ranking_miss,,,0,0,0,0,0,0
+CURATOR-561,curator,unresolved,,async boundary mutation,7,1,16166d7e2e5a7efd00d4ecd2489253dcc37fde83c18c4cc936207335b1612392,ranking_miss,,,0,0,1,0,0,0
+CURATOR-665,curator,remote,,handling,8,3,ff94b5088f840fabe0c90ac0ecc5498c3319c3eb035e396f9741f8930c7fae1c,ranking_miss,,,0,1,0,0,0,0
+TAJO-1024,tajo,adjacent,,async mutation network,6,2,c6f5b5a7f6b546c3ee437d4d3823f42edb50f89d02998ce36067136cbabfb670,ranking_miss,,,1,0,0,1,1,0
+TAJO-1025,tajo,remote,,async cleanup boundary handling log network,25,2,bf1cd36f7c33918c106afc754083bb78ec680607c3348f93f86281f1a3e32921,hit,,,1,0,0,1,1,1
+TAJO-1047,tajo,unresolved,,async boundary handling log mutation representation network,28,15,20ccc94bb6f1c0090ef81d4d9f96e87ced00ce6048b64e47318cb0e5767e1cba,hit,,,1,0,0,1,1,1
+TAJO-1056,tajo,remote,,cleanup,0,1,b10a331d14716ca100612ad645b778619e4e5d9148a04d9130e5c274faf2931e,ranking_miss,,,0,0,0,0,0,0
+TAJO-1097,tajo,unresolved,,boundary network,9,3,f11ab25c49817f0145e28a45f87c635cda0427c4e1c70123a3fbf1c59aeb6f12,hit,,,1,0,0,1,1,1
+TAJO-1099,tajo,unresolved,,boundary handling mutation representation,34,13,6386c79e9279aff49ce0c5fd2268b334382cac469f91433524f316c8ce695cde,hit,,,1,0,0,1,1,1
+TAJO-1111,tajo,unmapped,,mutation,8,5,99c900d4cc6f1035388ce44963dc152d49e925641c9cd2cbed6cc4a555d109fe,unmapped,,,0,0,0,0,0,0
+TAJO-1166,tajo,remote,,async cleanup handling mutation representation config network,185,181,dbec973b780ab6c117e2f2871bfc61cdbd4b6223d2c4731d528fbc1660af327e,ranking_miss,,,0,0,0,0,0,0
+TAJO-1183,tajo,remote,,cleanup boundary,6,6,02a070e808cb2b5a11b80c3ec6af7faf7e5faa046c5bff65283fddc01b9ba369,retrieval_miss,,,0,0,0,0,0,0
+TAJO-1190,tajo,unresolved,,async boundary handling mutation representation,37,20,9b8c9aa283b861a7ce702165cb6c482709e32378e754e04e0307918cdded5b11,ranking_miss,,,0,0,0,0,0,0
+TAJO-1223,tajo,unresolved,,boundary mutation representation,32,26,df1644669fde3b1bc6d3d06b1a2945b82d24acea7591fbd8add6a675f876d06a,hit,,,0,1,1,1,1,1
+TAJO-1235,tajo,unresolved,,async boundary handling mutation network,33,32,d4105f9f38c1c7f8e8d2623601f08f073f7c703d1b4c4fa9b1e6e8d7af19ba86,hit,,,1,0,0,1,1,1
+TAJO-1244,tajo,unresolved,,boundary mutation config,22,9,02d1a48c296f8312e0b1ab7f4fc3166bbf239c604dabead6d570c89efffaf753,ranking_miss,,,0,0,0,0,0,0
+TAJO-1249,tajo,unresolved,,boundary mutation representation,11,4,0f3315417c2fb5c14097da680dbb0ce1f40bff246e72483496efab473a25c5f4,retrieval_miss,,,0,0,0,0,0,0
+TAJO-1250,tajo,unresolved,,async boundary handling mutation config network,37,13,28ed8971fcf65d382c1d6d0aab5b88ffcae1e7d621203cc7b4c448bf505732fe,hit,,,1,0,0,1,1,1
+TAJO-1251,tajo,logger,,async cleanup boundary handling log mutation representation network,123,55,4a7aedc2017539872fb5a066c6f0d63be3ddf36df0bd63b43a40559876911b61,ranking_miss,,,0,1,1,1,1,0
+TAJO-1289,tajo,logger,,async cleanup boundary handling log mutation representation config network,266,119,7450bdd605547de97e4aa99c2a27ad095049d85388cea7a643b59b56138b6e7f,ranking_miss,,,1,1,0,1,1,0
+TAJO-1312,tajo,remote,,mutation,9,3,5036bd979b8344d09d754f6c804e2b6b184f888b06567ac44d7c94addfe8f9c9,ranking_miss,,,0,0,0,0,0,0
+TAJO-1316,tajo,unresolved,,boundary mutation,20,1,476bd621e0e3da46a2846b28fdbac85622843268ac5d302178ad7bb5a45924e6,ranking_miss,,,0,0,0,0,0,0
+TAJO-1318,tajo,remote,,cleanup handling log,7,1,49d2295f491a5eff2fac17eff91ba4287d55e14629170e7cf79fd1b6df67ee45,retrieval_miss,,,0,0,0,0,0,0
+TAJO-1319,tajo,unresolved,,boundary mutation config,4,7,81ef95eb562f04d4676139d3f6ed5510f3c84d814b355ab8607aed5f3938cf14,hit,,,0,1,1,1,1,1
+TAJO-1336,tajo,adjacent,,async cleanup boundary handling mutation network,43,26,0ac8f48b0a6161debb22fb3124852e76bacc2f0a6ef20660d410112363865519,hit,,,0,1,1,0,0,1
+TAJO-1368,tajo,unresolved,,async boundary mutation network,20,8,335c727fdf77890033c811e72a8b77b29b2b1069fb88718996f42128527a411d,hit,,,1,0,0,1,1,1
+TAJO-1386,tajo,unresolved,,boundary handling representation,12,12,bda307ce2629484c7c0a51ca4c94f363fd252a2a7c96c06a1b657110f93340e4,ranking_miss,,,0,0,0,0,0,0
+TAJO-1387,tajo,unresolved,,,1,1,dc7d3c2d9c02ba36def5326411518162741836b96ee05a62f30596d5ddd48adc,ranking_miss,,,0,0,0,0,0,0
+TAJO-14,tajo,unresolved,,async boundary handling mutation representation,14,14,a70a39faf4c5d45e89cbdda81981234290a3e8782e0a9642fcb46172a4190658,hit,,,0,0,0,1,1,1
+TAJO-1467,tajo,unresolved,,boundary,10,1,e5896dd128d939171fd031f43d28c0fd59ac8fcc3e86be41ec03a3df689d261e,retrieval_miss,,,0,0,0,0,0,0
+TAJO-15,tajo,unresolved,,async cleanup boundary handling log mutation representation network,13,53,7b73e23f3ae3a0059f00ef0a63364f05a0e82e28665368f8da2d546647617409,hit,,,0,1,0,1,1,1
+TAJO-152,tajo,logger,,boundary log,6,1,9e232226f325d32b7c6e188aebf1aa0cf17e644cb215a78793ca2ef946ba6052,ranking_miss,,,1,1,0,1,1,0
+TAJO-156,tajo,unresolved,,boundary log mutation network,14,1,f61c733418df0c48efe8f5d244df5211595f627b81b6e743714670626c145af2,hit,,,1,0,0,1,1,1
+TAJO-1560,tajo,logger,,async cleanup boundary handling log mutation representation config network,123,85,cb2cfd7f17414e329c3514ec16128f82b933e7725ebef002d50f168f93120507,ranking_miss,,,0,1,1,1,0,0
+TAJO-1580,tajo,unresolved,,boundary,4,1,fca283853267a94b59436478a8076433eebe0c91af5aee2d0a41fa52afb03153,retrieval_miss,,,0,0,0,0,0,0
+TAJO-1586,tajo,unresolved,,async cleanup boundary handling log mutation representation config network,238,139,357ef01222a764194015368d1216e40b669381f677dbc08944e480577a0a0679,hit,,,1,1,1,1,1,1
+TAJO-159,tajo,unmapped,,,1,1,f890f4c44f87b718b36dc4868cb804cfe26a6c8f72b9710d42546380f467fbc5,unmapped,,,0,0,0,0,0,0
+TAJO-1605,tajo,unresolved,,async cleanup boundary handling log network,8,2,47fc73c10d39d4c462d2831f650179015cefbdd9ecb5d5d28d2fed21341967f0,ranking_miss,,,0,0,0,0,0,0
+TAJO-1610,tajo,remote,,boundary,2,2,eec9f9e702282a592b32af0872e0faaa2945163aa63231789b0f7eb474f79485,retrieval_miss,,,0,0,0,0,0,0
+TAJO-1621,tajo,unresolved,,async handling log,6,6,c188f8c3e72c23743c490f31fe2e8421e493d07f11cee8074fe83441732656cf,ranking_miss,,,0,0,0,0,0,0
+TAJO-1642,tajo,remote,,boundary handling log state mutation representation config network,45,12,8be2fb74b957efea0aa3b82a2df96c907e2b42a969ad0f09a1d4b08980e61fd5,hit,,,1,0,0,1,1,1
+TAJO-168,tajo,remote,,async cleanup boundary handling log mutation network,51,15,074bb49f5ed35396f8d1dc1e20e560e5d92e78d12892049a99674019aecf4ab0,ranking_miss,,,0,0,0,0,0,0
+TAJO-1697,tajo,unresolved,,boundary,2,0,71007c4e3b5316c6b54ef51c0ba32017ceba350f0ecea058718791b64da63391,hit,,,1,0,0,1,1,1
+TAJO-1727,tajo,remote,,boundary handling,5,0,e0fbc39605579179aa69301b21d4f0da618db0e15a78d1ae51e7174968a5e101,ranking_miss,,,0,0,0,0,0,0
+TAJO-1732,tajo,unresolved,,mutation,4,0,4702ac4824c932222458e97c2a4efc96aa8ffee3245fde43ca1f5b7ebeedd42f,ranking_miss,,,0,0,0,0,0,0
+TAJO-174,tajo,unresolved,,mutation,4,2,e1af9091af6132e68233ca93383237d93ea9f9a5170042972e229754ef0334d5,hit,,,1,0,0,1,1,1
+TAJO-1752,tajo,remote,,async boundary,10,7,c01f9b6a159bebe678f5c86eae0f13465ee4acf56dae89637044fd20bce55de1,ranking_miss,,,0,0,0,0,0,0
+TAJO-1753,tajo,unresolved,,boundary,4,3,daa3d132d712ac86211a0b3699b645c047e7cc65af81733201b33296722a2b08,hit,,,1,1,1,1,1,1
+TAJO-1781,tajo,remote,,boundary mutation representation,53,35,c6e04ed0a689c396e69c45be60396e48d698ea56ccc7b7d74817dbfa9c168f3a,retrieval_miss,,,0,0,0,0,0,0
+TAJO-1799,tajo,unresolved,,,2,2,23eb353cba2715b6efc1bfa6b9c6d8c911cf5e2234b952d16ed510d928ffce51,hit,,,1,1,1,1,1,1
+TAJO-1829,tajo,unresolved,,cleanup boundary mutation representation config,20,15,7910fcbd73617a68c58df47d7c81bc2680cc2b0b6559c91fa376b9071edc250f,hit,,,1,0,0,1,1,1
+TAJO-1846,tajo,unmapped,,representation,3,3,913c261eba25206a49e0709e291889939e823a60a7892ab850c8091ce810220d,unmapped,,,0,0,0,0,0,0
+TAJO-1861,tajo,unresolved,,mutation representation,1,1,bb5b67e25976457ed121a8c5eb0f17448bd741fc95054d837dbf9c1fa692e9a6,ranking_miss,,,0,0,0,0,0,0
+TAJO-1875,tajo,remote,,async cleanup boundary handling log,13,5,d96f9a018c3b06fd89718f5e3c76ef989c06f32101d931f96abee5560dbf3d32,hit,,,0,0,0,0,0,1
+TAJO-1903,tajo,unresolved,,async boundary handling representation config,4,22,ed28b6cec0ea39c57b8bd9249a099446295084f2b7ee628a543773e6e41b422f,hit,,,1,0,0,1,1,1
+TAJO-1912,tajo,unresolved,,async boundary mutation representation,22,14,c9b04e0a036aa90b9a1ed31413ac91b5e241a3cdd0df5ddab810a728a3805c40,hit,,,1,0,0,1,1,1
+TAJO-1921,tajo,remote,,cleanup boundary handling mutation representation,16,24,b563a20f93f8f0b7622d47cf94b2a3076a73ab7a67bd7751d7f0879c906f4496,hit,,,1,0,0,1,1,1
+TAJO-1928,tajo,unresolved,,cleanup boundary handling log mutation representation config,87,69,fce907274915c369d1289fef1859f4df2ad18c8d1a47fea96028af91dba9f66d,hit,,,0,1,1,1,1,1
+TAJO-1954,tajo,unresolved,,cleanup boundary config,13,5,affec66b9d02f2370c23c6c2e318e5a549828c58aaf3db9c362dfd8bb2faa369,retrieval_miss,,,0,0,0,0,0,0
+TAJO-1964,tajo,remote,,boundary network,1,1,c0ec98cdcb8921a6f9c87131a5240aa5e310415a4e9a6a2c21dea4525c0b7164,hit,,,1,0,0,1,1,1
+TAJO-1977,tajo,unresolved,,boundary mutation representation,18,5,5e22e7ea04dba7b8a7bed268926a36a9a562c2a639bd3b493e0a7da28cdec6a3,retrieval_miss,,,0,0,0,0,0,0
+TAJO-2001,tajo,unresolved,,boundary handling log mutation network,20,27,29967d835ae7d48cc855651887ef77db62cd496daa124d1ff4dbe12a791684eb,hit,,,1,0,1,1,1,1
+TAJO-2013,tajo,unresolved,,async boundary mutation,29,25,97789828a01e1dd2a23f3c6f6707fa428ce769c6920d5a035fb787303d087fdf,hit,,,1,0,0,1,1,1
+TAJO-2038,tajo,unresolved,,async cleanup boundary handling log representation,79,30,d06b6c63fd182357e4fd094523a09e82fdce379c9b79b0fa97f35eca63f1f1a4,ranking_miss,,,0,0,0,0,1,0
+TAJO-2080,tajo,unresolved,,boundary mutation representation network,36,12,39abc3d05817fca31ba57c1a4fcda98f2743a36750fda5c622f22b3b66872172,ranking_miss,,,0,1,1,0,0,0
+TAJO-2081,tajo,logger,,async cleanup boundary log mutation representation network,28,31,4e5d6d8208c6732f9f368c6682b8ff076da7a4253081eefbf6ac2ab34aaa03cc,ranking_miss,,,0,1,1,1,1,0
+TAJO-2100,tajo,unresolved,,cleanup handling log mutation representation network,30,13,f7356e2f3ae9d37e9aaa90770bb977078550e2591fb56ee9b3f0d40f20b93bff,hit,,,0,1,1,1,1,1
+TAJO-241,tajo,unresolved,,cleanup boundary handling network,52,40,4caa302d426a8b3fdf7dbed1ab4f70c59d809e5ffb3d43cb8160bddb4b95de3c,ranking_miss,,,0,1,1,0,0,0
+TAJO-469,tajo,unresolved,,boundary handling mutation representation,14,8,cffbb998214590d60f30369341229961b957955897048189c0597bb44971bde0,hit,,,1,0,0,1,1,1
+TAJO-506,tajo,unresolved,,boundary mutation config,74,21,52d2ea9f45b7da36f076bf2f9426e63277cea8b337c169d826be2763b5ee191a,hit,,,1,0,0,1,1,1
+TAJO-522,tajo,remote,,async cleanup boundary handling mutation config network,18,21,32b65b87dc78f9192845560eb847846ea12e0e45bd38d04ac39087911842d34b,hit,,,1,0,0,1,1,1
+TAJO-570,tajo,unresolved,,async cleanup boundary handling mutation representation config,57,59,0b48a4251f269c62ef788cc25c9ddc85e72ef3595cdf678b7569c7f9285e4442,ranking_miss,,,0,0,0,0,0,0
+TAJO-594,tajo,unresolved,,cleanup boundary handling log mutation representation config network,93,3,aba6028210b58bae3b1eeb93998652055f7d907c6c82d6222cd692e2aadbb9d5,ranking_miss,,,0,1,1,0,0,0
+TAJO-640,tajo,remote,,boundary handling,5,2,ab394b665cd9ade51ca2898f1a1d42fe1d7c2ccf0beacd3206542c1c087c4498,hit,,,1,1,0,1,1,1
+TAJO-641,tajo,unresolved,,async boundary mutation representation config,48,17,3a88460cb4ec15d8c7336e11b8f1d3e6af1cef5687d29882e3f152f8c1fbff77,hit,,,1,0,0,1,1,1
+TAJO-666,tajo,unresolved,,boundary representation config,33,1,2a586bea137cc885e8281edc74e9a090c125d07cb2de6288e56e49fd40b268fb,hit,,,1,0,0,1,1,1
+TAJO-689,tajo,remote,,boundary mutation network,9,11,c51011ae471603a49b5dbc369fc95b1b684da318a02e6234709a463674b4c04c,hit,,,1,0,0,1,1,1
+TAJO-713,tajo,remote,,boundary mutation,34,1,246d52d1da0ca87104da05d55141ed4ceec2b0909ec302decd8e934736dfe41d,hit,,,1,0,0,1,1,1
+TAJO-719,tajo,unresolved,,boundary network,5,2,4385511751a948dc5f65722c45e87a2998a23f78a4d344fd0df325ce0ec8441f,hit,,,1,0,0,1,1,1
+TAJO-799,tajo,unresolved,,cleanup boundary mutation representation config network,19,9,7ecd9fcdc925894d1dc78c687360c1ee14148cdb2dc2737ab4295daf995e7169,hit,,,1,0,0,1,1,1
+TAJO-8,tajo,unresolved,,network,6,6,a30dce1a0a6e487dea1b411670eaee21c5169d796321f5442eab5a07f1f56aee,retrieval_miss,,,0,0,0,0,0,0
+TAJO-803,tajo,unresolved,,cleanup boundary handling log state mutation representation config network,198,80,372f31d9b12c45098d25c53a26c38b7682f9c7b7f4c59add935acb2b14001987,hit,,,1,0,0,1,1,1
+TAJO-806,tajo,unresolved,,boundary mutation representation network,7,19,d1ffc7a97232206933a76904c0c4e92eb2245a83586fdff2066e8367feb0809d,hit,,,0,0,0,1,1,1
+TAJO-852,tajo,remote,,async cleanup boundary handling mutation representation config,27,29,f61d275e5577464b126776668bd403005cb1d07b8a235c7972678b24a929f4c6,ranking_miss,,,0,0,0,0,0,0
+TAJO-862,tajo,unresolved,,mutation,3,2,ea3fb243c494cb24abd693e027dcf40b15dca486f6f7a75c08a6b56a0b7e8e51,retrieval_miss,,,0,0,0,0,0,0
+TAJO-975,tajo,unresolved,,boundary mutation,9,0,7b32a71b30f30e0b096cb68bbe80c04343e3162f7aade17411fd6957b9429430,ranking_miss,,,0,0,0,0,0,0
+TAJO-978,tajo,unresolved,,boundary handling mutation representation,12,18,e13499aa983c6f7105b566eb6a68c58e487428ec051b1ef459ffd85f13f01a1c,retrieval_miss,,,0,0,0,0,0,0
+KYLIN-1303,kylin,unmapped,,mutation representation,2,0,3771618a98e726a9fe29f9881a32cd572324f257bbc72306150b1a715c7947c4,unmapped,,,0,0,0,0,0,0
+KYLIN-1329,kylin,unresolved,,boundary,2,0,eaffdc8231be70998da81592ecaef43d99685edbdf60268cf92d3afcbae84025,hit,,,1,0,0,1,1,1
+KYLIN-1346,kylin,remote,,representation,1,1,44323eaec00e8062e17de402610f4010b1a77a5347eb0dc4a3a208e3d8a01763,hit,,,1,0,0,1,1,1
+KYLIN-1402,kylin,remote,,boundary handling mutation config,10,5,e799ced0ccf55e7785d9786de0cc0bf8c898694d735c1f03efbda48af004a786,hit,,,1,0,0,1,1,1
+KYLIN-1464,kylin,remote,,boundary,6,1,72c36f6628c2019a014006397c3fc8753db1fa2a072be27b4c65f2af70f01de1,hit,,,1,0,0,1,1,1
+KYLIN-1507,kylin,unresolved,,boundary handling mutation representation config,25,25,f852f21afe947c01c865429e5187291fb44c263b5558d49b560565f474e151b9,ranking_miss,,,0,0,0,0,0,0
+KYLIN-1604,kylin,same_file,,async handling,1,1,7cdf56ea302c2332a824803445db3d823a04ff49f9421bb496064955e6119c06,ranking_miss,,,0,0,0,1,1,0
+KYLIN-1639,kylin,unresolved,,log,1,1,468b8c7fef474c8fe25fbca927f51a8c6582e1a5d29769954e0489d05fd7411d,hit,,,0,1,1,1,1,1
+KYLIN-1650,kylin,remote,,cleanup log,4,4,13ad7da77ca49e003d14177b26afd9077b233081ecc16540a830d55f476d1b1d,ranking_miss,,,0,0,0,0,0,0
+KYLIN-1696,kylin,remote,,handling log mutation representation network,22,2,be41f1005f0650de194ddf601e3024b451ed2417dbb5fb4d7656bd78ff4d20ea,hit,,,1,0,0,1,1,1
+KYLIN-1777,kylin,remote,,boundary handling mutation,11,5,166149d2bd1bd8373483f0e13c31690d4c9ec84c4a4896c8995804e6e45c0c11,hit,,,1,0,0,1,1,1
+KYLIN-1787,kylin,unresolved,,boundary handling log mutation config network,64,24,92ece4aebee38610e90bbbb771710861430ac74e982ef85dcb4d47b67bd1ebd7,ranking_miss,,,0,0,0,0,0,0
+KYLIN-1828,kylin,unresolved,,boundary log mutation representation config,38,7,eb35103e78547c57fc474f3f3997c63b4aebed878eece2cacb02fb62756e8abf,hit,,,1,1,1,1,1,1
+KYLIN-1912,kylin,remote,,boundary log representation config,4,1,742e3c80643cc8cb382eb2300e8b085c47aa96ba13f5a1920065b9828e34941e,hit,,,0,1,1,0,0,1
+KYLIN-2078,kylin,unresolved,,,1,2,938e9ee9548fd4a0d11b6e8c26a04eda711a28415972fa6a516cea0c5839aa9a,hit,,,1,0,0,1,1,1
+KYLIN-2116,kylin,unresolved,,cleanup mutation representation,0,1,3274f18273156e8b6d394b53f964a31f8e6516b4bfaf2d980179987196d0f657,retrieval_miss,,,0,0,0,0,0,0
+KYLIN-2154,kylin,remote,,boundary log representation,7,2,ed74e2642790319926a3d874995b227af3a3455951b513ff8ddbf99f390756fd,hit,,,1,0,0,1,1,1
+KYLIN-2249,kylin,remote,,boundary representation,16,11,a2a1dba630a677451270b306443071e433ef8976b1a9f3f67785e24a05e5b560,ranking_miss,,,0,0,0,0,0,0
+KYLIN-2305,kylin,unresolved,,handling mutation config,2,2,d7ff869ff2d26e86f87d301bc3b172542793e7912f4f8daf2f2255a8a4b2e0b7,retrieval_miss,,,0,0,0,0,0,0
+KYLIN-2316,kylin,unresolved,,boundary mutation,6,0,e6effa5c000247bb80d797c7f2911c5392f4599c0f888cb15ea193d4ba1c44f6,retrieval_miss,,,0,0,0,0,0,0
+KYLIN-2541,kylin,logger,,boundary handling log representation config,10,4,d9063a6304e54dc7481aeda7ebc5e657879145802c95a955dd833465636b630d,ranking_miss,,,0,0,0,1,1,0
+KYLIN-2834,kylin,unresolved,,async boundary handling log mutation representation config network,44,34,72cf5ee71781050614115aa71c19883dee351a764cf83e79ff8d79841c648fc6,hit,,,1,0,0,1,1,1
+KYLIN-2915,kylin,unresolved,,representation,1,1,95292ff59104043bc6a1727496b5d9d88a04d1246d9514fb2abb76216800d985,retrieval_miss,,,0,0,0,0,0,0
+KYLIN-3028,kylin,remote,,boundary handling log mutation representation config,8,0,dca70adce2ebba1eccd0b7cd9e59865c4d20b2b11fd4ce44e978bddc2a3bd9a1,ranking_miss,,,0,0,0,0,0,0
+KYLIN-3055,kylin,remote,,boundary log,8,2,210cfa841584ac3d3eb20c6208dec0a95547e2bccd3f519d6ea6dcbdd7ef6bbe,ranking_miss,,,0,0,0,0,0,0
+KYLIN-3165,kylin,remote,,boundary,3,1,43df35a69661ca9031c401673e60a252077c572b06ced7e9cee1100a06e9c778,hit,,,1,0,0,1,1,1
+KYLIN-3219,kylin,remote,,boundary representation,12,4,7f2e5cb4edb0d081f9073d73b3a2af8a0444db2bdb45e07b35580a73b5ca2923,hit,,,1,0,0,1,1,1
+KYLIN-3324,kylin,remote,,mutation representation,6,6,29a31a320c07485c1311f3bb75b55bea1abc369b573dfd8b59e74d2d30676d69,hit,,,1,0,0,1,1,1
+KYLIN-3336,kylin,logger,,,1,1,b96fb0675017b3f0552c1390a4564b28cd39fe2fec703635d8c4b5a0dc19e39d,ranking_miss,,,1,1,1,1,1,0
+KYLIN-3347,kylin,remote,,boundary,8,0,a7c1bdd5433fec35a2d10197279eccde779f413e48059d801122c74a47c4b744,ranking_miss,,,0,0,0,0,0,0
+KYLIN-3348,kylin,remote,,boundary handling,27,5,863b746a602c3dec9569639af9a5a355fde51b2172543a46070c5a299064b09f,hit,,,1,0,0,1,1,1
+KYLIN-3403,kylin,remote,,boundary,2,0,7871abd8f181f1384b5bf9f73d0da595d47ce1b8ab9cf93902f07abba3c2554e,retrieval_miss,,,0,0,0,0,0,0
+KYLIN-3404,kylin,remote,,cleanup handling mutation,5,3,b65182cd17cf07b53002b10495773581dfd142014ab90943771c463e7f941387,hit,,,1,0,0,1,1,1
+KYLIN-3446,kylin,unresolved,,cleanup boundary handling log mutation representation config network,81,30,141679977c0b8bf98c2b743f69227644444833d7659e55f902e9d7e800cf3705,ranking_miss,,,0,0,0,0,0,0
+KYLIN-3534,kylin,remote,,log mutation representation,4,2,1d1f2cd46ee86597ed822c3328b94a5d8dbcddde348fdc7ef977a525bc1ea7e4,ranking_miss,,,0,0,0,0,0,0
+KYLIN-3541,kylin,remote,,log network,1,1,70d07c5e17cc6a843532c59f57f330568a20197193a956103f30e62b6983e652,ranking_miss,,,0,0,0,0,0,0
+KYLIN-3554,kylin,remote,,boundary log mutation,8,3,24e9ac096b741877b17c1833c27f321be7c4197a8cc858ed455b99b45b70f588,ranking_miss,,,0,1,1,0,0,0
+KYLIN-3604,kylin,logger,,handling representation config,5,2,0267ab8a682f1dda69b6b12be14933b5d237e885ed74becaf121f2cb22eb0402,ranking_miss,,,1,1,1,1,1,0
+KYLIN-3636,kylin,unmapped,,,1,1,8be6931b4eb5ff0f9efd18c3e381b4370f135479858d0cc810d883909bbd59bd,unmapped,,,0,0,0,0,0,0
+KYLIN-3644,kylin,unresolved,,boundary,4,2,1fc7e31b832442fbde86489b86fbc3430b42ed8d17586559b6a776dc0c7d22d7,ranking_miss,,,0,0,0,0,0,0
+KYLIN-3678,kylin,logger,,async state representation config,7,2,eb2cc6313d34b7c313abc9b2a841a7e8772a29dcb8d8942057c798a0893d3a6c,ranking_miss,,,0,1,0,0,0,0
+KYLIN-3693,kylin,unresolved,,async boundary handling mutation representation config,75,59,4650348345abfc5fceaf259f9860835d0d75fa22c6cbcf6c092347ae0d9e008f,retrieval_miss,,,0,0,0,0,0,0
+KYLIN-3824,kylin,remote,,,2,2,e8cdf991c37aa25333993a7aa9d508d5d9e53ee60a58e316b6f450c2bacc813a,hit,,,1,0,0,1,1,1
+KYLIN-3845,kylin,remote,,boundary log,15,4,887674aacbbe278c5324f74aae5e9e0337ea65a9ddb499261df6417131b76456,hit,,,1,0,0,1,1,1
+KYLIN-3874,kylin,unresolved,,mutation config,10,0,0b6e9f5c8b504c716bc41ee3f5b1335ca68ae3fb82a55bd4d30ae0870d2f14b2,retrieval_miss,,,0,0,0,0,0,0
+KYLIN-3880,kylin,unmapped,,,1,1,4c60ad2945ce6b29780f7148a023459a5396536a602f39fed575fc335396f76e,unmapped,,,0,0,0,0,0,0
+KYLIN-3884,kylin,logger,,boundary state mutation,8,4,ffc5838a38171c9b145fbc5d3ee2b301e1a949a2ef3db862f35112ad04e79163,ranking_miss,,,0,1,1,1,1,0
+KYLIN-3886,kylin,logger,,boundary handling log network,13,3,5d0de9034351332562e56f8dd65222f1ac58565144f527bedee723cbecb5775d,ranking_miss,,,0,1,1,1,1,0
+KYLIN-3895,kylin,unresolved,,mutation network,2,1,8000a21e9ea05ec786aa64bc31ec699f8738c7b52e4429bbc0c7fc02d4cab0b7,ranking_miss,,,0,0,0,0,0,0
+KYLIN-3911,kylin,same_file,,boundary representation,3,1,1724e446458c48854af87e59f2b2ddc43a31228fd0a81a505c57e23b0839b0a9,ranking_miss,,,1,0,0,1,1,0
+KYLIN-4017,kylin,logger,,boundary config,5,2,5723c9ea7fb0bb4214d3f1a38ac30db000b7e2c766a169e953b7471864346a36,ranking_miss,,,1,1,0,1,1,0
+KYLIN-4074,kylin,unresolved,,mutation config,1,1,09a80bdea5af550605eb130ad23ba9d0e7d88082f224b231979ff28d9adccfb7,ranking_miss,,,0,0,0,0,0,0
+KYLIN-4107,kylin,logger,,,4,1,d1ee3c40f15cfdefecff6568277d313321d8d5155aa14ddd5000d5f3781c2222,ranking_miss,,,1,1,1,1,1,0
+KYLIN-4153,kylin,same_file,,boundary handling log state representation network,51,69,b3cec3502027f044db6d1952b00e8323c72036c76ed58637e240ce80223504a4,hit,,,1,0,0,1,1,1
+KYLIN-4250,kylin,logger,,boundary handling log,26,2,83e003d92b802e85d11b1283134af8ff2fc5c1069df2bb0f6a1f6cf07c283a52,ranking_miss,,,1,1,1,1,1,0
+KYLIN-4291,kylin,logger,,boundary handling log state mutation network,38,9,5977fd72898bedf390ba8deb153e89821a6b5df30ede4db58eb5943351072c2c,ranking_miss,,,1,0,0,1,1,0
+KYLIN-4307,kylin,remote,,boundary handling log mutation network,16,3,b4550f73b83a134d883ab4c46de3d5379d2dce6690a95980da7c059d1d16cb6e,hit,,,0,0,0,1,0,1
+KYLIN-4370,kylin,unresolved,,config,2,1,2762664d9a94d8df8703926b55db06959b2bb3511a6be825a9aa99edea6a7321,hit,,,1,0,0,1,1,1
+KYLIN-4432,kylin,same_file,,boundary config network,6,3,ea7a1798b87593e151cb2d89c7fb8e23b7abcf338d5f7491a999bed462835222,ranking_miss,,,0,0,0,1,1,0
+KYLIN-4438,kylin,unresolved,,boundary,6,0,908b64ab02ea63f72e3dbf3c8d12be951171a9c9fc4fb08f18c4609ac9642821,hit,,,1,0,0,1,1,1
+KYLIN-5179,kylin,same_file,,boundary handling log mutation representation config,40,7,a7e5c53386ce52c7874a2f117f7ec8b51ed6c75ebc39a0d5f172985daa8f270a,ranking_miss,,,0,0,0,0,0,0
+KYLIN-5191,kylin,unmapped,,,5,4,cbaff95bd96e63501cb3e08c3a61ec9cc3e10b6a8d4cd654005246ffb4885ef2,unmapped,,,0,0,0,0,0,0
+KYLIN-547,kylin,unresolved,,boundary handling log network,6,6,0872f6b41ef7ef3711887bced56daafbf72af5c5b2544ff18b48d31b2fe7b9bd,hit,,,0,1,1,1,1,1
+KYLIN-626,kylin,unresolved,,representation,4,2,9159656fc1dad30fe6327490a325d592025f24e790b2faf09cb0a3e02d14f1f9,hit,,,1,0,0,1,1,1
+KYLIN-629,kylin,logger,,async boundary handling log mutation representation config,19,6,6c7240dc9a9727fe6671f80922e83e643991c1e95dbe86a0cd268a28c26618d2,ranking_miss,,,0,1,1,1,1,0

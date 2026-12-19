@@ -1,0 +1,39 @@
+issue,hypothesis,patch_observation
+CURATOR-538,validation_config,An unresolved socket address can be present without a resolved address to dereference
+CURATOR-665,failure_handling,Parent creation exceptions now produce a callback event so a waiting operation can terminate
+TAJO-1056,coordination,The leaf task scheduler previously released the assigned container in this branch
+TAJO-1166,build_dependency,A large compatibility change replaces Hadoop container types with Tajo types and goes beyond the reported build error
+TAJO-1183,failure_handling,The CLI relocates the stop on error decision into the parsed statement loop
+TAJO-1312,coordination,The state table now accepts a late shuffle event after kill while other edits affect submission and history
+TAJO-1318,lifecycle,Worker shutdown now clears storage manager state on cluster restart
+TAJO-1610,conversion_schema,Name resolution must stop guessing when the column position is already known
+TAJO-168,lifecycle,The shutdown loop patch handles missing containers and changes resource accounting
+TAJO-1727,validation_config,The external table parser now rejects a tablespace clause
+TAJO-1752,conversion_schema,Nested record path traversal needs a remaining path element and a correct join boundary
+TAJO-1781,conversion_schema,Predicate rewriting changes construction of disjunctive expressions for joins
+TAJO-852,concurrency,The client pool now synchronizes acquisition and guards double release among broader catalog edits
+KYLIN-1650,lifecycle,The reducer stops closing a shared file system after writing the values
+KYLIN-1912,conversion_schema,The intermediate table script now terminates the USE statement with a newline for beeline
+KYLIN-2249,checkpoint_state,Trie completion now checks whether a value was added and handles an empty forest
+KYLIN-3028,validation_config,HBase configuration now derives its file system setting from the working file system
+KYLIN-3055,conversion_schema,Exact aggregation detection now receives the SQL call list along with function descriptors
+KYLIN-3347,conversion_schema,The query transformer recognizes the escaped function syntax
+KYLIN-3403,conversion_schema,The filter factory routes date and time types to the integer representation
+KYLIN-3534,uncertain,The Spark step disables output compression and removes a redundant count in the same patch
+KYLIN-3541,observability,The only production edit changes an unrelated job search error to a warning while the failing test changes separately
+KYLIN-3554,coordination,The Spark step changes how it resumes a YARN job and handles a missing job identifier
+KYLIN-4307,network_retry,Job output persistence now retries conflicting writes before updating the local digest
+WICKET-1701,conversion_schema,The soft reference cache becomes transient and handles a null reference after deserialization
+WICKET-3194,checkpoint_state,The mapper caches resource timestamps in metadata to avoid repeated reads
+WICKET-3336,validation_config,The cache now returns false for missing base markup during reload
+WICKET-3387,conversion_schema,The toolbar constructor drops the prefixed child identifier in favor of a numeric one
+WICKET-4163,lifecycle,The buffered response lookup obtains the session identifier even before a session has been attached
+WICKET-4241,conversion_schema,The modal window changes how it constructs and assigns the page URL
+WICKET-4258,checkpoint_state,The feedback panel supplies an item model that preserves the feedback message used at rendering
+WICKET-4266,conversion_schema,The callback builder chooses its query separator according to the existing URL
+WICKET-4361,lifecycle,The framework changes when markup attachment occurs relative to component initialization
+WICKET-4780,coordination,The wrapper delegates unmatched requests and compatibility scoring to the wrapped mapper
+WICKET-5163,conversion_schema,Inherited markup lookup needs the requested container class in place of the concrete instance class
+WICKET-5579,coordination,The dequeue rule now skips the tag in this inheritance context
+WICKET-685,uncertain,The filter diff changes documentation and formatting without a substantive edit to the target methods
+WICKET-819,conversion_schema,The image resource copies font attributes into a serializable map

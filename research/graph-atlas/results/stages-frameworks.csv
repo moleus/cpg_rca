@@ -1,0 +1,71 @@
+issue,repo,scope,hypothesis,delta_tags,strict,outside,substantive_display,stage,gold,changed,prior,retrieved,complete_pool,sliced,via,logs,logpaths,frames,distant,decoded,priority,history,routes,producers,paired,hidden,split
+OPENJPA-142,openjpa,unresolved,,boundary mutation representation,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OPENJPA-2286,openjpa,unresolved,,boundary handling representation,0,0,0,rank,1,1,1,1,1,1,argument,0,0,0,0,0,0,0,0,0,0,0,0
+OPENJPA-2470,openjpa,unresolved,,async,0,0,0,rank,1,1,1,1,1,1,field,0,0,0,0,0,0,0,0,0,0,1,1
+OPENJPA-2505,openjpa,unresolved,,mutation config,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OPENJPA-2707,openjpa,unresolved,,,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OPENJPA-76,openjpa,unresolved,,async cleanup boundary handling state mutation config network,0,0,0,rank,23,1,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+OPENJPA-774,openjpa,unresolved,,boundary,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+WICKET-1701,wicket,remote,,boundary,1,1,0,rank,3,1,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-1773,wicket,same_file,,async boundary mutation,0,0,0,rank,1,1,1,1,1,1,argument,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-1857,wicket,logger,,mutation,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+WICKET-1916,wicket,unresolved,,boundary,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-1967,wicket,unresolved,,boundary mutation,0,0,0,rank,4,2,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-1988,wicket,unmapped,,representation,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-2045,wicket,remote,,cleanup boundary mutation,0,0,1,hit,1,1,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,0,1
+WICKET-2394,wicket,unresolved,,,0,0,1,hit,2,2,1,1,1,0,,0,0,0,1,1,0,0,1,1,1,1,1
+WICKET-2419,wicket,unresolved,,async representation,0,0,0,rank,2,2,1,1,1,0,,0,0,0,0,1,0,0,0,0,0,0,0
+WICKET-2663,wicket,unresolved,,mutation config network,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-2992,wicket,remote,,config,0,0,1,hit,3,2,1,1,1,1,argument expression field,1,1,1,1,1,1,1,1,1,1,1,1
+WICKET-3006,wicket,unresolved,,cleanup boundary config,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,0
+WICKET-3031,wicket,logger,,handling network,0,0,0,rank,3,3,1,1,1,1,argument catch field,1,1,0,0,0,1,0,0,0,0,0,0
+WICKET-3141,wicket,unresolved,,network,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-3168,wicket,unresolved,,async cleanup boundary handling mutation,0,0,1,hit,4,4,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,0
+WICKET-3194,wicket,remote,,async boundary mutation network,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-3336,wicket,remote,,boundary,1,0,0,rank,1,1,1,1,1,1,guard,0,0,0,0,0,0,0,0,0,0,1,1
+WICKET-3387,wicket,remote,,,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-3400,wicket,unresolved,,,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+WICKET-3618,wicket,remote,,,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+WICKET-3627,wicket,logger,,boundary log representation,0,0,0,rank,3,1,1,1,0,0,,1,1,0,0,0,0,0,0,0,0,0,0
+WICKET-3736,wicket,remote,,boundary network,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+WICKET-3758,wicket,unmapped,,,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-3910,wicket,unresolved,,async cleanup boundary handling log mutation,0,0,0,rank,15,14,1,1,0,0,,1,1,0,0,0,0,1,1,0,1,1,1
+WICKET-3914,wicket,unresolved,,boundary handling mutation config network,0,0,1,hit,1,1,1,1,1,0,,1,1,0,1,1,0,1,1,1,1,1,1
+WICKET-3949,wicket,same_file,,handling mutation representation,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-4077,wicket,unresolved,,async boundary log mutation representation config,0,0,0,rank,4,4,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,0,1,1,1
+WICKET-4163,wicket,remote,,,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-4175,wicket,unmapped,,network,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-4176,wicket,remote,,cleanup boundary handling log mutation network,0,0,1,hit,2,1,1,1,1,1,argument expression,0,0,1,1,1,1,1,1,1,1,0,1
+WICKET-4222,wicket,logger,,boundary handling log,0,0,0,rank,2,2,1,1,1,1,argument,1,1,1,0,0,1,0,0,0,0,0,0
+WICKET-4241,wicket,remote,,representation config network,1,1,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-4258,wicket,remote,,boundary,1,1,0,rank,2,2,1,1,0,0,,1,1,0,0,0,0,0,0,0,0,0,0
+WICKET-4266,wicket,remote,,async representation,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-4303,wicket,remote,,boundary mutation network,0,0,1,hit,2,2,1,1,1,1,argument,0,0,1,1,1,1,1,1,1,1,0,0
+WICKET-4361,wicket,remote,,boundary handling,1,1,0,rank,4,4,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,1,1
+WICKET-4761,wicket,unresolved,,cleanup handling,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-4780,wicket,remote,,network,1,1,0,retrieval,2,2,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-4928,wicket,logger,,mutation representation config network,0,0,0,rank,3,3,1,1,1,1,field,1,1,0,0,0,0,0,0,0,0,0,0
+WICKET-4973,wicket,remote,,boundary config network,0,0,1,hit,3,1,1,1,1,1,expression field guard,0,0,1,1,1,1,1,1,1,1,1,1
+WICKET-5049,wicket,unresolved,,boundary,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+WICKET-5104,wicket,unresolved,,cleanup boundary network,0,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-5163,wicket,remote,,,1,1,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-5279,wicket,logger,,boundary log representation,0,0,0,rank,1,1,1,1,1,0,,1,0,0,0,0,0,0,0,0,0,0,0
+WICKET-5466,wicket,remote,,boundary handling log network,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+WICKET-5500,wicket,adjacent,,boundary,0,0,0,rank,2,2,1,1,1,1,argument expression guard,0,0,1,0,0,1,0,0,0,0,0,0
+WICKET-5579,wicket,remote,,,1,0,0,rank,1,1,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-6360,wicket,unresolved,,boundary mutation config network,0,0,1,hit,2,2,1,1,1,0,,1,1,1,1,1,1,1,1,1,1,0,1
+WICKET-6599,wicket,unresolved,,async boundary handling state representation network,0,0,1,hit,1,1,1,1,1,0,,1,1,1,1,1,1,1,1,1,1,0,1
+WICKET-6603,wicket,unresolved,,async boundary log mutation,0,0,1,hit,10,10,1,1,0,0,,1,1,0,1,1,0,1,1,1,1,1,1
+WICKET-6690,wicket,remote,,boundary,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+WICKET-6706,wicket,logger,,boundary handling log network,0,0,0,rank,1,1,1,1,1,0,,1,1,0,0,0,0,0,0,0,0,0,0
+WICKET-6746,wicket,remote,,boundary,0,0,1,hit,2,2,1,1,1,1,argument expression,0,0,0,0,0,1,0,0,1,0,0,0
+WICKET-6782,wicket,logger,,cleanup boundary network,0,0,0,rank,2,1,1,1,1,1,field,1,1,0,0,0,0,0,0,0,0,0,0
+WICKET-6810,wicket,unresolved,,async boundary handling mutation representation,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,0
+WICKET-685,wicket,remote,,,1,1,0,no_token_change,2,0,1,1,1,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-6966,wicket,unmapped,,network,0,0,0,unmapped,0,0,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-6971,wicket,remote,,cleanup boundary network,0,0,1,hit,1,1,1,1,1,1,expression,0,0,1,1,1,1,1,1,1,1,0,1
+WICKET-700,wicket,unresolved,,,0,0,0,retrieval,1,1,0,0,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-790,wicket,unresolved,,cleanup boundary,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,1
+WICKET-819,wicket,remote,,config,1,1,0,rank,4,4,1,1,0,0,,0,0,0,0,0,0,0,0,0,0,0,0
+WICKET-899,wicket,unresolved,,state mutation,0,0,1,hit,1,1,1,1,1,0,,0,0,1,1,1,1,1,1,1,1,0,0
+WICKET-929,wicket,unresolved,,boundary mutation network,0,0,0,rank,2,2,1,1,1,0,,0,0,0,1,0,1,0,0,0,0,1,1
