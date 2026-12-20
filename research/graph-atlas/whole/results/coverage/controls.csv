@@ -1,0 +1,10 @@
+case,before,after,recovered,unattributedVariable,unattributedInitializer,fromInitializer,fromOuter,fromLhs,rescuedInMethod,recoveredNew,recoveredInvocation,recoveredSource,recoveredOther,recoveredUncertain,stillAttached,detached
+local,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+field,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+nested,1,0,1,0,0,0,1,0,1,0,1,1,0,0,0,0
+double,2,0,2,0,0,0,2,0,2,0,2,2,0,0,0,0
+assignment,1,0,1,0,0,0,0,1,1,0,1,1,0,0,0,0
+array,1,0,1,0,0,0,0,1,1,0,1,1,0,0,0,0
+unresolved,1,0,1,0,0,0,1,0,1,0,1,0,0,1,0,0
+shadow,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+duplicate,2,0,2,2,2,2,0,0,1,0,2,0,0,2,0,0

@@ -25,6 +25,14 @@ final class Coverage extends Whole {
     @Override Integer invoke(Tree t, List<? extends ExpressionTree> args, String name) {
         if (branch!=null && explicitCalls.contains(t)) {
             count(branch);
+            // Use the same attribution test as Whole.invoke for this exact input tree.
+            var e=at(t);
+            count(methodElements.getOrDefault(e,0)!=0 ? "recoveredSource"
+                  : e instanceof javax.lang.model.element.ExecutableElement
+                  ? "recoveredOther" : "recoveredUncertain");
+            if (t instanceof NewClassTree) count("recoveredNew");
+            else if (t instanceof MethodInvocationTree) count("recoveredInvocation");
+            else throw new IllegalStateException("unknown call kind "+t.getKind());
             if (current!=0) count("rescuedInMethod");
         }
         return super.invoke(t,args,name);

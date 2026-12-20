@@ -16,3 +16,13 @@ Start at research/graph-atlas with the mirrors and baseline classes from the [or
 python -Bm atlas.coverage_replay "$O" FLINK-1115 FLINK-22820 ZOOKEEPER-1319
 python -Bm atlas.coverage_replay "$O"
 ```
+
+## Control checks and pilot
+
+[Controls](results/coverage/controls.csv) · [Per-report counts](results/coverage/cases.csv) · [Per-edit distances](results/coverage/targets.csv)
+
+The cloud run uses JDK 21.0.13, the original training-independent observation lists, all Java blobs in each pinned parent, and a separate output directory. The [overlay](Coverage.java) additionally counts each recovered site by tree kind and by the same attribution test as Whole.invoke. The [runner](../atlas/coverage_replay.py) requires all three attribution totals to agree individually with the changes in the original site counters, in addition to the predeclared checks. No application or annotation processor is executed.
+
+All nine fixture comparisons passed. Initializers recovered two calls, enclosing instances four and assignment destinations two. Of the eight calls, five resolve to source and three remain uncertain. The local, field and shadowing controls retain identical digests. Both complete clean pilot parents, FLINK-1115 and ZOOKEEPER-1319, retain every original summary field. FLINK-22820 recovers all 1,572 missing sites through initializers (1,300 method invocations and 272 constructions). All 1,572 lack an executable binding. The changed declaration in that report was already an observation root. All pilot target distances are unchanged.
+
+The CSVs grow at verified checkpoints. The pilot has three cases and four target rows. The strict checkpoint retains the pilot and includes every strict report. For that group always filter cases by strict = 1 and join targets by issue.

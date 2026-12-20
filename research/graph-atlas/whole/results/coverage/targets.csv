@@ -1,0 +1,5 @@
+issue,method,off_root,in_tree,matches,expr,role,prior,values,receiver,wide,log,exact,calls,backcall,bothcall,deep_values,deep_receiver,deep_bothcall
+ZOOKEEPER-1319,src/java/main/org/apache/zookeeper/server/quorum/Leader.java:291-412 lead,1,1,1,211,0,0,-1,-1,-1,-1,-1,-1,-1,4,-1,-1,4
+FLINK-1115,flink-core/src/main/java/org/apache/flink/core/fs/local/LocalDataOutputStream.java:48-51 LocalDataOutputStream,0,1,1,4,2,1,1,1,1,-1,-1,-1,-1,-1,1,1,-1
+FLINK-1115,flink-core/src/main/java/org/apache/flink/core/fs/local/LocalDataOutputStream.java:66-70 close,1,1,1,2,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
+FLINK-22820,flink-runtime/src/main/java/org/apache/flink/runtime/dispatcher/FileExecutionGraphInfoStore.java:159-207 put,0,1,1,68,2,1,1,1,1,-1,1,-1,-1,-1,1,1,-1

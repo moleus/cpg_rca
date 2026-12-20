@@ -22,6 +22,11 @@ counts = [
     "fromOuter",
     "fromLhs",
     "rescuedInMethod",
+    "recoveredNew",
+    "recoveredInvocation",
+    "recoveredSource",
+    "recoveredOther",
+    "recoveredUncertain",
     "stillAttached",
     "detached",
 ]
@@ -72,6 +77,10 @@ def compare(before, after):
     )
     assert rescued == int(before["unvisitedSites"]) - after["unvisitedSites"]
     assert rescued >= after.get("rescuedInMethod", 0)
+    assert rescued == after.get("recoveredNew", 0) + after.get("recoveredInvocation", 0)
+    for kind in ("Source", "Other", "Uncertain"):
+        delta = after.get("site" + kind, 0) - int(before.get("site" + kind, 0))
+        assert delta == after.get("recovered" + kind, 0), (kind, delta)
     assert after["sourceInvocations"] == sum(
         after.get(k, 0)
         for k in ("siteSource", "siteOther", "siteUncertain", "unvisitedSites")
