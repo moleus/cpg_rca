@@ -4,7 +4,11 @@
 
 [271 full-project graphs](whole/ORIGINAL.md) · [Reach and distance](original-paths.md) · [Review of Flink and ZooKeeper fixes](review-paths.md) · [Epoch write order](zookeeper-order.md)
 
-[Compiler coverage checks](whole/COVERAGE.md) · [Conflicting Java declarations](whole/ORDER.md) · [Text and data path controls on 118 reports](whole/RESIDUAL.md)
+[Compiler coverage checks](whole/COVERAGE.md) · [271 paired builds](whole/results/coverage/cases.csv) · [972 edit checks](whole/results/coverage/targets.csv)
+
+The new pass visits all 118,976,164 explicit calls and constructions. All 87,389 recovered visits remain unresolved. The 10,692 paired distances and the Top-10 results in all 11 modes stayed unchanged.
+
+[Conflicting Java declarations](whole/ORDER.md) · [Text and data path controls on 118 reports](whole/RESIDUAL.md)
 
 [Where the current evidence runs out on 144 reports](route-breaks.md) · [Tag selection and metadata cache controls](results/state-contrasts.csv) · [When to promote writers](producer-gate.md)
 
