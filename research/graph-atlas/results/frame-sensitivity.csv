@@ -1,0 +1,16 @@
+wave,cohort,n,need,gold,prior,values,receiver,deep_receiver,deep_bothcall,distance,stored,supplied,hard
+original,frozen,60,48,246,17,41,44,48,59,0,,,
+original,no_method,55,44,237,15,36,39,43,54,0,,,
+original,no_file,44,36,194,12,27,30,33,43,0,,,
+ninth,frozen,32,26,212,11,11,14,18,29,12,11,11,8
+ninth,no_method,32,26,212,11,11,14,18,29,12,11,11,8
+ninth,no_file,26,21,192,9,8,10,14,24,10,9,9,6
+tenth,frozen,41,33,244,12,15,17,27,38,11,9,9,6
+tenth,no_method,41,33,244,12,15,17,27,38,11,9,9,6
+tenth,no_file,37,30,230,11,12,14,24,34,10,8,8,5
+eleventh,frozen,45,36,171,11,12,14,17,38,10,10,9,5
+eleventh,no_method,45,36,171,11,12,14,17,38,10,10,9,5
+eleventh,no_file,37,30,149,8,7,9,12,30,8,8,8,4
+twelfth,frozen,26,21,61,8,5,9,10,24,8,11,11,5
+twelfth,no_method,25,20,59,8,5,9,10,23,8,11,11,5
+twelfth,no_file,23,19,56,6,4,7,8,22,6,9,9,3
