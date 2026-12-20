@@ -80,6 +80,13 @@ class Capture:
             self.stats = worker.run(
                 files, seeds, original.ninth_graph.prod, self.record
             )
+        except BaseException:
+            # Stop the producer if the consumer rejected a record mid-stream.
+            # Waiting for the unread pipe to drain can mask the first failure.
+            if worker.proc is not None and worker.proc.poll() is None:
+                worker.proc.kill()
+                worker.proc.wait()
+            raise
         finally:
             worker.close()
             os.environ.pop("WHOLE_SWAP", None)
@@ -108,6 +115,36 @@ class Capture:
 
 def source(s):
     return s not in ("unknown", "other")
+
+
+def all_sites(before, after, conflicts):
+    if os.getenv("ATLAS_ORDER_ALL") != "1":
+        return {}
+    left, right = before.calls, after.calls
+    assert left.keys() == right.keys()
+    for capture in before, after:
+        targets = Counter(v for _, v in capture.calls.values() if not source(v))
+        assert len(capture.calls) == capture.stats["sourceInvocations"]
+        assert targets["unknown"] == capture.stats.get("siteUncertain", 0)
+        assert targets["other"] == capture.stats.get("siteOther", 0)
+        assert len(capture.calls) - targets.total() == capture.stats.get("siteSource", 0)
+    counts = Counter()
+    for site, (_, target) in left.items():
+        area = "inside" if site[0] in conflicts else "outside"
+        other = right[site][1]
+        counts[area] += 1
+        counts[area + "_unknown"] += target == "unknown"
+        counts[area + "_unknown_after"] += other == "unknown"
+        counts[area + "_changed"] += target != other
+        counts[area + "_gained_source"] += not source(target) and source(other)
+        counts[area + "_lost_source"] += source(target) and not source(other)
+    # Keep identical column order even on the control with no conflicts.
+    return {
+        area + suffix: counts[area + suffix]
+        for area in ("inside", "outside")
+        for suffix in ("", "_unknown", "_unknown_after", "_changed",
+                       "_gained_source", "_lost_source")
+    }
 
 
 def compare(key, before, after):
@@ -160,6 +197,9 @@ def compare(key, before, after):
         "changed_outside": sum(k[0] not in conflicts for k in changed),
         "duplicate_errors": before.duplicate_errors,
         "duplicate_errors_after": after.duplicate_errors,
+        "enum_before": before.stats.get("orderEnumEnd", 0),
+        "enum_after": after.stats.get("orderEnumEnd", 0),
+        **all_sites(before, after, conflicts),
     }
 
 
@@ -222,6 +262,11 @@ def main():
     assert not any(
         unique[k] for k in ("duplicate_types", "rescued", "changed_source", "unbound")
     )
+    enums = {f"{part}/p/A.java": b"package p; class A {enum E { INSTANCE; }}"
+             for part in ("one", "two")}
+    enum_case, _ = pair("bare-enum", enums, {}, dest)
+    assert enum_case["duplicate_types"] == 1
+    assert enum_case["enum_before"] == enum_case["enum_after"] == 2, enum_case
     cases, paths = [control, unique], []
     for key in sys.argv[2:] or ["FLINK-22820"]:
         record, files = pair(

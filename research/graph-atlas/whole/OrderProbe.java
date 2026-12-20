@@ -5,10 +5,12 @@ import java.nio.file.*;
 import java.util.*;
 import javax.lang.model.element.ExecutableElement;
 import javax.tools.JavaFileObject;
+import javax.tools.Diagnostic;
 
 final class OrderProbe extends Coverage {
     final Map<String,Set<String>> paths=new TreeMap<>();
     final Set<String> conflicts=new TreeSet<>();
+    final boolean allSites="1".equals(System.getenv("ATLAS_ORDER_ALL"));
 
     OrderProbe(Trees trees, Seeds s, PrintStream out, boolean dump) throws Exception {
         super(trees,s,out,dump);
@@ -58,14 +60,34 @@ final class OrderProbe extends Coverage {
         }
     }
 
+    long siteEnd(Tree t) {
+        var positions=trees.getSourcePositions();
+        long end=positions.getEndPosition(unit,t);
+        if (end!=Diagnostic.NOPOS) return end;
+        // A bare enum constant has a constructor node with no closing token.
+        // Match by identity to its own declaration, even in an unattributed class.
+        var parent=getCurrentPath().getParentPath();
+        if (t instanceof NewClassTree n && n.getArguments().isEmpty()
+            && n.getClassBody()==null && parent.getLeaf() instanceof VariableTree v
+            && v.getInitializer()==t && parent.getParentPath().getLeaf().getKind()==Tree.Kind.ENUM
+            && position(unit,v)>=0 && position(unit,v)<=position(unit,t)) {
+            long limit=positions.getEndPosition(unit,v);
+            if (limit>position(unit,t)) {
+                count("orderEnumEnd");
+                return limit;
+            }
+        }
+        throw new IllegalStateException("no call end "+unit.getSourceFile().getName()+":"+position(unit,t));
+    }
+
     @Override Integer invoke(Tree t,List<? extends ExpressionTree> args,String name) {
         if (explicitCalls.contains(t)) {
             var file=unit.getSourceFile().getName();
             var e=at(t);
             var id=methodElements.getOrDefault(e,0);
             var target=id==0?null:methods.get(id).key;
-            if (branch!=null || conflicts.contains(file) || (target!=null && conflicts.contains(target.path()))) {
-                var end=trees.getSourcePositions().getEndPosition(unit,t);
+            if (allSites || branch!=null || conflicts.contains(file) || (target!=null && conflicts.contains(target.path()))) {
+                var end=siteEnd(t);
                 var binding=target!=null?target.toString():(e instanceof ExecutableElement?"other":"unknown");
                 outStream.println("YC\t"+file+"\t"+position(unit,t)+"\t"+end+"\t"+t.getKind()
                     +"\t"+(branch==null?"normal":branch)+"\t"+binding);

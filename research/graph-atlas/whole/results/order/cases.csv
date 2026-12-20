@@ -1,0 +1,8 @@
+issue,java,duplicate_types,files,unbound,unbound_in_conflicts,now_bound,lost_binding,rescued,in_conflicts,unknown_before,source_after,other_after,unknown_after,unobserved_after,rescued_after,still_rescued,changed_source,changed_outside,duplicate_errors,duplicate_errors_after,enum_before,enum_after,inside,inside_unknown,inside_unknown_after,inside_changed,inside_gained_source,inside_lost_source,outside,outside_unknown,outside_unknown_after,outside_changed,outside_gained_source,outside_lost_source
+duplicate,3,1,2,2,2,2,2,1,1,1,1,0,0,0,1,0,1,1,1,1,0,0,2,1,1,2,1,1,1,0,0,1,0,0
+distinct,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0
+FLINK-22820,11853,15,30,570,570,570,571,1572,1572,1572,332,295,945,0,1596,0,87,87,15,15,1161,1161,10986,8588,8672,4712,1147,1119,583033,95192,95192,87,0,0
+FLINK-16626,9305,19,40,302,302,273,394,420,420,420,136,176,108,0,525,53,283,283,21,21,887,887,4069,2315,2575,3248,592,652,446772,73354,73381,324,7,34
+ZOOKEEPER-1319,390,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,53,53,0,0,0,0,0,0,21633,4280,4280,0,0,0
+FLINK-1453,2180,2,4,2,2,2,6,32,32,32,22,8,2,0,42,0,0,0,2,2,153,153,95,49,61,80,22,18,94170,12600,12600,0,0,0
+FLINK-1115,1966,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,115,115,0,0,0,0,0,0,80254,9984,9984,0,0,0
