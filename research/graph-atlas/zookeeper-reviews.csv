@@ -1,0 +1,30 @@
+issue,mechanism,patch_observation,contrast
+ZOOKEEPER-1069,ordering,The transaction log append path flushes the stream,Stop a peer before versus after the header reaches the underlying stream
+ZOOKEEPER-1294,coordination,The synced quorum count requires participants and uses distinct IDs,Hold the number of learners fixed and change one voter to an observer
+ZOOKEEPER-1419,ordering,The ID tie break now requires equal epochs as well as equal zxids,Raise the ID of an older epoch candidate while keeping zxids equal
+ZOOKEEPER-1513,validation,The length check allows 1024 additional bytes above the configured limit,Compare the last accepted length and the next byte
+ZOOKEEPER-1683,shared_state,The disconnect path checks a local snapshot of the key and server list updates are synchronized,Interleave key removal with a server list update
+ZOOKEEPER-1697,coordination,An explicit next ACK deadline includes time for initial synchronization,Delay the initial snapshot past the ordinary sync limit
+ZOOKEEPER-1840,validation,Reconfiguration skips the local ID when connecting to a newly seen member,Add the local ID and then a distinct member
+ZOOKEEPER-1864,configuration,The properties path now constructs the quorum verifier and checks validity,Parse the same configuration by filename and by properties
+ZOOKEEPER-1900,exception_transfer,Truncation handles an absent input explicitly,Retain the snapshot and compare a present log to an absent log
+ZOOKEEPER-1936,shared_state,Directory creation checks existence again after a failed mkdirs call,Let a second creator win between the check and creation
+ZOOKEEPER-2212,coordination,Reconfiguration in election processing requires the LOOKING state,Deliver a later configuration before and after the election completes
+ZOOKEEPER-2307,ordering,The epoch setters persist the value before publishing it to memory,Fail the file write and compare the cached value with durable state
+ZOOKEEPER-2332,state_restore,Recovery handles an empty final transaction log separately,Compare a zero byte final file with a nonempty truncated one
+ZOOKEEPER-251,lifecycle,The log iterator handles an unsuccessful first advance and clears the archive,Open a log sequence with and without a first entry
+ZOOKEEPER-2539,validation,The config formatter checks that a client address exists before use,Compare an inline address with the separate port setting
+ZOOKEEPER-2982,network_retry,Leader lookup refreshes socket addresses,Change a hostname mapping between attempts and inspect the new endpoint
+ZOOKEEPER-3039,lifecycle,The transaction tool passes one scanner through successive prompts,Provide multiple answers in the same buffered input
+ZOOKEEPER-3756,network_retry,Peer connection work is delegated to the connection executor,Delay a connection and observe whether other peers make progress
+ZOOKEEPER-3979,unassessed,Retained in the aggregate graph census,No causal experiment
+ZOOKEEPER-3991,network_retry,The listener retry recreates the socket address from host and port,Change the resolved address before a second bind
+ZOOKEEPER-433,unassessed,Retained in the aggregate graph census,No causal experiment
+ZOOKEEPER-4708,network_retry,Quorum address comparison refreshes addresses on both sides,Compare current and incoming views before and after resolution
+ZOOKEEPER-4787,representation,Address and configuration bytes are explicitly encoded in UTF-8,Compare the same non-ASCII address under different default charsets
+ZOOKEEPER-483,exception_transfer,A send failure closes the connection to the leader,Fail one send and check whether the peer observes a disconnect
+ZOOKEEPER-4843,representation,The combined buffer bound uses a wider sum and saturates at the integer maximum,Compare sums just below and above the signed limit
+ZOOKEEPER-4921,lifecycle,The expiration calculation distinguishes a client without a session,Wait for the first session and then interrupt an established one
+ZOOKEEPER-4974,build_dependency,The thread factory drops the legacy thread group lookup,Compare compilation diagnostics and daemon status independently
+ZOOKEEPER-511,exception_transfer,The follower handler closes its socket after a send exception,Inject a writer failure and check the connection lifetime
+ZOOKEEPER-512,coordination,The election transport checks peer membership and uses a timed send queue poll,Compare a missing peer with a present peer and an empty queue
