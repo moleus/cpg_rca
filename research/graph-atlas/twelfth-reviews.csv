@@ -1,0 +1,27 @@
+issue,hypothesis,patch_observation
+CONTINUUM-1105,registration,Notifier setup reads user entries and project entries while the POM group notifier assignment disappears
+CONTINUUM-1217,configuration,The release paths obtain the local repository directory from Maven settings
+CONTINUUM-1219,ordering,Recursive module expansion precedes sorting of the reactor in both release paths
+CONTINUUM-1513,configuration,Goal execution receives an executable selected using the environment and the Maven installation
+CONTINUUM-1978,unassessed,Retained in aggregate evaluation only
+CONTINUUM-1981,unassessed,Retained in aggregate evaluation only
+CONTINUUM-1988,context_transfer,An explicit map insertion supplies project and build identifiers to the queued task
+CONTINUUM-2207,context_transfer,SCM result lookup has an empty default and the null result path constructs a replacement
+CONTINUUM-2466,unassessed,Retained in aggregate evaluation only
+MASSEMBLY-333,configuration,Interpolation gains local repository properties from the configured repository or session settings
+MASSEMBLY-510,conversion_schema,Relative directory references are normalized by a shared helper
+MASSEMBLY-855,context_transfer,Request copies use the active project remote repositories for resolution
+MRELEASE-1022,configuration,Version selection gives priority to explicitly supplied development and release versions for subprojects
+MRELEASE-1037,unassessed,Retained in aggregate evaluation only
+MRELEASE-1103,unassessed,Retained in aggregate evaluation only
+MRELEASE-232,validation_config,A missing POM produces no backup path and the caller guards its existence check
+MRELEASE-364,validation_config,An absent argument string becomes an empty argument array before option processing
+MRELEASE-618,context_transfer,Goal execution receives the configured POM file name
+MRELEASE-697,context_transfer,Tag interpolation takes the mapped release version in place of the project version
+MSHADE-366,validation_config,The service scan skips the project output directory before attempting JAR access
+MTOMCAT-151,unassessed,Retained in aggregate evaluation only
+OMID-67,unassessed,Retained in aggregate evaluation only
+PHOENIX-1005,checkpoint_state,Removing an index also replaces the cached parent metadata with an updated index list
+PHOENIX-4171,field_only,The default for server side upsert select changes in a static field outside any method
+PHOENIX-4289,representation,Local index column families receive separate handling during statistics collection
+PHOENIX-4960,checkpoint_state,The missing index disable timestamp branch adds a zero timestamp value and remembers its position

@@ -1,0 +1,9 @@
+revision,file,blob,checks
+parent,continuum-core/src/main/java/org/apache/maven/continuum/scm/queue/PrepareBuildProjectsTask.java,94866fc4bfe55bae2f57c1fc66f7c7fb5a57d3d1,2
+fix,continuum-core/src/main/java/org/apache/maven/continuum/scm/queue/PrepareBuildProjectsTask.java,94866fc4bfe55bae2f57c1fc66f7c7fb5a57d3d1,2
+parent,continuum-core/src/main/java/org/apache/maven/continuum/scm/queue/PrepareBuildProjectsTaskExecutor.java,6b8c3513252c821819fc8a45919dd82a486a66ea,14
+fix,continuum-core/src/main/java/org/apache/maven/continuum/scm/queue/PrepareBuildProjectsTaskExecutor.java,6b8c3513252c821819fc8a45919dd82a486a66ea,14
+parent,continuum-core/src/main/java/org/apache/maven/continuum/core/action/AbstractContinuumAction.java,90d0bc6796baf20657b789579e5bddd9b18a4242,4
+fix,continuum-core/src/main/java/org/apache/maven/continuum/core/action/AbstractContinuumAction.java,90d0bc6796baf20657b789579e5bddd9b18a4242,4
+parent,continuum-core/src/main/java/org/apache/maven/continuum/DefaultContinuum.java,6ce91492fd9717d1f857d6da999407755f25689e,6
+fix,continuum-core/src/main/java/org/apache/maven/continuum/DefaultContinuum.java,c1365c130dbfff4d9752bd54146732060ef52fa2,7
