@@ -1,0 +1,12 @@
+group,reports,logger,stack,frames,no_prior_root,no_all_root,frame_no_stack,expanded,old_hits
+intake,91,33,34,36,41,39,2,37,28
+clean,89,33,32,34,41,39,2,35,28
+no_repeats,89,33,32,34,41,39,2,35,28
+primary,9,9,4,4,0,0,0,5,4
+unique,9,9,4,4,0,0,0,5,4
+outside,8,8,3,3,0,0,0,4,3
+ant-ivy,2,2,1,1,0,0,0,1,1
+db-jdo,1,1,1,1,0,0,0,1,0
+httpcomponents-client,4,4,1,1,0,0,0,2,2
+parquet-java,1,1,0,0,0,0,0,0,0
+tinkerpop,1,1,1,1,0,0,0,1,1
