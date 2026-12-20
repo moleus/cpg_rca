@@ -2,7 +2,9 @@
 
 [271 full-project graphs](whole/ORIGINAL.md) · [Reach and distance](original-paths.md) · [Review of Flink and ZooKeeper fixes](review-paths.md) · [Epoch write order](zookeeper-order.md)
 
-[Compiler coverage checks](whole/COVERAGE.md) · [Text and data path controls on 118 reports](whole/RESIDUAL.md)
+[Compiler coverage checks](whole/COVERAGE.md) · [Conflicting Java declarations](whole/ORDER.md) · [Text and data path controls on 118 reports](whole/RESIDUAL.md)
+
+[Where the current evidence runs out on 144 reports](route-breaks.md) · [Tag selection and metadata cache controls](results/state-contrasts.csv)
 
 [Twelfth result](whole/TWELFTH.md) · **7/26** with the predeclared joint score, **8/26** initialized, **11/26** with the secondary store/load score. The target is 21 hits.
 
