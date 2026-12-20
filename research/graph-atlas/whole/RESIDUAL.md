@@ -38,3 +38,21 @@ All 627 edit occurrences mapped. All five ranks were nonzero throughout. Twelve 
 Joint gains / losses against plain, residual and rotated are 3 / 3, 1 / 1 and 5 / 2. Against initialized, the change is −2.54 percentage points (95% project bootstrap −5.50 to +1.14, two-sided exact paired p = 0.508, project sign-flip p = 0.375). Expanded distance gives 33 and hard filtering 19 including 76 zero ranks. Joint gains / losses against those are 3 / 5 and 18 / 6. These retrospective comparisons cannot establish generalization.
 
 Run the six tests and the first three waves in the [reproduction steps](../twelfth-project.md#what-to-check-in-the-cloud). All checks passed without dropping a report. Across 8,456 sparse ledger rows the target indicators were checked against the published patches, the first evidence ranks and matched target totals against the issue tables, and new slots by the condition `rank <= 10 < prior`. Unmatched targets have no ledger entry. For the denominator use the issue tables. Uncertainty follows [paired inference](inference.py) with 20,000 repository draws.
+
+## Exploratory deletion of query text
+
+Fifty reports have just one recognized message (initialized 14 hits, joint 11). The other 68 give 20 each. Of 60 with ERROR or FATAL, ten have recognized messages on both sides of the first error, six with clocks on all three. These are excerpts in report order.
+
+On the same 118 reports, remove text **only from the extra lexical query**. The prior, graph paths and observed method roles still use the original input. For each row below, replace the two arguments of `query_terms` in the [runner](../atlas/residual.py) with the specified [message list](capture.py) and either the original description or an empty string. Keep the weights fixed and use joint ranks. The full rerun reproduced all four added rankers, their matched edit counts and new entries per report.
+
+| Message list | Description for headers and frames | Reports with matched edit | Top 10 | Gains / losses restoring full query |
+|---|---|---:|---:|---|
+| template | original | 106 | 31 | 0 / 0 |
+| template | empty | 78 | 30 | 1 / 0 |
+| empty list | original | 65 | 36 | 3 / 8 |
+| error | empty | 28 | 32 | 3 / 4 |
+| first | empty | 57 | 27 | 4 / 0 |
+| first | original | 97 | 30 | 3 / 2 |
+| prefix through first error, all if absent | original | 104 | 30 | 1 / 0 |
+
+Restoring the later lines adds FALCON-1743 against the prefix. Restoring all message text to the headers and frames increases edited-method coverage yet costs five net hits (exact paired p = 0.227). Additional words also promote competitors. These exploratory deletions neither measure collector loss nor justify changing the predeclared twelfth score.
