@@ -61,6 +61,21 @@ eval { stamp('2025-01-03 02:03:04') };
 ok($@,'reject missing timezone');
 is(scalar log_lines("ERROR: one\nINFO - two\nnot INFO\nat c.m(X.java:1)"),2,'level gates');
 ok(production('s/Foo.java') && !production('src/test/Foo.java'),'production indicator');
+{
+    my $it = 'mod/src/it/java/SetupIT.java:1-4 init';
+    my $sample = $graph;
+    $sample =~ s/\Q$test\E/$it/ or die $!;
+    gzip \$sample => $archive or die $!;
+    local $ENV{ATLAS_INTAKE} = 'twelfth';
+    my ($original) = run($top);
+    is($original->{literal},3,'archived intake retains the original test bonus');
+    $ENV{ATLAS_INTAKE} = 'future';
+    my ($next) = run($top);
+    is($next->{literal},2,'new intake drops the integration test bonus');
+    is($next->{pool},6,'test declarations still present');
+    ok(production('src/main/java/it/X.java','future'),'package named it is production');
+    gzip \$graph => $archive or die $!;
+}
 my $empty = "issue\tmethod\n";
 gzip \$empty => "$prefix-targets.tsv.gz" or die $!;
 my $zero = "issue\tscope\tmethod\tinitialized\n";

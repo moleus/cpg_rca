@@ -87,7 +87,7 @@ for my $id (sort keys %names) {
     my $original = $base{$name} // 0;
     my ($path) = $name =~ /^(.*):\d+-\d+ /;
     die $name unless defined $path;
-    my $prod = production($path) ? 1 : 0;
+    my $prod = production($path,$ENV{ATLAS_INTAKE}) ? 1 : 0;
     my $m = $rows{$id} // [(0) x 7,-1,0,-1,0];
     my ($role,$d,$w,$rd) = @$m[6,7,8,9];
     my ($store,$supply,$constant) = producer($d,$w);

@@ -7,6 +7,7 @@ import hashlib
 import json
 import lzma
 import re
+import sys
 from collections import Counter
 from itertools import groupby, pairwise
 from pathlib import Path
@@ -96,7 +97,14 @@ COUNTS = {"ninth": 215, "tenth": 180, "eleventh": 313, "twelfth": 178}
 
 
 def extract(work, dest, wave="ninth"):
-    from source import prod
+    from source import prod as original
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    try:
+        from atlas.target_paths import production_for
+    finally:
+        sys.path.pop(0)
+    prod = production_for(wave, original)
 
     work = work / ("prospective" if wave == "ninth" else "prospective-" + wave)
     stats = []

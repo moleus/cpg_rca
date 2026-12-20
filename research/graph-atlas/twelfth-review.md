@@ -16,6 +16,20 @@ The missing state depends on an absent insertion and a loop that does not run. A
 
 The [source check](atlas/queue_inputs.pl) verifies ordered expressions and object IDs in both pinned trees. Run `perl atlas/queue_inputs.pl MIRROR_ROOT | cmp - results/queue-inputs.csv` with continuum.git in MIRROR_ROOT. The isolated Java 21 model uses a real blocking queue and a worker thread. It records lookup outcomes in place of throwing, keeping the start and end observations separately. It assumes valid positive identifiers, one task, no intervening map mutations and a successful lookup of the project itself. It is not a replay of a deployed instance.
 
+### Results
+
+The [16 cloud controls](results/queue-control.csv) cover two positive project IDs, two positive definition IDs and both root-match outcomes per version. All eight parent runs skip the loop and fail the end lookup. All eight fixed runs initialize once. Four with matching roots pass both reads. Four with mismatched roots fail both. This separates failure to enqueue any entry from a failed lookup for a populated entry.
+
+The [per-method ranks](whole/results/twelfth/continuum-1988.csv) show why the first changed method alone is insufficient. The supplied score rewards a path starting with an argument and containing a store and later load. It ranks the two empty-map producers sixth and eighth. Both are nine edges from a matched observation. The best edit under supplied is the seven-edge handoff, which merely carries the map.
+
+| DefaultContinuum lines | Initialized | Distance | Store then load | Supplied |
+|---|---:|---:|---:|---:|
+| 930–953 | 185 | 131 | 12 | 8 |
+| 955–982 | 149 | 116 | 11 | 6 |
+| 3369–3381 | 56 | 37 | 5 | 2 |
+
+This score identifies plausible producers. It does not derive map cardinality. The independent [twelfth comparison](whole/TWELFTH.md) treats supplied as a secondary control. Reproduce the model with Java 21 in the worker using `java whole/QueueControl.java | cmp - results/queue-control.csv`.
+
 ## Label boundary
 
 [PHOENIX-4171](https://github.com/apache/phoenix/commit/28aebd6af3b635c98c8f1782295ea6c85167d659) changes a comment and the value of DEFAULT_ENABLE_SERVER_UPSERT_SELECT at line 333 of QueryServicesOptions. The next constructor starts at line 337. Its sole [historical target](whole/results/twelfth/targets.tsv.gz) is PhoenixServerRpcIT.testIndexQos under src/it. This integration test cannot establish localization of a production method. Keep the case and report field-only changes independently in future label versions.
