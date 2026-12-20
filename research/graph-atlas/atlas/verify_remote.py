@@ -1,4 +1,5 @@
 from .sets import collection
+from .target_paths import production_for
 import base64, json, gzip, re, sys, subprocess
 from collections import Counter
 from functools import lru_cache
@@ -9,6 +10,7 @@ from build import prod
 
 
 def check(wave):
+    production = production_for(collection(wave), prod)
     proc = subprocess.Popen(
         ["java", "-Xmx512m", "atlas/Boundaries.java"],
         stdin=subprocess.PIPE,
@@ -49,7 +51,7 @@ def check(wave):
             hunk = errors = uncovered = 0
             for line in changed.splitlines():
                 details, f = line.split("\t", 1)
-                if not prod(f):
+                if not production(f):
                     continue
                 err, spans = parse(p, details.split()[2])
                 errors += err

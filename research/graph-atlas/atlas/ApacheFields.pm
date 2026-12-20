@@ -5,7 +5,11 @@ use JSON::PP;
 use Time::Local qw(timegm);
 use Digest::SHA qw(sha256_hex);
 use Exporter 'import';
+use File::Basename qw(dirname);
 our @EXPORT_OK = qw(load_json digest stamp log_lines production);
+open my $legacy, '<', dirname(__FILE__).'/legacy-production.txt' or die $!;
+my %frozen=map { chomp; $_ => 1 } <$legacy>;
+close $legacy or die $!;
 
 my $json = JSON::PP->new->ascii->allow_nonref;
 sub load_json {
@@ -39,7 +43,8 @@ sub log_lines {
     return @out;
 }
 sub production {
-    my ($p) = @_;
+    my ($p,$wave) = @_;
+    return 0 if defined $wave && !$frozen{$wave} && "/$p" =~ m{/src/it/};
     return $p =~ /\.java$/ && "/$p" !~ m{/(?:tests?|itests?|test[^/]*-sources|examples?|benchmarks?|src/test[^/]*|test-classes|testutils|testkit|generated[^/]*)/|/(?:Test[A-Z]|ITCase)|(?:Tests?|ITCase|TestCase)\.java$} && $p !~ m{/(?:package-info|module-info)\.java$};
 }
 

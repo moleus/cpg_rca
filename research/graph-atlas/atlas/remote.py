@@ -1,4 +1,5 @@
 from .sets import collection, prospective
+from .target_paths import production_for
 import os, re, json, gzip, math
 from pathlib import Path
 from collections import Counter, defaultdict
@@ -141,6 +142,7 @@ def signals(g, index, desc):
 
 
 def external_gold(r, g):
+    production = production_for(collection(repo), prod)
     git = ["git", "-C", str(root / (repo + ".git"))]
 
     def run(*cmd):
@@ -157,7 +159,7 @@ def external_gold(r, g):
             r["parent"],
             r["fix"],
         ).splitlines()
-        if prod(p)
+        if production(p)
     ]
     assert len(files) == int(r["files"])
     gold = set()

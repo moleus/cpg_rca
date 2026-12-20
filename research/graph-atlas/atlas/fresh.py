@@ -1,5 +1,6 @@
 import re, json, subprocess, sys
 from .sets import collection, datasets, predecessors
+from .target_paths import production_for
 from collections import defaultdict, Counter
 from datetime import datetime
 from .data import root, rows
@@ -20,6 +21,7 @@ projects = {
 }
 original = projects
 dataset = collection(sys.argv[2] if len(sys.argv) > 2 else "")
+build.prod = production_for(dataset, build.prod)
 projects = datasets.get(dataset, original)
 cache = root / ("fresh" if dataset == "external" else dataset)
 

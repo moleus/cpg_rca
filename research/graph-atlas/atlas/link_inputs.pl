@@ -49,7 +49,7 @@ for my $prefix (@pick ? @pick : sort keys %$pins) {
             ++$chrono;
             open my $diff, '-|', @git, 'diff-tree','--no-commit-id','--no-renames','--diff-filter=M','-r','-z','--name-only',$parent,$fix or die $!;
             my $files = 0;
-            { local $/ = "\0"; while (<$diff>) { chomp; ++$files if production($_) } }
+            { local $/ = "\0"; while (<$diff>) { chomp; ++$files if production($_,$wave) } }
             close $diff or die $k;
             next unless $files;
             die $fix if $used{$fix}++;

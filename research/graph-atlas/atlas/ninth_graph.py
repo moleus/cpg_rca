@@ -8,6 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 from .ninth import cache, dest, expected, wave
+from .target_paths import production_for
 from .report import by_key
 
 sys.path.insert(0, str(Path("whole").resolve()))
@@ -106,7 +107,7 @@ def build(worker, r, mode, fingerprint):
             filename="", fileobj=stream, mode="wb", mtime=0, compresslevel=2
         ) as out,
     ):
-        stats = worker.run(files, seeds, prod, out.write)
+        stats = worker.run(files, seeds, production_for(wave, prod), out.write)
     assert stats["parsed"] == len(files) == int(r["regular_java"])
     assert (
         stats.get("scannedSites", 0) + stats["unvisitedSites"]
