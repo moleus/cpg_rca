@@ -52,6 +52,7 @@ def build():
             main,
             child,
             "whole/VariableCoverage.java",
+            "whole/LoopLinks.java",
         ],
         check=True,
     )
@@ -134,6 +135,112 @@ def witnesses(stream, gold):
             )
 
 
+def loop_controls(worker):
+    programs = {
+        "skip": {0},
+        "carry": {2},
+        "empty": {0},
+        "previous": {0},
+        "overwritten": set(),
+        "mandatory": set(),
+        "different": set(),
+        "blocked": set(),
+    }
+    source = Path("whole/LoopControl.java")
+    subprocess.run(
+        [
+            "java",
+            "-m",
+            "jdk.compiler/com.sun.tools.javac.Main",
+            "-proc:none",
+            "-d",
+            classes,
+            source,
+        ],
+        check=True,
+    )
+    raw = subprocess.check_output(["java", "-cp", classes, "LoopControl"], text=True)
+    trials = {}
+    for line in raw.splitlines():
+        case, n, value, observed = line.split(",")
+        key = case, int(n), int(value)
+        assert key not in trials
+        trials[key] = observed
+    assert len(trials) == 48
+    files = {source.name: source.read_bytes()}
+    lines = source.read_text().splitlines()
+    records = []
+    for case, expected_changes in programs.items():
+        (line,) = [i for i, t in enumerate(lines, 1) if f"void {case}(" in t]
+        seeds = dict(
+            anchors=[f"{source.name}:{line}-{line} {case}"], stack=[], lines=[]
+        )
+        data = []
+        stats = worker.run(files, seeds, lambda p: True, data.append)
+        assert stats["logs"] == 1 and not stats["diagnostics"] and not stats["syntax"]
+        reconcile(stats)
+        (trace,) = list(
+            loop_cases(
+                data,
+                stats,
+                {
+                    next(
+                        row.decode().split("\t")[2]
+                        for row in data
+                        if row.startswith(b"R\t")
+                        and row.decode().split("\t")[2].endswith(" source")
+                    )
+                },
+            )
+        )
+        assert trace["matches"] == 1 and trace["before"] == -1, (case, trace)
+        assert (trace["after"] > 0) == bool(expected_changes or case == "blocked"), (
+            case,
+            trace,
+        )
+        for n in range(3):
+            a, b = [trials[case, n, value] for value in (9, 11)]
+            assert (a != b) == (n in expected_changes)
+            records.append(
+                dict(case=case, n=n, input9=a, input11=b, changed=int(a != b), **trace)
+            )
+    coverage.original.save(output / "loop-controls.csv", records)
+
+
+def loop_cases(stream, stats, gold):
+    diffs = {}
+    hits = defaultdict(list)
+    checked = 0
+    bound = 0
+    for raw in stream:
+        if raw.startswith(b"L\t"):
+            i, a, b = map(int, raw.split(b"\t")[1:])
+            assert i not in diffs and 1 <= b <= 24 and (a == -1 or a >= b)
+            diffs[i] = a, b
+        elif raw.startswith(b"R\t"):
+            row = raw.decode().rstrip("\n").split("\t")
+            checked += 1
+            assert int(row[1]) == checked
+            before = int(row[12])
+            after = before
+            if checked in diffs:
+                old, after = diffs[checked]
+                assert old == before
+                bound += 1
+            else:
+                assert before == -1
+            if row[2] in gold:
+                hits[row[2]].append((before, after))
+    assert checked == stats["methods"] and bound == len(diffs)
+    assert stats["loopLinks"] == stats.get("loopCarry", 0) + stats.get("loopSkip", 0)
+    assert sum(a < 0 for a, b in diffs.values()) == stats.get("loopGained", 0)
+    assert sum(a > b for a, b in diffs.values()) == stats.get("loopCloser", 0)
+    for name in sorted(gold):
+        rows = hits[name]
+        before, after = rows[0] if len(rows) == 1 else (-1, -1)
+        yield dict(method=name, matches=len(rows), before=before, after=after)
+
+
 def controls():
     build()
     cases = {
@@ -185,6 +292,7 @@ def controls():
                         )
                         assert path["static"] + path["instance"] == 1
                 records.append(dict(case=name, **d, **path))
+        loop_controls(worker)
     finally:
         worker.close()
     coverage.original.save(output / "controls.csv", records)
@@ -193,7 +301,7 @@ def controls():
 def replay():
     cases = coverage.read(dest / "eligibility.csv")
     assert len(cases) == expected
-    inventories, paths = [], []
+    inventories, paths, loops = [], [], []
     seen = {}
     for view in ("prior", "all"):
         audits = {r["issue"]: r for r in coverage.read(dest / (view + "-audit.csv"))}
@@ -212,6 +320,12 @@ def replay():
             inventories.append(values | d)
             _, gold = read_inputs(k, case)
             with gzip.open(source, "rb") as stream:
+                changes = list(loop_cases(stream, stats, gold))
+            assert sum(r["before"] > 0 for r in changes) == int(
+                audit["receiver_targets"]
+            )
+            loops.extend(values | r for r in changes)
+            with gzip.open(source, "rb") as stream:
                 rows = list(witnesses(stream, gold))
             for mode in ("values", "receiver"):
                 subset = [r for r in rows if r["mode"] == mode]
@@ -226,6 +340,7 @@ def replay():
     assert len(seen) == expected
     coverage.original.save(output / "cases.csv", inventories)
     coverage.original.save(output / "paths.csv", paths)
+    coverage.original.save(output / "loops.csv", loops)
 
 
 if __name__ == "__main__":

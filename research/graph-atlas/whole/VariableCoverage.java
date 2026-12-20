@@ -6,6 +6,7 @@ import javax.lang.model.element.*;
 
 final class VariableCoverage extends Coverage {
     final Map<VariableTree,String> syntax=new IdentityHashMap<>();
+    final LoopLinks loops=new LoopLinks(this);
 
     VariableCoverage(Trees trees, Seeds s, PrintStream out, boolean dump) throws Exception {
         super(trees,s,out,dump);
@@ -27,7 +28,18 @@ final class VariableCoverage extends Coverage {
         }.scan(u,null);
     }
 
+    @Override public Integer scan(Tree t, Void v) {
+        if (t==null || getCurrentPath()==null || !loops.body(getCurrentPath().getLeaf(),t))
+            return super.scan(t,v);
+        int before=next;
+        var entry=new IdentityHashMap<>(definitions);
+        Integer result=super.scan(t,v);
+        loops.finish(before,entry);
+        return result;
+    }
+
     @Override void output() {
+        loops.report();
         var bound=new IdentityHashMap<VariableTree,VariableElement>();
         var multiple=Collections.newSetFromMap(new IdentityHashMap<VariableTree,Boolean>());
         for (var entry:declarations.entrySet()) {
