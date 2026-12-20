@@ -1,0 +1,18 @@
+use strict;
+use warnings;
+use Test::More;
+use FindBin;
+require "$FindBin::Bin/producer_gate.pl";
+my $counts={pool=>1000,store=>11,argument=>10};
+is choose('stored_n10',$counts),'initialized','large list';
+is choose('supplied_n10',$counts),'supplied','threshold included';
+is choose('stored_permille10',$counts),'initialized','rate above limit';
+is choose('supplied_permille10',$counts),'supplied','rate equal to limit';
+is choose('supplied_all',{%$counts,argument=>0}),'initialized','no bonus';
+my $r={repo=>'train',inputs=>$counts,rank=>{initialized=>11,stored=>10,supplied=>40}};
+is select_rule([$r],{test=>1}),'stored_n100','only stored list hits';
+eval {select_rule([$r],{train=>1})};
+like $@,qr/seen repository/,'reject a leaked group';
+$r->{rank}{initialized}=10;
+is select_rule([$r],{test=>1}),'initialized','keep prior on ties';
+done_testing();
