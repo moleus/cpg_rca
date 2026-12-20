@@ -1,0 +1,13 @@
+issue,method,initialized,stored,supplied,distance,values,receiver,deep_receiver
+CONTINUUM-1988,continuum-core/src/main/java/org/apache/maven/continuum/DefaultContinuum.java:3211-3307 getProjectsAndBuildDefinitions,23,33,30,27,-1,-1,-1
+CONTINUUM-1988,continuum-core/src/main/java/org/apache/maven/continuum/DefaultContinuum.java:3369-3381 prepareBuildProjects,56,5,2,37,7,7,7
+CONTINUUM-1988,continuum-core/src/main/java/org/apache/maven/continuum/DefaultContinuum.java:3309-3358 getProjectsAndBuildDefinitions,71,80,77,89,-1,-1,-1
+CONTINUUM-1988,continuum-core/src/main/java/org/apache/maven/continuum/DefaultContinuum.java:955-982 buildProject,149,11,6,116,9,9,9
+CONTINUUM-1988,continuum-core/src/main/java/org/apache/maven/continuum/DefaultContinuum.java:930-953 buildProjectWithBuildDefinition,185,12,8,131,9,9,9
+CONTINUUM-1988,continuum-core/src/main/java/org/apache/maven/continuum/DefaultContinuum.java:984-1004 buildProject,226,232,230,273,-1,-1,-1
+CONTINUUM-1988,continuum-core/src/main/java/org/apache/maven/continuum/DefaultContinuum.java:814-836 buildProjectGroupWithBuildDefinition,277,283,281,328,-1,-1,-1
+CONTINUUM-1988,continuum-core/src/main/java/org/apache/maven/continuum/DefaultContinuum.java:3360-3367 prepareBuildProjects,329,14,10,175,9,9,9
+CONTINUUM-1988,continuum-webapp/src/main/java/org/apache/maven/continuum/web/action/ProjectsListAction.java:130-168 build,350,354,353,402,-1,-1,-1
+CONTINUUM-1988,continuum-core/src/main/java/org/apache/maven/continuum/DefaultContinuum.java:724-743 buildProjects,363,17,11,197,11,11,11
+CONTINUUM-1988,continuum-core/src/main/java/org/apache/maven/continuum/DefaultContinuum.java:752-771 buildProjects,364,18,12,199,11,11,11
+CONTINUUM-1988,continuum-webapp/src/main/java/org/apache/maven/continuum/web/action/ProjectsListAction.java:170-193 getProjectsBuildDefsMap,4426,4426,4426,4426,-1,-1,-1
