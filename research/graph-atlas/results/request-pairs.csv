@@ -1,0 +1,4 @@
+issue,parent,first_line,second_line,reject_same_object
+TINKERPOP-2769,dc9a3494e4abccdb74cae845e99a52da8458b3d7,1,2,0
+TINKERPOP-2769,dc9a3494e4abccdb74cae845e99a52da8458b3d7,1,3,0
+TINKERPOP-2769,dc9a3494e4abccdb74cae845e99a52da8458b3d7,2,3,1
