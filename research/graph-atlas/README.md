@@ -1,5 +1,9 @@
 # RCA graph atlas — 2026-12-19
 
+[271 full-project graphs](whole/ORIGINAL.md) · [Reach and distance](original-paths.md) · [Review of Flink and ZooKeeper fixes](review-paths.md) · [Epoch write order](zookeeper-order.md)
+
+[Compiler coverage checks](whole/COVERAGE.md) · [Text and data path controls on 118 reports](whole/RESIDUAL.md)
+
 [Twelfth intake, 178 distinct parents](twelfth-inputs.md) · [Frozen source and data-path ranking](twelfth-project.md)
 
 [Eleventh result and per-project breakdown](eleventh-results.md) · **11/45** with the predeclared test-call score, **3/22** without Qpid. The 80% target remains open.

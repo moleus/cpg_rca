@@ -1,0 +1,183 @@
+issue,mechanism,patch_observation
+FLINK-10166,dependency,Escaping delegates to the encoding utility with an internal hexadecimal alphabet
+FLINK-10263,context,The class loader wrapper saves the previous thread context
+FLINK-10314,async,Job manager runner lookup uses a collection of futures
+FLINK-10390,lifecycle,The metrics response is explicitly closed
+FLINK-10715,exception,The reporter handles concurrent modification separately during sampling
+FLINK-10925,lifecycle,The streamer checks the server before closing it
+FLINK-10946,exception,Snapshot failure reporting checks task cancellation status
+FLINK-1115,retry,File output creation retries FileNotFoundException while the off-root edit is in close
+FLINK-11171,state_restore,Snapshot state metadata carries a transform factory
+FLINK-11187,retry,Uploads receive a file instead of an already opened stream
+FLINK-11662,configuration,Checkpoint configuration has an explicit unlimited failure tolerance
+FLINK-12399,observability,Table source descriptions expose predicate and projection state
+FLINK-12507,lifecycle,The join tracks all result futures for cleanup
+FLINK-12512,configuration,Planning reuses cost and type factories
+FLINK-12642,shared_state,Buffer pool sampling saves a reference before reading counts
+FLINK-12768,ordering,The shard records the last emitted watermark
+FLINK-12840,parsing,The host parser recognizes bracketed addresses
+FLINK-13124,lifecycle,Stop processing signals that all mailbox actions are complete
+FLINK-13175,configuration,The execution context retains the built-in catalog and database names
+FLINK-13279,context,The session applies its current catalog to the table environment
+FLINK-13769,lifecycle,Resource manager shutdown uses a running-state check
+FLINK-14315,lifecycle,Heartbeat managers start as no-op implementations
+FLINK-14316,lifecycle,The leadership transition closes the RPC connection
+FLINK-1453,uncertain,Only whitespace changed in WebInfoServer.java while ApplicationMaster.scala passes and configures the web port
+FLINK-14544,shared_state,The task API provides an exclusive execution wrapper
+FLINK-15059,dependency,The bytecode visitors request the ASM7 API
+FLINK-15073,registration,The executor registers a temporary table sink derived from the query
+FLINK-15091,configuration,The full join accounts for two external buffers
+FLINK-15092,validation,The CSV input path permits an empty field selection
+FLINK-15124,representation,The schema conversion reads the table data types
+FLINK-15199,lifecycle,The resource container becomes public and closeable
+FLINK-15468,registration,The CLI routes INSERT OVERWRITE through the insert handler
+FLINK-15565,conversion,Tiny integer literal construction gets a dedicated branch
+FLINK-15658,representation,Key fields and input rows receive explicit row types
+FLINK-15811,exception,The interrupted source on cancellation reports a cancellation exception
+FLINK-16264,representation,Table schema extraction is separated from the remaining properties
+FLINK-16467,configuration,Memory formatting specifies the root locale
+FLINK-16525,observability,The logged subtask number adds one to the zero-based index
+FLINK-16550,parsing,The XML parser enables namespace handling
+FLINK-16583,context,Pipeline creation and SQL update handling use the execution context
+FLINK-1662,context,The window event receives the current input
+FLINK-17138,lifecycle,Catalog shutdown runs under a class loader wrapper
+FLINK-17189,context,The catalog schema receives the expression converter factory
+FLINK-17454,lifecycle,Gateway setup resets its callback client executor
+FLINK-17645,lifecycle,A failed reaper startup clears the published thread reference
+FLINK-17790,dependency,Partitioner construction moves to a generic helper
+FLINK-17822,dependency,The cleaner wrapper provides arguments for a legacy method signature
+FLINK-18055,parsing,USE commands extract catalog or database names from the parsed operation
+FLINK-18241,context,The optimizer environment receives the user class loader
+FLINK-18242,configuration,The RocksDB options factory contract now includes serialization
+FLINK-1835,observability,The harness checks failure strings and early runner termination
+FLINK-18372,validation,A pending request checks for an allocation ID before use
+FLINK-18461,lifecycle,Output format builder creation moves to local scope
+FLINK-18821,async,Connection retry handling uses a helper to complete a future from a callable
+FLINK-19012,lifecycle,The async checkpoint exposes whether its state is still running
+FLINK-19093,lifecycle,The checkpoint coordinator checks for unreleased checkpoint tasks
+FLINK-1922,validation,The split reader checks for absent serialized data before deserializing
+FLINK-19516,async,The job result is requested through a retained future
+FLINK-19590,context,Task setup passes configuration and the user class loader
+FLINK-19740,conversion,Output conversion adapts schema time attributes and conversion classes
+FLINK-19779,representation,Avro schema construction tracks nullability
+FLINK-20285,ordering,The scheduler iterates the topology against a set of requested vertices
+FLINK-20383,shared_state,The subpartition takes a local snapshot of the view
+FLINK-20547,shared_state,Buffer availability requires both available segments and no unavailable subpartitions
+FLINK-20606,context,Function loading specifies the thread context class loader
+FLINK-20781,lifecycle,A separate closed flag replaces clearing the reader reference
+FLINK-21740,ordering,The cancellation test path adds a short sleep
+FLINK-21748,ordering,Result retrieval uses a retained thread with explicit startup
+FLINK-22001,async,The dispatcher tracks job runners and termination futures separately
+FLINK-22003,validation,The checkpoint path checks that execution is running
+FLINK-22050,lifecycle,The gate path distinguishes nonblocking input and reports release failure
+FLINK-22443,validation,The input mask uses a long shift and an explicit size bound
+FLINK-22469,lifecycle,History startup creates job and overview directories
+FLINK-22525,observability,The zone error message gives an example with a two-digit hour
+FLINK-22548,observability,The recovery trace changes its origin label and buffer inspection
+FLINK-22688,validation,Failure reporting checks the failed execution and task name
+FLINK-22820,validation,The job status check accepts terminal states
+FLINK-22891,shared_state,The resource manager clears the pending requirements check
+FLINK-23003,lifecycle,Snapshot cleanup closes the checkpoint strategy
+FLINK-23233,async,The subtask gateway receives a tracker for unconfirmed events
+FLINK-23240,coordination,The test environment declares support for multiple leader sessions
+FLINK-2331,observability,The test harness checks prohibited log strings with an exception list
+FLINK-23385,representation,The expression API creates a dedicated COALESCE call
+FLINK-23420,representation,The mask writer receives an explicit length
+FLINK-23479,representation,The plan reader adds a RAW type deserialization branch
+FLINK-23647,lifecycle,The checkpoint cleaner gains asynchronous close handling
+FLINK-23732,configuration,Logger startup timeout increases from 30 to 50 seconds
+FLINK-23866,registration,The transaction consumer gets assigned partitions instead of subscribing
+FLINK-24186,validation,The collect sink has separate handling for table output
+FLINK-24233,registration,Buffer updates check for an existing reader
+FLINK-24543,exception,State handling distinguishes failures known to precede a commit
+FLINK-24550,representation,Job information is deserialized on demand
+FLINK-24648,conversion,Date arithmetic adds handling for decade and larger time units
+FLINK-24960,ordering,The YARN path writes its application properties file
+FLINK-25026,configuration,Network setup passes a connection reuse option
+FLINK-25186,registration,Service loading is parameterized by class and loader
+FLINK-25215,conversion,The temporal operation handles ISO day of week
+FLINK-25441,exception,The response sends the original cause instead of wrapping every cause as a producer failure
+FLINK-25846,exception,Cancellation checks the unwrapped completion failure for an interrupting signal
+FLINK-25847,coordination,The leadership handler receives explicit updates for missing leader information
+FLINK-25941,state_restore,End of input committables receive separate handling with a checkpointing mode check
+FLINK-26042,configuration,The environment manager retrieves the configured Python version
+FLINK-26107,exception,The coordinator receives a global failure handler
+FLINK-26295,parsing,Command patterns admit whitespace before a semicolon
+FLINK-26616,ordering,The test waits for a finished job before observing results
+FLINK-26923,state_restore,The failure path distinguishes a completed savepoint during job shutdown
+FLINK-27148,lifecycle,Disposed pending checkpoints return early
+FLINK-27162,ordering,Triggering is routed through the checkpoint thread
+FLINK-27368,parsing,The string input is trimmed before numeric conversion
+FLINK-27760,validation,The batch state path checks for a keyed store
+FLINK-28185,validation,The offset lookup filters negative positions and the sole off-root edit returns OffsetResetStrategy.NONE with zero graph expression nodes in the parent
+FLINK-28290,lifecycle,The session initializes its last access timestamp
+FLINK-28357,state_restore,Input serializer initialization filters missing entries
+FLINK-28767,observability,An interrupted operation records the operation handle and exception
+FLINK-28817,state_restore,Source index restoration distinguishes the initial sentinel
+FLINK-28977,lifecycle,Close checks for a current enumerator
+FLINK-29046,dependency,The reflected load-file signature includes a boxed long
+FLINK-29114,lifecycle,The file sink creates and passes a separate staging directory
+FLINK-29121,registration,The gateway endpoint specifies the POST method
+FLINK-29274,context,The endpoint receives a Hive configuration
+FLINK-29348,shared_state,The shared data interface provides a compute operation
+FLINK-29707,ordering,Job status sorting separates state grouping and start time comparison
+FLINK-2977,unassessed,Retained in aggregate counts only
+FLINK-30093,representation,The protobuf generator handles an outer class suffix
+FLINK-30308,validation,The reflected cache is checked for a map before casting
+FLINK-30386,validation,The validation path counts primary keys across the full constraint list
+FLINK-30677,context,The statement result carries job ID and result kind
+FLINK-30803,configuration,The Python launch command distinguishes script and module arguments
+FLINK-31091,conversion,The CLI handles both interval type families
+FLINK-31300,conversion,The cast interface supplies a default failure predicate
+FLINK-31839,unassessed,Retained in aggregate counts only
+FLINK-32043,validation,The setting is tried in a temporary environment
+FLINK-32049,registration,Executor lookup includes the checkpoint storage and channel sharing bound
+FLINK-32374,lifecycle,The plan writer explicitly truncates existing files
+FLINK-32592,shared_state,The execution context factory is stored per thread
+FLINK-32663,configuration,Checkpoint enablement uses the coordinator configuration and disabled interval
+FLINK-32681,lifecycle,The registry groups unregister and close operations and handles suppressed failures
+FLINK-32828,ordering,Split registration queues outputs for initialization
+FLINK-34225,ordering,View registration is synchronized and early notifications are tracked
+FLINK-34233,registration,The union view receives the expected number of subviews
+FLINK-34272,ordering,Rescaling is scheduled through a state-specific callback
+FLINK-3446,validation,The archived vertex sampling path can reject a sample
+FLINK-34644,async,The response path composes a returned completion stage instead of consuming it
+FLINK-35175,dependency,The stream reader checks for an accessible buffer array
+FLINK-3534,lifecycle,A task in cancellation follows the cancellation completion path
+FLINK-35446,lifecycle,File ownership checks require an initialized filesystem
+FLINK-35832,conversion,The expression return type uses common type inference
+FLINK-36038,representation,View rendering uses formatted columns and explicit indentation
+FLINK-36146,shared_state,The fetcher manager checks the iterator before consuming it
+FLINK-36710,context,The coordinator constructor receives the job ID
+FLINK-36746,shared_state,Throwable serialization changes the scope of synchronization
+FLINK-37093,ordering,Catalog persistence moves in the creation sequence
+FLINK-37138,configuration,The deployment path constructs a default context with an empty list
+FLINK-37686,exception,File status lookup handles failure during checkpoint enumeration
+FLINK-37693,state_restore,Cache policy accounts for file ownership and format
+FLINK-39103,exception,The buffer path exposes whether a failure has already been recorded
+FLINK-3914,shared_state,Directory creation rechecks existence after a failed mkdirs
+FLINK-39311,ordering,Removal is chained to completion of the dirty result future
+FLINK-39330,lifecycle,Test cleanup checks for a server thread before closing
+FLINK-39547,context,Table planning switches class loader selection
+FLINK-3962,registration,The IO metric group receives the containing metric group
+FLINK-4011,validation,The frontend fails explicitly for an absent class loader
+FLINK-41247,lifecycle,The server tracks channels in a channel group
+FLINK-4157,exception,The accumulator handler broadens its catch beyond IO exceptions
+FLINK-4905,exception,Broker partition discovery handles and logs exceptions
+FLINK-5553,shared_state,The channel handler retains a failure in an atomic reference
+FLINK-6610,validation,The upload path checks for a configured temporary directory
+FLINK-6641,lifecycle,Client shutdown closes high availability services without clearing their persistent state
+FLINK-6652,validation,The delimited reader rejects buffers smaller than two bytes
+FLINK-6662,state_restore,The state retrieval contract exposes class loading and IO failures
+FLINK-7523,lifecycle,The local environment owns a job manager services instance
+FLINK-7600,unassessed,Retained in aggregate counts only
+FLINK-7674,shared_state,Close checks that the checkpoint lock exists before synchronization
+FLINK-8249,configuration,The producer region comes from the configured region property
+FLINK-8543,lifecycle,Writer setup and close handle partial initialization
+FLINK-8915,representation,The history response represents pending checkpoint statistics separately
+FLINK-9057,ordering,Queue notification moves later in the reader creation sequence
+FLINK-9427,registration,Registration reports success with the connection object
+FLINK-9552,shared_state,Output processing holds the checkpoint lock
+FLINK-9684,configuration,History startup initializes the filesystem from Flink configuration
+FLINK-9769,unassessed,Retained in aggregate counts only
+FLINK-9838,observability,Slot failure logging distinguishes an outdated request
