@@ -42,6 +42,7 @@ public final class Whole extends VariableGraph {
     }
     record Seeds(List<Key> logs, List<Key> frames, Set<String> lines) {}
     static final Set<String> LOG = Set.of("info","warn","error","fatal","trace","debug","log","warning");
+    static final boolean LOG_INFO = Boolean.getBoolean("whole.logInfo");
     static final Set<String> EXPR = Set.of("read","write","op","literal","local","call");
     static final Set<String> OBS = Set.of("call","read","write","throw","guard","op");
     static final class Method {
@@ -207,7 +208,13 @@ public final class Whole extends VariableGraph {
             m.nodes++;
             if (EXPR.contains(op)) m.expr++;
             boolean invocation=op.equals("call") || op.equals("throw");
-            if ((m.role&1)!=0 && op.equals("call") && LOG.contains(name.toLowerCase(Locale.ROOT))) logRoots.add(id);
+            if ((m.role&1)!=0 && op.equals("call")) {
+                if (LOG.contains(name.toLowerCase(Locale.ROOT))) logRoots.add(id);
+                else if (LOG_INFO && name.equalsIgnoreCase("logInfo")) {
+                    logRoots.add(id);
+                    count("logInfoCalls");
+                }
+            }
             if ((m.role&2)!=0 && invocation) frameRoots.add(id);
             if ((m.role&2)!=0 && OBS.contains(op)) {
                 String stem=path.substring(path.lastIndexOf('/')+1,path.length()-5);
@@ -311,6 +318,12 @@ public final class Whole extends VariableGraph {
         totals.put("logMethods",(long)logMapped.size());
         totals.put("frameMethods",(long)stackMapped.size());
         totals.put("logs",(long)logRoots.size());
+        if (LOG_INFO) {
+            long owners=logRoots.stream().map(id->nodes.get(id).owner).distinct().count();
+            long matched=active.stream().filter(id->(methods.get(id).role&1)!=0).count();
+            totals.put("logOwners",owners);
+            totals.put("logWithoutCall",matched-owners);
+        }
         totals.put("frameCalls",(long)frameRoots.size());
         totals.put("exactFrameNodes",(long)exactRoots.size());
         totals.put("wideCalls",(long)broadRoots.size());

@@ -43,6 +43,36 @@ class Proof(unittest.TestCase):
         self.assertEqual(rank([5, 4, 4, 1], [False, True, False, False]), 3)
         self.assertEqual(rank([2], [False]), 0)
 
+    def test_log_info_only_in_matched_methods(self):
+        source = b"""class Q {
+            void logInfo(int n){}
+            void logInfoDetail(int n){}
+            int read(){return 7;}
+            void receive(){logInfo(read()); logInfo(1);}
+            void unrelated(){logInfo(read());}
+            void nearby(){logInfoDetail(read());}
+        }"""
+        anchors = ["Q.java:5-5 receive", "Q.java:7-7 nearby"]
+        digests = []
+        for enabled in (False, True):
+            worker = Worker(heap=768, cpus=1, log_info=enabled)
+            try:
+                out = io.BytesIO()
+                stats = worker.run({"Q.java": source}, {"anchors": anchors}, prod, out.write)
+                digests.append(stats["digest"])
+                self.assertEqual(stats["logMethods"], 2)
+                self.assertEqual(stats["logs"], 2 if enabled else 0)
+                records = [r.split("\t") for r in out.getvalue().decode().splitlines()]
+                read = next(r for r in records if r[0] == "R" and r[2].endswith(" read"))
+                self.assertEqual(int(read[10]) > 0, enabled)
+                if enabled:
+                    self.assertEqual(stats["logInfoCalls"], 2)
+                    self.assertEqual(stats["logOwners"], 1)
+                    self.assertEqual(stats["logWithoutCall"], 1)
+            finally:
+                worker.close()
+        self.assertEqual(*digests)
+
     def test_path_and_controls(self):
         w = Worker(heap=768, cpus=1)
         try:

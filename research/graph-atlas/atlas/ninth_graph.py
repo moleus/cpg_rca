@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 from .ninth import cache, dest, expected, wave
-from .target_paths import production_for
+from .target_paths import LEGACY, production_for
 from .report import by_key
 
 sys.path.insert(0, str(Path("whole").resolve()))
@@ -109,6 +109,9 @@ def build(worker, r, mode, fingerprint):
     ):
         stats = worker.run(files, seeds, production_for(wave, prod), out.write)
     assert stats["parsed"] == len(files) == int(r["regular_java"])
+    if wave not in LEGACY:
+        assert 0 <= stats["logOwners"] <= stats["logs"]
+        assert stats["logWithoutCall"] >= 0
     assert (
         stats.get("scannedSites", 0) + stats["unvisitedSites"]
         == stats["sourceInvocations"]
@@ -142,12 +145,15 @@ def main():
         Path(__file__),
         Path("whole/worker.py"),
         Path("whole/source.py"),
+        Path("atlas/target_paths.py"),
+        Path("atlas/legacy-production.txt"),
         *sorted(classes.glob("*.class")),
     ]:
         fingerprint.update(hashlib.sha256(path.read_bytes()).digest())
     subset = set(sys.argv[3:])
     assert subset <= {r["repo"] for r in cases.values()}
-    worker = Worker(heap=3072, cpus=1, extra=True)
+    options = dict(heap=3072, cpus=1, extra=True, log_info=wave not in LEGACY)
+    worker = Worker(**options)
     failed = []
     if mode == "source":
         from .ninth import mirror
@@ -166,7 +172,7 @@ def main():
                 traceback.print_exc()
                 failed.append(r["issue"])
                 worker.close()
-                worker = Worker(heap=3072, cpus=1, extra=True)
+                worker = Worker(**options)
     finally:
         worker.close()
     if failed:

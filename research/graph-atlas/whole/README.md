@@ -8,6 +8,12 @@ This directory contains the cloud builds, numerical projections, tests and indep
 | [Eighth](EIGHTH.md) |28|Full source, example proof and [additional edges](DETAIL.md)|
 | [Ninth](NINTH.md) |215 including 32 primary|Prespecified transfer rule over all methods|
 | [Tenth](TENTH.md) |180 including 41 primary|Separate prespecified distance rule on 11 more projects|
+| [Eleventh](ELEVENTH.md) |313 including 45 primary|Evidence from pre-existing tests|
+| [Twelfth](TWELFTH.md) |178 including 26 primary|Source terms, data paths and input coverage|
+
+New intakes use the complete list of matched methods in the all projection. The prior projection preserves the first six matched log methods and ten stack methods for comparison. Neither projection limits the Java file list. The [frozen datasets](../atlas/legacy-production.txt) keep their original logging vocabulary. For new intakes the graph worker also recognizes logInfo within matched methods. It records the number of these calls, matched declarations owning at least one recognized call, and matched declarations owning none. Multiple matches in one declaration count once in the last two measurements. A matching name alone gives no proof the call ran.
+
+The [twelfth diagnostic](TWELFTH.md#two-checks-of-data-quality) found eight reports with matched logger methods but zero logging calls. Its isolated replay recovered 37 starting nodes. Rebuild with `sh whole/build.sh` in a fresh cloud RUN and execute `python -Bm unittest test_whole` in whole. The paired test checks the legacy vocabulary, exact name, method scope, producer reachability and stable graph digest.
 
 The 15 Sqoop examples are included in the 28. The [89 project-balanced controls](SAMPLE.md) are included in the 313. Do not pool overlapping groups. [Build limitations](RECOVERY.md), [depth and feasibility](EXTENDED.md), [site shuffles](PLACEBO.md), [edge ablations](EDGE.md), [line alignment](VERSIONS.md), [evidence loss](OBSERVATIONS.md), [unobserved roots](ROOTS.md), [patch lines](LINES.md), [learned rankers](CALIBRATION.md), [paired inference](INFERENCE.md) and [method inventory](PACKS.md) address separate questions.
 

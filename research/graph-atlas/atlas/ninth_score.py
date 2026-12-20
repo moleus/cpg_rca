@@ -10,6 +10,7 @@ import sys
 from .ninth import dest, expected, pairs, wave, write_csv
 from .report import by_key
 from .ninth_graph import observations
+from .target_paths import LEGACY
 from worker import modes
 
 variants = ("initialized", "distance", "stored", "supplied", "constant", "combined")
@@ -182,6 +183,8 @@ def evaluate(mode, k, row, census):
         "extra_unique",
         "extra_ambiguous",
     )
+    if wave not in LEGACY:
+        fields += ("logInfoCalls", "logOwners", "logWithoutCall")
     return dict(
         built=1,
         declarations=stats["methods"],

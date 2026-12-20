@@ -54,7 +54,10 @@ def files_for(files, scope, selected, prod):
 
 
 class Worker:
-    def __init__(self, heap=4096, cpus=2, signatures=None, detail=False, extra=False):
+    def __init__(
+        self, heap=4096, cpus=2, signatures=None, detail=False, extra=False, log_info=False
+    ):
+        self.log_info = log_info
         self.extra = extra
         self.detail = detail
         self.signatures = signatures
@@ -71,6 +74,7 @@ class Worker:
                     "-Xss4m",
                     *(["-Dwhole.detail=true"] if self.detail else []),
                     *(["-Dwhole.extra=true"] if self.extra else []),
+                    *(["-Dwhole.logInfo=true"] if self.log_info else []),
                     *(
                         ["-Dwhole.placebo=true"]
                         if os.getenv("WHOLE_PLACEBO") == "1"
