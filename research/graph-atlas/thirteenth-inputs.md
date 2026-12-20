@@ -36,12 +36,13 @@ perl atlas/ninth_gate.pl --thirteenth "$W/prospective-thirteenth" > "$W/thirteen
 
 ```sh
 export WHOLE_CLASSES="$RUN/thirteenth-classes"
-python3 -Bc 'from atlas.coverage_replay import build, Path, os; build(Path(os.environ["WHOLE_CLASSES"]))' "$W" &&
+python3 -Bm atlas.variable_census "$W" build &&
 python3 -Bm atlas.ninth_graph "$W" prior &&
 python3 -Bm atlas.ninth_graph "$W" all &&
 python3 -Bm atlas.ninth_score "$W" prior &&
 python3 -Bm atlas.ninth_score "$W" all &&
+python3 -Bm atlas.variable_census "$W" audit &&
 perl atlas/ninth_gate.pl --thirteenth "$W/prospective-thirteenth" prior all > "$W/thirteenth-gate.csv"
 ```
 
-Copy the eligibility, root counts, prior and all audits and summaries to whole/results/thirteenth as in the paired replay. From whole run `python3 -B ninth_replay.py --thirteenth --extract "$W"` and then rerun without extraction. Retain the graph fingerprint and all coverage counters for every revision.
+Copy the eligibility, root counts, prior and all audits and summaries to whole/results/thirteenth as in the paired replay. Include [variable-census](whole/VARIABLES.md) with its controls, declaration counts and path witnesses. From whole run `python3 -B ninth_replay.py --thirteenth --extract "$W"` and then rerun without extraction. Retain the graph fingerprint and all coverage counters for every revision.

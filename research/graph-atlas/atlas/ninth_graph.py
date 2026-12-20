@@ -112,6 +112,7 @@ def build(worker, r, mode, fingerprint):
     if wave not in LEGACY:
         assert 0 <= stats["logOwners"] <= stats["logs"]
         assert stats["logWithoutCall"] >= 0
+        assert "varSyntax" in stats and not stats.get("varRepeatedSyntax", 0)
     assert (
         stats.get("scannedSites", 0) + stats["unvisitedSites"]
         == stats["sourceInvocations"]
@@ -142,7 +143,8 @@ def main():
     assert (classes / "Whole.class").is_file()
     if wave not in LEGACY:
         assert (classes / "Coverage.class").is_file()
-        assert b"Coverage" in (classes / "Whole.class").read_bytes()
+        assert (classes / "VariableCoverage.class").is_file()
+        assert b"VariableCoverage" in (classes / "Whole.class").read_bytes()
     fingerprint = hashlib.sha256()
     for path in [
         Path(__file__),
