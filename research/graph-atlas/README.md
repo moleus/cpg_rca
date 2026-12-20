@@ -16,6 +16,8 @@ The new pass visits all 118,976,164 explicit calls and constructions. All 87,389
 
 [Twelfth result](whole/TWELFTH.md) · **7/26** with the predeclared joint score, **8/26** initialized, **11/26** with the secondary store/load score. The target is 21 hits.
 
+[Retrospective flow and context comparison](choice-twelfth.md) · [Test of the statistics freshness check](results/stats-control.csv) · The only extra flow hit over context names a different edit from the one that changes that check.
+
 [178 distinct parents](twelfth-inputs.md) · [Frozen ranking](twelfth-project.md) · [Queue handoff and target corrections](twelfth-review.md) · [Limits of promoting textual matches](evidence-budget.md)
 
 [Eleventh result and per-project breakdown](eleventh-results.md) · **11/45** with the predeclared test-call score, **3/22** without Qpid. The 80% target remains open.
