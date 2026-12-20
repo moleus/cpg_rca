@@ -140,6 +140,9 @@ def main():
     assert len(cases) == expected
     classes = Path(os.getenv("WHOLE_CLASSES", Path(os.environ["RUN"]) / "classes"))
     assert (classes / "Whole.class").is_file()
+    if wave not in LEGACY:
+        assert (classes / "Coverage.class").is_file()
+        assert b"Coverage" in (classes / "Whole.class").read_bytes()
     fingerprint = hashlib.sha256()
     for path in [
         Path(__file__),

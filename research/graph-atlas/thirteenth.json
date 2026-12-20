@@ -1,0 +1,70 @@
+{
+  "HTTPCLIENT": [
+    "httpcomponents-client",
+    "c24ea33dec27d0671d0d6b2451cda5b36832813b"
+  ],
+  "HTTPCORE": [
+    "httpcomponents-core",
+    "c14bda8e67b2df92c3b5f39b10d16a593b430e17"
+  ],
+  "JCS": [
+    "commons-jcs",
+    "1dcc5e7324458a58eb922e187e06ebeaba7ecceb"
+  ],
+  "JEXL": [
+    "commons-jexl",
+    "715969fa1b02ea85c57fa80fcbdad6d7502a1a99"
+  ],
+  "IVY": [
+    "ant-ivy",
+    "e82f1882b1fdc580fc1c5dcd0935115ad963a747"
+  ],
+  "AXIOM": [
+    "ws-axiom",
+    "65775448f334ca1245bebb3e806188ea15d5a45a"
+  ],
+  "FTPSERVER": [
+    "mina-ftpserver",
+    "3865deb64cf487baa81c86d3a380d3a5bd7f9a30"
+  ],
+  "MIME4J": [
+    "james-mime4j",
+    "fdeceac12155ff6b20346d53a2dec94648dc06e8"
+  ],
+  "JCRVLT": [
+    "jackrabbit-filevault",
+    "c46fd69923370996fc9f4bddd6df09742fcfe9c1"
+  ],
+  "CMIS": [
+    "chemistry-opencmis",
+    "9e49c685af9044a64cde0ab111792d74e914f4f2"
+  ],
+  "RAT": [
+    "creadur-rat",
+    "26743b89fae1379a42b90e155f80b7fd04940995"
+  ],
+  "ANY23": [
+    "any23",
+    "458219e5a396cedcc93b3debf4a6497ce424d167"
+  ],
+  "TILES": [
+    "tiles",
+    "2601bcd2d8c7c5f1dde663830093c426ffff3da4"
+  ],
+  "JDO": [
+    "db-jdo",
+    "f31eb5767ea6824a2c7f44ff00771e43c29250cf"
+  ],
+  "ORC": [
+    "orc",
+    "b16842897e23167e63bd52f87b5297ca05739e69"
+  ],
+  "PARQUET": [
+    "parquet-java",
+    "ff4201876590afcbec8a79937f6bcb595fdb2901"
+  ],
+  "TINKERPOP": [
+    "tinkerpop",
+    "4742e20e88ca52add23bb7d09036123aebaf0c70"
+  ]
+}

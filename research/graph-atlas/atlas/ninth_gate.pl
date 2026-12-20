@@ -2,10 +2,10 @@ use strict;
 use warnings;
 use List::Util qw(sum min);
 my $reviews=@ARGV && $ARGV[0] eq '--reviews' ? shift : '';
-my $later=@ARGV && $ARGV[0] =~ /\A--(?:tenth|eleventh|twelfth)\z/ ? shift : '';
+my $later=@ARGV && $ARGV[0] =~ /\A--(?:tenth|eleventh|twelfth|thirteenth)\z/ ? shift : '';
 my $wave=$later ? substr($later,2) : 'ninth';
-my %counts=(ninth=>215,tenth=>180,eleventh=>313,twelfth=>178);
-my %clean_counts=(ninth=>213,tenth=>179,eleventh=>311,twelfth=>175);
+my %counts=(ninth=>215,tenth=>180,eleventh=>313,twelfth=>178,thirteenth=>91);
+my %clean_counts=(ninth=>213,tenth=>179,eleventh=>311,twelfth=>175,thirteenth=>89);
 my %review_counts=(ninth=>32,tenth=>41,eleventh=>45);
 my ($folder,@runs)=@ARGV;
 die "expected results folder and optional prior, all, calibration\n" unless $folder;
@@ -58,6 +58,11 @@ my @models=qw(initialized shape graph shape_fusion fusion);
 my @paths=map { $_.'_targets' } qw(log values receiver wide exact calls backcall bothcall deep_values deep_receiver deep_bothcall raw_exact raw_methods prod_walk);
 my @compiler=qw(parsed syntax diagnostics declarations boundMethods nodes edges decl_local decl_parameter decl_instance decl_static boundAccess unboundAccess sourceInvocations siteSource siteOther siteUncertain unvisitedSites);
 my @obs=qw(anchors logMethods logs stack frameMethods frameCalls lines);
+if ($wave eq 'thirteenth') {
+    push @compiler,qw(unattributedVariable unattributedInitializer fromInitializer fromOuter fromLhs
+        rescuedInMethod recoveredNew recoveredInvocation recoveredSource recoveredOther recoveredUncertain stillAttached detached);
+    push @obs,qw(logInfoCalls logOwners logWithoutCall);
+}
 my @labels=qw(target_file declared_targets target_expr ambiguous_targets);
 my @ranks=qw(prior added unmatched ambiguous pool mapped store argument literal hard_pool hard_targets);
 my @meta=qw(strict frame_gold strict6 clean outside gold methods pool retrieved primary unique initialized old_dropped);
@@ -110,7 +115,7 @@ for my $k (sort keys %$pairs) {
             push @groups,'review/represented' if $e->{retrieved}>0;
             push @groups,'review/all_retrieved' if $e->{retrieved}==$e->{gold};
             if ($later) {
-                my $largest={twelfth=>'phoenix',eleventh=>'qpid-broker-j',tenth=>'falcon'}->{$wave};
+                my $largest={thirteenth=>'jackrabbit-filevault',twelfth=>'phoenix',eleventh=>'qpid-broker-j',tenth=>'falcon'}->{$wave};
                 push @groups,'review/other_projects' unless $e->{repo} eq $largest;
                 push @groups,'review/clearer_link' unless $label->{hypothesis} eq 'uncertain';
                 push @groups,'review/small_patch' if $e->{gold}<=5;
@@ -139,6 +144,13 @@ for my $k (sort keys %$pairs) {
             $r->{digest}=~/^[0-9a-f]{64}$/ && $r->{version}=~/^[0-9a-f]{64}$/;
         die "$k $tag calls" unless $r->{boundMethods}<=$r->{declarations} &&
             sum(@$r{qw(siteSource siteOther siteUncertain unvisitedSites)})==$r->{sourceInvocations};
+        if ($wave eq 'thirteenth') {
+            my $n=sum(@$r{qw(fromInitializer fromOuter fromLhs)});
+            die "$k $tag coverage" unless $n==sum(@$r{qw(recoveredNew recoveredInvocation)}) &&
+                $n==sum(@$r{qw(recoveredSource recoveredOther recoveredUncertain)}) &&
+                $r->{rescuedInMethod}<=$n && $r->{unvisitedSites}==$r->{stillAttached}+$r->{detached};
+            die "$k $tag logger" if $r->{logOwners}>$r->{logs} || $r->{logInfoCalls}>$r->{logs};
+        }
         die "$k $tag observations" unless $r->{anchors}==($tag eq 'prior'? min(6,$v->{logger}):$v->{logger}) &&
             $r->{stack}==($tag eq 'prior'? min(10,$v->{stack}):$v->{stack}) &&
             $r->{lines}==($tag eq 'prior'?0:$v->{frames});

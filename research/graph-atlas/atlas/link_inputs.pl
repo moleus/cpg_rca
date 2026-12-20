@@ -20,7 +20,7 @@ for my $prefix (@pick ? @pick : sort keys %$pins) {
     my @aliases = grep { $pins->{$_}[0] eq $repo } keys %$pins;
     my $pattern = join '|', @aliases;
     my (%links, %seen);
-    open my $history, '-|', @git, 'log','--no-merges','--format=%H %P %ct %s',$head or die $!;
+    open my $history, '-|', @git, 'log','--no-use-mailmap','--no-merges','--format=%H %P %ct %s',$head or die $!;
     while (<$history>) {
         my ($fix,$parent,$t,$s) = split / /, $_, 4;
         next unless length($parent) == 40 and defined $s and $s !~ /\brevert(?:ed|s|ing)?\b/i;

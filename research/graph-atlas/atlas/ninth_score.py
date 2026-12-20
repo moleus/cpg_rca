@@ -184,7 +184,10 @@ def evaluate(mode, k, row, census):
         "extra_ambiguous",
     )
     if wave not in LEGACY:
+        from .coverage_replay import counts
+
         fields += ("logInfoCalls", "logOwners", "logWithoutCall")
+        fields += tuple(counts)
     return dict(
         built=1,
         declarations=stats["methods"],

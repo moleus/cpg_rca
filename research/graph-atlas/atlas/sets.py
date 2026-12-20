@@ -34,9 +34,12 @@ eleventh = json.loads(Path("eleventh.json").read_text())
 eleventh_projects = list(dict.fromkeys(p for p, sha in eleventh.values()))
 twelfth = json.loads(Path("twelfth.json").read_text())
 twelfth_projects = list(dict.fromkeys(p for p, sha in twelfth.values()))
+thirteenth = json.loads(Path("thirteenth.json").read_text())
+thirteenth_projects = list(dict.fromkeys(p for p, sha in thirteenth.values()))
 prospective = {
     "ninth": ninth_projects, "tenth": tenth_projects, "eleventh": eleventh_projects,
     "twelfth": twelfth_projects,
+    "thirteenth": thirteenth_projects,
 }
 
 datasets = {
@@ -51,6 +54,7 @@ datasets = {
     "tenth": tenth,
     "eleventh": eleventh,
     "twelfth": twelfth,
+    "thirteenth": thirteenth,
 }
 
 

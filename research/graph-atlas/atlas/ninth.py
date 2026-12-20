@@ -13,7 +13,8 @@ from .variable_inputs import artifact, base
 
 wave = os.environ.get("ATLAS_INTAKE", "ninth")
 expected, projects = {
-    "ninth": (215, 8), "tenth": (180, 11), "eleventh": (313, 10), "twelfth": (178, 11)
+    "ninth": (215, 8), "tenth": (180, 11), "eleventh": (313, 10), "twelfth": (178, 11),
+    "thirteenth": (91, 13),
 }[wave]
 intake = datasets[wave]
 pairs = by_key(wave + "-pairs")
