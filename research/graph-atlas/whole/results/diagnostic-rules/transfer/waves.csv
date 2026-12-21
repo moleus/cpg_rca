@@ -1,0 +1,8 @@
+wave,no_trigger,complete,failed,field,dispatch,clause,paths,visited,base10,arm,n,repos,pool,pool_change,active,better,worse,top1,top3,top10,gains,losses,ties
+ninth,24,8,0,7,1,0,4387,43366,11,union,32,6,213988,0,0,0,0,3,7,11,0,0,1
+tenth,33,8,0,7,1,0,11745,100908,12,union,41,9,443014,0,0,0,0,2,6,12,0,0,8
+eleventh,43,2,0,2,0,0,4879,46345,11,union,45,8,827814,0,0,0,0,5,7,11,0,0,9
+twelfth,25,1,0,1,0,0,95,633,8,union,26,7,139216,0,0,0,0,1,3,8,0,0,1
+thirteenth,9,0,0,0,0,0,0,0,4,union,9,5,71599,0,0,0,0,1,1,4,0,0,1
+fourteenth,65,14,0,7,7,0,19740,232245,22,union,79,8,1417292,0,0,0,0,9,11,22,0,0,18
+fifteenth,6,2,0,1,1,0,4097,45515,4,union,8,4,158570,0,0,0,0,3,3,4,0,0,2
