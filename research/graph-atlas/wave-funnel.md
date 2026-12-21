@@ -70,3 +70,30 @@ export ATLAS_INTAKE=eleventh
 WHOLE_CLASSES="$LEGACY" python3 -Bm atlas.source_roots "$W" legacy whole/results/source-roots
 WHOLE_CLASSES="$COVERAGE" python3 -Bm atlas.source_roots "$W" coverage whole/results/source-roots
 ```
+
+## What changed when duplicate trees were compiled separately?
+
+[Independent counts](results/source-roots-summary.csv) · [Paired method changes](whole/results/source-roots/coverage-changes.csv) · [Per-group graphs](whole/results/source-roots/coverage-graphs.csv) · [Verifier](atlas/check_source_roots.pl)
+
+Across the same 32 parents each run processed 87,841 files, 521,606 explicit methods and 2,734,521 calls. All 32 historical graph digests reproduced. The split runs used 539 groups in total. The two changes have different effects.
+
+| Observation | Legacy joined | Legacy split | Coverage joined | Coverage split |
+| --- | ---: | ---: | ---: | ---: |
+| Bound methods | 242,940 | 491,683 | 242,940 | 491,683 |
+| Calls with source target | 426,334 | 884,550 | 426,334 | 884,550 |
+| Other executable target | 374,437 | 737,873 | 374,437 | 737,873 |
+| Uncertain target | 1,562,612 | 1,098,894 | 1,933,750 | 1,112,098 |
+| Unvisited site | 371,138 | 13,204 | 0 | 0 |
+| Bound variable accesses | 1,964,346 | 3,963,234 | 1,964,346 | 3,963,298 |
+| Unbound accesses | 42,994 | 92,637 | 457,108 | 105,401 |
+
+The coverage visitor reaches every site here. In the joined view the recovered calls all enter the uncertain category. Separating source roots helps bind more methods, with 1,099,061 compiler diagnostics across groups versus 745,364 in the joined run. Neither count establishes build correctness.
+
+The coverage split adds 68,530 methods with indexed expressions and loses none. Among the 521,606 keys, receiver reachability persists for 6,181, appears for 6,780 and disappears for 150. For value paths alone there are 5,408 gains and 76 losses. Traversing calls in either direction gives 68,352 gains and 11,854 losses. Replacing the joined view would discard evidence. Keep both analyses separate with method keys and source paths attached. A path assembled by splicing edges from different copies would need independent validation.
+
+All four views have the same edited-method counts. Of 97 edits, 97 have expressions, 37 have value paths, 39 have receiver paths and 49 have bidirectional call reach. Neither compiler gains or loses an edit in any of these categories when split. On the five difficult reports the receiver count remains six of 28. Even in SYNAPSE-1015 the split raises source-target calls from 20,446 to 53,159 while retaining the same five receiver-reachable edits of 22. No ranking improvement follows from these counts.
+
+```sh
+perl atlas/check_source_roots.pl > "$W/source-roots-summary.csv" &&
+cmp results/source-roots-summary.csv "$W/source-roots-summary.csv"
+```
