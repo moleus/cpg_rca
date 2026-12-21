@@ -1,5 +1,7 @@
 # Prospective transfer of the recovered error signals
 
+[Results and patch checks](sixteenth-review.md) · [Whole-tree evidence](whole/results/sixteenth/source-content.csv) · [Independent ranks](whole/results/sixteenth/evaluation/ranks.csv)
+
 ## Registration before collecting issue pages
 
 The [seven project pins](sixteenth.json) cover FreeMarker, jclouds, Marmotta, Pluto, Shindig, Velocity and XMLBeans. These are a convenience sample of Java projects with distinct repositories in the Apache Jira directory. XMLBeans resolves to the current poi-xmlbeans repository. Check the names, reports, changes, logs and pre-fix source fingerprints against the earlier collections including the fifteenth intake and peer records. Keep collection failures, empty projects and duplicates visible. Shared libraries and communities remain possible across distinct repositories.
