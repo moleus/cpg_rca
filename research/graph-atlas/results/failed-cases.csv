@@ -1,0 +1,241 @@
+wave,issue,repo,label,initial,recovered_rank,route,reports,pool,edits,retrieved,declared,expr,mapped,value,receiver,deep,hard,initialized,recovered,hit_with_path,hit_no_path,miss_with_path,miss_no_path,callee,caller,mixed,longer,disconnected,no_path_gained
+ninth,JSPWIKI-102,jspwiki,validation_config,4,4,callee,1,4158,1,1,1,1,1,0,0,1,0,1,1,1,0,0,0,0,0,0,0,0,0
+ninth,JSPWIKI-1171,jspwiki,checkpoint_state,6,6,mixed,1,5101,51,47,51,51,51,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+ninth,JSPWIKI-932,jspwiki,concurrency,4033,4033,mixed,1,4033,1,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+ninth,LENS-296,lens,validation_config,751,751,mixed,1,4261,2,1,2,2,2,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+ninth,LENS-342,lens,validation_config,13,13,callee,1,4517,2,2,2,2,2,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+ninth,LENS-427,lens,validation_config,301,301,disconnected,1,4437,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+ninth,LENS-433,lens,conversion_schema,326,326,callee,1,4576,2,2,2,2,2,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+ninth,LENS-439,lens,concurrency,16,16,callee,1,4459,6,6,6,6,6,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+ninth,LENS-703,lens,conversion_schema,40,40,mixed,1,5676,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+ninth,LENS-92,lens,conversion_schema,68,68,callee,1,3987,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+ninth,NUTCH-2386,nutch,conversion_schema,543,543,mixed,1,3517,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+ninth,NUTCH-3174,nutch,network_retry,1,1,mixed,1,3665,4,4,4,4,4,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+ninth,ODE-176,ode,concurrency,1,1,mixed,1,6668,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+ninth,ODE-177,ode,conversion_schema,31,31,mixed,1,6669,13,7,13,13,13,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+ninth,ODE-194,ode,failure_handling,3,3,mixed,1,6957,10,9,10,10,10,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+ninth,ODE-482,ode,lifecycle,5,5,mixed,1,7734,2,2,2,2,2,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+ninth,ODE-49,ode,validation_config,47,47,mixed,1,7676,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+ninth,ODE-601,ode,conversion_schema,572,572,mixed,1,8031,1,1,1,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+ninth,ODE-65,ode,checkpoint_state,536,536,mixed,1,7779,48,11,48,48,48,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+ninth,ODE-894,ode,checkpoint_state,1403,1403,disconnected,1,8572,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+ninth,OWB-1220,openwebbeans,conversion_schema,2,2,mixed,1,6344,1,1,1,1,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+ninth,ZEPPELIN-135,zeppelin,coordination,1,1,mixed,1,3355,5,5,5,5,5,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+ninth,ZEPPELIN-1833,zeppelin,lifecycle,130,130,disconnected,1,6883,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+ninth,ZEPPELIN-2048,zeppelin,checkpoint_state,54,54,callee,1,7457,2,2,2,2,2,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+ninth,ZEPPELIN-2515,zeppelin,lifecycle,19,19,mixed,1,8918,4,4,4,4,4,0,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+ninth,ZEPPELIN-286,zeppelin,lifecycle,2,2,callee,1,4102,10,10,10,10,10,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+ninth,ZEPPELIN-2988,zeppelin,failure_handling,9,9,mixed,1,8408,3,3,3,3,3,0,0,1,0,1,1,1,0,0,0,0,0,0,0,0,0
+ninth,ZEPPELIN-3818,zeppelin,uncertain,230,230,mixed,1,10756,8,4,8,8,8,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+ninth,ZEPPELIN-4072,zeppelin,validation_config,56,56,mixed,1,11235,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+ninth,ZEPPELIN-449,zeppelin,network_retry,32,32,mixed,1,6316,2,2,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+ninth,ZEPPELIN-5049,zeppelin,coordination,362,362,mixed,1,13789,3,1,3,3,3,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+ninth,ZEPPELIN-5897,zeppelin,validation_config,3,3,caller,1,13952,22,22,22,22,22,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+tenth,BROOKLYN-108,brooklyn-server,checkpoint_state,18718,18718,mixed,1,18718,2,0,2,2,2,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,BROOKLYN-120,brooklyn-server,lifecycle,9,9,mixed,1,28461,8,7,8,8,8,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+tenth,BROOKLYN-268,brooklyn-server,checkpoint_state,34,34,caller,1,23913,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,BROOKLYN-278,brooklyn-server,coordination,586,586,mixed,1,23964,2,1,2,2,2,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,BROOKLYN-313,brooklyn-server,failure_handling,4,4,mixed,1,24759,5,4,5,5,5,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+tenth,BROOKLYN-351,brooklyn-server,validation_config,518,518,mixed,1,25523,4,1,4,4,4,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,BROOKLYN-383,brooklyn-server,conversion_schema,2,2,mixed,1,26002,5,4,5,4,5,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+tenth,BROOKLYN-453,brooklyn-server,conversion_schema,786,786,mixed,1,27478,3,1,3,3,3,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,BROOKLYN-72,brooklyn-server,concurrency,40,40,mixed,1,18600,2,2,2,2,2,0,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,CHUKWA-487,chukwa,concurrency,104,104,mixed,1,3025,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+tenth,FALCON-1052,falcon,conversion_schema,5116,5116,mixed,1,5116,3,0,3,3,3,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,FALCON-1244,falcon,validation_config,139,139,mixed,1,5711,4,2,4,4,4,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,FALCON-1402,falcon,checkpoint_state,126,126,mixed,1,6597,2,2,2,2,2,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,FALCON-1487,falcon,validation_config,291,291,mixed,1,6898,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,FALCON-1702,falcon,conversion_schema,17,17,callee,1,8146,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,FALCON-1716,falcon,network_retry,116,116,mixed,1,8214,1,1,1,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,FALCON-1743,falcon,conversion_schema,16,16,mixed,1,8473,1,1,1,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,FALCON-1758,falcon,lifecycle,316,316,mixed,1,8214,9,1,9,9,9,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,FALCON-1882,falcon,conversion_schema,70,70,callee,1,8540,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,FALCON-1969,falcon,failure_handling,8826,8826,mixed,1,8826,1,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+tenth,FALCON-1986,falcon,conversion_schema,382,382,mixed,1,9022,2,2,2,2,2,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,FALCON-2084,falcon,validation_config,96,96,mixed,1,9119,4,3,4,4,4,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+tenth,FALCON-2125,falcon,uncertain,9294,9294,disconnected,1,9294,1,0,1,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,FALCON-2280,falcon,validation_config,7,7,mixed,1,9426,5,3,5,5,5,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+tenth,FALCON-577,falcon,conversion_schema,4268,4268,disconnected,1,4268,1,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+tenth,FALCON-616,falcon,failure_handling,281,281,mixed,1,4388,3,2,3,3,3,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,FALCON-702,falcon,validation_config,116,116,callee,1,4515,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,FALCON-760,falcon,conversion_schema,2,2,mixed,1,4672,10,10,10,10,10,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+tenth,FALCON-829,falcon,failure_handling,10,10,mixed,1,4984,5,5,5,5,5,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+tenth,GOBBLIN-905,gobblin,lifecycle,2,2,mixed,1,17417,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+tenth,HAMA-633,hama,coordination,1,1,mixed,1,2551,5,5,5,5,5,0,0,1,0,1,1,1,0,0,0,0,0,0,0,0,0
+tenth,HAMA-805,hama,lifecycle,261,261,mixed,1,3988,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+tenth,HAMA-950,hama,uncertain,4491,4491,mixed,1,4491,1,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+tenth,HAMA-973,hama,checkpoint_state,6,6,mixed,1,4470,7,6,7,7,7,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+tenth,JUDDI-91,juddi,conversion_schema,53,53,mixed,1,3123,113,113,113,113,113,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+tenth,JUDDI-985,juddi,uncertain,7977,7977,disconnected,1,7977,6,0,6,6,6,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+tenth,SCB-2255,servicecomb-java-chassis,network_retry,4,4,callee,1,18313,1,1,1,1,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+tenth,SCB-2857,servicecomb-java-chassis,lifecycle,13537,13537,mixed,1,13537,2,0,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+tenth,SCB-699,servicecomb-java-chassis,validation_config,30,30,mixed,1,9251,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+tenth,TWILL-120,twill,conversion_schema,1,1,callee,1,2313,11,11,11,11,11,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+tenth,WHIRR-363,whirr,checkpoint_state,2,2,mixed,1,717,6,5,6,6,6,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+eleventh,CONNECTORS-1010,manifoldcf,conversion_schema,11315,11315,mixed,1,11315,6,0,6,6,6,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+eleventh,CONNECTORS-1518,manifoldcf,uncertain,786,786,mixed,1,12995,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+eleventh,CONNECTORS-478,manifoldcf,failure_handling,92,92,callee,1,7379,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+eleventh,CONNECTORS-583,manifoldcf,failure_handling,50,50,callee,1,7867,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+eleventh,DIRSERVER-1894,directory-server,coordination,1,1,mixed,1,12543,3,3,3,3,3,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+eleventh,DIRSERVER-624,directory-server,concurrency,70,70,mixed,1,5626,3,3,3,3,3,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+eleventh,KNOX-2641,knox,checkpoint_state,85,85,mixed,1,11639,8,5,8,7,8,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+eleventh,QPID-1144,qpid-broker-j,lifecycle,43,43,callee,1,10523,2,2,2,2,2,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+eleventh,QPID-2152,qpid-broker-j,concurrency,4,4,mixed,1,15310,8,1,8,8,8,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+eleventh,QPID-2349,qpid-broker-j,checkpoint_state,1,1,mixed,1,15449,6,6,6,6,6,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+eleventh,QPID-300,qpid-broker-j,failure_handling,1,1,callee,1,5834,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+eleventh,QPID-3498,qpid-broker-j,lifecycle,1058,1058,mixed,1,15799,2,1,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+eleventh,QPID-5184,qpid-broker-j,conversion_schema,23229,23229,mixed,1,23229,13,0,13,13,13,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+eleventh,QPID-5205,qpid-broker-j,conversion_schema,235,235,mixed,1,29760,2,1,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+eleventh,QPID-5372,qpid-broker-j,lifecycle,3,3,caller,1,29814,5,3,5,5,5,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+eleventh,QPID-5787,qpid-broker-j,lifecycle,35,35,mixed,1,30789,11,7,11,11,11,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+eleventh,QPID-5791,qpid-broker-j,concurrency,7,7,caller,1,30592,1,1,1,1,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+eleventh,QPID-6018,qpid-broker-j,validation_config,297,297,disconnected,1,31356,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+eleventh,QPID-6066,qpid-broker-j,validation_config,530,530,mixed,1,31438,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+eleventh,QPID-6331,qpid-broker-j,lifecycle,28037,28037,mixed,1,28037,4,0,4,4,4,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+eleventh,QPID-6466,qpid-broker-j,checkpoint_state,1,1,mixed,1,28779,7,4,7,7,7,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+eleventh,QPID-6865,qpid-broker-j,coordination,926,926,mixed,1,29203,9,1,9,7,9,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+eleventh,QPID-6898,qpid-broker-j,validation_config,34,34,mixed,1,29289,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+eleventh,QPID-6968,qpid-broker-j,checkpoint_state,1541,1541,disconnected,1,28374,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+eleventh,QPID-7196,qpid-broker-j,concurrency,28815,28815,mixed,1,28815,1,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+eleventh,QPID-7857,qpid-broker-j,conversion_schema,3,3,mixed,1,26845,21,5,21,21,21,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+eleventh,QPID-8106,qpid-broker-j,coordination,403,403,mixed,1,27780,2,2,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+eleventh,QPID-8130,qpid-broker-j,conversion_schema,726,726,mixed,1,27509,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+eleventh,QPID-8344,qpid-broker-j,conversion_schema,1,1,mixed,1,28498,3,3,3,3,3,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+eleventh,QPID-8477,qpid-broker-j,uncertain,62,62,mixed,1,29925,1,1,1,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+eleventh,ROL-1916,roller,validation_config,26,26,mixed,1,6584,1,1,1,1,1,0,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+eleventh,ROL-2075,roller,conversion_schema,5,5,disconnected,1,5387,3,3,3,1,3,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+eleventh,SUREFIRE-1614,maven-surefire,lifecycle,474,474,mixed,1,6538,2,1,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+eleventh,SUREFIRE-1800,maven-surefire,validation_config,23,23,mixed,1,7803,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+eleventh,SUREFIRE-1869,maven-surefire,conversion_schema,19,19,mixed,1,8285,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+eleventh,SUREFIRE-2063,maven-surefire,conversion_schema,8443,8443,mixed,1,8443,2,0,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+eleventh,SUREFIRE-2135,maven-surefire,conversion_schema,291,291,callee,1,8475,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+eleventh,SYNAPSE-1015,synapse,concurrency,168,168,callee,1,28672,22,5,22,22,22,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+eleventh,SYNAPSE-131,synapse,uncertain,663,663,disconnected,1,6392,2,1,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+eleventh,SYNAPSE-136,synapse,uncertain,121,121,disconnected,1,6226,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+eleventh,SYNAPSE-692,synapse,lifecycle,8,8,mixed,1,17859,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+eleventh,SYNAPSE-887,synapse,checkpoint_state,76,76,disconnected,1,20066,2,1,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+eleventh,USERGRID-1056,usergrid,checkpoint_state,14778,14778,mixed,1,14778,3,1,3,3,3,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+eleventh,USERGRID-644,usergrid,conversion_schema,202,202,disconnected,1,14439,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+eleventh,USERGRID-647,usergrid,uncertain,15556,15556,mixed,1,15556,1,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+twelfth,CONTINUUM-1105,continuum,registration,13,13,mixed,1,2195,2,2,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+twelfth,CONTINUUM-1217,continuum,configuration,6,6,callee,1,2338,2,2,2,2,2,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+twelfth,CONTINUUM-1219,continuum,ordering,6,6,mixed,1,2338,2,2,2,2,2,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+twelfth,CONTINUUM-1513,continuum,configuration,11,11,callee,1,5204,3,3,3,3,3,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+twelfth,CONTINUUM-1978,continuum,unassessed,1,1,disconnected,1,4426,1,1,1,1,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+twelfth,CONTINUUM-1981,continuum,unassessed,2,2,mixed,1,4444,1,1,1,1,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+twelfth,CONTINUUM-1988,continuum,context_transfer,23,23,mixed,1,4426,12,11,12,12,12,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+twelfth,CONTINUUM-2207,continuum,context_transfer,18,18,mixed,1,6489,2,2,2,2,2,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+twelfth,CONTINUUM-2466,continuum,unassessed,181,181,mixed,1,6564,3,3,3,3,3,0,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+twelfth,MASSEMBLY-333,maven-assembly-plugin,configuration,115,115,callee,1,1718,2,2,2,2,2,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+twelfth,MASSEMBLY-510,maven-assembly-plugin,conversion_schema,9,9,mixed,1,1741,3,3,3,3,3,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+twelfth,MASSEMBLY-855,maven-assembly-plugin,context_transfer,23,23,mixed,1,1704,2,2,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+twelfth,MRELEASE-1022,maven-release,configuration,63,63,mixed,1,1920,3,3,3,3,3,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+twelfth,MRELEASE-1037,maven-release,unassessed,203,203,mixed,1,1908,2,2,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+twelfth,MRELEASE-1103,maven-release,unassessed,161,161,disconnected,1,1992,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+twelfth,MRELEASE-232,maven-release,validation_config,153,153,mixed,1,633,2,2,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+twelfth,MRELEASE-364,maven-release,validation_config,7,7,mixed,1,880,1,1,1,1,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+twelfth,MRELEASE-618,maven-release,context_transfer,13,13,mixed,1,1013,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+twelfth,MRELEASE-697,maven-release,context_transfer,55,55,mixed,1,1006,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+twelfth,MSHADE-366,maven-shade-plugin,validation_config,5,5,mixed,1,532,1,1,1,1,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+twelfth,MTOMCAT-151,tomcat-maven-plugin,unassessed,2,2,callee,1,318,1,1,1,1,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+twelfth,OMID-67,phoenix-omid,unassessed,94,94,mixed,1,1453,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+twelfth,PHOENIX-1005,phoenix,checkpoint_state,22,22,mixed,1,11336,3,2,3,3,3,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+twelfth,PHOENIX-4171,phoenix,field_only,23520,23520,caller,1,23520,1,0,1,1,1,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+twelfth,PHOENIX-4289,phoenix,representation,52,52,mixed,1,23674,7,3,7,7,7,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+twelfth,PHOENIX-4960,phoenix,checkpoint_state,13,13,caller,1,25444,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+thirteenth,HTTPCLIENT-1224,httpcomponents-client,unassessed,4,4,callee,1,4773,3,3,3,3,3,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+thirteenth,HTTPCLIENT-1340,httpcomponents-client,stale reuse marker,240,240,mixed,1,5380,3,3,3,3,3,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+thirteenth,HTTPCLIENT-2364,httpcomponents-client,resource identity,22,22,mixed,1,6779,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+thirteenth,HTTPCLIENT-856,httpcomponents-client,unassessed,5,5,mixed,1,2139,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+thirteenth,IVY-257,ant-ivy,observation too late,2538,2538,mixed,1,2538,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+thirteenth,IVY-59,ant-ivy,resource existence,4,4,mixed,1,1496,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+thirteenth,JDO-246,db-jdo,test expectation,653,653,disconnected,1,23324,2,2,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+thirteenth,PARQUET-363,parquet-java,validation boundary,105,105,mixed,1,6257,3,2,3,3,3,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+thirteenth,TINKERPOP-3120,tinkerpop,unassessed,1,1,mixed,1,18913,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+fourteenth,DRILL-1339,drill,shared state,21,21,mixed,1,17257,36,20,36,36,36,0,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-1878,drill,representation,1,1,callee,1,17703,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+fourteenth,DRILL-1948,drill,buffer,18119,18119,mixed,1,18119,1,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+fourteenth,DRILL-2197,drill,type rule,233,233,mixed,1,18151,1,1,1,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-2366,drill,type rule,201,201,mixed,1,19017,4,1,4,4,4,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-2375,drill,shared state,127,127,mixed,1,19462,1,1,1,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-2590,drill,type rule,19458,19458,disconnected,1,19458,1,0,1,1,1,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-2758,drill,lifecycle,174,174,mixed,1,20224,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+fourteenth,DRILL-3045,drill,configuration,165,165,mixed,1,23471,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-3245,drill,diagnostic,12,12,disconnected,1,22158,2,2,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+fourteenth,DRILL-3554,drill,type rule,23322,23322,disconnected,1,23322,1,0,1,1,1,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-3714,drill,async,1,1,callee,1,26206,24,15,24,24,24,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+fourteenth,DRILL-3944,drill,code generation,25713,25713,mixed,1,25713,1,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+fourteenth,DRILL-405,drill,shared state,16,16,mixed,1,9773,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+fourteenth,DRILL-4678,drill,dispatch,39,39,mixed,1,33788,50,1,50,50,50,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-4785,drill,planning,112,112,mixed,1,26845,4,1,4,4,4,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-4964,drill,lifecycle,5,5,disconnected,1,30744,2,2,2,2,2,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+fourteenth,DRILL-5032,drill,shared state,17,17,mixed,1,31230,28,12,28,28,28,0,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-5117,drill,code generation,31210,31210,callee,1,31210,1,0,1,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-5164,drill,code generation,6,6,caller,1,31428,3,3,3,3,3,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+fourteenth,DRILL-5544,drill,lifecycle,134,134,mixed,1,34745,2,1,2,2,2,0,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-5564,drill,async,35930,35930,caller,1,35930,1,0,1,1,1,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-5590,drill,buffer,581,581,mixed,1,35082,12,1,12,11,12,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-6734,drill,planning,787,787,mixed,1,45870,13,1,13,12,13,0,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-6746,drill,async,743,743,mixed,1,43399,3,1,3,3,3,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+fourteenth,DRILL-6764,drill,planning,43536,43536,disconnected,1,43536,1,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0
+fourteenth,DRILL-6999,drill,buffer,4,4,mixed,1,45566,2,2,2,2,2,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+fourteenth,DRILL-7079,drill,unassessed,1625,1625,mixed,1,48897,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-7153,drill,toolchain,2,2,mixed,1,49203,1,1,1,1,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+fourteenth,DRILL-7154,drill,planning,49368,49368,mixed,1,49368,4,0,4,4,4,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-7440,drill,code generation,14,14,mixed,1,49515,3,3,3,3,3,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-7919,drill,dispatch,54998,54998,mixed,1,54998,5,0,5,5,5,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-794,drill,type rule,295,295,mixed,1,15332,7,1,7,7,7,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,DRILL-802,drill,buffer,119,119,caller,1,12090,2,2,2,2,2,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,EMPIREDB-59,empire-db,representation,106,106,mixed,1,2957,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+fourteenth,MCHECKSTYLE-205,maven-checkstyle-plugin,boundary,8,8,callee,1,290,2,2,2,2,2,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+fourteenth,MCHECKSTYLE-26,maven-checkstyle-plugin,diagnostic,1,1,disconnected,1,99,1,1,1,1,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+fourteenth,MPIR-158,maven-project-info-reports-plugin,planning,9,9,mixed,1,349,2,2,2,2,2,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+fourteenth,MPMD-320,maven-pmd-plugin,representation,8,8,callee,1,425,1,1,1,1,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+fourteenth,PDFBOX-1323,pdfbox,dispatch,1,1,mixed,1,8020,5,4,5,5,5,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+fourteenth,PDFBOX-1595,pdfbox,representation,1,1,callee,1,8833,4,3,4,4,4,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+fourteenth,PDFBOX-1981,pdfbox,unassessed,12,12,mixed,1,8809,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PDFBOX-2214,pdfbox,boundary,347,347,mixed,1,9083,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+fourteenth,PDFBOX-3377,pdfbox,representation,23,23,callee,1,10434,2,2,2,2,2,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0
+fourteenth,PDFBOX-3742,pdfbox,representation,57,57,callee,1,10688,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PDFBOX-412,pdfbox,dispatch,1165,1165,mixed,1,8471,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PDFBOX-5350,pdfbox,representation,907,907,mixed,1,11885,1,1,1,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PDFBOX-5905,pdfbox,configuration,1,1,mixed,1,12109,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+fourteenth,PDFBOX-6008,pdfbox,shared state,649,649,callee,1,12191,7,3,7,7,7,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PIG-1064,pig,planning,281,281,mixed,1,10244,1,1,1,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PIG-1289,pig,planning,209,209,mixed,1,12479,1,1,1,1,1,0,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PIG-153,pig,shared state,7,7,caller,1,2055,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+fourteenth,PIG-1591,pig,diagnostic,614,617,mixed,1,14589,2,1,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+fourteenth,PIG-1731,pig,planning,14871,14871,mixed,1,14871,1,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+fourteenth,PIG-1739,pig,diagnostic,4,4,callee,1,14896,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+fourteenth,PIG-174,pig,lifecycle,36,36,mixed,1,2049,3,3,3,3,3,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PIG-1917,pig,representation,16449,16449,mixed,1,16449,3,0,3,3,3,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+fourteenth,PIG-2122,pig,representation,4,4,disconnected,1,16768,1,1,1,1,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+fourteenth,PIG-2606,pig,planning,266,266,mixed,1,18211,2,1,2,2,2,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PIG-2741,pig,configuration,2,2,caller,1,16477,2,2,2,2,2,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+fourteenth,PIG-315,pig,type rule,10,10,mixed,1,3716,2,2,2,2,2,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+fourteenth,PIG-3552,pig,dispatch,611,611,callee,1,18694,2,2,2,2,2,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PIG-399,pig,planning,4283,4283,mixed,1,4283,5,0,5,5,5,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PIG-416,pig,planning,19,20,mixed,1,4461,3,3,3,3,3,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PIG-428,pig,planning,4481,4481,mixed,1,4481,4,0,4,4,4,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PIG-452,pig,boundary,440,440,mixed,1,4537,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PIG-454,pig,shared state,95,95,mixed,1,4539,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PIG-5019,pig,diagnostic,12,12,mixed,1,18043,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+fourteenth,PIG-507,pig,unassessed,174,174,mixed,1,4922,2,1,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+fourteenth,PIG-522,pig,type rule,293,293,mixed,1,5498,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PIG-5335,pig,type rule,5,5,mixed,1,19155,1,1,1,1,1,0,0,1,0,1,1,1,0,0,0,0,0,0,0,0,0
+fourteenth,PIG-537,pig,planning,5271,5271,mixed,1,5271,1,0,1,1,1,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,PIG-5383,pig,representation,19235,19235,mixed,1,19235,1,0,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+fourteenth,PIG-790,pig,diagnostic,1,1,mixed,1,8885,18,18,18,18,18,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+fourteenth,PIG-913,pig,planning,369,369,caller,1,8660,2,1,2,2,2,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,SCM-123,maven-scm,unassessed,1,1,mixed,1,1282,5,5,5,5,5,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+fourteenth,SCM-216,maven-scm,representation,15,15,mixed,1,1940,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0
+fourteenth,SCM-441,maven-scm,boundary,383,383,mixed,1,2956,2,1,2,2,2,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+fourteenth,SCM-584,maven-scm,configuration,1,1,mixed,1,4193,2,2,2,2,2,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0
+fifteenth,CELEBORN-1424,celeborn,receiver,169,169,mixed,1,3638,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fifteenth,CELEBORN-2248,celeborn,initialization,6,1,disconnected,1,5538,3,3,3,3,3,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0
+fifteenth,HOP-4059,hop,dependency,67,67,callee,1,41981,9,8,9,9,9,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fifteenth,HOP-4189,hop,type rule,47,1,callee,1,41877,1,1,1,1,1,1,1,1,1,0,1,0,0,1,0,0,0,0,0,0,0
+fifteenth,HOP-4489,hop,representation,115,1,callee,1,43427,1,1,1,1,1,1,1,1,1,0,1,0,0,1,0,0,0,0,0,0,0
+fifteenth,OODT-427,oodt,empty input,335,6,mixed,1,9666,2,1,2,2,2,0,0,0,0,0,1,0,0,0,1,0,0,1,0,0,1
+fifteenth,OODT-7,oodt,representation,61,61,mixed,1,6286,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0
+fifteenth,PLC4X-163,plc4x,buffer,6157,6157,mixed,1,6157,2,0,2,2,2,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0

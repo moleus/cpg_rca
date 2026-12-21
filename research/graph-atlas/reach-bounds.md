@@ -49,3 +49,25 @@ prove atlas/reach_bounds.t atlas/drill_projection.t
 perl atlas/reach_bounds.pl | cmp - results/reach-bounds.csv
 perl atlas/drill_projection.pl "$W/fourteenth" | cmp - results/drill-projection.csv
 ```
+
+## Where 240 difficult reports fail
+
+[Per report](results/failed-cases.csv) · [Per original review tag, project and intake](results/failed-paths.csv) · [Verifier](atlas/failed_paths.pl)
+
+The same initialization hits 69 reports. Forty of these have at least one reachable edit under the unrestricted receiver search and 29 have none. A hit and a path in one report can refer to different edits. Of the 171 misses counted directly, 96 have a reachable edit and 75 lack one.
+
+On the 75, two reports have an edit reachable by following calls from an observation within 24 edges. The reverse search adds none. In 58 reports a walk must change direction to find an edit within 24 edges. Removing the depth limit from the undirected walk adds none. Fifteen have no positive call connection either. The call searches start at observed method owners. For each report the route column gives the first applicable call search, independently of the value search. Two callers sharing a helper can be connected in this graph without ever sharing data. A common caller can also pass real data between its callees. Mixing directions alone cannot tell those cases apart.
+
+| Original review tag | Reports | First retrieval edits / labelled edits | Initialized hits | Misses with a path | Misses without a path | Of the latter, mixed call walk |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| conversion_schema | 30 | 177 / 228 | 8 | 12 | 10 | 8 |
+| validation_config | 22 | 50 / 59 | 5 | 9 | 8 | 6 |
+| lifecycle | 20 | 49 / 73 | 7 | 7 | 6 | 5 |
+| checkpoint_state | 17 | 96 / 151 | 5 | 5 | 7 | 4 |
+| planning | 14 | 11 / 44 | 1 | 11 | 2 | 1 |
+| representation | 14 | 17 / 26 | 4 | 5 | 5 | 4 |
+| type rule | 9 | 8 / 19 | 2 | 7 | 0 | 0 |
+
+The review names vary by wave. Keep the original tags including the 14 unassessed and nine uncertain cases in the full tables. These tags come from patch inspection and are unavailable to a predictor. For planning, 11 misses already have some receiver route. Adding reach alone leaves the problem of selecting the right operator. For checkpoint state, seven misses lack such a path and three also lack a call connection. Persistent writes and later reads can be in separate invocations. The [expanded log experiment](failure-signals.md) recovered only one of the 75 from initialization, OODT-427, a motivating example.
+
+Recompute with `perl atlas/failed_paths.pl | cmp - results/failed-paths.csv` and `perl atlas/failed_paths.pl cases | cmp - results/failed-cases.csv`. The two outcome tables count edit reach per report once. Stage columns through mapped count methods. The hard column counts reports retaining an edit.
