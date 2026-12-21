@@ -1,10 +1,14 @@
 # RCA graph atlas — 2026-12-19
 
+[Next collection](fifteenth-inputs.md) · [Report-level training](whole/ANY-EDIT.md) · [Stack line and source evidence](whole/BODY-SIGNAL.md)
+
 [Independent Top 10 on 18 additional projects](whole/FOURTEENTH.md) · 23/79 difficult reports, 64 required · [Secondary checks](mechanism-scores.md#results-on-the-new-projects) · [Where the current graph runs out of evidence](reach-bounds.md)
 
 [What adjacent stack frames identify](site-pairs.md) · 81 of 153 difficult reports have a caller line and an adjacent callee · examples of nested calls and lambdas
 
 [All 271 variable audits](whole/ORIGINAL-WITNESSES.md) · [Changed lines and observed calls](witness-contact.md#full-replay-across-all-271-parents) · [Finding alternatives after a mismatched return](consistent-walk.md)
+
+To publish a checkpoint, stage its files from this directory and run `perl atlas/index_sums.pl > SHA256SUMS && git add SHA256SUMS && perl atlas/index_sums.pl --check`. The last step hashes every staged blob in the atlas. This prevents unrelated local work from altering a published digest. In d154b54 five entries described pending intake changes. The next manifest corrects them. On a clean checkout also run `shasum -a 256 -c SHA256SUMS`.
 
 [Local assignments and nullable returns](nullable-return.md) · FLINK-22966 moves from rank 79 to 2 · no change on 153 hard reports in other projects
 
