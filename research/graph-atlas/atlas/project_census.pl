@@ -5,7 +5,7 @@ use Time::HiRes qw(sleep);
 
 my ($root, $pause, $group) = @ARGV;
 die "expected mirror root\n" unless defined $root;
-die "unknown intake" if defined $group && $group !~ /\A(?:original|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth)\z/;
+die "unknown intake" if defined $group && $group !~ /\A(?:original|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth)\z/;
 $pause //= 0;
 $ENV{GIT_NO_LAZY_FETCH} = 1;
 $ENV{GIT_NO_REPLACE_OBJECTS} = 1;

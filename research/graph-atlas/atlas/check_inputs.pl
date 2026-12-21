@@ -17,8 +17,8 @@ die 'choose a single ledger mode' if defined($record) && (defined($reuse) || def
 
 my ($root, $peer, $book, $group) = @ARGV;
 $group //= 'ninth';
-my @waves = qw(ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth);
-my %count = (ninth => 215, tenth => 180, eleventh => 313, twelfth => 178, thirteenth => 91, fourteenth => 466, fifteenth => 91, sixteenth => 27);
+my @waves = qw(ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth);
+my %count = (ninth => 215, tenth => 180, eleventh => 313, twelfth => 178, thirteenth => 91, fourteenth => 466, fifteenth => 91, sixteenth => 27, seventeenth => 81);
 die "unknown intake" unless exists $count{$group};
 pop @waves until $waves[-1] eq $group;
 die "expected root and peer catalogue and casebook projections\n" unless defined $book;

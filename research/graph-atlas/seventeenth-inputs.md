@@ -28,3 +28,51 @@ From this directory, W holds the [peer projections](peer-ledger.md#replay-the-au
 shasum -a 256 -c results/seventeenth-lock.sha256 &&
 perl atlas/check_pins.pl seventeenth.json "$W/peer-hard-audit.csv" "$W/casebook-peer.txt"
 ```
+
+## Collection result
+
+The [registration](https://github.com/moleus/cpg_rca/commit/1bdb95b31b89844d17a63740e25e7a29e44e5aff) precedes downloading the 14 Jira pages. The [screen](results/seventeenth-link.csv) retains every project, including EventMesh and Metron with no matching fixed bugs. Of 3,325 fixed reports, 222 have recognizable log evidence. A single eligible commit is linked to 115. All 115 satisfy the time check. Modifications to existing production Java files leave [81 pairs](results/seventeenth-pairs.csv). All pairs, parents and trees are distinct.
+
+| Repository | Parents | Regular Java paths |
+| --- | ---: | ---: |
+| CarbonData | 32 | 33,549 |
+| Commons Compress | 2 | 396 |
+| Eagle | 18 | 27,952 |
+| Slider | 29 | 12,516 |
+| Total | 81 | 74,413 |
+
+The [tree inventory](results/seventeenth-census.csv) includes tests and examples. No tree has a link, submodule or nonregular Java entry. A complete inventory specifies the required inputs. Source byte verification and graph construction are separate checks. The first observation command failed because it expected the published inventory path. The recipe below checks that dependency before extracting observations. Both completed passes agree on all seven tables.
+
+The [historical check](results/seventeenth-overlap.csv) verifies the archive, peer and prior identities. All 4,819 earlier fingerprint rows are unchanged after adding the 27 from intake 16. The resulting 4,846-row ledger has SHA-256 `27a7ed1eb7756f805618d49f8b0b099b157c2b5631be151ee9e76f1173896180`. None of the 190 per-report production source fingerprints matches an earlier record. CARBONDATA-1781 has a normalized symptom in common with AVRO-2817 and three HDDS reports. This leaves 80 clean reports. Another five have within-project normalized repeats, leaving 75 before applying the difficulty criteria to the unique subset.
+
+The [observations](results/seventeenth-observations.csv) contain 430 log lines. In 36 reports only one line survives. Three reports have repeated [opaque identifiers](results/seventeenth-opaque.csv), all in CarbonData. No recognized identifier repeats at distinct absolute timestamps. This provides no basis for discarding methods based on event ordering.
+
+## Replay the selection
+
+Check the [page fingerprints](results/seventeenth-cohort.csv) before linking. The prior history extension needs the Jira pages and pinned Git trees for intakes 15 and 16 as described in [the previous recipe](sixteenth-inputs.md#recheck-the-collection). Use fresh history output paths. The history writer refuses to replace an existing extension.
+
+```sh
+set -eo pipefail
+D="$W/seventeenth"
+mkdir -p "$D"
+( echo prefix,issues,pages,fields_sha256
+  perl atlas/intake_pages.pl "$D" $(jq -r 'keys[]' seventeenth.json)
+) > "$D/check-cohort"
+cmp "$D/check-cohort" results/seventeenth-cohort.csv
+perl atlas/pin_trees.pl "$D" seventeenth.json > "$D/pins.log"
+perl atlas/check_pins.pl seventeenth.json "$W/peer-hard-audit.csv" "$W/casebook-peer.txt" | cmp - "$D/pins.log"
+perl atlas/link_inputs.pl "$W" seventeenth "$D/check-link" > "$D/check-pairs"
+cmp "$D/check-pairs" results/seventeenth-pairs.csv
+perl atlas/project_census.pl "$D" 0.06 seventeenth > "$D/check-census"
+cmp "$D/check-census" results/seventeenth-census.csv
+perl atlas/check_inputs.pl --reuse results/fifteenth-history.csv --extend "$D/h16" "$W" "$W/peer-hard-audit.csv" "$W/casebook-peer.txt" fifteenth | cmp - results/fifteenth-overlap.csv
+perl atlas/check_inputs.pl --reuse "$D/h16" --extend "$D/h17" "$W" "$W/peer-hard-audit.csv" "$W/casebook-peer.txt" sixteenth | cmp - results/sixteenth-overlap.csv
+shasum -a 256 "$D/h17"
+perl atlas/check_inputs.pl --reuse "$D/h17" "$W" "$W/peer-hard-audit.csv" "$W/casebook-peer.txt" seventeenth > "$D/check-overlap"
+perl atlas/project_observations.pl --seventeenth "$W" 90 > "$D/check-observations"
+perl atlas/project_observations.pl --seventeenth "$W" 90 --opaque > "$D/check-opaque"
+for t in link overlap observations opaque; do
+  cmp "$D/check-$t" "results/seventeenth-$t.csv"
+done
+ARCHIVE_INPUTS="$W" prove atlas/seventeenth_inputs.t
+```
