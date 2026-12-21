@@ -1,0 +1,21 @@
+issue,id,method,explicit_absent,explicit_present,other_visit_absent,other_visit_present,values,receiver
+CELEBORN-1424,1383,client/src/main/java/org/apache/celeborn/client/read/CelebornInputStream.java:429-472 createReader,0,1,0,0,21,18
+CELEBORN-2248,1098,client-spark/spark-3/src/main/java/org/apache/spark/shuffle/celeborn/SparkUtils.java:243-254 createColumnarHashBasedShuffleWriter,0,0,0,0,-1,-1
+CELEBORN-2248,1099,client-spark/spark-3/src/main/java/org/apache/spark/shuffle/celeborn/SparkUtils.java:272-295 createColumnarShuffleReader,0,0,0,0,-1,-1
+CELEBORN-2248,1108,client-spark/spark-3/src/main/java/org/apache/spark/shuffle/celeborn/SparkUtils.java:550-556 isCelebornSkewShuffleOrChildShuffle,0,0,0,0,-1,-1
+HOP-4059,10423,engine/src/main/java/org/apache/hop/www/HopServer.java:591-628 callStopHopServerRestService,0,2,0,0,5,5
+HOP-4059,31718,plugins/transforms/rest/src/main/java/org/apache/hop/pipeline/transforms/rest/Rest.java:296-337 setConfig,0,1,0,0,6,6
+HOP-4059,31719,plugins/transforms/rest/src/main/java/org/apache/hop/pipeline/transforms/rest/Rest.java:339-352 setTrustAll,0,1,0,0,5,5
+HOP-4059,31720,plugins/transforms/rest/src/main/java/org/apache/hop/pipeline/transforms/rest/Rest.java:354-379 setTrustStoreFile,0,1,0,0,5,5
+HOP-4059,31721,plugins/transforms/rest/src/main/java/org/apache/hop/pipeline/transforms/rest/Rest.java:381-383 searchForHeaders,0,1,0,0,-1,-1
+HOP-4059,31725,plugins/transforms/rest/src/main/java/org/apache/hop/pipeline/transforms/rest/Rest.java:609-628 allowMethods,0,1,0,0,-1,-1
+HOP-4059,31716,plugins/transforms/rest/src/main/java/org/apache/hop/pipeline/transforms/rest/Rest.java:81-85 createMultivalueMap,0,2,0,0,-1,11
+HOP-4059,31717,plugins/transforms/rest/src/main/java/org/apache/hop/pipeline/transforms/rest/Rest.java:87-294 callRest,0,2,0,0,3,3
+HOP-4059,31726,plugins/transforms/rest/src/main/java/org/apache/hop/pipeline/transforms/rest/RestData.java:99-121 RestData,0,0,0,0,3,3
+HOP-4189,19334,plugins/tech/avro/src/main/java/org/apache/hop/avro/transforms/avrodecode/AvroDecode.java:155-222 getStandardHopObject,0,1,0,0,2,2
+HOP-4489,9863,engine/src/main/java/org/apache/hop/resource/ResourceUtil.java:63-194 serializeResourceExportInterface,0,2,0,0,2,2
+OODT-427,4236,filemgr/src/main/java/org/apache/oodt/cas/filemgr/structs/query/QueryResult.java:79-88 convertMetadataToString,0,1,0,0,-1,-1
+OODT-427,4237,filemgr/src/main/java/org/apache/oodt/cas/filemgr/structs/query/QueryResult.java:90-96 concatMetadataIntoString,0,1,0,0,-1,-1
+OODT-7,3437,metadata/src/main/java/org/apache/oodt/cas/metadata/extractors/ExternConfigReader.java:53-133 parseConfigFile,0,1,0,0,15,15
+PLC4X-163,3750,plc4j/spi/src/main/java/org/apache/plc4x/java/spi/generation/ReadBuffer.java:50-52 hasMore,0,0,0,0,-1,-1
+PLC4X-163,3767,plc4j/spi/src/main/java/org/apache/plc4x/java/spi/generation/StaticHelper.java:25-34 COUNT,0,0,0,0,-1,-1
