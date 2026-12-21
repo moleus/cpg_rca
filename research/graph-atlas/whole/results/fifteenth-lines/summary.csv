@@ -1,0 +1,9 @@
+view,mode,group,reports,edits,reached,reached_reports,with_old,with_old_reports,intersects,intersects_reports,beside_insertion,beside_insertion_reports
+all,receiver,intake,91,403,176,51,161,46,62,19,11,8
+all,receiver,primary,8,20,11,5,9,4,0,0,0,0
+all,values,intake,91,403,139,50,130,45,43,17,7,7
+all,values,primary,8,20,10,5,8,4,0,0,0,0
+prior,receiver,intake,91,403,174,50,160,46,60,19,10,7
+prior,receiver,primary,8,20,11,5,9,4,0,0,0,0
+prior,values,intake,91,403,138,50,129,45,41,17,7,7
+prior,values,primary,8,20,10,5,8,4,0,0,0,0
