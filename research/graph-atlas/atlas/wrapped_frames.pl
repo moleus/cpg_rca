@@ -17,7 +17,8 @@ if (defined $ENV{STACK_PROJECTIONS}) {
     open $projection, '>:encoding(UTF-8)', $ENV{STACK_PROJECTIONS} or die $!;
     print $projection "issue\tstem\tmethod\tline\n";
 }
-my %counts = (original=>271, ninth=>215, tenth=>180, eleventh=>313, twelfth=>178, thirteenth=>91, fourteenth=>466);
+my %counts = (original=>271, ninth=>215, tenth=>180, eleventh=>313, twelfth=>178, thirteenth=>91, fourteenth=>466,
+    fifteenth=>91, sixteenth=>27, seventeenth=>81);
 
 sub measure {
     my ($positions,$edits) = @_;

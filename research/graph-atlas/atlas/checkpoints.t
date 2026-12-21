@@ -33,6 +33,12 @@ for my $w (qw(thirteenth fourteenth fifteenth sixteenth)) {
     compare("results/$w-witness.csv",'census_check',$w);
 }
 compare('results/original-strict.csv','original_review');
+compare('results/remote-distance-cases.csv','remote_distance','cases');
+compare('results/remote-distance.csv','remote_distance');
+compare('results/explicit-groups.csv','explicit_groups');
+for my $w (qw(thirteenth fourteenth fifteenth sixteenth)) {
+    compare("results/frame-$w.csv",'frame_sensitivity',"results/wrapped-$w.csv");
+}
 compare('results/first-exit.csv','first_exit');
 compare('results/first-exit-summary.csv','first_exit','--summary');
 compare('results/endpoint-callers.csv','endpoint_callers');
