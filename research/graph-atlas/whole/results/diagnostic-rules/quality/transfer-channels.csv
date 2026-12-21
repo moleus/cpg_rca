@@ -1,0 +1,5 @@
+channel,reports,absent,one,median,total,maximum
+logs,240,0,70,3.0,2475,187
+headers,240,116,70,1.0,261,11
+frames,240,108,2,5.5,4288,129
+extra,240,236,2,0.0,14,6
