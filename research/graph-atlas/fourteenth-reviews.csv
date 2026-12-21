@@ -1,0 +1,80 @@
+issue,hypothesis,patch_observation
+DRILL-1339,shared state,Active query profiles use an ephemeral store and persist selected state changes separately.
+DRILL-1878,representation,The log path now comes from the absolute file URI instead of concatenating a scheme and a platform path.
+DRILL-1948,buffer,The Parquet page reader repeats the buffer fill while space remains. The previous call could return after a partial read.
+DRILL-2197,type rule,Left join conversion of a required input now exempts MAP.
+DRILL-2366,type rule,Nested vector lookup moves from MapVector to the more general AbstractMapVector and handles missing entries.
+DRILL-2375,shared state,Generated evaluation resets the index before reuse.
+DRILL-2590,type rule,The cast table removes a group of accepted conversions including integer types.
+DRILL-2758,lifecycle,Writer cleanup moves the parent and incoming cleanup calls later in the same routine.
+DRILL-3045,configuration,The planner allocator takes its initial size and upper bound from settings in place of fixed constants.
+DRILL-3245,diagnostic,The aggregate implementation changes its rejection of unsupported input types and its list of function names.
+DRILL-3554,type rule,TIME changes position in the precedence table and disappears from a cast rule.
+DRILL-3714,async,RPC failure handling forwards a coordination ID and a failure through the connection into the outstanding request map.
+DRILL-3944,code generation,Generated directory code splits on a literal slash in place of a private field reference.
+DRILL-405,shared state,The reader clears all fields of its output.
+DRILL-4678,dispatch,Metadata queries get a Janino provider installed for the thread and the plan.
+DRILL-4785,planning,The LIMIT 0 rewrite checks whether the scans allow execution in a single fragment.
+DRILL-4964,lifecycle,Two metastore exception handlers drop the immediate rethrow so the existing retry path can be used.
+DRILL-5032,shared state,Hive scans and generated reader signatures adopt a table with a column cache and rebuild partition wrappers.
+DRILL-5117,code generation,Code generation initializes its count to one instead of zero.
+DRILL-5164,code generation,Join code generation now rotates output blocks at several sites.
+DRILL-5544,lifecycle,The writer closes and clears the stores during rollover.
+DRILL-5564,async,Page reads change queue synchronization and check shutdown before scheduling another read.
+DRILL-5590,buffer,Batch finalization writes missing columns with a safe vector setter at the current record count.
+DRILL-6734,planning,JDBC subscans now carry the column list through construction and retrieval.
+DRILL-6746,async,Timed queue polling allows a waiting thread to recheck whether execution should continue.
+DRILL-6764,planning,The top projection computes right input indices with an offset for the extra column.
+DRILL-6999,buffer,Filter reconstruction slices the shared data buffer by each filter length and advances the offset.
+DRILL-7079,unassessed,Retained without a mechanism claim.
+DRILL-7153,toolchain,The visitor invocation now supplies explicit generic type arguments.
+DRILL-7154,planning,The planner passes the query context into buffered operator discovery.
+DRILL-7440,code generation,Holder selection now distinguishes a repeated dictionary from other dictionary modes.
+DRILL-7919,dispatch,The nullable reader factory adds DECIMAL branches returning a dictionary variable decimal reader.
+DRILL-794,type rule,Arithmetic functions share scale and precision computation and the subtract annotation uses the addition scale rule.
+DRILL-802,buffer,Conversion routines clear the buffer before reuse.
+EMPIREDB-59,representation,The HSQL dialect emits FLOAT without the fixed precision of 80.
+MCHECKSTYLE-205,boundary,Null file keys no longer enter the violation map at two insertion sites.
+MCHECKSTYLE-26,diagnostic,The empty input branch logs and returns in place of throwing an exception.
+MPIR-158,planning,Artifact file mapping traverses the dependency tree and looks up project artifacts by key.
+MPMD-320,representation,Classpath construction decodes the URL path and converts it to a platform file path.
+PDFBOX-1323,dispatch,The composite font propagates the substitution flag from its descendant font.
+PDFBOX-1595,representation,The parser tracks trailer and object offsets and checks the startxref position.
+PDFBOX-1981,unassessed,Retained without a mechanism claim.
+PDFBOX-2214,boundary,Graphics restore checks that the stack contains more than the base state.
+PDFBOX-3377,representation,Font file selection excludes the fonts-dot prefix even with a recognized extension.
+PDFBOX-3742,representation,The inline image boundary check inspects the neighboring operator and recognizes Q and EMC.
+PDFBOX-412,dispatch,Embedded font rendering checks the symbol character map for a nonzero glyph.
+PDFBOX-5350,representation,The target character map is parsed from the random access input.
+PDFBOX-5905,configuration,The font fallback list for Dingbats includes DejaVuSans.
+PDFBOX-6008,shared state,Extended graphics state construction now passes the resource cache through.
+PIG-1064,planning,Multi-input grouping now checks the inner plans for star projections.
+PIG-1289,planning,Filter pushdown now checks inner and outer flags on the other join branches.
+PIG-153,shared state,Materialized results use the plan root as a map key in place of the old source key.
+PIG-1591,diagnostic,The handler rethrows the caught cause wrapped in an Error.
+PIG-1731,planning,Equality of function expressions drops the comparison of the entire enclosing plan.
+PIG-1739,diagnostic,Failed temporary stores pass the reporting condition even when successful temporary stores are skipped.
+PIG-174,lifecycle,Pipeline finalization changes alongside default input and output handle setup.
+PIG-1917,representation,Native command parameters now pass through a property unquoting step.
+PIG-2122,representation,The shell reader receives the execution context and substitutes parameters while reading.
+PIG-2606,planning,Union and join validation explicitly check for duplicate input aliases.
+PIG-2741,configuration,The context restores serialized command line arguments to the interpreter state.
+PIG-315,type rule,Type checking distinguishes an algebraic function whose first argument is a projection.
+PIG-3552,dispatch,URI checks recognize the viewfs scheme.
+PIG-399,planning,The limit node loses its stored input and visitor handling changes with it.
+PIG-416,planning,The plan for an alias gets a generated store before compilation.
+PIG-428,planning,Projection substitution now takes the old operator as well as the new operator.
+PIG-452,boundary,Projection returns a successful status where it used to return the null status.
+PIG-454,shared state,An explicit reset clears the key field and key type.
+PIG-5019,diagnostic,The logging path drops a per-object weak map and its associated warning call.
+PIG-507,unassessed,Retained without a mechanism claim.
+PIG-522,type rule,Unary negation now receives its result type from the logical operator.
+PIG-5335,type rule,An unresolved named projection gets a byte array field schema with a fresh ID.
+PIG-537,planning,Split insertion now rewires all successors before processing additional branches.
+PIG-5383,representation,ORC conversion changes the handling of raw bytes and conversion failures.
+PIG-790,diagnostic,The type error includes the alias and both operand types.
+PIG-913,planning,The rewrite removes the limit and reconnects its neighbors in multiple branches.
+SCM-123,unassessed,Retained without a mechanism claim.
+SCM-216,representation,The CVS module name loses a leading slash before use.
+SCM-441,boundary,The Git command checks the version name and uses a default when it is missing.
+SCM-584,configuration,The clone command receives the requested branch name when a branch was specified.

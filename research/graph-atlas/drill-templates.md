@@ -1,5 +1,7 @@
 # Drill has Java source templates in every parent
 
+The [JDK recovery log](whole/results/fourteenth/parser-recovery.csv) has 2,621 entries spanning 36 paths and 238 distinct path and blob pairs. Checked each against the original parent and the per-parent parser totals. Only four of those entries occur in a modified production file. The four reports are DRILL-1058, DRILL-2851, DRILL-5032 and DRILL-6547. Only DRILL-5032 enters the registered primary population. A recovery in an unchanged file can still affect symbol resolution elsewhere.
+
 [Check](atlas/drill_templates.pl) · [Per-report counts](results/drill-templates.csv) · [Input contract](fourteenth-inputs.md)
 
 All 130 parents have .java paths under codegen/templates. There are 11,447 such occurrences among 327,158 Java entries, with 145 distinct paths and 1,014 distinct combinations of path and Git blob ID. The frozen production rule accepts every one. This count uses paths. The number of compiler failures needs a separate measurement.

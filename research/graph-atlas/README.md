@@ -10,7 +10,9 @@
 
 [What can be recovered on 153 hard reports?](mechanism-scores.md) · 704/704 edits mapped · 46 initialized hits · 28 after hard pruning · 49 for an exploratory observation rule
 
-[Next independent test](fourteenth-inputs.md) · 466 new commit pairs in 18 repositories · 575,415 Java file occurrences · [History pins](fourteenth.json)
+[Fourteenth test](fourteenth-inputs.md) · 466 new commit pairs in 18 repositories · 575,415 Java file occurrences · [History pins](fourteenth.json)
+
+[79 difficult cases before graph expansion](fourteenth-review.md) · 15 without any retrieved edit · 22 prior hits · [Evidence availability](whole/FOURTEENTH-QUALITY.md)
 
 [Drill templates](drill-templates.md) · 13 fixes touch code generation templates · 2 have only templates among the eligible files
 
