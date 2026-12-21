@@ -1,0 +1,30 @@
+{
+  "FREEMARKER": [
+    "freemarker",
+    "38c05a7f08992483845074399351cfab7e577b10"
+  ],
+  "JCLOUDS": [
+    "jclouds",
+    "554418e58ac8b2fb155adfd026d3b363dc469af6"
+  ],
+  "MARMOTTA": [
+    "marmotta",
+    "28c9b8b0791ea1693578af302981a1358e56933d"
+  ],
+  "PLUTO": [
+    "portals-pluto",
+    "518f3fb9fd6d3c79518c3bce8130c186906dfc5b"
+  ],
+  "SHINDIG": [
+    "shindig",
+    "8f3c3d5c77f5324bad56a5a62da28657fe9112a0"
+  ],
+  "VELOCITY": [
+    "velocity-engine",
+    "34f4143202b9408117cd420995cad0c955960d8a"
+  ],
+  "XMLBEANS": [
+    "poi-xmlbeans",
+    "c1570570ec1a711316678b5e775dd989854d0a57"
+  ]
+}
