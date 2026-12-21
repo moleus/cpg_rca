@@ -21,3 +21,28 @@ A walk can visit the same original node in different states. For a repeated node
 ### Controls
 
 Ten Java fixtures are parsed and attributed only, each in both modes. The positive static and instance examples take six edges. Shadowing either field with a local and writing a different class's same-named static field give no route. A four-edge shortest witness can bypass a seven-edge static route. One fixture has a 12-edge static walk with no simple witness. Another has a 12-edge cyclic walk and a 19-edge simple alternative. A 24-edge route succeeds and 25 fails. An initial cycle fixture passed source() as an argument and accidentally provided an operand shortcut. The final fixture places the source inside the shared callee so that the repeated node is required.
+
+A second [forward enumerator](../atlas/test_original_witness.py) starts at edited expressions in tiny graph dumps. It tries every allowed walk up to 24 edges and examines completed node sequences for the same declaration ID. This implementation uses neither product states nor reverse search. It agrees on [520 distances](results/original-witness/oracle.csv), including absences, for 52 programs, two modes and five rules. The two-field controls exercise both transfer orders. Other cases include unresolved receivers, a return to a different invocation, and a local use that bypasses the declaration.
+
+## Reproduction on the cloud host
+
+Prepare O as in the [full-root replay](FULL-ROOTS.md#reproduction-in-the-cloud), including full-roots, full-replay with its original classes and both Git mirrors. Use the same JDK 21.0.13 and Python 3.13.5. Run in research/graph-atlas with Git history for [the historical compiler](https://github.com/moleus/cpg_rca/commit/fe1290845ba0f04d8c3078d90365deb353613efa). Choose a fresh scratch directory F outside O and the checkout. Use absolute paths.
+
+```sh
+export PYTHONHASHSEED=0 ATLAS="$PWD" PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
+unset WHOLE_PLACEBO WHOLE_SWAP ATLAS_ORDER_ALL
+python -Bm atlas.original_witness "$O" "$F" build
+python -Bm atlas.test_original_witness "$O" "$F"
+python -Bm atlas.original_witness "$O" "$F" run --group pilot
+python -Bm atlas.original_witness "$O" "$F" tables --group pilot
+python -Bm atlas.original_witness "$O" "$F" run
+python -Bm atlas.original_witness "$O" "$F" tables
+```
+
+The two pilot commands are optional. For the parallel cloud run replace the unrestricted run command with three disjoint runs, using `--lane 1 --heap 5520`, `--lane 2 --heap 4660` and `--lane 3 --heap 3580`. Lanes prioritize strict reports. Checkpoint writes are atomic. Resuming verifies the historical fingerprint, observer build, inputs and stored payload. An unexpected mismatch stops the run. Use `tables --group strict` for the intermediate subset. Final tables go under F/all, tests under F. The [table code](../atlas/original_witness_tables.py) reads only compact checkpoints. It never needs a full graph dump for a repository.
+
+## Pilot and two different call sites
+
+The first four parents reproduce all eight edited methods, 29,027 file occurrences and 257,694 methods. Four edits have a direct role. FLINK-9842 has two off-root edits with receiver distance five. For method ID 33630, a write to executor at JobSubmitHandler.java line 73 goes through instance declaration 720528 at line 64 to a read at line 127. The value is an operand to supplyAsync. A result returns to loadJobGraph at line 96.
+
+For this same edit a simple static route costs 13 edges. For the other edit (27928) it costs 19. Both pass through the static field contextEnvironmentFactory in ExecutionEnvironment.java. Node 315922 stores to declaration 315124 and node 315814 reads it. However both routes first enter checkNotNull from a different invocation than the one receiving its result at line 1250. Even the five-edge ordinary witness for 27928 passes an argument at site 620972 of Tuple2.of and returns to 7475. A single invocation cannot realize that pairing. The ID check establishes field identity while leaving this other source of error visible.
