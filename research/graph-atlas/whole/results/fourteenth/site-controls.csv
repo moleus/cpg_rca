@@ -1,0 +1,7 @@
+fixture,mode,length,entered,returned,conflicts,missing,matched,stored,supplied,accepted
+mismatch,0,5,13,17,1,0,0,0,0,0
+matched_detour,0,5,13,13,0,0,1,0,0,1
+mismatch,1,5,13,17,1,0,0,0,0,0
+matched_detour,1,5,13,13,0,0,1,0,0,1
+field,0,8,15,19,0,0,0,1,1,1
+field,1,8,15,19,0,0,0,1,1,1
