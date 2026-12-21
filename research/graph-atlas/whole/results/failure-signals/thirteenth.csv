@@ -1,0 +1,10 @@
+wave,issue,repo,base,pool,observed,additions,invalid,before,after,marked,edited,baseline,original,recovered,paths
+thirteenth,HTTPCLIENT-1224,httpcomponents-client,initialized,4773,107,0,0,,,0,0,4,4,4,4
+thirteenth,HTTPCLIENT-1340,httpcomponents-client,initialized,5380,92,0,0,,,0,0,240,240,240,240
+thirteenth,HTTPCLIENT-2364,httpcomponents-client,initialized,6779,12,0,0,,,0,0,22,22,22,22
+thirteenth,HTTPCLIENT-856,httpcomponents-client,initialized,2139,171,0,0,,,0,0,5,5,5,5
+thirteenth,IVY-257,ant-ivy,initialized,2538,1,0,0,,,0,0,2538,2538,2538,2538
+thirteenth,IVY-59,ant-ivy,initialized,1496,2,0,0,,,0,0,4,4,4,4
+thirteenth,JDO-246,db-jdo,initialized,23324,5,0,0,,,0,0,653,653,653,653
+thirteenth,PARQUET-363,parquet-java,initialized,6257,4,0,0,,,0,0,105,105,105,105
+thirteenth,TINKERPOP-3120,tinkerpop,initialized,18913,3,0,0,,,0,0,1,1,1,1

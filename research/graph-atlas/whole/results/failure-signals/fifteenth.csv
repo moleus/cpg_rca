@@ -1,0 +1,17 @@
+wave,issue,repo,base,pool,observed,additions,invalid,before,after,marked,edited,baseline,original,recovered,paths
+fifteenth,CELEBORN-1424,celeborn,initialized,3638,1,0,0,,,0,0,169,169,169,169
+fifteenth,CELEBORN-1424,celeborn,fusion,3638,1,0,0,,,0,0,80,80,80,80
+fifteenth,CELEBORN-2248,celeborn,initialized,5538,8,0,0,initialization,initialization,1,1,6,1,1,1
+fifteenth,CELEBORN-2248,celeborn,fusion,5538,8,0,0,initialization,initialization,1,1,34,1,1,1
+fifteenth,HOP-4059,hop,initialized,41981,5,6,0,,,0,0,67,67,67,67
+fifteenth,HOP-4059,hop,fusion,41981,5,6,0,,,0,0,43,43,43,43
+fifteenth,HOP-4189,hop,initialized,41877,2,6,0,,cast,6,1,47,47,1,1
+fifteenth,HOP-4189,hop,fusion,41877,2,6,0,,cast,6,1,33,33,1,1
+fifteenth,HOP-4489,hop,initialized,43427,2,1,0,,charset,31,1,115,115,1,1
+fifteenth,HOP-4489,hop,fusion,43427,2,1,0,,charset,31,1,48,48,1,1
+fifteenth,OODT-427,oodt,initialized,9666,2,1,0,,negative_end,6,1,335,335,6,6
+fifteenth,OODT-427,oodt,fusion,9666,2,1,0,,negative_end,6,1,338,338,3,3
+fifteenth,OODT-7,oodt,initialized,6286,1,0,0,,,0,0,61,61,61,61
+fifteenth,OODT-7,oodt,fusion,6286,1,0,0,,,0,0,7,7,7,7
+fifteenth,PLC4X-163,plc4x,initialized,6157,20,0,0,,,0,0,6157,6157,6157,6157
+fifteenth,PLC4X-163,plc4x,fusion,6157,20,0,0,,,0,0,1937,1937,1937,1937

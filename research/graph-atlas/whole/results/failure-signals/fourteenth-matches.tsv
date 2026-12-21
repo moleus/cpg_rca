@@ -1,0 +1,7 @@
+wave	issue	id	method	edited	path	negative_end	charset	cast	initialization
+fourteenth	PIG-1591	2005	contrib/zebra/src/java/org/apache/hadoop/zebra/types/CsvZebraTupleOutput.java:168-213 writeTuple	0	-1	0	0	1	0
+fourteenth	PIG-1591	2011	contrib/zebra/src/java/org/apache/hadoop/zebra/types/CsvZebraTupleOutput.java:247-288 writeMap	0	-1	0	0	1	0
+fourteenth	PIG-1591	2139	contrib/zebra/src/java/org/apache/hadoop/zebra/types/TypesUtils.java:139-164 checkColumn	0	-1	0	0	1	0
+fourteenth	PIG-1591	7153	src/org/apache/pig/data/DataType.java:94-112 findType	0	-1	0	0	1	0
+fourteenth	PIG-399	1802	src/org/apache/pig/data/DataType.java:69-84 findType	0	10	0	0	1	0
+fourteenth	PIG-416	1846	src/org/apache/pig/data/DataType.java:69-84 findType	0	10	0	0	1	0
