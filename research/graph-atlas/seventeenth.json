@@ -1,0 +1,46 @@
+{
+  "CARBONDATA": [
+    "carbondata",
+    "87d1a506ef20dfa7d6ba1bad875972dc407aa858"
+  ],
+  "COMPRESS": [
+    "commons-compress",
+    "e9ad3ae33aede9b20153b0f6ecdf3f0280f05103"
+  ],
+  "CTAKES": [
+    "ctakes",
+    "316d0708a427929b0730c98b739764801c4b8edf"
+  ],
+  "EAGLE": [
+    "eagle",
+    "df0e91de65cf9428f0f735065eba580e37183030"
+  ],
+  "EDGENT": [
+    "incubator-retired-edgent",
+    "c548b54e721e276db8e659b9d590c885577e92c2"
+  ],
+  "EVENTMESH": [
+    "eventmesh",
+    "de742399de41c15706eb4772084fe330c2d183bc"
+  ],
+  "HORN": [
+    "incubator-retired-horn",
+    "7335639eb42c2914de8ee12386082e6906e21168"
+  ],
+  "IO": [
+    "commons-io",
+    "126ac9755e571c1926c5bc854944970cae90776b"
+  ],
+  "METRON": [
+    "metron",
+    "1252573eab087e87fb2938f8651c5b0b393aca9e"
+  ],
+  "S4": [
+    "incubator-retired-s4",
+    "53e0d34fb40df384efeb03d47c8a965f4bb4c0cc"
+  ],
+  "SLIDER": [
+    "incubator-retired-slider",
+    "1d4f519d763210f46e327338be72efa99e65cb5d"
+  ]
+}
