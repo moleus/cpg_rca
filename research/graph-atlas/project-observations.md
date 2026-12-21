@@ -31,3 +31,22 @@ prove atlas/log_evidence.t &&
 perl atlas/project_observations.pl "$W" 90 > "$W"/project-observations.csv &&
 diff -u results/project-observations.csv "$W"/project-observations.csv
 ```
+
+## Seven complete intakes
+
+[Per-wave counts](results/order-support.csv) · [Verifier](atlas/order_support.pl) · [Drill thread semantics](drill-threads.md) · [Unreachable misses](recent-stages.md#can-a-bonus-on-reachable-methods-meet-the-target)
+
+Count lines after the existing recognition step. A date column requires two distinct lines with the relevant date format. A repeated identifier must occur on distinct lines. The final column requires the same explicit ID or the same unambiguous UUID on two distinct resolved instants. The UUID parser also accepts English month names. A thread label can be reused.
+
+| Cohort | Reports | At least two distinct lines | Two full dates | Two explicit offsets | Thread repeats | Explicit ID repeats | UUID repeats | ID or UUID on two resolved instants |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Intake | 1,534 | 881 | 409 | 7 | 113 | 0 | 86 | 0 |
+| Difficult | 240 | 170 | 99 | 1 | 35 | 0 | 24 | 0 |
+| Outside recognized frame files | 211 | 152 | 91 | 1 | 32 | 0 | 22 | 0 |
+| Initialized misses with no unrestricted receiver path | 75 | 49 | 26 | 1 | 8 | 0 | 8 | 0 |
+
+In the last row, all eight reports with repeated UUIDs also have dates on at least two lines with the same UUID. The generic clock check cannot resolve two distinct instants there. A local event sequence or paired sends and receives could still supply ordering. The generic check cannot measure missing events or identify the run from an arbitrary UUID.
+
+The Drill-specific parser provides a countercheck on 34 difficult reports. Fifteen contain two events on the same query foreman or the same fragment. Four of those also contain a pair crossing a role, fragment or query boundary. Across all 34, five cross roles or fragments within a query and three contain events from different queries. Even a plausible pair leaves other lines in the report unassigned. Keep candidates across these boundaries. Apply mutually exclusive branch constraints only within an identified evaluation.
+
+Reproduce with `perl atlas/order_support.pl | cmp - results/order-support.csv` from the atlas directory. The verifier checks the join to every intake, the subsets against the reach audit and the partition of tagged event pairs in all 130 Drill reports.

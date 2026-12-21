@@ -41,3 +41,34 @@ for wave in ninth tenth eleventh twelfth thirteenth fourteenth fifteenth; do
   ATLAS_INTAKE="$wave" python3 -Bm atlas.failure_signals "$W" "$BODY_CACHE" || exit 1
 done
 ```
+
+## Observed changes after evaluation
+
+**All new hits were on the four examples that motivated the rules.** The 236 other reports have 68 initialized hits before and after the change. In particular there was no gain on the 232 reports preceding the new intake. Two cloud runs produced matching SHA-256 digests for all 14 output files, including five header-only match lists.
+
+[Counts and paired changes](results/failure-signals.csv) · [Per-report ranks in intake 15](whole/results/failure-signals/fifteenth.csv) · [All marked methods in intake 15](whole/results/failure-signals/fifteenth-matches.tsv) · [Earlier false matches](whole/results/failure-signals/fourteenth-matches.tsv)
+
+| Reports and starting score | Initial Top 10 | Original text with rules | Expanded text with rules | Also prefer short paths |
+| --- | ---: | ---: | ---: | ---: |
+| 240 difficult, initialized | 69 | 69 | 72 | 72 |
+| 232 earlier, initialized | 68 | 68 | 68 | 68 |
+| 211 outside recognized frame files, initialized | 57 | 57 | 59 | 59 |
+| 87 with fusion | 26 | 27 | 30 | 30 |
+| 79 earlier with fusion | 25 | 25 | 25 | 25 |
+| 8 already examined, fusion | 1 | 2 | 5 | 5 |
+
+The 14 extra lines occur in four reports. Six in HOP-4059 yield no signal. Seven reports in the entire replay trigger at least one match, marking 50 methods including four edits. The shorter path preference changes none of the 327 best edit ranks. That test does not compare the ordering of every non-edit.
+
+| Report | Matching methods | Edited matches | Initialized rank → recovered | Fusion rank → recovered | Reason |
+| --- | ---: | ---: | ---: | ---: | --- |
+| CELEBORN-2248 | 1 | 1 | 6 → 1 | 34 → 1 | Class initializer clue already visible |
+| HOP-4189 | 6 | 1 | 47 → 1 | 33 → 1 | Qualified cast error after a repeated prefix |
+| HOP-4489 | 31 | 1 | 115 → 1 | 48 → 1 | Encoding error after a repeated prefix |
+| OODT-427 | 6 | 1 | 335 → 6 | 338 → 3 | Negative index on a continuation line |
+| PIG-1591 | 4 | 0 | 614 → 617 | 523 → 526 | Type checks outside edited methods |
+| PIG-399 | 1 | 0 | 4,283 → 4,283 | 640 → 640 | Type check outside edited methods |
+| PIG-416 | 1 | 0 | 19 → 20 | 9 → 10 | Type check outside edited methods |
+
+The two PIG demotions leave the binary Top 10 unchanged. They are evidence against promoting every matching type check. The two recovered edits in CELEBORN-2248 and OODT-427 lacked a receiver path at any depth. The lexical rule changes the order among unreachable methods, so the [bound on path-only bonuses](recent-stages.md#can-a-bonus-on-reachable-methods-meet-the-target) does not apply. This replay leaves the [independent result](whole/FIFTEENTH.md) at 1 of 8.
+
+The [table verifier](atlas/failure_audit.pl) checks membership, both baselines, edited method identities, counts, rank bounds, unchanged controls and paired outcomes. Columns describing triggers and marked methods always refer to the expanded query. Recompute with `perl atlas/failure_audit.pl | cmp - results/failure-signals.csv`.
