@@ -1,0 +1,12 @@
+run,group,reports,projects,need,java,methods,gold,retrieved,old_hits,files_mapped,declared,expr,mapped,cases_mapped,complete,with_log,with_stack,with_frames,shifted,wrong_line,values,receiver,unlimited,calls,hard_retained,hard_eliminates_hit,reachable_cap,deep_cap,initialized,distance,stored,supplied,constant,combined,hard,shape,graph,shape_fusion,fusion
+eligibility,clean,27,6,22,59796,,117,76,5,,,,,,,,,20,,,,,,,,,,,,,,,,,,,,,
+eligibility,freemarker,1,1,1,746,,1,0,0,,,,,,,,,0,,,,,,,,,,,,,,,,,,,,,
+eligibility,intake,27,6,22,59796,,117,76,5,,,,,,,,,20,,,,,,,,,,,,,,,,,,,,,
+eligibility,marmotta,2,1,2,2733,,2,2,1,,,,,,,,,2,,,,,,,,,,,,,,,,,,,,,
+eligibility,outside,2,2,2,2288,,2,1,0,,,,,,,,,1,,,,,,,,,,,,,,,,,,,,,
+eligibility,primary,3,2,3,3479,,3,2,1,,,,,,,,,2,,,,,,,,,,,,,,,,,,,,,
+eligibility,scope/logger,6,5,5,11930,,63,43,1,,,,,,,,,4,,,,,,,,,,,,,,,,,,,,,
+eligibility,scope/remote,5,3,4,5694,,5,2,1,,,,,,,,,4,,,,,,,,,,,,,,,,,,,,,
+eligibility,scope/unmapped,6,2,5,17581,,0,0,0,,,,,,,,,5,,,,,,,,,,,,,,,,,,,,,
+eligibility,scope/unresolved,10,3,8,24591,,49,31,3,,,,,,,,,7,,,,,,,,,,,,,,,,,,,,,
+eligibility,unique,3,2,3,3479,,3,2,1,,,,,,,,,2,,,,,,,,,,,,,,,,,,,,,

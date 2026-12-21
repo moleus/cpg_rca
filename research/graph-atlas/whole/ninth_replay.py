@@ -9,6 +9,7 @@ import lzma
 import re
 import sys
 from collections import Counter
+from contextlib import nullcontext
 from itertools import groupby, pairwise
 from pathlib import Path
 
@@ -93,10 +94,10 @@ def load_snapshot(path, metadata):
     return out
 
 
-COUNTS = {"ninth": 215, "tenth": 180, "eleventh": 313, "twelfth": 178, "thirteenth": 91, "fourteenth": 466, "fifteenth": 91}
+COUNTS = {"ninth": 215, "tenth": 180, "eleventh": 313, "twelfth": 178, "thirteenth": 91, "fourteenth": 466, "fifteenth": 91, "sixteenth": 27}
 
 
-def extract(work, dest, wave="ninth"):
+def extract(work, dest, wave="ninth", features_only=False):
     from source import prod as original
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -108,11 +109,11 @@ def extract(work, dest, wave="ninth"):
 
     work = work / ("prospective" if wave == "ninth" else "prospective-" + wave)
     stats = []
-    meta = read(work / "eligibility.csv")
+    meta = read(work / ("root-counts.csv" if features_only else "eligibility.csv"))
     assert len(meta) == COUNTS[wave]
     with (
         lzma.open(dest / "methods.tsv.xz", "wt", preset=3, encoding="utf-8") as o,
-        gzip.open(dest / "targets.tsv.gz", "wt") as labels,
+        (nullcontext() if features_only else gzip.open(dest / "targets.tsv.gz", "wt")) as labels,
     ):
         w = csv.writer(o, delimiter="\t", lineterminator="\n")
         w.writerow(
@@ -125,19 +126,21 @@ def extract(work, dest, wave="ninth"):
                 *(v + "_" + f for v in views for f in fields),
             ]
         )
-        labels.write("issue\tmethod\n")
+        if labels is not None:
+            labels.write("issue\tmethod\n")
         for r in meta:
             key = r["issue"]
             base = {
                 p["method"]: p["initialized"]
                 for p in tsv(work / "prior" / (key + "-features.tsv.gz"))
             }
-            targets = {
-                t["method"] for t in tsv(work / "prior" / (key + "-targets.tsv.gz"))
-            }
-            assert len(base) == int(r["pool"]) and len(targets) == int(r["gold"])
-            for name in sorted(targets):
-                labels.write(key + "\t" + name + "\n")
+            if labels is not None:
+                targets = {
+                    t["method"] for t in tsv(work / "prior" / (key + "-targets.tsv.gz"))
+                }
+                assert len(base) == int(r["pool"]) and len(targets) == int(r["gold"])
+                for name in sorted(targets):
+                    labels.write(key + "\t" + name + "\n")
             snapshots = []
             for v in views:
                 folder = work / ("graphs-" + v)
@@ -323,13 +326,17 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--folder", type=Path)
     choice = p.add_mutually_exclusive_group()
-    for name in ("tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth"):
+    for name in ("tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth"):
         choice.add_argument("--" + name, action="store_const", const=name, dest="wave")
     p.set_defaults(wave="ninth")
     p.add_argument("--extract", type=Path)
+    p.add_argument("--features-only", action="store_true")
     args = p.parse_args()
+    if args.features_only and (not args.extract or args.wave != "sixteenth"):
+        p.error("--features-only requires --sixteenth --extract")
     if not args.folder:
         args.folder = Path("results") / args.wave
     if args.extract:
-        extract(args.extract, args.folder, args.wave)
-    verify(args.folder, args.wave)
+        extract(args.extract, args.folder, args.wave, args.features_only)
+    if not args.features_only:
+        verify(args.folder, args.wave)

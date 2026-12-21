@@ -7,15 +7,16 @@ from collections import Counter
 from pathlib import Path
 
 from .fourteenth_observations import dest, pairs, project, repos, save, wave
+from .ninth import expected, projects
 
 
 def main():
-    assert __debug__ and wave == "fifteenth" and len(repos) == 16
+    assert __debug__ and wave in ("fifteenth", "sixteenth") and len(repos) == projects
     if len(sys.argv) > 2:
         assert sys.argv[2] in repos
         project(sys.argv[2])
         return
-    root = Path("whole/results/fifteenth")
+    root = Path("whole/results") / wave
     for repo in repos:
         subprocess.run(
             [sys.executable, "-Bm", "atlas.fifteenth_quality", sys.argv[1], repo],
@@ -25,7 +26,7 @@ def main():
     for repo in repos:
         with (dest / ("obs-" + repo + ".csv")).open() as f:
             observed.extend(csv.DictReader(f))
-    assert len(observed) == 91 and {r["issue"] for r in observed} == pairs.keys()
+    assert len(observed) == expected and {r["issue"] for r in observed} == pairs.keys()
     with (root / "root-counts.csv").open() as f:
         refs = {r["issue"]: r for r in csv.DictReader(f)}
     for r in observed:
@@ -43,18 +44,22 @@ def aggregate():
     from whole.fourteenth_retention import interval
     from whole.fourteenth_tables import sign
 
-    root = Path("whole/results/fifteenth")
+    root = Path("whole/results") / wave
     with (root / "observations.csv").open() as f:
         observed = list(csv.DictReader(f))
     with (root / "eligibility.csv").open() as f:
         primary = {r["issue"] for r in csv.DictReader(f) if r["primary"] == "1"}
-    assert len(observed) == 91 and len(primary) == 8
+    assert len(observed) == expected
+    if wave == "fifteenth":
+        assert len(primary) == 8
     groups = {
         "intake": observed,
         "primary": [r for r in observed if r["issue"] in primary],
     }
     out = []
     for group, rows in groups.items():
+        if not rows:
+            continue
         sizes = Counter(r["repo"] for r in rows)
         for column, views in [
             ("anchors", ("first", "limit64", "limit128", "limit512", "uncapped")),
