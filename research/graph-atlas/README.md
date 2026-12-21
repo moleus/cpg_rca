@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[Six intakes from files to hits](wave-funnel.md) · [Unrestricted paths and stack clipping](whole/ALTERNATIVES.md) · [Captured locals and field transfers](transfer-edges.md)
+
 [What combining eleven rankings can recover](list-ceiling.md) · 24/79 by voting · 25/79 have any hit in the eleven lists · retrospective
 
 [Next collection](fifteenth-inputs.md) · [Report-level training](whole/ANY-EDIT.md) · [Stack line and source evidence](whole/BODY-SIGNAL.md)
