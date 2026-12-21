@@ -14,7 +14,7 @@ def main():
     from .ninth_graph import by_key, cache, filehash, wave
     from .ninth import expected
 
-    assert __debug__ and wave in ("fifteenth", "sixteenth") and os.environ["GIT_NO_LAZY_FETCH"] == "1"
+    assert __debug__ and wave in ("fifteenth", "sixteenth", "seventeenth") and os.environ["GIT_NO_LAZY_FETCH"] == "1"
     projects = sys.argv[2:]
     pairs = by_key(wave + "-pairs")
     census = by_key(wave + "-census")

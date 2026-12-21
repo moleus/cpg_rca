@@ -1,0 +1,5 @@
+repo,reports,java_occurrences,parent_blobs,modified_production_after,distinct_blobs,bytes
+carbondata,32,33549,7466,108,7501,72689985
+commons-compress,2,396,382,2,384,3136519
+eagle,18,27952,4451,32,4465,20300822
+incubator-retired-slider,29,12516,1744,48,1772,29435698

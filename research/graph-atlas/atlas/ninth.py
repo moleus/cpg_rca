@@ -18,6 +18,7 @@ expected, projects = {
     "fourteenth": (466, 18),
     "fifteenth": (91, 16),
     "sixteenth": (27, 6),
+    "seventeenth": (81, 4),
 }[wave]
 intake = datasets[wave]
 pairs = by_key(wave + "-pairs")
@@ -42,7 +43,7 @@ def fetch_reports():
     for p in intake:
         # The archive fetcher prints issues[0] unconditionally. Require the
         # independently checked empty snapshot instead for this zero cohort.
-        if wave == "fifteenth" and p == "TAVERNA":
+        if (wave, p) in {("fifteenth", "TAVERNA"), ("seventeenth", "EVENTMESH"), ("seventeenth", "METRON")}:
             page = json.loads((cache / "jira" / p / "00000.json").read_bytes())
             assert page["startAt"] == page["total"] == 0 and page["issues"] == []
             assert not any(key.startswith(p + "-") for key in pairs)
@@ -56,6 +57,8 @@ def mirror(repo):
     pins = dict(intake.values())
     path = cache / (repo + ".git")
     cache.mkdir(exist_ok=True)
+    if not path.exists() and wave == "seventeenth":
+        raise FileNotFoundError("Prepare filtered pin_trees mirrors before the project pass")
     if not path.exists():
         subprocess.run(
             [

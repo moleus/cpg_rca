@@ -11,7 +11,7 @@ from .ninth import expected, projects
 
 
 def main():
-    assert __debug__ and wave in ("fifteenth", "sixteenth") and len(repos) == projects
+    assert __debug__ and wave in ("fifteenth", "sixteenth", "seventeenth") and len(repos) == projects
     if len(sys.argv) > 2:
         assert sys.argv[2] in repos
         project(sys.argv[2])
