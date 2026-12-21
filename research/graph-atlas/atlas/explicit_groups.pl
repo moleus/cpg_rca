@@ -5,13 +5,17 @@ use lib $FindBin::Bin;
 use AtlasTables qw(rows index_by);
 
 my $archive=index_by('results/archive-cases.csv',qw(wave issue));
+my $latest=@ARGV && $ARGV[0] eq '--seventeenth';
+die 'unexpected argument' if @ARGV && (!$latest || @ARGV>1);
 my %totals;
 my @flags=qw(reports frame_stem log_stem header_stem prior deep both only_prior only_path neither ceiling);
-for my $r (rows('results/explicit-types.csv')) {
+for my $r (rows($latest ? 'results/seventeenth-types.csv' : 'results/explicit-types.csv')) {
     next unless $r->{primary};
     my ($w,$q)=@$r{qw(wave issue)};
     my @g=($w);
-    if ($w eq 'original') {
+    if ($latest) {
+        die $q unless $w eq 'seventeenth';
+    } elsif ($w eq 'original') {
         push @g,'distant' if $r->{distant};
     } else {
         my $a=$archive->{"$w/$q"};

@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[Identical log messages](event-reuse.md) occur in 40 pairs of difficult reports within a repository. None of those pairs shares an edited method by path and name. The Drill example shows which exception distinguishes two failures with the same final state.
+
 [Excluding direct and adjacent calls](remote-distance.md) leaves 27 distant historical reports. The earlier producer ranking finds eight. Even adding every reachable edit gives at most 20 hits where 22 are needed.
 
 [Which variables occur on a path?](variable-witnesses.md) The two difficult Drill cases use a static map. One patch removes the reverse of the conversion named by the error.
