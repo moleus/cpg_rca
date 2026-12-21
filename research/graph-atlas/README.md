@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[What can be recovered on 153 hard reports?](mechanism-scores.md) · 704/704 edits mapped · 46 initialized hits · 28 after hard pruning · 49 for an exploratory observation rule
+
 [Next independent test](fourteenth-inputs.md) · 466 new commit pairs in 18 repositories · 575,415 Java file occurrences · [History pins](fourteenth.json)
 
 [Full log and stack replay](whole/FULL-ROOTS.md) · All 271 original reports, with no cap on matching methods. [Paired checks](results/paired-replay.csv) · [Cross-caller error in a new logInfo path](whole/LOGGER.md)
