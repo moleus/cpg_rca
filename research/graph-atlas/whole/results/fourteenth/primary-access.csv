@@ -1,0 +1,80 @@
+issue,repo,prior_coverage,mechanism,one_log,stack_match,limits_bind,old_hit,pool,mapped,restored,restored_with_bonus,restored_hit,prior_candidate_hit,values,receiver,deep_values,deep_receiver,bonus,initialized,context,flow,checked
+DRILL-1339,drill,some,shared state,0,0,0,0,17257,36,16,0,0,0,0,1,0,1,1,0,0,1,0
+DRILL-1878,drill,all,representation,0,1,0,1,17703,1,0,0,0,1,1,1,1,1,1,1,1,1,1
+DRILL-1948,drill,none,buffer,0,1,1,0,18119,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+DRILL-2197,drill,all,type rule,1,1,0,0,18151,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+DRILL-2366,drill,some,type rule,1,1,1,0,19017,4,3,0,0,0,0,0,1,1,0,0,0,0,0
+DRILL-2375,drill,all,shared state,0,1,1,0,19462,1,0,0,0,0,0,0,0,1,0,0,0,0,0
+DRILL-2590,drill,none,type rule,0,1,1,0,19458,1,1,0,0,0,0,1,0,1,0,0,0,0,0
+DRILL-2758,drill,all,lifecycle,1,0,0,0,20224,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+DRILL-3045,drill,all,configuration,0,1,1,0,23471,1,0,0,0,0,1,1,1,1,1,0,0,0,0
+DRILL-3245,drill,all,diagnostic,1,1,1,0,22158,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+DRILL-3554,drill,none,type rule,0,1,1,0,23322,1,1,0,0,0,0,1,0,1,0,0,0,0,0
+DRILL-3714,drill,some,async,0,0,0,1,26206,24,9,0,0,1,1,1,1,1,1,1,1,1,1
+DRILL-3944,drill,none,code generation,0,1,1,0,25713,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+DRILL-405,drill,all,shared state,0,1,1,0,9773,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+DRILL-4678,drill,some,dispatch,1,0,0,0,33788,50,49,0,0,0,0,0,1,1,0,0,0,0,0
+DRILL-4785,drill,some,planning,0,0,0,0,26845,4,3,0,0,0,0,0,0,1,0,0,0,0,0
+DRILL-4964,drill,all,lifecycle,0,1,1,1,30744,2,0,0,0,0,0,0,0,0,0,1,1,0,0
+DRILL-5032,drill,some,shared state,0,1,1,0,31230,28,16,0,0,0,0,1,1,1,0,0,1,0,0
+DRILL-5117,drill,none,code generation,0,1,1,0,31210,1,1,0,0,0,0,0,0,1,0,0,0,0,0
+DRILL-5164,drill,all,code generation,0,1,1,1,31428,3,0,0,0,1,1,1,1,1,1,1,1,1,1
+DRILL-5544,drill,some,lifecycle,0,0,0,0,34745,2,1,0,0,0,0,1,0,1,1,0,0,0,0
+DRILL-5564,drill,none,async,0,1,1,0,35930,1,1,1,0,0,1,1,1,1,1,0,0,0,0
+DRILL-5590,drill,some,buffer,1,1,0,0,35082,12,11,0,0,0,0,0,0,1,0,0,0,0,0
+DRILL-6734,drill,some,planning,0,0,0,0,45870,13,12,0,0,0,0,1,0,1,0,0,0,0,0
+DRILL-6746,drill,some,async,0,1,1,0,43399,3,2,0,0,0,0,0,0,0,0,0,0,0,0
+DRILL-6764,drill,none,planning,0,1,1,0,43536,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+DRILL-6999,drill,all,buffer,1,1,0,1,45566,2,0,0,0,1,1,1,1,1,1,1,1,1,1
+DRILL-7079,drill,all,unassessed,0,1,1,0,48897,1,0,0,0,0,1,1,1,1,1,0,0,0,0
+DRILL-7153,drill,all,toolchain,0,0,0,1,49203,1,0,0,0,1,0,0,0,0,0,1,0,1,1
+DRILL-7154,drill,none,planning,0,0,0,0,49368,4,4,0,0,0,0,0,1,1,0,0,0,0,0
+DRILL-7440,drill,all,code generation,0,1,1,0,49515,3,0,0,0,0,0,0,0,1,0,0,0,0,0
+DRILL-7919,drill,none,dispatch,1,1,1,0,54998,5,5,0,0,0,0,0,1,1,0,0,0,0,0
+DRILL-794,drill,some,type rule,0,1,0,0,15332,7,6,0,0,0,0,0,0,1,0,0,0,0,0
+DRILL-802,drill,all,buffer,0,1,0,0,12090,2,0,0,0,0,1,1,1,1,1,0,0,0,0
+EMPIREDB-59,empire-db,all,representation,0,1,0,0,2957,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+MCHECKSTYLE-205,maven-checkstyle-plugin,all,boundary,0,1,0,1,290,2,0,0,0,1,1,1,1,1,1,1,0,0,1
+MCHECKSTYLE-26,maven-checkstyle-plugin,all,diagnostic,0,0,0,1,99,1,0,0,0,1,0,0,0,0,0,1,1,1,1
+MPIR-158,maven-project-info-reports-plugin,all,planning,0,0,0,1,349,2,0,0,0,1,0,1,0,1,1,1,0,1,1
+MPMD-320,maven-pmd-plugin,all,representation,0,0,0,1,425,1,0,0,0,1,0,0,0,0,0,1,0,0,1
+PDFBOX-1323,pdfbox,some,dispatch,0,0,0,1,8020,5,1,0,0,1,1,1,1,1,1,1,1,0,1
+PDFBOX-1595,pdfbox,some,representation,0,1,0,1,8833,4,1,0,0,1,1,1,1,1,1,1,1,1,1
+PDFBOX-1981,pdfbox,all,unassessed,1,1,0,0,8809,1,0,0,0,0,1,1,1,1,1,0,0,1,0
+PDFBOX-2214,pdfbox,all,boundary,1,1,0,0,9083,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+PDFBOX-3377,pdfbox,all,representation,0,0,0,0,10434,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+PDFBOX-3742,pdfbox,all,representation,0,1,1,0,10688,1,0,0,0,0,1,1,1,1,1,0,0,0,0
+PDFBOX-412,pdfbox,all,dispatch,0,1,1,0,8471,1,0,0,0,0,1,1,1,1,0,0,0,0,0
+PDFBOX-5350,pdfbox,all,representation,1,0,0,0,11885,1,0,0,0,0,0,0,1,1,0,0,0,0,0
+PDFBOX-5905,pdfbox,all,configuration,1,0,0,1,12109,1,0,0,0,1,1,1,1,1,0,1,1,1,1
+PDFBOX-6008,pdfbox,some,shared state,0,1,1,0,12191,7,4,2,0,0,1,1,1,1,1,0,0,0,0
+PIG-1064,pig,all,planning,0,0,0,0,10244,1,0,0,0,0,0,0,1,1,0,0,0,0,0
+PIG-1289,pig,all,planning,0,0,0,0,12479,1,0,0,0,0,0,1,1,1,0,0,0,0,0
+PIG-153,pig,all,shared state,0,0,0,1,2055,1,0,0,0,1,1,1,1,1,1,1,0,1,1
+PIG-1591,pig,some,diagnostic,0,0,0,0,14589,2,1,0,0,0,0,0,0,0,0,0,0,0,0
+PIG-1731,pig,none,planning,0,0,0,0,14871,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+PIG-1739,pig,all,diagnostic,0,1,1,1,14896,1,0,0,0,1,1,1,1,1,1,1,0,0,1
+PIG-174,pig,all,lifecycle,0,0,0,0,2049,3,0,0,0,1,1,1,1,1,1,0,0,0,1
+PIG-1917,pig,none,representation,0,0,0,0,16449,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+PIG-2122,pig,all,representation,0,0,0,1,16768,1,0,0,0,1,0,0,0,0,0,1,1,1,1
+PIG-2606,pig,some,planning,0,0,0,0,18211,2,1,0,0,0,0,0,1,1,0,0,0,0,0
+PIG-2741,pig,all,configuration,0,0,0,1,16477,2,0,0,0,1,0,1,0,1,1,1,1,1,1
+PIG-315,pig,all,type rule,0,0,0,1,3716,2,0,0,0,1,0,0,0,0,0,1,0,0,1
+PIG-3552,pig,all,dispatch,0,0,0,0,18694,2,0,0,0,0,1,1,1,1,1,0,0,0,0
+PIG-399,pig,none,planning,0,1,1,0,4283,5,5,4,0,0,1,1,1,1,1,0,0,0,0
+PIG-416,pig,all,planning,0,1,1,0,4461,3,0,0,0,1,1,1,1,1,1,0,0,0,1
+PIG-428,pig,none,planning,1,1,0,0,4481,4,4,0,0,0,1,1,1,1,0,0,0,0,0
+PIG-452,pig,all,boundary,0,1,0,0,4537,1,0,0,0,0,1,1,1,1,1,0,0,0,0
+PIG-454,pig,all,shared state,0,1,0,0,4539,1,0,0,0,0,1,1,1,1,1,0,0,0,0
+PIG-5019,pig,all,diagnostic,0,0,1,0,18043,1,0,0,0,0,0,0,0,0,0,0,0,0,0
+PIG-507,pig,some,unassessed,0,0,0,0,4922,2,1,0,0,0,0,0,0,0,0,0,0,0,0
+PIG-522,pig,all,type rule,0,1,0,0,5498,1,0,0,0,0,1,1,1,1,1,0,0,0,0
+PIG-5335,pig,all,type rule,1,0,0,1,19155,1,0,0,0,1,0,0,1,1,0,1,1,1,1
+PIG-537,pig,none,planning,1,1,0,0,5271,1,1,1,0,0,1,1,1,1,1,0,0,0,0
+PIG-5383,pig,none,representation,1,1,0,0,19235,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+PIG-790,pig,all,diagnostic,0,0,0,1,8885,18,0,0,0,1,0,0,0,0,0,1,1,1,1
+PIG-913,pig,some,planning,0,1,1,0,8660,2,1,0,0,0,1,1,1,1,0,0,0,0,0
+SCM-123,maven-scm,all,unassessed,0,0,0,1,1282,5,0,0,0,1,0,0,0,0,0,1,1,1,1
+SCM-216,maven-scm,all,representation,0,0,0,0,1940,1,0,0,0,0,0,0,0,0,0,0,1,1,0
+SCM-441,maven-scm,some,boundary,0,1,0,0,2956,2,1,1,0,0,1,1,1,1,1,0,0,0,0
+SCM-584,maven-scm,all,configuration,0,0,0,1,4193,2,0,0,0,1,1,1,1,1,1,1,1,1,1

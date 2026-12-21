@@ -82,6 +82,7 @@ case "${1:?stage}" in
     python -B fourteenth_tables.py
     python -B fourteenth_retention.py
     python -B fourteenth_attribution.py
+    python -B fourteenth_restored.py
     python -B fourteenth_bounds.py
     python -B fourteenth_structure.py
     ;;
