@@ -1,0 +1,15 @@
+issue,old,new,delta,best,before,after,best_before,best_after,ordinary_value,compatible_value,ordinary_receiver,compatible_receiver,new_competitors,removed_competitors,supplied,stored,receiver
+ZEPPELIN-2048,checked,walk24,-1,zeppelin-zengine/src/main/java/org/apache/zeppelin/notebook/Paragraph.java:135-149 cloneParagraphForUser,10,17,0.2985940489088503,0.2985940489088503,9,9,9,9,7,0,7,0,0
+ZEPPELIN-2048,checked,walk,-1,zeppelin-zengine/src/main/java/org/apache/zeppelin/notebook/Paragraph.java:135-149 cloneParagraphForUser,10,17,0.2985940489088503,0.2985940489088503,9,9,9,9,7,0,7,0,0
+ZEPPELIN-4072,checked,walk24,1,zeppelin-zengine/src/main/java/org/apache/zeppelin/notebook/Notebook.java:251-256 removeNote,141,10,0.10996779991543497,0.359967799915435,16,19,16,19,0,131,0,0,0
+ZEPPELIN-4072,checked,walk,1,zeppelin-zengine/src/main/java/org/apache/zeppelin/notebook/Notebook.java:251-256 removeNote,141,10,0.10996779991543497,0.359967799915435,16,19,16,19,0,131,0,0,0
+FALCON-1402,checked,walk24,1,oozie/src/main/java/org/apache/falcon/oozie/feed/FeedReplicationCoordinatorBuilder.java:101-146 doBuild,290,10,0.04161928414264863,0.29161928414264865,6,15,6,15,0,280,0,0,0
+FALCON-1402,walk24,walk,-1,oozie/src/main/java/org/apache/falcon/oozie/feed/FeedReplicationCoordinatorBuilder.java:101-146 doBuild,10,11,0.29161928414264865,0.29161928414264865,6,15,6,15,1,0,0,0,1
+QPID-2152,walk24,walk,-1,management/common/src/main/java/org/apache/qpid/management/common/JMXConnnectionFactory.java:134-208 createJMXconnector,7,11,0.3199134199134199,0.3199134199134199,-1,-1,-1,-1,4,0,4,0,0
+QPID-2152,checked,walk,-1,management/common/src/main/java/org/apache/qpid/management/common/JMXConnnectionFactory.java:134-208 createJMXconnector,7,11,0.3199134199134199,0.3199134199134199,-1,-1,-1,-1,4,0,4,0,0
+ROL-2075,walk24,walk,-1,app/src/main/java/org/apache/roller/weblogger/ui/core/filters/InitFilter.java:76-117 getAbsoluteUrl,8,19,0.24631240968342233,0.24631240968342233,-1,-1,-1,-1,11,0,11,0,0
+ROL-2075,checked,walk,-1,app/src/main/java/org/apache/roller/weblogger/ui/core/filters/InitFilter.java:76-117 getAbsoluteUrl,8,19,0.24631240968342233,0.24631240968342233,-1,-1,-1,-1,11,0,11,0,0
+DRILL-5032,walk24,walk,1,contrib/storage-hive/core/src/main/java/org/apache/drill/exec/store/hive/HiveDrillNativeScanBatchCreator.java:62-179 getBatch,385,10,0.1769005727944341,0.4269005727944341,32,66,27,35,0,375,0,0,0
+DRILL-5032,checked,walk,1,contrib/storage-hive/core/src/main/java/org/apache/drill/exec/store/hive/HiveDrillNativeScanBatchCreator.java:62-179 getBatch,355,10,0.1769005727944341,0.4269005727944341,32,66,27,35,0,345,0,0,0
+PDFBOX-1323,walk24,walk,-1,pdfbox/src/main/java/org/apache/pdfbox/pdmodel/font/PDType0Font.java:83-100 getawtFont,7,11,0.3672348473672614,0.3672348473672614,-1,-1,-1,-1,4,0,3,1,0
+PDFBOX-1323,checked,walk,-1,pdfbox/src/main/java/org/apache/pdfbox/pdmodel/font/PDType0Font.java:83-100 getawtFont,7,11,0.3672348473672614,0.3672348473672614,-1,-1,-1,-1,4,0,3,1,0

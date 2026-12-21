@@ -58,6 +58,8 @@ case "${1:?stage}" in
     python -Bm atlas.alternative_sites all
     python -Bm whole.alternative_rank
     python -Bm whole.alternative_effects
+    python -B whole/alternative_competition.py
+    python -B whole/alternative_distance.py
     ;;
   offline)
     python -Bm atlas.alternative_coords verify original
