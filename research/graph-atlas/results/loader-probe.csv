@@ -1,0 +1,11 @@
+stage,scenario,outcome,calls,helper,loader,load_sync
+parent,warm,success,,false,false,false
+parent,cold,success,get,true,true,true
+parent,wrapped,MetaException,get,true,true,true
+parent,raw,success,get close reconnect get,true,true,true
+parent,persistent,MetaException,get,true,true,true
+fix,warm,success,,false,false,false
+fix,cold,success,get,true,true,true
+fix,wrapped,success,get close reconnect get,true,true,true
+fix,raw,TException,get,true,true,true
+fix,persistent,MetaException,get close reconnect get,true,true,true
