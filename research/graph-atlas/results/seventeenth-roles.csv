@@ -1,0 +1,25 @@
+issue,id,role,evidence
+CARBONDATA-2016,3547,format,Rewraps an assignment to the default dictionary key
+CARBONDATA-2016,3552,behavior,Decodes each numeric default into its own wrapper type
+CARBONDATA-2646,9396,emitter,Changes severity at the observed message
+CARBONDATA-3371,731,behavior,Compares schema columns in their original order
+CARBONDATA-3371,734,behavior,Includes column order in the schema hash
+CARBONDATA-3371,4288,behavior,Preserves dictionary column order for forced raw reads
+CARBONDATA-3371,4414,support,Accepts a list in the changed index collection API
+CARBONDATA-3371,5334,support,Exposes row conversion to subclasses
+CARBONDATA-3371,5323,support,Inverts the flag convention for iterator initialization
+CARBONDATA-3371,5324,support,Exposes initialization to subclasses
+CARBONDATA-3371,10621,behavior,Selects an iterator based on segment column drift
+CARBONDATA-94,4635,behavior,Returns the header comparison used by the failing guard
+CARBONDATA-94,4630,parallel,Escapes the same delimiter for input fields after validation
+EAGLE-471,1264,behavior,Moves executor acquisition to execution time
+EAGLE-471,1268,format,Deletes blank lines
+EAGLE-491,1156,unrelated,Spelling in a different exception
+EAGLE-491,1189,behavior,Prevents null from replacing a list used in iteration
+EAGLE-851,364,format,Indentation in a separate equality test
+EAGLE-851,2573,behavior,Enables validation at policy submission
+SLIDER-1236,4261,unrelated,Package deletion logging is separate from the Python startup delay
+SLIDER-399,2566,behavior,Substitutes a launcher placeholder for a log directory list
+SLIDER-905,5778,behavior,Separates host-specific requests from label expressions
+SLIDER-905,5779,behavior,Retains labels through escalation without combining them with nodes
+SLIDER-905,5786,format,Adds spaces around an inequality

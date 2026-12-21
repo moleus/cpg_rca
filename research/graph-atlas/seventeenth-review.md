@@ -55,12 +55,33 @@ A [post hoc replay](atlas/line_only.pl) uses all 84,150 candidates and keeps tie
 
 The [joined-entry probe](atlas/JoinedLogs.pm) splits only accepted lines with repeated date, clock, severity and category prefixes. It preserves every character and keeps the original 2,000-character limit. The [298-report check](results/joined-entries.csv) finds just CARBONDATA-2646. The original entry starts with INFO from DataLoadExecutor. It contains eight recognized event prefixes, four of which expose the exact ERROR category and the changed message. Source and fix differ only in level. That first INFO severity is enough to prevent the old severity matcher from matching this ERROR call. There can be other reasons for missing a location. These boundaries establish no ordering across requests.
 
+## Which score survives a stricter reading of the fix?
+
+The [review ledger](results/seventeenth-roles.csv) records a judgment and the supporting edit for every label. It was written after inspecting the ranks. [Replay by report](results/seventeenth-reviewed.csv) keeps every candidate, score and tie in place and changes only what counts as a hit. It keeps empty target sets visible. All columns below retain ten reports as the denominator, even where an incident has no remaining Java target.
+
+| Accepted changes | Reports with targets | Methods | Retrieved | Unlimited values | With receivers | Exact line | Initial hits | Two steps | Narrower rule |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Any edit |10|24|18|11|16|13|4|4|4|
+| Drop formatting and unrelated changes |9|18|15|10|13|11|3|4|4|
+| Retain only behavior changes relevant to the remote failure |8|12|10|5|7|7|1|2|2|
+
+The last row additionally excludes a severity change in the emitter, a related fix on a later execution path and four supporting API or refactoring changes. The counts under values, receivers and exact line are methods. Exact line is a separate projection. The narrower rule finds SLIDER-399 and EAGLE-491 among the eight reports with such targets. Receiver paths reach a retained target in only five of those eight reports. Two of the other three have neither a receiver path nor an exact-line path to a retained target. They are EAGLE-471 and SLIDER-399.
+
+These are developer judgments about plausible remedies. A single patch can contain several plausible causes, as in CARBONDATA-3371. Moving acquisition into execute in EAGLE-471 and enabling validation in EAGLE-851 are operational remedies even though the old field declarations sit outside method spans. We have no failing runtime replay or separate blinded adjudication. Keep the four registered hits and use the sensitivity rows only for diagnosis.
+
+### A second hit on the wrong path
+
+In CARBONDATA-94 the report names [validateCSV at line 139](https://github.com/apache/carbondata/blob/154a4d388b96f5a338d17290f67a09345aebbc7a/processing/src/main/java/org/carbondata/processing/csvload/DataGraphExecuter.java#L125-L150). The caller at 534 supplies the delimiter. The condition at 131 negates a boolean returned through the wrapper at 93. The underlying [header comparison](https://github.com/apache/carbondata/blob/154a4d388b96f5a338d17290f67a09345aebbc7a/processing/src/main/java/org/carbondata/processing/csvload/GraphExecutionUtil.java#L286-L312) splits the header at 292 and compares counts at 308. The saved shortest value path begins on the fallback return at 311, which also produces false. Path length alone cannot tell which return ran.
+
+The header comparison is initially 18th. The method in third place has the same delimiter bug in a different operation. The observed validation runs at 148 before execution at 150. An exception there prevents that invocation from continuing into CSV input setup. A ranker could follow the branch guarding the observed error through its boolean forwarding methods, keeping other paths available for other invocations. This is a hypothesis for transfer testing.
+
 ## Replay
 
-Run in the atlas directory after [input collection](seventeenth-inputs.md). The optional source checks require the old and new blobs of the modified production Java files in the ten selected commits, and both versions of Controller.py and NetUtil.py in SLIDER-1236. The tests disable automatic fetching. They read the sources without executing them.
+Run in the atlas directory after [input collection](seventeenth-inputs.md). The optional source checks require the old and new blobs of the modified production Java files in the ten selected commits, the old DataGraphExecuter.java in CARBONDATA-94 and both versions of Controller.py and NetUtil.py in SLIDER-1236. The tests disable automatic fetching. They read the sources without executing them.
 
 ```sh
-prove atlas/checkpoints.t atlas/seventeenth_review.t atlas/seventeenth_source.t
+prove atlas/checkpoints.t atlas/seventeenth_review.t atlas/seventeenth_source.t atlas/reviewed_roles.t
+perl atlas/reviewed_roles.pl | cmp - results/seventeenth-reviewed.csv
 SEVENTEENTH_INPUTS="$W/seventeenth" prove atlas/seventeenth_source.t
 perl atlas/explicit_types.pl "$W" --seventeenth | cmp - results/seventeenth-types.csv
 perl atlas/typed_observations.pl "$W" --joined | cmp - results/joined-entries.csv
