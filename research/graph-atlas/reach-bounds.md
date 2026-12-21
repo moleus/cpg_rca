@@ -28,6 +28,8 @@ With arbitrary mixed call paths, the opportunity counts reach 140 and 77. Hard p
 
 ## The two disconnected cases
 
+The [exception header audit](exception-headers.md) measures how often the first observation is available outside these examples.
+
 These probes were developed after viewing the fixes. The [checks](atlas/drill_projection.pl) inspect the registered Jira fields, the two pre-fix files and the fixes. No new Top-10 hits are claimed.
 
 **DRILL-3245.** The cause header in the report matches the exact thrown message in [two setup methods](https://github.com/apache/drill/blob/09e46df0dada514aeca16cf80a71fa7179f1d8ce/exec/java-exec/src/main/java/org/apache/drill/exec/expr/fn/impl/AggregateErrorFunctions.java#L31-L69) on lines 40 and 67. The classes have different input holders. Both expose the aggregate name SUM by annotation. The [fix](https://github.com/apache/drill/commit/287f52db0bd0125e0ad1b3408f22775224ee9494) removes this literal throw from both locations. The message identifies neither the selected class nor the runtime argument type. We have checked those two throw sites only. Other emitters in the same project may exist.

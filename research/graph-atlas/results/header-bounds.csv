@@ -1,0 +1,16 @@
+group,reports,any,active,cause,prior,graph_or_prior,active_new,cause_new,active_ceiling,cause_ceiling
+eleventh,313,159,159,48,66,210,38,11,248,221
+eleventh.strict,45,25,25,7,11,24,12,3,36,27
+fourteenth,466,203,203,114,115,342,32,18,374,360
+fourteenth.strict,79,36,36,15,22,62,8,4,70,66
+historical.strict,153,71,71,26,46,97,29,8,126,105
+ninth,215,122,122,36,36,165,25,8,190,173
+ninth.strict,32,17,17,6,11,21,8,3,29,24
+original,271,147,147,62,,,,,,
+original.strict,60,31,31,16,,,,,,
+tenth,180,85,85,34,42,142,13,5,155,147
+tenth.strict,41,18,18,7,12,32,5,1,37,33
+thirteenth,91,31,31,14,28,55,7,5,62,60
+thirteenth.strict,9,3,3,2,4,5,2,1,7,6
+twelfth,178,79,79,37,44,121,18,7,139,128
+twelfth.strict,26,8,8,4,8,15,2,0,17,15
