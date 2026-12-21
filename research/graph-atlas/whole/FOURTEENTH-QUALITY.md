@@ -62,7 +62,7 @@ Use 20,000 draws of 18 repositories with replacement, recomputing the case-weigh
 
 Among the 79 frozen primary reports, keeping one recognized log leaves 55 with a matched logger. Even the conditions defining this evaluation group are sensitive to missing text. We keep all 79 in the actual evaluation.
 
-The limited graph input takes six logger methods and ten stack methods after matching. That removes 38 logger matches in seven reports and 1,306 stack matches in 127. Cutting raw frames before matching is a different intervention. The all-roots view also passes raw positions, so its score difference cannot be attributed to removing one particular limit.
+The limited graph input takes six logger methods and ten stack methods after matching. That removes 38 logger matches in seven reports and 1,306 stack matches in 127. Cutting raw frames before matching is a different intervention. The all-roots view also supplies raw positions for separate diagnostics. The two primary witness searches use the logger and stack method roots. Both method limits change together, so the score difference does not isolate either one.
 
 From the graph-atlas directory after preparing the pre-fix source index and roots, reproduce this audit with the same environment as [the main run](FOURTEENTH.md).
 
@@ -71,3 +71,22 @@ python -Bm atlas.fourteenth_observations "$W"
 python -B whole/fourteenth_tables.py --observations
 python -B whole/fourteenth_retention.py
 ```
+
+## What was measured in the original 30 runs?
+
+The [original table](https://github.com/moleus/cpg_rca/blob/61aee5224dc357846c9017a79742b81e2ff782aa/research/rca-evidence/ob/results.csv) ranks the injected **service** among nine application services and Redis. There are ten distinct service and fault combinations, each injected three times. The label is emailservice in 15 runs, adservice in nine, cartservice in three and currencyservice in three. A uniformly random ordering of ten candidates gives expected Top 1 of 10% and expected MRR 0.293. Omitting Redis would give 11.1% and 0.314. The new evaluation ranks individual edited methods across project trees.
+
+The [service scorer](https://github.com/moleus/cpg_rca/blob/61aee5224dc357846c9017a79742b81e2ff782aa/research/rca-evidence/ob/eval/rca_rank.py) tests whether the body contains an indented Java or Python frame pattern. Such a record contributes to both the error and stack counters of the emitting container. Frame text is not resolved against the source tree by that scorer. The [case ledger](https://github.com/moleus/cpg_rca/blob/61aee5224dc357846c9017a79742b81e2ff782aa/research/rca-evidence/deep/rpc/all_cases.csv) shows 11 flagged records in 439,914 before injection across 11 runs and 2,695 in 434,714 afterwards across 20 runs. These are counts of matching records. Neither complete exception counts nor unique stack traces can be inferred from them.
+
+| Original service ranking | Top 1 out of 30 | MRR |
+|---|---:|---:|
+| Count errors after injection | 3 | 0.400 |
+| Change in errors | 6 | 0.450 |
+| Change in message volume | 20 | 0.771 |
+| Log rank fusion | 18 | 0.756 |
+| Log rank fusion after removing stack-bearing records | 5 | 0.498 |
+| Logs plus all RPCs | 24 | 0.882 |
+| Logs plus scoped RPCs | 25 | 0.900 |
+| Logs plus two manually selected phrases | 25 | 0.900 |
+
+The two phrases were selected during exploration. They are a weak control for transfer to another deployment. The [RPC name comparison and repeat-aware tests](https://github.com/moleus/cpg_rca/blob/61aee5224dc357846c9017a79742b81e2ff782aa/research/rca-evidence/deep/rpc/README.md) found seven scope gains over logs concentrated in three scenario groups, with two-sided p = 0.25. For the [5,165-report Apache catalogue](https://github.com/moleus/cpg_rca/blob/61aee5224dc357846c9017a79742b81e2ff782aa/research/rca-evidence/quality/catalog.csv), the unit is an issue with log evidence and a linked commit. Of those rows, 4,185 carry the detailed audit flag. The 25 repositories include 408 Hive reports. Treat the catalogue as a report and revision index, without assuming complete runtime capture.
