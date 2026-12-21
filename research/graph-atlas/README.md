@@ -26,6 +26,8 @@ The [seven-intake inventory](edge-inventory.md) checks 1,763,703 Java paths and 
 
 [All 271 variable audits](whole/ORIGINAL-WITNESSES.md) · [Two locals captured by other methods](transfer-edges.md) · [Changed lines and observed calls](witness-contact.md#full-replay-across-all-271-parents) · [Finding alternatives after a mismatched return](consistent-walk.md)
 
+[How a value leaves the edited method](first-exit.md) · 125 routes with a local or parameter and no field · [Checking both sides of the reported call](first-exit.md#matching-both-sides-of-a-stack-frame)
+
 To publish a checkpoint, stage its files from this directory and run `perl atlas/index_sums.pl > SHA256SUMS && git add SHA256SUMS && perl atlas/index_sums.pl --check`. The last step hashes every staged blob in the atlas. This prevents unrelated local work from altering a published digest. In d154b54 five entries described pending intake changes. The next manifest corrects them. On a clean checkout also run `shasum -a 256 -c SHA256SUMS`.
 
 [Local assignments and nullable returns](nullable-return.md) · FLINK-22966 moves from rank 79 to 2 · no change on 153 hard reports in other projects

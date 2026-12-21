@@ -11,27 +11,37 @@ use Encode qw(encode_utf8);
 use Time::HiRes qw(usleep);
 
 sub adjacent {
-    my ($raw)=@_;
+    my ($raw,$stamped,$links)=@_;
     my ($text,$steps)=repaired(body($raw));
     my %joined;
     for my $s (@$steps) { $joined{$_}=1 for ($s->[0]+1)..$s->[1] }
-    my ($prev,@entries);
+    my ($prev,$prefix,$inner,@entries);
     my @lines=split /\n/,$text;
     for my $i (0..$#lines) {
         next if $joined{$i};
-        my @points=$lines[$i]=~/^\s*at\s+/ ? framed($lines[$i]) : ();
+        my $line_text=$lines[$i];
+        if ($stamped) {
+            unless ($line_text=~s/^((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) +(?:0?[1-9]|[12]\d|3[01]) (?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d)[ \t]+(?=at[ \t]+)//) {
+                undef $prev;
+                next;
+            }
+            undef $prev if !defined($prefix) || $prefix ne $1;
+            $prefix=$1;
+        }
+        my @points=$line_text=~/^\s*at\s+/ ? framed($line_text) : ();
         if (@points!=1) { undef $prev; next }
         my ($stem,$name,$line)=@{$points[0]};
         if (defined $prev && length($prev) && length($name) && length($stem) && $line>0 && $line<2**31) {
-            push @entries,[$stem,$name,int($line),$prev];
+            push @entries,[$stem,$name,int($line),$prev,$links ? @$inner : ()];
         }
+        $inner=$points[0];
         $prev=$lines[$i]=~/\.<init>\s*\(/ ? '<init>' : $name;
     }
     return @entries;
 }
 sub write_lines {
-    my ($out)=@_;
-    print "issue\tstem\tmethod\tline\tcallee\tcount\n";
+    my ($out,$links)=@_;
+    print "issue\tstem\tmethod\tline\tcallee",($links ? "\tinner_stem\tinner_method\tinner_line\tformat" : ''),"\tcount\n";
     for my $key (sort keys %$out) { print "$key\t$out->{$key}\n" }
 }
 sub projects {
@@ -69,6 +79,9 @@ sub projects {
 sub run {
     my ($root,@waves)=@_;
     die 'expected cache' unless $root;
+    my $links=@waves && $waves[0] eq '--links';
+    shift @waves if $links;
+    die 'links audit is original-only' if $links && @waves;
     return projects($root,@waves) if @waves;
     my %want=map {$_->{issue}=>$_->{desc_sha256}} grep {$_->{wave} eq 'original'} rows('results/wrapped.csv');
     my %allowed=map {join("\t",@{$_}{qw(issue stem method line)})=>1} rows('results/stack-original.tsv');
@@ -81,17 +94,20 @@ sub run {
             my ($q,$text)=@{decode_json($_)};
             $text//='';
             die $q if $seen{$q}++ || sha256_hex(encode_utf8($text)) ne $want{$q};
-            for my $v (adjacent($text)) {
-                my $key=join("\t",$q,@$v[0..2]);
-                die "unregistered frame $q" unless $allowed{$key};
-                $out{"$key\t$v->[3]"}++;
+            for my $stamped (0..$links) {
+                for my $v (adjacent($text,$stamped,$links)) {
+                    my $key=join("\t",$q,@$v[0..2]);
+                    die "unregistered frame $q" unless $allowed{$key};
+                    push @$v,($stamped ? 'stamped' : 'plain') if $links;
+                    $out{encode_utf8(join("\t",$q,@$v))}++;
+                }
             }
         }
         close $h or die $!;
         usleep 80000;
     }
     die 'incomplete' unless keys(%seen)==271;
-    write_lines(\%out);
+    write_lines(\%out,$links);
 }
 run(@ARGV) unless caller;
 1;

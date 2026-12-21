@@ -32,6 +32,9 @@ for my $w (qw(thirteenth fourteenth fifteenth)) {
     compare("results/$w-stages.csv",'recent_stages',$w);
 }
 compare('results/original-strict.csv','original_review');
+compare('results/first-exit.csv','first_exit');
+compare('results/first-exit-summary.csv','first_exit','--summary');
+compare('results/endpoint-callers.csv','endpoint_callers');
 compare('results/original-path-cases.csv','original_paths','--cases');
 compare('results/original-path-groups.csv','original_paths');
 compare('results/review-paths.csv','review_paths');
