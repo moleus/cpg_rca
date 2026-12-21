@@ -1,6 +1,8 @@
 # RCA graph atlas — 2026-12-19
 
-[Next independent intake](thirteenth-inputs.md) · 91 distinct parents, 89 clean reports before off-stack eligibility. [Conditional ranking protocol](thirteenth-project.md) · [Variable declarations and path witnesses](whole/VARIABLES.md) · [Can two warnings involve the same object?](request-pairs.md)
+[Full log and stack replay protocol](whole/FULL-ROOTS.md) · All 271 original reports, with no cap on matching methods.
+
+[Independent intake](thirteenth-inputs.md) · 91 distinct parents, 89 clean reports before off-stack eligibility. [Conditional ranking protocol](thirteenth-project.md) · [Variable declarations and path witnesses](whole/VARIABLES.md) · [Can two warnings involve the same object?](request-pairs.md)
 
 [271 full-project graphs](whole/ORIGINAL.md) · [Reach and distance](original-paths.md) · [Review of Flink and ZooKeeper fixes](review-paths.md) · [Epoch write order](zookeeper-order.md)
 
