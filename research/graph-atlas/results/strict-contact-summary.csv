@@ -1,0 +1,13 @@
+group,mode,rule,reports,reached,assessed,first_old,any_old,beside_insert,same,cross,ambiguous,log_sink,frame_line,callee_match,callee_other,compatible,compatible_old,compatible_near,old_log,old_frame,old_callee
+strict,receiver,instance_simple,60,41,41,16,16,5,0,24,0,20,6,3,1,23,8,11,3,1,0
+strict,receiver,shortest,60,41,41,16,16,4,0,23,0,20,6,2,1,28,8,11,4,1,0
+strict,receiver,static_simple,60,17,17,2,2,1,0,17,0,2,1,0,0,0,0,0,0,0,0
+strict,values,instance_simple,60,38,38,14,14,5,0,24,0,15,5,3,1,20,7,10,2,1,0
+strict,values,shortest,60,38,38,13,13,4,0,23,0,15,5,2,1,24,6,9,2,1,0
+strict,values,static_simple,60,15,15,1,1,1,0,15,0,0,2,1,0,0,0,0,0,0,0
+trace_free,receiver,instance_simple,55,40,40,16,16,4,0,24,0,20,6,3,1,22,8,10,3,1,0
+trace_free,receiver,shortest,55,40,40,16,16,3,0,22,0,20,6,2,1,27,8,10,4,1,0
+trace_free,receiver,static_simple,55,16,16,2,2,1,0,16,0,2,1,0,0,0,0,0,0,0,0
+trace_free,values,instance_simple,55,37,37,14,14,4,0,24,0,15,5,3,1,19,7,9,2,1,0
+trace_free,values,shortest,55,37,37,13,13,3,0,22,0,15,5,2,1,23,6,8,2,1,0
+trace_free,values,static_simple,55,14,14,1,1,1,0,14,0,0,2,1,0,0,0,0,0,0,0
