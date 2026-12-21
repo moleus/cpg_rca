@@ -82,7 +82,7 @@ def main(out):
     assert __debug__
     cases = [r for wave in SIZES for r in read(wave)]
     assert len({r["issue"] for r in cases}) == sum(SIZES.values())
-    comparisons, availability = [], []
+    comparisons, availability, paired = [], [], []
     for wave in (*SIZES, "pooled"):
         data = [r for r in cases if r["wave"] == wave or wave == "pooled"]
         subsets = {"intake": data, "primary": [r for r in data if r["primary"]],
@@ -96,7 +96,24 @@ def main(out):
             counts = Counter(r[variant] for r in data)
             availability.append(dict(wave=wave, variant=variant, n=len(data),
                                      **{k: counts[k] for k in ("log", "stack", "both", "neither")}))
+            if variant != "baseline":
+                for group in ("intake", "primary"):
+                    rows = subsets[group]
+                    changes = Counter()
+                    gains = losses = 0
+                    for r in rows:
+                        diff = int(r[variant] != "neither") - int(r["baseline"] != "neither")
+                        changes[r["repo"]] += diff
+                        gains += int(diff > 0)
+                        losses += int(diff < 0)
+                    sizes = Counter(r["repo"] for r in rows)
+                    lo, hi = interval(changes, sizes)
+                    paired.append(dict(wave=wave, variant=variant, subset=group, n=len(rows),
+                                       projects=len(sizes), gain=gains, loss=losses,
+                                       delta_pp=round(100*(gains-losses)/len(rows), 3),
+                                       lo_pp=lo, hi_pp=hi, p_project=sign(changes)))
     out.mkdir(exist_ok=True, parents=True)
+    save(out / "availability-change.csv", paired)
     save(out / "cases.csv", cases)
     save(out / "comparisons.csv", comparisons)
     save(out / "availability.csv", availability)

@@ -1,0 +1,13 @@
+wave,variant,subset,n,projects,gain,loss,delta_pp,lo_pp,hi_pp,p_project
+fourteenth,first,intake,466,18,0,86,-18.455,-30.052,-14.204,1.52587890625e-05
+fourteenth,first,primary,79,8,0,16,-20.253,-50.0,-14.286,0.03125
+fourteenth,short,intake,466,18,0,56,-12.017,-18.572,-5.645,0.0009765625
+fourteenth,short,primary,79,8,0,14,-17.722,-23.704,0.0,0.5
+fifteenth,first,intake,91,16,0,14,-15.385,-22.667,-8.108,0.015625
+fifteenth,first,primary,8,4,0,2,-25.0,-66.667,0.0,0.5
+fifteenth,short,intake,91,16,0,14,-15.385,-24.138,-8.081,0.0078125
+fifteenth,short,primary,8,4,0,2,-25.0,-66.667,0.0,0.5
+pooled,first,intake,557,34,0,100,-17.953,-26.01,-14.187,1.1920928955078125e-07
+pooled,first,primary,87,12,0,18,-20.69,-43.75,-14.438,0.0078125
+pooled,short,intake,557,34,0,70,-12.567,-18.262,-7.173,3.814697265625e-06
+pooled,short,primary,87,12,0,16,-18.391,-24.812,-3.704,0.125
