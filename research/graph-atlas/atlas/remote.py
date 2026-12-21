@@ -148,7 +148,9 @@ def external_gold(r, g):
     def run(*cmd):
         return subprocess.check_output(git + list(cmd), text=True, errors="replace")
 
-    assert run("show", "-s", "--format=%P", r["fix"]).strip() == r["parent"]
+    # Asking for parents directly avoids Git's implicit rename scan of
+    # unrelated binary and non-Java files in a blob-filtered history.
+    assert run("rev-parse", r["fix"] + "^@").splitlines() == [r["parent"]]
     files = [
         p
         for p in run(

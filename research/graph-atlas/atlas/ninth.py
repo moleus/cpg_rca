@@ -39,6 +39,14 @@ def fetch_reports():
     from fetch import fetch
 
     for p in intake:
+        # The archive fetcher prints issues[0] unconditionally. Require the
+        # independently checked empty snapshot instead for this zero cohort.
+        if wave == "fifteenth" and p == "TAVERNA":
+            page = json.loads((cache / "jira" / p / "00000.json").read_bytes())
+            assert page["startAt"] == page["total"] == 0 and page["issues"] == []
+            assert not any(key.startswith(p + "-") for key in pairs)
+            print(p, 0, "verified empty snapshot", flush=True)
+            continue
         fetch(cache, p)
     print("verified descriptions", len(descriptions()), flush=True)
 
