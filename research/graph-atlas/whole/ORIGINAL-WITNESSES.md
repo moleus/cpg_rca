@@ -2,6 +2,91 @@
 
 [Historical full roots](FULL-ROOTS.md) · [Cloud runner](../atlas/original_witness.py) · [Compiler observer](OriginalWitness.java) · [Controls](results/original-witness/controls.csv)
 
+**A static declaration occurs on 16 of 389 chosen off-root receiver witnesses. A simple route through a write and read of the same static field exists for 171 edits. Of those 171 selected simple routes, 164 pair an argument with a return to a different invocation.** Neither the ordinary shortest path nor the existence of an alternative proves that a field conveyed a wrong value at runtime.
+
+[Summary by reports and edits](results/original-witness/summary.csv) · [Path warnings](results/original-witness/risks.csv) · [Named variables](results/original-witness/variables.csv.gz) · [Field alternatives](results/original-witness/fields.csv.gz) · [Offline verification](../atlas/verify_original_witness.py)
+
+## Full replay
+
+Completed all 231 Flink and 40 ZooKeeper parents. The unfiltered run verified 271 graph digests, 2,798 active method roles, all 972 labels and their eleven historical distances. The 1,944 ordinary search records and 3,888 field comparisons retain failures. Across the five rules there are 9,720 checks, 44,131 node occurrences and 12,795 route–declaration pairs. The latter count includes repeated symbols across rules and versions. All rows from the four-report pilot and both [strict subsets](#strict-checkpoint) agree with their full-run counterparts. This is a retrospective graph diagnostic. No label, ranking or baseline was refitted.
+
+Out of 972 edited methods, 122 in 92 reports are already log or frame methods. Positive internal distances exist for 117 of those with values and 120 with receiver. The remaining 850 edits are evaluated separately. Values reaches 366 in 113 reports, receiver 389 in 120 reports. Of the 484 and 461 respective misses, 18 and 80 have routes beyond 24 edges in the historical unlimited search. The field-specific experiment stops at 24. A report with several edits can have both hits and misses.
+
+### Which variables are on the chosen shortest path?
+
+Entries count **reports / edits** with the property. Denominators are the positive off-root witnesses in the first row. The same edit can contribute to multiple properties. A declaration requires its graph node. A reference also counts a bound read or write with that declaration ID.
+
+| Property | Values | Receiver |
+|---|---:|---:|
+| Reached | 113 / 366 | 120 / 389 |
+| Local declaration | 20 / 30 | 27 / 35 |
+| Local including references | 44 / 85 | 51 / 97 |
+| Parameter declaration or reference | 93 / 305 | 98 / 317 |
+| Instance declaration | 82 / 204 | 87 / 223 |
+| Instance including references | 84 / 216 | 89 / 236 |
+| Static declaration | 4 / 15 | 4 / 16 |
+| Static including references | 16 / 29 | 16 / 30 |
+| Argument to parameter | 93 / 305 | 98 / 317 |
+| Return to call | 89 / 283 | 91 / 284 |
+| Both argument and return | 73 / 246 | 75 / 246 |
+| At least one declaration, none static | 102 / 326 | 108 / 347 |
+| Bound variable, no static reference or declaration | 100 / 321 | 106 / 343 |
+| Bound variable via access only | 8 / 9 | 9 / 10 |
+| Unresolved receiver | 0 / 0 | 8 / 12 |
+| Different call sites | 66 / 219 | 63 / 215 |
+| Unbound access | 0 / 0 | 1 / 1 |
+| Any warning | 66 / 219 | 67 / 221 |
+
+In receiver, 347/389 (89.2%) traverse a declaration without a static declaration. Requiring at least one bound variable and excluding even static reads gives 343/389 (88.2%). The corresponding values proportions are 326/366 (89.1%) and 321/366 (87.7%). There are 14 additional read-only static contacts in each mode. Of the 16 chosen receiver transfers through static declarations, 13 come from FLINK-25941. Only three of the other 119 reached reports contain such a witness. Counts are descriptive and the observations are clustered.
+
+### How many paths depend on questionable transitions?
+
+The [pairing check](#call-pair-audit) and unbound-access checks flag 219/366 (59.8%) values and 221/389 (56.8%) receiver witnesses. The latter includes 12 unresolved receiver witnesses (3.1%). Warning counts overlap. A broader screen adding any uncertain call target, even the final observation, flags 253/366 and 259/389. A call to an identified external method alone is not an unresolved receiver. No parallel argument ambiguity was observed on these ordinary witnesses. For a route to pass the narrower screen and contain a bound variable without any static contact, the counts fall to 125/366 and 146/389. These screens apply to the exported witness only.
+
+### Existence within the same depth budget
+
+Each column partitions the **850 off-root edits**. A transfer requires both access IDs to point to one field declaration. A simple path has no repeated graph node.
+
+| Disjoint outcome | Values static | Receiver static | Values instance | Receiver instance |
+|---|---:|---:|---:|---:|
+| No ordinary path in budget | 484 | 461 | 484 | 461 |
+| Ordinary path, no such transfer walk | 210 | 196 | 28 | 22 |
+| Transfer requires repetition | 27 | 22 | 0 | 0 |
+| Simple transfer, ordinary witness bypasses it | 114 | 155 | 134 | 144 |
+| Transfer on the ordinary witness | 15 | 16 | 204 | 223 |
+
+| Existence or diagnostic | Values static | Receiver static | Values instance | Receiver instance |
+|---|---:|---:|---:|---:|
+| Any walk, reports / edits | 50 / 156 | 61 / 193 | 104 / 338 | 112 / 367 |
+| First such walk repeats a node | 18 / 42 | 18 / 41 | 4 / 8 | 1 / 1 |
+| Simple replacement found for a repeated walk | 10 / 15 | 12 / 19 | 4 / 8 | 1 / 1 |
+| Simple transfer path | 43 / 129 | 56 / 171 | 104 / 338 | 112 / 367 |
+| Selected simple transfer without a warning | 2 / 2 | 3 / 7 | 53 / 114 | 59 / 152 |
+
+One receiver alternative ties the ordinary witness. FLINK-25847 method 32749 reaches an observation in 19 steps either way. The ordinary route omits a static transfer. The alternative uses SAVEPOINT_IGNORE_UNCLAIMED_STATE and carries a warning. The other 176 extra static walks are longer than their ordinary witnesses.
+
+Among selected simple static witnesses, 127/129 in values and 164/171 in receiver have a mismatched call pair. The seven unflagged receiver witnesses belong to FLINK-17822 (five), ZOOKEEPER-1513 and ZOOKEEPER-1864 (one each). For instance fields, the warning counts are 224/338 and 215/367. No search here forces all call sites to balance. An unflagged path could exist even for a flagged witness. Instance transfers still share a declaration across potentially distinct objects.
+
+### Variable census
+
+The same 2,331,018 Java file occurrences and 20,721,952 methods yielded 55,910,317 parsed variable declarations. The graph maps 55,704,499 (99.63%). All 205,818 remaining parsed declarations lack an indexed variable element. None has multiple elements or an indexed element without a graph node. There are also 114,385 parameter nodes outside the one-to-one syntax matches.
+
+| Syntactic group | Parsed | Mapped | Unbound | Missing | Ambiguous |
+|---|---:|---:|---:|---:|---:|
+| Local | 23,240,105 | 23,152,407 | 87,698 | 0 | 0 |
+| Parameter | 23,494,347 | 23,403,150 | 91,197 | 0 | 0 |
+| Field | 9,175,865 | 9,148,942 | 26,923 | 0 | 0 |
+
+| Assigned kind | Mapped declarations | Extra nodes | Reads | Writes |
+|---|---:|---:|---:|---:|
+| Local | 23,152,407 | 0 | 57,111,587 | 3,704,186 |
+| Parameter | 23,403,150 | 114,385 | 32,654,511 | 169,384 |
+| Instance | 5,768,076 | 0 | 23,488,939 | 7,842,450 |
+| Static | 3,380,866 | 0 | 12,382,811 | 3,450,610 |
+| No declaration ID | — | — | 4,260,221 | 99,960 |
+
+As in variable_census, the static/instance split requires a bound field. No guessed split of the 26,923 unbound fields is used. Reads and writes count explicit access nodes, including initializers represented as writes. The 140,804,478 bound and 4,360,181 unbound accesses cannot establish coverage of references omitted by attribution, much less the completeness of runtime logs. See [per-version counts](results/original-witness/cases.csv) and [all three cohort totals](results/original-witness/census.csv).
+
 ## Paired diagnostic
 
 Hold the [published full inputs and eleven distances](https://github.com/moleus/cpg_rca/tree/3592b5df44fc9145f2cae28e6c9db45756ea68a9/research/graph-atlas/whole/results/full-roots) fixed. Count report–method pairs, including occurrences in different versions. Keep three nested denominators, all 271 reports (972 edits), strict 60 (246), and the 55 without a direct method contact in the trace audit (237). The last group can still contain stack traces and newly matched log methods. Separate the 122 edits that are already input methods from the 850 outside. A positive expression distance inside an input method remains visible in the tables but earns no off-root credit.
