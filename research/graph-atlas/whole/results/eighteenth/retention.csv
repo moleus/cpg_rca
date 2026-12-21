@@ -1,0 +1,17 @@
+group,n,repos,feature,view,before,after,lost,gained,delta_pp,lo_pp,hi_pp,p_project
+intake,35,9,anchors,first,12,11,1,0,-2.857,-5.882,0.0,1.0
+intake,35,9,anchors,limit64,12,5,7,0,-20.0,-44.444,-4.651,0.125
+intake,35,9,anchors,limit128,12,12,0,0,0.0,0.0,0.0,1.0
+intake,35,9,anchors,limit512,12,12,0,0,0.0,0.0,0.0,1.0
+intake,35,9,anchors,uncapped,12,12,0,0,0.0,0.0,0.0,1.0
+intake,35,9,stack,frames1,19,13,6,0,-17.143,-35.897,0.0,0.5
+intake,35,9,stack,frames5,19,17,2,0,-5.714,-9.524,0.0,0.5
+intake,35,9,stack,frames10,19,18,1,0,-2.857,-8.824,0.0,1.0
+primary,4,3,anchors,first,4,3,1,0,-25.0,-50.0,0.0,1.0
+primary,4,3,anchors,limit64,4,3,1,0,-25.0,-100.0,0.0,1.0
+primary,4,3,anchors,limit128,4,4,0,0,0.0,0.0,0.0,1.0
+primary,4,3,anchors,limit512,4,4,0,0,0.0,0.0,0.0,1.0
+primary,4,3,anchors,uncapped,4,4,0,0,0.0,0.0,0.0,1.0
+primary,4,3,stack,frames1,2,0,2,0,-50.0,-100.0,0.0,0.5
+primary,4,3,stack,frames5,2,2,0,0,0.0,0.0,0.0,1.0
+primary,4,3,stack,frames10,2,2,0,0,0.0,0.0,0.0,1.0
