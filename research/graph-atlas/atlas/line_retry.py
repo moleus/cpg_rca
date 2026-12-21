@@ -49,7 +49,7 @@ def run():
                 assert np.array_equal(prior[model],scores[model])
                 for arm,mask in levels.items():
                     v = rules.promote(scores[model],mask)
-                    snapshots.append(dict(wave=wave,issue=key,parser=SCANNER,original=audit["error"],
+                    snapshots.append(dict(wave=wave,issue=key,scanner_sha256=SCANNER,original=audit["error"],
                         model=model,arm=arm,promoted=int(mask.sum()) if not info["error"] else "",
                         scores=digest(v) if not info["error"] else "",
                         ids=" ".join(str(rows[i][1]) for i in np.flatnonzero(mask)),**info))
