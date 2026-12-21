@@ -1,0 +1,11 @@
+issue,repo,unique,outside,gold,retrieved,declared_targets,target_expr,mapped,pool,values_targets,receiver_targets,bothcall_targets,initialized,fusion,registered,field,dispatch,clause,union
+CARBONDATA-2016,carbondata,1,1,2,1,2,2,2,9120,0,2,2,860,610,611,611,611,611,611
+CARBONDATA-2646,carbondata,1,1,1,1,1,1,1,10528,1,1,1,1,1,1,1,1,1,1
+CARBONDATA-3371,carbondata,1,1,8,5,8,8,8,11693,4,6,8,57,18,18,18,18,18,18
+CARBONDATA-94,carbondata,1,1,2,2,2,2,2,6115,2,2,2,3,3,3,3,3,3,3
+EAGLE-471,eagle,1,1,2,2,2,2,2,8244,0,0,2,39,45,45,45,45,45,45
+EAGLE-491,eagle,1,0,2,2,2,2,2,8256,0,1,2,5,5,5,5,5,5,5
+EAGLE-851,eagle,1,1,2,1,2,2,2,10261,1,1,2,432,70,70,70,70,70,70
+SLIDER-1236,incubator-retired-slider,1,1,1,0,1,1,1,8333,1,1,1,8333,1793,1793,1793,1793,1793,1793
+SLIDER-399,incubator-retired-slider,1,1,1,1,1,1,1,4406,0,0,1,1,1,1,1,1,1,1
+SLIDER-905,incubator-retired-slider,1,1,3,3,3,3,3,7194,2,2,3,40,12,12,12,12,12,12
