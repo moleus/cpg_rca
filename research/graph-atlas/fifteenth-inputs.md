@@ -61,3 +61,27 @@ cmp results/fifteenth-observations.csv "$W/fifteenth-observations.csv" &&
 perl atlas/project_observations.pl --fifteenth "$W" 120 --opaque > "$W/fifteenth-opaque.csv" &&
 cmp results/fifteenth-opaque.csv "$W/fifteenth-opaque.csv"
 ```
+
+## Locked comparison
+
+Use only the 79 previously scored primary reports of the fourteenth wave to choose one rule by number of Top 10 hits. Break a tie by the following fixed order. The first two arms reuse the published supplier bonus and prior. The next three use the original graph features with uniform target, any-edit and boundary losses. The next two use body features with any-edit and boundary losses. The last sums reciprocal ranks with offset ten for the supplier bonus, graph any-edit and body boundary arms, using the worst tied rank in each component. Keep all competitors, including tests and methods with a zero prior. Fit the weights for transfer on all 232 preceding primary cases. The earlier 79 are development data for this experiment.
+
+Run the [loss comparison](whole/ANY-EDIT.md) and [body projection](whole/BODY-SIGNAL.md) first. Use the same numerical environment and one BLAS thread for all stages. Publish development.csv and policy.json with the weights before constructing new labels. The latter records the winning rule, the development digest and the digests of both weight files.
+
+```sh
+(cd whole && python3 -Bm unittest test_transfer) &&
+python3 -B whole/transfer.py calibrate "$BODY_CACHE" whole/results/transfer
+```
+
+Generate and freeze eligibility on the 91 new parents using the existing pipeline. This step uses edits solely for cohort membership and accounting. The old audit includes prior ranks. Separate the intake and scoring steps, and do not adjust the policy after viewing any result. Publish the primary membership, then publish predictions.csv before running evaluate. The second checkpoint binds the candidate order and every score including ties and the tail. It contains no target flags.
+
+```sh
+ATLAS_INTAKE=fifteenth python3 -Bm atlas.body_project "$W" &&
+python3 -B whole/transfer.py seal "$BODY_CACHE" whole/results/transfer
+```
+
+```sh
+python3 -B whole/transfer.py evaluate "$BODY_CACHE" whole/results/transfer
+```
+
+Evaluation replays the locked predictions and requires the same digests. A tie across positions ten and eleven misses. A rank of zero means no mapped target and counts as a miss. Report the registered arm on the entire primary group, the ceiling of four fifths of its size as the required hit count, gains and losses against the prior, and separate project, multiplicity, outside-file and unique results where nonempty. The unique check excludes the HOP-4028 and HOP-4224 pair where eligible. Report the other arms as exploratory. A high result on a small cohort would require replication.

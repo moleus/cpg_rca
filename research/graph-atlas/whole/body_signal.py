@@ -62,7 +62,7 @@ IGNORE = frozenset(
 CHANGE = re.compile(
     r"\b(?:put|add|set|write|insert|replace|remove|delete|connect|disconnect|clear|"
     r"update|register|store|append|offer|push)(?:[A-Z][\w$]*)?\s*\("
-    r"|(?:\bthis\.)?[\w$]+\s*(?:\[[^\]\n]*\])?\s*=(?!=)"
+    r"|(?<![\w$])(?:this\.)?[\w$]+(?:\s*\[[^\]\n]*\])?\s*=(?!=)"
 )
 CHANNELS = ("logs", "headers", "frames", "point")
 
