@@ -1,0 +1,7 @@
+repo,reports,java_occurrences,parent_blobs,modified_production_after,distinct_blobs,bytes
+freemarker,1,746,746,1,747,5022819
+jclouds,15,49994,18187,29,18204,90338546
+marmotta,5,6873,2932,6,2936,18011495
+portals-pluto,2,527,527,3,530,2057993
+shindig,3,1374,1332,3,1335,7166879
+velocity-engine,1,282,282,20,302,1809768

@@ -1,4 +1,4 @@
-"""Populate a filtered pin_trees cache for the fixed 91 reports, with no lazy reads."""
+"""Populate a filtered pin_trees cache for a fixed intake, with no lazy reads."""
 
 import csv
 import hashlib
@@ -12,12 +12,13 @@ from .target_paths import production_for
 def main():
     from .fresh import build
     from .ninth_graph import by_key, cache, filehash, wave
+    from .ninth import expected
 
-    assert __debug__ and wave == "fifteenth" and os.environ["GIT_NO_LAZY_FETCH"] == "1"
+    assert __debug__ and wave in ("fifteenth", "sixteenth") and os.environ["GIT_NO_LAZY_FETCH"] == "1"
     projects = sys.argv[2:]
     pairs = by_key(wave + "-pairs")
     census = by_key(wave + "-census")
-    assert len(pairs) == 91 and pairs.keys() == census.keys()
+    assert len(pairs) == expected and pairs.keys() == census.keys()
     production = production_for(wave, build.prod)
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(

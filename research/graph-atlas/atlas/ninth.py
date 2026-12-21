@@ -17,6 +17,7 @@ expected, projects = {
     "thirteenth": (91, 13),
     "fourteenth": (466, 18),
     "fifteenth": (91, 16),
+    "sixteenth": (27, 6),
 }[wave]
 intake = datasets[wave]
 pairs = by_key(wave + "-pairs")
