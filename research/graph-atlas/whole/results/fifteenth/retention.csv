@@ -1,0 +1,17 @@
+group,n,repos,feature,view,before,after,lost,gained,delta_pp,lo_pp,hi_pp,p_project
+intake,91,16,anchors,first,45,36,9,0,-9.89,-23.077,-1.136,0.125
+intake,91,16,anchors,limit64,45,8,37,0,-40.659,-54.055,-25.714,0.0009765625
+intake,91,16,anchors,limit128,45,27,18,0,-19.78,-32.039,-8.235,0.0078125
+intake,91,16,anchors,limit512,45,45,0,0,0.0,0.0,0.0,1.0
+intake,91,16,anchors,uncapped,45,45,0,0,0.0,0.0,0.0,1.0
+intake,91,16,stack,frames1,47,28,19,0,-20.879,-26.786,-13.333,0.00390625
+intake,91,16,stack,frames5,47,37,10,0,-10.989,-16.667,-4.545,0.03125
+intake,91,16,stack,frames10,47,42,5,0,-5.495,-11.111,-1.19,0.125
+primary,8,4,anchors,first,8,6,2,0,-25.0,-66.667,0.0,0.5
+primary,8,4,anchors,limit64,8,2,6,0,-75.0,-100.0,-50.0,0.125
+primary,8,4,anchors,limit128,8,6,2,0,-25.0,-66.667,0.0,0.5
+primary,8,4,anchors,limit512,8,8,0,0,0.0,0.0,0.0,1.0
+primary,8,4,anchors,uncapped,8,8,0,0,0.0,0.0,0.0,1.0
+primary,8,4,stack,frames1,6,3,3,0,-37.5,-66.667,-12.5,0.25
+primary,8,4,stack,frames5,6,4,2,0,-25.0,-60.0,0.0,0.5
+primary,8,4,stack,frames10,6,5,1,0,-12.5,-60.0,0.0,1.0
