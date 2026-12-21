@@ -54,14 +54,27 @@ case "${1:?stage}" in
     done
     ;;
   score)
+    perl atlas/alternative_order.pl "$O" > "$ALT_RUN/order-original.tsv"
+    perl atlas/alternative_order.pl "$W" "${waves[@]}" > "$ALT_RUN/order-intakes.tsv"
     python -Bm atlas.alternative_examples
     python -Bm atlas.alternative_sites all
+    python -B whole/alternative_retention.py "$ALT_RUN/order-original.tsv" "$ALT_RUN/order-intakes.tsv"
     python -Bm whole.alternative_rank
     python -Bm whole.alternative_effects
     python -B whole/alternative_competition.py
     python -B whole/alternative_distance.py
     ;;
+  clipping)
+    for side in prefix suffix; do
+      for wave in "${waves[@]}"; do
+        ATLAS_INTAKE="$wave" python -Bm atlas.alternative_clip "$W" "$side" 0 1 2470
+      done
+    done
+    python -B whole/alternative_clipped.py export
+    ;;
   offline)
+    python -B whole/alternative_clipped.py
+    python -B whole/alternative_retention.py
     python -Bm atlas.alternative_coords verify original
     python -Bm atlas.alternative_coords verify intakes
     python -B whole/alternative_verify.py

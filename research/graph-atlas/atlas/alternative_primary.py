@@ -94,7 +94,7 @@ def check_graph(rec, meta, summary):
     assert meta["roots_sha256"] == summary["roots_sha256"]
 
 
-def run(wave, heap, subset):
+def run(wave, heap, subset, *, kept=None, output=None):
     from . import ninth_graph as graph
 
     assert wave == graph.wave
@@ -106,9 +106,10 @@ def run(wave, heap, subset):
         keys = [k for k in keys if k in subset]
     cases = graph.by_key(wave + "-census")
     meta = {r["issue"]: r for r in tables(wave, "graphs") if r["view"] == "all"}
-    records = ar.pairs(False)
-    folder = ar.out / wave
-    folder.mkdir(exist_ok=True)
+    assert (kept is None) == (output is None)
+    records = ar.pairs(False) if kept is None else kept
+    folder = (ar.out if output is None else output) / wave
+    folder.mkdir(exist_ok=True, parents=True)
     legacy = wave in graph.LEGACY
     if legacy:
         ar.classes = ar.out / "legacy"
