@@ -4,6 +4,8 @@
 
 [Next independent test](fourteenth-inputs.md) · 466 new commit pairs in 18 repositories · 575,415 Java file occurrences · [History pins](fourteenth.json)
 
+[How Drill names threads](drill-threads.md) · 130 versions checked · 44 reports repeat a query ID · 40 repeat a full worker label
+
 [Full log and stack replay](whole/FULL-ROOTS.md) · All 271 original reports, with no cap on matching methods. [Paired checks](results/paired-replay.csv) · [Cross-caller error in a new logInfo path](whole/LOGGER.md)
 
 [Thirteenth results](whole/THIRTEENTH.md) · 4 of 9 primary hits for flow, context and initialized. [When a method hit has the wrong explanation](thirteenth-review.md) · [Variable counts and shortest paths](results/thirteenth-witness.csv)
