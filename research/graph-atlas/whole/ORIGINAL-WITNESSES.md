@@ -49,6 +49,46 @@ For this same edit a simple static route costs 13 edges. For the other edit (279
 
 ### Reusing the first cloud checkpoints
 
-This run started from the [pilot code](https://github.com/moleus/cpg_rca/commit/5a2cbd891abd8c24e5ec823920b324a7edcaa188). A concurrent update extended the entry-point guard of variable_census.py to support another dataset. The guard does not run on import. Because the fingerprint covers its entire file, the active run retained the original atlas package. For those existing checkpoints, extract that package with `git archive 5a2cbd8 -- atlas | tar -x -C "$F/frozen"` into an empty directory and prefix the runner with `PYTHONPATH="$F/frozen:$PWD:$PYTHONPATH" python -PBm` in place of `python -Bm`. The seven pilot tables reproduced byte for byte after synchronization. A new build in fresh scratch uses its own fingerprint.
+This run started from the [pilot code](https://github.com/moleus/cpg_rca/commit/5a2cbd891abd8c24e5ec823920b324a7edcaa188). A concurrent update extended the entry-point guard of variable_census.py to support another dataset. The guard does not run on import. Because the fingerprint covers its entire file, the active run retained the original atlas package. For those existing checkpoints, extract the frozen package with `git archive 5a2cbd8 -- atlas | tar -x -C "$F/frozen"` into an empty directory, copy the current exporter with `cp atlas/original_witness_tables.py "$F/frozen/atlas/"` and prefix the runner with `PYTHONPATH="$F/frozen:$PWD:$PYTHONPATH" python -PBm` in place of `python -Bm`. The seven pilot tables reproduced byte for byte after synchronization. A new build in fresh scratch uses its own fingerprint.
 
 For a lightweight check after downloading the tables, run `python -B atlas/verify_original_witness.py` from research/graph-atlas. The [offline reader](../atlas/verify_original_witness.py) checks historical labels and distances, declaration counts, identity within each version, witness lengths, field transfers and summary denominators. In separate copies of the pilot it rejected a changed write declaration, an omitted final step and an incorrect start owner. It cannot verify the absence of an unreported path without recomputing the graph.
+
+## Strict checkpoint
+
+All 60 reports, 246 edited methods and 492 mode-specific rows verified. Seven edits are direct roots. The trace-free label below always means **no prior edited-method contact in the trace audit**, not absence of frames. It includes 55 reports with 237 edits, one now a direct log root. Every count below is reports / edits outside the input methods. One report can have several edits and several kinds of path.
+
+| Witness property | Strict values | Strict receiver | Trace-free values | Trace-free receiver |
+|---|---:|---:|---:|---:|
+| Reached | 38 / 122 | 41 / 129 | 37 / 120 | 40 / 127 |
+| Local declaration | 6 / 8 | 11 / 14 | 6 / 8 | 11 / 14 |
+| Parameter declaration | 35 / 110 | 39 / 117 | 34 / 109 | 38 / 116 |
+| Instance declaration | 30 / 76 | 33 / 83 | 29 / 75 | 32 / 82 |
+| Static declaration | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Argument | 35 / 110 | 39 / 117 | 34 / 109 | 38 / 116 |
+| Return | 27 / 101 | 29 / 104 | 26 / 99 | 28 / 102 |
+| At least one declaration, none static | 37 / 116 | 40 / 123 | 36 / 114 | 39 / 121 |
+| Bound variable, no static reference or declaration | 35 / 112 | 38 / 119 | 34 / 110 | 37 / 117 |
+| Unresolved receiver | 0 / 0 | 3 / 3 | 0 / 0 | 3 / 3 |
+| Different call sites | 23 / 88 | 23 / 88 | 22 / 87 | 22 / 87 |
+| Any warning | 23 / 88 | 24 / 89 | 22 / 87 | 23 / 88 |
+| Any static transfer walk | 17 / 62 | 20 / 67 | 16 / 60 | 19 / 65 |
+| Simple static transfer path | 15 / 50 | 17 / 54 | 14 / 48 | 16 / 52 |
+| Static walks only with repetition | 3 / 12 | 4 / 13 | 3 / 12 | 4 / 13 |
+| Any instance transfer walk | 38 / 119 | 41 / 126 | 37 / 117 | 40 / 124 |
+| Simple instance transfer path | 38 / 119 | 41 / 126 | 37 / 117 | 40 / 124 |
+
+The strict receiver search illustrates three distinct questions. Eight shortest witnesses have a bound static read but no corresponding write on the route. None traverses the static declaration. Yet 67 edits admit a static transfer within 24 edges. The shortest such walk repeats a node in 18, and searching again finds a simple alternative in five of those 18. Every one of the 54 selected simple static witnesses contains a different call site on return. **This does not rule out a different, call-consistent witness.** The 23 transfers through DeploymentOptions.ATTACHED in this subset all come from one report. Repeated edits within reports cannot be counted as independent replications.
+
+On the ordinary shortest paths, unresolved receivers alone affect 3/129 (2.3%) strict receiver witnesses. The broader warning affects 89/129 (69.0%). For values this is 88/122 (72.1%). The corresponding trace-free counts are 88/127 and 87/120. The warning captures at least one unresolved receiver, unbound read/write, different paired call sites or ambiguous pairing. Callers with an unknown callee are counted separately, including at the observation itself.
+
+### Call-pair audit
+
+Scan from edit to observation, push the originating invocation ID of each argument edge and pop at a return. Compare the popped ID to the call receiving the return, retaining multiplicity for parallel arcs. Reset at store and load, since transfer via shared state may cross activations. Unpaired calls at either boundary remain open. This checks only the paired part of the selected route. Even a route with no warning can be infeasible. A second implementation scans backwards from returns. Its first comparison ordered nested pairs by argument rather than return position. Sorting by return offset reproduces every serialized pair without changing a route or counter.
+
+### Using the data
+
+* [Cases](results/original-witness/cases.csv) and [totals](results/original-witness/census.csv) reconcile syntax with nodes and access counts. [Root methods](results/original-witness/roots.csv.gz) include log, frame and joint roles.
+* [Paths](results/original-witness/paths.csv.gz) has one row per issue, edited method and mode. Status records direct_root even if there is a positive path within that method. A distance of −1 means no positive witness in the budget. The unlimited column is the historical unrestricted distance.
+* [Fields](results/original-witness/fields.csv.gz) separates a chosen transfer, any walk and a simple path for each kind. Cycle IDs identify repeated nodes of the selected walk. Use cyclic_only for a proved absence of a simple witness within the bound.
+* [Steps](results/original-witness/steps.csv.gz), [variables](results/original-witness/variables.csv.gz) and [checks](results/original-witness/checks.csv.gz) join on issue, method_id, mode and rule. Use step for the order. The edge leads to the next node. The argument_site column holds the call node ID. State 1 marks the tested field declaration. Variable IDs have meaning only within a single version. Variables count distinct IDs, retaining declarations reached only through a reference. A zero declaration ID marks an unbound access.
+* [Summary](results/original-witness/summary.csv) separates all, off-root and direct edits. Shares condition on reached reports or edits within that scope. [Risk counts](results/original-witness/risks.csv) use the positive witnesses for each rule as their own denominator. Static and instance refer to walks there. The simple suffix requires no repeated node. Counts for different conditions overlap.

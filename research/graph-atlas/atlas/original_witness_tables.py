@@ -223,7 +223,87 @@ def summarize(group, mode, scope, rows):
         }
 
 
+def variables(route):
+    # A local def-use edge can omit its declaration. Recover it by ID, never spelling.
+    seen = {}
+    for i, p in enumerate(route):
+        if p["op"] in kinds:
+            uid, kind, file, line = p["id"], p["op"], p["file"], p["line"]
+        elif p["op"] in ("read", "write") and p["kind"] in kinds:
+            uid, kind, file, line = (
+                p["decl"],
+                p["kind"],
+                p["declaration_file"],
+                p["declaration_line"],
+            )
+        else:
+            continue
+        row = seen.setdefault(
+            uid,
+            {
+                "declaration": uid,
+                "kind": kind,
+                "name": p["name"],
+                "file": file,
+                "line": line,
+                "on_route": 0,
+                "reads": 0,
+                "writes": 0,
+                "transfers": 0,
+            },
+        )
+        assert uid > 0 and (row["kind"], row["file"], row["line"]) == (kind, file, line)
+        row["reads"] += int(p["op"] == "read")
+        row["writes"] += int(p["op"] == "write")
+        row["on_route"] += int(p["id"] == uid)
+        row["transfers"] += int(
+            i > 0 and p["edge"] == "load" and route[i - 1]["edge"] == "store"
+        )
+    return list(seen.values())
+
+
+def risk_table(group, mode, scope, sample, features):
+    for rule in ("shortest", "static", "static_simple", "instance", "instance_simple"):
+        source = [features[p["issue"], p["method_id"], mode, rule] for p in sample]
+        paths = [p for p in source if p["start"]]
+        out = {
+            "group": group,
+            "mode": mode,
+            "scope": scope,
+            "rule": rule,
+            "reports": len({p["issue"] for p in paths}),
+            "edits": len(paths),
+        }
+        for name in (
+            "repeated_ids",
+            "different_site",
+            "ambiguous_site",
+            "unresolvedReceiver",
+            "unbound",
+            "warning",
+            "uncertain_calls",
+            "other_calls",
+            "receiver",
+            "control",
+            "argument",
+            "return",
+            "var_no_static",
+            "touch_no_static",
+        ):
+            hits = [p for p in paths if p[name]]
+            out[name + "_reports"] = len({p["issue"] for p in hits})
+            out[name + "_edits"] = len(hits)
+        out["warning_share"] = (
+            f"{out['warning_edits'] / len(paths):.6f}" if paths else ""
+        )
+        out["unresolved_share"] = (
+            f"{out['unresolvedReceiver_edits'] / len(paths):.6f}" if paths else ""
+        )
+        yield out
+
+
 def tables(work, subset, records, jobs):
+    features, checks, symbols, risks = {}, [], [], []
     folder = work / subset
     folder.mkdir(exist_ok=True)
     inventories, paths, points, transfers, roots = [], [], [], [], []
@@ -300,6 +380,38 @@ def tables(work, subset, records, jobs):
                 **details(path),
             }
             for rule, route in ps.items():
+                ident = {
+                    "issue": k,
+                    "method_id": row["owner"],
+                    "mode": mode,
+                    "rule": rule,
+                }
+                info = details(route)
+                entries = variables(route)
+                assert len(entries) == info["distinct_variables"]
+                features[k, row["owner"], mode, rule] = {"issue": k, **info}
+                checks.append(
+                    {
+                        **ident,
+                        "steps": len(route) - 1,
+                        **{
+                            col: info[col]
+                            for col in (
+                                "repeated_ids",
+                                "site_pairs",
+                                "same_site",
+                                "different_site",
+                                "ambiguous_site",
+                                "unresolvedReceiver",
+                                "unbound",
+                                "warning",
+                                "uncertain_calls",
+                                "other_calls",
+                            )
+                        },
+                    }
+                )
+                symbols.extend({**ident, **v} for v in entries)
                 for j, p in enumerate(route):
                     points.append(
                         {
@@ -371,6 +483,7 @@ def tables(work, subset, records, jobs):
                     or (p["status"] == "direct_root") == (scope == "direct_root")
                 ]
                 summary.extend(summarize(group, mode, scope, sample))
+                risks.extend(risk_table(group, mode, scope, sample, features))
     for p in paths:
         del p["_metrics"]
     for name, rows in [
@@ -381,6 +494,9 @@ def tables(work, subset, records, jobs):
         ("fields.csv.gz", transfers),
         ("roots.csv.gz", roots),
         ("summary.csv", summary),
+        ("variables.csv.gz", symbols),
+        ("checks.csv.gz", checks),
+        ("risks.csv", risks),
     ]:
         save(folder, name, rows)
         print(name, len(rows))

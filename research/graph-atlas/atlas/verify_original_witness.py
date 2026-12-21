@@ -3,6 +3,7 @@
 import argparse
 import csv
 import gzip
+import itertools
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -36,6 +37,60 @@ def inventory(d):
         assert sum(int(v) for k, v in d.items() if k.startswith(prefix)) == int(
             d[total]
         )
+
+
+def audit_path(seq, v, check):
+    assert len(seq) == 1 + int(check["steps"])
+    touched = {}
+    for p in seq:
+        if p["op"] in kinds:
+            touched[p["id"]] = (p["op"], p["file"], p["line"])
+        if p["op"] in ("read", "write") and p["kind"] in kinds:
+            touched[p["decl"]] = (
+                p["kind"],
+                p["declaration_file"],
+                p["declaration_line"],
+            )
+    assert touched == {
+        row["declaration"]: (row["kind"], row["file"], row["line"]) for row in v
+    }
+    for row in v:
+        uid = row["declaration"]
+        for col, op in [("reads", "read"), ("writes", "write")]:
+            assert int(row[col]) == sum(p["op"] == op and p["decl"] == uid for p in seq)
+        assert int(row["on_route"]) == sum(p["id"] == uid for p in seq)
+        assert int(row["transfers"]) == sum(
+            a["edge"] == "store" and b["edge"] == "load" and b["id"] == uid
+            for a, b in itertools.pairwise(seq)
+        )
+    returns = []
+    pairs = []
+    ambiguous = bad = 0
+    for i in reversed(range(len(seq) - 1)):
+        p = seq[i]
+        if p["edge"] in ("load", "store"):
+            returns.clear()
+        if p["edge"] == "return":
+            returns.append((i, seq[i + 1]["id"]))
+        if p["edge"] == "argument" and returns:
+            offset, destination = returns.pop()
+            pairs.append((offset, p["argument_site"] + "/" + destination))
+            if int(p["parallels"]) > 1:
+                ambiguous += 1
+            elif destination != p["argument_site"]:
+                bad += 1
+    # Forward serialization follows return order even for nested calls.
+    assert " ".join(pair for _, pair in sorted(pairs)) == check["site_pairs"]
+    assert bad == int(check["different_site"]) and ambiguous == int(
+        check["ambiguous_site"]
+    )
+    assert len(pairs) == bad + ambiguous + int(check["same_site"])
+    unresolved = sum(p["edge"] == "unresolvedReceiver" for p in seq)
+    unbound = sum(p["op"] in ("read", "write") and p["decl"] == "0" for p in seq)
+    assert unresolved == int(check["unresolvedReceiver"]) and unbound == int(
+        check["unbound"]
+    )
+    assert int(check["warning"]) == int(bool(bad + ambiguous + unresolved + unbound))
 
 
 def verify(folder):
@@ -98,6 +153,13 @@ def verify(folder):
             )
         )
         assert nodes.setdefault(uid, sig) == sig
+    variables = defaultdict(list)
+    for r in read(folder / "variables.csv.gz"):
+        variables[key(r), r["rule"]].append(r)
+    checks = {}
+    for r in read(folder / "checks.csv.gz"):
+        assert (key(r), r["rule"]) not in checks
+        checks[key(r), r["rule"]] = r
     fields = {}
     for r in read(folder / "fields.csv.gz"):
         k = key(r), r["kind"]
@@ -138,6 +200,9 @@ def verify(folder):
                 ]
             )
             assert -1 <= distance <= 24 and distance != 0 and distance + 1 == len(seq)
+            audit_path(
+                seq, variables.pop((key(r), rule), []), checks.pop((key(r), rule))
+            )
             edges = [p["edge"] for p in seq[:-1]]
             repeats = {p for p, n in Counter(s["id"] for s in seq).items() if n > 1}
             if seq:
@@ -204,7 +269,7 @@ def verify(folder):
                 assert (b["file"], b["line"], b["name"]) == tuple(
                     field[col + "_" + v] for v in ("file", "line", "name")
                 )
-    assert not fields and not points and not wanted
+    assert not fields and not points and not wanted and not variables and not checks
     for s in read(folder / "summary.csv"):
         sample = [
             p
