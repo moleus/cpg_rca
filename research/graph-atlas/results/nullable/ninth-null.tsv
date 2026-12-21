@@ -1,0 +1,2 @@
+issue	file	blob	producer	declaration	kind	sink	line
+ZEPPELIN-2471	zeppelin-zengine/src/main/java/org/apache/zeppelin/notebook/Paragraph.java	78a0e8d0b9b66a480ce59f6ea3d1cd22e05b50db	getInterpreterSettingById	452	local	jobRun	373

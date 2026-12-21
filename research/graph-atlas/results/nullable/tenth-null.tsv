@@ -1,0 +1,2 @@
+issue	file	blob	producer	declaration	kind	sink	line
+SCB-753	service-registry/src/main/java/org/apache/servicecomb/serviceregistry/registry/AbstractServiceRegistry.java	7257e95bd40795861ddb95734cacd88e95c515c7	findServiceInstances	232	direct	findServiceInstance	229

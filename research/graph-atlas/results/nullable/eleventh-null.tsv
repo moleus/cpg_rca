@@ -1,0 +1,2 @@
+issue	file	blob	producer	declaration	kind	sink	line
+CONNECTORS-757	connectors/googledrive/connector/src/main/java/org/apache/manifoldcf/crawler/connectors/googledrive/GoogleDriveRepositoryConnector.java	b279ab4b52ff41a65c0884a92eb34babae46f5cc	getObject	880	other	processDocuments	1064

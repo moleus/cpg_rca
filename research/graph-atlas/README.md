@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[Local assignments and nullable returns](nullable-return.md) · FLINK-22966 moves from rank 79 to 2 · no change on 153 hard reports in other projects
+
 [Do paths touch the changed statement and the observed call?](witness-contact.md) · 60 strict reports · 41 reached · 8 pass the call check and touch an old changed line
 
 [What can be recovered on 153 hard reports?](mechanism-scores.md) · 704/704 edits mapped · 46 initialized hits · 28 after hard pruning · 49 for an exploratory observation rule

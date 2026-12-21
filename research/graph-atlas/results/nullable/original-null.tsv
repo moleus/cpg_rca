@@ -1,0 +1,3 @@
+issue	file	blob	producer	declaration	kind	sink	line
+FLINK-22966	flink-runtime/src/main/java/org/apache/flink/runtime/checkpoint/StateAssignmentOperation.java	a9e667af22a9581f658f2be8a115e9d03ab376ea	getManagedKeyedStateHandles	519	local	reAssignSubKeyedStates	300
+FLINK-22966	flink-runtime/src/main/java/org/apache/flink/runtime/checkpoint/StateAssignmentOperation.java	a9e667af22a9581f658f2be8a115e9d03ab376ea	getRawKeyedStateHandles	553	local	reAssignSubKeyedStates	300
