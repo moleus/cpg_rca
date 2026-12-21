@@ -46,6 +46,26 @@ Run from research/graph-atlas. The cache holds the dated pages used for [the new
 perl atlas/mechanism_scores.pl | cmp - results/mechanism-scores.csv
 perl atlas/project_observations.pl --fourteenth "$CACHE" 120 | cmp - results/fourteenth-observations.csv
 perl atlas/project_observations.pl --fourteenth "$CACHE" 120 --opaque | cmp - results/fourteenth-opaque.csv
-perl atlas/wrapped_frames.pl "$CACHE" fourteenth > results/wrapped-fourteenth.csv
-perl atlas/mechanism_scores.pl fourteenth
+perl atlas/wrapped_frames.pl "$CACHE" fourteenth | cmp - results/wrapped-fourteenth.csv
+perl atlas/mechanism_scores.pl fourteenth | cmp - results/mechanism-fourteenth.csv
+perl atlas/frame_sensitivity.pl results/wrapped-fourteenth.csv | cmp - results/frame-fourteenth.csv
+perl atlas/nullable_scores.pl results/nullable fourteenth | cmp - results/nullable-fourteenth.csv
+perl atlas/choice_check.pl fourteenth | cmp - results/choice-fourteenth.csv
 ```
+
+## Results on the new projects
+
+The [frozen secondary rule](https://github.com/moleus/cpg_rca/commit/6f84763) selected the supplied score for 34 of the 79 hard reports. It [found 22 hits](results/mechanism-fourteenth.csv), the same total as initialization. The historical gain failed to transfer. The [primary test](whole/FOURTEENTH.md) remains 23/79. The following ranks use the supplied score before the primary invocation check.
+
+| Report | Distinct log lines | Repaired frame count | Initialized | Supplied | Selected |
+|---|---:|---:|---:|---:|---:|
+| PIG-174 | 12 | 0 | 36 | 5 | 36 |
+| PIG-416 | 6 | 8 | 19 | 6 | 6 |
+| DRILL-4964 | 3 | 29 | 5 | 18 | 18 |
+
+These are all the changes in Top 10 membership between initialized and supplied. The frame requirement blocks the gain on PIG-174 and lets the loss on DRILL-4964 through. See [frames](results/wrapped-fourteenth.csv), [observations](results/fourteenth-observations.csv) and [full ranks](whole/results/fourteenth/all-audit.csv).
+
+* [Repairing wrapped frames](results/frame-fourteenth.csv) exposes no edited method among the 79. Excluding any edited file stem found in a frame leaves 73 reports and 21 supplied hits.
+* The [nullable return check](results/nullable-fourteenth.csv) finds relevant traces in seven hard reports and matching files in three. None reaches a matching producer. Top 10 membership stays unchanged.
+* The [fitted flow comparison](results/choice-fourteenth.csv) gains three and loses six against initialization, for 19 hits. The checker verifies 13,950 published scores across 466 reports. The [cloud replay](whole/fourteenth_choice_check.py) checks ranks over the full candidate pool.
+* The union of the seven scores from initialization through hard pruning covers 27 reports. Even choosing among those lists with the answers available would miss the target.

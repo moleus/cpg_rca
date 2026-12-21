@@ -1,0 +1,32 @@
+group,reports,required,old_empty,prior,values,receiver,deep,forward,reverse,mixed,long_call,no_connection,flow_ceiling,directed_ceiling,all_ceiling,hard_kept,prior_lost,hard_hit,checked
+family/async,3,3,1,1,1,0,0,0,0,1,0,0,2,2,3,1,0,1,1
+family/boundary,4,4,0,1,2,0,0,0,0,1,0,0,3,3,4,2,0,1,1
+family/buffer,4,4,1,1,1,0,1,0,0,1,0,0,3,3,4,2,0,1,1
+family/code generation,4,4,2,1,0,0,2,0,0,1,0,0,3,3,4,1,0,1,1
+family/configuration,4,4,0,3,1,0,0,0,0,0,0,0,4,4,4,4,0,3,3
+family/diagnostic,6,5,0,3,0,0,0,0,0,2,0,1,3,3,5,1,2,1,3
+family/dispatch,5,4,1,1,2,0,2,0,0,0,0,0,5,5,5,3,0,0,1
+family/lifecycle,4,4,0,1,1,1,0,0,0,1,0,0,3,3,4,2,1,0,1
+family/planning,14,12,6,1,5,2,4,0,0,1,0,1,12,12,13,4,0,1,2
+family/representation,11,9,2,4,1,0,1,1,0,4,0,0,6,7,11,3,2,2,4
+family/shared state,7,6,0,1,2,2,1,0,0,1,0,0,6,6,7,5,0,2,1
+family/toolchain,1,1,0,1,0,0,0,0,0,0,0,0,1,1,1,0,1,0,1
+family/type rule,8,7,2,2,1,2,3,0,0,0,0,0,8,8,8,1,2,0,2
+family/unassessed,4,4,0,1,2,0,0,0,0,1,0,0,3,3,4,2,1,0,1
+historical,153,123,16,46,30,6,15,1,0,42,0,13,97,98,140,55,23,28,
+project/drill,34,28,9,6,4,6,11,0,0,5,0,2,27,27,32,10,2,5,5
+project/empire-db,1,1,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0
+project/maven-checkstyle-plugin,2,2,0,2,0,0,0,0,0,0,0,0,2,2,2,1,1,1,2
+project/maven-pmd-plugin,1,1,0,1,0,0,0,0,0,0,0,0,1,1,1,0,1,0,1
+project/maven-project-info-reports-plugin,1,1,0,1,0,0,0,0,0,0,0,0,1,1,1,1,0,1,1
+project/maven-scm,4,4,0,2,1,0,0,0,0,1,0,0,3,3,4,1,1,1,2
+project/pdfbox,10,8,0,3,4,0,1,1,0,1,0,0,8,9,10,7,0,2,3
+project/pig,26,21,6,7,10,1,2,0,0,6,0,0,20,20,26,11,4,3,9
+prospective,79,64,15,22,19,7,14,1,0,14,0,2,62,63,77,31,9,13,23
+prospective/outside,73,59,15,19,17,7,14,1,0,13,0,2,57,58,71,27,8,11,21
+wave/eleventh,45,36,6,11,9,1,3,0,0,15,0,6,24,24,39,12,7,5,
+wave/fourteenth,79,64,15,22,19,7,14,1,0,14,0,2,62,63,77,31,9,13,23
+wave/ninth,32,26,1,11,7,1,2,0,0,8,0,3,21,21,29,14,5,8,
+wave/tenth,41,33,8,12,9,2,9,0,0,7,0,2,32,32,39,16,6,6,
+wave/thirteenth,9,8,0,4,1,0,0,0,0,3,0,1,5,5,8,5,0,4,
+wave/twelfth,26,21,1,8,4,2,1,1,0,9,0,1,15,16,25,8,5,5,

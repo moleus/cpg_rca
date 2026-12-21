@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[Independent Top 10 on 18 additional projects](whole/FOURTEENTH.md) · 23/79 difficult reports, 64 required · [Secondary checks](mechanism-scores.md#results-on-the-new-projects) · [Where the current graph runs out of evidence](reach-bounds.md)
+
 [What adjacent stack frames identify](site-pairs.md) · 81 of 153 difficult reports have a caller line and an adjacent callee · examples of nested calls and lambdas
 
 [All 271 variable audits](whole/ORIGINAL-WITNESSES.md) · [Changed lines and observed calls](witness-contact.md#full-replay-across-all-271-parents) · [Finding alternatives after a mismatched return](consistent-walk.md)
