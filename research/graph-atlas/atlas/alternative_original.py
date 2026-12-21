@@ -260,5 +260,96 @@ def main(partial=False):
             )
 
 
+def verify_exports():
+    """Reconcile the published diagnostics without needing any source mirrors."""
+
+    def index(rows):
+        result = {(r["issue"], r["method_id"], r["mode"]): r for r in rows}
+        assert len(result) == len(rows)
+        return result
+
+    with (base / "cases.csv").open() as f:
+        parents = {r["issue"]: r for r in csv.DictReader(f)}
+    with (RESULT / "original.csv").open() as f:
+        graphs = list(csv.DictReader(f))
+    assert len(graphs) == len(parents) == 271
+    for g in graphs:
+        parent = parents.pop(g["issue"])
+        for attr in (
+            "digest",
+            "manifest",
+            "parsed",
+            "methods",
+            "nodes",
+            "edges",
+            "logs",
+            "frameCalls",
+        ):
+            assert g[attr] == parent[attr]
+        assert g["input"] == parent["full_stamp"]
+        assert g["operandMismatch"] == g["siteMissing"] == "0"
+        assert g["checkedArguments"] == g["edge_argument"]
+        assert g["checkedReturns"] == g["edge_return"]
+    with gzip.open(base / "paths.csv.gz", "rt") as f:
+        paths = index(list(csv.DictReader(f)))
+    with Path("results/recombined.csv").open() as f:
+        saved = index(list(csv.DictReader(f)))
+    with gzip.open(RESULT / "original-walks.tsv.gz", "rt") as f:
+        rows = list(csv.DictReader(f, delimiter="\t"))
+    assert len(rows) == len(paths) == 1944 and len(saved) == 1700
+    typed = []
+    for key, r in index(rows).items():
+        old = paths.pop(key)
+        for field in ("strict", "trace_free"):
+            assert r[field] == old[field]
+        root = old["status"] == "direct_root"
+        assert int(r["root"]) == int(root)
+        ordinary, walk = int(r["ordinary"]), int(r["walk"])
+        assert ordinary == int(old["unlimited"])
+        assert cap(ordinary) == int(old["distance"]) == int(r["ordinary24"])
+        assert cap(walk) == int(r["walk24"])
+        for name in ("ordinary", "walk"):
+            path = list(map(int, r[name + "_route"].split()))
+            assert len(path) == int(r[name]) + 1
+            assert bool(int(r[name + "_flags"]) & 8) == (len(set(path)) < len(path))
+        assert not int(r["walk_flags"]) & 4 and not int(r["pair_flags"]) & 4
+        assert int(r["repeat"]) == bool(int(r["walk_flags"]) & 8)
+        cross = int(r["cross"])
+        assert bool(int(r["ordinary_flags"]) & 4) == bool(cross)
+        assert int(r["first_passes"]) == int(ordinary > 0 and not cross)
+        if cap(ordinary) > 0:
+            assert r["ordinary_route"].split()[0] == old["start"]
+            assert cross == int(int(old["different_site"]) > 0)
+        if not root:
+            sub = saved.pop(key)
+            assert sub["baseline"] == r["ordinary24"]
+            assert sub["retained"] == r["subgraph24"]
+            assert int(sub["cross"]) == (cross if cap(ordinary) > 0 else 0)
+            assert walk < 0 or 0 < ordinary <= walk
+            if int(sub["retained"]) > 0:
+                assert 0 < walk <= int(sub["retained"])
+            if not cross and ordinary > 0:
+                assert walk == ordinary
+        typed.append(
+            {
+                k: int(v)
+                if k not in ("issue", "mode", "ordinary_route", "walk_route") and v
+                else v
+                for k, v in r.items()
+            }
+        )
+    assert not paths and not saved
+    with (RESULT / "original-groups.csv").open() as f:
+        assert list(csv.DictReader(f)) == [
+            {k: str(v) for k, v in row.items()} for row in summary(typed)
+        ]
+    print(
+        "verified 271 graph identities, 1944 ordinary and compatible walks, 1700 subgraph comparisons"
+    )
+
+
 if __name__ == "__main__":
-    main("--partial" in sys.argv)
+    if "--verify" in sys.argv:
+        verify_exports()
+    else:
+        main("--partial" in sys.argv)

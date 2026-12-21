@@ -73,6 +73,7 @@ case "${1:?stage}" in
     python -B whole/alternative_clipped.py export
     ;;
   offline)
+    python -Bm atlas.alternative_original --verify
     python -B whole/alternative_clipped.py
     python -B whole/alternative_retention.py
     python -Bm atlas.alternative_coords verify original
