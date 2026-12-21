@@ -1,0 +1,10 @@
+issue,repo,gold,pool,mapped,initialized,flow,mass,boundary
+HTTPCLIENT-1224,httpcomponents-client,3,4773,3,4,2,2,3
+HTTPCLIENT-1340,httpcomponents-client,3,5380,3,240,262,209,214
+HTTPCLIENT-2364,httpcomponents-client,1,6779,1,22,23,25,22
+HTTPCLIENT-856,httpcomponents-client,1,2139,1,5,3,3,3
+IVY-257,ant-ivy,1,2538,1,2538,1259,1274,1222
+IVY-59,ant-ivy,1,1496,1,4,4,5,6
+JDO-246,db-jdo,2,23324,2,653,599,691,656
+PARQUET-363,parquet-java,3,6257,3,105,30,28,41
+TINKERPOP-3120,tinkerpop,1,18913,1,1,4,4,3
