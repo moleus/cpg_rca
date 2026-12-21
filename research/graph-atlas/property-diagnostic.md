@@ -14,7 +14,7 @@ The [screen](atlas/PropertyDiagnostic.pm) requires a recognized log or exception
 
 The [channel scan](results/property-observations.csv) checks the description fingerprints of 298 previously studied reports, including 60 original cases, 228 earlier cases and ten from intake 17. **Only the motivating case triggers.** Removing exception headers leaves zero triggers. No transfer benefit can be established here.
 
-The [full-pool check](atlas/property_ranks.pl) verifies ordered candidate hashes. It places the eligible methods above the rest, preserving prior scores and taking the worst tied position. Compare removing package specificity and keeping logs alone. This is a post hoc experiment. It does not change any frozen score.
+The [full-pool check](atlas/property_ranks.pl) verifies ordered candidate hashes. It places the eligible methods above the rest, preserving prior scores and taking the worst tied position. Compare removing package specificity and keeping logs alone. [The replay](results/property-ranks.csv) finds one getter in the package and eight across the project. Either promotion places method 8071 first among 14,439 candidates. Removing the exception header leaves it at 202. This is a post hoc experiment. It does not change any frozen score.
 
 ```sh
 perl atlas/typed_observations.pl "$W" --properties > "$W/properties.csv"

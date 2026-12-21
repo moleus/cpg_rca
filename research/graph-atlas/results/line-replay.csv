@@ -1,0 +1,13 @@
+group,model,view,reports,labels,with_label,base,line_two,line_only,shared,shared_union,small,tier_oracle,data,directed,mixed
+development,initialized,any,10,24,10,4,4,4,5,5,,,,,
+development,initialized,remote,10,12,8,1,2,2,2,3,,,,,
+development,initialized,substantive,10,18,9,3,4,4,4,5,,,,,
+development,registered,any,10,24,10,4,4,4,5,5,,,,,
+development,registered,remote,10,12,8,1,2,2,2,3,,,,,
+development,registered,substantive,10,18,9,3,4,4,4,5,,,,,
+disjoint,initialized,any,157,711,157,47,44,47,,,46,47,103,105,145
+disjoint,registered,any,157,711,157,53,48,53,,,52,53,105,107,145
+historical,initialized,any,228,1027,228,63,59,63,,,63,64,159,162,214
+historical,registered,any,228,1027,228,75,65,75,,,75,76,163,166,215
+shared,initialized,any,71,316,71,16,15,16,,,17,17,56,57,69
+shared,registered,any,71,316,71,22,17,22,,,23,23,58,59,70
