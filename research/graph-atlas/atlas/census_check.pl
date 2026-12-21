@@ -5,7 +5,11 @@ use lib $FindBin::Bin;
 use AtlasTables qw(rows index_by);
 use List::Util qw(sum0);
 
-my $dir = 'whole/results/thirteenth';
+my $wave = shift // 'thirteenth';
+die 'wave' if @ARGV || $wave !~ /^(?:thirteenth|fourteenth|fifteenth|sixteenth|seventeenth)$/;
+my $dir = "whole/results/$wave";
+my $intake = index_by("results/$wave-census.csv",'issue');
+my %audit = map { $_=>index_by("$dir/$_-audit.csv",'issue') } qw(prior all);
 my $var = "$dir/variable-census";
 my $graphs = index_by("$dir/graphs.csv",qw(issue view));
 my $cases = index_by("$var/cases.csv",qw(issue view));
@@ -82,9 +86,21 @@ for my $k (keys %length) {
     }
 }
 die 'extra controls' if keys %$controls;
-die 'cardinality' unless keys(%$graphs)==182 && keys(%$labels)==235;
+die 'cardinality' unless keys(%$graphs)==2*keys(%$intake);
+die 'legacy cohort' if $wave eq 'thirteenth' && (keys(%$graphs)!=182 || keys(%$labels)!=235);
+my %totals;
+for my $view (qw(prior all)) {
+    die $view unless keys(%{$audit{$view}}) == keys(%$intake);
+    for my $q (keys %$intake) {
+        my $g = $graphs->{"$q/$view"};
+        my $c = $intake->{$q};
+        die "$q/$view" unless $g && $g->{parent} eq $c->{parent} && $g->{manifest} eq $c->{java_manifest_sha256}
+            && $g->{parsed} == $c->{regular_java} && $g->{tree} eq $c->{tree};
+    }
+}
 for my $key (keys %$graphs) {
     my $c = delete $cases->{$key};
+    die $key unless $c->{primary} == $audit{$c->{view}}{$c->{issue}}{primary};
     inventory($c,$graphs->{$key},$key);
     for my $group (qw(full primary)) {
         next if $group eq 'primary' && !$c->{primary};
@@ -102,10 +118,21 @@ for my $l (values %$labels) {
         my $key = "$issue/$view/$method";
         my $loop = delete $loops->{$key};
         my $primary = $loop->{primary};
-        die "$key loop" unless $loop->{matches} == 1 && $loop->{before} == $loop->{after};
+        my $t = $totals{"$issue/$view"} //= {};
+        ++$t->{gold};
+        ++$t->{declared_targets} if $loop->{matches}==1;
+        die "$key primary" unless $primary == $audit{$view}{$issue}{primary};
+        die "$key loop" if $loop->{before}>0 && ($loop->{after}<=0 || $loop->{after}>$loop->{before});
+        die "$key legacy loop" if $wave eq 'thirteenth' && ($loop->{matches} != 1 || $loop->{before} != $loop->{after});
+        my $value;
         for my $mode (qw(values receiver)) {
             my $p = delete $paths->{"$key/$mode"};
-            die "$key labels" unless $p->{primary} == $primary && $p->{matches} == 1;
+            die "$key labels" unless $p->{primary} == $primary && $p->{matches} == $loop->{matches};
+            die "$key nonunique" if $p->{matches} != 1 && $p->{steps}>0;
+            die "$key depth" if $p->{steps}>24;
+            if ($mode eq 'values') { $value = $p->{steps} }
+            elsif ($value>0 && ($p->{steps}<0 || $p->{steps}>$value)) { die "$key receiver expansion" }
+            ++$t->{"${mode}_targets"} if $p->{steps}>0;
             validate($p,$key);
             die "$key receiver" if $mode eq "receiver" && $p->{steps} != $loop->{before};
             if ($p->{steps}>0) {
@@ -124,6 +151,13 @@ for my $l (values %$labels) {
     }
 }
 die 'extra entries' if keys(%$cases) || keys(%$loops) || keys(%$paths);
+for my $key (keys %$graphs) {
+    my $g = $graphs->{$key};
+    my $r = $audit{$g->{view}}{$g->{issue}};
+    for my $k (qw(gold declared_targets values_targets receiver_targets)) {
+        die "$key $k" unless ($totals{$key}{$k} // 0) == $r->{$k};
+    }
+}
 my @cols = (qw(reports varSyntax var_local_unbound var_parameter_unbound var_field_unbound),
     (map { ("varMapped_$_","varAccess_".$_."_read","varAccess_".$_."_write") } @vars),
     qw(varUnbound_read varUnbound_write));

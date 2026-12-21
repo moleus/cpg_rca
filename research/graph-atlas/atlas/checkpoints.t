@@ -30,6 +30,7 @@ for my $w (qw(ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixte
 }
 for my $w (qw(thirteenth fourteenth fifteenth sixteenth)) {
     compare("results/$w-stages.csv",'recent_stages',$w);
+    compare("results/$w-witness.csv",'census_check',$w);
 }
 compare('results/original-strict.csv','original_review');
 compare('results/first-exit.csv','first_exit');

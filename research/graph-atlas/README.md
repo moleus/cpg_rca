@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[Which variables occur on a path?](variable-witnesses.md) The two difficult Drill cases use a static map. One patch removes the reverse of the conversion named by the error.
+
 The [source check for MRELEASE-618](short-owner.md) finds a missed logging method. Its apparent change from rank 13 to 1 does not demonstrate remote localization. Logs from two other reports also select the edited method.
 
 **[Correction to project independence](archive-overlap.md)**. The original archives contain 11 identical pairs from intake 12 and 90 from intake 14. Both are historical comparisons. Intakes 15 and 16 pass the expanded identity check. [All 4,846 pairs by cohort](results/archive-overlap.csv) · [Coverage by mechanism after exclusion](results/archive-stages.csv)
