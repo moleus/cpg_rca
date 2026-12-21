@@ -227,6 +227,8 @@ def groups(rows):
     for r in rows:
         w = r["wave"]
         bygroup[w].append(r)
+        if w != "original":
+            bygroup["six-intakes"].append(r)
         if r["primary"]:
             bygroup[w + ".primary"].append(r)
             if w not in ("original", "fourteenth"):
@@ -351,6 +353,8 @@ def main(mode):
     dest.mkdir(exist_ok=True, parents=True)
     csvout(dest / "positions.csv", data_rows)
     csvout(dest / "position-groups.csv", groups(data_rows))
+    if mode == "syntax":
+        csvout(RESULT / "syntax-groups.csv", groups(data_rows))
     tsvout(dest / "pairs.tsv.gz", pair_rows)
     tsvout(dest / "calls.tsv.gz", site_rows)
     print("matched", len(data_rows), len(pair_rows), len(site_rows))
