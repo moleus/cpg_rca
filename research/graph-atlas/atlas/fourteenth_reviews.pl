@@ -7,12 +7,13 @@ use ApacheFields qw(production);
 use Digest::SHA;
 use Time::HiRes qw(usleep);
 
-my ($cache)=@ARGV;
-die "expected mirror root" unless $cache;
-my $release="whole/results/fourteenth";
-my $pairs=index_by('results/fourteenth-pairs.csv','issue');
-my $reviews=index_by('fourteenth-reviews.csv','issue');
-my $recover=index_by("$release/parser-recovery.csv",qw(issue path));
+my ($cache,$wave)=@ARGV;
+$wave//='fourteenth';
+die "expected mirror root and intake" unless $cache && $wave=~/^(fourteenth|fifteenth)$/;
+my $release="whole/results/$wave";
+my $pairs=index_by("results/$wave-pairs.csv",'issue');
+my $reviews=index_by("$wave-reviews.csv",'issue');
+my $recover=$wave eq 'fourteenth' ? index_by("$release/parser-recovery.csv",qw(issue path)) : undef;
 my $roots=index_by("$release/root-counts.csv",'issue');
 $ENV{GIT_NO_LAZY_FETCH}=1;
 $ENV{GIT_NO_REPLACE_OBJECTS}=1;
@@ -29,17 +30,17 @@ for my $e (rows("$release/eligibility.csv")) {
         && $repo=~/^[a-z0-9-]+$/ && !grep {!/^[a-f0-9]{40}$/} ($parent,$fix);
     my ($sha,$count,$affected)=('',0,0);
     if ($review->{hypothesis} ne 'unassessed') {
-        my @git=('git','-C',"$cache/fourteenth/$repo.git");
+        my @git=('git','-C',"$cache/$wave/$repo.git");
         open my $h,'-|',@git,'diff-tree','--no-renames','--diff-filter=M','-r','--name-only','-z',$parent,$fix or die $!;
         my @paths;
         {
             local $/="\0";
             while (<$h>) {
                 chomp;
-                next unless production($_,'fourteenth');
+                next unless production($_,$wave);
                 die "$k path" unless m{^[\w./-]+$};
                 push @paths,$_;
-                ++$affected if $recover->{"$k/$_"};
+                ++$affected if $recover && $recover->{"$k/$_"};
             }
         }
         close $h or die "$k paths";
@@ -58,6 +59,8 @@ for my $e (rows("$release/eligibility.csv")) {
         usleep 40000;
     }
     print join(',',$k,$repo,$review->{hypothesis},@$e{qw(gold pool retrieved initialized)},
-        @{$roots->{$k}}{qw(logger stack frames)},$files,$count,$affected,$sha),"\n";
+        @{$roots->{$k}}{qw(logger stack frames)},$files,$count,($recover ? $affected : ''),$sha),"\n";
 }
-die "coverage" unless !keys(%$reviews) && $n==79 && $checked==75;
+die "coverage" if keys %$reviews;
+die "fourteenth coverage" if $wave eq 'fourteenth' && ($n!=79 || $checked!=75);
+die "fifteenth coverage" if $wave eq 'fifteenth' && ($n!=8 || $checked!=8);

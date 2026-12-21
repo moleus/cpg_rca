@@ -1,6 +1,10 @@
 # RCA graph atlas — 2026-12-19
 
-[Scoring rule locked before the next test](whole/TRANSFER.md) · 25/79 in development · [Effect of masking the inputs](whole/BODY-CLIPPING.md) · [Independent count checks](fifteenth-inputs.md#checking-the-score-tables)
+**Latest independent Top 10 result — 1/8 difficult reports, 7 required.** The initialized and locked rankings each found a different report. All 20 edits survived in the full inventory. Hard filtering retained ten edits and produced no hits. [Predictions and paired results](whole/FIFTEENTH.md) · [All eight patch reviews](fifteenth-review.md) · [Stage checks](recent-stages.md#the-newest-independent-test)
+
+[How much log and stack information survives](whole/ROOT-RETENTION.md) · [Coordinates outside stack frames](recent-stages.md#check-for-coordinates-outside-stack-frames) · [Peer dataset provenance](whole/JIRA-QUALITY.md) · [Service-level telemetry](whole/SERVICE-QUALITY.md)
+
+[Locked scoring rule](whole/TRANSFER.md) · 25/79 in development · [Effect of masking the inputs](whole/BODY-CLIPPING.md) · [Independent count checks](fifteenth-inputs.md#checking-the-score-tables)
 
 [How far the ten leading files can take us](leader-bounds.md) · [Shared fields and a missing cache callback](body-gaps.md) · [Literal exceptions across 232 reports](whole/THROW-SITES.md)
 
@@ -8,7 +12,7 @@
 
 [What combining eleven rankings can recover](list-ceiling.md) · 24/79 by voting · 25/79 have any hit in the eleven lists · retrospective
 
-[Next collection](fifteenth-inputs.md) · [Report-level training](whole/ANY-EDIT.md) · [Stack line and source evidence](whole/BODY-SIGNAL.md)
+[Collection for intake 15](fifteenth-inputs.md) · [Report-level training](whole/ANY-EDIT.md) · [Stack line and source evidence](whole/BODY-SIGNAL.md)
 
 [Independent Top 10 on 18 additional projects](whole/FOURTEENTH.md) · 23/79 difficult reports, 64 required · [Secondary checks](mechanism-scores.md#results-on-the-new-projects) · [Where the current graph runs out of evidence](reach-bounds.md)
 

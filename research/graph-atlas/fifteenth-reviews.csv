@@ -1,0 +1,9 @@
+issue,hypothesis,patch_observation
+CELEBORN-1424,receiver,Local read checks the host directly on the location and removes the worker dereference.
+CELEBORN-2248,initialization,SparkUtils defers reflective writer and reader construction and skew method lookup to separate static holders.
+HOP-4059,dependency,REST and server code move from the old Jersey client and container to JAX-RS client interfaces and GlassFish Jersey.
+HOP-4189,type rule,Union decoding adds a Float branch and returns its double representation.
+HOP-4489,representation,Resource serialization uses the XML constant unconditionally instead of consulting file.encoding.
+OODT-427,empty input,Metadata formatting joins collected values and drops the unconditional substring with end index length minus one.
+OODT-7,representation,Extractor configuration trims whitespace at both ends of binPath before escaping internal spaces.
+PLC4X-163,buffer,ReadBuffer.hasMore reverses the remaining length comparison. StaticHelper.COUNT also gains primitive array handling.

@@ -1,22 +1,22 @@
 # Which data transfers survive the path checks?
 
-[Verifier](atlas/recent_stages.pl) · [Intake 13](results/thirteenth-stages.csv) · [Intake 14](results/fourteenth-stages.csv) · [Original 271](transfer-edges.md)
+[Verifier](atlas/recent_stages.pl) · [Intake 13](results/thirteenth-stages.csv) · [Intake 14](results/fourteenth-stages.csv) · [Intake 15](results/fifteenth-stages.csv) · [Original 271](transfer-edges.md)
 
 ## Coverage and route evidence
 
 The verifier reconciles the tree manifest, two observation views, graph identities, syntax and binding partitions, candidate counts and edited methods. It reads both exported 24-edge searches for every edit, including failures. Each positive route must have one more point than edges. Check the sequence, node IDs, variable kinds, transfer counts, write–declaration–read shape and per-report totals. A route is one selected static witness from an edit to an observation. Neither its presence nor its absence decides what executed.
 
-| Count across all parents | Intake 13 | Intake 14 |
-| --- | ---: | ---: |
-| Reports | 91 | 466 |
-| Local declarations mapped / parsed | 608,034 / 638,368 | 7,773,458 / 7,781,521 |
-| Parameters mapped / parsed | 552,151 / 588,879 | 6,252,979 / 6,264,502 |
-| Fields mapped / parsed | 217,714 / 251,786 | 2,797,559 / 2,810,924 |
-| Mapped instance fields | 139,014 | 1,697,338 |
-| Mapped static fields | 78,700 | 1,100,221 |
-| Edited methods reachable with receivers before expanding observations | 79 | 562 |
-| Reachable after expansion | 82 | 592 |
-| Newly reached / shorter / lost / longer | 3 / 2 / 0 / 0 | 30 / 71 / 0 / 0 |
+| Count across all parents | Intake 13 | Intake 14 | Intake 15 |
+| --- | ---: | ---: | ---: |
+| Reports | 91 | 466 | 91 |
+| Local declarations mapped / parsed | 608,034 / 638,368 | 7,773,458 / 7,781,521 | 1,854,238 / 1,861,616 |
+| Parameters mapped / parsed | 552,151 / 588,879 | 6,252,979 / 6,264,502 | 1,552,257 / 1,561,035 |
+| Fields mapped / parsed | 217,714 / 251,786 | 2,797,559 / 2,810,924 | 818,194 / 821,006 |
+| Mapped instance fields | 139,014 | 1,697,338 | 574,935 |
+| Mapped static fields | 78,700 | 1,100,221 | 243,259 |
+| Edited methods reachable with receivers before expanding observations | 79 | 562 | 174 |
+| Reachable after expansion | 82 | 592 | 176 |
+| Newly reached / shorter / lost / longer | 3 / 2 / 0 / 0 | 30 / 71 / 0 / 0 | 2 / 4 / 0 / 0 |
 
 Counts use one occurrence per parent. The two searches keep every file and method. They differ in which observation points seed the traversal. Unchanged distances can hide different paths. An unbound field has no reliable static versus instance classification here.
 
@@ -50,7 +50,7 @@ All 79 primary reports in that intake have a logger method. Only 78 have a recog
 See the [exported points](whole/results/fourteenth/variable-census/paths.csv) and [full-list ranks](whole/results/alternatives/cases.csv). In the summary tables `any_` counts reports. `primary` is the locked difficult subset. Unique, outside and initialized misses are overlapping subsets of primary.
 
 ```sh
-for wave in thirteenth fourteenth; do
+for wave in thirteenth fourteenth fifteenth; do
   perl atlas/recent_stages.pl "$wave" > "$W/$wave-stages.csv" &&
   cmp "results/$wave-stages.csv" "$W/$wave-stages.csv" || exit 1
 done
@@ -67,3 +67,37 @@ for wave in ninth tenth eleventh twelfth thirteenth fourteenth fifteenth; do
   ATLAS_INTAKE="$wave" python3 -Bm atlas.direct_location "$W" || exit 1
 done
 ```
+
+[Independent totals](results/direct-location.csv) · [Per-report diagnoses](whole/results/direct-location) · [Verifier](atlas/location_audit.pl)
+
+Of 1,534 reports, 35 contain a recognized location outside the stack. Of 206 distinct positions within reports, 106 have a unique method, four are ambiguous and 96 have no match. Twelve reports directly point to an edited method. Moving unique matches first adds STANBOL-214, PHOENIX-4512 and PHOENIX-7331, with no losses. All three are outside primary. These are exploratory tests after registration.
+
+| Group | Reports | Initialized hits | With promotion |
+| --- | ---: | ---: | ---: |
+| Entire intake | 1,534 | 355 | 358 |
+| Difficult reports across all seven intakes | 240 | 69 | 69 |
+| Difficult, excluding direct edit clues | 239 | 68 | 68 |
+| Difficult, excluding every detected location | 236 | 67 | 67 |
+
+DRILL-7153 moves from 2 to 1. HAMA-950 has two unambiguous methods that miss both the target and the Top 10 objective. In DRILL-5164 and MRELEASE-1022 the positions have no match. In the latest eight, there are no such clues. This diagnostic keeps the original keys, including the REEF-200 discrepancy. To verify the totals run `perl atlas/location_audit.pl > "$W/direct-audit.csv" && cmp results/direct-location.csv "$W/direct-audit.csv"`.
+
+## The newest independent test
+
+[Measure by measure](results/fifteenth-stages.csv) · [Root expansion in the last two intakes](whole/ROOT-RETENTION.md) · [Eight patch reviews](fifteenth-review.md) · [Frozen test](whole/FIFTEENTH.md)
+
+All 153,787 regular Java paths in the 91 parent manifests entered the parser. Among 1,343,343 declarations, 1,337,097 bound to compiler symbols. Of 9,958,095 explicit invocation sites, 4,687,764 bound to in-graph methods, 2,079,946 to other targets and 3,190,385 remained uncertain. None went unvisited. Of the 403 edit keys, 402 have an exact declaration and an expression. The union with two old keys retains 403. REEF-200 is the single edited key absent from the exact graph join.
+
+| Stage on the eight strict reports | Edits retained out of 20 | Reports retaining at least one edit |
+| --- | ---: | ---: |
+| Historical retrieval | 16 | 7 |
+| Full declarations | 20 | 8 |
+| Method with expression | 20 | 8 |
+| Full ranking pool | 20 | 8 |
+| Value path, all roots | 10 | 5 |
+| Including receivers | 11 | 5 |
+| Including receivers without the distance bound | 11 | 5 |
+| Separate hard filter | 10 | 5 |
+
+The full ranking uses all 158,570 methods from 15,510 regular Java paths. Compiler binding succeeds for 157,807 methods. The visitor covers 1,176,368 sites including 367,294 uncertain ones. All eight have logger methods, six have stack methods. Restoring additional observation methods shortens one selected receiver path and gains no edit in this group. Hard filtering yields no Top 10 hits. The locked full ranking and the initialization each have one hit in different reports.
+
+Of the eleven selected receiver paths, nine traverse a variable use or field transfer without a static declaration node. Four remain after setting aside five possible mismatches in HOP-4059. Only one selected witness passes local declarations. It is the path through the working directory in OODT-7. The graph contains both local and static variables. A list of declaration counts alone cannot determine which value reached a particular log.
