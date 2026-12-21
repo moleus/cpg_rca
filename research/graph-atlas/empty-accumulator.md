@@ -23,6 +23,17 @@ Parse each full source with the JDK compiler API, with annotation processing dis
 
 Give a positive syntax match priority over the earlier lexical tier, preserving every other candidate and its order. A unique positive edited method implies rank one in this diagnostic. The patch and example are known. Any change here is exploratory and cannot increase the historical independent result. The runtime control uses inert strings in a separate Java method, without executing Apache source or reconstructing production input.
 
+### Results
+
+The [six scores](whole/results/empty-accumulator.tsv) select only 4237. The [runtime and syntax controls](whole/results/empty-accumulator-controls.txt) accepted two intended forms and rejected nine controls. The empty collection raised an exception at end index −1. With one or two elements the end indices were 1 and 3. The [rank check](atlas/empty_accumulator.t) joins the scores to the original matches across all seven intakes.
+
+| Development series | Original rank | With the continued log | With the syntax tier | Top 10 before and after the syntax tier |
+|---|---:|---:|---:|---:|
+| Initialization | 335 | 6 | 1 | 72/240 in both |
+| Fusion | 338 | 3 | 1 | 30/87 in both |
+
+This improves the explanation of one previously inspected failure. There are no additional Top 10 hits and no losses. The two series overlap. Keep the [independent result](whole/FIFTEENTH.md) unchanged.
+
 ### Replay on the cloud host
 
 Set MIRROR to the OODT repository and OUT to a disposable directory. Keep source bytes in the pipe. The compiler receives the method ID, line range and source without edit labels. The verifier reads labels after scoring.
@@ -30,10 +41,11 @@ Set MIRROR to the OODT repository and OUT to a disposable directory. Keep source
 ```sh
 set -eo pipefail
 javac -proc:none -d "$OUT" whole/EmptyAccumulator.java
-java -cp "$OUT" EmptyAccumulator controls
+java -cp "$OUT" EmptyAccumulator controls | diff -u whole/results/empty-accumulator-controls.txt -
 {
   printf 'issue\tid\tscore\n'
   perl atlas/empty_accumulator.pl emit "$MIRROR" | java -cp "$OUT" EmptyAccumulator
-} > whole/results/empty-accumulator.tsv
+} | diff -u whole/results/empty-accumulator.tsv -
 perl atlas/empty_accumulator.pl verify "$MIRROR"
+prove atlas/empty_accumulator.t
 ```
