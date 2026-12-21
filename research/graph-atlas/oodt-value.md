@@ -19,7 +19,27 @@ The following is a possible command-line invocation. Its preconditions include s
 
 The value can travel through an instance field and local containers. The shared reader selects the parser. Its static declaration does not hold the executable path. The historical [array assignment visitor](runtime/VariableGraph.java#L196-L202) visits the destination without linking the assigned value to a later array read. An [operand edge](runtime/VariableGraph.java#L279-L286) can also bypass a formatter body. A path through the buffer needs a separate check.
 
+## Can the graph reach that WARNING?
+
+The [controlled replay](whole/OODT-FLOW.md) reconstructs the chain in the pre-fix graph with three additional kinds of edges. All five expression starts on line 79 originally miss the WARNING in both search modes. The [witness](whole/results/oodt-flow/witness.csv) takes 25 edges from the read, 23 from the write. It crosses the instance declaration at line 38 and the local list, array and buffer. Both the argument and the return of the formatter belong to the same call on line 108. Restricting the array to the INFO call on line 101 makes the WARNING unreachable. Allowing a return to the wrong call restores a spurious 25-edge path.
+
+Removing any one of the three additions breaks the checked route. Two external `StringUtils.replace` calls also require an explicit assumption that the first argument influences the result. Skipping the formatter body gives a 20-edge shortcut. Matching its call and return leaves receiver identity, array indices, intervening writes and branch feasibility unproven. This is a static candidate explanation. The failing input is unknown.
+
+### Cost of discarding the stack
+
+The [eight reruns](whole/results/oodt-flow/eight.csv) match the frozen graph digests, parents, manifests and sizes. These counts use unlimited receiver-inclusive search and credit contact anywhere inside a method. The expression-level constraints above are separate.
+
+| Starting points | Edited methods reached out of 20 | With the three additions |
+|---|---:|---:|
+| Recognized logging calls and frame roots | 11 | Unmeasured |
+| Recognized logging calls alone | 2 | 2 |
+| Only uniquely matched logging calls | 1 | 2 |
+
+All nine contacts lost when dropping frame roots are in Hop. The three snapshots have zero recognized logger calls in the matched methods. Only 3 of 32 observations give a unique site, 12 are ambiguous and 17 have no match. The new contact under unique selection is OODT-7 at distance 17 from some expression in the method. CELEBORN-1424 is at 25 even before augmentation. A cutoff of 24 loses that contact. Preserve the frame roots and retain candidates with uncertain log matches. This diagnostic leaves the frozen ranking and its 1/8 score unchanged.
+
 ## Verification
+
+`prove atlas/oodt_witness.t` reconciles the six published tables with the frozen targets, graphs and stage audit. It checks node continuity, field and log identities, formatter calls and the negative controls. Rebuilding the graphs requires the [cloud replay inputs](whole/OODT-FLOW.md#воспроизведение).
 
 Run the [independent verifier](atlas/oodt_flow.pl) from this directory with the OODT mirror containing the six pre-fix blobs and the fixed reader, plus the original Jira pages. It checks Git identities, line anchors, observation templates, route starts, call conflicts and endpoints. It never writes the raw incident text or runs the application.
 

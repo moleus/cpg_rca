@@ -138,6 +138,8 @@ The main archive contains 353 entries, including source scripts, case catalog, d
 
 ## Reproduction
 
+Run `prove atlas/checkpoints.t atlas/oodt_witness.t` here to check the published results without a compiler or Apache runtime. The [checkpoint tests](atlas/checkpoints.t) replay the seven stage audits, original path counts, bounds, failure signals and locked comparison. The [OODT-7 test](atlas/oodt_witness.t) follows the recorded path and checks when dropping stack frames loses coverage. Run `prove atlas/*.t` for the full Perl suite.
+
 Extract the main archive into a separate directory. Run `python3 -B verify.py` for saved-result verification. For full recalculation of derived features and rankings, use Python 3.12, Linux, g++ C++17, `python3 -m pip install -r requirements.txt` and `bash rebuild.sh` in a separate extracted copy. See the archive README for reconstructing static features from upstream Git repositories.
 
 ## Scientific limitations
