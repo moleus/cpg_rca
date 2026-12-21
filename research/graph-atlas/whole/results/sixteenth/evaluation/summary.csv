@@ -1,0 +1,10 @@
+group,model,reports,repos,need,hits,gains,losses,fraction,reaches_threshold
+primary,initialized,3,2,3,1,0,0,0.3333333333333333,0
+primary,fusion,3,2,3,1,0,0,0.3333333333333333,0
+primary,registered,3,2,3,1,0,0,0.3333333333333333,0
+unique,initialized,3,2,3,1,0,0,0.3333333333333333,0
+unique,fusion,3,2,3,1,0,0,0.3333333333333333,0
+unique,registered,3,2,3,1,0,0,0.3333333333333333,0
+outside,initialized,2,2,2,0,0,0,0.0,0
+outside,fusion,2,2,2,0,0,0,0.0,0
+outside,registered,2,2,2,0,0,0,0.0,0

@@ -1,0 +1,4 @@
+issue,repo,unique,outside,gold,retrieved,declared_targets,target_expr,mapped,pool,values_targets,receiver_targets,bothcall_targets,initialized,fusion,registered
+FREEMARKER-42,freemarker,1,1,1,0,1,1,1,7634,0,0,1,7634,3446,3446
+MARMOTTA-298,marmotta,1,0,1,1,1,1,1,9567,1,1,1,3,8,8
+MARMOTTA-657,marmotta,1,1,1,1,1,1,1,11843,0,0,1,22,26,26

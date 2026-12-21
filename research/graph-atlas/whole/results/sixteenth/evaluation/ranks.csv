@@ -1,0 +1,10 @@
+issue,model,ahead,tied,rank,top10
+FREEMARKER-42,initialized,1074,6560,7634,0
+FREEMARKER-42,fusion,3445,1,3446,0
+FREEMARKER-42,registered,3445,1,3446,0
+MARMOTTA-298,initialized,2,1,3,1
+MARMOTTA-298,fusion,7,1,8,1
+MARMOTTA-298,registered,7,1,8,1
+MARMOTTA-657,initialized,21,1,22,0
+MARMOTTA-657,fusion,25,1,26,0
+MARMOTTA-657,registered,25,1,26,0
