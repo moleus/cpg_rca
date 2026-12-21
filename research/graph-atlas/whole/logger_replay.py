@@ -354,16 +354,50 @@ def root_ids(path):
                     yield node
 
 
-def owners(k, view, old, new, worker):
+def span(name):
+    path, label = name.rsplit(":", 1)
+    lo, hi = label.split(" ", 1)[0].split("-")
+    return path, int(lo), int(hi)
+
+
+def missing_owners(k, view, matched, owned):
+    # A template can match both the enclosing method and the nested owner.
+    for outer in sorted(matched.keys() - set(owned.values())):
+        path, lo, hi = span(matched[outer])
+        nested = []
+        calls = 0
+        for child in sorted(set(owned.values())):
+            subpath, start, end = span(matched[child])
+            if (
+                path == subpath
+                and lo <= start
+                and end <= hi
+                and (lo, hi) != (start, end)
+            ):
+                nested.append(matched[child])
+                calls += sum(i == child for i in owned.values())
+        yield {
+            "issue": k,
+            "view": view,
+            "primary": eligibility[k]["primary"],
+            "without_call": matched[outer],
+            "nested_owners": " | ".join(nested),
+            "nested_calls": calls,
+        }
+
+
+def owners(k, view, old, new, worker, missing):
     """The off build omits owner counts. Resolve the old log roots by node ID."""
     left, right = (paths(a, view, k)[1] for a in ARMS)
     added = new.get("logInfoCalls", 0)
     if not added:
         assert control_hash(left) == control_hash(right), (k, view)
-        return new["logOwners"], new["logWithoutCall"]
+        if not new["logWithoutCall"]:
+            return new["logOwners"], new["logWithoutCall"]
     before, after = set(root_ids(left)), set(root_ids(right))
-    assert before < after and len(before) == old["logs"] and len(after) == new["logs"]
-    owned, matched = {}, set()
+    assert before <= after and len(before) == old["logs"] and len(after) == new["logs"]
+    assert len(after - before) == added
+    owned, matched = {}, {}
 
     def inspect(line):
         if line.startswith(b"N\t"):
@@ -376,7 +410,7 @@ def owners(k, view, old, new, worker):
         elif line.startswith(b"R\t"):
             fields = line.split(b"\t", 10)
             if int(fields[9]) & 1:
-                matched.add(fields[1])
+                matched[fields[1]] = fields[2].decode()
 
     stats = worker.run(
         graph.sources(census[k]),
@@ -386,9 +420,10 @@ def owners(k, view, old, new, worker):
         dump=True,
     )
     assert stats.items() <= new.items() and owned.keys() == after
-    assert set(owned.values()) <= matched
+    assert set(owned.values()) <= matched.keys()
     assert len(set(owned.values())) == new["logOwners"]
     assert len(matched) == new["logOwners"] + new["logWithoutCall"]
+    missing.extend(missing_owners(k, view, matched, owned))
     count = len({owned[i] for i in before})
     return count, len(matched) - count
 
@@ -505,14 +540,14 @@ def evaluate(arm, view, k):
 
 def score_batch(keys):
     worker = graph.Worker(heap=3072, cpus=1, extra=True, log_info=True)
-    rows, edits = [], []
+    rows, edits, missing = [], [], []
     try:
         for k in keys:
             for v in VIEWS:
                 before, a, old = evaluate("off", v, k)
                 after, b, new = evaluate("on", v, k)
                 before["logOwners"], before["logWithoutCall"] = owners(
-                    k, v, a, b, worker
+                    k, v, a, b, worker, missing
                 )
                 after.update(
                     logOwners=b["logOwners"], logWithoutCall=b["logWithoutCall"]
@@ -552,7 +587,7 @@ def score_batch(keys):
                     )
     finally:
         worker.close()
-    return rows, edits
+    return rows, edits, missing
 
 
 def hit(rank):
@@ -617,10 +652,11 @@ def summarize(pairs):
 
 def export(pool, keys, jobs):
     check_inputs(keys)
-    records, targets = [], []
-    for rows, labels in pool.map(score_batch, batches(keys, jobs)):
+    records, targets, missing = [], [], []
+    for rows, labels, without_calls in pool.map(score_batch, batches(keys, jobs)):
         records.extend(rows)
         targets.extend(labels)
+        missing.extend(without_calls)
     assert len(records) == len(keys) * 4
     assert len(targets) == 2 * sum(int(eligibility[k]["gold"]) for k in keys)
     by_id = {(r["issue"], r["view"], r["arm"]): r for r in records}
@@ -644,6 +680,11 @@ def export(pool, keys, jobs):
     write(
         out / "targets.csv",
         sorted(targets, key=lambda r: (r["issue"], r["view"], r["method"])),
+    )
+    assert len(missing) == sum(b["logWithoutCall"] for _, b in pairs)
+    write(
+        out / "unowned.csv",
+        sorted(missing, key=lambda r: (r["issue"], r["view"], r["without_call"])),
     )
     write(out / "summary.csv", summary)
     for r in summary:

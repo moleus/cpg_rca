@@ -1,0 +1,12 @@
+issue,view,primary,without_call,nested_owners,nested_calls
+PHOENIX-3826,all,0,phoenix-core/src/main/java/org/apache/phoenix/query/ConnectionQueryServicesImpl.java:2383-2509 init,phoenix-core/src/main/java/org/apache/phoenix/query/ConnectionQueryServicesImpl.java:2387-2503 call,2
+PHOENIX-3826,prior,0,phoenix-core/src/main/java/org/apache/phoenix/query/ConnectionQueryServicesImpl.java:2383-2509 init,phoenix-core/src/main/java/org/apache/phoenix/query/ConnectionQueryServicesImpl.java:2387-2503 call,2
+PHOENIX-4242,all,0,phoenix-core/src/main/java/org/apache/phoenix/hbase/index/Indexer.java:844-885 postCompact,phoenix-core/src/main/java/org/apache/phoenix/hbase/index/Indexer.java:857-882 run,3
+PHOENIX-4242,prior,0,phoenix-core/src/main/java/org/apache/phoenix/hbase/index/Indexer.java:844-885 postCompact,phoenix-core/src/main/java/org/apache/phoenix/hbase/index/Indexer.java:857-882 run,3
+PHOENIX-4960,all,1,phoenix-core/src/main/java/org/apache/phoenix/index/PhoenixIndexFailurePolicy.java:178-298 handleFailureWithExceptions,phoenix-core/src/main/java/org/apache/phoenix/index/PhoenixIndexFailurePolicy.java:245-296 run,4
+PHOENIX-4960,prior,1,phoenix-core/src/main/java/org/apache/phoenix/index/PhoenixIndexFailurePolicy.java:178-298 handleFailureWithExceptions,phoenix-core/src/main/java/org/apache/phoenix/index/PhoenixIndexFailurePolicy.java:245-296 run,4
+PHOENIX-5506,all,0,phoenix-core/src/main/java/org/apache/phoenix/jdbc/PhoenixStatement.java:384-454 executeMutation,phoenix-core/src/main/java/org/apache/phoenix/jdbc/PhoenixStatement.java:395-446 call,1
+PHOENIX-5506,prior,0,phoenix-core/src/main/java/org/apache/phoenix/jdbc/PhoenixStatement.java:384-454 executeMutation,phoenix-core/src/main/java/org/apache/phoenix/jdbc/PhoenixStatement.java:395-446 call,1
+TEPHRA-179,all,0,tephra-core/src/main/java/org/apache/tephra/distributed/TransactionService.java:78-124 doStart,tephra-core/src/main/java/org/apache/tephra/distributed/TransactionService.java:81-109 leader,2
+TEPHRA-239,all,0,tephra-core/src/main/java/org/apache/tephra/coprocessor/TransactionStateCache.java:124-149 startRefreshService,tephra-core/src/main/java/org/apache/tephra/coprocessor/TransactionStateCache.java:126-145 run,2
+TEPHRA-239,prior,0,tephra-core/src/main/java/org/apache/tephra/coprocessor/TransactionStateCache.java:124-149 startRefreshService,tephra-core/src/main/java/org/apache/tephra/coprocessor/TransactionStateCache.java:126-145 run,2
