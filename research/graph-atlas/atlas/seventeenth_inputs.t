@@ -67,6 +67,9 @@ is_deeply([scalar(keys %used),scalar(keys %tree),$paths,$blobs],[4,81,74413,190]
 is_deeply([sort @foreign],['CARBONDATA-1781'],'cross-project symptoms');
 is_deeply([sort @same],[qw(CARBONDATA-1946 CARBONDATA-1991 CARBONDATA-3460 EAGLE-641 EAGLE-755)],'within-project symptoms');
 is_deeply([$lines,$single,$uuid,$timed],[430,36,3,0],'observations');
+my $future='results/prospective-projects.json';
+my $proposed=load_json($future);
+is(scalar keys %$proposed,17,'candidate repositories before reading reports');
 if (my $dir = $ENV{ARCHIVE_INPUTS}) {
     my @cmd = ($^X,'atlas/check_pins.pl');
     my @ref = ("$dir/peer-hard-audit.csv","$dir/casebook-peer.txt");
@@ -74,16 +77,25 @@ if (my $dir = $ENV{ARCHIVE_INPUTS}) {
     my @output = <$p>;
     close $p or die $?;
     is_deeply(\@output,[map {"$_ @{$pins->{$_}}\n"} sort keys %$pins],'full pin screen');
-    for my $bad (qw(poi-xmlbeans phoenix hive)) {
+    @cmd=($^X,'atlas/prospective_pins.pl');
+    open my $next,'-|',@cmd,$future,@ref or die $!;
+    my @screen=<$next>;
+    close $next or die $?;
+    is_deeply(\@screen,[map {"$_ @{$proposed->{$_}}\n"} sort keys %$proposed],'extended pin screen');
+    my ($example)=rows('results/seventeenth-pairs.csv');
+    my $unused='a' x 40;
+    for my $case ((map {['UNSEEN',$_,$unused]} qw(poi-xmlbeans phoenix hive eagle)),
+            ['EAGLE','unseen',$unused], map {['UNSEEN','unseen',$_]} ($pins->{EAGLE}[1],@$example{qw(parent fix)})) {
+        my ($key,$bad,$rev)=@$case;
         my ($h,$tmp) = tempfile(UNLINK=>1);
-        print {$h} '{"UNSEEN":["'.$bad.'","'.('a' x 40).'"]}';
+        print {$h} '{"'.$key.'":["'.$bad.'","'.$rev.'"]}';
         close $h or die $!;
         my $err = gensym();
         my $pid = open3(undef,my $out,$err,@cmd,$tmp,@ref);
         my $message = join '',<$err>;
         waitpid($pid,0) == $pid or die $!;
         isnt($?,0,"reject $bad");
-        like($message,qr/seen prefix, repository or revision UNSEEN \Q$bad\E/,"identity of $bad");
+        like($message,qr/(?:seen prefix, repository or revision|seventeenth overlap) \Q$key $bad\E/,"identity of $bad");
     }
 }
 done_testing();
