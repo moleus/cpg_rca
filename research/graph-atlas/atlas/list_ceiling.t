@@ -1,0 +1,23 @@
+use strict;
+use warnings FATAL => 'all';
+use Test::More;
+use FindBin;
+require "$FindBin::Bin/list_ceiling.pl";
+
+my @rows=map { +{id=>$_,a=>$_,b=>$_} } 1..11;
+$rows[9]{b}=11;
+$rows[10]{b}=10;
+my $a=score(\@rows,['a']);
+my $both=score(\@rows,[qw(a b)]);
+is($a->{10},10,'included by one list');
+ok(!exists $a->{11},'no points outside ten');
+is($both->{10},11,'tie across cutoff');
+is($both->{11},11,'same treatment');
+$_->{edit}=1 for @rows;
+is_deeply(score([reverse @rows],[qw(a b)]),$both,'order and edit flags do not change scores');
+push @rows,{id=>12,a=>11,b=>100};
+is_deeply(score(\@rows,[qw(a b)]),$both,'zero tail');
+$rows[-1]{b}=0;
+eval {score(\@rows,[qw(a b)])};
+like($@,qr/invalid rank/,'reject zero rank');
+done_testing;

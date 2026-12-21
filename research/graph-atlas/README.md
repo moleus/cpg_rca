@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[What combining eleven rankings can recover](list-ceiling.md) · 24/79 by voting · 25/79 have any hit in the eleven lists · retrospective
+
 [Next collection](fifteenth-inputs.md) · [Report-level training](whole/ANY-EDIT.md) · [Stack line and source evidence](whole/BODY-SIGNAL.md)
 
 [Independent Top 10 on 18 additional projects](whole/FOURTEENTH.md) · 23/79 difficult reports, 64 required · [Secondary checks](mechanism-scores.md#results-on-the-new-projects) · [Where the current graph runs out of evidence](reach-bounds.md)
