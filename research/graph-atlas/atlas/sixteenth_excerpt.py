@@ -15,7 +15,7 @@ def project(repo):
     from .diagnose import anchors, frame, frames
     from .typed import base, sg, tree
 
-    assert __debug__ and wave == "sixteenth" and repo in repos
+    assert __debug__ and wave in ("sixteenth", "seventeenth") and repo in repos
     fields = descriptions()
     os.chdir(base)
     graph = sg.Net(repo)

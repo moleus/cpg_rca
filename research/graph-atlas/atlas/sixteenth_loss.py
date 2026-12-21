@@ -20,11 +20,11 @@ BASE = Path("whole/results/sixteenth")
 PATHS = ("values_targets", "receiver_targets", "bothcall_targets")
 
 
-def index(file):
-    with (BASE / file).open() as stream:
+def index(file, root=BASE, expected=27):
+    with (root / file).open() as stream:
         rows = list(csv.DictReader(stream))
     data = {r["issue"]: r for r in rows}
-    assert len(rows) == len(data) == 27
+    assert len(rows) == len(data) == expected
     return data
 
 
@@ -50,12 +50,12 @@ def changed(folder, k, starts, ref, pin, prior, targets):
     return dict(**{c: audit[c] for c in PATHS}, supplied=int(rank["supplied"]), stream=meta["sha256"])
 
 
-def ledger(scratch):
-    obs = index("observations.csv")
-    audit = index("all-audit.csv")
-    eligible = index("eligibility.csv")
-    pins = by_key("sixteenth-census")
-    with (BASE / "graphs.csv").open() as f:
+def ledger(scratch, root=BASE, expected=27):
+    obs = index("observations.csv", root, expected)
+    audit = index("all-audit.csv", root, expected)
+    eligible = index("eligibility.csv", root, expected)
+    pins = by_key(root.name + "-census")
+    with (root / "graphs.csv").open() as f:
         graphs = {r["issue"]: r for r in csv.DictReader(f) if r["view"] == "all"}
     assert eligible.keys() == pins.keys() == obs.keys() == audit.keys() == graphs.keys()
     for k, ref in audit.items():
@@ -80,15 +80,16 @@ def ledger(scratch):
             )
 
 
-def summarize(rows):
-    for group in ("intake", "without_jclouds"):
-        keep = [r for r in rows if group == "intake" or r["repo"] != "jclouds"]
+def summarize(rows, omit=("jclouds",), endpoints=("any_root", *PATHS, "hit")):
+    for project in (None, *omit):
+        group = "without_" + project if project else "intake"
+        keep = [r for r in rows if r["repo"] != project]
         index = {(r["view"], r["issue"]): r for r in keep}
         assert len(index) == len(keep)
         baseline = [r for r in keep if r["view"] == "all"]
         sizes = Counter(r["repo"] for r in baseline)
         for v in VIEWS:
-            for endpoint in ("any_root", *PATHS, "hit"):
+            for endpoint in endpoints:
                 changes, pairs = Counter(), Counter()
                 for r in baseline:
                     other = index[v, r["issue"]]
