@@ -27,7 +27,7 @@ Changing the loss failed to improve the initialized ranking on the 79 developmen
 | 144 → [9](results/any-edit/thirteenth/cases.csv) | 4 | 4 | 4 | 4 | 0 / 0 |
 | 153 → [79](results/any-edit/fourteenth/cases.csv) | 22 | 19 | 19 | 21 | 1 / 2 |
 
-The three retrospective tests together give 34 hits in 114 reports for each of the four rules. The same totals hide different decisions. On the 79, flow gained three and lost six. Mass gained one and lost four. The [full change list](results/any-edit/fourteenth/changes.csv), [groups](results/any-edit/fourteenth/groups.csv) and [paired statistics](results/any-edit/fourteenth/paired.csv) keep every case. The required 64 of 79 remains unmet. The [232-case weights](results/any-edit/future/weights.csv) have no associated evaluation here.
+Across the three retrospective tests initialized, flow and boundary each find 34 of 114. Mass finds 32. The equal totals hide different decisions. No model changes any hit on the nine thirteenth-wave reports, so this wave has no change rows. On the 79, flow gained three and lost six. Mass gained one and lost four. The [full change list](results/any-edit/fourteenth/changes.csv), [groups](results/any-edit/fourteenth/groups.csv) and [paired statistics](results/any-edit/fourteenth/paired.csv) keep every case. The required 64 of 79 remains unmet. The [232-case weights](results/any-edit/future/weights.csv) have no associated evaluation here.
 
 ### Independent checks
 
