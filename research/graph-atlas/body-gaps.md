@@ -35,6 +35,8 @@ perl atlas/body_gaps.pl > "$W/body-gaps.csv" && cmp results/body-gaps.csv "$W/bo
 python3 -Bm atlas.loader_probe "$W/fourteenth/drill.git" "$GUAVA18"
 ```
 
+The [ten isolated runs](results/loader-probe.csv) distinguish the two paths. With a warm cache both versions returned successfully without a client call. In all eight cold trials the client observed the helper, the loader and Guava's synchronous load frame together. The original code let the wrapped failure escape on the first attempt and recovered from a single raw failure by closing, reconnecting and fetching again. The patch reversed those two outcomes. Two wrapped failures still propagated after the retry. This supports a conditional callback edge tied to the cache field. It also shows why the outer exception alone is a poor guide to recovery. The client and exception types were simulated. No live metastore or original incident was replayed.
+
 ## Two different kinds of evidence
 
 In [DRILL-405](https://github.com/apache/drill/commit/fefda25e71da4f764a8559cf511441392b2258a8) setup stores its output parameter in an instance field and initializes a schema. The fix adds a call clearing all output fields. The mutation channel ranks the method third even with 2,589 positive candidates. The trained boundary rank is 1, the prior 16 and fusion 11. The report also includes a failed directory open. The patch alone cannot prove that the open failure was caused by stale field state.

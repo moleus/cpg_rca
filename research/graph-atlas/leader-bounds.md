@@ -29,3 +29,27 @@ perl atlas/leader_bounds.pl > "$W/leader-bounds.csv" &&
 cmp results/leader-bounds.csv "$W/leader-bounds.csv" &&
 (cd whole && python3 -Bm unittest test_diversity && python3 -B diversity.py results/diversity.csv)
 ```
+
+## Results of reordering every candidate
+
+[Per report](whole/results/diversity.csv) · [Paired totals](results/diversity-summary.csv) · [Checks](atlas/diversity_check.pl)
+
+All 232 reports keep the original candidate counts. With initialized scores, 46 of the earlier 153 and 22 of the later 79 were hits before reordering. Both groups had already been studied. These are exploratory results.
+
+| Grouping | Protected ranks | Earlier hits | Later hits | Gains across both | Losses across both |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Directory | None | 35 | 17 | 7 | 23 |
+| Directory | 1–5 | 46 | 19 | 6 | 9 |
+| File | None | 42 | 23 | 9 | 12 |
+| File | 1–5 | 46 | 24 | 6 | 4 |
+| Name | None | 47 | 23 | 4 | 2 |
+| Name | 1–5 | 47 | 23 | 4 | 2 |
+| File and name | None | 46 | 22 | 1 | 1 |
+| File and name | 1–5 | 46 | 22 | 1 | 1 |
+
+In DRILL-3245 eight of the original ten were from one file. Giving other files priority moved the target from 12 to 4, or 7 with protection. The same change pushed the [cache helper in DRILL-4964](body-gaps.md) from 5 to 17,412 unless protected. Protection still lost MPMD-320 at rank 8. With supplied scores the protected file variant lost five and gained two out of 232. Repetition can reflect several genuine participants in a single failure. No variant was substituted into the locked evaluation.
+
+```sh
+perl atlas/diversity_check.pl > "$W/diversity-summary.csv" &&
+cmp results/diversity-summary.csv "$W/diversity-summary.csv"
+```
