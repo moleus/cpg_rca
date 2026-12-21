@@ -1,0 +1,9 @@
+issue,repo,gold,mapped,unique,outside_file,prior,hit,gain,loss,receiver24,unbounded,outside_prior_and_reach,prior_or_receiver24,prior_or_unbounded,mapped_ceiling,unmapped_possible
+CELEBORN-1424,celeborn,1,1,1,1,0,0,0,0,1,1,0,1,1,1,0
+CELEBORN-2248,celeborn,3,3,1,1,1,0,0,1,0,0,0,1,1,1,0
+HOP-4059,hop,9,9,1,0,0,0,0,0,1,1,0,1,1,1,0
+HOP-4189,hop,1,1,1,0,0,0,0,0,1,1,0,1,1,1,0
+HOP-4489,hop,1,1,1,1,0,0,0,0,1,1,0,1,1,1,0
+OODT-427,oodt,2,2,1,1,0,0,0,0,0,0,1,0,0,1,0
+OODT-7,oodt,1,1,1,1,0,1,1,0,1,1,0,1,1,1,0
+PLC4X-163,plc4x,2,2,1,1,0,0,0,0,0,0,1,0,0,1,0

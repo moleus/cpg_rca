@@ -1,0 +1,11 @@
+group,n,need,gold,mapped,prior,hit,gain,loss,receiver24,unbounded,outside_prior_and_reach,prior_or_receiver24,prior_or_unbounded,mapped_ceiling,unmapped_possible,p_project
+all,8,7,20,20,1,1,1,1,5,5,2,6,6,8,0,1.0
+celeborn,2,2,4,4,1,0,0,1,1,1,0,2,2,2,0,1.0
+single,4,4,4,4,0,1,1,0,4,4,0,4,4,4,0,1.0
+unique,8,7,20,20,1,1,1,1,5,5,2,6,6,8,0,1.0
+outside_file,6,5,10,10,1,1,1,1,3,3,2,4,4,6,0,1.0
+multiple,4,4,16,16,1,0,0,1,1,1,2,2,2,4,0,1.0
+hop,3,3,11,11,0,0,0,0,3,3,0,3,3,3,0,1.0
+oodt,2,2,3,3,0,1,1,0,1,1,1,1,1,2,0,1.0
+outside_prior_and_reach,2,2,4,4,0,0,0,0,0,0,2,0,0,2,0,1.0
+plc4x,1,1,2,2,0,0,0,0,0,0,1,0,0,1,0,1.0
