@@ -1,0 +1,94 @@
+{
+  "BAHIR": [
+    "bahir",
+    "8b647c8ef80455ba900ef91e08eaf5eafa35c133"
+  ],
+  "BATCHEE": [
+    "geronimo-batchee",
+    "010c97562bc3f29442f1b90be436e5270684e1c7"
+  ],
+  "DRILL": [
+    "drill",
+    "50a60114c9c191b374ca1bffc98a54c2c9f48b13"
+  ],
+  "EMPIREDB": [
+    "empire-db",
+    "ed3012cbba725a3f0f5409e1033631210f616060"
+  ],
+  "HIVEMALL": [
+    "incubator-hivemall",
+    "34079778a96495ba428940a866b4a08af9f45088"
+  ],
+  "MCHANGES": [
+    "maven-changes-plugin",
+    "e07d35f70a5867a85639ec9192a595c548fdd56c"
+  ],
+  "MCHECKSTYLE": [
+    "maven-checkstyle-plugin",
+    "aa234a4aaff1b44cac6b094fd8975ed6325c234e"
+  ],
+  "MDEP": [
+    "maven-dependency-plugin",
+    "9b7bad6703372007b6d6cf8269941d5b71a59a51"
+  ],
+  "MDEPLOY": [
+    "maven-deploy-plugin",
+    "cdcb903b2315415bbd0da3b4c14a4cbdca5577b9"
+  ],
+  "MEECROWAVE": [
+    "meecrowave",
+    "5e69cfe64926b04014afedb1dafd2bbe835ff4ba"
+  ],
+  "MINSTALL": [
+    "maven-install-plugin",
+    "17cfdbe503f72742e13b45550eba28b5d035da10"
+  ],
+  "MJAVADOC": [
+    "maven-javadoc-plugin",
+    "f0e5d9b5c10bc4e93321f23fd81a5ece59cc25c6"
+  ],
+  "MPIR": [
+    "maven-project-info-reports-plugin",
+    "44b185c93c1059080f62c36ba81281ce655361e2"
+  ],
+  "MPMD": [
+    "maven-pmd-plugin",
+    "60a4d0bc4f06c61bae6f22d350d427769890360c"
+  ],
+  "MRESOURCES": [
+    "maven-resources-plugin",
+    "f25d4ff42571de52fb11fce3f011bdfb2a780a7e"
+  ],
+  "MSITE": [
+    "maven-site-plugin",
+    "965c9ee401602af3fe289b97022a105fd31b9b78"
+  ],
+  "MWAR": [
+    "maven-war-plugin",
+    "d61d8f156e05ffccca41afbb8177700d91a6d77a"
+  ],
+  "PDFBOX": [
+    "pdfbox",
+    "3b78ea9d66cd89b4da175f4fdbfc9cb52bbc3430"
+  ],
+  "PIG": [
+    "pig",
+    "09588bb38843de4f4673980e969f51406ec9ceb0"
+  ],
+  "SAMOA": [
+    "incubator-samoa",
+    "0cebace523a317a57ec78779bb6580d566760c71"
+  ],
+  "SCM": [
+    "maven-scm",
+    "54e3d3fd6ae67ffb0f9e7e9a621cec119470f8b3"
+  ],
+  "SYSTEMDS": [
+    "systemds",
+    "a62cabe5586a6d2c8512d758d87cbc0639cf2ea5"
+  ],
+  "WAGON": [
+    "maven-wagon",
+    "5950177ce63858009ee511cf4a8df1afc40a35b3"
+  ]
+}

@@ -40,7 +40,7 @@ for my $file (@ARGV) {
 }
 my @columns=qw(gold prior values receiver deep_receiver deep_bothcall distance stored supplied hard);
 print join(',',qw(wave cohort n need),@columns),"\n";
-for my $w (qw(original ninth tenth eleventh twelfth thirteenth)) {
+for my $w (qw(original ninth tenth eleventh twelfth thirteenth fourteenth)) {
     next unless $groups{$w};
     for my $g (qw(frozen no_method no_file)) {
         my @members=values %{$groups{$w}{$g}};

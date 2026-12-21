@@ -16,9 +16,9 @@ from threadpoolctl import threadpool_limits
 from verify import read, tsv
 
 ROOT = Path(__file__).resolve().parent / "results"
-WAVES = ("ninth", "tenth", "eleventh", "twelfth", "thirteenth")
-SIZES = dict(zip(WAVES, (215, 180, 313, 178, 91), strict=True))
-PRIMARY = dict(zip(WAVES[:-1], (32, 41, 45, 26), strict=True))
+WAVES = ("ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth")
+SIZES = dict(zip(WAVES, (215, 180, 313, 178, 91, 466), strict=True))
+PRIMARY = dict(zip(WAVES[:-1], (32, 41, 45, 26, 9), strict=True))
 PARTS = re.compile(r"[A-Z]+(?=[A-Z][a-z]|\d|$)|[A-Z]?[a-z]+|[A-Z]+")
 FIELDS = "role values receiver deep_values deep_receiver raw_exact raw_methods store supply literal".split()
 VIEWS = ("prior", "all")
@@ -376,7 +376,7 @@ def save(path, records, sep=","):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("test", choices=WAVES[-2:])
+    parser.add_argument("test", choices=WAVES[3:])
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
     waves = WAVES[: WAVES.index(args.test)]

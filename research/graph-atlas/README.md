@@ -1,6 +1,10 @@
 # RCA graph atlas — 2026-12-19
 
-[Full log and stack replay protocol](whole/FULL-ROOTS.md) · All 271 original reports, with no cap on matching methods.
+[Next independent test](fourteenth-inputs.md) · 466 new commit pairs in 18 repositories · 575,415 Java file occurrences · [History pins](fourteenth.json)
+
+[Full log and stack replay](whole/FULL-ROOTS.md) · All 271 original reports, with no cap on matching methods. [Paired checks](results/paired-replay.csv) · [Cross-caller error in a new logInfo path](whole/LOGGER.md)
+
+[Thirteenth results](whole/THIRTEENTH.md) · 4 of 9 primary hits for flow, context and initialized. [When a method hit has the wrong explanation](thirteenth-review.md) · [Variable counts and shortest paths](results/thirteenth-witness.csv)
 
 [Independent intake](thirteenth-inputs.md) · 91 distinct parents, 89 clean reports before off-stack eligibility. [Conditional ranking protocol](thirteenth-project.md) · [Variable declarations and path witnesses](whole/VARIABLES.md) · [Can two warnings involve the same object?](request-pairs.md)
 

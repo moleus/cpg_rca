@@ -7,6 +7,7 @@ our @EXPORT_OK = qw(rows index_by);
 
 sub rows {
     my ($path) = @_;
+    local $_;
     my ($fh, $raw);
     if ($path =~ /\.gz$/) {
         gunzip $path => \$raw or die "$path $GunzipError";

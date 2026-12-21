@@ -1,0 +1,10 @@
+issue,hypothesis,patch_observation
+HTTPCLIENT-1224,unassessed,Retained in the denominator without a mechanism claim.
+HTTPCLIENT-1340,stale reuse marker,The three cleanup paths in BasicManagedEntity now unmark a managed connection when reuse was declined. The earlier conditional could leave a previous reusable mark in place.
+HTTPCLIENT-2364,resource identity,Upgrade passes both the upgraded socket and the original socket to bind. The previous call passed only the wrapper. The changed mock checks the second argument.
+HTTPCLIENT-856,unassessed,Retained in the denominator without a mechanism claim.
+IVY-257,observation too late,RepositoryResolver.get adds a verbose resource message and a debug destination message before the potentially blocking repository fetch. The download and returned length stay the same.
+IVY-59,resource existence,On the missing descriptor branch the resolver now checks whether the selected resource exists and returns null for an unreachable resource. The report describes a plus revision and a cold cache.
+JDO-246,test expectation,Only two TCK test methods change. The tests distinguish explicit DISTINCT and expected duplicates. No implementation repair appears in these labels.
+PARQUET-363,validation boundary,The parent rejects empty groups at construction even for count projections. The fix removes construction checks and validates the write schema recursively in the writer.
+TINKERPOP-3120,unassessed,Retained in the denominator without a mechanism claim.

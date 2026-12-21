@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 LEGACY = frozenset(
@@ -8,4 +9,12 @@ LEGACY = frozenset(
 def production_for(wave, original):
     if wave in LEGACY:
         return original
-    return lambda path: "/src/it/" not in "/" + path and original(path)
+
+    def product(path):
+        if "/src/it/" in "/" + path:
+            return False
+        if wave != "thirteenth" and re.search(r"(?:^|/)tck\d*/src/java/", path):
+            return False
+        return original(path)
+
+    return product

@@ -19,6 +19,11 @@ class TargetPolicy(unittest.TestCase):
         self.assertTrue(new("src/main/java/it/Visit.java"))
         self.assertTrue(new("src/items/Foo.java"))
         self.assertFalse(new("src/main/resources/a.txt"))
+        for path in ["tck20/src/java/query/VariableInResult.java", "mod/tck/src/java/A.java"]:
+            self.assertTrue(production_for("thirteenth", java)(path))
+            self.assertFalse(new(path))
+        self.assertTrue(new("exectck/src/main/java/Enhance.java"))
+        self.assertTrue(new("tck20/src/main/java/Tool.java"))
 
     def test_inventory(self):
         with open("results/target-inventory.csv") as f:

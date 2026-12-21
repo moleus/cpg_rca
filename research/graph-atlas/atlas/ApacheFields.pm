@@ -45,6 +45,7 @@ sub log_lines {
 sub production {
     my ($p,$wave) = @_;
     return 0 if defined $wave && !$frozen{$wave} && "/$p" =~ m{/src/it/};
+    return 0 if defined $wave && !$frozen{$wave} && $wave ne 'thirteenth' && "/$p" =~ m{/tck\d*/src/java/};
     return $p =~ /\.java$/ && "/$p" !~ m{/(?:tests?|itests?|test[^/]*-sources|examples?|benchmarks?|src/test[^/]*|test-classes|testutils|testkit|generated[^/]*)/|/(?:Test[A-Z]|ITCase)|(?:Tests?|ITCase|TestCase)\.java$} && $p !~ m{/(?:package-info|module-info)\.java$};
 }
 

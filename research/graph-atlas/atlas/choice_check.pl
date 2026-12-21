@@ -102,7 +102,7 @@ sub check_scores {
 
 sub main {
     my ($wave) = @_;
-    die "wave" unless $wave =~ /^(twelfth|thirteenth)$/;
+    die "wave" unless $wave =~ /^(twelfth|thirteenth|fourteenth)$/;
     my $base = "whole/results/$wave";
     my $out = "whole/results/choice/$wave";
     my $elig = index_by("$base/eligibility.csv", 'issue');
@@ -111,7 +111,7 @@ sub main {
     my $groups = index_by("$out/groups.csv", qw(group model));
     my %group = map { $_ => [] } qw(intake clean primary outside unique);
     my @models = qw(initialized distance stored supplied hard context flow);
-    my $size = $wave eq 'twelfth' ? 178 : 91;
+    my $size = {twelfth=>178, thirteenth=>91, fourteenth=>466}->{$wave};
     die "intake" unless keys(%$elig) == $size && keys(%$audit) == $size && keys(%$cases) == $size;
     for my $q (sort keys %$cases) {
         my ($r, $a, $e) = ($cases->{$q}, $audit->{$q}, $elig->{$q});

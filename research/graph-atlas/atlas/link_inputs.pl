@@ -30,10 +30,13 @@ for my $prefix (@pick ? @pick : sort keys %$pins) {
         push @{$links{(keys %keys)[0]}}, [$fix,$parent,$t];
     }
     close $history or die $repo;
-    my ($total, $logged, $unique, $chrono, $pairs, $expected) = (0) x 6;
+    my ($total, $logged, $unique, $chrono, $pairs) = (0) x 5;
+    my $expected;
     for my $file (sort glob "$root/$wave/jira/$prefix/*.json") {
         my $page = load_json($file);
         die $file unless $page->{startAt} == $total;
+        die "$file total" unless defined $page->{total} && $page->{total} =~ /^\d+$/
+            && (!defined $expected || $page->{total} == $expected);
         $expected = $page->{total};
         for my $issue (@{$page->{issues}}) {
             my ($k,$fields) = @$issue{qw(key fields)};
@@ -58,7 +61,7 @@ for my $prefix (@pick ? @pick : sort keys %$pins) {
         }
         sleep 0.18;
     }
-    die "$prefix pagination" unless $total && $total == $expected;
+    die "$prefix pagination" unless defined $expected && $total == $expected;
     print $out join(',', $prefix,$repo,$total,$logged,$unique,$chrono,$pairs), "\n";
 }
 close $out or die $!;
