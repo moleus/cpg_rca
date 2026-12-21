@@ -1,0 +1,33 @@
+experiment,start,sink,policy,mask,families,external,only_array_call,states,repeated_calls,steps,formatter,bypass
+original_read,82270,82562,values,0,,0,0,1,0,-1,,0
+original_call,82271,82562,values,0,,0,0,15,0,-1,,0
+original_literal,82272,82562,values,0,,0,0,16,0,-1,,0
+original_literal,82273,82562,values,0,,0,0,16,0,-1,,0
+original_write,82274,82562,values,0,,0,0,14,0,-1,,0
+original_read,82270,82562,receiver,0,,0,0,24,0,-1,,0
+original_call,82271,82562,receiver,0,,0,0,23,0,-1,,0
+original_literal,82272,82562,receiver,0,,0,0,24,0,-1,,0
+original_literal,82273,82562,receiver,0,,0,0,24,0,-1,,0
+original_write,82274,82562,receiver,0,,0,0,22,0,-1,,0
+plain,82270,82562,receiver,0,,0,0,24,0,-1,,0
+carriers,82270,82562,checked,0,,1,0,14,0,-1,,0
+plain,82270,82562,receiver,1,list,0,0,28,0,-1,,0
+carriers,82270,82562,checked,1,list,1,0,18,0,-1,,0
+plain,82270,82562,receiver,2,array,0,0,24,0,-1,,0
+carriers,82270,82562,checked,2,array,1,0,14,0,-1,,0
+plain,82270,82562,receiver,3,list array,0,0,83,0,20,,1
+carriers,82270,82562,checked,3,list array,1,0,39,0,-1,,0
+plain,82270,82562,receiver,4,buffer,0,0,24,0,-1,,0
+carriers,82270,82562,checked,4,buffer,1,0,14,0,-1,,0
+plain,82270,82562,receiver,5,list buffer,0,0,28,0,-1,,0
+carriers,82270,82562,checked,5,list buffer,1,0,18,0,-1,,0
+plain,82270,82562,receiver,6,array buffer,0,0,24,0,-1,,0
+carriers,82270,82562,checked,6,array buffer,1,0,14,0,-1,,0
+plain,82270,82562,receiver,7,list array buffer,0,0,85,0,20,,1
+carriers,82270,82562,checked,7,list array buffer,1,0,53,0,25,argument@82568 return@82568,0
+from_write,82274,82562,checked,7,list array buffer,1,0,51,0,23,argument@82568 return@82568,0
+no_library_summary,82270,82562,checked,7,list array buffer,0,0,16,0,-1,,0
+allow_formatter_bypass,82270,82562,bypass,3,list array,1,0,49,0,20,,1
+only_info_input,82270,82562,checked,7,list array buffer,1,82551,34,0,-1,,0
+allow_wrong_return,82270,82562,unpaired,7,list array buffer,1,82551,39,0,25,argument@82551 return@82568,0
+info_counterfactual,82270,82544,checked,7,list array buffer,1,82551,35,0,26,argument@82551 return@82551,0

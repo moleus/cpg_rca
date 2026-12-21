@@ -1,0 +1,33 @@
+issue,observation,outcome,literal_candidates,with_level
+CELEBORN-1424,1,unique,35126,35126
+CELEBORN-2248,1,no_match,,
+CELEBORN-2248,2,no_match,,
+CELEBORN-2248,3,unique,26056,26056
+CELEBORN-2248,4,no_match,,
+HOP-4059,1,no_match,,
+HOP-4059,2,no_match,,
+HOP-4059,3,no_match,,
+HOP-4059,4,no_match,,
+HOP-4059,5,no_match,,
+HOP-4189,1,no_match,,
+HOP-4189,2,no_match,,
+HOP-4489,1,no_match,,
+HOP-4489,2,no_match,,
+OODT-427,1,ambiguous,88880 88960,88880 88960
+OODT-427,2,no_match,,
+OODT-7,1,unique,82562,82562
+PLC4X-163,1,no_match,,
+PLC4X-163,2,no_match,,
+PLC4X-163,3,no_match,,
+PLC4X-163,4,no_match,,
+PLC4X-163,5,ambiguous,91202 92405,91202 92405
+PLC4X-163,6,ambiguous,91202 92405,91202 92405
+PLC4X-163,7,ambiguous,91202 92405,91202 92405
+PLC4X-163,8,ambiguous,91202 92405,91202 92405
+PLC4X-163,9,ambiguous,91202 92405,91202 92405
+PLC4X-163,10,ambiguous,91202 92405,91202 92405
+PLC4X-163,11,ambiguous,91202 92405,91202 92405
+PLC4X-163,12,ambiguous,91202 92405,91202 92405
+PLC4X-163,13,ambiguous,91202 92405,91202 92405
+PLC4X-163,14,ambiguous,91202 92405,91202 92405
+PLC4X-163,15,ambiguous,91202 92405,91202 92405
