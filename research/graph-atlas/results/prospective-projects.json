@@ -1,0 +1,70 @@
+{
+  "ACE": [
+    "ace",
+    "3f878e4e99c003a92f20f4698b40bba5b719f67b"
+  ],
+  "BCEL": [
+    "commons-bcel",
+    "dd3aca93d8579de1ef7bdd1199ae0f577637e932"
+  ],
+  "BEANUTILS": [
+    "commons-beanutils",
+    "18aa3d0d4b3c77bb89217067771af2bd65e2048d"
+  ],
+  "BIGTOP": [
+    "bigtop",
+    "dd4f69648bfb88a8822a954056a8121afcb41238"
+  ],
+  "BSF": [
+    "commons-bsf",
+    "59c1dc626e74bc8ef9722e3fa65bae745410fdf3"
+  ],
+  "CLOUDSTACK": [
+    "cloudstack",
+    "350b3a9383af541e2cf0f59140b650c16bab8812"
+  ],
+  "COLLECTIONS": [
+    "commons-collections",
+    "6222b1249370c1d808dd2729cd6c50732d6f0b5c"
+  ],
+  "CSV": [
+    "commons-csv",
+    "67bc619ae41e1ebf9dcb9fe087e7dc1b43f745f3"
+  ],
+  "DIGESTER": [
+    "commons-digester",
+    "174c19b6a2f06e042a2e8fb62fced9a4f35caa37"
+  ],
+  "EMAIL": [
+    "commons-email",
+    "088ed2b7e508b533fd135a668cc3f66c5e632e9a"
+  ],
+  "EXEC": [
+    "commons-exec",
+    "3358b4a6fe730e6fd5cc3af5dd6850c64694f626"
+  ],
+  "FOP": [
+    "xmlgraphics-fop",
+    "4029fff9b470f11e8b7b9ee3dedb28888bf261f8"
+  ],
+  "HTRACE": [
+    "incubator-retired-htrace",
+    "2ce9d3b25a49d371a7b48e389b56d50a0164c8a0"
+  ],
+  "LANG": [
+    "commons-lang",
+    "9beda907bf8c9ebfc3e234e956efc5f03be256db"
+  ],
+  "MATH": [
+    "commons-math",
+    "d97bb03dcf6bf8c19dd3a7023a4e5e185e69cc60"
+  ],
+  "MRESOLVER": [
+    "maven-resolver",
+    "c4beb0b1b1f1d6fe3d38af00ab09573464704ada"
+  ],
+  "TUSCANY": [
+    "tuscany-sca-2.x",
+    "89f2d366d4b0869a4e42ff265ccf4503dda4dc8b"
+  ]
+}
