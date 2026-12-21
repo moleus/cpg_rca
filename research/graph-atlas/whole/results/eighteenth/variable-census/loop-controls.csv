@@ -1,0 +1,25 @@
+case,n,input9,input11,changed,method,matches,before,after
+skip,0,.9,.11,1,LoopControl.java:4-4 source,1,-1,5
+skip,1,.0,.0,0,LoopControl.java:4-4 source,1,-1,5
+skip,2,.0,.0,0,LoopControl.java:4-4 source,1,-1,5
+carry,0,,,0,LoopControl.java:4-4 source,1,-1,5
+carry,1,.0,.0,0,LoopControl.java:4-4 source,1,-1,5
+carry,2,.0.9,.0.11,1,LoopControl.java:4-4 source,1,-1,5
+empty,0,.9,.11,1,LoopControl.java:4-4 source,1,-1,5
+empty,1,.0,.0,0,LoopControl.java:4-4 source,1,-1,5
+empty,2,.0,.0,0,LoopControl.java:4-4 source,1,-1,5
+previous,0,.9,.11,1,LoopControl.java:4-4 source,1,-1,5
+previous,1,.0,.0,0,LoopControl.java:4-4 source,1,-1,5
+previous,2,.0,.0,0,LoopControl.java:4-4 source,1,-1,5
+overwritten,0,.7,.7,0,LoopControl.java:4-4 source,1,-1,-1
+overwritten,1,.7,.7,0,LoopControl.java:4-4 source,1,-1,-1
+overwritten,2,.7,.7,0,LoopControl.java:4-4 source,1,-1,-1
+mandatory,0,.0,.0,0,LoopControl.java:4-4 source,1,-1,-1
+mandatory,1,.0,.0,0,LoopControl.java:4-4 source,1,-1,-1
+mandatory,2,.0,.0,0,LoopControl.java:4-4 source,1,-1,-1
+different,0,.1,.1,0,LoopControl.java:4-4 source,1,-1,-1
+different,1,.1,.1,0,LoopControl.java:4-4 source,1,-1,-1
+different,2,.1,.1,0,LoopControl.java:4-4 source,1,-1,-1
+blocked,0,.7,.7,0,LoopControl.java:4-4 source,1,-1,5
+blocked,1,.7,.7,0,LoopControl.java:4-4 source,1,-1,5
+blocked,2,.7,.7,0,LoopControl.java:4-4 source,1,-1,5

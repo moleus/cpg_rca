@@ -1,0 +1,5 @@
+issue,repo,family,unique,outside,gold,retrieved,declared_targets,target_expr,mapped,pool,values_targets,receiver_targets,bothcall_targets,initialized,fusion,registered,field,dispatch,clause,union,two,isolated
+ACE-307,ace,separate,1,1,1,1,1,1,1,4151,0,0,1,10,9,9,9,9,9,9,10,9
+FOP-3129,xmlgraphics-fop,separate,1,1,1,1,1,1,1,20471,0,0,1,17,6,6,6,6,6,6,6,6
+TUSCANY-1939,tuscany-sca-2.x,separate,1,1,5,2,5,5,5,14145,0,0,3,13,13,13,13,13,13,13,20,13
+TUSCANY-2229,tuscany-sca-2.x,separate,1,1,1,1,1,1,1,20389,0,0,1,314,234,234,234,234,234,234,234,234
