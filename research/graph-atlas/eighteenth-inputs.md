@@ -38,3 +38,31 @@ Generate the previous ledger with the intake 17 overlap command plus `--extend "
 ```sh
 PYTHONPATH="$PWD:$PWD/whole" python -m unittest atlas.test_eighteenth_policy
 ```
+
+## Acquisition checkpoint
+
+[Registration](https://github.com/moleus/cpg_rca/commit/f952bcabc49653a6db452d4bd30ef119bc1a0552) preceded opening the reports. [All 29 pages](results/eighteenth-cohort.csv) contained 7,983 fixed bugs. The [screen](results/eighteenth-link.csv) found 363 with accepted logs, 182 with a unique link and 180 passing chronology. [35 pairs](results/eighteenth-pairs.csv) from nine repositories had eligible production file changes. These counts precede the remote-method check.
+
+The [tree inventory](results/eighteenth-census.csv) covers 59,708 regular Java paths in 35 distinct parents. Of these, 56,163 paths in 28 parents belong to the separate families. There are no submodules or nonregular Java entries. The one Git symlink, [htrace-htraced/go/web](https://github.com/apache/incubator-retired-htrace/tree/8eca1757eecbeb78b12794d0ec98a605b6df7b1b/htrace-htraced/go), has blob aefd68d0d32373e9dc1ad8c96ed284f98d4362c6 and points to ../../htrace-webapp/src/main/webapp. Its target has 42 tracked entries and zero Java paths. Do not follow links when enumerating files.
+
+The [overlap ledger](results/eighteenth-overlap.csv) finds the same raw and normalized log for TUSCANY-2498 and SUREFIRE-735. Retain the former in the build and exclude it from the primary comparison. There are no within-project repeats by these checks. The [129 accepted lines](results/eighteenth-observations.csv) include 19 single-line reports. [One opaque identifier](results/eighteenth-opaque.csv) repeats. None has distinct timestamps suitable for establishing event order.
+
+The original request for EXEC failed with HTTP 400 because JQL treats EXEC as a reserved word. [The collection wrapper](atlas/eighteenth_pages.sh) quotes that project key, preserves the filters and passes the cached response to the locked reader. The resulting page contained 44 tickets. Two passes reproduced all seven tables. A replay must check the fingerprints because Jira can change.
+
+```sh
+set -eo pipefail
+D="$W/eighteenth"
+mkdir -p "$D"
+sh atlas/eighteenth_pages.sh "$D" > "$D/check-cohort"
+perl atlas/pin_trees.pl "$D" eighteenth.json > "$D/check-pins"
+perl atlas/prospective_pins.pl eighteenth.json "$W/peer-hard-audit.csv" "$W/casebook-peer.txt" | cmp - "$D/check-pins"
+perl atlas/link_inputs.pl "$W" eighteenth "$D/check-link" > "$D/check-pairs"
+perl atlas/project_census.pl "$D" 0.06 eighteenth > "$D/check-census"
+perl atlas/check_inputs.pl --reuse "$W/eighteenth-history.csv" "$W" "$W/peer-hard-audit.csv" "$W/casebook-peer.txt" eighteenth > "$D/check-overlap"
+perl atlas/project_observations.pl --eighteenth "$W" 90 > "$D/check-observations"
+perl atlas/project_observations.pl --eighteenth "$W" 90 --opaque > "$D/check-opaque"
+for t in cohort link pairs census overlap observations opaque; do
+  cmp "$D/check-$t" "results/eighteenth-$t.csv"
+done
+prove atlas/eighteenth_inputs.t
+```
