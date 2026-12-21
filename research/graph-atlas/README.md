@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[Changing the starting nodes](line-ceiling.md) adds four possible recoveries across 228 earlier cases. On the 157 without archive overlap, even perfect selection across ten data views plus the prior covers at most 103. Reaching 80% needs 126.
+
 [Tracing conditions behind errors](decision-paths.md) reached 21 candidate methods in nine of 28 earlier reports. All eight prior hits survived. No new report entered the Top 10. [Seventeen candidate repositories](prospective-projects.md) passed a separate check for prior exposure.
 
 [Seventeenth review](seventeenth-review.md) records four Top 10 hits in ten new difficult cases. All 24 edited methods are in the complete candidate pools. One apparent hit is the emitting logger, and one miss has its actual fix in Python. Following the exact frame line moves a null-overwriting constructor from rank 18 to 1 in a retrospective test. [Reviewing the role of each edit](seventeenth-review.md#which-score-survives-a-stricter-reading-of-the-fix) leaves only one initial hit on a behavior change relevant to the remote failure.
