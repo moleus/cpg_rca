@@ -1,0 +1,9 @@
+issue,method,off_root,in_tree,matches,expr,role,prior,values,receiver,wide,log,exact,calls,backcall,bothcall,deep_values,deep_receiver,deep_bothcall
+ZOOKEEPER-1319,src/java/main/org/apache/zookeeper/server/quorum/Leader.java:291-412 lead,1,1,1,211,0,0,-1,-1,-1,-1,-1,-1,-1,4,-1,-1,4
+FLINK-16262,flink-connectors/flink-connector-kafka/src/main/java/org/apache/flink/streaming/connectors/kafka/FlinkKafkaProducer.java:1097-1112 abortTransactions,0,1,1,17,2,1,1,1,1,-1,1,-1,-1,-1,1,1,-1
+FLINK-29816,flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/tasks/StreamTask.java:1564-1570 handleAsyncException,1,1,1,5,0,0,-1,-1,-1,-1,-1,1,-1,1,-1,-1,1
+FLINK-29816,flink-streaming-java/src/main/java/org/apache/flink/streaming/runtime/tasks/StreamTask.java:687-733 restoreInternal,0,1,1,49,2,0,1,1,1,12,11,-1,-1,-1,1,1,-1
+FLINK-9842,flink-runtime/src/main/java/org/apache/flink/runtime/dispatcher/DispatcherRestEndpoint.java:82-125 initializeHandlers,1,1,1,48,0,0,5,5,5,8,8,-1,2,2,5,5,2
+FLINK-9842,flink-runtime/src/main/java/org/apache/flink/runtime/rest/handler/job/JobSubmitHandler.java:150-169 uploadJobGraphFiles,0,1,1,26,2,0,1,1,1,14,7,-1,-1,-1,1,1,-1
+FLINK-9842,flink-runtime/src/main/java/org/apache/flink/runtime/rest/handler/job/JobSubmitHandler.java:66-74 JobSubmitHandler,1,1,1,8,0,0,5,5,5,10,7,-1,-1,2,5,5,2
+FLINK-9842,flink-runtime/src/main/java/org/apache/flink/runtime/rest/handler/job/JobSubmitHandler.java:76-111 handleRequest,0,1,1,74,2,0,1,1,1,20,1,-1,-1,-1,1,1,-1

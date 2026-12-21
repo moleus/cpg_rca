@@ -68,3 +68,11 @@ Expanded lists directly cover **40 additional edits in 26 reports**. For 36, a d
 | No method contact 55 | 0 → 1 | 0 → 0 | 0 → 1 | 237 → 236 |
 
 Six new strict frame contacts in five reports have a line inside the declaration. The remaining strict contact is the FLINK-3260 log match. All denominators stay fixed for the graph comparison.
+
+## Compiler replay
+
+[Case counts](results/full-roots/cases.csv) · [Edited methods](results/full-roots/targets.csv) · [Paired cases](results/coverage/cases.csv) · [Paired edits](results/coverage/targets.csv)
+
+The pilot ran on FLINK-16262, FLINK-29816, FLINK-9842 and ZOOKEEPER-1319. All four digests and 257,694 method inventories across 29,027 file occurrences match coverage. Four of eight edits become frame roots in the three Flink reports. ZOOKEEPER-1319 retains its inputs. FLINK-16262 loses its pessimistic exact-frame Top 10 hit because its sole edit becomes a root. Every previously positive distance to a remaining off-root edit stays positive and at least as short.
+
+This checkpoint contains the four pilot reports and eight edits. The two count tables above cover all 271 reports.
