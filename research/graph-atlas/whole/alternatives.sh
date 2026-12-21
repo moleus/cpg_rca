@@ -73,12 +73,12 @@ case "${1:?stage}" in
     python -B whole/alternative_clipped.py export
     ;;
   offline)
-    python -Bm atlas.alternative_original --verify
-    python -B whole/alternative_clipped.py
-    python -B whole/alternative_retention.py
-    python -Bm atlas.alternative_coords verify original
-    python -Bm atlas.alternative_coords verify intakes
-    python -B whole/alternative_verify.py
+    python3 -Bm atlas.alternative_original --verify
+    python3 -B whole/alternative_clipped.py
+    python3 -B whole/alternative_retention.py
+    python3 -Bm atlas.alternative_coords verify original
+    python3 -Bm atlas.alternative_coords verify intakes
+    python3 -B whole/alternative_verify.py
     ;;
   *) exit 2 ;;
 esac
