@@ -69,6 +69,18 @@ Expanded lists directly cover **40 additional edits in 26 reports**. For 36, a d
 
 Six new strict frame contacts in five reports have a line inside the declaration. The remaining strict contact is the FLINK-3260 log match. All denominators stay fixed for the graph comparison.
 
+### How often is there no usable starting method?
+
+After expansion, define a missing start as zero log methods and zero stack methods. Compare the observed inputs within the fixed 271. Intervals are 95% Wilson intervals for the two proportions. The exploratory two-sided Fisher tests use report counts, with no adjustment for multiple comparisons or dependence within projects.
+
+| Contrast | First group without a start | Second group without a start | Fisher p |
+|---|---:|---:|---:|
+| No decoded frame vs at least one | 49/76 (64.5%, 53.3–74.3) | 5/195 (2.6%, 1.1–5.9) | 1.8 × 10⁻²⁸ |
+| One accepted line vs more | 30/119 (25.2%, 18.3–33.7) | 24/152 (15.8%, 10.8–22.4) | 0.066 |
+| No ERROR vs at least one | 17/104 (16.3%, 10.5–24.6) | 37/167 (22.2%, 16.5–29.0) | 0.276 |
+
+The frame contrast also appears within Flink (44/62 vs 4/169) and ZooKeeper (5/14 vs 1/26). This association partly follows from construction. A frame itself supplies another way to start. The counts measure how often this pipeline can begin searching. They do not measure incident completeness or a causal gain from capturing additional runtime events. The strict selection excludes all reports without a starting method.
+
 ## Compiler replay
 
 [Case counts](results/full-roots/cases.csv) · [Edited methods](results/full-roots/targets.csv) · [Paired cases](results/coverage/cases.csv) · [Paired edits](results/coverage/targets.csv)
@@ -126,3 +138,5 @@ Each transition shows the control and expanded results with paired gains and los
 * Of the two lost strict pessimistic `exact` hits, FLINK-16262 becomes directly visible. In ZOOKEEPER-2213 the edit stays at distance five. Counts before and through the tie move from 5 and 9 to 7 and 11. The second loss is a ranking change.
 
 The 80% target requires 48 of 60 or 44 of 55 reports in the first ten. Unlimited receiver traversal on the strict set goes from 48 reached to 44. Counting direct visibility or reach once per report gives 48 in both runs. In the 55 reports it gives 43 in both. Bidirectional calls still reach 54 of 55 but yield zero through-tie hits and at most ten optimistic hits. These are development diagnostics. Neither reach nor direct visibility establishes a Top 10 result on independent cases.
+
+Even choosing the most favorable traversal separately for each report after seeing the labels, the union of optimistic hits across all eleven modes rises only from 14 to 15 of 60 and from 12 to 14 of 55. The corresponding through-tie unions fall from three to one and two to one. This bounds what selecting among these fixed distance rankings can achieve. A different scoring rule or new runtime evidence could give different results.
