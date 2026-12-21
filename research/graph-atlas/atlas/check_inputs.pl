@@ -8,6 +8,10 @@ use Encode qw(encode_utf8);
 use JSON::PP;
 use Time::HiRes qw(sleep);
 use IPC::Open2;
+use Getopt::Long qw(GetOptions);
+my ($record,$reuse);
+GetOptions('record=s'=>\$record,'reuse=s'=>\$reuse) or die 'ledger arguments';
+die 'choose a single ledger mode' if defined($record) && defined($reuse);
 
 my ($root, $peer, $book, $group) = @ARGV;
 $group //= 'ninth';
@@ -73,7 +77,7 @@ for my $wave (qw(kafka flink zookeeper external reserve next fourth fifth sixth 
         $fix{$p}{$b} = $k;
         $hash{$k} = $d;
         my ($prefix) = split /-/, $k;
-        $by_prefix{$directory}{$core ? 'core' : $prefix}{$k} = 1;
+        $by_prefix{$directory}{$core ? 'core' : $prefix}{$k} = 1 if !defined($reuse) || $new{$k};
     });
 }
 die "different cohort" unless keys %repo == @order && keys %old == $prior_count && keys %new == $count{$group};
@@ -83,6 +87,22 @@ sub add {
     my $id = sha256_hex(encode_utf8($token));
     $data{$key}{$kind}{$id} = 1;
     $groups{$kind}{$id}{$key} = 1;
+}
+if (defined $reuse) {
+    table($reuse,sub {
+        my ($k,$p,$d,$raw,$words,$source)=@_;
+        die 'ledger key' unless @_==6 && exists $old{$k} && !$read{$k}++ && $repo{$k} eq $p && ($hash{$k}//'') eq $d;
+        die "ledger evidence $k" unless length($raw) && length($source);
+        for my $item (['raw',$raw],['words',$words],['source',$source]) {
+            my ($kind,$values)=@$item;
+            die "ledger multiplicity $k" if $kind ne 'source' && $values=~/ /;
+            for my $id (split / /,$values) {
+                die "ledger digest $k" unless $id=~/^[0-9a-f]{64}$/ && !$data{$k}{$kind}{$id}++;
+                $groups{$kind}{$id}{$k}=1;
+            }
+        }
+    });
+    die 'incomplete ledger' unless keys(%read)==keys(%old);
 }
 for my $dir (sort keys %by_prefix) {
     for my $prefix (sort keys %{$by_prefix{$dir}}) {
@@ -110,7 +130,8 @@ for my $dir (sort keys %by_prefix) {
 $ENV{GIT_NO_LAZY_FETCH} = 1;
 $ENV{GIT_NO_REPLACE_OBJECTS} = 1;
 for my $p (sort keys %fix) {
-    my @ids = sort keys %{$fix{$p}};
+    my @ids = sort grep { !defined($reuse) || $new{$fix{$p}{$_}} } keys %{$fix{$p}};
+    next unless @ids;
     my $id = $fix{$p}{$ids[0]};
     my $mirror = $new{$id} ? "$root/$group/$p.git" : $additional{$id} ? "$root/$additional{$id}/$p.git" : "$root/$p.git";
     while (@ids) {
@@ -156,4 +177,12 @@ for my $k (@order) {
     $row = join(',', $row, map { peers($k,$_,1,1) } qw(raw words source)) if $additional{$k};
     if ($new{$k}) { print join(',', $k, $repo{$k}, $row, map { peers($k,$_,0,1) } qw(raw words source)), "\n" }
     else { die "old overlap drift $k $row vs $old{$k}" if $row ne $old{$k} }
+}
+if (defined $record) {
+    open my $log,'>:raw',$record or die "$record $!";
+    print $log "issue,repo,fields_sha256,raw_sha256,words_sha256,source_sha256\n";
+    for my $k (sort keys %old) {
+        print $log join(',',$k,$repo{$k},$hash{$k}//'',map {join(' ',sort keys %{$data{$k}{$_}})} qw(raw words source)),"\n";
+    }
+    close $log or die $!;
 }

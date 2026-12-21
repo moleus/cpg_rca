@@ -95,3 +95,15 @@ prove atlas/transfer_check.t
 perl atlas/transfer_check.pl development
 perl atlas/transfer_check.pl evaluation
 ```
+
+## Smaller replay of the overlap audit
+
+The [historical fingerprint table](results/fifteenth-history.csv) replaces the old Jira pages and Git mirrors **only for this overlap check**. It has 4,728 keys from 130 repositories and 10,137 per-issue source fingerprints. The last three fields are SHA-256 digests of the raw log sequence, its normalized words and each distinct pre-change production blob ID. The replay still needs the old atlas tables, peer projections, new Jira pages and new Git trees. It checks the old identities and historical comparisons again. It trusts the pinned fingerprints, so use the full run to investigate their extraction.
+
+```sh
+echo 'e6533fab4a7fac51d867ce26d4472e50b0bdb7c1dec2c5113aafaca9424dd26c  results/fifteenth-history.csv' | shasum -a 256 -c - &&
+perl atlas/check_inputs.pl --reuse results/fifteenth-history.csv "$W" "$W/peer-hard-audit.csv" "$W/casebook-peer.txt" fifteenth > "$W/reused-overlap.csv" &&
+cmp results/fifteenth-overlap.csv "$W/reused-overlap.csv"
+```
+
+To regenerate it during a full run, add `--record "$W/fifteenth-history.csv"` immediately after `atlas/check_inputs.pl` in the verification command above and compare the file with the published one. The full and reduced runs produced identical output for all 91 keys. Removing the last historical record caused the reduced run to stop before comparing the new reports.
