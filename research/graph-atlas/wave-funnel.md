@@ -55,3 +55,18 @@ cmp results/wave-funnel.csv "$W/wave-funnel.csv" &&
 perl atlas/synapse_copies.pl "$W/eleventh/synapse.git" > "$W/synapse-copies.csv" &&
 cmp results/synapse-copies.csv "$W/synapse-copies.csv"
 ```
+
+## Paired source-root check
+
+The paired [driver](atlas/source_roots.py) reads all 32 Synapse manifests twice per compiler. The joined view compiles everything together. The split view keeps all paths under their original names, indexing the main tree, each scratch project and each version under scratch/asankha separately. It supplies the same observations to each group. This partition is a test of binding sensitivity. It can disconnect a real cross-project reference or resolve an ambiguous frame in several different copies. Keep the joined graph and measure both gains and losses before considering any change to ranking.
+
+Require the same file-level declaration and invocation counts, the same method identities including multiplicities and the same observation hashes. Match only unique method keys across compiler runs. Read edited coordinates after constructing both views. The legacy joined run must match the archived graph digest, totals and edited-method reach. The coverage compiler tests the initializer change independently of the directory split. No method numbers are shared between the graphs.
+
+Use the eleventh inputs, prior targets and cached observations. Supply the original compiler directory and the separate coverage build described in [COVERAGE](whole/COVERAGE.md). From graph-atlas run
+
+```sh
+python3 -Bm unittest atlas.test_source_roots
+export ATLAS_INTAKE=eleventh
+WHOLE_CLASSES="$LEGACY" python3 -Bm atlas.source_roots "$W" legacy whole/results/source-roots
+WHOLE_CLASSES="$COVERAGE" python3 -Bm atlas.source_roots "$W" coverage whole/results/source-roots
+```
