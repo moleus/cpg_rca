@@ -1,0 +1,4 @@
+group,model,n,top1,top10,gains,losses,missing,top3,mrr30,p_project
+all,initialized,79,9,22,0,0,0,11,0.1591618047541507,1.0
+all,mass,79,6,23,2,1,0,13,0.14011121908787744,1.0
+all,boundary,79,7,24,4,2,0,12,0.15056197242493335,0.75

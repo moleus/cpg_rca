@@ -263,7 +263,9 @@ def verify(w, family, cache):
                         "model": m,
                         "pool": len(rows),
                         "order": order,
-                        "scores": hashlib.sha256(vec.astype("<f8").tobytes()).hexdigest(),
+                        "scores": hashlib.sha256(
+                            vec.astype("<f8").tobytes()
+                        ).hexdigest(),
                         "rank": best,
                         "tenth": cutoff,
                         "first": int((vec > cutoff).sum()) + 1,

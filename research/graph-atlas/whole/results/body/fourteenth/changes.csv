@@ -1,0 +1,10 @@
+issue,repo,model,prior,rank,change
+DRILL-3245,drill,boundary,12,2,gain
+DRILL-405,drill,mass,16,3,gain
+DRILL-405,drill,boundary,16,1,gain
+DRILL-4964,drill,mass,5,13,loss
+DRILL-4964,drill,boundary,5,11,loss
+DRILL-5032,drill,boundary,17,8,gain
+DRILL-7440,drill,mass,14,10,gain
+PDFBOX-1981,pdfbox,boundary,12,9,gain
+PIG-1739,pig,boundary,4,14,loss
