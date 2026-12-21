@@ -1,0 +1,24 @@
+issue,id,method,production,edit,prior,exact,fallback,cause_exact,cause_fallback
+JSPWIKI-1171,1558,jspwiki-main/src/main/java/org/apache/wiki/pages/DefaultPageManager.java:161-183 getPageText,1,0,4,1,1,4,4
+JSPWIKI-1171,1563,jspwiki-main/src/main/java/org/apache/wiki/pages/DefaultPageManager.java:276-283 putPageText,1,0,39,2,2,39,39
+JSPWIKI-1171,1576,jspwiki-main/src/main/java/org/apache/wiki/pages/DefaultPageManager.java:485-492 pageExists,1,0,46,4,4,46,46
+JSPWIKI-1171,1577,jspwiki-main/src/main/java/org/apache/wiki/pages/DefaultPageManager.java:498-509 pageExists,1,0,40,3,3,40,40
+LENS-433,2410,lens-driver-hive/src/main/java/org/apache/lens/driver/hive/HiveDriver.java:457-487 execute,1,0,4576,1,1,4576,4576
+ODE-176,2718,bpel-runtime/src/main/java/org/apache/ode/bpel/engine/NStateLatch.java:102-121 release,1,0,6668,1,1,6668,6668
+ZEPPELIN-286,3306,zeppelin-interpreter/src/main/java/org/apache/zeppelin/scheduler/RemoteScheduler.java:121-132 submit,1,0,4102,1,1,4102,4102
+USERGRID-644,3514,stack/core/src/main/java/org/apache/usergrid/corepersistence/pipeline/cursor/AbstractCursorSerializer.java:42-52 fromJsonNode,1,0,14439,1,1,14439,14439
+CONTINUUM-1217,987,continuum-release/src/main/java/org/apache/maven/continuum/release/executors/PerformReleaseTaskExecutor.java:131-198 getReactorProjects,1,0,1,1,1,1,1
+CONTINUUM-1217,996,continuum-release/src/main/java/org/apache/maven/continuum/release/phase/GenerateReactorProjectsPhase.java:98-165 getReactorProjects,1,0,2338,2,2,2,2
+HTTPCLIENT-1340,3471,httpclient/src/main/java/org/apache/http/impl/conn/DefaultHttpResponseParser.java:132-163 parseHead,1,0,5380,5380,2,5380,2
+HTTPCLIENT-1340,3483,httpclient/src/main/java/org/apache/http/impl/conn/DefaultResponseParser.java:92-123 parseHead,1,0,4,4,1,4,1
+DRILL-2590,10740,exec/java-exec/src/main/java/org/apache/drill/exec/work/fragment/FragmentExecutor.java:195-226 closeOutResources,1,0,19458,1,1,19458,19458
+DRILL-3245,3966,exec/java-exec/src/main/java/org/apache/drill/exec/expr/fn/impl/AggregateErrorFunctions.java:38-42 setup,1,1,12,1,1,1,1
+DRILL-3245,3970,exec/java-exec/src/main/java/org/apache/drill/exec/expr/fn/impl/AggregateErrorFunctions.java:65-69 setup,1,1,13,2,2,2,2
+DRILL-3944,5266,exec/java-exec/src/main/java/org/apache/drill/exec/physical/impl/filter/FilterRecordBatch.java:142-174 generateSV4Filterer,1,0,48,4,4,48,48
+DRILL-3944,5267,exec/java-exec/src/main/java/org/apache/drill/exec/physical/impl/filter/FilterRecordBatch.java:176-202 generateSV2Filterer,1,0,44,3,3,44,44
+DRILL-3944,5310,exec/java-exec/src/main/java/org/apache/drill/exec/physical/impl/flatten/FlattenRecordBatch.java:279-358 setupNewSchema,1,0,25713,8,8,25713,25713
+DRILL-3944,5507,exec/java-exec/src/main/java/org/apache/drill/exec/physical/impl/orderedpartitioner/OrderedPartitionRecordBatch.java:584-638 setupNewSchema,1,0,25713,8,8,25713,25713
+DRILL-3944,5532,exec/java-exec/src/main/java/org/apache/drill/exec/physical/impl/partitionsender/PartitionSenderRootExec.java:262-296 createClassInstances,1,0,49,5,5,49,49
+DRILL-3944,5623,exec/java-exec/src/main/java/org/apache/drill/exec/physical/impl/project/ProjectRecordBatch.java:280-454 setupNewSchema,1,0,25713,8,8,25713,25713
+DRILL-3944,5696,exec/java-exec/src/main/java/org/apache/drill/exec/physical/impl/svremover/RemovingRecordBatch.java:221-238 getGenerated2Copier,1,0,30,2,2,30,30
+DRILL-3944,5698,exec/java-exec/src/main/java/org/apache/drill/exec/physical/impl/svremover/RemovingRecordBatch.java:245-262 getGenerated4Copier,1,0,15,1,1,15,15
