@@ -1,0 +1,81 @@
+import com.google.common.cache.CacheBuilder;
+import com.google.common.cache.CacheLoader;
+import com.google.common.cache.LoadingCache;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ExecutionException;
+
+class TException extends Exception {
+    TException() {}
+    TException(Throwable cause) { super(cause); }
+}
+
+class MetaException extends TException {}
+
+class IMetaStoreClient {
+    final List<String> events = new ArrayList<>();
+    String failure = "none";
+    int remaining;
+    boolean helper, loader, sync;
+
+    List<String> getAllDatabases() throws TException {
+        events.add("get");
+        StackWalker.getInstance().forEach(f -> {
+            String name = f.getClassName() + "." + f.getMethodName();
+            helper |= name.equals("DrillHiveMetaStoreClient.getDatabasesHelper");
+            loader |= name.equals("DrillHiveMetaStoreClient$DatabaseLoader.load");
+            sync |= name.equals("com.google.common.cache.LocalCache$Segment.loadSync");
+        });
+        if (remaining > 0) {
+            remaining--;
+            if (failure.equals("wrapped")) throw new MetaException();
+            throw new TException();
+        }
+        return List.of("ok");
+    }
+
+    void close() { events.add("close"); }
+    void reconnect() { events.add("reconnect"); }
+}
+
+abstract class DrillHiveMetaStoreClient extends IMetaStoreClient {
+    static final class Logger {
+        void warn(String text, Exception e) {}
+    }
+    static final Logger logger = new Logger();
+    protected final LoadingCache<String, List<String>> databases;
+    DrillHiveMetaStoreClient() {
+        final CacheBuilder<Object, Object> cacheBuilder = CacheBuilder.newBuilder();
+        databases = cacheBuilder.build(new DatabaseLoader());
+    }
+
+@HELPER@
+@LOADER@
+
+    private static class HiveClientWithCaching extends DrillHiveMetaStoreClient {
+@READER@
+    }
+
+    public static void main(String[] args) {
+        for (String mode : List.of("warm", "cold", "wrapped", "raw", "persistent")) {
+            HiveClientWithCaching c = new HiveClientWithCaching();
+            c.failure = mode.equals("raw") ? "raw" : "wrapped";
+            c.remaining = switch (mode) {
+                case "wrapped", "raw", "warm" -> 1;
+                case "persistent" -> 2;
+                default -> 0;
+            };
+            if (mode.equals("warm")) c.databases.put("databases", List.of("ok"));
+            String result = "success";
+            try {
+                if (!c.getDatabases(false).equals(List.of("ok"))) throw new AssertionError();
+            } catch (TException e) {
+                Throwable cause = e;
+                while (cause.getCause() != null) cause = cause.getCause();
+                result = cause.getClass().getSimpleName();
+            }
+            System.out.printf("%s,%s,%s,%s,%b,%b,%b%n", args[0], mode, result,
+                    String.join(" ", c.events), c.helper, c.loader, c.sync);
+        }
+    }
+}
