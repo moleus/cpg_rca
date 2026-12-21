@@ -10,6 +10,7 @@ die "expected intake 13, 14 or 15" unless $wave =~ /^(thirteenth|fourteenth|fift
 my $root="whole/results/$wave";
 my $tree=index_by("results/$wave-census.csv",'issue');
 my $eligible=index_by("$root/eligibility.csv",'issue');
+my $roots=index_by("$root/root-counts.csv",'issue');
 my $prior=index_by("$root/prior-audit.csv",'issue');
 my $graphs=index_by("$root/graphs.csv",qw(issue view));
 my $vars=index_by("$root/variable-census/cases.csv",qw(issue view));
@@ -18,7 +19,7 @@ my $targets=index_by("$root/targets.tsv.gz",qw(issue method));
 my %labels;
 push @{$labels{$_->{issue}}},$_->{method} for values %$targets;
 my @types=qw(local parameter instance static);
-my @pop=qw(intake primary unique outside initialized_miss);
+my @pop=qw(intake primary unique outside initialized_miss both logger_only stack_only neither);
 my @stats=qw(parsed syntax declarations boundMethods sourceInvocations siteSource siteOther siteUncertain unvisitedSites boundAccess unboundAccess gold retrieved target_file declared_targets target_expr mapped prior added unmatched pool values_targets receiver_targets deep_values_targets deep_receiver_targets hard_targets);
 my @steps=qw(retrieved declared_targets target_expr mapped values_targets receiver_targets deep_values_targets deep_receiver_targets hard_targets);
 my @effects=qw(gained shorter lost longer unchanged);
@@ -66,9 +67,11 @@ sub verify_path {
 for my $a (rows("$root/all-audit.csv")) {
     my $k=$a->{issue};
     my $e=delete $eligible->{$k};
+    my $obs=delete $roots->{$k};
     my $t=delete $tree->{$k};
     my $p=delete $prior->{$k};
     my $methods=delete($labels{$k})//[];
+    die "$k roots" unless $obs && $obs->{parent} eq $t->{parent} && $obs->{repo} eq $a->{repo};
     die "$k inventory" unless $p && $e && $t && $e->{repo} eq $t->{repo} && $e->{repo} eq $a->{repo}
         && $a->{gold}==@$methods && $a->{parsed}==$t->{regular_java} && !$t->{nonregular_java}
         && $a->{manifest} eq $t->{java_manifest_sha256} && $a->{pool}==$a->{declarations}+$a->{unmatched}
@@ -94,6 +97,7 @@ for my $a (rows("$root/all-audit.csv")) {
     }
     die "$k variables" unless !$v->{varRepeatedSyntax} && $v->{varSyntax}==sum(@$v{qw(var_local_syntax var_parameter_syntax var_field_syntax)});
     my %s=(reports=>1,map {$_=>$a->{$_}} @stats);
+    $s{$_}=0+!!$a->{$_} for qw(logMethods frameMethods anchors frameCalls logs);
     for my $group (qw(local parameter field)) {
         my $prefix="var_".$group.'_';
         die "$k $group" unless $v->{$prefix.'syntax'}==sum(map {$v->{$prefix.$_}} qw(mapped unbound ambiguous missing));
@@ -134,6 +138,8 @@ for my $a (rows("$root/all-audit.csv")) {
         }
     }
     my @selected=('intake');
+    push @selected,$obs->{logger} ? ($obs->{stack} ? 'both' : 'logger_only') :
+        ($obs->{stack} ? 'stack_only' : 'neither');
     if ($a->{primary}) {
         push @selected,'primary';
         push @selected,'unique' if $a->{unique};
@@ -144,8 +150,9 @@ for my $a (rows("$root/all-audit.csv")) {
         $out{$key}{$_}+=$s{$key} for @selected;
     }
 }
-die 'orphan' if keys(%labels) || grep {keys %$_} ($paths,$graphs,$vars,$prior,$tree,$eligible);
+die 'orphan' if keys(%labels) || grep {keys %$_} ($paths,$graphs,$vars,$prior,$tree,$eligible,$roots);
 print join(',',qw(wave measure),@pop),"\n";
 for my $key (sort keys %out) {
+    die "$key observation partition" unless $out{$key}{intake}==sum(map {$out{$key}{$_}//0} @pop[5..8]);
     print join(',',$wave,$key,map {$out{$key}{$_}//0} @pop),"\n";
 }
