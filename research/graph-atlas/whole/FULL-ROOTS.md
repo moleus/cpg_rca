@@ -42,3 +42,29 @@ These are excerpts in Jira descriptions. The [line filter](https://github.com/mo
 | No method contact 55 | 364 | 2 | 21 | 31 | 28 | 881 | 22 |
 
 To isolate the 2,000-character limit, apply the same filter before slicing the accepted text. Only FLINK-23420 has a longer line (2,763 characters). Replacing its prefix with the complete line in the same three-line input raises matches from two to four in both source scopes. This separate check is outside the strict group. The paired run keeps the historical line filter. The fraction of application events missing before collection cannot be inferred without the corresponding runtime streams.
+
+The two FLINK-23420 projections used identical graph digests and 42 matched stack methods. With the full line, log calls rise from three to eight. All ten edit rows retain identical roles and distances in all eleven traversals. In log-only search the count strictly closer than the first reachable edit rises from 14 to 83. Neither tie convention changes any Top 10 outcome. This test changes just the line slice in an isolated input directory and keeps the remaining roots fixed.
+
+## From reported text to method candidates
+
+[Flink, 231 reports](results/full-roots/flink-roots.csv) · [ZooKeeper, 40 reports](results/full-roots/zookeeper-roots.csv)
+
+The historical parser examined 2,331,018 Java file occurrences across revisions. It recorded 19,692,397 declarations, 868 file syntax flags and zero repeated method keys within files. Its declaration count differs from the compiler inventory used for scoring. Every production prefix through ten matched the archived list in order. The following counts are report-method or report-location pairs. A method can have both roles.
+
+| Fixed reports | Log methods, used → archived → all production → all files | Stack methods | Positive locations including prior | Distinct method roots | No method root |
+|---|---:|---:|---:|---:|---:|
+| All 271 | 331 → 383 → 532 → 541 | 1,194 → 2,328 | 1,119 → 4,724 | 1,477 → 2,798 | 74 → 54 |
+| Strict 60 | 143 → 163 → 208 → 209 | 232 → 466 | 196 → 782 | 364 → 653 | 0 → 0 |
+| No method contact 55 | 126 → 142 → 153 → 154 | 214 → 393 | 180 → 649 | 329 → 531 | 0 → 0 |
+
+Log lists grow in 21 reports and stack lists in 132. Their union changes in 142 reports. Another 46 gain only positions. Among the 20 newly seeded reports, 18 gain stack methods alone, one gains log methods alone and one gains both. The expanded run still has 135 reports without log matches, 84 without stack matches and 54 without either. All strict reports already had a log match by selection.
+
+Expanded lists directly cover **40 additional edits in 26 reports**. For 36, a decoded frame agrees on file stem and method. A positive line falls inside 24 of those declarations. For the other 12 the name match alone can be ambiguous. All four new log contacts are production methods outside the saved ten. FLINK-3260 gains transitionState at position 15. FLINK-7523 gains three at positions 27, 38 and 52. This is potential direct visibility, with no credit as a successful traversal.
+
+| Fixed reports | Reports with a root edit | All edits are roots | Root edits | Remaining off-root edits |
+|---|---:|---:|---:|---:|
+| All 271 | 68 → 92 | 36 → 48 | 82 → 122 | 890 → 850 |
+| Strict 60 | 0 → 6 | 0 → 3 | 0 → 7 | 246 → 239 |
+| No method contact 55 | 0 → 1 | 0 → 0 | 0 → 1 | 237 → 236 |
+
+Six new strict frame contacts in five reports have a line inside the declaration. The remaining strict contact is the FLINK-3260 log match. All denominators stay fixed for the graph comparison.
