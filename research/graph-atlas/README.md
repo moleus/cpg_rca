@@ -6,7 +6,7 @@
 
 [What adjacent stack frames identify](site-pairs.md) · 81 of 153 difficult reports have a caller line and an adjacent callee · examples of nested calls and lambdas
 
-[All 271 variable audits](whole/ORIGINAL-WITNESSES.md) · [Changed lines and observed calls](witness-contact.md#full-replay-across-all-271-parents) · [Finding alternatives after a mismatched return](consistent-walk.md)
+[All 271 variable audits](whole/ORIGINAL-WITNESSES.md) · [Two locals captured by other methods](transfer-edges.md) · [Changed lines and observed calls](witness-contact.md#full-replay-across-all-271-parents) · [Finding alternatives after a mismatched return](consistent-walk.md)
 
 To publish a checkpoint, stage its files from this directory and run `perl atlas/index_sums.pl > SHA256SUMS && git add SHA256SUMS && perl atlas/index_sums.pl --check`. The last step hashes every staged blob in the atlas. This prevents unrelated local work from altering a published digest. In d154b54 five entries described pending intake changes. The next manifest corrects them. On a clean checkout also run `shasum -a 256 -c SHA256SUMS`.
 

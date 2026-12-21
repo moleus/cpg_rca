@@ -1,0 +1,17 @@
+group,mode,kind,events,argument,assign,start,control,same,different,unknown,methods,reports,new_owner_reports,compatible_reports,contact_reports
+all,receiver,instance,259,0,184,71,4,6,253,0,223,87,85,55,24
+all,receiver,local,52,0,44,2,6,50,2,0,46,31,2,15,7
+all,receiver,parameter,651,649,2,0,0,2,649,0,317,98,98,51,18
+all,receiver,static,16,0,16,0,0,0,1,15,16,4,1,1,1
+all,values,instance,240,0,179,57,4,1,239,0,204,82,81,48,18
+all,values,local,42,0,37,1,4,41,1,0,37,23,1,9,4
+all,values,parameter,635,633,2,0,0,2,633,0,305,93,93,44,15
+all,values,static,15,0,15,0,0,0,1,14,15,4,1,1,1
+strict,receiver,instance,93,0,76,15,2,4,89,0,83,33,31,22,7
+strict,receiver,local,21,0,20,0,1,21,0,0,16,13,0,8,4
+strict,receiver,parameter,259,257,2,0,0,2,257,0,117,39,39,23,6
+strict,receiver,static,0,0,0,0,0,0,0,0,0,0,0,0,0
+strict,values,instance,87,0,73,13,1,1,86,0,76,30,29,18,5
+strict,values,local,11,0,10,0,1,11,0,0,10,8,0,3,1
+strict,values,parameter,244,242,2,0,0,2,242,0,110,35,35,18,4
+strict,values,static,0,0,0,0,0,0,0,0,0,0,0,0,0
