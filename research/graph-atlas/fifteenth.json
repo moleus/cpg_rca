@@ -1,0 +1,82 @@
+{
+  "BLUR": [
+    "incubator-retired-blur",
+    "078f789bcbe0e3ac9e6945df5d01821c4b946462"
+  ],
+  "CELEBORN": [
+    "celeborn",
+    "92a0f16797aa7ff9ca113ae230a65982a502ff5b"
+  ],
+  "FINERACT": [
+    "fineract",
+    "94ea7ca5c06be147c606385c9eaad650fd8ad308"
+  ],
+  "HOP": [
+    "hop",
+    "17648b3760f72a6d5de4837a165c6a5a3cf16802"
+  ],
+  "JOHNZON": [
+    "johnzon",
+    "423e564c11757cb279a1437ba78b972035e81f16"
+  ],
+  "LIVY": [
+    "livy",
+    "d59ebeccac1ef19942532b139b5f85d0d25a7518"
+  ],
+  "METAMODEL": [
+    "metamodel",
+    "bf0190ca7795534e310469941ad6c5ecf69ccb51"
+  ],
+  "OODT": [
+    "oodt",
+    "f3dda2591bef8f16ce0a13dd4452538ca0f2f63d"
+  ],
+  "PLC4X": [
+    "plc4x",
+    "aef6e2243877570afcb232c0fc62426d890798f0"
+  ],
+  "RAVE": [
+    "rave",
+    "b59bb204850ac6faac9bf798749ca1a4be9303bd"
+  ],
+  "REEF": [
+    "reef",
+    "b621659dbffc4e7826d618f0f0359c0a6e597b97"
+  ],
+  "RYA": [
+    "rya",
+    "ac44b3c00e2dc279bfb178eb94e56ba4384602ed"
+  ],
+  "SEDONA": [
+    "sedona",
+    "19e57671240276b2ed47f0ff00da98a935551395"
+  ],
+  "STANBOL": [
+    "stanbol",
+    "2fcf471b467fb84e59491f4c54ba0a95924ab04a"
+  ],
+  "STREAMPIPES": [
+    "streampipes",
+    "769581241f22c8ef53f441c3f0dfb64d1c3885b9"
+  ],
+  "TAVERNA": [
+    "incubator-taverna-engine",
+    "7318b4319c5e63709c3ea3a3a918f02d3f299130"
+  ],
+  "UNOMI": [
+    "unomi",
+    "84722025d3555e217aa693e7b7b1ad0cb36757e9"
+  ],
+  "WAYANG": [
+    "wayang",
+    "99ebcfa827891b13a24ae45ad9a82d47511ed08e"
+  ],
+  "WINK": [
+    "wink",
+    "bafd9208fa87e6433254282d452a7f6e768f1bbb"
+  ],
+  "YETUS": [
+    "yetus",
+    "a02110d539c46640774189bf50f775c9f4872a41"
+  ]
+}
