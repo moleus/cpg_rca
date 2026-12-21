@@ -1,0 +1,6 @@
+issue,paths,pool,logs,templates,events,matched_sites,ambiguous,new_owners,edited_owners,prior,priority,swaps,swap_promotions,swap_edited,site,owner
+MRELEASE-1022,230,1920,147,1,1,1,0,1,0,63,63,4,2,0,maven-release-manager/src/main/java/org/apache/maven/shared/release/phase/AbstractRunGoalsPhase.java:59,maven-release-manager/src/main/java/org/apache/maven/shared/release/phase/AbstractRunGoalsPhase.java:48-96 execute
+MRELEASE-232,95,633,19,1,0,0,0,0,0,153,153,4,3,0,,
+MRELEASE-364,114,880,26,1,1,1,0,1,0,7,7,4,2,0,maven-release-manager/src/main/java/org/apache/maven/shared/release/phase/AbstractRunGoalsPhase.java:72,maven-release-manager/src/main/java/org/apache/maven/shared/release/phase/AbstractRunGoalsPhase.java:61-95 execute
+MRELEASE-618,139,1013,71,1,2,1,0,1,1,13,1,4,2,2,maven-release-manager/src/main/java/org/apache/maven/shared/release/phase/AbstractRunGoalsPhase.java:71,maven-release-manager/src/main/java/org/apache/maven/shared/release/phase/AbstractRunGoalsPhase.java:60-95 execute
+MRELEASE-697,139,1006,12,1,0,0,0,0,0,55,55,4,3,0,,
