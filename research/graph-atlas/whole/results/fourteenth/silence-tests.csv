@@ -1,0 +1,16 @@
+dataset,rule,scenarios,affected,same_service_pairs,tail,assignments,p_upper
+RE2-OB,any,30,6,10,20,6250,0.0032
+RE2-OB,majority,30,6,10,20,6250,0.0032
+RE2-OB,all,30,5,10,5,3125,0.0016
+RE2-OB,before,30,8,16,20,62500,0.00032
+RE2-OB,after,30,6,10,20,6250,0.0032
+RE2-SS,any,30,0,0,1,1,1.0
+RE2-SS,majority,30,0,0,1,1,1.0
+RE2-SS,all,30,0,0,1,1,1.0
+RE2-SS,before,30,0,0,1,1,1.0
+RE2-SS,after,30,0,0,1,1,1.0
+RE2-TT,any,29,6,15,4,12500,0.00032
+RE2-TT,majority,29,3,3,5,125,0.04
+RE2-TT,all,29,2,1,5,25,0.2
+RE2-TT,before,29,6,15,4,12500,0.00032
+RE2-TT,after,29,6,15,4,12500,0.00032
