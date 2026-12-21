@@ -1,0 +1,18 @@
+{
+  "primary": "fusion",
+  "top10": {
+    "supplied": 23,
+    "initialized": 22,
+    "flow": 19,
+    "mass": 19,
+    "boundary": 21,
+    "body_mass": 23,
+    "body_boundary": 24,
+    "fusion": 25
+  },
+  "development": "8644971586df8e443da03d854aa82a06c5e31fc2369b6f69b0b50d11dca76ea5",
+  "weights": {
+    "any-edit/future/weights.csv": "932484a182e1d835973ea0342df911b748db003e4588242eecd726abbe83782c",
+    "body/future/weights.csv": "3cc20ca27a1f2503b90ce7581b6f08ef2397ab7d411684de244a26cfdd06262c"
+  }
+}
