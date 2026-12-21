@@ -1,0 +1,13 @@
+# What does losing the rest of the excerpt cost?
+
+## Plan for a secondary experiment
+
+The sampling frame is the 81 linked reports from [intake 17](../seventeenth-inputs.md), including seven without a method label. We know the eligibility counts and earlier initial ranks. Keep the primary experiment unchanged. Run this stress test after sealing and evaluating it. No thresholds, weights or new predictions for the registered ranking depend on these comparisons.
+
+Replicate the [previous perturbations](SIXTEENTH-QUALITY.md) on the same Java parent as each original observation. The reference has every matched logging and stack method. Test the first accepted log and first recognized frame, a limit of 128 characters per log with the first five recognized frames, log methods alone and stack methods alone. Recheck recognition after clipping. Use report order throughout. Keep the raw-position diagnostic unchanged and use method-origin paths only. Recompute the complete graph if the input has changed, reusing identical inputs within the same parent. Verify each tree, method and edge inventory, graph digest and stream identity.
+
+The main quality contrast is the paired change in the presence of any matched starting method under the first-record cut. Count the same endpoint for all four cuts. Also count positive value, receiver and call paths to any uniquely mapped edit within the original budget. For calls count zero-distance matches separately and also include them in a second coverage measure. A method that stops being a starting point may appear to gain a positive path. Check if these gains were already covered. Keep the historical supplied Top 10 as a diagnostic only. Its initial scores retain all available evidence, so it only measures the effect through the graph.
+
+For every endpoint publish losses, gains, the net change, exact two-sided project sign flips and percentile intervals over 20,000 paired project bootstrap resamples. Repeat with each of the four projects omitted in turn. Four clusters give low resolution and unstable intervals. Interpret the secondary contrasts descriptively. Count page selection, parser and mapper losses separately and check the coverage of the original labels against pre-fix declaration spans.
+
+All evidence here comes from the fixed Jira fields. An accepted line is neither a complete request nor an independent execution. A stack elision marker can mean shared frames were abbreviated by the exception printer. No complete paired application stream is available for these reports. The experiment measures sensitivity to further loss and cannot estimate original retention by an exporter.
