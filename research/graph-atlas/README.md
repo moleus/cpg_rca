@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[What adjacent stack frames identify](site-pairs.md) · 81 of 153 difficult reports have a caller line and an adjacent callee · examples of nested calls and lambdas
+
 [All 271 variable audits](whole/ORIGINAL-WITNESSES.md) · [Changed lines and observed calls](witness-contact.md#full-replay-across-all-271-parents) · [Finding alternatives after a mismatched return](consistent-walk.md)
 
 [Local assignments and nullable returns](nullable-return.md) · FLINK-22966 moves from rank 79 to 2 · no change on 153 hard reports in other projects

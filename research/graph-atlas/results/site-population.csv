@@ -1,0 +1,15 @@
+group,reports,observed,occurrences,tuples,positions,multiple,disputed,with_owner,with_inside,with_outside,only_outside,with_ambiguous
+eleventh,313,189,5105,3948,3944,4,4,,,,,
+eleventh.strict,45,26,808,682,681,1,1,,,,,
+fourteenth,466,248,7699,5300,5274,26,26,,,,,
+historical.strict,153,81,2305,1892,1887,4,4,,,,,
+ninth,215,149,3783,2957,2957,0,0,,,,,
+ninth.strict,32,18,411,300,300,0,0,,,,,
+original,271,143,3657,2788,2766,22,18,132,128,80,4,2
+original.strict,60,33,775,618,610,8,6,30,30,16,0,1
+tenth,180,115,4073,2961,2957,3,3,,,,,
+tenth.strict,41,23,669,586,583,2,2,,,,,
+thirteenth,91,37,1536,788,787,1,1,,,,,
+thirteenth.strict,9,3,113,82,81,1,1,,,,,
+twelfth,178,92,2420,1874,1873,1,1,,,,,
+twelfth.strict,26,11,304,242,242,0,0,,,,,

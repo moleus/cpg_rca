@@ -2,7 +2,8 @@ use strict;
 use warnings FATAL => 'all';
 use FindBin;
 use lib $FindBin::Bin;
-use AtlasTables qw(rows);
+use AtlasTables qw(rows index_by);
+use ApacheFields qw(digest);
 use WrappedFrames qw(body framed repaired);
 use JSON::PP;
 use Digest::SHA qw(sha256_hex);
@@ -28,9 +29,47 @@ sub adjacent {
     }
     return @entries;
 }
+sub write_lines {
+    my ($out)=@_;
+    print "issue\tstem\tmethod\tline\tcallee\tcount\n";
+    for my $key (sort keys %$out) { print "$key\t$out->{$key}\n" }
+}
+sub projects {
+    my ($root,@waves)=@_;
+    my (%seen,%out);
+    my %counts=(ninth=>215,tenth=>180,eleventh=>313,twelfth=>178,thirteenth=>91,fourteenth=>466);
+    for my $wave (@waves) {
+        die $wave unless $counts{$wave};
+        my $pairs=index_by("results/$wave-pairs.csv",'issue');
+        die "$wave intake" unless keys(%$pairs)==$counts{$wave};
+        my %wanted;
+        for my $q (keys %$pairs) {
+            my ($prefix)=split /-/,$q;
+            $wanted{$prefix}{$q}=1;
+        }
+        for my $prefix (sort keys %wanted) {
+            for my $page (sort glob("$root/$wave/jira/$prefix/*.json")) {
+                open my $h,'-|','jq','-c','--argjson','ids',encode_json($wanted{$prefix}),
+                    '.issues[]|select($ids[.key])|[.key,.fields]',$page or die $!;
+                while (<$h>) {
+                    my ($q,$fields)=@{decode_json($_)};
+                    die "$wave $q" if $seen{$q}++ || digest($fields) ne $pairs->{$q}{fields_sha256};
+                    for my $v (adjacent($fields->{description}//'')) {
+                        $out{encode_utf8(join("\t",$q,@$v))}++;
+                    }
+                }
+                close $h or die $!;
+                usleep 80000;
+            }
+        }
+        die "$wave incomplete" if grep {!$seen{$_}} keys %$pairs;
+    }
+    write_lines(\%out);
+}
 sub run {
-    my ($root)=@_;
-    die 'expected original cache' unless $root;
+    my ($root,@waves)=@_;
+    die 'expected cache' unless $root;
+    return projects($root,@waves) if @waves;
     my %want=map {$_->{issue}=>$_->{desc_sha256}} grep {$_->{wave} eq 'original'} rows('results/wrapped.csv');
     my %allowed=map {join("\t",@{$_}{qw(issue stem method line)})=>1} rows('results/stack-original.tsv');
     die 'intake' unless keys(%want)==271;
@@ -52,8 +91,7 @@ sub run {
         usleep 80000;
     }
     die 'incomplete' unless keys(%seen)==271;
-    print "issue\tstem\tmethod\tline\tcallee\tcount\n";
-    for my $key (sort keys %out) { print "$key\t$out{$key}\n" }
+    write_lines(\%out);
 }
 run(@ARGV) unless caller;
 1;
