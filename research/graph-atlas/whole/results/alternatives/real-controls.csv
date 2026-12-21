@@ -1,0 +1,6 @@
+issue,owner,reported,callee,count,ordinal,start,selector,node,kind
+FLINK-15308,flink-clients/src/main/java/org/apache/flink/client/cli/CliFrontend.java:947-977 main,968,parseParameters,1,459,968,968,2084,both
+FLINK-15308,flink-clients/src/main/java/org/apache/flink/client/cli/CliFrontend.java:947-977 main,968,runSecured,1,457,967,968,2081,selector_only
+DRILL-1058,exec/java-exec/src/main/java/org/apache/drill/exec/physical/impl/ImplCreator.java:50-69 visitOp,59,getChildren,1,12306,59,59,65178,both
+DRILL-1058,exec/java-exec/src/main/java/org/apache/drill/exec/physical/impl/ImplCreator.java:50-69 visitOp,62,getChildren,3,12308,62,62,65192,both
+DRILL-1058,exec/java-exec/src/main/java/org/apache/drill/exec/physical/impl/ImplCreator.java:50-69 visitOp,62,getBatch,1,12307,62,62,65189,both
