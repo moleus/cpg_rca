@@ -74,7 +74,7 @@ python -B whole/fourteenth_retention.py
 
 ## What was measured in the original 30 runs?
 
-The [original table](https://github.com/moleus/cpg_rca/blob/61aee5224dc357846c9017a79742b81e2ff782aa/research/rca-evidence/ob/results.csv) ranks the injected **service** among nine application services and Redis. There are ten distinct service and fault combinations, each injected three times. The label is emailservice in 15 runs, adservice in nine, cartservice in three and currencyservice in three. A uniformly random ordering of ten candidates gives expected Top 1 of 10% and expected MRR 0.293. Omitting Redis would give 11.1% and 0.314. The new evaluation ranks individual edited methods across project trees.
+The [original table](https://github.com/moleus/cpg_rca/blob/61aee5224dc357846c9017a79742b81e2ff782aa/research/rca-evidence/ob/results.csv) ranks the injected **service**. Each run has ten observed container names, nine application services and Redis. There are ten distinct service and fault combinations, each injected three times. The label is emailservice in 15 runs, adservice in nine, cartservice in three and currencyservice in three. A uniformly random ordering of ten candidates gives expected Top 1 of 10% and expected MRR 0.293. An always-emailservice rule chosen after observing this label imbalance gets 15/30. This is a retrospective reference, not a held-out prior. The new evaluation ranks individual edited methods across project trees.
 
 The [service scorer](https://github.com/moleus/cpg_rca/blob/61aee5224dc357846c9017a79742b81e2ff782aa/research/rca-evidence/ob/eval/rca_rank.py) tests whether the body contains an indented Java or Python frame pattern. Such a record contributes to both the error and stack counters of the emitting container. Frame text is not resolved against the source tree by that scorer. The [case ledger](https://github.com/moleus/cpg_rca/blob/61aee5224dc357846c9017a79742b81e2ff782aa/research/rca-evidence/deep/rpc/all_cases.csv) shows 11 flagged records in 439,914 before injection across 11 runs and 2,695 in 434,714 afterwards across 20 runs. These are counts of matching records. Neither complete exception counts nor unique stack traces can be inferred from them.
 
@@ -90,3 +90,27 @@ The [service scorer](https://github.com/moleus/cpg_rca/blob/61aee5224dc357846c90
 | Logs plus two manually selected phrases | 25 | 0.900 |
 
 The two phrases were selected during exploration. They are a weak control for transfer to another deployment. The [RPC name comparison and repeat-aware tests](https://github.com/moleus/cpg_rca/blob/61aee5224dc357846c9017a79742b81e2ff782aa/research/rca-evidence/deep/rpc/README.md) found seven scope gains over logs concentrated in three scenario groups, with two-sided p = 0.25. For the [5,165-report Apache catalogue](https://github.com/moleus/cpg_rca/blob/61aee5224dc357846c9017a79742b81e2ff782aa/research/rca-evidence/quality/catalog.csv), the unit is an issue with log evidence and a linked commit. Of those rows, 4,185 carry the detailed audit flag. The 25 repositories include 408 Hive reports. Treat the catalogue as a report and revision index, without assuming complete runtime capture.
+
+## Reconciling the original archive
+
+The [replay](fourteenth_archive.py) reads the [Git snapshot](../rca-1482-lab.zip) as data. It verifies the ZIP digest, CRCs and internal checksums, reconstructs all 90 service ranks from saved votes and re-aggregates frozen method ranks. Extraction of raw logs and fitting the archived method rankers are outside this replay.
+
+```sh
+python -B whole/fourteenth_archive.py rca-1482-lab.zip
+```
+
+**How many competitors?** A positive vote in at least one channel is required. The [candidate names by run](results/fourteenth/archive-services.csv) give identical pools for logs and scoped RPCs. In 29 runs there are nine candidates. In re3ob_emailservice_f4_3 there are eight because adservice also receives no vote. Redis never has a positive vote. The unrestricted RPC channel adds productcatalogservice in every run. The injected service always makes the pool. Shuffling within the observed pools gives expected Top 1 of 11.16% and MRR 0.3152 for logs or scope, and 10.04% and 0.2936 for unrestricted RPCs. This conditions on the information used to form each pool.
+
+**How can the direct group improve while the total barely changes?** The [method table](results/fourteenth/archive-methods.csv) follows the archived study/verify.py. Of 1,482 distinct fixes, it uses the 1,340 outside the replication stage for the distance analysis. The near group is defined by a direct call in either direction between a logging method and a known edited method. It requires the answer. The method count has a median of 27,949 across all reports. The text and name comparator is orig_simple and the richer model is orig_full. Both use a retrieval pipeline with graph information, so this is an incremental comparison. Pure BM25 got 224 hits.
+
+| Cases | N | Simple Top 10 | Full Top 10 | Gains / losses | Project sign-flip p |
+|---|---:|---:|---:|---:|---:|
+| Direct, excluding replication | 172 | 105 | 126 | 26 / 5 | 0.00684 |
+| All others, including replication | 1,310 | 238 | 220 | 18 / 36 | 0.0603 |
+| Total | 1,482 | 343 | 346 | 44 / 41 | 0.824 |
+
+The original paired exact test treats the 31 discordant direct cases as independent and gives p = 0.000192. Here we exactly flip each project's net hit difference as a block. Neither test adjusts for exploratory subgroup selection. Including the four direct replication cases gives 109 to 129 hits in 176. The archive marks a reported stack in 978 issues, but the Java method ranker did not ingest that stack. Their counts go from 209 to 205, against 134 to 141 for the 504 without one. These groups differ in other ways. The contrast cannot estimate the effect of deleting stacks.
+
+**What did message order add?** The [sequence table](results/fourteenth/archive-order.csv) distinguishes 359 pairs from the nested 177 longer sequences. A forward route exists for 148 pairs. Of these, 68 also admit the reverse order. In 36 the forward constraint shrinks the neighborhood. Summed neighborhood sizes on the 148 go from 3,575 to 3,179. The neighborhood contains an edit in 21 cases either way. The matched ranking stays at 82/359 with zero changes in hit status. The graph-based ranking similarly stays at 79/359. Even among 140 pairs selected by a shared thread, the matched result is 39 both ways. Among 32 pairs with a repeated UUID, 12 admit a forward route and zero contain an edit in its neighborhood. The UUID cut overlaps other groups. Neither a thread nor a UUID establishes request identity. No selected pair had the explicit request-like ID category defined in study/pairs.py.
+
+For the 177 sequences of three to five messages, there are 34 forward routes and **four** ordered neighborhoods containing an edit. Under free permutation the latter count is five. The matched ranking goes from 40 to 39 hits and the graph ranking stays at 39. The denominators cannot be pooled. Direction is informative for pruning in these examples, with no additional Top 10 successes.

@@ -1,0 +1,10 @@
+unit,group,reports,forward,reverse,both,shrunk_given_forward,bag_given_forward,order_given_forward,bag_hit,order_hit,matched_bag,matched_order,matched_gain,matched_loss,graph_bag,graph_order,graph_gain,graph_loss
+pair,all,359,148,72,68,36,3575,3179,21,21,82,82,0,0,79,79,0,0
+pair,near,177,71,39,36,21,1601,1339,9,9,39,39,0,0,35,35,0,0
+pair,thread,140,73,30,29,13,1857,1742,11,11,39,39,0,0,37,37,0,0
+pair,report,33,3,2,2,1,78,63,1,1,4,4,0,0,7,7,0,0
+pair,shared_uuid,32,12,7,6,6,305,177,0,0,6,6,0,0,6,6,0,0
+pair,object,9,1,1,1,1,39,35,0,0,0,0,0,0,0,0,0,0
+long,all,177,34,6,6,6,798,739,5,4,40,39,0,1,39,39,0,0
+long,thread,57,14,0,0,0,247,247,2,1,15,14,0,1,14,14,0,0
+long,report,120,20,6,6,6,551,492,3,3,25,25,0,0,25,25,0,0
