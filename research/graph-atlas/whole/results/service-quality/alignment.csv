@@ -1,0 +1,4 @@
+min_spans_per_side,eligible,n,silent,flagged,flagged_silent,tail,assignments,p_upper
+1,225,225,28,36,26,1,25,0.04
+10,214,214,27,35,25,1,25,0.04
+100,211,211,27,35,25,1,25,0.04
