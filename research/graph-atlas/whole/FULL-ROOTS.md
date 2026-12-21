@@ -73,6 +73,56 @@ Six new strict frame contacts in five reports have a line inside the declaration
 
 [Case counts](results/full-roots/cases.csv) · [Edited methods](results/full-roots/targets.csv) · [Paired cases](results/coverage/cases.csv) · [Paired edits](results/coverage/targets.csv)
 
-The pilot ran on FLINK-16262, FLINK-29816, FLINK-9842 and ZOOKEEPER-1319. All four digests and 257,694 method inventories across 29,027 file occurrences match coverage. Four of eight edits become frame roots in the three Flink reports. ZOOKEEPER-1319 retains its inputs. FLINK-16262 loses its pessimistic exact-frame Top 10 hit because its sole edit becomes a root. Every previously positive distance to a remaining off-root edit stays positive and at least as short.
+The pilot ran on FLINK-16262, FLINK-29816, FLINK-9842 and ZOOKEEPER-1319. All four digests match coverage, as do the inventories of 257,694 methods across 29,027 file occurrences. Four of eight edits become frame roots in the three Flink reports. ZOOKEEPER-1319 retains its inputs. FLINK-16262 loses its pessimistic exact-frame Top 10 hit because its sole edit becomes a root. Every previously positive distance to a remaining off-root edit stays positive and at least as short.
 
-This checkpoint contains the four pilot reports and eight edits. The two count tables above cover all 271 reports.
+This checkpoint contains all 60 strict reports with 246 edits. It includes the [pilot](https://github.com/moleus/cpg_rca/commit/c0b3d408dbc93890514c6cdfffe3ec93aba134e2). The root tables cover the full 271.
+
+### From methods to graph starting points
+
+The strict replay checks 450,947 Java files and 3,989,265 methods. Matched log calls increase from 417 to 581, frame calls and throws from 3,479 to 6,518 and exact frame nodes from 406 to 730. The candidate pool falls from 3,988,900 to 3,988,612 declarations. In the 55-report subset these counts change from 370 to 440, 3,202 to 5,562, 385 to 644 and 3,583,020 to 3,582,819 respectively. The compiler matches a starting line inside a source range. A single key can therefore activate more than one declaration.
+
+### Reading the paired results
+
+Join case rows by issue and edit rows by issue and method. Keep the original groups throughout. Count an edit when it maps uniquely, has no root role and has positive distance. Count a report once if any such edit is reached. The two Top 10 columns count reports. **Through tie** requires the entire closest target distance group to fit, with `0 < through ≤ 10`. **Before tie** requires a reachable edit and `before < 10`, putting a correct method first among equals. These measure sensitivity to ties. Neither ranks tied methods using the prior.
+
+Each transition shows the control and expanded results with paired gains and losses. A single value means identical membership. “Shorter” counts edits reachable off-root in both runs whose distance decreases. Any lost edit in the reach columns has become a root. Report-level ranking can also deteriorate when new candidates move ahead of an edit.
+
+### Strict 60
+
+| Traversal | Reports reached | Edits reached | Shorter | Top 10 through tie | Top 10 before tie |
+|---|---:|---:|---:|---:|---:|
+| `values` | 41→38 (+1/−4) | 126→122 (+2/−6) | 8 | 0 | 8→7 (+1/−2) |
+| `receiver` | 44→41 (+1/−4) | 134→129 (+2/−7) | 9 | 0 | 8→7 (+1/−2) |
+| `wide` | 46→43 (+1/−4) | 143→138 (+2/−7) | 9 | 0 | 5→4 (+1/−2) |
+| `log` | 35→33 (+1/−3) | 102→99 (+2/−5) | 2 | 0 | 2→3 (+1/−0) |
+| `exact` | 43→39 (+0/−4) | 129→123 (+1/−7) | 14 | 3→1 (+0/−2) | 7→7 (+1/−1) |
+| `calls` | 8→9 (+3/−2) | 13→14 (+4/−3) | 1 | 0 | 3→6 (+3/−0) |
+| `backcall` | 13→12 (+1/−2) | 24→22 (+1/−3) | 0 | 0 | 6→4 (+0/−2) |
+| `bothcall` | 59→56 (+0/−3) | 231→224 (+0/−7) | 21 | 0 | 10→11 (+3/−2) |
+| `deep_values` | 43→40 (+1/−4) | 133→129 (+2/−6) | 8 | 0 | 8→7 (+1/−2) |
+| `deep_receiver` | 48→44 (+0/−4) | 189→182 (+0/−7) | 11 | 0 | 8→7 (+1/−2) |
+| `deep_bothcall` | 59→56 (+0/−3) | 231→224 (+0/−7) | 21 | 0 | 10→11 (+3/−2) |
+
+### No direct method contact in a trace, 55 reports
+
+| Traversal | Reports reached | Edits reached | Shorter | Top 10 through tie | Top 10 before tie |
+|---|---:|---:|---:|---:|---:|
+| `values` | 36→37 (+1/−0) | 119→120 (+2/−1) | 7 | 0 | 7→7 (+1/−1) |
+| `receiver` | 39→40 (+1/−0) | 126→127 (+2/−1) | 8 | 0 | 7→7 (+1/−1) |
+| `wide` | 41→42 (+1/−0) | 135→136 (+2/−1) | 8 | 0 | 4→4 (+1/−1) |
+| `log` | 31→32 (+1/−0) | 95→97 (+2/−0) | 0 | 0 | 2→3 (+1/−0) |
+| `exact` | 38 | 121→121 (+1/−1) | 12 | 2→1 (+0/−1) | 6→7 (+1/−0) |
+| `calls` | 6→8 (+2/−0) | 11→13 (+3/−1) | 1 | 0 | 3→5 (+2/−0) |
+| `backcall` | 11 | 22→21 (+0/−1) | 0 | 0 | 4 |
+| `bothcall` | 54 | 222→221 (+0/−1) | 20 | 0 | 8→10 (+2/−0) |
+| `deep_values` | 38→39 (+1/−0) | 126→127 (+2/−1) | 7 | 0 | 7→7 (+1/−1) |
+| `deep_receiver` | 43 | 181→180 (+0/−1) | 10 | 0 | 7→7 (+1/−1) |
+| `deep_bothcall` | 54 | 222→221 (+0/−1) | 20 | 0 | 8→10 (+2/−0) |
+
+### Where the result changes
+
+* In FLINK-2009 the best unrestricted receiver distance falls from 37 to 4, crossing the 24-step cutoff. Still, 31 candidates are closer and 54 are at least as close.
+* In FLINK-22966 the same distance falls from 15 to 2. The count strictly closer falls from 29,895 to zero. All 79 methods at distance two tie. In FLINK-24789 the distance stays at three while the number strictly closer grows from 5 to 18. These opposite changes cancel in the optimistic count for the 55 reports.
+* Of the two lost strict pessimistic `exact` hits, FLINK-16262 becomes directly visible. In ZOOKEEPER-2213 the edit stays at distance five. Counts before and through the tie move from 5 and 9 to 7 and 11. The second loss is a ranking change.
+
+The 80% target requires 48 of 60 or 44 of 55 reports in the first ten. Unlimited receiver traversal on the strict set goes from 48 reached to 44. Counting direct visibility or reach once per report gives 48 in both runs. In the 55 reports it gives 43 in both. Bidirectional calls still reach 54 of 55 but yield zero through-tie hits and at most ten optimistic hits. These are development diagnostics. Neither reach nor direct visibility establishes a Top 10 result on independent cases.
