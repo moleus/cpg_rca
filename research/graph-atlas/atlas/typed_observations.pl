@@ -4,6 +4,8 @@ use FindBin;
 use lib $FindBin::Bin;
 use AtlasTables qw(rows);
 use TypedContinuation qw(diagnostics);
+use PropertyDiagnostic qw(properties);
+use ReportChannels qw(observations);
 use ApacheFields qw(log_lines);
 use JoinedLogs qw(split_entries);
 use JSON::PP;
@@ -13,12 +15,13 @@ use Time::HiRes qw(sleep);
 
 my $root=shift or die 'expected intake root';
 my $joined=@ARGV && $ARGV[0] eq '--joined';
-die 'unexpected argument' if @ARGV && (!$joined || @ARGV>1);
+my $property=@ARGV && $ARGV[0] eq '--properties';
+die 'unexpected argument' if @ARGV && ((!$joined && !$property) || @ARGV>1);
 my (%want,%expected,%seen,%skip);
 $skip{'QPID-8477'}=1;
 $skip{$_->{issue}}=1 for grep {$_->{label} eq 'unassessed'} rows('results/failed-cases.csv');
 my @files=('wrapped',map {"wrapped-$_"} qw(thirteenth fourteenth fifteenth sixteenth));
-push @files,'wrapped-seventeenth' if $joined;
+push @files,'wrapped-seventeenth' if $joined || $property;
 for my $file (@files) {
     for my $r (rows("results/$file.csv")) {
         my ($q,$w)=@$r{qw(issue wave)};
@@ -29,8 +32,8 @@ for my $file (@files) {
         $expected{$q}=$r->{desc_sha256};
     }
 }
-die 'group' unless keys(%expected)==($joined ? 298 : 288);
-print $joined ? "wave,issue,lines,joined,entries,extra,extra_errors\n" : "wave,issue,messages,casts,unique_casts\n";
+die 'group' unless keys(%expected)==($joined || $property ? 298 : 288);
+print $property ? "wave,issue,logs,headers,properties,logs_only,headers_only\n" : $joined ? "wave,issue,lines,joined,entries,extra,extra_errors\n" : "wave,issue,messages,casts,unique_casts\n";
 for my $w (sort keys %want) {
     for my $prefix (sort keys %{$want{$w}}) {
         my @pages=$w eq 'original' ? glob("$root/jira-all-*.json") : glob("$root/$w/jira/$prefix/*.json");
@@ -41,6 +44,12 @@ for my $w (sort keys %want) {
             my ($q,$text)=@{decode_json($_)};
             $text//='';
             die $q if $seen{$q}++ || sha256_hex(encode_utf8($text)) ne $expected{$q};
+            if ($property) {
+                my ($l,$x)=observations($text);
+                print join(',',$w,$q,scalar(@$l),scalar(@$x),scalar(@{properties($l,$x)}),
+                    scalar(@{properties($l,[])}),scalar(@{properties([],$x)})),"\n";
+                next;
+            }
             if ($joined) {
                 my @logs=log_lines($text);
                 my ($merged,$extra,$errors)=(0,0,0);
