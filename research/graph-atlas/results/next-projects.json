@@ -1,0 +1,130 @@
+{
+  "ABDERA": [
+    "abdera",
+    "8090fe09b0d0426e365325887a1aa0981816fb1d"
+  ],
+  "APEXMALHAR": [
+    "apex-malhar",
+    "0f016c82e4e1363b3f7de4ae28138bc7ba896d37"
+  ],
+  "ARROW": [
+    "arrow",
+    "24c34b07904b24eaf61299730261661279c6aef6"
+  ],
+  "BATIK": [
+    "xmlgraphics-batik",
+    "19e802be7283f902965dbdab08e2aea8916a5df2"
+  ],
+  "CAUSEWAY": [
+    "causeway",
+    "f1ebab1e02c5fea0dab6c8e031f59d61ef693366"
+  ],
+  "CLK": [
+    "click",
+    "92cffd5b5991580a97005235319304d08b78d5d7"
+  ],
+  "COCOON": [
+    "cocoon",
+    "32a4e41183ba74351d85060011151b2d58acfc52"
+  ],
+  "CRAIL": [
+    "incubator-crail",
+    "7245094cbf7cbb4507e31a64fed7d0017da9bd34"
+  ],
+  "DORIS": [
+    "doris",
+    "3b30bd8ad8ef7a9c9674a65fdf7b9d79605ac89a"
+  ],
+  "DUBBO": [
+    "dubbo",
+    "3086ae3ed81c3700f67c558a1f5e267a05257605"
+  ],
+  "GEARPUMP": [
+    "incubator-retired-gearpump",
+    "7bc1a506ae0dfbe9359952d3fc96a49d3035cf75"
+  ],
+  "GERONIMO": [
+    "geronimo",
+    "9a930877a047348d82ba5b3b544ffa55af5b150f"
+  ],
+  "HARMONY": [
+    "harmony",
+    "02970cb7227a335edd2c8457ebdde0195a735733"
+  ],
+  "JOSHUA": [
+    "joshua",
+    "716cc81aca318f3cb6ed9bd81bd29f043db77eff"
+  ],
+  "JUNEAU": [
+    "juneau",
+    "255e8126433e312e6d00bcbca9053b6237bd6bdb"
+  ],
+  "LUCENE": [
+    "lucene",
+    "9d29d545271330cf2cd15d2ae4f3d63d14824a59"
+  ],
+  "MNEMONIC": [
+    "mnemonic",
+    "d2561454f35252386c483c32f1f359854946326c"
+  ],
+  "NEMO": [
+    "incubator-nemo",
+    "03e96cf10ff4eabfe5847abc86bfa67c406abc1b"
+  ],
+  "PINOT": [
+    "pinot",
+    "e45646218ff23c0ed91adf16d725d86e6e19475f"
+  ],
+  "POLYGENE": [
+    "polygene-java",
+    "031beef870302a0bd01bd5895ce849e00f2d5d5b"
+  ],
+  "SIRONA": [
+    "sirona",
+    "192ba25c8951185367a5c54ffb34d4702a4e15ac"
+  ],
+  "SM": [
+    "servicemix",
+    "efaa40471643f003571fdfc853b3f1657b797831"
+  ],
+  "STREAMS": [
+    "streams",
+    "d256f0aafe3c273f601fbb4ee5da11b26a2cfa65"
+  ],
+  "TAMAYA": [
+    "incubator-retired-tamaya",
+    "fae0bf37f74825eebb01327bc9846790e878fa19"
+  ],
+  "THRIFT": [
+    "thrift",
+    "16367e1d1383ef6d8f0e5dac92eee7faaf12a14c"
+  ],
+  "TRAFODION": [
+    "trafodion",
+    "8455c839ad6b6d7b6e04edda5715053095b78046"
+  ],
+  "VXQUERY": [
+    "vxquery",
+    "5d1175d2cb04a54ba751295f2ac67daec38bf723"
+  ],
+  "WAVE": [
+    "incubator-retired-wave",
+    "e4cb87ffce3b7c65832ffefae22835c64724adbd"
+  ],
+  "WOOKIE": [
+    "wookie",
+    "b75542fc42ea081aaa8947549e368c31a797eaa4"
+  ],
+  "XALANJ": [
+    "xalan-java",
+    "32974457067fe373571a038adaf6c3560c917b8a"
+  ],
+  "XBEAN": [
+    "geronimo-xbean",
+    "83030c56fc7c0098dbbdb429ae944c7ed42f4751"
+  ],
+  "XERCESJ": [
+    "xerces-j",
+    "8de5faa78817e5fdd304fd45681c2f12d316a60c"
+  ]
+}
