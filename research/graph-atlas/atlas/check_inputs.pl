@@ -3,6 +3,7 @@ use warnings;
 use FindBin;
 use lib $FindBin::Bin;
 use ApacheFields qw(digest log_lines production);
+use Cohort ();
 use LegacyArchive qw(archive_index assert_new historical_replay);
 use Digest::SHA qw(sha256_hex);
 use Encode qw(encode_utf8);
@@ -17,8 +18,9 @@ die 'choose a single ledger mode' if defined($record) && (defined($reuse) || def
 
 my ($root, $peer, $book, $group) = @ARGV;
 $group //= 'ninth';
-my @waves = qw(ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth);
+my @waves = qw(ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth);
 my %count = (ninth => 215, tenth => 180, eleventh => 313, twelfth => 178, thirteenth => 91, fourteenth => 466, fifteenth => 91, sixteenth => 27, seventeenth => 81);
+$count{eighteenth}=Cohort::size($group,'eighteenth.json','results') if $group eq 'eighteenth';
 die "unknown intake" unless exists $count{$group};
 pop @waves until $waves[-1] eq $group;
 die "expected root and peer catalogue and casebook projections\n" unless defined $book;
