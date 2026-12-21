@@ -31,8 +31,12 @@ case "${1:?stage}" in
     python -Bm whole.alternative_rank "$W"
     ;;
   original)
+    # The old OW receipts include the exact bytes of variable_census.py.
+    # Later additions to its CLI allow-list change that fingerprint.
+    readers=$(mktemp -d "$ALT_RUN/readers.XXXXXXXX")
+    git archive 719a931e170ef208fae75537d03a03980bd97442 -- atlas | tar -C "$readers" -xf -
     for lane in 1 2 3; do
-      python -Bm atlas.alternative_run "$O" "$OW" "$lane" 5520
+      PYTHONPATH="$readers:$PYTHONPATH" python -PBm atlas.alternative_run "$O" "$OW" "$lane" 5520
     done
     python -Bm atlas.alternative_original
     python -Bm atlas.alternative_coords pack original
@@ -53,6 +57,7 @@ case "${1:?stage}" in
     python -Bm atlas.alternative_examples
     python -Bm atlas.alternative_sites all
     python -Bm whole.alternative_rank
+    python -Bm whole.alternative_effects
     ;;
   offline)
     python -Bm atlas.alternative_coords verify original
