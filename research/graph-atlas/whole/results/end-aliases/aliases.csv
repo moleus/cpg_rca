@@ -1,0 +1,140 @@
+wave,issue,repo,primary,old_id,old_method,old_score,edited,prior_count,prior_ids,numeric_count,occupied,category,linked,numeric_id,numeric_method,numeric_prior,numeric_edited,expressions,values,receiver,deep_values,deep_receiver,raw_exact,raw_methods
+ninth,ODE-482,ode,1,u1,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ActivityRecoveryDAOImpl.java:83-99 ActivityRecoveryDAOImpl,0.0083029470162638095,0,1,u1,1,0,unique,1,5828,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ActivityRecoveryDAOImpl.java:83-83 ActivityRecoveryDAOImpl,,0,1,-1,-1,-1,-1,-1,-1
+ninth,ODE-482,ode,1,u2,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:152-183 delete,0.044283386984229678,0,1,u2,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-482,ode,1,u3,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:185-190 deleteInstance,0.015647556956501406,0,1,u3,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-482,ode,1,u4,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:192-201 deleteVariables,0.059577476150824413,0,1,u4,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-482,ode,1,u5,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:203-205 deleteMessageRoutes,0.016113964385548095,0,1,u5,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-482,ode,1,u6,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:207-212 deleteCorrelations,0.017480339242024422,0,1,u6,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-482,ode,1,u7,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:214-216 deleteEvents,0.01628361805054835,0,1,u7,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-482,ode,1,u8,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:218-232 deleteActivityRecovery,0.015429542318165696,0,1,u8,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u1,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:240-242 genMonotonic,0.0053612347692251205,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u2,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:244-250 getActivityFailureCount,0.0053612347692251205,0,1,u2,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u3,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:256-258 getActivityFailureDateTime,0.0053612347692251205,0,1,u3,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u4,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:260-262 getActivityRecoveries,0.0057158335112035275,0,1,u4,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u5,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:282-284 getCreateTime,0.006563444621860981,0,1,u5,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u6,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:291-293 getExecutionState,0.0053612347692251205,0,1,u6,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u7,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:295-297 getFault,0.0053612347692251205,0,1,u7,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u8,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:299-301 getInstanceId,0.0053612347692251205,0,1,u8,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u9,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:303-305 getInstantiatingCorrelator,0.0053612347692251205,0,1,u9,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u10,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:307-309 getLastActiveTime,0.0053612347692251205,0,1,u10,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u11,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:311-313 getPreviousState,0.0053612347692251205,0,1,u11,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u12,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:315-317 getProcess,0.0053612347692251205,0,1,u12,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u13,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:319-321 getRootScope,0.0053612347692251205,0,1,u13,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u14,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:327-334 getScopes,0.0060533382929861546,0,1,u14,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u15,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:336-338 getScopes,0.0057158335112035275,0,1,u15,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u16,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:340-342 getState,0.0053612347692251205,0,1,u16,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-531,ode,0,u17,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:344-357 getVariables,0.0060533382929861546,0,1,u17,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u1,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ActivityRecoveryDAOImpl.java:102-104 getActions,0.036380890756845474,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u2,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ActivityRecoveryDAOImpl.java:110-112 getActivityId,0.038069829344749451,0,1,u2,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u3,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ActivityRecoveryDAOImpl.java:114-116 getChannel,0.036380890756845474,0,1,u3,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u4,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ActivityRecoveryDAOImpl.java:118-120 getDateTime,0.036380890756845474,0,1,u4,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u5,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ActivityRecoveryDAOImpl.java:134-136 getReason,0.036380890756845474,0,1,u5,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u6,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ActivityRecoveryDAOImpl.java:138-140 getRetries,0.036380890756845474,0,1,u6,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u7,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ActivityRecoveryDAOImpl.java:84-100 ActivityRecoveryDAOImpl,0.0071991546089802839,0,1,u7,1,0,unique,1,6050,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ActivityRecoveryDAOImpl.java:84-84 ActivityRecoveryDAOImpl,,0,1,-1,-1,-1,-1,-1,-1
+ninth,ODE-601,ode,1,u8,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:194-203 deleteVariables,0.012334171409079957,0,1,u8,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u9,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:242-244 genMonotonic,0.036380890756845474,0,1,u9,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u10,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:246-252 getActivityFailureCount,0.036380890756845474,0,1,u10,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u11,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:258-260 getActivityFailureDateTime,0.036380890756845474,0,1,u11,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u12,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:262-264 getActivityRecoveries,0.038069829344749451,0,1,u12,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u13,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:284-286 getCreateTime,0.044472556561231613,0,1,u13,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u14,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:293-295 getExecutionState,0.036380890756845474,0,1,u14,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u15,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:297-299 getFault,0.036380890756845474,0,1,u15,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u16,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:301-303 getInstanceId,0.036380890756845474,0,1,u16,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u17,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:305-307 getInstantiatingCorrelator,0.036380890756845474,0,1,u17,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u18,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:309-311 getLastActiveTime,0.036380890756845474,0,1,u18,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u19,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:313-315 getPreviousState,0.036380890756845474,0,1,u19,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u20,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:321-323 getRootScope,0.036380890756845474,0,1,u20,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u21,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:325-327 getScope,0.0061407133238789054,0,1,u21,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u22,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:329-336 getScopes,0.039429444819688797,0,1,u22,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u23,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:338-340 getScopes,0.038069829344749451,0,1,u23,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u24,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:342-344 getState,0.036380890756845474,0,1,u24,0,0,no_numeric,0,,,,,,,,,,,
+ninth,ODE-601,ode,1,u25,dao-jpa/src/main/java/org/apache/ode/dao/jpa/ProcessInstanceDAOImpl.java:346-359 getVariables,0.039429444819688797,0,1,u25,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-1058,drill,0,u1,exec/java-exec/src/main/codegen/templates/AbstractRecordWriter.java:32-36 Holder,0.0083482962969252464,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-1058,drill,0,u2,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:121-123 FieldWriter,0.0043334619477026553,0,1,u2,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-1058,drill,0,u3,exec/java-exec/src/main/codegen/templates/MathFunctions.java:104-133 eval,0.012878769524036176,0,1,u3,1,0,unique,1,2065,exec/java-exec/src/main/codegen/templates/MathFunctions.java:104-117 eval,,0,15,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-1058,drill,0,u4,exec/java-exec/src/main/codegen/templates/MathFunctions.java:69-81 eval,0.0090343696325260632,0,1,u4,1,0,unique,1,2063,exec/java-exec/src/main/codegen/templates/MathFunctions.java:69-80 eval,,0,15,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-1058,drill,0,u5,exec/java-exec/src/main/codegen/templates/MathFunctions.java:83-102 setup,0.005396435980612283,0,1,u5,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-1058,drill,0,u6,exec/java-exec/src/main/codegen/templates/RecordValueAccessor.java:65-68 getFieldById,0.0045884899442655645,0,1,u6,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-1058,drill,0,u7,exec/java-exec/src/main/codegen/templates/RecordWriter.java:55-59 Holder,0.0054390469419732523,0,1,u7,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-1058,drill,0,u8,exec/java-exec/src/main/codegen/templates/TypeHelper.java:38-51 getSize,0.01748401461327681,0,1,u8,1,0,unique,1,2277,exec/java-exec/src/main/codegen/templates/TypeHelper.java:38-53 getSize,,0,35,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-1133,drill,0,u1,exec/java-exec/src/main/codegen/templates/ValueHolders.java:130-146 toString,0.011956861818319486,0,1,u1,1,0,unique,1,2241,exec/java-exec/src/main/codegen/templates/ValueHolders.java:130-161 toString,,0,29,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-1339,drill,1,u1,exec/java-exec/src/main/codegen/templates/TypeHelper.java:40-53 getSize,0.0065833132787659013,0,1,u1,1,0,unique,1,2545,exec/java-exec/src/main/codegen/templates/TypeHelper.java:40-55 getSize,,0,38,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-1378,drill,0,u1,exec/java-exec/src/main/codegen/templates/MathFunctions.java:103-132 eval,0.0062356355758418349,0,1,u1,1,0,unique,1,2323,exec/java-exec/src/main/codegen/templates/MathFunctions.java:103-116 eval,,0,15,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-1378,drill,0,u2,exec/java-exec/src/main/codegen/templates/MathFunctions.java:68-80 eval,0.0060832275286969457,0,1,u2,1,0,unique,1,2321,exec/java-exec/src/main/codegen/templates/MathFunctions.java:68-79 eval,,0,15,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-1378,drill,0,u3,exec/java-exec/src/main/codegen/templates/RepeatedValueVectors.java:358-362 get,0,0,1,u3,1,0,unique,1,2502,exec/java-exec/src/main/codegen/templates/RepeatedValueVectors.java:358-358 get,,0,0,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-1378,drill,0,u4,exec/java-exec/src/main/codegen/templates/RepeatedValueVectors.java:364-369 get,0,0,1,u4,1,0,unique,1,2503,exec/java-exec/src/main/codegen/templates/RepeatedValueVectors.java:364-364 get,,0,0,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-1378,drill,0,u5,exec/java-exec/src/main/codegen/templates/RepeatedValueVectors.java:371-379 get,0,0,1,u5,1,0,unique,1,2504,exec/java-exec/src/main/codegen/templates/RepeatedValueVectors.java:371-371 get,,0,0,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-1378,drill,0,u6,exec/java-exec/src/main/codegen/templates/TypeHelper.java:41-54 getSize,0.0063575606348615695,0,1,u6,1,0,unique,1,2565,exec/java-exec/src/main/codegen/templates/TypeHelper.java:41-56 getSize,,0,38,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-1435,drill,0,u1,exec/java-exec/src/main/codegen/templates/TypeHelper.java:40-53 getSize,0.0042553084031690868,0,1,u1,1,0,unique,1,2542,exec/java-exec/src/main/codegen/templates/TypeHelper.java:40-55 getSize,,0,38,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-1555,drill,0,u1,exec/java-exec/src/main/codegen/templates/AbstractRecordWriter.java:49-55 Converter,0.014112326530519569,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-1555,drill,0,u2,exec/java-exec/src/main/codegen/templates/JsonOutputRecordWriter.java:73-78 friendlyType,0.0053073588736539832,0,1,u2,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-1555,drill,0,u3,exec/java-exec/src/main/codegen/templates/MathFunctions.java:103-132 eval,0.004094505838791839,0,1,u3,1,0,unique,1,2351,exec/java-exec/src/main/codegen/templates/MathFunctions.java:103-116 eval,,0,15,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-1555,drill,0,u4,exec/java-exec/src/main/codegen/templates/RecordValueAccessor.java:71-74 getFieldById,0.0037256222492143796,0,1,u4,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-1559,drill,0,u1,exec/java-exec/src/main/codegen/templates/SumZeroAggr.java:47-59 setup,0.004365759442917309,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-1700,drill,0,u1,exec/java-exec/src/main/codegen/templates/TypeHelper.java:41-54 getSize,0.0043479428936824983,0,1,u1,1,0,unique,1,2559,exec/java-exec/src/main/codegen/templates/TypeHelper.java:41-56 getSize,,0,38,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-1878,drill,1,u1,exec/java-exec/src/main/codegen/templates/TypeHelper.java:41-54 getSize,0.0054767817551925786,0,1,u1,1,0,unique,1,2556,exec/java-exec/src/main/codegen/templates/TypeHelper.java:41-56 getSize,,0,38,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-1919,drill,0,u1,exec/java-exec/src/main/codegen/templates/SumZeroAggr.java:47-59 setup,0.0056444240670059879,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-2197,drill,1,u1,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:112-139 getConverter,0.0057793377023645683,0,1,u1,1,0,unique,1,2204,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:112-145 getConverter,,0,48,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-2274,drill,0,u1,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:120-147 getConverter,0.0057174105688354354,0,1,u1,1,0,unique,1,2700,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:120-153 getConverter,,0,48,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-2292,drill,0,u1,exec/java-exec/src/main/codegen/templates/DateIntervalFunctionTemplates/DateTruncFunctions.java:42-55 setup,0.0050599939223746979,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-2292,drill,0,u2,exec/java-exec/src/main/codegen/templates/SumZeroAggr.java:46-58 setup,0.0039960988079463834,0,1,u2,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-2350,drill,0,u1,exec/java-exec/src/main/codegen/templates/MathFunctions.java:191-202 setup,0.0039240592352724557,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-2366,drill,1,u1,exec/java-exec/src/main/codegen/templates/AbstractRecordWriter.java:49-55 Converter,0.0045043961102796768,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-2366,drill,1,u2,exec/java-exec/src/main/codegen/templates/DateIntervalFunctionTemplates/DateTruncFunctions.java:42-55 setup,0.0045292922984319882,0,1,u2,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-2366,drill,1,u3,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:112-139 getConverter,0.01252932851814371,0,1,u3,1,0,unique,1,2174,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:112-145 getConverter,,0,48,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-2366,drill,1,u4,exec/java-exec/src/main/codegen/templates/JsonOutputRecordWriter.java:73-78 friendlyType,0.0046743701878641424,0,1,u4,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-2366,drill,1,u5,exec/java-exec/src/main/codegen/templates/RepeatedValueVectors.java:139-141 TransferImpl,0.003119706447307735,0,1,u5,1,0,unique,1,2470,exec/java-exec/src/main/codegen/templates/RepeatedValueVectors.java:139-139 TransferImpl,,0,1,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-2366,drill,1,u6,exec/java-exec/src/main/codegen/templates/SumZeroAggr.java:46-58 setup,0.0035782486492763549,0,1,u6,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-2366,drill,1,u7,exec/java-exec/src/main/codegen/templates/TypeHelper.java:41-54 getSize,0.0080523267862260672,0,1,u7,1,0,unique,1,2563,exec/java-exec/src/main/codegen/templates/TypeHelper.java:41-56 getSize,,0,38,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-2385,drill,0,u1,exec/java-exec/src/main/codegen/templates/CountAggregateFunctions.java:44-56 setup,0.0043062627785245226,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-2664,drill,0,u1,exec/java-exec/src/main/codegen/templates/Decimal/DecimalFunctions.java:1711-1716 operator,0.0041266791611425865,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-2664,drill,0,u2,exec/java-exec/src/main/codegen/templates/SumZeroAggr.java:46-58 setup,0.0044390968332414359,0,1,u2,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-3245,drill,1,u1,exec/java-exec/src/main/codegen/templates/CountAggregateFunctions.java:44-56 setup,0.022560578979477424,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-3245,drill,1,u2,exec/java-exec/src/main/codegen/templates/SumZeroAggr.java:46-58 setup,0.011045958212556398,0,1,u2,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-3743,drill,0,u1,exec/java-exec/src/main/codegen/templates/UnionFunctions.java:48-56 starts_with,0.0043242977375915351,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-3871,drill,0,u1,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:120-147 getConverter,0.0068969075744914777,0,1,u1,1,0,unique,1,2875,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:120-153 getConverter,,0,48,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-3937,drill,0,u1,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:120-147 getConverter,0.0048880063519683931,0,1,u1,1,0,unique,1,2850,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:120-153 getConverter,,0,48,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-3994,drill,0,u1,exec/java-exec/src/main/codegen/templates/CountAggregateFunctions.java:58-67 add,0.0040094813933607178,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-3994,drill,0,u2,exec/java-exec/src/main/codegen/templates/UnionFunctions.java:48-56 starts_with,0.004291388968485646,0,1,u2,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-406,drill,0,u1,exec/java-exec/src/main/codegen/templates/TypeHelper.java:33-46 getSize,0.0077696057129427306,0,1,u1,1,0,unique,1,1118,exec/java-exec/src/main/codegen/templates/TypeHelper.java:33-48 getSize,,0,35,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-4139,drill,0,u1,exec/java-exec/src/main/codegen/templates/AbstractRecordWriter.java:75-81 Converter,0.0036678838734800221,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-4139,drill,0,u2,exec/vector/src/main/codegen/templates/NullReader.java:63-66 read,0.0033583824563412127,0,1,u2,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-5117,drill,1,u1,exec/java-exec/src/main/codegen/templates/SumZeroAggr.java:46-58 setup,0.0039950421901524483,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-5188,drill,0,u1,exec/java-exec/src/main/codegen/templates/CountAggregateFunctions.java:46-58 setup,0.0093749994412064552,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-5507,drill,0,u1,exec/java-exec/src/main/codegen/templates/CountAggregateFunctions.java:47-59 setup,0.0055320618884820158,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-5507,drill,0,u2,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:124-150 getConverter,0.0082064333850497898,0,1,u2,1,0,unique,1,2490,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:124-156 getConverter,,0,50,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-5507,drill,0,u3,exec/java-exec/src/main/codegen/templates/SumZeroAggr.java:46-58 setup,0.0062753176745864213,0,1,u3,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-5507,drill,0,u4,exec/java-exec/src/main/codegen/templates/UnionFunctions.java:48-56 starts_with,0.0058348031707439784,0,1,u4,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-5811,drill,0,u1,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:124-150 getConverter,0.0063703306179640241,0,1,u1,1,0,unique,1,2494,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:124-156 getConverter,,0,50,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-5811,drill,0,u2,exec/java-exec/src/main/codegen/templates/UnionFunctions.java:48-56 starts_with,0.0052257778691751624,0,1,u2,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-6254,drill,0,u1,exec/java-exec/src/main/codegen/templates/MathFunctions.java:58-77 setup,0.059999998658895493,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-6517,drill,0,u1,exec/java-exec/src/main/codegen/templates/CountAggregateFunctions.java:46-58 setup,0.0093749994412064552,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-653,drill,0,u1,exec/java-exec/src/main/codegen/templates/MathFunctions.java:54-65 setup,0.0057177205952590772,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-6530,drill,0,u1,exec/java-exec/src/main/codegen/templates/CountAggregateFunctions.java:46-58 setup,0.0093749994412064552,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-6530,drill,0,u2,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:123-149 getConverter,0.058220967596624526,0,1,u2,1,0,unique,1,3893,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:123-155 getConverter,,0,50,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-6530,drill,0,u3,exec/java-exec/src/main/codegen/templates/MathFunctions.java:58-77 setup,0.0061860996038428824,0,1,u3,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-6547,drill,0,u1,contrib/storage-hive/core/src/main/codegen/templates/ObjectInspectorHelper.java:89-126 initReturnValueHolder,0.011249999515712261,0,1,u1,1,0,unique,1,3217,contrib/storage-hive/core/src/main/codegen/templates/ObjectInspectorHelper.java:89-127 initReturnValueHolder,,0,63,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-6547,drill,0,u2,exec/java-exec/src/main/codegen/templates/MathFunctions.java:58-77 setup,0.004648724499873351,0,1,u2,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-6612,drill,0,u1,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:123-149 getConverter,0.02670391185547176,0,1,u1,1,0,unique,1,3943,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:123-155 getConverter,,0,50,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-6612,drill,0,u2,exec/java-exec/src/main/codegen/templates/JsonOutputRecordWriter.java:47-52 friendlyType,0.011406548826587429,0,1,u2,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-6612,drill,0,u3,exec/java-exec/src/main/codegen/templates/JsonOutputRecordWriter.java:52-54 Converter,0.0086556964020928079,0,1,u3,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-6734,drill,1,u1,exec/java-exec/src/main/codegen/templates/CountAggregateFunctions.java:46-58 setup,0.0093749994412064552,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-6918,drill,0,u1,exec/java-exec/src/main/codegen/templates/MathFunctions.java:58-77 setup,0.003465209206057153,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-6999,drill,1,u1,exec/java-exec/src/main/codegen/templates/Decimal/DecimalAggrTypeFunctions1.java:58-63 contains,0.0032874268921842574,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-7000,drill,0,u1,exec/java-exec/src/main/codegen/templates/Decimal/DecimalAggrTypeFunctions1.java:58-63 contains,0.0031390443700099607,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-7100,drill,0,u1,exec/java-exec/src/main/codegen/templates/MathFunctions.java:58-77 setup,0.063026833674998589,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-7154,drill,1,u1,exec/java-exec/src/main/codegen/templates/UnionFunctions.java:47-55 starts_with,0.0063256527557837595,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-7154,drill,1,u2,exec/vector/src/main/codegen/templates/NullReader.java:60-63 read,0.0050169786637085899,0,1,u2,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-7440,drill,1,u1,exec/java-exec/src/main/codegen/templates/CountAggregateFunctions.java:46-58 setup,0.046505834974432357,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-7440,drill,1,u2,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:136-174 getConverter,0.065654591646383709,0,1,u2,1,0,unique,1,5082,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:136-180 getConverter,,0,68,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-7440,drill,1,u3,exec/java-exec/src/main/codegen/templates/MathFunctions.java:58-77 setup,0.009621296602561313,0,1,u3,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-7440,drill,1,u4,exec/java-exec/src/main/codegen/templates/RepeatedCountFunctions.java:40-43 starts_with,0.072968624553669412,0,1,u4,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-7440,drill,1,u5,exec/java-exec/src/main/codegen/templates/StatisticsRecordWriterImpl.java:100-113 getConverter,0.022556758993215645,0,1,u5,1,0,unique,1,5203,exec/java-exec/src/main/codegen/templates/StatisticsRecordWriterImpl.java:100-118 getConverter,,0,23,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-7440,drill,1,u6,exec/java-exec/src/main/codegen/templates/SumZeroAggr.java:46-58 setup,0.0063393358379755585,0,1,u6,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-7919,drill,1,u1,exec/java-exec/src/main/codegen/templates/MathFunctions.java:58-77 setup,0.003271681361358891,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-794,drill,1,u1,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:121-123 FieldWriter,0.0066948482475629482,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fourteenth,DRILL-794,drill,1,u2,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:125-129 writeField,0.0084749522073057203,0,1,u2,1,0,unique,1,1855,exec/java-exec/src/main/codegen/templates/EventBasedRecordWriter.java:125-128 writeField,,0,5,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-8489,drill,0,u1,contrib/storage-hive/core/src/main/codegen/templates/ObjectInspectorHelper.java:89-126 initReturnValueHolder,0.011249999515712261,0,1,u1,1,0,unique,1,4532,contrib/storage-hive/core/src/main/codegen/templates/ObjectInspectorHelper.java:89-127 initReturnValueHolder,,0,63,-1,-1,-1,-1,-1,-1
+fourteenth,DRILL-8489,drill,0,u2,exec/java-exec/src/main/codegen/templates/MathFunctions.java:58-77 setup,0.0043282573117316954,0,1,u2,0,0,no_numeric,0,,,,,,,,,,,
+fifteenth,METAMODEL-1127,metamodel,0,u1,fixedwidth/src/main/java/org/apache/metamodel/fixedwidth/FixedWidthLineParser.java:39-120 parseLine,0.0089466135599847244,0,1,u1,0,0,no_numeric,0,,,,,,,,,,,
+fifteenth,REEF-200,reef,0,u1,lang/java/reef-bridge-java/src/main/java/org/apache/reef/javabridge/LibLoader.java:92-190 loadCLRBridgeDLL,0.34848484848484851,1,1,u1,1,0,unique,1,71,lang/java/reef-bridge-java/src/main/java/org/apache/reef/javabridge/LibLoader.java:92-107 loadCLRBridgeDLL,,0,42,-1,-1,-1,-1,-1,-1

@@ -8,6 +8,8 @@
 
 [Bounds on reweighting the available signals](whole/RANK-LIMITS.md) · [How far the ten leading files can take us](leader-bounds.md) · [Shared fields and a missing cache callback](body-gaps.md) · [Literal exceptions across 232 reports](whole/THROW-SITES.md)
 
+[Matching method identities across parsers](whole/END-ALIASES.md) · [Reconstructing split error messages](failure-signals.md)
+
 [Six intakes from files to hits](wave-funnel.md) · [Unrestricted paths and stack clipping](whole/ALTERNATIVES.md) · [Captured locals and field transfers](transfer-edges.md)
 
 [What combining eleven rankings can recover](list-ceiling.md) · 24/79 by voting · 25/79 have any hit in the eleven lists · retrospective
