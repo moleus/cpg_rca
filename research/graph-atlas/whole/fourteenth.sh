@@ -82,6 +82,8 @@ case "${1:?stage}" in
     python -B fourteenth_tables.py
     python -B fourteenth_retention.py
     python -B fourteenth_attribution.py
+    python -B fourteenth_bounds.py
+    python -B fourteenth_structure.py
     ;;
   *) echo "Use input, gate, graphs, scores or offline" >&2; exit 2 ;;
 esac
