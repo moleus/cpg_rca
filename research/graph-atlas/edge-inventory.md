@@ -40,4 +40,12 @@ For a parent, let E be the number of explicit sites resolved in the project, S t
 
 A missing owner is different from an unresolved target. Neither implies the loss of a route to an edited method. For example, [OODT-7](oodt-value.md) needs the right log site and collection transfers even with all 6,286 declarations present.
 
+### Measuring the gap directly
+
+The [instrumented replay](whole/CALL-CONTEXT.md) reproduced the eight original graph hashes. The 6,868 visits without a caller comprise 6,180 explicit internal calls and 688 other visits. For OODT-7 the split is 38 and 25. The [independent check](atlas/call_context.t) verifies the 96 cells against the original totals, each earlier interval and the recorded site identities.
+
+Of the 6,180 explicit calls, 5,656 occur in static field initializers including enum constants, 372 in instance field initializers, 150 in static blocks and two in instance blocks. The closest syntactic container does not establish execution order. In particular 43 calls occur inside lambdas. The value graph retains at least one argument or return edge for 5,716 calls. A receiver-inclusive search visits 1,173 of their call nodes.
+
+No recorded internal call without a caller directly targets any of the 20 edits, checking both method ID and source key. Among the 14 edits with incoming explicit calls from a method, ten have a receiver-inclusive path. Among six without one, a constructor in HOP-4059 still has such a path. Missing caller identity cannot directly explain these misses. Indirect effects and unresolved targets remain open. No missing calls were inserted.
+
 Run `perl atlas/edge_inventory.pl | cmp - results/edge-inventory.csv` in the atlas directory. This uses the published per-graph receipts. The twelfth intake omits the indexed buffer column. The verifier fills zero for this column only and requires the edge sum to equal the recorded total.
