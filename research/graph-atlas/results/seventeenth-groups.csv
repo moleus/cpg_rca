@@ -1,0 +1,4 @@
+group,subset,need,reports,frame_stem,log_stem,header_stem,prior,deep,both,only_prior,only_path,neither,ceiling
+seventeenth,all,8,10,1,1,0,4,8,3,1,5,1,9
+seventeenth,unmentioned,7,8,0,0,0,2,6,1,1,5,1,7
+seventeenth,visible,2,2,1,1,0,2,2,2,0,0,0,2

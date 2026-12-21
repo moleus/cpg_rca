@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[Seventeenth review](seventeenth-review.md) records four Top 10 hits in ten new difficult cases. All 24 edited methods are in the complete candidate pools. One apparent hit is the emitting logger, and one miss has its actual fix in Python. Following the exact frame line moves a null-overwriting constructor from rank 18 to 1 in a retrospective test.
+
 [Identical log messages](event-reuse.md) occur in 40 pairs of difficult reports within a repository. None of those pairs shares an edited method by path and name. The Drill example shows which exception distinguishes two failures with the same final state.
 
 [Excluding direct and adjacent calls](remote-distance.md) leaves 27 distant historical reports. The earlier producer ranking finds eight. Even adding every reachable edit gives at most 20 hits where 22 are needed.

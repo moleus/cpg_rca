@@ -4,16 +4,22 @@ use FindBin;
 use lib $FindBin::Bin;
 use AtlasTables qw(rows);
 use TypedContinuation qw(diagnostics);
+use ApacheFields qw(log_lines);
+use JoinedLogs qw(split_entries);
 use JSON::PP;
 use Digest::SHA qw(sha256_hex);
 use Encode qw(encode_utf8);
 use Time::HiRes qw(sleep);
 
 my $root=shift or die 'expected intake root';
+my $joined=@ARGV && $ARGV[0] eq '--joined';
+die 'unexpected argument' if @ARGV && (!$joined || @ARGV>1);
 my (%want,%expected,%seen,%skip);
 $skip{'QPID-8477'}=1;
 $skip{$_->{issue}}=1 for grep {$_->{label} eq 'unassessed'} rows('results/failed-cases.csv');
-for my $file ('wrapped',map {"wrapped-$_"} qw(thirteenth fourteenth fifteenth sixteenth)) {
+my @files=('wrapped',map {"wrapped-$_"} qw(thirteenth fourteenth fifteenth sixteenth));
+push @files,'wrapped-seventeenth' if $joined;
+for my $file (@files) {
     for my $r (rows("results/$file.csv")) {
         my ($q,$w)=@$r{qw(issue wave)};
         next if !$r->{primary} || $skip{$q};
@@ -23,8 +29,8 @@ for my $file ('wrapped',map {"wrapped-$_"} qw(thirteenth fourteenth fifteenth si
         $expected{$q}=$r->{desc_sha256};
     }
 }
-die 'group' unless keys(%expected)==288;
-print "wave,issue,messages,casts,unique_casts\n";
+die 'group' unless keys(%expected)==($joined ? 298 : 288);
+print $joined ? "wave,issue,lines,joined,entries,extra,extra_errors\n" : "wave,issue,messages,casts,unique_casts\n";
 for my $w (sort keys %want) {
     for my $prefix (sort keys %{$want{$w}}) {
         my @pages=$w eq 'original' ? glob("$root/jira-all-*.json") : glob("$root/$w/jira/$prefix/*.json");
@@ -35,6 +41,20 @@ for my $w (sort keys %want) {
             my ($q,$text)=@{decode_json($_)};
             $text//='';
             die $q if $seen{$q}++ || sha256_hex(encode_utf8($text)) ne $expected{$q};
+            if ($joined) {
+                my @logs=log_lines($text);
+                my ($merged,$extra,$errors)=(0,0,0);
+                for my $l (@logs) {
+                    my $segments=split_entries($l);
+                    die $q unless join('',@$segments) eq $l;
+                    next if @$segments==1;
+                    ++$merged;
+                    $extra+=@$segments-1;
+                    $errors+=grep {/\d\d:\d\d:\d\d(?:[.,]\d+)?\s+(?:ERROR|FATAL)\s/} @$segments[1..$#$segments];
+                }
+                print join(',',$w,$q,scalar(@logs),$merged,scalar(@logs)+$extra,$extra,$errors),"\n";
+                next;
+            }
             my $events=diagnostics($text);
             my @casts=grep {length} map {$_->{transfer}} @$events;
             my %types=map {$_=>1} @casts;

@@ -1,0 +1,11 @@
+wave,issue,repo,primary,distant,gold,logs,headers,frame_stem,log_stem,header_stem,unmentioned,named_types,named_edit,named_constructor,prior,deep
+seventeenth,CARBONDATA-2016,carbondata,1,,2,19,4,0,0,0,1,0,0,0,0,1
+seventeenth,CARBONDATA-2646,carbondata,1,,1,1,0,0,1,0,0,0,0,0,1,1
+seventeenth,CARBONDATA-3371,carbondata,1,,8,4,1,0,0,0,1,0,0,0,0,1
+seventeenth,CARBONDATA-94,carbondata,1,,2,2,1,0,0,0,1,0,0,0,1,1
+seventeenth,EAGLE-471,eagle,1,,2,1,2,0,0,0,1,0,0,0,0,0
+seventeenth,EAGLE-491,eagle,1,,2,2,1,1,0,0,0,0,0,0,1,1
+seventeenth,EAGLE-851,eagle,1,,2,1,0,0,0,0,1,0,0,0,0,1
+seventeenth,SLIDER-1236,incubator-retired-slider,1,,1,11,0,0,0,0,1,0,0,0,0,1
+seventeenth,SLIDER-399,incubator-retired-slider,1,,1,1,0,0,0,0,1,0,0,0,1,0
+seventeenth,SLIDER-905,incubator-retired-slider,1,,3,5,4,0,0,0,1,0,0,0,0,1

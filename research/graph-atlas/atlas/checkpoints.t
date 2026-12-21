@@ -20,7 +20,7 @@ sub compare {
     is(digest($p),digest($h),$table);
 }
 
-for my $w (qw(ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth)) {
+for my $w (qw(ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth)) {
     my $folder="whole/results/$w";
     if ($w eq 'ninth') {
         compare("$folder/gate.csv",'ninth_gate',$folder,qw(prior all calibration));
@@ -28,7 +28,7 @@ for my $w (qw(ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixte
         compare("$folder/$w-gate.csv",'ninth_gate',"--$w",$folder,qw(prior all));
     }
 }
-for my $w (qw(thirteenth fourteenth fifteenth sixteenth)) {
+for my $w (qw(thirteenth fourteenth fifteenth sixteenth seventeenth)) {
     compare("results/$w-stages.csv",'recent_stages',$w);
     compare("results/$w-witness.csv",'census_check',$w);
 }
@@ -36,7 +36,10 @@ compare('results/original-strict.csv','original_review');
 compare('results/remote-distance-cases.csv','remote_distance','cases');
 compare('results/remote-distance.csv','remote_distance');
 compare('results/explicit-groups.csv','explicit_groups');
-for my $w (qw(thirteenth fourteenth fifteenth sixteenth)) {
+compare('results/seventeenth-groups.csv','explicit_groups','--seventeenth');
+compare('results/seventeenth-edits.csv','seventeenth_edits');
+compare('results/seventeenth-lines.csv','line_only','seventeenth');
+for my $w (qw(thirteenth fourteenth fifteenth sixteenth seventeenth)) {
     compare("results/frame-$w.csv",'frame_sensitivity',"results/wrapped-$w.csv");
 }
 compare('results/first-exit.csv','first_exit');
