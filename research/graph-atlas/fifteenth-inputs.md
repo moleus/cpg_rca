@@ -85,3 +85,13 @@ python3 -B whole/transfer.py evaluate "$BODY_CACHE" whole/results/transfer
 ```
 
 Evaluation replays the locked predictions and requires the same digests. A tie across positions ten and eleven misses. A rank of zero means no mapped target and counts as a miss. Report the registered arm on the entire primary group, the ceiling of four fifths of its size as the required hit count, gains and losses against the prior, and separate project, multiplicity, outside-file and unique results where nonempty. The unique check excludes the HOP-4028 and HOP-4224 pair where eligible. Report the other arms as exploratory. A high result on a small cohort would require replication.
+
+## Checking the score tables
+
+The [independent count check](atlas/transfer_check.pl) reads the published tables using Perl. It checks the development and coefficient digests and repeats selection in the registered tie order. The evaluation check compares the manifests, input counts, candidate order hashes, model-specific cutoff counts, pessimistic ranks and group totals. It uses the target flags of the exported leaders. It cannot verify the names of targets or the scores outside these lists. Full replay of the method archive is still required. The fixture checks that a tie from ten through eleven is a miss and that dropping a competitor or changing a tie rank fails.
+
+```sh
+prove atlas/transfer_check.t
+perl atlas/transfer_check.pl development
+perl atlas/transfer_check.pl evaluation
+```
