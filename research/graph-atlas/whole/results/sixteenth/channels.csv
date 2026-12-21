@@ -1,0 +1,4 @@
+issue,logs,headers,frames,extra,recognized,matched,invalid,matrix
+FREEMARKER-42,1,0,0,0,0,0,0,6bccc443f981e78f6712269fa1621cc6d87be55c11d6010263362204c1fe4ec5
+MARMOTTA-298,4,8,52,0,0,0,0,d62c11ab88ce4a6d12eefa7937fd6d2ee92bf7a2358587db07bdab81b6fd04d9
+MARMOTTA-657,1,4,33,0,0,0,0,5804d5544b5f21cf8d649ca68f66eeff62f334bea1c294dde808b149aa09eb12
