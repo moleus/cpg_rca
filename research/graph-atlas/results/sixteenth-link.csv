@@ -1,0 +1,8 @@
+prefix,repo,issues,with_logs,unique_link_with_logs,chronological,production_change
+FREEMARKER,freemarker,44,2,1,1,1
+JCLOUDS,jclouds,486,36,15,15,15
+MARMOTTA,marmotta,219,15,5,5,5
+PLUTO,portals-pluto,389,10,3,3,2
+SHINDIG,shindig,808,16,7,7,3
+VELOCITY,velocity-engine,380,4,1,1,1
+XMLBEANS,poi-xmlbeans,189,2,0,0,0

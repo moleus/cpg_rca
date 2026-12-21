@@ -9,7 +9,7 @@ use NamedLogs qw(named_files recover);
 use Time::HiRes qw(sleep);
 use JSON::PP;
 
-my $later=@ARGV && $ARGV[0] =~ /\A--(?:tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth)\z/ ? substr(shift,2) : '';
+my $later=@ARGV && $ARGV[0] =~ /\A--(?:tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth)\z/ ? substr(shift,2) : '';
 my ($root,$pace,$mode) = @ARGV;
 die "unexpected mode" if defined $mode && $mode !~ /^--(?:names|sites|opaque|falcon)$/;
 my $falcon=($mode//'') eq '--falcon';

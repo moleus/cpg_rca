@@ -8,15 +8,16 @@ use Encode qw(encode_utf8);
 use JSON::PP;
 use Time::HiRes qw(sleep);
 use IPC::Open2;
+use Fcntl qw(O_WRONLY O_CREAT O_EXCL O_TRUNC);
 use Getopt::Long qw(GetOptions);
-my ($record,$reuse);
-GetOptions('record=s'=>\$record,'reuse=s'=>\$reuse) or die 'ledger arguments';
-die 'choose a single ledger mode' if defined($record) && defined($reuse);
+my ($record,$reuse,$extend);
+GetOptions('record=s'=>\$record,'reuse=s'=>\$reuse,'extend=s'=>\$extend) or die 'ledger arguments';
+die 'choose a single ledger mode' if defined($record) && (defined($reuse) || defined($extend));
 
 my ($root, $peer, $book, $group) = @ARGV;
 $group //= 'ninth';
-my @waves = qw(ninth tenth eleventh twelfth thirteenth fourteenth fifteenth);
-my %count = (ninth => 215, tenth => 180, eleventh => 313, twelfth => 178, thirteenth => 91, fourteenth => 466, fifteenth => 91);
+my @waves = qw(ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth);
+my %count = (ninth => 215, tenth => 180, eleventh => 313, twelfth => 178, thirteenth => 91, fourteenth => 466, fifteenth => 91, sixteenth => 27);
 die "unknown intake" unless exists $count{$group};
 pop @waves until $waves[-1] eq $group;
 die "expected root and peer catalogue and casebook projections\n" unless defined $book;
@@ -178,10 +179,12 @@ for my $k (@order) {
     if ($new{$k}) { print join(',', $k, $repo{$k}, $row, map { peers($k,$_,0,1) } qw(raw words source)), "\n" }
     else { die "old overlap drift $k $row vs $old{$k}" if $row ne $old{$k} }
 }
-if (defined $record) {
-    open my $log,'>:raw',$record or die "$record $!";
+if (defined $record || defined $extend) {
+    my $target=$record//$extend;
+    sysopen my $log,$target,O_WRONLY|O_CREAT|(defined($extend) ? O_EXCL : O_TRUNC) or die "$target $!";
+    binmode $log;
     print $log "issue,repo,fields_sha256,raw_sha256,words_sha256,source_sha256\n";
-    for my $k (sort keys %old) {
+    for my $k (sort (keys %old, defined($extend) ? keys %new : ())) {
         print $log join(',',$k,$repo{$k},$hash{$k}//'',map {join(' ',sort keys %{$data{$k}{$_}})} qw(raw words source)),"\n";
     }
     close $log or die $!;
