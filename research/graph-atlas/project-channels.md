@@ -1,5 +1,35 @@
 # How much of a changed name is in the recorded symptom?
 
+## Extension to six sets of difficult reports
+
+[Counts by report](results/channel-six.csv) · [Ceilings by group](results/channel-bounds.csv) · [Reconstruction](atlas/channel_bounds.pl) · [Exception message comparison](exception-headers.md)
+
+The original two sets reproduce byte for byte. The extension covers all 232 difficult reports and 1,029 mapped edits. Each cell below counts reports. The last two columns assume that an oracle can turn any eligible method into a Top 10 hit, while retaining every initialized hit. The final column additionally credits every report with an unbounded receiver path to an edit.
+
+| Set | Text available for name matching | Any matching edit | Match on an initialized miss | Prior or match | Prior, graph or match |
+|---|---|---:|---:|---:|---:|
+| Earlier 153 | Logs | 32 | 15 | 61 | 102 |
+| | Add headers | 34 | 16 | 62 | 103 |
+| | Add frames | 53 | 27 | 73 | 106 |
+| | Entire description | 87 | 51 | 97 | 121 |
+| New 79 | Logs | 10 | 5 | 27 | 63 |
+| | Add headers | 12 | 6 | 28 | 63 |
+| | Add frames | 20 | 10 | 32 | 65 |
+| | Entire description | 29 | 16 | 38 | 66 |
+
+This bounds a rule that requires all informative tokens of a method or file name, or a path, before giving a positive bonus. In the earlier group even the entire description leaves the bound below the required 123. A partial match on a type, expression, configuration key or exception message could supply evidence that the whole-name test misses. The full description can contain later reasoning and code snippets. Keep it separate from the operational inputs. Each channel is parsed independently by the original rules.
+
+For example, among 14 planning failures in the new group, only two have an edited name in the whole description. Twelve already have an initialized hit or an unbounded path. Neither name match extends that set. There were two primary hits. These retrospective patch categories are diagnostic only. [PIG-913](pig-keys.md) shows why even a short path can miss the relevant state change.
+
+With frames and exceptions, 18 out of 76 new reports with a same-project peer have a name match. Replacing the query with every other query in that project yields 141 matches across 1,876 ordered substitutions. The latter count weights projects with many reports more heavily. The substitutions share source versions and targets, so they cannot be treated as independent trials.
+
+```sh
+perl atlas/project_channels.pl "$W" ninth tenth eleventh twelfth thirteenth fourteenth | cmp - results/channel-six.csv
+perl atlas/channel_bounds.pl | cmp - results/channel-bounds.csv
+```
+
+## Original two sets
+
 [73 per-report checks](results/report-channels.csv) · [Channel parser](atlas/ReportChannels.pm) · [Control pairing](atlas/project_channels.pl) · [Stage audit](path-diagnosis.md)
 
 Across the 73 difficult reports the parser reproduced all 436 recognized log lines. Twenty-nine reports had one line. The additional parser found a qualified exception header in 43 reports and a Java source frame starting on its own line in 44. Neither check requires a corresponding project declaration.

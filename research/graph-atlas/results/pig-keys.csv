@@ -1,0 +1,6 @@
+scenario,predecessor,projection,group_key,lookup,reference_agrees,both_agree
+initial,limit,limit,limit,1,1,1
+adjacency_only,foreach,limit,limit,0,0,0
+projection_only,foreach,foreach,limit,0,1,0
+key_only,foreach,limit,foreach,1,0,0
+both,foreach,foreach,foreach,1,1,1

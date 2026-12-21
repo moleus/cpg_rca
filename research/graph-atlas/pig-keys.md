@@ -1,0 +1,26 @@
+# A stale key after a plan rewrite
+
+[PIG-913](https://issues.apache.org/jira/browse/PIG-913) is one of 14 [planning reports](results/channel-bounds.csv). Both edited methods have a seven-edge value path to an observation. Neither makes the Top 10. The missing clue is an obligation to update two representations of the same relationship.
+
+## Which state changes?
+
+1. The input loads a typed column, limits the rows and groups the result. The [cast rule](https://github.com/apache/pig/blob/efb4bc75f59958d9fbd4f6eca6b9ea4e6157efa8/src/org/apache/pig/impl/logicalLayer/optimizer/TypeCastInserter.java#L154-L210) can add a non-flattening ForEach after the loader. This gives the local order Load, ForEach, Limit, Group. The [limit optimizer](https://github.com/apache/pig/blob/efb4bc75f59958d9fbd4f6eca6b9ea4e6157efa8/src/org/apache/pig/impl/logicalLayer/optimizer/OpLimitOptimizer.java#L146-L178) moves Limit before ForEach.
+2. Inside [removeFromChain](https://github.com/apache/pig/blob/efb4bc75f59958d9fbd4f6eca6b9ea4e6157efa8/src/org/apache/pig/impl/logicalLayer/optimizer/LogicalTransformer.java#L221-L274), the code removes Limit and connects ForEach to Group. The [plan](https://github.com/apache/pig/blob/efb4bc75f59958d9fbd4f6eca6b9ea4e6157efa8/src/org/apache/pig/impl/plan/OperatorPlan.java#L190-L191) records the new incoming edge. The helper also visits the **values** of the grouping map and [retargets projections](https://github.com/apache/pig/blob/efb4bc75f59958d9fbd4f6eca6b9ea4e6157efa8/src/org/apache/pig/impl/logicalLayer/ProjectFixerUpper.java#L102-L116). The key can still be Limit.
+3. [Rebuilding schemas](https://github.com/apache/pig/blob/efb4bc75f59958d9fbd4f6eca6b9ea4e6157efa8/src/org/apache/pig/impl/logicalLayer/optimizer/LogicalOptimizer.java#L178-L187) runs after the transformation returns. Group [obtains its inputs](https://github.com/apache/pig/blob/efb4bc75f59958d9fbd4f6eca6b9ea4e6157efa8/src/org/apache/pig/impl/logicalLayer/LOCogroup.java#L80-L85) from the plan. The loop [at line 359](https://github.com/apache/pig/blob/efb4bc75f59958d9fbd4f6eca6b9ea4e6157efa8/src/org/apache/pig/impl/logicalLayer/LOCogroup.java#L357-L365) retrieves the nested plans under the current input, now ForEach. A [missing key returns null](https://github.com/apache/pig/blob/efb4bc75f59958d9fbd4f6eca6b9ea4e6157efa8/src/org/apache/pig/impl/util/MultiMap.java#L94-L99). Iterating that result explains the null exception at precisely the observed line. This mechanism needs only instance state.
+4. The [patch](https://github.com/apache/pig/commit/d0476c715d2592ff215080068250dc9bf1524d81) replaces three calls with [removeAndReconnect](https://github.com/apache/pig/blob/efb4bc75f59958d9fbd4f6eca6b9ea4e6157efa8/src/org/apache/pig/impl/plan/OperatorPlan.java#L635-L668). That method already existed in the parent. It calls the successor's [rewire](https://github.com/apache/pig/blob/efb4bc75f59958d9fbd4f6eca6b9ea4e6157efa8/src/org/apache/pig/impl/logicalLayer/LOCogroup.java#L692-L724), which updates the references and transfers the key. The added [test](https://github.com/apache/pig/blob/d0476c715d2592ff215080068250dc9bf1524d81/test/org/apache/pig/test/TestLogicalOptimizer.java#L189-L195) uses the reported sequence. Its [expected plan](https://github.com/apache/pig/blob/d0476c715d2592ff215080068250dc9bf1524d81/test/org/apache/pig/test/data/DotFiles/optlimitplan10.dot) contains Load, Limit, ForEach, Group.
+
+## Evidence and limits
+
+The [five-state check](results/pig-keys.csv) changes adjacency, the projection target and the map key separately. Only moving the key restores the lookup after the edge changes. Moving only the key still leaves the projection stale. This is a reduced model backed by source checks. It does not execute Pig or recover the actual heap. The report identifies the failing lookup but cannot distinguish a missing key from every other source of null.
+
+The [full ranking](whole/results/fourteenth/site-cases.csv) starts at 369 among 8,660 candidates. Its best edited rank is 1,154 without the invocation check and 786 with it. [Per-method evidence](whole/results/fourteenth/primary-edits.csv) shows that the removed helper was absent from the old pool. Its restored rank is 8,660 after checking. The role of the key becomes apparent only by relating two reads and the preceding update. The regression test and patch are evidence for this interpretation and stay outside ranking inputs.
+
+A candidate detector can start from a loop over the result of a keyed lookup at an exception frame. Find the origin of the lookup key and the container, then locate earlier methods that change one side of that relationship. Check whether a sibling API also updates the other side. Aliasing, virtual dispatch, legitimate delayed updates and concurrent access prevent treating a missing update as proof. Preserve the full candidate pool.
+
+## Replay
+
+The [checker](atlas/pig_keys.pl) verifies the Jira fields, parent, exact source lines, test and expected plan. It accepts a cache of blobs named by Git ID as a second argument for partial mirrors. All retrieved bytes are checked against the pinned tree. From the atlas directory use a full Pig mirror and the fourteenth Jira cache.
+
+```sh
+perl atlas/pig_keys.pl "$W/fourteenth" | cmp - results/pig-keys.csv
+```
