@@ -19,6 +19,7 @@ expected, projects = {
     "fifteenth": (91, 16),
     "sixteenth": (27, 6),
     "seventeenth": (81, 4),
+    "eighteenth": (35, 9),
 }[wave]
 intake = datasets[wave]
 pairs = by_key(wave + "-pairs")
@@ -57,7 +58,7 @@ def mirror(repo):
     pins = dict(intake.values())
     path = cache / (repo + ".git")
     cache.mkdir(exist_ok=True)
-    if not path.exists() and wave == "seventeenth":
+    if not path.exists() and wave in ("seventeenth", "eighteenth"):
         raise FileNotFoundError("Prepare filtered pin_trees mirrors before the project pass")
     if not path.exists():
         subprocess.run(

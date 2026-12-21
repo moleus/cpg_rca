@@ -6,7 +6,7 @@ use AtlasTables qw(rows index_by);
 use List::Util qw(sum);
 
 my $wave=shift // '';
-die "expected intake 13 through 17" unless $wave =~ /^(thirteenth|fourteenth|fifteenth|sixteenth|seventeenth)$/;
+die "expected intake 13 through 18" unless $wave =~ /^(thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth)$/;
 my $root="whole/results/$wave";
 my $tree=index_by("results/$wave-census.csv",'issue');
 my $eligible=index_by("$root/eligibility.csv",'issue');

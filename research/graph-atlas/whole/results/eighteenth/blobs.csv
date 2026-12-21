@@ -1,0 +1,10 @@
+repo,reports,java_occurrences,parent_blobs,modified_production_after,distinct_blobs,bytes
+ace,7,3287,1327,9,1332,10530336
+cloudstack,1,4217,4202,1,4203,58772382
+commons-bcel,1,509,509,1,510,2779285
+commons-email,1,47,47,2,49,449722
+commons-lang,1,180,180,1,181,3487153
+incubator-retired-htrace,2,153,114,3,117,838454
+maven-resolver,4,2809,1851,5,1855,10267075
+tuscany-sca-2.x,13,38566,14451,25,14472,61577824
+xmlgraphics-fop,5,9940,3636,9,3640,32022379

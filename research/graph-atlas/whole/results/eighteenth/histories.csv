@@ -1,0 +1,10 @@
+prefix,repo,head,commits,trees
+ACE,ace,3f878e4e99c003a92f20f4698b40bba5b719f67b,1603,21267
+BCEL,commons-bcel,dd3aca93d8579de1ef7bdd1199ae0f577637e932,3879,25052
+CLOUDSTACK,cloudstack,350b3a9383af541e2cf0f59140b650c16bab8812,39382,489504
+EMAIL,commons-email,088ed2b7e508b533fd135a668cc3f66c5e632e9a,2084,9353
+FOP,xmlgraphics-fop,4029fff9b470f11e8b7b9ee3dedb28888bf261f8,8716,72217
+HTRACE,incubator-retired-htrace,2ce9d3b25a49d371a7b48e389b56d50a0164c8a0,605,4864
+LANG,commons-lang,9beda907bf8c9ebfc3e234e956efc5f03be256db,10448,84109
+MRESOLVER,maven-resolver,c4beb0b1b1f1d6fe3d38af00ab09573464704ada,1979,32040
+TUSCANY,tuscany-sca-2.x,89f2d366d4b0869a4e42ff265ccf4503dda4dc8b,16253,301000

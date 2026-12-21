@@ -94,7 +94,7 @@ def load_snapshot(path, metadata):
     return out
 
 
-COUNTS = {"ninth": 215, "tenth": 180, "eleventh": 313, "twelfth": 178, "thirteenth": 91, "fourteenth": 466, "fifteenth": 91, "sixteenth": 27, "seventeenth": 81}
+COUNTS = {"ninth": 215, "tenth": 180, "eleventh": 313, "twelfth": 178, "thirteenth": 91, "fourteenth": 466, "fifteenth": 91, "sixteenth": 27, "seventeenth": 81, "eighteenth": 35}
 
 
 def extract(work, dest, wave="ninth", features_only=False):
@@ -326,14 +326,14 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--folder", type=Path)
     choice = p.add_mutually_exclusive_group()
-    for name in ("tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth"):
+    for name in ("tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth"):
         choice.add_argument("--" + name, action="store_const", const=name, dest="wave")
     p.set_defaults(wave="ninth")
     p.add_argument("--extract", type=Path)
     p.add_argument("--features-only", action="store_true")
     args = p.parse_args()
-    if args.features_only and (not args.extract or args.wave not in ("sixteenth","seventeenth")):
-        p.error("--features-only requires --sixteenth or --seventeenth with --extract")
+    if args.features_only and (not args.extract or args.wave not in ("sixteenth","seventeenth","eighteenth")):
+        p.error("--features-only requires --sixteenth, --seventeenth or --eighteenth with --extract")
     if not args.folder:
         args.folder = Path("results") / args.wave
     if args.extract:
