@@ -7,6 +7,7 @@ import subprocess
 import sys
 import time
 from collections import defaultdict
+from pathlib import Path
 
 from . import alternative_run as ar
 from .alternative_primary import tables
@@ -166,6 +167,8 @@ def run(wave):
     tag = ar.sha((parser / "Whole.class").read_bytes() + ar.fingerprint().encode())
     os.environ["WHOLE_CLASSES"] = os.pathsep.join(map(str, [parser, ar.classes]))
     worker = graph.Worker(heap=384, cpus=1)
+    assert not os.getenv("JAVA_TOOL_OPTIONS")
+    patched = False
     pairs = ar.pairs(False)
     group = defaultdict(list)
     census = graph.by_key(wave + "-census")
@@ -173,6 +176,25 @@ def run(wave):
         group[r["repo"]].append(r)
     try:
         for repo, rows in sorted(group.items()):
+            identity = tag
+            fix = wave == "fourteenth" and repo == "drill"
+            if fix != patched:
+                worker.close()
+                worker = graph.Worker(heap=384, cpus=1)
+                os.environ.pop("JAVA_TOOL_OPTIONS", None)
+                patched = fix
+            if fix:
+                directory = Path(os.environ["ALT_PARSER"])
+                [patch] = directory.rglob("*.class")
+                digest = ar.sha(patch.read_bytes())
+                matching = {
+                    r["issue"] for r in tables(wave, "stock") if r["parser"] == digest
+                }
+                assert matching == {r["issue"] for r in rows}
+                os.environ["JAVA_TOOL_OPTIONS"] = "--patch-module=jdk.compiler=" + str(
+                    directory.resolve()
+                )
+                identity += digest
             git = ["git", "-C", graph.cache / (repo + ".git")]
             records = [r for row in rows for r in pairs[row["issue"]]]
             cache = {}
@@ -186,7 +208,7 @@ def run(wave):
                     start = time.monotonic()
                     row = census[k]
                     stamp = ar.sha(
-                        json.dumps([row, pairs[k], tag], sort_keys=True).encode()
+                        json.dumps([row, pairs[k], identity], sort_keys=True).encode()
                     )
                     if ar.get(path, k, stamp) is not None:
                         continue
@@ -249,6 +271,7 @@ def run(wave):
                 assert p.wait() == 0
     finally:
         worker.close()
+        os.environ.pop("JAVA_TOOL_OPTIONS", None)
 
 
 if __name__ == "__main__":
