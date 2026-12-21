@@ -1,0 +1,9 @@
+issue,id,method,retrieved,prior_rank,tie,all_values,all_receiver,all_deep_values,all_deep_receiver,all_raw_exact,all_raw_methods
+ACE-307,1556,org.apache.ace.deployment.servlet/src/org/apache/ace/deployment/servlet/DeploymentServlet.java:179-220 handlePackageDelivery,1,10,1,-1,-1,-1,-1,-1,-1
+FOP-3129,8036,fop-core/src/main/java/org/apache/fop/fonts/truetype/OpenFont.java:451-728 readUnicodeCmap,1,17,1,-1,-1,53,53,-1,-1
+TUSCANY-1939,7689,modules/databinding/src/main/java/org/apache/tuscany/sca/databinding/DefaultDataBindingExtensionPoint.java:227-268 introspectType,1,13,1,-1,-1,-1,-1,-1,-1
+TUSCANY-1939,7956,modules/databinding/src/main/java/org/apache/tuscany/sca/databinding/javabeans/DOMNode2JavaBeanTransformer.java:43-52 getChildElements,0,14145,12950,-1,-1,-1,-1,-1,-1
+TUSCANY-1939,7972,modules/databinding/src/main/java/org/apache/tuscany/sca/databinding/javabeans/JavaBean2DOMNodeTransformer.java:59-68 createText,0,14145,12950,-1,-1,-1,-1,-1,-1
+TUSCANY-1939,7980,modules/databinding/src/main/java/org/apache/tuscany/sca/databinding/javabeans/JavaBean2XMLTransformer.java:80-161 appendChildElements,0,14145,12950,-1,-1,-1,-1,-1,-1
+TUSCANY-1939,8008,modules/databinding/src/main/java/org/apache/tuscany/sca/databinding/javabeans/XML2JavaBeanTransformer.java:76-121 createJavaObject,1,370,1,-1,-1,-1,-1,-1,21
+TUSCANY-2229,13945,modules/implementation-java/src/main/java/org/apache/tuscany/sca/implementation/java/introspect/impl/HeuristicPojoProcessor.java:145-227 calcPropRefs,1,314,1,-1,-1,-1,-1,-1,-1

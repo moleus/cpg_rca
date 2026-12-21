@@ -1,6 +1,6 @@
 # RCA graph atlas — 2026-12-19
 
-[Eighteenth test](eighteenth-inputs.md) covers 35 complete pre-fix snapshots in nine repositories. The [content check](whole/results/eighteenth/source-content.csv) accounts for 59,708 Java files. The [registered ranking](atlas/eighteenth_policy.py) keeps every candidate.
+[Four new remote failures](eighteenth-review.md) yielded two Top 10 hits against one initially. The [registered ranking](eighteenth-inputs.md) retained every candidate. Filtering by the bounded data path would lose all eight edited methods. [All 35 pre-fix snapshots](whole/results/eighteenth/source-content.csv) account for 59,708 Java file occurrences. [A further 32 repositories](next-projects.md) passed the initial identity check.
 
 [Where paths land](line-contact.md) verifies a request crossing a field, a constructor parameter, a local and a return in SLIDER-905. Only one of 24 edits is reached on a modified old line. [A serialization clue](property-diagnostic.md) moves one method from rank 202 to first. It occurs in only one of 298 reports.
 

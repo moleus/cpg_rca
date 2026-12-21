@@ -1,0 +1,9 @@
+issue,id,role,evidence
+ACE-307,1556,behavior,Changes HTTP status for a delivery I/O failure and preserves its cause
+FOP-3129,8036,behavior,Adds a low code point mapping on the second symbol glyph branch
+TUSCANY-1939,7689,behavior,Stores the logical type of a fault instead of its data type wrapper
+TUSCANY-1939,7956,support,Returns an iterator to match the changed transformer API
+TUSCANY-1939,7972,support,Replaces text node creation with text append for the new API
+TUSCANY-1939,7980,support,Allows the exception subclass to exclude infrastructure getters
+TUSCANY-1939,8008,behavior,Restores Throwable message via a String constructor when supplied
+TUSCANY-2229,13945,behavior,Preserves excluded setter names across the field pass
