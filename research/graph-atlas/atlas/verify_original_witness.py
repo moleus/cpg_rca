@@ -104,10 +104,13 @@ def verify(folder):
         4: {"FLINK-16262", "FLINK-29816", "FLINK-9842", "ZOOKEEPER-1319"},
     }
     assert ids == expected[len(inv)]
+    seeds = defaultdict(dict)
     roots = defaultdict(dict)
     for r in read(folder / "roots.csv.gz"):
         k = r["issue"]
         assert k in ids and r["method_id"] not in roots[k] and r["role"] in roles[1:]
+        assert r["input_role"] in roles[1:] and r["method"] not in seeds[k]
+        seeds[k][r["method"]] = r["input_role"]
         roots[k][r["method_id"]] = (r["method"], r["role"])
     for r in inv:
         k = r["issue"]
@@ -116,7 +119,25 @@ def verify(folder):
         assert c["trace_strict"] == r["trace_free"]
         assert len(roots[k]) == int(c["methods"]) - int(c["pool"])
         for role, col in [("log", "anchors"), ("frame", "stack")]:
-            assert sum(role in v for _, v in roots[k].values()) == int(c[col])
+            assert sum(role in v for v in seeds[k].values()) == int(c[col])
+        # Attribute each input key to every contained same-named method start.
+        effective = dict.fromkeys(seeds[k], 0)
+        for key, source in seeds[k].items():
+            file, tail = key.rsplit(":", 1)
+            span, name = tail.split(" ", 1)
+            lo, hi = map(int, span.split("-"))
+            for method in effective:
+                path, rest = method.rsplit(":", 1)
+                lines, fn = rest.split(" ", 1)
+                if (
+                    file == path
+                    and lo <= int(lines.split("-")[0]) <= hi
+                    and (name == fn or fn == "<init>" and name[0].isupper())
+                ):
+                    effective[method] |= roles.index(source)
+        assert dict(roots[k].values()) == {
+            key: roles[mask] for key, mask in effective.items()
+        }
         inventory(r)
         for t in kinds:
             assert int(c["decl_" + t]) == int(r["varMapped_" + t]) + int(

@@ -93,10 +93,38 @@ def tests():
     yield "", "int a=0;a=source();error(a);"
 
 
+def nested(worker):
+    source = b"""class V {
+int source(){return 9;}
+void error(int n){}
+void run(){
+  Runnable r=new Runnable(){
+    public void run(){error(source());}
+  };
+}
+class Outside { void run(){error(0);} }
+}"""
+    outer, inner = "V.java:4-8 run", "V.java:6-6 run"
+    seed = {"anchors": [outer], "stack": [inner]}
+    rec = audit.Record([audit.source_key])
+    stats = worker.run({"V.java": source}, seed, lambda f: True, rec)
+    assert not stats["syntax"] and not stats["diagnostics"]
+    assert stats["logMethods"] == stats["frameMethods"] == stats["logs"] == 1
+    assert dict(rec.roots.values()) == {outer: 1, inner: 3}
+    audit.check_roots(seed, rec.roots.values(), [])
+    assert audit.activated({outer: 1, inner: 2, "V.java:9-9 run": 2}) == {
+        outer: 1,
+        inner: 3,
+        "V.java:9-9 run": 2,
+    }
+    print("nested, joint and out-of-range roles verified")
+
+
 def main():
     rows = []
     worker = audit.full.coverage.Worker(heap=768, cpus=1, extra=True)
     try:
+        nested(worker)
         for i, (decl, body) in enumerate(tests(), 1):
             text = "\n".join(
                 [

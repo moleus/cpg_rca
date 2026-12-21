@@ -49,7 +49,15 @@ For this same edit a simple static route costs 13 edges. For the other edit (279
 
 ### Reusing the first cloud checkpoints
 
-This run started from the [pilot code](https://github.com/moleus/cpg_rca/commit/5a2cbd891abd8c24e5ec823920b324a7edcaa188). A concurrent update extended the entry-point guard of variable_census.py to support another dataset. The guard does not run on import. Because the fingerprint covers its entire file, the active run retained the original atlas package. For those existing checkpoints, extract the frozen package with `git archive 5a2cbd8 -- atlas | tar -x -C "$F/frozen"` into an empty directory, copy the current exporter with `cp atlas/original_witness_tables.py "$F/frozen/atlas/"` and prefix the runner with `PYTHONPATH="$F/frozen:$PWD:$PYTHONPATH" python -PBm` in place of `python -Bm`. The seven pilot tables reproduced byte for byte after synchronization. A new build in fresh scratch uses its own fingerprint.
+This run started from the [pilot code](https://github.com/moleus/cpg_rca/commit/5a2cbd891abd8c24e5ec823920b324a7edcaa188). A concurrent update extended the entry-point guard of variable_census.py for a new dataset. The guard does not run on import. The seven original pilot tables reproduced byte for byte with the frozen package. A clean rebuild from the updated branch reproduced all 28 compiler class files, the key list and both control tables byte for byte.
+
+The reader accepts a current fingerprint or the specific original pilot fingerprint recomputed from those two pinned Python files and the current observer and class files. Every older checkpoint must still pass the current root and target comparisons. Run the normal commands for new builds. No archived graph or checkpoint is rewritten.
+
+### Nested root declarations
+
+An initial exact-key check stopped on ZOOKEEPER-1900. Replaying all thirteen remaining ZooKeeper parents exposed the same issue in ZOOKEEPER-483. In the first, QuorumPeer.run at lines 855–1016 contains another run at 912–924. In the second, SyncRequestProcessor.run at lines 81–135 contains a run at 112–118. Each nested method is an exact frame key. The historical Whole.Key.contains also gives it the outer logging role because the file and name agree and its start falls within the span. The graph digests were correct.
+
+The corrected validator first requires the same exact set of input methods, then independently computes the union of roles using the compiler's containment rule. The root table shows both input_role and effective role. A nested-method fixture confirms that the inner method acquires both roles while an identically named method outside the span stays inactive. All 653 strict roots agreed with the original exact-key check. No label, edge or distance was changed.
 
 For a lightweight check after downloading the tables, run `python -B atlas/verify_original_witness.py` from research/graph-atlas. The [offline reader](../atlas/verify_original_witness.py) checks historical labels and distances, declaration counts, identity within each version, witness lengths, field transfers and summary denominators. In separate copies of the pilot it rejected a changed write declaration, an omitted final step and an incorrect start owner. It cannot verify the absence of an unreported path without recomputing the graph.
 

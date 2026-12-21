@@ -13,6 +13,7 @@ import os
 import subprocess
 import sys
 import time
+from functools import cache
 from pathlib import Path
 
 assert __debug__ and not any(
@@ -363,6 +364,49 @@ def controls(worker):
     return out
 
 
+def input_roles(seed):
+    return {
+        name: int(name in seed["anchors"]) + 2 * int(name in seed["stack"])
+        for name in seed["anchors"] + seed["stack"]
+    }
+
+
+def activated(inputs):
+    # Whole.Key.contains matches the declaration start against the seed span.
+    # All seed keys have unique, exact declarations in this particular corpus.
+    def parse(name):
+        path, tail = name.rsplit(":", 1)
+        span, method = tail.split(" ", 1)
+        lo, hi = map(int, span.split("-"))
+        return path, lo, hi, method
+
+    spans = {k: parse(k) for k in inputs}
+    result = {}
+    for k, (path, start, _, method) in spans.items():
+        mask = 0
+        for anchor, (source, lo, hi, label) in spans.items():
+            if (
+                path == source
+                and lo <= start <= hi
+                and (
+                    label == method
+                    or (method == "<init>" and label and label[0].isupper())
+                )
+            ):
+                mask |= inputs[anchor]
+        result[k] = mask
+    return result
+
+
+def check_roots(seed, roots, targets):
+    inputs = input_roles(seed)
+    roles = activated(inputs)
+    assert len(roots) == len(inputs) and dict(roots) == roles
+    for t in targets:
+        assert roles.get(t["method"], 0) == t["role"]
+        assert int(t["method"] not in inputs) == t["off_root"]
+
+
 def evaluate(worker, job):
     rec = Record(job["labels"])
     files = orig.ninth_graph.sources(job["row"])
@@ -373,14 +417,7 @@ def evaluate(worker, job):
     s["off_root"] = sum(t["off_root"] for t in observed["targets"])
     assert all(str(v) == str(job["summary"][k]) for k, v in s.items()), s["issue"]
     assert observed["targets"] == job["targets"]
-    seed = job["seeds"]
-    expected = {
-        name: int(name in seed["anchors"]) + 2 * int(name in seed["stack"])
-        for name in seed["anchors"] + seed["stack"]
-    }
-    assert len(rec.roots) == len(expected) and dict(rec.roots.values()) == expected
-    for t in observed["targets"]:
-        assert expected.get(t["method"], 0) == t["role"]
+    check_roots(job["seeds"], rec.roots.values(), observed["targets"])
     return {
         "census": census.reconcile(stats),
         "summary": s,
@@ -391,20 +428,28 @@ def evaluate(worker, job):
     }
 
 
-def fingerprint():
-    return sha(
-        b"".join(
-            hashlib.sha256(p.read_bytes()).digest()
-            for p in [
-                Path(__file__),
-                Path(census.__file__),
-                Path("whole/worker.py"),
-                Path("whole/OriginalWitness.java"),
-                classes / "keys.txt",
-                *sorted(classes.glob("*.class")),
-            ]
-        )
-    )
+@cache
+def fingerprint(pilot=False):
+    # Checkpoints predating the span check used exact roles only. Permit that
+    # specific code pin with identical class bytes and recheck all active roles.
+    chunks = []
+    for path in [Path(__file__), Path(census.__file__)]:
+        if pilot:
+            f = (
+                "5a2cbd891abd8c24e5ec823920b324a7edcaa188:research/graph-atlas/atlas/"
+                + path.name
+            )
+            chunks.append(subprocess.check_output(["git", "show", f]))
+        else:
+            chunks.append(path.read_bytes())
+    for path in [
+        Path("whole/worker.py"),
+        Path("whole/OriginalWitness.java"),
+        classes / "keys.txt",
+        *sorted(classes.glob("*.class")),
+    ]:
+        chunks.append(path.read_bytes())
+    return sha(b"".join(hashlib.sha256(data).digest() for data in chunks))
 
 
 def checkpoint(job, tag, worker=None):
@@ -423,11 +468,16 @@ def checkpoint(job, tag, worker=None):
         )
         tmp.replace(path)
     signed, checksum, data = json.loads(gzip.decompress(path.read_bytes()))
-    assert signed == stamp and sha(data.encode()) == checksum, k
+    if signed != stamp:
+        assert signed == sha((job["stamp"] + fingerprint(pilot=True)).encode()), k
+    assert sha(data.encode()) == checksum, k
     d = json.loads(data)
     assert d["targets"] == job["targets"] and d["input_sha"] == job["input_sha"]
     assert all(str(job["summary"][a]) == str(b) for a, b in d["summary"].items())
     assert len(d["paths"]) == len(job["targets"]) * 2
+    roots = dict(d["roots"])
+    assert len(roots) == len(d["roots"])
+    check_roots(job["seeds"], roots.values(), d["targets"])
     return d
 
 

@@ -347,9 +347,17 @@ def tables(work, subset, records, jobs):
         }
         assert census.reconcile({**s, **d["census"]}) == d["census"]
         inventories.append(inv)
+        seed = job["seeds"]
         for i, (name, role) in d["roots"]:
+            direct = int(name in seed["anchors"]) + 2 * int(name in seed["stack"])
             roots.append(
-                {"issue": k, "method_id": i, "method": name, "role": roles[role]}
+                {
+                    "issue": k,
+                    "method_id": i,
+                    "method": name,
+                    "role": roles[role],
+                    "input_role": roles[direct],
+                }
             )
         labels = {t["method"]: t for t in d["targets"]}
         uq = set()
