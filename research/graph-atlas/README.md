@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[All 271 variable audits](whole/ORIGINAL-WITNESSES.md) · [Changed lines and observed calls](witness-contact.md#full-replay-across-all-271-parents) · [Finding alternatives after a mismatched return](consistent-walk.md)
+
 [Local assignments and nullable returns](nullable-return.md) · FLINK-22966 moves from rank 79 to 2 · no change on 153 hard reports in other projects
 
 [Do paths touch the changed statement and the observed call?](witness-contact.md) · 60 strict reports · 41 reached · 8 pass the call check and touch an old changed line

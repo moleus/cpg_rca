@@ -1,0 +1,13 @@
+group,mode,unit,eligible,reached,cross,passed,retained,rescued,tied,longer,repeated,new_only
+all,receiver,reports,223,120,63,79,80,10,2,9,0,1
+all,receiver,edits,850,389,215,174,195,21,2,19,0,21
+all,values,reports,223,113,66,70,71,10,2,9,0,1
+all,values,edits,850,366,219,147,164,17,2,15,0,17
+strict,receiver,reports,57,41,23,28,28,4,2,3,0,0
+strict,receiver,edits,239,129,88,41,48,7,2,5,0,7
+strict,values,reports,57,38,23,24,24,4,2,3,0,0
+strict,values,edits,239,122,88,34,41,7,2,5,0,7
+trace_free,receiver,reports,55,40,22,27,27,3,2,2,0,0
+trace_free,receiver,edits,236,127,87,40,46,6,2,4,0,6
+trace_free,values,reports,55,37,22,23,23,3,2,2,0,0
+trace_free,values,edits,236,120,87,33,39,6,2,4,0,6

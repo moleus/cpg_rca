@@ -31,3 +31,7 @@ done
 perl atlas/nullable_scores.pl "$OUT" original ninth tenth eleventh twelfth thirteenth | cmp - results/nullable/audit.csv
 perl atlas/return_pair.pl "$CACHE" | cmp - results/nullable/paired.csv
 ```
+
+## Fourteenth input check
+
+With the rule frozen at [af15053](https://github.com/moleus/cpg_rca/commit/af1505349b170dd872c14fe1a54b84a8afd5a836), the [466 reports](results/nullable/fourteenth-null.csv) yield 47 adjacent null-exception traces at report level. A production source stem is present in 34 reports. One [candidate assignment](results/nullable/fourteenth-null.tsv) appears in PDFBOX-1049. It has neither recognized null-return pattern. The rule cannot change any score in this intake. No selection using edit labels was needed to establish that negative result.

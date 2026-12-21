@@ -1,0 +1,2 @@
+issue	file	blob	producer	declaration	kind	sink	line
+PDFBOX-1049	pdfbox/src/main/java/org/apache/pdfbox/pdmodel/font/PDFont.java	af6de4ed63a4b4bdddbc784a1063d380a99e25d3	getWidths	695	other	getFontWidth	787

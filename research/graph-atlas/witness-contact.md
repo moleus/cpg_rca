@@ -38,3 +38,25 @@ perl atlas/caller_lines.pl "$CACHE" | cmp - results/caller-lines.tsv
 perl atlas/witness_hunks.pl "$DIFFS" "$OUT" --strict | cmp - results/strict-contact-summary.csv
 cmp "$OUT" results/strict-contact.csv
 ```
+
+## Full replay across all 271 parents
+
+[All 5,832 records](results/witness-contact.csv) · [Report counts](results/witness-contact-summary.csv) · [Complete graph and variable checks](whole/ORIGINAL-WITNESSES.md)
+
+The strict ledger and summary reproduced byte for byte from the final tables. The full audit covers all 972 edits and checks patch digests for the 265 assessed reports. Six reports without patch assessments retain their structural route flags. Exclude direct roots from the following counts. A report can have both direct and off-root edits.
+
+| Check on a single saved path | Shortest values | Shortest receiver | Simple receiver via instance | Simple receiver via static |
+| --- | ---: | ---: | ---: | ---: |
+| Reports with a route | 113 | 120 | 112 | 56 |
+| With a patch assessment | 110 | 117 | 110 | 55 |
+| Touches an old changed line | 46 | 50 | 47 | 13 |
+| Also passes the paired-call check | 27 | 32 | 30 | 2 |
+| Also ends on a reported frame line | 7 | 9 | 8 | 2 |
+| Also agrees with its adjacent callee | 1 | 3 | 4 | 0 |
+
+An additional check asks whether a **different path** can survive when the first one fails. [Searching again](consistent-walk.md) recovers 21 additional edited methods on the exported receiver edges.
+
+```sh
+perl atlas/witness_hunks.pl "$DIFFS" "$OUT" | cmp - results/witness-contact-summary.csv
+cmp "$OUT" results/witness-contact.csv
+```
