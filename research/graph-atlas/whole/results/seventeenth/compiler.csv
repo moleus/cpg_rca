@@ -1,0 +1,11 @@
+issue,trigger,field_screen,clause_count,dispatch_screen,pool,declarations,order,compiler_paths,compiler_methods,compiler_visited,compiler_syntax,compiler_attribution,compiler_order,dereferences,fieldReads,initialized,delegated,wrongType,prefixes,throwSites,interfaces,implementations,sameNameArity,incompatibleCall,incompatibleReceiver,chains,ambiguousLocal,unresolvedValue,unresolvedProducer,sites,field,dispatch,clause,tier1,tier2
+CARBONDATA-2016,1,0,0,1,9120,9120,fb3f1cf4fb2368b991af7aa303b42fb0e5bbb3443657c5d5210cae15c197a9b1,970,9120,9120,0,8340,fb3f1cf4fb2368b991af7aa303b42fb0e5bbb3443657c5d5210cae15c197a9b1,0,0,0,0,0,67,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+CARBONDATA-2646,0,0,0,0,10528,10528,a72614adb64a6faf7abba2872bf040dc397a414f14a2ef1d3c1fef5de409163b,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+CARBONDATA-3371,0,0,0,0,11693,11693,8a925d3deb6845205469279e524bb04e3866b52691907baa89a465b4d2ce3d9c,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+CARBONDATA-94,0,0,0,0,6115,6115,b27ef13a58cbd19bea8e31d9d281356088711794a220a0e50c04d89121f698a7,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+EAGLE-471,0,0,0,0,8244,8244,eadf982725bfa0246c1a972d8f85d08bd503e040086ea906563c004c0c760cf7,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+EAGLE-491,1,1,0,0,8256,8256,47f24c4abb27841eceb0c06dd955bc56289c191df415c298e22c4208e7d3027d,1317,8256,8256,0,13444,47f24c4abb27841eceb0c06dd955bc56289c191df415c298e22c4208e7d3027d,5,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+EAGLE-851,0,0,0,0,10261,10261,cfb1be1e5b52c1a11b30fb0fe38375a38a3aa7a21c8bc9219095fd680944d1a0,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+SLIDER-1236,0,0,0,0,8333,8333,b8628479a694707c2a50d2aabe288446cba08612f81e668e8538091a588df385,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+SLIDER-399,0,0,0,0,4406,4406,f182c713d2673652c2bf46dbc4c2cc562d3697935f14ed32a09f91c5eace462b,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+SLIDER-905,0,0,0,0,7194,7194,51c88427d3b24b1ad7196ff3c14f5c3e6c5db59faf4139a35f47dccc16817de4,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
