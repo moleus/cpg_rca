@@ -1,0 +1,5 @@
+issue,trigger,field_screen,clause_count,dispatch_screen,pool,declarations,order,compiler_paths,compiler_methods,compiler_visited,compiler_syntax,compiler_attribution,compiler_order,dereferences,fieldReads,initialized,delegated,wrongType,prefixes,throwSites,interfaces,implementations,sameNameArity,incompatibleCall,incompatibleReceiver,chains,ambiguousLocal,unresolvedValue,unresolvedProducer,sites,field,dispatch,clause,tier1,tier2,two,isolated
+ACE-307,0,0,0,0,4151,4151,fed8b7bf007cdb14ff3cd5853f76bf169f54ae1da9ea287360dc7b05d233f3a7,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+FOP-3129,0,0,0,0,20471,20471,d21f99cbcc2e9678c9a068a8a4d0e479b36046dd949585e45b86f43de276e413,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+TUSCANY-1939,0,0,0,0,14145,14145,6c0d837f17d682f7119d27aeead624b65585e0de6d0347138aeb3b94b6d01e8f,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0
+TUSCANY-2229,0,0,0,0,20389,20389,3a53680fc0e519d8bb43750434d35aec36c0f54188e67506ade6f3b61fdda67c,,,,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
