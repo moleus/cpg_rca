@@ -6,7 +6,7 @@
 
 [Locked scoring rule](whole/TRANSFER.md) · 25/79 in development · [Effect of masking the inputs](whole/BODY-CLIPPING.md) · [Independent count checks](fifteenth-inputs.md#checking-the-score-tables)
 
-[How far the ten leading files can take us](leader-bounds.md) · [Shared fields and a missing cache callback](body-gaps.md) · [Literal exceptions across 232 reports](whole/THROW-SITES.md)
+[Bounds on reweighting the available signals](whole/RANK-LIMITS.md) · [How far the ten leading files can take us](leader-bounds.md) · [Shared fields and a missing cache callback](body-gaps.md) · [Literal exceptions across 232 reports](whole/THROW-SITES.md)
 
 [Six intakes from files to hits](wave-funnel.md) · [Unrestricted paths and stack clipping](whole/ALTERNATIVES.md) · [Captured locals and field transfers](transfer-edges.md)
 

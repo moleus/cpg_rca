@@ -11,6 +11,7 @@ my @rows;
     local $/="\0";
     while (<$ls>) {
         chomp;
+        next if !$check && /^100644 [0-9a-f]{40,64} [123]\tSHA256SUMS$/;
         die "unexpected index entry" unless /^100(?:644|755) ([0-9a-f]{40,64}) 0\t([^\r\n\t\\]+)$/;
         push @rows,[$1,$2] unless $2 eq 'SHA256SUMS';
     }
