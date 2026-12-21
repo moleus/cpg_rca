@@ -66,3 +66,15 @@ for t in cohort link pairs census overlap observations opaque; do
 done
 prove atlas/eighteenth_inputs.t
 ```
+
+## Where the other reports went
+
+[Rechecking the exclusion counts](results/eighteenth-exclusions.csv) starts with 363 reports with recognized logs. For 157 there is no unique-key non-revert reference from a qualifying commit. Another 24 have multiple such commits. Two fixes predate the parsed creation time. Of the 180 remaining links, 137 touch no Java path and seven touch Java only outside the production definition. In [HTRACE-259](https://github.com/apache/incubator-retired-htrace/commit/3c20489f82135341e86f1725b748320f373a4afe), all 22 deleted and 22 added production files pair as moves with identical Git contents. The pinned project with the most chronologically valid links was BIGTOP. Of its 128 links, 126 touch no Java and two touch only excluded paths.
+
+These filters define whether there is an existing Java method to localize under the registered protocol. They do not filter files within the 35 retained snapshots. The [source inventory](whole/results/eighteenth/source-content.csv) records 297,502,404 bytes across all occurrences. The checks match the parent, tree, manifest, count and repository revision for every snapshot and the per-repository totals against [the blob inventory](whole/results/eighteenth/blobs.csv). The [exclusion replay](atlas/excluded_changes.pl) needs the metadata for all 17 repositories, skips accepted edits and reads only names and statuses on rejected changes.
+
+```sh
+perl atlas/excluded_changes.pl "$W/eighteenth" > "$W/skipped.csv"
+cmp "$W/skipped.csv" results/eighteenth-exclusions.csv
+prove atlas/eighteenth_inputs.t
+```
