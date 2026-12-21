@@ -82,6 +82,9 @@ def compare_vector(v, edit, rec, rank):
 
 def verify(cache=None):
     cohort = keyed(ROOT/"eligibility.csv")
+    by_edit = keyed(ROOT/"sensitivity/edits.csv", "issue", "id")
+    roles = keyed(BASE.parents[1]/"results/seventeenth-roles.csv", "issue", "id")
+    assert set(roles) == set(by_edit) and len(roles) == 24
     primary = {k for k,r in cohort.items() if int(r["primary"])}
     audit = keyed(ROOT/"all-audit.csv")
     inputs = keyed(ROOT/"source-content.csv")
@@ -151,6 +154,14 @@ def verify(cache=None):
                         level,value = max((t[i],base[i]) for i in edit)
                         rank = ((t>level)|((t==level)&(base>=value))).sum()
                         assert int(cases[k][arm]) == rank
+            for i in edit:
+                key = k, rows[i][1]
+                observed = by_edit.pop(key)
+                assert observed["role"] == roles[key]["role"]
+                for arm in ARMS:
+                    if arm in vectors:
+                        v = vectors[arm]
+                        assert int(observed[arm]) == int(np.searchsorted(np.sort(-v), -v[i], side="right"))
             for name in ARMS:
                 rec,rank = receipts.pop((k,name)),ranks.pop((k,name))
                 assert rec["candidate_order"] == order and int(rec["pool"]) == len(rows)
@@ -160,7 +171,7 @@ def verify(cache=None):
                     compare_vector(vectors[name],edit,rec,rank)
                 if name in levels and not levels[name].any():
                     assert rank["rank"] == cases[k]["registered"]
-    assert not audit and not receipts and not ranks
+    assert not audit and not receipts and not ranks and not by_edit
     totals = keyed(RESULT/"summary.csv","group","model")
     for group in ("primary","unique","outside"):
         keys = [k for k in primary if int(cohort[k][group])]

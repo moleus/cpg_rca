@@ -75,6 +75,46 @@ class Evidence(unittest.TestCase):
                 self.assertEqual(counts[view] - counts["baseline"],
                                  counts[view + "_new"] - counts[view + "_lost"])
 
+    def test_relabelled_ranks(self):
+        official = keyed(ROOT / "evaluation/cases.csv")
+        peer = keyed(BASE.parents[1] / "results/seventeenth-reviewed.csv", "issue", "view")
+        roles = keyed(BASE.parents[1] / "results/seventeenth-roles.csv", "issue", "id")
+        edits = keyed(ROOT / "sensitivity/edits.csv", "issue", "id")
+        cases = keyed(ROOT / "sensitivity/cases.csv", "issue", "view")
+        totals = {v: r for (v,), r in keyed(ROOT / "sensitivity/summary.csv", "view").items()}
+        self.assertEqual(set(edits), set(roles))
+        self.assertEqual(set(cases), set(peer))
+        self.assertEqual(set(totals), {"any", "substantive", "remote"})
+        for view, total in totals.items():
+            n_labels = n_cases = 0
+            counts = Counter()
+            for k, row in official.items():
+                scores = []
+                for key, r in edits.items():
+                    if key[0] != k:
+                        continue
+                    self.assertEqual(r["role"], roles[key]["role"])
+                    if view == "remote" and r["role"] != "behavior":
+                        continue
+                    if view == "substantive" and r["role"] in ("format", "unrelated"):
+                        continue
+                    scores.append(r)
+                ref = cases[k, view]
+                self.assertEqual(len(scores), int(ref["labels"]))
+                self.assertEqual(ref["initialized"], peer[k, view]["prior"])
+                n_labels += len(scores)
+                n_cases += bool(scores)
+                for name in ("initialized", "fusion", "registered", "field", "dispatch", "clause", "union"):
+                    pos = min((int(r[name]) for r in scores), default=None)
+                    self.assertEqual(ref[name], str(pos) if pos else "")
+                    if view == "any":
+                        self.assertEqual(ref[name], row[name])
+                    counts[name] += int(pos is not None and 1 <= pos <= 10)
+            self.assertEqual(int(total["reports"]), 10)
+            self.assertEqual((n_labels, n_cases), (int(total["labels"]), int(total["with_labels"])))
+            for name, value in counts.items():
+                self.assertEqual(value, int(total[name]))
+
     def test_edit_coverage(self):
         eligibility = keyed(ROOT / "eligibility.csv")
         spans = keyed(ROOT / "followup/spans.csv")

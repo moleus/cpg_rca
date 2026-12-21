@@ -58,7 +58,21 @@ The 190 modified production files had 623 change hunks. Of these 186 were pure i
 
 Using all starts, the retained value witness reached 153 edited methods and its starting point intersected a changed old line in 53. Receiver edges increased these counts to 176 and 56. Of those 176, 162 had a changed old line and six starts were beside an insertion. In the ten primary reports, one of 16 receiver witnesses intersected a changed old line (CARBONDATA-3371). Two others began beside an insertion (CARBONDATA-2016 and SLIDER-905). None of the eleven value witnesses in the primary set intersected a changed old line. The one intersecting receiver witness was in a Top 10 miss. Only one witness per method and mode is retained. The change can also implement a workaround or a missing operation with no prior line to hit.
 
-The [separate source review](../seventeenth-review.md) shows why even a declared method can be a poor target. In EAGLE-491 a spelling edit ranks fifth, while the constructor overwriting an initialized list with a possibly null parameter ranks eighteenth. The official hit is for the spelling edit. In SLIDER-1236 the only Java label concerns log syntax. The change to startup timing is in Python and lies outside this ranking universe. A retrospective restriction excluding direct source-file mentions in logs and headers as well as frames leaves two of eight hits. All registered cases and ranks remain unchanged.
+The [separate source review](../seventeenth-review.md) shows why even a declared method can be a poor target. In EAGLE-491 a spelling edit ranks fifth, while the constructor overwriting an initialized list with a possibly null parameter ranks eighteenth under initialization and sixteenth under the union. The official hit is for the spelling edit. In SLIDER-1236 the only Java label concerns log syntax. The change to startup timing is in Python and lies outside this ranking universe. A retrospective restriction excluding direct source-file mentions in logs and headers as well as frames leaves two of eight hits. All registered cases and ranks remain unchanged.
+
+### Replaying the seven sealed rankings with reviewed labels
+
+[Review decisions](../results/seventeenth-roles.csv) · [Per-edit ranks](results/seventeenth/sensitivity/edits.csv) · [All reports](results/seventeenth/sensitivity/cases.csv) · [Totals](results/seventeenth/sensitivity/summary.csv)
+
+This is a post-hoc check based on the [reviewer's six categories](../seventeenth-review.md#which-score-survives-a-stricter-reading-of-the-fix). The reviewer had already seen the ranks. We reproduced the original sealed score hashes before reading the categories. We then held the entire order and all ties fixed. A separate numerical reconstruction checked the 168 individual ranks by sorting the candidate scores. No scoring function changed. Blank ranks mean that no Java target survives the restriction. Such reports stay in the denominator of ten.
+
+| Definition of a relevant edit | Reports with targets | Edited methods | Initial Top 10 | Fusion | Registered 16 | Field | Dispatch | Clause | Union |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original mapping | 10 | 24 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
+| Remove formatting and unrelated edits | 9 | 18 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
+| Only behavior changes judged relevant to the remote failure | 8 | 12 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+
+The first restriction removes the EAGLE-491 spelling hit. The strictest definition also excludes the change to log severity in CARBONDATA-2646 and the parallel delimiter fix in CARBONDATA-94. The header comparison that affects the failing guard in CARBONDATA-94 ranks 13th under the union. Only SLIDER-399 remains a hit. It is also the primary hit with no positive receiver path. The earlier criterion counted the location of a change, which can differ materially from the location of a relevant remedy. The stricter counts are a sensitivity analysis. They do not replace the original preregistered result, establish unique causes or independently validate the reviewer's judgments.
 
 ## A recognized log line can already be too short
 
@@ -114,6 +128,9 @@ python3 -Bm atlas.seventeenth_stress "$W" measure "$RUN/extra" "$RUN/excerpt"
 diff -r "$T/excerpt" "$RUN/excerpt"
 python3 -Bm atlas.seventeenth_recognition "$W" "$RUN/headers"
 cmp "$T/recognition.csv" "$RUN/headers/recognition.csv"
+python3 -Bm atlas.seventeenth_sensitivity "$W" "$RUN/sensitivity"
+diff -r "$T/sensitivity" "$RUN/sensitivity"
+python3 -B whole/seventeenth_verify.py "$BODY_CACHE"
 ```
 
 These checks use only published counts and the earlier observation and overlap tables. They recompute the pooled comparison, check all pairings and repeated projections, independently enumerate the current project sign flips and check the resampling intervals via project multiplicities.
@@ -122,5 +139,8 @@ These checks use only published counts and the earlier observation and overlap t
 python3 -B whole/seventeenth_joint.py
 python3 -B whole/seventeenth_comparisons.py
 (cd whole && python3 -Bm unittest test_seventeenth_quality)
-prove atlas/seventeenth_review.t atlas/seventeenth_source.t
+prove atlas/seventeenth_review.t atlas/seventeenth_source.t atlas/reviewed_roles.t
+perl atlas/reviewed_roles.pl | cmp - results/seventeenth-reviewed.csv
 ```
+
+The [original service experiment](service-windows/RESULTS.md) is a separate dataset with a known injection time and real before/after windows. Its counts and labels are excluded from all the comparisons above.
