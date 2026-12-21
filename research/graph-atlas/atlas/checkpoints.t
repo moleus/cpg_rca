@@ -20,7 +20,7 @@ sub compare {
     is(digest($p),digest($h),$table);
 }
 
-for my $w (qw(ninth tenth eleventh twelfth thirteenth fourteenth fifteenth)) {
+for my $w (qw(ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth)) {
     my $folder="whole/results/$w";
     if ($w eq 'ninth') {
         compare("$folder/gate.csv",'ninth_gate',$folder,qw(prior all calibration));
@@ -28,7 +28,7 @@ for my $w (qw(ninth tenth eleventh twelfth thirteenth fourteenth fifteenth)) {
         compare("$folder/$w-gate.csv",'ninth_gate',"--$w",$folder,qw(prior all));
     }
 }
-for my $w (qw(thirteenth fourteenth fifteenth)) {
+for my $w (qw(thirteenth fourteenth fifteenth sixteenth)) {
     compare("results/$w-stages.csv",'recent_stages',$w);
 }
 compare('results/original-strict.csv','original_review');

@@ -1,10 +1,12 @@
 # RCA graph atlas — 2026-12-19
 
-The [next independent collection](sixteenth-inputs.md) contains 27 pre-fix trees from six projects with 59,796 Java paths. The scoring rule was committed before collecting reports. The [call-site audit](edge-inventory.md#measuring-the-gap-directly) checks how often calls in initializers retain argument or return edges even without a calling method.
+**Intake 16 found one of three difficult reports. All three were required.** In [the two misses](sixteenth-review.md), the log points to an interface implementation and an external consumer. The hit reaches a different field from the one fixed. [Selection](sixteenth-inputs.md) · [Coverage on 59,796 Java paths](results/sixteenth-stages.csv) · [Per-report ranks](whole/results/sixteenth/evaluation/cases.csv)
+
+The [call-site audit](edge-inventory.md#measuring-the-gap-directly) checks how often calls in initializers retain argument or return edges even without a calling method.
 
 The [seven-intake inventory](edge-inventory.md) checks 1,763,703 Java paths and 18,087,009 declarations. On [240 difficult reports](reach-bounds.md#where-240-difficult-reports-fail), initialization finds 69. Among the misses, 96 have a receiver-inclusive path and 75 lack one. [Log order alone](project-observations.md#seven-complete-intakes) cannot establish that two events belong to the same request. The [OODT-7 audit](oodt-value.md) checks the exact warning and the [OODT-427 probe](empty-accumulator.md) tests a zero-iteration failure.
 
-**Latest independent Top 10 result — 1/8 difficult reports, 7 required.** The initialized and locked rankings each found a different report. All 20 edits survived in the full inventory. Hard filtering retained ten edits and produced no hits. [Predictions and paired results](whole/FIFTEENTH.md) · [All eight patch reviews](fifteenth-review.md) · [Stage checks](recent-stages.md#the-newest-independent-test)
+**Intake 15 found one of eight difficult reports. Seven were required.** The initialized and locked rankings each found a different report. All 20 edits survived in the full inventory. Hard filtering retained ten edits and produced no hits. [Predictions and paired results](whole/FIFTEENTH.md) · [All eight patch reviews](fifteenth-review.md) · [Stage checks](recent-stages.md#the-newest-independent-test)
 
 [How much log and stack information survives](whole/ROOT-RETENTION.md) · [Coordinates outside stack frames](recent-stages.md#check-for-coordinates-outside-stack-frames) · [Peer dataset provenance](whole/JIRA-QUALITY.md) · [Service-level telemetry](whole/SERVICE-QUALITY.md)
 
