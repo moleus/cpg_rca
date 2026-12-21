@@ -1,5 +1,7 @@
 # Which variables are on the saved data paths?
 
+The [structured continuation screen](results/typed-observations.csv) finds the two known Drill cases and no others in the 288 assessed reports of the [message comparison](event-reuse.md). Each contains four copies of one cast signature. The [extractor](atlas/TypedContinuation.pm) requires a recognized log or non-suppressed exception ending in `Errors:` followed by a blank line and a structured missing-function diagnostic. Intervening prose, unrelated events and non-cast signatures do not supply a type pair. These are repeated statements of the same error. Neither a direction of correction nor an improvement in rank follows from this screen. Run `perl atlas/typed_observations.pl "$W"` to reproduce the table.
+
 The [independent replay](atlas/census_check.pl) now verifies both views of every snapshot in intakes 13–16. It checks each graph against its parent, tree ID, Java manifest and path count. It balances syntax, binding, graph declarations and reads and writes by variable class. It checks path origins, node identifiers, lengths, edge counts and selected edge types back against both sets of stage counters, including reports with no target.
 
 A declaration can be present without lying on a saved path. A path can reach the right method through a different value from the one involved in the incident. See [the unassigned service in MARMOTTA-298](sixteenth-review.md).

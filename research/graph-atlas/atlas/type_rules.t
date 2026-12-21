@@ -6,22 +6,10 @@ use lib $FindBin::Bin;
 use AtlasTables qw(rows index_by);
 use ApacheFields qw(load_json digest);
 use ReportChannels qw(observations);
+use TypedContinuation qw(conversions diagnostics);
 chdir "$FindBin::Bin/.." or die $!;
 $ENV{GIT_NO_LAZY_FETCH} = $ENV{GIT_NO_REPLACE_OBJECTS} = 1;
 
-sub conversions {
-    my ($text)=@_;
-    my ($logs,$headers,$frames)=observations($text);
-    my %accepted=map {$_=>1} (@$logs,grep {!/^\s*Suppressed:/} @$headers);
-    my @lines=split /\R/,$text;
-    my @out;
-    for my $i (2..$#lines) {
-        next unless $accepted{$lines[$i-2]} && $lines[$i-2] =~ /\bErrors:\s*$/ && $lines[$i-1] =~ /^\s*$/;
-        next unless $lines[$i] =~ /^\s*Error in expression at index -?\d+\.\s+Error: Missing function implementation: \[cast([A-Z]\w*)\(([A-Z]\w*)-\w+\)\]\./;
-        push @out,"$2->$1";
-    }
-    return \@out;
-}
 my $h='[ERROR] Failed. Errors:';
 my $d='Error in expression at index -1.  Error: Missing function implementation: [castDEST(SOURCE-REQUIRED)].';
 is_deeply(conversions("$h\n\n$d"),['SOURCE->DEST']);
@@ -29,9 +17,27 @@ is_deeply(conversions("Errors:\n\n$d"),[]);
 is_deeply(conversions("$h\nprose\n$d"),[]);
 is_deeply(conversions("$h\n\n[INFO] next\n\n$d"),[]);
 is_deeply(conversions("[ERROR] unrelated\n\n$d"),[]);
+is_deeply(conversions("Suppressed: test.BadException: Errors:\n\n$d"),[]);
+is_deeply(conversions("$h\r\n\r\n$d"),['SOURCE->DEST']);
+my $other=$d=~s/castDEST/round/r;
+is_deeply(conversions("$h\n\n$other"),[]);
+is_deeply(diagnostics("$h\n\n$other"),[{line=>3,signature=>'round(SOURCE-REQUIRED)',transfer=>''}]);
 
 my $pairs=index_by('results/fourteenth-pairs.csv','issue');
 my %checks=('DRILL-2590'=>[qw(BIT BIGINT),154,551,786], 'DRILL-3554'=>[qw(TIME TIMESTAMP),429,404,768]);
+my $screen=index_by('results/typed-observations.csv','issue');
+is(scalar keys %$screen,288);
+my %skip=map {$_->{issue}=>1} grep {$_->{label} eq 'unassessed'} rows('results/failed-cases.csv');
+$skip{'QPID-8477'}=1;
+my @expected=sort map {$_->{issue}} grep {$_->{primary} && !$skip{$_->{issue}}} rows('results/explicit-types.csv');
+is_deeply([sort keys %$screen],\@expected);
+is_deeply([sort grep {$screen->{$_}{messages}} @expected],[sort keys %checks]);
+for my $q (@expected) {
+    die $q if $screen->{$q}{casts}>$screen->{$q}{messages} || $screen->{$q}{unique_casts}>$screen->{$q}{casts};
+}
+for my $q (keys %checks) {
+    is_deeply([@{$screen->{$q}}{qw(wave messages casts unique_casts)}],['fourteenth',4,4,1]);
+}
 my @paths=grep {$_->{view} eq 'all' && $_->{primary} && $_->{mode} eq 'receiver' && $_->{static}}
     rows('whole/results/fourteenth/variable-census/paths.csv');
 is_deeply([sort map {$_->{issue}} @paths],[sort keys %checks]);
