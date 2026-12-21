@@ -101,3 +101,22 @@ All 153,787 regular Java paths in the 91 parent manifests entered the parser. Am
 The full ranking uses all 158,570 methods from 15,510 regular Java paths. Compiler binding succeeds for 157,807 methods. The visitor covers 1,176,368 sites including 367,294 uncertain ones. All eight have logger methods, six have stack methods. Restoring additional observation methods shortens one selected receiver path and gains no edit in this group. Hard filtering yields no Top 10 hits. The locked full ranking and the initialization each have one hit in different reports.
 
 Of the eleven selected receiver paths, nine traverse a variable use or field transfer without a static declaration node. Four remain after setting aside five possible mismatches in HOP-4059. Only one selected witness passes local declarations. It is the path through the working directory in OODT-7. The graph contains both local and static variables. A list of declaration counts alone cannot determine which value reached a particular log.
+
+## Can a bonus on reachable methods meet the target?
+
+[Recompute from the seven case tables](atlas/path_ceiling.pl) with `perl atlas/path_ceiling.pl | cmp - results/path-ceiling.csv`. The [counts](results/path-ceiling.csv) cross-check the inventory and reach totals against the independent alias audit. The pooled results mix earlier experiments and a later evaluation. They describe coverage of these reports and carry no claim of independence.
+
+Across 240 difficult reports, the first retrieval contained 675 of 1,049 edited methods. Scanning 312,536 Java source paths found declarations for all 1,049 and expression nodes for 1,041. The full pool contains 3,271,434 declarations and 59 retained prior keys. Restricting to prior candidates with a receiver-inclusive path of at most 24 edges left just 58,957 entries, 163 edited methods in 91 reports and 41 Top 10 hits. Keep the full pool.
+
+Suppose scores only increase for methods with a path, with the original tie rule. An existing miss with no reachable edit must remain a miss. For each report the verifier counts the union of existing hits and reports with a reachable edit. This grants an oracle every possible promotion. It even accepts paths through mismatched calls and other log sites in the same method.
+
+| Reports and starting score | Initial hits | Ceiling with values at 24 edges | With receivers at 24 | With receivers at any depth | Misses without a path | Hits required |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 240 difficult, initialized | 69 | 123 | 136 | 165 | 75 | 192 |
+| 211 outside edited files, initialized | 57 | 98 | 111 | 140 | 71 | 169 |
+| 79 in intake 14, initialized | 22 | 41 | 48 | 62 | 17 | 64 |
+| 79 in intake 14, fusion replay | 25 | 42 | 49 | 63 | 16 | 64 |
+| 8 in intake 15, initialized | 1 | 6 | 6 | 6 | 2 | 7 |
+| 8 in intake 15, locked fusion | 1 | 5 | 5 | 5 | 3 | 7 |
+
+The estimated minimum shortfall for the first row is 27 reports. In intake 15 the three misses without paths under fusion are CELEBORN-2248, OODT-427 and PLC4X-163. Initialization already found CELEBORN-2248. Even perfect matching to a log site can only reduce the present reach if the edges stay fixed. New edges, evidence independent of reach, or a score that can change the order among unreachable methods can escape this bound.

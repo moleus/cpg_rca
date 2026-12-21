@@ -8,7 +8,7 @@
 
 [Bounds on reweighting the available signals](whole/RANK-LIMITS.md) · [How far the ten leading files can take us](leader-bounds.md) · [Shared fields and a missing cache callback](body-gaps.md) · [Literal exceptions across 232 reports](whole/THROW-SITES.md)
 
-[Matching method identities across parsers](whole/END-ALIASES.md) · [Reconstructing split error messages](failure-signals.md)
+[Matching method identities across parsers](whole/END-ALIASES.md) · [Reconstructing split error messages](failure-signals.md) · [Limits of bonuses for reachable methods](recent-stages.md#can-a-bonus-on-reachable-methods-meet-the-target) · [Alternative starting expressions](whole/FIFTEENTH-CONTACTS.md)
 
 [Six intakes from files to hits](wave-funnel.md) · [Unrestricted paths and stack clipping](whole/ALTERNATIVES.md) · [Captured locals and field transfers](transfer-edges.md)
 
