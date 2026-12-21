@@ -25,3 +25,39 @@ perl atlas/link_inputs.pl "$W" fifteenth "$W/fifteenth-link.csv" > "$W/fifteenth
 ```
 
 The initial public transfers used a shared SSH connection. Two independent requests stopped progressing. The replacement downloader selects HTTPS for the Apache prefix within its own commands and applies a low speed timeout. It requests full commit history and trees with deferred file contents. A repeat run must verify the same commits without moving any existing branch. Check that the listed tree exists, the mirror is complete in history, and the link pass succeeds with lazy fetching disabled. A successful connection alone is insufficient. Use separate complete source mirrors on the cloud worker for graph extraction. No project build or file budget is part of the collection.
+
+## Selection and full tree audit
+
+[Screen](results/fifteenth-link.csv) · [Linked revisions](results/fifteenth-pairs.csv) · [Overlap](results/fifteenth-overlap.csv) · [Per-parent inventories](results/fifteenth-census.csv) · [Observations](results/fifteenth-observations.csv) · [Opaque IDs](results/fifteenth-opaque.csv)
+
+| Criterion | Reports |
+| --- | ---: |
+| Fixed in Jira | 5,801 |
+| Recognized log evidence | 310 |
+| One qualifying issue-to-commit link | 183 |
+| Fix timestamp at or after report creation | 183 |
+| Modified an existing Java production file | 91 |
+| Passed the cross-project overlap check | 91 |
+
+Sixteen repositories contributed reports. Hop has the largest intake at 18. The [identity audit](atlas/check_inputs.pl) checked project, issue, parent/fix and available field hashes against 4,728 earlier records and the [9,066-report peer catalogue](peer-ledger.md), including the 3,356 reports in its casebook. The earlier atlas comparison also checked raw and normalized log sequences and pre-change blobs of modified production Java files. There were no cross-project matches under those tests. Within Hop, HOP-4028 and HOP-4224 share normalized log words and a pre-change blob. Preserve both in the intake and show a sensitivity excluding both. These checks cannot rule out every kind of duplicated behavior.
+
+Across all 91 parents, the inventory has 153,787 regular Java file occurrences. Each parent has its own sorted path and blob manifest digest. No Java entry has a nonregular mode. Two symlink occurrences point from a C++ protocol definition path. CELEBORN-2248 has a [Git submodule](https://github.com/apache/celeborn/blob/bc4dc12cae0fee63b5951658f2c89dc5725eec22/.gitmodules) at .github/actions/chart-testing-action. Its [pinned recursive tree](https://api.github.com/repos/helm/chart-testing-action/git/trees/e6669bcd63d7cb57cb4380c33043eebe5d111992?recursive=1) has ten entries, no Java paths, no nested modules and no truncation. An inventory counts each file once per revision. Parsing, symbol binding, traversal and ranking require separate checks.
+
+The 486 recognized log lines include 53 reports with at least two distinct lines. Fourteen reports have a recognized full date and only one has an explicit clock offset. No report repeats a recognized named request identifier on distinct lines. Five reports have an unambiguous UUID on at least one line. Only REEF-348 repeats a UUID and none places it at distinct parsed times with offsets. This provides no basis for rejecting a path on apparent cross-request ordering. Preserve the full graph and use call consistency only within the tested walks.
+
+## Recheck
+
+After the collection steps, use the historical caches and the two peer projections described in [the peer audit](peer-ledger.md). The commands stop on drift.
+
+```sh
+cmp results/fifteenth-link.csv "$W/fifteenth-link.csv" &&
+cmp results/fifteenth-pairs.csv "$W/fifteenth-pairs.csv" &&
+perl atlas/check_inputs.pl "$W" "$W/peer-hard-audit.csv" "$W/casebook-peer.txt" fifteenth > "$W/fifteenth-overlap.csv" &&
+cmp results/fifteenth-overlap.csv "$W/fifteenth-overlap.csv" &&
+perl atlas/project_census.pl "$W/fifteenth" 0.08 fifteenth > "$W/fifteenth-census.csv" &&
+cmp results/fifteenth-census.csv "$W/fifteenth-census.csv" &&
+perl atlas/project_observations.pl --fifteenth "$W" 120 > "$W/fifteenth-observations.csv" &&
+cmp results/fifteenth-observations.csv "$W/fifteenth-observations.csv" &&
+perl atlas/project_observations.pl --fifteenth "$W" 120 --opaque > "$W/fifteenth-opaque.csv" &&
+cmp results/fifteenth-opaque.csv "$W/fifteenth-opaque.csv"
+```

@@ -344,6 +344,6 @@ def replay():
 
 
 if __name__ == "__main__":
-    assert __debug__ and wave in ("thirteenth", "fourteenth")
+    assert __debug__ and wave in ("thirteenth", "fourteenth", "fifteenth")
     output.mkdir(parents=True, exist_ok=True)
     {"build": controls, "audit": replay}[sys.argv[2]]()

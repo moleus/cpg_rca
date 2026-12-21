@@ -93,7 +93,7 @@ def load_snapshot(path, metadata):
     return out
 
 
-COUNTS = {"ninth": 215, "tenth": 180, "eleventh": 313, "twelfth": 178, "thirteenth": 91, "fourteenth": 466}
+COUNTS = {"ninth": 215, "tenth": 180, "eleventh": 313, "twelfth": 178, "thirteenth": 91, "fourteenth": 466, "fifteenth": 91}
 
 
 def extract(work, dest, wave="ninth"):
@@ -323,7 +323,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--folder", type=Path)
     choice = p.add_mutually_exclusive_group()
-    for name in ("tenth", "eleventh", "twelfth", "thirteenth", "fourteenth"):
+    for name in ("tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth"):
         choice.add_argument("--" + name, action="store_const", const=name, dest="wave")
     p.set_defaults(wave="ninth")
     p.add_argument("--extract", type=Path)
