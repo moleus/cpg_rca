@@ -3,6 +3,7 @@ use warnings;
 use FindBin;
 use lib $FindBin::Bin;
 use ApacheFields qw(digest log_lines production);
+use LegacyArchive qw(archive_index assert_new historical_replay);
 use Digest::SHA qw(sha256_hex);
 use Encode qw(encode_utf8);
 use JSON::PP;
@@ -10,8 +11,8 @@ use Time::HiRes qw(sleep);
 use IPC::Open2;
 use Fcntl qw(O_WRONLY O_CREAT O_EXCL O_TRUNC);
 use Getopt::Long qw(GetOptions);
-my ($record,$reuse,$extend);
-GetOptions('record=s'=>\$record,'reuse=s'=>\$reuse,'extend=s'=>\$extend) or die 'ledger arguments';
+my ($record,$reuse,$extend,$historical);
+GetOptions('record=s'=>\$record,'reuse=s'=>\$reuse,'extend=s'=>\$extend,'historical'=>\$historical) or die 'ledger arguments';
 die 'choose a single ledger mode' if defined($record) && (defined($reuse) || defined($extend));
 
 my ($root, $peer, $book, $group) = @ARGV;
@@ -21,6 +22,11 @@ my %count = (ninth => 215, tenth => 180, eleventh => 313, twelfth => 178, thirte
 die "unknown intake" unless exists $count{$group};
 pop @waves until $waves[-1] eq $group;
 die "expected root and peer catalogue and casebook projections\n" unless defined $book;
+my $archive = archive_index();
+if ($historical) {
+    historical_replay($group,"results/$group-pairs.csv");
+    warn "Historical replay of $group includes archived projects. Do not count as independent.\n";
+}
 my (%repo, %sha, %rev, %proj, %known, %fix, %by_prefix, %hash, %data, %groups, %read, %new, %old, @order);
 sub table {
     my ($path, $fn) = @_;
@@ -67,6 +73,7 @@ for my $wave (qw(kafka flink zookeeper external reserve next fourth fifth sixth 
         my ($k,$p,$a,$b,$d) = $core ? ($_[0],$wave,$_[1],$_[2],undef) : @_[0,1,6,7,2];
         die $k if exists $repo{$k} or exists $fix{$p}{$b};
         if ($wave eq $group) {
+            assert_new($archive,$k,$p,$a,$b) unless $historical;
             die "prior overlap $k" if $known{$k} || $proj{$p} || $sha{$d} || $rev{$a} || $rev{$b};
             $new{$k} = 1;
             push @order, $k;

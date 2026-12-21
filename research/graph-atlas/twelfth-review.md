@@ -28,7 +28,7 @@ The [per-method ranks](whole/results/twelfth/continuum-1988.csv) show why the fi
 | 955–982 | 149 | 116 | 11 | 6 |
 | 3369–3381 | 56 | 37 | 5 | 2 |
 
-This score identifies plausible producers. It does not derive map cardinality. The independent [twelfth comparison](whole/TWELFTH.md) treats supplied as a secondary control. Reproduce the model with Java 21 in the worker using `java whole/QueueControl.java | cmp - results/queue-control.csv`.
+This score identifies plausible producers. It does not derive map cardinality. The historical [twelfth comparison](whole/TWELFTH.md) treats supplied as a secondary control. Reproduce the model with Java 21 in the worker using `java whole/QueueControl.java | cmp - results/queue-control.csv`.
 
 ## Label boundary
 

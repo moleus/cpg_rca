@@ -1,5 +1,7 @@
 # Does checking the invocation improve method localization?
 
+**[Correction to independence](../archive-overlap.md)**. Of the 79 reports, 49 repeat an exact archived pair and 70 belong to archived projects. This table preserves the original comparison. Excluding those projects retrospectively leaves 6/9 hits.
+
 **No primary Top 10 membership changed.** With all available roots, the registered score found an edited method in **23 of 79 reports (29.1%)**. Disabling the check found the same 23. The 80% target required 64. Against the expanded initialized ranking there were two gains in Pig and one loss in Drill. The old supplied rule alone found exactly the same 23 reports.
 
 [Protocol](../fourteenth-inputs.md) · [Frozen cohort](https://github.com/moleus/cpg_rca/commit/b2a792416cf7df395ce9ba6861a4ceb088c143e1) · [Full candidate replay](https://github.com/moleus/cpg_rca/commit/c3dadd7e84c2e8d464c535221893d38d81f03acc) · [Verified decisions](https://github.com/moleus/cpg_rca/commit/26342bee86fe7fa9483c2b65bb36ced4c3f815cf) · [Log availability](FOURTEENTH-QUALITY.md)

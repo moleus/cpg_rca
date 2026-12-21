@@ -1,5 +1,7 @@
 # Twelfth Apache intake and the test of residual symptom terms
 
+**[Correction to independence](../archive-overlap.md)**. Four primary reports belong to Phoenix, including two exact archived pairs. This table preserves the original comparison. Excluding Phoenix retrospectively leaves 7/22 hits.
+
 [Input rules](../twelfth-inputs.md) · [Frozen ranker](../twelfth-project.md) · [Earlier controls](RESIDUAL.md) · [Eligibility](results/twelfth/eligibility.csv) · [Roots](results/twelfth/root-counts.csv) · [Intake gate](results/twelfth/intake-gate.csv)
 
 **The predeclared joint score finds an edited method in 7/26 reports (26.9%). The initialized prior finds 8/26. The target was 21.** Adding path multipliers to residual text changes no Top 10 outcome. The one gain over the prior also occurs with plain text and with rotated evidence. Keep these new reports separate from the 118 historical controls.

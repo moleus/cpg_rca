@@ -1,6 +1,6 @@
 # Prospective collection on 20 Apache projects
 
-[Revision pins](fifteenth.json) · [Jira snapshot fingerprints](results/fifteenth-cohort.csv) · [Loss comparison](whole/ANY-EDIT.md) · [Preceding independent test](whole/FOURTEENTH.md)
+[Revision pins](fifteenth.json) · [Jira snapshot fingerprints](results/fifteenth-cohort.csv) · [Loss comparison](whole/ANY-EDIT.md) · [Preceding historical comparison](whole/FOURTEENTH.md)
 
 ## Collection checkpoint
 

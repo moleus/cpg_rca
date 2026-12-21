@@ -1,4 +1,6 @@
-# Prospective test on 18 additional Apache repositories
+# Fourteenth test on 18 Apache repositories
+
+**[Correction](archive-overlap.md)**. Drill, Pig and PDFBox occur in the original archive. The prospective scores remain historical comparisons. Pass `--historical` to `atlas/check_inputs.pl` to replay the exact published pairs.
 
 [History pins](fourteenth.json) · [Screen](results/fourteenth-link.csv) · [Pairs](results/fourteenth-pairs.csv) · [Overlap](results/fourteenth-overlap.csv) · [Manifests](results/fourteenth-census.csv) · [Previous failure analysis](thirteenth-review.md)
 
@@ -8,7 +10,7 @@ We screened 23 Apache Jira prefixes. Among 11,572 fixed bugs, 1,114 have recogni
 
 All 575,415 regular Java file occurrences enter the manifests. No Java entry has a nonregular mode. Nine SystemDS parents have a gitlink under src/main/cuda/ext/jitify. The two versions of .gitmodules point to corepointer/jitify. Both pinned recursive trees ([first](https://api.github.com/repos/corepointer/jitify/git/trees/4da8c56bb0f65a6dd993e978b1818098b0929d9a?recursive=1) and [second](https://api.github.com/repos/corepointer/jitify/git/trees/d9aed99c6d022005ee15a8ec50deab391911f600?recursive=1)) returned complete inventories of 15 blobs each, zero Java files and zero further gitlinks. Tests, examples and generated Java in the parent stay in the graph. The production label policy now also excludes tck and numbered tck directories directly followed by src/java. The prior 13 intakes retain their original definitions.
 
-The [identity check](atlas/check_inputs.pl) includes the 4,262 earlier Atlas records and the [peer catalogue](peer-ledger.md) with 9,066 reports including its 3,356 casebook records. It rejects shared repositories, issue keys, fix or parent IDs and available Jira field digests. Comparing log content and changed parent production blobs within the Atlas histories flagged seven reports with cross-repository log overlap, including two with exact matches. No cross-repository changed production blob was shared. Keep 459 clean inputs. The additional within-repository check leaves 439. Repository separation does not eliminate shared libraries or project families. Report the 156 Maven repository inputs separately as a sensitivity check, and give both Drill and Pig their own rows.
+The [identity check](atlas/check_inputs.pl) includes the 4,262 earlier Atlas records and the [peer catalogue](peer-ledger.md) with 9,066 reports including its 3,356 casebook records. It rejected shared repositories, issue keys, fix or parent IDs and available Jira field digests in those ledgers. This first check omitted the original archives. Comparing log content and changed parent production blobs within the Atlas histories flagged seven reports with cross-repository log overlap, including two with exact matches. No cross-repository changed production blob was shared. Keep 459 clean inputs. The additional within-repository check leaves 439. Repository separation does not eliminate shared libraries or project families. Report the 156 Maven repository inputs separately as a sensitivity check, and give both Drill and Pig their own rows.
 
 ## Freeze the primary comparison
 

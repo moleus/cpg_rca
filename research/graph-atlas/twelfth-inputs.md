@@ -1,4 +1,6 @@
-# New Apache repositories for an off-stack test
+# Twelfth Apache intake for an off-stack test
+
+**[Correction](archive-overlap.md)**. Phoenix overlaps the original archive. Treat this as a historical comparison. Replay requires the exact published pairs.
 
 [History pins](twelfth.json) · [Intake funnel](results/twelfth-link.csv) · [Commit pairs](results/twelfth-pairs.csv) · [Overlap](results/twelfth-overlap.csv) · [Java manifests](results/twelfth-census.csv)
 
@@ -8,13 +10,13 @@ Fourteen public Jira projects and their pinned Apache histories were selected be
 
 These 178 pairs come from 11 repositories and have 178 distinct parents, fixes and parent trees. Full tree enumeration found 140,305 regular Java file occurrences including tests and examples. None was nonregular. Phoenix contributes 110,385 of the occurrences and 68 reports. Show sensitivity excluding Phoenix and also excluding the whole Phoenix family, including Omid and Tephra. Maven plugin repositories are separate histories but may share dependencies with Maven and Surefire. Report non-Maven sensitivity excluding MASSEMBLY, MCOMPILER, MRELEASE, MSHADE and MTOMCAT. Project disjointness does not guarantee independent events.
 
-The [overlap audit](atlas/check_inputs.pl) rechecked all 3,993 historical Atlas rows, the [peer catalogue and casebook](peer-ledger.md). New issue keys, repositories, parent/fix IDs and available issue-field digests were disjoint. The comparison of observed messages and old production blob IDs only covers inputs with those records in Atlas. No old production blob matched across projects. Three reports repeat a cross-project symptom.
+The [overlap audit](atlas/check_inputs.pl) rechecked all 3,993 historical Atlas rows, the [peer catalogue and casebook](peer-ledger.md). Issue keys, repositories, parent/fix IDs and available issue-field digests were disjoint from those particular ledgers. The check omitted the original archives. The comparison of observed messages and old production blob IDs only covers inputs with those records in Atlas. No old production blob matched across projects. Three reports repeat a cross-project symptom.
 
 * MRELEASE-663 matches FELIX-3117 exactly.
 * PHOENIX-5533 matches seven earlier reports after normalization.
 * PHOENIX-2542 matches three earlier reports after normalization.
 
-Exclude those three from the independent endpoint. Of 175 clean reports, CONTINUUM-1217 and CONTINUUM-1814 repeat a message within the project. Exclude both from the sensitivity group of 173 before applying the difficulty criteria.
+Exclude those three from the historical endpoint. Of 175 clean reports, CONTINUUM-1217 and CONTINUUM-1814 repeat a message within the project. Exclude both from the sensitivity group of 173 before applying the difficulty criteria.
 
 ## Endpoint
 
@@ -28,7 +30,7 @@ Use the [previous input layout](eleventh-inputs.md) with W/twelfth, its pinned G
 perl atlas/link_inputs.pl "$W" twelfth "$W/twelfth-link.csv" > "$W/twelfth-pairs.csv" &&
 cmp results/twelfth-link.csv "$W/twelfth-link.csv" &&
 cmp results/twelfth-pairs.csv "$W/twelfth-pairs.csv" &&
-perl atlas/check_inputs.pl "$W" "$W/peer-hard-audit.csv" "$W/casebook-peer.txt" twelfth > "$W/twelfth-overlap.csv" &&
+perl atlas/check_inputs.pl --historical "$W" "$W/peer-hard-audit.csv" "$W/casebook-peer.txt" twelfth > "$W/twelfth-overlap.csv" &&
 cmp results/twelfth-overlap.csv "$W/twelfth-overlap.csv" &&
 perl atlas/project_census.pl "$W/twelfth" 0 twelfth > "$W/twelfth-census.csv" &&
 cmp results/twelfth-census.csv "$W/twelfth-census.csv"

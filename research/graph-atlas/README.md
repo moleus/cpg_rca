@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+**[Correction to project independence](archive-overlap.md)**. The original archives contain 11 identical pairs from intake 12 and 90 from intake 14. Both are historical comparisons. Intakes 15 and 16 pass the expanded identity check. [All 4,846 pairs by cohort](results/archive-overlap.csv) · [Coverage by mechanism after exclusion](results/archive-stages.csv)
+
 **Intake 16 found one of three difficult reports. All three were required.** In [the two misses](sixteenth-review.md), the log points to an interface implementation and an external consumer. The hit reaches a different field from the one fixed. [Selection](sixteenth-inputs.md) · [Coverage on 59,796 Java paths](results/sixteenth-stages.csv) · [Per-report ranks](whole/results/sixteenth/evaluation/cases.csv)
 
 The [call-site audit](edge-inventory.md#measuring-the-gap-directly) checks how often calls in initializers retain argument or return edges even without a calling method.
@@ -22,7 +24,7 @@ The [seven-intake inventory](edge-inventory.md) checks 1,763,703 Java paths and 
 
 [Collection for intake 15](fifteenth-inputs.md) · [Report-level training](whole/ANY-EDIT.md) · [Stack line and source evidence](whole/BODY-SIGNAL.md)
 
-[Independent Top 10 on 18 additional projects](whole/FOURTEENTH.md) · 23/79 difficult reports, 64 required · [Secondary checks](mechanism-scores.md#results-on-the-new-projects) · [Where the current graph runs out of evidence](reach-bounds.md)
+[Historical Top 10 on 18 projects](whole/FOURTEENTH.md) · 23/79 difficult reports, 64 required · [Secondary checks](mechanism-scores.md#results-on-the-new-projects) · [Where the current graph runs out of evidence](reach-bounds.md)
 
 [What adjacent stack frames identify](site-pairs.md) · 81 of 153 difficult reports have a caller line and an adjacent callee · examples of nested calls and lambdas
 
@@ -38,7 +40,7 @@ To publish a checkpoint, stage its files from this directory and run `perl atlas
 
 [What can be recovered on 153 hard reports?](mechanism-scores.md) · 704/704 edits mapped · 46 initialized hits · 28 after hard pruning · 49 for an exploratory observation rule
 
-[Fourteenth test](fourteenth-inputs.md) · 466 new commit pairs in 18 repositories · 575,415 Java file occurrences · [History pins](fourteenth.json)
+[Fourteenth test](fourteenth-inputs.md) · 466 commit pairs in 18 repositories · 575,415 Java file occurrences · [History pins](fourteenth.json)
 
 [79 difficult cases before graph expansion](fourteenth-review.md) · 15 without any retrieved edit · 22 prior hits · [Evidence availability](whole/FOURTEENTH-QUALITY.md)
 
@@ -64,7 +66,7 @@ The new pass visits all 118,976,164 explicit calls and constructions. All 87,389
 
 [Where the current evidence runs out on 144 reports](route-breaks.md) · [Tag selection and metadata cache controls](results/state-contrasts.csv) · [When to promote writers](producer-gate.md)
 
-[Twelfth result](whole/TWELFTH.md) · **7/26** with the predeclared joint score, **8/26** initialized, **11/26** with the secondary store/load score. The target is 21 hits.
+[Twelfth historical result](whole/TWELFTH.md) · **7/26** with the predeclared joint score, **8/26** initialized, **11/26** with the secondary store/load score. The target is 21 hits.
 
 [Retrospective flow and context comparison](choice-twelfth.md) · [Test of the statistics freshness check](results/stats-control.csv) · The only extra flow hit over context names a different edit from the one that changes that check.
 
