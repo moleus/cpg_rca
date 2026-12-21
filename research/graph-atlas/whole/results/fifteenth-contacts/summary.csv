@@ -1,0 +1,9 @@
+view,mode,group,reports,edits,selected,selected_reports,selected_eligible,selected_eligible_reports,multiple_ranges,multiple_ranges_reports,inconsistent_owner,inconsistent_owner_reports,historical_old,historical_old_reports,selected_old,selected_old_reports,any_old,any_old_reports,gained_old,gained_old_reports,unrefuted_old,unrefuted_old_reports,historical_gap,historical_gap_reports,selected_gap,selected_gap_reports,any_gap,any_gap_reports,gained_gap,gained_gap_reports,unrefuted_gap,unrefuted_gap_reports,new_reports_old,new_reports_gap
+prior,values,intake,91,403,138,50,136,49,6,4,0,0,41,17,40,16,89,33,49,26,82,31,7,7,7,7,17,15,10,9,16,14,17,8
+prior,values,primary,8,20,10,5,10,5,0,0,0,0,0,0,0,0,3,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,2,0
+prior,receiver,intake,91,403,174,50,172,49,6,4,0,0,60,19,59,18,120,37,61,30,106,35,10,7,10,7,26,18,16,13,24,16,19,11
+prior,receiver,primary,8,20,11,5,11,5,0,0,0,0,0,0,0,0,5,2,5,2,0,0,0,0,0,0,0,0,0,0,0,0,2,0
+all,values,intake,91,403,139,50,137,49,6,4,0,0,43,17,42,16,90,33,48,26,83,31,7,7,7,7,17,15,10,9,16,14,17,8
+all,values,primary,8,20,10,5,10,5,0,0,0,0,0,0,0,0,3,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,2,0
+all,receiver,intake,91,403,176,51,174,50,6,4,0,0,62,19,61,18,121,37,60,30,107,35,11,8,11,8,27,19,16,13,25,17,19,11
+all,receiver,primary,8,20,11,5,11,5,0,0,0,0,0,0,0,0,5,2,5,2,0,0,0,0,0,0,0,0,0,0,0,0,2,0
