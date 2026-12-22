@@ -1,0 +1,15 @@
+issue,scope,original,overlay,separate,binding,n
+JDO-246,main,other,other,other,na,4
+JDO-246,main,source,source,source,same,2
+JDO-246,version11,other,other,other,na,10020
+JDO-246,version11,source,source,source,different,307
+JDO-246,version11,source,source,source,same,15964
+JDO-246,version11,unknown,unknown,other,na,11696
+JDO-246,version11,unknown,unknown,source,na,18123
+JDO-246,version11,unknown,unknown,unknown,na,2526
+JDO-246,version20,other,other,other,na,18250
+JDO-246,version20,source,source,source,different,9503
+JDO-246,version20,source,source,source,same,19169
+JDO-246,version20,unknown,unknown,other,na,4879
+JDO-246,version20,unknown,unknown,source,na,9008
+JDO-246,version20,unknown,unknown,unknown,na,2982
