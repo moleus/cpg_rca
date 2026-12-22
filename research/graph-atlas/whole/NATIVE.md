@@ -37,3 +37,12 @@ Unqualified accesses use the nearest recorded local or parameter scope encounter
 ERROR, missing tokens and residual diagnostic nodes with no visible erroneous child are separate counters. When the parser returns an ERROR root, the file remains counted under error_roots. Partial declarations can survive a diagnostic. Unknown declarators are retained. The source and graph counts are not evidence of runtime execution or full semantic coverage.
 
 [UID check](native_uid.py) obtains the four pinned versions in an isolated object store and reproduces all 36 rows from [uid_layout.pl](../atlas/uid_layout.pl). It then maps zero-context old-side hunks to the original Java ID or native unit and functions. The two C++ changes at old lines 118 and 214 belong to distinct functions. The earlier file-level hunk stays at the unit. This use of fix information occurs only in a separate validation after the pre-fix graph is defined.
+
+## Integrity checks
+
+The [independent reader](native_check.py) checks coverage, diagnostics, resolution totals and the graph stream. For each file it requires contiguous local IDs, checks both endpoints of every emitted edge against the file, local node and symbol inventories, compares edge counts and verifies the graph digest. It also checks the kind and span of each labeled C++ node. Run the first command on the complete 70-row receipt. The second works with the initial single-row result as well.
+
+```sh
+python3 -Bm whole.native_check
+python3 -Bm whole.native_graph "$M" "$Q" TRAFODION-5 --emit | python3 -Bm whole.native_check TRAFODION-5
+```

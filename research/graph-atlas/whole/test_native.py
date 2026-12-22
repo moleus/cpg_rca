@@ -2,7 +2,9 @@ import io
 from pathlib import Path
 import tempfile
 import unittest
+import zlib
 
+from whole.native_check import verify_stream
 from whole.native_graph import build, syntax
 from whole.native_sources import cache, language, oid, sha
 from whole.native_syntax import analyze
@@ -34,6 +36,8 @@ class NativeTest(unittest.TestCase):
                     self.assertNotIn(node, ids)
                     ids.add(node)
             self.assertFalse(ends - ids)
+            total, _ = verify_stream(result, io.BytesIO(out.getvalue()), {})
+            self.assertEqual(total, len(ids))
             return result, out.getvalue()
 
     def test_scopes_and_directions(self):
@@ -77,7 +81,7 @@ class NativeTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 cache(folder, "0"*40, b"example")
             (folder / "blobs").mkdir()
-            (folder / "blobs" / oid(b"a")).write_bytes(__import__("zlib").compress(b"b"))
+            (folder / "blobs" / oid(b"a")).write_bytes(zlib.compress(b"b"))
             with self.assertRaises(AssertionError):
                 syntax(folder, oid(b"a"), "c")
 
