@@ -1,0 +1,17 @@
+repo,reports,java_occurrences,parent_blobs,modified_production_after,distinct_blobs,bytes
+axis-axis1-java,3,4189,2051,3,2054,14482178
+clerezza,2,1538,853,2,854,4082264
+commons-cli,1,86,86,1,87,802213
+commons-codec,1,117,117,1,118,1369406
+commons-jxpath,1,206,206,1,207,1180057
+commons-scxml,2,314,314,32,346,2470135
+commons-text,1,187,187,2,189,1838315
+directory-ldap-api,5,7003,4365,5,4370,40106417
+directory-studio,1,1606,1605,1,1606,11954646
+distributedlog,1,520,520,2,522,3850674
+guacamole-client,6,4119,1633,26,1657,8797063
+hawq,5,2086,570,7,576,3359526
+incubator-myriad,3,379,259,4,263,938717
+netbeans,3,112339,43193,3,43195,405945138
+submarine,3,1041,656,7,661,5682583
+ws-xmlschema,1,207,207,3,210,1556458
