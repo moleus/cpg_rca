@@ -40,6 +40,8 @@ def build(classes, probe):
         (classes / path.name).write_text(source)
         inputs.append(classes / path.name)
     inputs.extend(Path("whole", name + ".java") for name in ("Detail", "Extra", "Placebo", "LoopLinks", probe))
+    if probe == "MissingAccess":
+        inputs.append(Path("whole/SlotEvidence.java"))
     subprocess.run(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-proc:none", "-d", classes, *inputs], check=True)
     worker = engine.Worker(heap=512, cpus=2, extra=True, log_info=True)
     try:
@@ -56,8 +58,10 @@ def build(classes, probe):
             other = {"B.java": b"class B { int f(int a) { (a)++; return a + unknown; } }"}
             gap = worker.run(other, {}, lambda _: True, lambda _: None)
             validate_slots(gap)
-            assert gap["slotMethods"] == gap["slot_read_simple_absent"] == gap["slot_write_simple_absent"] == 1
-            assert gap["slot_write_simple_cause_notVisited"] == gap["slot_write_simple_scope_parameter"] == 1
+            # javac resolves the write on the parenthesized expression. Only "unknown" is absent.
+            assert gap["slotMethods"] == gap["slot_read_simple_absent"] == 1
+            assert gap["slot_write_simple_wrapperBound"] == gap["slot_write_simple_bound"] == 1
+            assert gap.get("slot_write_simple_absent", 0) == gap["slotRecovered"] == 0
         else:
             validate(stats)
             assert stats["touch_instance_jdk_cross_symbols"] == stats["touch_instance_jdk_write_symbols"] == 1
@@ -88,8 +92,14 @@ def validate_slots(stats):
             missing = stats.get(group + "absent", 0)
             assert stats.get(group + "expected", 0) == missing + sum(
                 stats.get(group + k, 0) for k in ("bound", "unbound"))
-            for kind in ("cause_", "scope_"):
+            for status in ("bound","unbound"):
+                assert stats.get(group + "wrapper" + status.title(), 0) <= stats.get(group + status, 0)
+            for kind in ("cause_", "scope_", "proof_", "parent_"):
                 assert missing == sum(v for k, v in stats.items() if k.startswith(group + kind))
+            assert stats.get(group + "proof_source", 0) == sum(
+                v for k,v in stats.items() if k.startswith(group+"confirmed_"))
+    assert stats["slotRecovered"] == sum(v for k,v in stats.items() if k.endswith("_proof_source"))
+    assert stats["slotRecovered"] == sum(v for k,v in stats.items() if k.startswith("slotSource_"))
     assert 0 <= stats["slotBothMethods"] <= min(stats["slotMethods"], stats["slotInitializerMethods"])
     assert sum(v for k, v in stats.items() if k.startswith("slotParameter_")) == stats.get("var_parameter_unbound", 0)
 
@@ -105,7 +115,7 @@ def replay(classes, key, graph, out, probe):
     if large:
         os.environ["JAVA_TOOL_OPTIONS"] = os.environ.get("JAVA_TOOL_OPTIONS", "") + " -XX:NewSize=512m -XX:MaxNewSize=512m"
     worker = engine.Worker(heap=int(os.environ.get("BIG_HEAP", "9200")) if large else 2600, cpus=3, extra=True, log_info=True)
-    writers = {1: set(), 3: set()}
+    writers = {k: set() for k in (1, 3, 4, 5, 6, 7)}
 
     def observe(line):
         if line.startswith(b"U\t"):
@@ -134,6 +144,18 @@ def replay(classes, key, graph, out, probe):
         assert len(writers[1]) == stats["slotMethods"] and len(writers[3]) == stats["slotParameterMethods"]
         assert len(writers[1] & writers[3]) == stats["slotParameterGaps"]
         stats["slotParameterEdits"] = len(writers[3] & edits.keys())
+        assert writers[6] | writers[7] == writers[1]
+        for tag, name in ((4,"Recovered"), (5,"Wrapper"), (6,"ReadGap"), (7,"WriteGap")):
+            assert len(writers[tag]) == stats["slot"+name+"Methods"]
+            if tag != 5:
+                assert writers[tag] <= writers[1]
+            group = writers[tag] & edits.keys()
+            stats["slot"+name+"Edits"] = len(group)
+            stats["slot"+name+"UnreachedEdits"] = sum(edits[i]["role"] == "0" and
+                    not 0 < int(edits[i]["deep_receiver"]) <= 24 for i in group)
+        stats["slotParameterGapEdits"] = len(writers[1] & writers[3] & edits.keys())
+        stats["slotParameterRecovered"] = len(writers[3] & writers[4])
+        stats["slotParameterRecoveredEdits"] = len(writers[3] & writers[4] & edits.keys())
         hits = writers[1] & edits.keys()
         stats["slotEdits"] = len(hits)
         stats["slotOffRootEdits"] = sum(edits[i]["role"] == "0" for i in hits)

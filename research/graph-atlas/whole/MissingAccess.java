@@ -6,6 +6,7 @@ import javax.lang.model.element.*;
 import javax.lang.model.type.TypeKind;
 
 final class MissingAccess extends VariableCoverage {
+    final SlotEvidence audit=new SlotEvidence(this);
     static final int READ=1, WRITE=2;
     static final class Slot {
         final int method;
@@ -121,6 +122,7 @@ final class MissingAccess extends VariableCoverage {
     @Override int node(Tree t,String op,String name,int decl) {
         int id=super.node(t,op,name,decl);
         if (op.equals("read") || op.equals("write")) {
+            audit.original(t,op,decl);
             Slot s=slots.get(t);
             if (s!=null) {
                 int bit=op.equals("write") ? WRITE : READ;
@@ -143,6 +145,7 @@ final class MissingAccess extends VariableCoverage {
             return;
         }
         count(group+"absent");
+        audit.missing(t,s,bit,group);
         String cause=(s.tried&bit)==0 ? "notVisited" : Objects.requireNonNull(s.reason);
         count(group+"cause_"+cause);
         if (s.method==0) {
@@ -171,6 +174,8 @@ final class MissingAccess extends VariableCoverage {
         for (int i=noParam.nextSetBit(1);i>=0;i=noParam.nextSetBit(i+1))
             outStream.println("U\t3\t"+i);
         parameters.clear();
+        audit.normalize();
+        for (var unit:units) audit.scan(unit,null);
         for (var entry:slots.entrySet()) {
             check(entry.getKey(),entry.getValue(),READ);
             check(entry.getKey(),entry.getValue(),WRITE);
@@ -183,6 +188,7 @@ final class MissingAccess extends VariableCoverage {
             outStream.println("U\t1\t"+i);
         withGaps.and(withUnboundInitializer);
         totals.put("slotBothMethods",(long)withGaps.cardinality());
+        audit.finish();
         slots.clear();
         locals.clear();
         super.output();
