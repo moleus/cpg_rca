@@ -1,5 +1,13 @@
 # RCA graph atlas — 2026-12-19
 
+[The reachability tests](reach52.md) measure the cost of requiring a path and test whether source order changes bindings.
+
+[The log and stack audit](whole/QUALITY43.md) separates missing observations from missing links. [The field initializer check](origins51.md) follows the pre-fix object from creation to read and tests a concrete JDK runtime signal.
+
+[The next test](twentysecond-inputs.md) freezes the orders and selection rules for 30 pinned repositories. [Source coordinates](whole/CONTACTS45.md) inform the updated line reader. [Change history](whole/CHANGES44.md) and [operation names](whole/OPERATIONS46.md) each reduced total hits. [A follow-up](binding50.md) tests exact interface declarations.
+
+[The five most recent panels](activation49.md) have 6 registered hits in 18 difficult reports. A perfect choice with any recorded data path or recognized symptom would reach 11. The target requires 15. [Weighting rare matches](specificity48.md) added one historical hit on a report used to design the rule.
+
 [The prospective test](stage-audit21.md) found the same 2 of 5 difficult reports with all seven orders. Four were required. On the full 178, promoting writers with the state model changed 68 hits to 64. All 549 directly changed methods were in the full pool. [The cloud run](whole/TWENTYFIRST.md) includes the blind checkpoint and repeat.
 
 [Data paths](flow43.md) separate local variables, parameters and fields, with a correction to the reported depth. [Source coordinates](contacts45.md) locate reports that lack an observed method. The retrospective tests cover [earlier changes](changes44.md) and [operation names across services](operations46.md).
