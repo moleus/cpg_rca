@@ -18,6 +18,8 @@ Of 2,703 accepted lines, 1,959 remain when exact duplicates are removed within e
 
 Here a path means a positive unrestricted data distance. With zero roots a path is structurally impossible. The intervals describe report counts under an independent-report model and ignore project clustering. The channels describe **usable graph inputs**, not all text present in the report. Graph call counts are static. A stack key can admit many calls inside its method. Coverage of edits and ranking accuracy can move in opposite directions, as in the last channel. One accepted line gives a path in 41/86 reports (47.7%), several lines in 66/131 (50.4%). Comparing different reports cannot isolate the effect of truncating the same incident. See [quality by panel](results/reach52/quality.csv) and [per-report evidence](results/reach52/channels.csv).
 
+For a paired comparison on the same reports, the [earlier observation ablation](QUALITY43.md) reached a direct edit in 105 cases within 24 edges. Keeping only the first accepted line and the stack reduced that to 88 (17 lost across ten projects). Keeping ERROR/FATAL plus stack yielded 82, stack alone 78, and logs alone 41. The [paired analysis](../results/quality43-comparison.csv) changes the roots within an incident. It measures sensitivity to withholding available context. Removing the 24-edge bound with all inputs raises coverage only from 105 to 107. These are counts of paths, not Top-10 scores.
+
 ## Rank comparisons
 
 Each entry gives Top-10 reports, with gains and losses against registered. Promotion retains the unreached tail. Requirement discards it. A rank of zero in the required group means no eligible edit.
@@ -57,3 +59,35 @@ Every baseline graph and unbound set matched, with invariant method keys, occurr
 ## Verification
 
 Run the [registered replay and rotations](../reach52.md), then `python3 -Bm whole.audit_reach52` from the graph-atlas root. [The audit](audit_reach52.py) checks outcomes against the published totals. For independent byte comparisons run `python3 -Bm whole.byte_replay50 reach52 --verify` and `python3 -Bm whole.byte_replay50 rotate53 verify ISSUE` in the corresponding stage with the graph-atlas root appended to PYTHONPATH. The twelve CSVs for the four WSDL exports, four original reachability tables, four supplementary checks and four rotation tables all matched fresh serializations. The original source tool and graphs are unchanged.
+
+## Two additional NetBeans loggers
+
+We replayed the two [singleton matches](ANCHORS20.md) sequentially on the original panel 20 classes, checking each full graph, the method export, original roots, exact logger identity and frame calls. In each case the additional method admits two recognized log calls. Neither changes whether the edited method is reachable.
+
+| Snapshot | Files / methods | New logger | Roots from frames (calls) | Positive data distances | Positive mixed call distances |
+|---|---:|---|---:|---:|---:|
+| NETBEANS-6401 | 38,318 / 465,904 | 321084, production, nine messages | 0 | 0 → 2 | 0 → 4 |
+| NETBEANS-3903 | 37,566 / 455,516 | 372611, outside production, one match | 217 | 174,123 → 174,123 | 333,909 → 333,908 |
+
+* [6401](results/anchor_paths54/NETBEANS-6401-receipt.csv) previously had no roots. Including the new root, the call component now contains five methods. Edit 46330 (registered 54,049) retains data and call depths −1 and −1. Graph SHA-256 `ee8c9c7294f744ee508831e738c461e3db7b0d36ab6ed7b41976b5a15e920078`.
+* [3903](results/anchor_paths54/NETBEANS-3903-receipt.csv) had 12 frame methods. The added logger was already at call depth 3 and data depth 15. It becomes a depth-zero call root. Counting roots gives 333,921 methods in both cases. The change of one in the positive count is not a lost path. Edit 51864 (registered 2,554) remains at data depth −1 and mixed call depth 3. Graph SHA-256 `c4b6377ad84b5979ac274fd89fbca089d65ba3c8693d55888b24c27f747b75d6`.
+
+The [comparison](results/anchor_paths54/comparison.csv) uses the verified original depth vectors. The unchanged ranks are reported for identification only. These two additions cannot determine the effects of obtaining full runtime logs.
+
+Use the full panel 20 stage from the ablation, its compiled classes, two processors, ParallelGC, 9,200 MiB heap and the same JVM options. Put anchor_paths54.py in the stage and append the current graph-atlas root to PYTHONPATH. Save and independently serialize each checkpoint before moving on.
+
+```sh
+export BIG_HEAP=9200
+export JAVA_TOOL_OPTIONS="-XX:NewRatio=12 -XX:-UseAdaptiveSizePolicy -XX:NewSize=512m -XX:MaxNewSize=512m"
+cd "$ST"
+for issue in NETBEANS-6401 NETBEANS-3903
+do
+    methods="$ST/whole/results/twentieth/methods.tsv.xz"
+    python3 -Bm whole.anchor_paths54 "$issue" "$methods"
+    python3 -Bm whole.byte_replay50 anchor_paths54 "$issue" "$methods"
+done
+cd "$R"
+python3 -Bm whole.anchor_delta54
+```
+
+All four checkpoint tables and the comparison matched byte for byte. The first snapshot also had a separate normal replay. The SHA-256 values of these files are recorded in [the index](../SHA256SUMS).

@@ -1,0 +1,3 @@
+issue,graph,logger,logCalls,frames,loggerCallBefore,loggerDataBefore,callRootsBefore,callRootsAfter,callBefore,callAfter,callDelta,dataBefore,dataAfter,dataDelta,callUnionBefore,callUnionAfter,id,registered,oldData,newData,oldCall,newCall
+NETBEANS-6401,ee8c9c7294f744ee508831e738c461e3db7b0d36ab6ed7b41976b5a15e920078,321084,2,0,-1,-1,0,1,0,4,4,0,2,2,0,5,46330,54049,-1,-1,-1,-1
+NETBEANS-3903,c4b6377ad84b5979ac274fd89fbca089d65ba3c8693d55888b24c27f747b75d6,372611,2,217,3,15,12,13,333909,333908,-1,174123,174123,0,333921,333921,51864,2554,-1,-1,3,3
