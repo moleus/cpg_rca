@@ -27,3 +27,81 @@
 Три сообщения видны в 93 отчётах. В 31 есть хотя бы три строки со временем, в семи — три разные секунды. В двух отчётах один UUID встречается в разных строках, но ни в одном он не сочетается с разными однозначными моментами времени по зарегистрированному правилу. UUID не гарантирует принадлежности одному запросу. Статистика не даёт полноты потока приложения. Измерить пропуски на этапе экспорта можно было бы при наличии независимого журнала до сборщика.
 
 [Подсчёт](quality21.py) повторяет прежние правила для сообщений, заголовков исключений и кадров. [Интервалы](availability21.py) описывают долю отчётов в отобранной выборке. В каждой из 20 000 итераций выбирается 31 репозиторий с возвращением, включая все его отчёты. Взяты квантили 0,025 и 0,975. Отдельно проверено исключение каждого проекта по одному. Эти описательные признаки не передаются модели.
+
+## Как повторить проверку до публикации результатов
+
+Использовались Python 3.13, Perl, Git и JDK 21 в облаке. Приложения проектов не исполнялись. Входы — зафиксированная версия [a67e4f4](https://github.com/moleus/cpg_rca/commit/a67e4f42bf6f7c7f5157e4f281a38f39b00751fc) и проверенные кэши прежних экспериментов. R обозначает каталог research/graph-atlas. OLDW — корень проверенного архива девятой серии, Z — каталог семнадцатой серии с classes и classes.sha. F — новый каталог в /dev/shm, U — приватный каталог квитанций и журналов. В PATH доступны java и javac одной версии. Каталоги и все переменные, кроме T, задаются абсолютными путями. Данные в D остаются закрытыми для ранжирования. Проверка целостности выгрузки использует git ls-files и объекты Git, включая файлы за пределами разреженной копии.
+
+```sh
+set -euo pipefail
+cd "$R"
+export PYTHONHASHSEED=0 GIT_NO_LAZY_FETCH=1 GIT_NO_REPLACE_OBJECTS=1
+export ATLAS_INTAKE=twentyfirst T=whole/results/twentyfirst
+export W="$F/w" ST="$F/reader" RUN="$F" BODY_CACHE="$F/body" TMPDIR="$F"
+export WHOLE_CLASSES="$Z/classes" D="$W/prospective-twentyfirst" I="$W/twentyfirst"
+export PYTHONPATH="$R:$R/whole" OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+mkdir -p "$D" "$I" "$U/pins" "$U/pages" "$BODY_CACHE"
+perl atlas/index_sums.pl --check
+sha256sum --quiet -c results/{sixteenth,seventeenth,eighteenth,nineteenth,twentieth,twentyfirst}-lock.sha256
+cut -d, -f1 results/twentyfirst-pairs.csv | tail -n +2 | cut -d- -f1 | sort -u > "$U/prefixes"
+while read -r p; do
+  perl atlas/pin_trees.pl "$I" twentyfirst.json "$p" > "$U/pins/$p"
+  perl atlas/intake_pages.pl "$I" "$p" > "$U/pages/$p"
+  grep "^$p," results/twentyfirst-cohort.csv | cmp - "$U/pages/$p"
+done < "$U/prefixes"
+bash atlas/nested21.sh "$I"
+perl atlas/modules21.pl "$I" | cmp - results/twentyfirst-modules.csv
+python3 -B whole/nested_blobs21.py "$I" > "$U/nested-blobs.csv"
+python3 -B whole/nested_blobs21.py "$I" | cmp - "$U/nested-blobs.csv"
+python3 -B whole/stage21.py
+python3 -B whole/register21.py > "$U/reader.sha"
+perl atlas/blind21.pl | cmp - "$ST/whole/blind21.py"
+cd "$ST"
+export PYTHONPATH="$ST:$ST/whole"
+sha256sum --quiet -c "$U/reader.sha"
+sha256sum --quiet -c "$Z/classes.sha"
+python3 -Bm unittest atlas.test_edit_owners whole.test_blind21 whole.test_quality20
+python3 -Bm whole.test_eval21 "$W"
+python3 -Bm atlas.fifteenth_blobs "$W" > "$U/blobs.csv"
+python3 -Bm whole.source21 "$W"
+python3 -Bm whole.quality21 "$W"
+sed 's/eighteenth/twentyfirst/g' "$R/atlas/project_observations.pl" > atlas/recheck41.pl
+perl atlas/recheck41.pl --twentyfirst "$W" 0 | cmp - results/twentyfirst-observations.csv
+perl atlas/recheck41.pl --twentyfirst "$W" 0 --opaque | cmp - results/twentyfirst-opaque.csv
+```
+
+Контрольный reader.sha и classes.sha сверяются двумя вызовами. При первом запуске общий вызов утилиты распознал один и два пробела в манифестах по-разному и счёл пробел частью пути. Раздельные проверки прошли без изменений файлов. Во время получения входов при автоматической упаковке Git кратковременно закончилось место в основном разделе. Все 31 зеркала и квитанции проверены повторно. Вся обработка снимков ведётся по одному полному снимку за раз, без отбора по размеру.
+
+Проверки прямого владельца, исходного ранга, синтетических расстояний, границы решения и анализа фрагментов прошли. В замороженном наборе atlas.test_state_links четыре теста из пяти проходят. Известная проверка test_keys ожидает только ключ, тогда как putIfAbsent распознаётся ещё и как запись свойства IfAbsent. Сборщик и веса не изменялись. Для старой панели отсутствие пар проверялось отдельно. На новой панели не делаем предположения о числе таких пар.
+
+При запуске из позднего коммита вспомогательные модули этой серии находятся в ST после stage21. В первом проходе quality21.py копировался отдельно в ST до анализа качества. Набор зарегистрированных читателей и его контрольные суммы от этого не изменились.
+
+## Подготовка признаков и графов
+
+Получены исходные признаки 178 задач из всех 31 проекта. Продолжение команд в ST. Служебный процесс prior по прежней процедуре формирует признаки и отдельные закрытые данные для последующей оценки. В экспорт передаются только признаки. Для слепого процесса каталог с разметкой не входит в список разрешённых путей.
+
+```sh
+mapfile -t all < <(cut -d, -f2 results/twentyfirst-census.csv | tail -n +2 | sort -u)
+test "${#all[@]}" = 31
+for repo in "${all[@]}"; do
+  JAVA_TOOL_OPTIONS="-XX:ActiveProcessorCount=2" python3 -Bm atlas.ninth "$W" projects "$repo"
+done
+python3 -Bm atlas.ninth "$W" prior
+for group in 1 2 3; do
+  case "$group" in
+    1) repos=("${all[@]:0:20}");;
+    2) repos=("${all[@]:20:7}");;
+    3) repos=("${all[@]:27}");;
+  esac
+  for view in prior all; do
+    python3 -Bm atlas.ninth_graph "$W" "$view" "${repos[@]}"
+  done
+  python3 -Bm whole.checkpoint21 "$W" "checkpoint_batch$group"
+done
+sha256sum "$D"/graphs-{prior,all}/*.all.{json,tsv.gz} > "$U/streams.sha"
+test "$(wc -l < "$U/streams.sha")" = 712
+sha256sum --quiet -c "$U/streams.sha"
+bash whole/gate21.sh
+```
+
+Разбиение по репозиториям служит сохранению промежуточных результатов. Три части охватывают 93, 50 и 35 отчётов. Файлы и методы внутри снимка не обрезаются. В prior используется исходная проекция наблюдений с первыми шестью привязками сообщений, первыми десятью кадров и без отдельного канала координат. В all берутся все доступные привязки и координаты. Оба режима сохраняют полную структуру. При проверке двух представлений сверяются родитель, пути, упорядоченные номера методов, узлы, рёбра, объявления, вызовы и контрольные суммы. В каждой промежуточной таблице остаются строки для всех снимков. Значение complete=0 обозначает ещё не построенный поток.
