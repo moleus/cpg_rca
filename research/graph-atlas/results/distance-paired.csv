@@ -1,0 +1,229 @@
+issue,repo,group,overlap,family,base,promoted,old86,earlier_best,new_orders,all_orders,selected
+BROOKLYN-108,brooklyn-server,distant,disjoint,state,1764,1497,0,1450,911,911,registered/distinct_remote
+BROOKLYN-120,brooklyn-server,near,disjoint,lifetime,9,230,1,9,8,8,registered/distinct registered/distinct_data initialized/distinct_data
+BROOKLYN-268,brooklyn-server,near,disjoint,state,43,12713,0,34,23,23,initialized/shuffled
+BROOKLYN-278,brooklyn-server,distant,disjoint,concurrency,84,74,0,84,31,31,registered/writer registered/argument
+BROOKLYN-313,brooklyn-server,distant,disjoint,recovery,6,1,1,4,1,1,registered/remote registered/connected registered/layers registered/data_first initialized/data_first
+BROOKLYN-351,brooklyn-server,distant,disjoint,checks,772,536,0,518,86,86,registered/unreached
+BROOKLYN-383,brooklyn-server,distant,disjoint,conversion,2,1,1,2,1,1,registered/remote registered/connected registered/layers registered/writer registered/argument initialized/remote initialized/connected initialized/layers initialized/writer initialized/argument
+BROOKLYN-453,brooklyn-server,distant,disjoint,conversion,882,879,0,786,521,521,initialized/data_first
+BROOKLYN-72,brooklyn-server,near,disjoint,concurrency,20,1361,0,20,11,11,registered/distinct_data
+CELEBORN-1424,celeborn,distant,disjoint,dispatch,80,43,0,80,25,25,registered/argument
+CELEBORN-2248,celeborn,unreached,disjoint,state,1,1,1,1,1,1,registered/base registered/eligible registered/remote registered/unreached registered/protected registered/layers registered/shuffled registered/distinct registered/distinct_data registered/distinct_remote
+CHUKWA-487,chukwa,distant,disjoint,concurrency,117,106,0,30,28,28,registered/layers
+CONNECTORS-1010,manifoldcf,distant,disjoint,conversion,977,916,0,977,384,384,registered/data_first
+CONNECTORS-1518,manifoldcf,near,disjoint,uncertain,546,9766,0,546,439,439,registered/shuffled
+CONNECTORS-478,manifoldcf,near,disjoint,recovery,85,5453,0,37,68,37,registered/shuffled
+CONNECTORS-583,manifoldcf,near,disjoint,recovery,39,5974,1,5,32,5,registered/shuffled
+CONTINUUM-1105,continuum,distant,disjoint,state,10,10,1,10,9,9,registered/connected
+CONTINUUM-1217,continuum,near,disjoint,checks,15,72,1,3,6,3,initialized/base initialized/eligible initialized/shuffled initialized/distinct initialized/distinct_data
+CONTINUUM-1219,continuum,distant,disjoint,planning,6,5,1,5,2,2,registered/layers initialized/layers
+CONTINUUM-1513,continuum,near,disjoint,checks,7,6,1,4,5,4,registered/connected
+CONTINUUM-1988,continuum,distant,disjoint,state,14,8,1,6,1,1,registered/data_first registered/writer registered/argument initialized/data_first initialized/writer initialized/argument
+CONTINUUM-2207,continuum,distant,disjoint,state,23,16,0,17,7,7,initialized/data_first
+DIRSERVER-1894,directory-server,distant,disjoint,concurrency,1,1,1,1,1,1,registered/base registered/eligible registered/remote registered/connected registered/protected registered/layers registered/shuffled initialized/base initialized/eligible initialized/remote initialized/connected initialized/protected initialized/layers initialized/shuffled initialized/distinct initialized/distinct_data initialized/distinct_remote
+DIRSERVER-624,directory-server,near,disjoint,concurrency,39,17,0,14,4,4,registered/writer registered/argument initialized/argument
+DRILL-1339,drill,near,shared,state,16,41,1,4,13,4,registered/distinct registered/distinct_data
+DRILL-1878,drill,near,shared,conversion,1,15909,1,1,1,1,registered/base registered/eligible registered/protected registered/shuffled registered/distinct registered/distinct_data registered/distinct_remote initialized/base initialized/eligible initialized/protected initialized/shuffled initialized/distinct initialized/distinct_data initialized/distinct_remote
+DRILL-1948,drill,distant,shared,conversion,1732,1476,0,1732,1033,1033,registered/connected
+DRILL-2197,drill,distant,shared,conversion,129,101,0,129,79,79,registered/data_first
+DRILL-2366,drill,distant,shared,conversion,199,127,0,199,84,84,registered/data_first
+DRILL-2375,drill,distant,shared,state,71,35,0,71,30,30,registered/connected
+DRILL-2590,drill,unreached,shared,conversion,355,181,0,355,17,17,registered/unreached
+DRILL-2758,drill,distant,shared,lifetime,216,206,0,174,138,138,initialized/connected
+DRILL-3045,drill,distant,shared,checks,99,50,0,12,20,12,initialized/writer
+DRILL-3245,drill,unreached,shared,recovery,9,7,1,9,1,1,registered/unreached initialized/unreached
+DRILL-3554,drill,unreached,shared,conversion,460,194,0,460,16,16,registered/unreached
+DRILL-3714,drill,near,shared,concurrency,1,1,1,1,1,1,registered/base registered/eligible registered/remote registered/connected registered/protected registered/layers registered/shuffled initialized/base initialized/eligible initialized/remote initialized/connected initialized/protected initialized/layers initialized/shuffled initialized/data_first initialized/distinct initialized/distinct_data initialized/distinct_remote
+DRILL-3944,drill,near,shared,planning,2428,20303,0,1717,2225,1717,registered/shuffled
+DRILL-405,drill,distant,shared,state,10,6,1,10,2,2,registered/layers
+DRILL-4678,drill,distant,shared,dispatch,60,53,0,39,3,3,registered/unreached initialized/unreached
+DRILL-4785,drill,distant,shared,planning,95,83,0,95,57,57,registered/distinct_remote
+DRILL-4964,drill,unreached,shared,lifetime,8,6,1,5,1,1,registered/unreached initialized/unreached
+DRILL-5032,drill,near,shared,state,14,93,0,14,11,11,initialized/distinct initialized/distinct_data
+DRILL-5117,drill,distant,shared,planning,5716,4481,0,4212,2137,2137,registered/data_first
+DRILL-5164,drill,distant,shared,planning,1,1,1,1,1,1,registered/base registered/eligible registered/remote registered/connected registered/protected registered/layers registered/shuffled registered/data_first registered/writer registered/argument registered/distinct registered/distinct_data registered/distinct_remote initialized/argument
+DRILL-5544,drill,distant,shared,lifetime,164,104,0,58,53,53,initialized/distinct_remote
+DRILL-5564,drill,near,shared,concurrency,1297,28133,0,780,987,780,registered/distinct_data
+DRILL-5590,drill,near,shared,conversion,241,4232,0,241,186,186,registered/distinct_data
+DRILL-6734,drill,distant,shared,planning,434,406,0,434,292,292,registered/data_first
+DRILL-6746,drill,distant,shared,concurrency,581,360,0,581,329,329,registered/connected
+DRILL-6764,drill,unreached,shared,planning,2687,1914,0,2687,323,323,registered/unreached
+DRILL-6999,drill,near,shared,conversion,3,9,1,1,3,1,registered/base registered/eligible registered/protected registered/shuffled registered/distinct registered/distinct_data
+DRILL-7153,drill,distant,shared,dispatch,2,2,1,2,1,1,registered/connected initialized/connected
+DRILL-7154,drill,distant,shared,planning,2070,1851,0,2070,1104,1104,registered/data_first
+DRILL-7440,drill,distant,shared,planning,15,7,0,14,3,3,initialized/data_first
+DRILL-7919,drill,near,shared,dispatch,2294,5044,0,1756,604,604,registered/unreached
+DRILL-794,drill,distant,shared,conversion,100,75,0,100,51,51,registered/data_first
+DRILL-802,drill,near,shared,conversion,46,10863,1,4,37,4,registered/distinct_data
+EMPIREDB-59,empire-db,distant,disjoint,conversion,75,16,0,75,8,8,initialized/connected
+FALCON-1052,falcon,distant,disjoint,conversion,1246,1167,0,599,662,599,registered/data_first
+FALCON-1244,falcon,distant,disjoint,checks,106,79,0,106,31,31,initialized/layers
+FALCON-1402,falcon,near,disjoint,state,87,3763,0,87,77,77,registered/shuffled
+FALCON-1487,falcon,near,disjoint,checks,110,3931,0,110,71,71,registered/distinct_data
+FALCON-1702,falcon,near,disjoint,conversion,7,4964,1,1,6,1,registered/shuffled
+FALCON-1716,falcon,near,disjoint,lifetime,89,5011,0,89,60,60,registered/distinct_data
+FALCON-1743,falcon,distant,disjoint,conversion,16,16,0,16,12,12,registered/data_first initialized/data_first
+FALCON-1758,falcon,distant,disjoint,lifetime,369,297,0,316,168,168,initialized/layers
+FALCON-1882,falcon,near,disjoint,conversion,37,5268,0,16,35,16,registered/shuffled
+FALCON-1969,falcon,distant,disjoint,recovery,1872,1542,0,1872,1418,1418,registered/connected
+FALCON-1986,falcon,distant,disjoint,conversion,360,311,0,350,177,177,registered/distinct_remote
+FALCON-2084,falcon,distant,disjoint,checks,76,71,0,76,66,66,registered/connected initialized/connected
+FALCON-2125,falcon,unreached,disjoint,uncertain,1326,1314,0,1326,105,105,registered/unreached
+FALCON-2280,falcon,near,disjoint,checks,6,489,1,2,5,2,registered/distinct_data
+FALCON-577,falcon,unreached,disjoint,conversion,2046,1349,0,2046,322,322,registered/unreached
+FALCON-616,falcon,distant,disjoint,recovery,134,101,0,134,47,47,registered/data_first
+FALCON-702,falcon,near,disjoint,checks,143,2761,1,2,45,2,initialized/distinct_data
+FALCON-760,falcon,near,disjoint,conversion,3,2,1,2,1,1,registered/data_first initialized/shuffled initialized/data_first
+FALCON-829,falcon,distant,disjoint,recovery,11,10,1,10,9,9,initialized/remote initialized/connected initialized/protected
+FREEMARKER-42,freemarker,distant,disjoint,dispatch,3446,3323,0,1980,1698,1698,initialized/layers
+GOBBLIN-905,gobblin,near,disjoint,lifetime,2,12996,1,2,2,2,registered/base registered/eligible registered/protected registered/shuffled registered/distinct registered/distinct_data initialized/base initialized/eligible initialized/protected initialized/shuffled initialized/distinct initialized/distinct_data initialized/distinct_remote
+HAMA-633,hama,distant,disjoint,concurrency,2,1,1,1,1,1,registered/remote registered/connected registered/layers initialized/base initialized/eligible initialized/remote initialized/connected initialized/protected initialized/layers initialized/shuffled initialized/distinct_remote
+HAMA-805,hama,near,disjoint,lifetime,265,3197,0,206,235,206,initialized/shuffled
+HAMA-950,hama,distant,disjoint,uncertain,1308,1298,0,1308,1032,1032,registered/connected
+HAMA-973,hama,distant,disjoint,state,6,2,1,6,2,2,registered/remote registered/connected registered/layers registered/data_first registered/writer registered/argument initialized/remote initialized/connected initialized/layers initialized/data_first initialized/writer initialized/argument
+HOP-4059,hop,near,disjoint,dispatch,43,95,0,43,28,28,initialized/data_first
+HOP-4189,hop,near,disjoint,conversion,1,34009,1,1,1,1,registered/base registered/eligible registered/protected registered/shuffled registered/distinct registered/distinct_data registered/distinct_remote
+HOP-4489,hop,near,disjoint,conversion,1,33105,1,1,1,1,registered/base registered/eligible registered/protected registered/shuffled registered/distinct registered/distinct_data registered/distinct_remote
+HTTPCLIENT-1340,httpcomponents-client,near,disjoint,lifetime,179,2957,0,161,179,161,registered/base registered/eligible
+HTTPCLIENT-2364,httpcomponents-client,distant,disjoint,lifetime,22,22,0,22,18,18,registered/connected initialized/connected
+IVY-257,ant-ivy,distant,disjoint,recovery,765,645,0,765,539,539,registered/connected
+IVY-59,ant-ivy,near,disjoint,lifetime,2,801,1,1,2,1,registered/base registered/eligible registered/protected registered/distinct registered/distinct_data registered/distinct_remote
+JDO-246,db-jdo,unreached,disjoint,nonmethod,643,550,0,643,281,281,registered/unreached
+JSPWIKI-102,jspwiki,near,disjoint,checks,2,2602,1,1,1,1,initialized/distinct_data
+JSPWIKI-1171,jspwiki,distant,disjoint,state,5,5,1,5,2,2,registered/layers
+JSPWIKI-932,jspwiki,distant,disjoint,concurrency,1923,1367,0,1283,1140,1140,registered/connected
+JUDDI-91,juddi,distant,disjoint,conversion,19,19,0,19,10,10,registered/unreached
+JUDDI-985,juddi,unreached,disjoint,uncertain,1380,999,0,1380,195,195,registered/unreached
+KNOX-2641,knox,distant,disjoint,state,64,64,0,64,61,61,registered/connected
+LENS-296,lens,distant,disjoint,checks,107,47,0,106,18,18,registered/argument
+LENS-342,lens,near,disjoint,checks,3,85,1,2,2,2,registered/distinct registered/distinct_data
+LENS-427,lens,unreached,disjoint,checks,197,156,0,197,20,20,registered/unreached
+LENS-433,lens,distant,disjoint,conversion,152,87,0,152,34,34,registered/data_first
+LENS-439,lens,near,disjoint,concurrency,17,110,1,1,14,1,initialized/shuffled initialized/distinct initialized/distinct_data
+LENS-703,lens,distant,disjoint,conversion,19,11,0,19,11,11,registered/remote registered/connected
+LENS-92,lens,near,disjoint,conversion,56,3215,1,1,32,1,registered/distinct_data
+MARMOTTA-298,marmotta,near,disjoint,state,8,8577,1,1,2,1,initialized/distinct_data
+MARMOTTA-657,marmotta,near,disjoint,planning,26,10270,0,22,21,21,initialized/shuffled
+MASSEMBLY-333,maven-assembly-plugin,distant,disjoint,checks,76,74,0,61,66,61,registered/connected
+MASSEMBLY-510,maven-assembly-plugin,distant,disjoint,conversion,5,5,1,4,4,4,registered/connected
+MASSEMBLY-855,maven-assembly-plugin,distant,disjoint,state,24,24,0,23,11,11,initialized/layers
+MCHECKSTYLE-205,maven-checkstyle-plugin,near,disjoint,checks,7,16,1,2,5,2,registered/distinct_data initialized/distinct_data
+MCHECKSTYLE-26,maven-checkstyle-plugin,unreached,disjoint,recovery,1,1,1,1,1,1,registered/base registered/eligible registered/remote registered/unreached registered/protected registered/layers registered/data_first registered/writer registered/argument registered/distinct registered/distinct_data registered/distinct_remote initialized/base initialized/eligible initialized/remote initialized/unreached initialized/protected initialized/layers initialized/data_first initialized/writer initialized/argument initialized/distinct initialized/distinct_data initialized/distinct_remote
+MPIR-158,maven-project-info-reports-plugin,distant,disjoint,planning,9,7,1,2,3,2,registered/data_first initialized/data_first
+MPMD-320,maven-pmd-plugin,distant,disjoint,conversion,9,4,1,8,2,2,registered/layers initialized/layers
+MRELEASE-1022,maven-release,near,disjoint,checks,50,179,0,48,47,47,registered/shuffled
+MRELEASE-232,maven-release,distant,disjoint,checks,122,122,0,113,110,110,registered/shuffled
+MRELEASE-364,maven-release,distant,disjoint,checks,5,3,1,5,3,3,registered/remote registered/connected registered/shuffled registered/data_first registered/writer registered/argument
+MRELEASE-618,maven-release,near,disjoint,state,17,407,1,9,12,9,initialized/distinct
+MRELEASE-697,maven-release,near,disjoint,state,42,391,0,33,31,31,registered/shuffled
+MSHADE-366,maven-shade-plugin,distant,disjoint,checks,4,4,1,4,4,4,registered/base registered/eligible registered/remote registered/connected registered/protected registered/shuffled registered/data_first registered/writer registered/argument registered/distinct registered/distinct_data registered/distinct_remote
+NUTCH-2386,nutch,distant,disjoint,conversion,531,358,0,531,293,293,initialized/connected
+NUTCH-3174,nutch,distant,disjoint,lifetime,2,1,1,1,1,1,registered/remote registered/connected registered/layers registered/data_first registered/writer registered/argument registered/distinct_remote initialized/base initialized/eligible initialized/remote initialized/connected initialized/protected initialized/layers initialized/shuffled initialized/data_first initialized/writer initialized/argument initialized/distinct initialized/distinct_data initialized/distinct_remote
+ODE-176,ode,near,disjoint,concurrency,1,5808,1,1,1,1,registered/base registered/eligible registered/protected registered/shuffled registered/distinct registered/distinct_data initialized/base initialized/eligible initialized/protected initialized/shuffled initialized/distinct initialized/distinct_data
+ODE-177,ode,distant,disjoint,conversion,37,31,0,31,23,23,initialized/connected
+ODE-194,ode,near,disjoint,recovery,3,3,1,1,1,1,registered/layers
+ODE-482,ode,distant,disjoint,lifetime,3,3,1,3,3,3,registered/base registered/eligible registered/remote registered/connected registered/unreached registered/protected registered/shuffled registered/writer registered/argument initialized/unreached
+ODE-49,ode,distant,disjoint,checks,40,33,0,40,32,32,registered/connected
+ODE-601,ode,near,disjoint,conversion,303,6655,0,303,238,238,registered/distinct_data
+ODE-65,ode,distant,disjoint,state,473,450,0,378,75,75,registered/unreached
+ODE-894,ode,unreached,disjoint,state,1640,1358,0,1403,308,308,registered/unreached
+OODT-427,oodt,distant,disjoint,checks,3,3,1,3,2,2,registered/layers
+OODT-7,oodt,distant,disjoint,conversion,7,5,1,1,2,1,registered/writer registered/argument
+OWB-1220,openwebbeans,distant,disjoint,conversion,2,2,1,2,2,2,registered/base registered/eligible registered/remote registered/connected registered/protected registered/shuffled registered/writer registered/argument registered/distinct registered/distinct_data registered/distinct_remote initialized/base initialized/eligible initialized/remote initialized/connected initialized/protected initialized/shuffled initialized/writer initialized/argument initialized/distinct initialized/distinct_data initialized/distinct_remote
+PARQUET-363,parquet-java,distant,disjoint,checks,51,26,0,51,10,10,initialized/writer
+PDFBOX-1323,pdfbox,near,shared,dispatch,6,112,1,1,1,1,initialized/base initialized/eligible initialized/protected initialized/shuffled initialized/distinct
+PDFBOX-1595,pdfbox,near,shared,conversion,1,1140,1,1,1,1,registered/base registered/eligible registered/protected registered/shuffled registered/distinct registered/distinct_data registered/distinct_remote initialized/base initialized/eligible initialized/protected initialized/shuffled initialized/distinct initialized/distinct_data initialized/distinct_remote
+PDFBOX-2214,pdfbox,distant,shared,checks,287,261,0,180,227,180,initialized/layers
+PDFBOX-3377,pdfbox,near,shared,conversion,19,87,1,7,13,7,registered/distinct
+PDFBOX-3742,pdfbox,near,shared,conversion,40,7985,0,20,36,20,registered/shuffled
+PDFBOX-412,pdfbox,distant,shared,dispatch,594,392,0,594,287,287,registered/data_first
+PDFBOX-5350,pdfbox,distant,shared,conversion,735,677,0,707,348,348,registered/distinct_remote
+PDFBOX-5905,pdfbox,near,shared,checks,1,9851,1,1,1,1,registered/base registered/eligible registered/protected registered/shuffled registered/distinct registered/distinct_data initialized/base initialized/eligible initialized/protected initialized/shuffled initialized/distinct initialized/distinct_data initialized/distinct_remote
+PDFBOX-6008,pdfbox,near,shared,state,520,1530,0,89,301,89,registered/distinct_data
+PHOENIX-1005,phoenix,distant,shared,state,27,25,0,22,18,18,initialized/connected
+PHOENIX-4171,phoenix,near,shared,nonmethod,2529,13824,0,2125,1838,1838,registered/shuffled
+PHOENIX-4289,phoenix,near,shared,conversion,4,2,1,4,1,1,registered/writer registered/argument initialized/writer initialized/argument
+PHOENIX-4960,phoenix,near,shared,state,5,16152,1,5,4,4,registered/distinct registered/distinct_data
+PIG-1064,pig,distant,shared,planning,274,201,0,274,154,154,initialized/data_first
+PIG-1289,pig,near,shared,planning,129,7563,0,129,124,124,registered/shuffled
+PIG-153,pig,near,shared,state,6,1762,1,1,5,1,registered/distinct registered/distinct_data initialized/distinct initialized/distinct_data
+PIG-1591,pig,distant,shared,recovery,459,456,0,156,163,156,initialized/layers
+PIG-1731,pig,distant,shared,planning,4604,4125,0,4461,3773,3773,registered/connected
+PIG-1739,pig,near,shared,recovery,5,7885,1,3,4,3,initialized/base initialized/eligible initialized/protected initialized/shuffled initialized/distinct initialized/distinct_data
+PIG-174,pig,distant,shared,lifetime,9,7,1,9,1,1,registered/argument initialized/argument
+PIG-1917,pig,distant,shared,conversion,1915,1909,0,1915,1720,1720,registered/connected
+PIG-2122,pig,unreached,shared,conversion,4,4,1,4,4,4,registered/base registered/eligible registered/remote registered/connected registered/unreached registered/protected registered/layers registered/shuffled registered/data_first registered/writer registered/argument registered/distinct registered/distinct_data registered/distinct_remote initialized/base initialized/eligible initialized/remote initialized/connected initialized/unreached initialized/protected initialized/layers initialized/shuffled initialized/data_first initialized/writer initialized/argument initialized/distinct initialized/distinct_data initialized/distinct_remote
+PIG-2606,pig,distant,shared,planning,390,378,0,266,168,168,initialized/data_first
+PIG-2741,pig,near,shared,checks,2,5,1,1,2,1,registered/base registered/eligible registered/protected registered/shuffled initialized/base initialized/eligible initialized/protected initialized/shuffled
+PIG-315,pig,distant,shared,conversion,10,8,1,10,8,8,registered/remote registered/connected registered/writer registered/argument initialized/remote initialized/connected initialized/writer initialized/argument
+PIG-3552,pig,near,shared,dispatch,550,681,0,42,337,42,registered/distinct_data
+PIG-399,pig,distant,shared,planning,671,533,0,407,182,182,registered/argument
+PIG-416,pig,near,shared,planning,10,263,1,8,10,8,registered/base registered/eligible registered/shuffled
+PIG-428,pig,distant,shared,planning,419,331,0,349,100,100,registered/argument
+PIG-452,pig,distant,shared,checks,300,215,0,126,121,121,initialized/writer
+PIG-454,pig,near,shared,state,23,2983,0,20,22,20,registered/shuffled
+PIG-5019,pig,distant,shared,recovery,13,5,0,12,3,3,initialized/connected
+PIG-522,pig,distant,shared,conversion,176,136,0,127,65,65,initialized/argument
+PIG-5335,pig,distant,shared,conversion,3,2,1,3,2,2,registered/remote registered/connected registered/layers registered/data_first registered/argument registered/distinct_remote
+PIG-537,pig,distant,shared,planning,429,320,0,411,118,118,registered/argument
+PIG-5383,pig,distant,shared,conversion,7594,5938,0,5901,5324,5324,registered/connected
+PIG-790,pig,distant,shared,recovery,1,1,1,1,1,1,registered/base registered/eligible registered/remote registered/connected registered/protected registered/layers registered/shuffled registered/writer registered/argument registered/distinct registered/distinct_data registered/distinct_remote initialized/base initialized/eligible initialized/remote initialized/connected initialized/protected initialized/layers initialized/shuffled initialized/writer initialized/argument initialized/distinct initialized/distinct_data initialized/distinct_remote
+PIG-913,pig,near,shared,planning,147,4872,0,147,122,122,registered/shuffled
+PLC4X-163,plc4x,distant,disjoint,conversion,1937,1751,0,1937,499,499,registered/unreached
+QPID-1144,qpid-broker-j,near,disjoint,lifetime,127,65,0,43,19,19,initialized/layers
+QPID-2152,qpid-broker-j,distant,disjoint,concurrency,5,1,1,4,1,1,registered/remote registered/connected registered/layers
+QPID-2349,qpid-broker-j,near,disjoint,state,1,1,1,1,1,1,registered/base registered/eligible registered/remote registered/connected registered/protected registered/layers registered/shuffled registered/data_first registered/writer registered/argument registered/distinct registered/distinct_data registered/distinct_remote initialized/base initialized/eligible initialized/remote initialized/connected initialized/protected initialized/layers initialized/shuffled initialized/data_first initialized/writer initialized/argument initialized/distinct initialized/distinct_data initialized/distinct_remote
+QPID-300,qpid-broker-j,distant,disjoint,recovery,1,1,1,1,1,1,registered/base registered/eligible registered/remote registered/connected registered/protected registered/layers registered/shuffled registered/data_first registered/distinct registered/distinct_data registered/distinct_remote initialized/base initialized/eligible initialized/remote initialized/connected initialized/protected initialized/layers initialized/shuffled initialized/data_first initialized/distinct initialized/distinct_data initialized/distinct_remote
+QPID-3498,qpid-broker-j,distant,disjoint,lifetime,757,609,0,757,551,551,registered/connected
+QPID-5184,qpid-broker-j,distant,disjoint,conversion,3108,2828,0,552,675,552,registered/data_first
+QPID-5205,qpid-broker-j,distant,disjoint,conversion,157,149,0,157,142,142,registered/connected
+QPID-5372,qpid-broker-j,near,disjoint,lifetime,3,68,1,3,3,3,registered/base registered/eligible registered/protected registered/shuffled registered/distinct registered/distinct_data registered/distinct_remote initialized/base initialized/eligible initialized/protected initialized/shuffled initialized/distinct initialized/distinct_data initialized/distinct_remote
+QPID-5787,qpid-broker-j,near,disjoint,lifetime,13,235,1,8,8,8,registered/distinct registered/distinct_data
+QPID-5791,qpid-broker-j,near,disjoint,concurrency,7,23448,1,6,7,6,registered/base registered/eligible registered/shuffled initialized/base initialized/eligible initialized/shuffled
+QPID-6018,qpid-broker-j,unreached,disjoint,checks,174,144,0,174,16,16,registered/unreached
+QPID-6066,qpid-broker-j,distant,disjoint,checks,462,413,0,432,322,322,initialized/layers
+QPID-6331,qpid-broker-j,distant,disjoint,lifetime,2886,2616,0,202,362,202,registered/writer
+QPID-6466,qpid-broker-j,distant,disjoint,state,1,1,1,1,1,1,registered/base registered/eligible registered/remote registered/connected registered/protected registered/layers registered/shuffled registered/distinct registered/distinct_data registered/distinct_remote initialized/base initialized/eligible initialized/remote initialized/connected initialized/protected initialized/layers initialized/shuffled initialized/distinct initialized/distinct_data initialized/distinct_remote
+QPID-6865,qpid-broker-j,distant,disjoint,concurrency,1326,1053,0,926,654,654,initialized/connected
+QPID-6898,qpid-broker-j,distant,disjoint,checks,37,37,0,34,29,29,initialized/connected
+QPID-6968,qpid-broker-j,unreached,disjoint,state,1859,1552,0,1541,163,163,initialized/unreached
+QPID-7196,qpid-broker-j,distant,disjoint,concurrency,2315,1874,0,683,1593,683,registered/connected
+QPID-7857,qpid-broker-j,near,disjoint,conversion,3,1,1,3,1,1,registered/remote registered/connected registered/layers registered/data_first initialized/remote initialized/connected initialized/layers initialized/data_first
+QPID-8106,qpid-broker-j,distant,disjoint,concurrency,449,445,0,403,362,362,initialized/connected
+QPID-8130,qpid-broker-j,distant,disjoint,conversion,830,644,0,200,459,200,initialized/connected
+QPID-8344,qpid-broker-j,distant,disjoint,conversion,5,4,1,1,1,1,initialized/base initialized/eligible initialized/remote initialized/connected initialized/protected initialized/layers initialized/shuffled initialized/distinct initialized/distinct_data initialized/distinct_remote
+ROL-1916,roller,distant,disjoint,checks,11,9,1,5,2,2,registered/data_first
+ROL-2075,roller,unreached,disjoint,conversion,7,7,1,5,3,3,registered/unreached initialized/unreached
+SCB-2255,servicecomb-java-chassis,distant,disjoint,lifetime,3,3,1,1,2,1,registered/layers registered/distinct registered/distinct_remote initialized/layers
+SCB-2857,servicecomb-java-chassis,distant,disjoint,lifetime,1570,1449,0,1185,1277,1185,registered/connected
+SCB-699,servicecomb-java-chassis,near,disjoint,checks,12,4997,0,12,12,12,registered/base registered/eligible registered/shuffled
+SCM-216,maven-scm,distant,disjoint,conversion,9,3,1,9,3,3,registered/remote registered/connected registered/layers registered/writer registered/argument
+SCM-441,maven-scm,distant,disjoint,checks,267,240,0,46,40,40,registered/argument
+SCM-584,maven-scm,near,disjoint,checks,1,15,1,1,1,1,registered/base registered/eligible registered/protected registered/shuffled registered/distinct registered/distinct_data initialized/base initialized/eligible initialized/protected initialized/shuffled initialized/distinct initialized/distinct_data
+SUREFIRE-1614,maven-surefire,distant,disjoint,lifetime,406,389,0,406,343,343,registered/connected
+SUREFIRE-1800,maven-surefire,distant,disjoint,checks,31,24,0,23,17,17,initialized/remote initialized/connected
+SUREFIRE-1869,maven-surefire,distant,disjoint,conversion,15,15,0,15,15,15,registered/base registered/eligible registered/remote registered/connected registered/protected registered/shuffled registered/argument registered/distinct registered/distinct_data registered/distinct_remote
+SUREFIRE-2063,maven-surefire,distant,disjoint,conversion,2378,1877,0,670,1544,670,registered/connected
+SUREFIRE-2135,maven-surefire,near,disjoint,conversion,155,2878,0,153,120,120,registered/distinct_data
+SYNAPSE-1015,synapse,near,disjoint,concurrency,166,136,0,100,11,11,initialized/writer
+SYNAPSE-131,synapse,unreached,disjoint,uncertain,497,485,0,497,437,437,registered/unreached
+SYNAPSE-136,synapse,unreached,disjoint,uncertain,139,139,0,121,98,98,initialized/unreached
+SYNAPSE-692,synapse,distant,disjoint,lifetime,5,4,1,1,1,1,registered/data_first registered/writer initialized/data_first initialized/writer
+SYNAPSE-887,synapse,unreached,disjoint,state,78,78,0,76,76,76,initialized/base initialized/eligible initialized/remote initialized/connected initialized/unreached initialized/protected initialized/layers initialized/shuffled initialized/data_first initialized/writer initialized/argument initialized/distinct initialized/distinct_data initialized/distinct_remote
+TWILL-120,twill,near,disjoint,conversion,1,1,1,1,1,1,registered/base registered/eligible registered/remote registered/unreached registered/protected registered/layers registered/shuffled registered/distinct registered/distinct_data registered/distinct_remote initialized/base initialized/eligible initialized/remote initialized/unreached initialized/protected initialized/layers initialized/shuffled initialized/distinct initialized/distinct_data initialized/distinct_remote
+USERGRID-1056,usergrid,distant,disjoint,state,1061,1029,0,584,685,584,registered/layers
+USERGRID-644,usergrid,unreached,disjoint,conversion,581,423,0,202,28,28,initialized/unreached
+USERGRID-647,usergrid,distant,disjoint,uncertain,2486,2103,0,2486,1414,1414,registered/connected
+WHIRR-363,whirr,distant,disjoint,state,4,3,1,2,1,1,registered/unreached initialized/remote initialized/unreached initialized/layers initialized/data_first initialized/writer initialized/argument
+ZEPPELIN-135,zeppelin,near,disjoint,concurrency,1,1,1,1,1,1,registered/base registered/eligible registered/remote registered/connected registered/protected registered/layers registered/shuffled registered/data_first registered/writer registered/distinct registered/distinct_data registered/distinct_remote initialized/base initialized/eligible initialized/remote initialized/connected initialized/protected initialized/layers initialized/shuffled initialized/data_first initialized/writer initialized/distinct initialized/distinct_data initialized/distinct_remote
+ZEPPELIN-1833,zeppelin,unreached,disjoint,lifetime,196,84,0,130,8,8,registered/unreached
+ZEPPELIN-2048,zeppelin,near,disjoint,state,34,5909,0,28,26,26,registered/distinct registered/distinct_data
+ZEPPELIN-2515,zeppelin,distant,disjoint,lifetime,15,15,1,7,2,2,registered/data_first initialized/data_first
+ZEPPELIN-286,zeppelin,near,disjoint,lifetime,1,1,1,1,1,1,registered/base registered/eligible registered/remote registered/connected registered/protected registered/layers registered/shuffled registered/distinct_remote initialized/remote initialized/connected initialized/layers
+ZEPPELIN-2988,zeppelin,near,disjoint,recovery,16,3,1,9,1,1,initialized/data_first
+ZEPPELIN-3818,zeppelin,distant,disjoint,uncertain,126,116,0,126,46,46,registered/distinct_remote
+ZEPPELIN-4072,zeppelin,near,disjoint,checks,40,9186,0,31,29,29,registered/distinct registered/distinct_data
+ZEPPELIN-449,zeppelin,near,disjoint,lifetime,38,36,0,32,27,27,initialized/connected
+ZEPPELIN-5049,zeppelin,near,disjoint,concurrency,82,791,0,82,76,76,registered/shuffled registered/distinct_data
+ZEPPELIN-5897,zeppelin,near,disjoint,checks,2,2,1,2,1,1,registered/data_first initialized/data_first

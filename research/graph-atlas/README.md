@@ -1,10 +1,16 @@
 # RCA graph atlas — 2026-12-19
 
+[The independent review](nineteenth-review.md) traces the only primary Top 10 hit to a constructor enclosing the edited callback. The callback ranks 14th. [Controlled executions](state-trials.md) test field lifetime, local aliases and repeated writes.
+
+[Distance results](distance-results.md) show five gains on 145 distant or disconnected reports, with 23 losses on 83 nearby reports. The score based only on the two recorded graph profiles has a worst-tie ceiling of 50/145. [The next comparison](recurrent-plan.md) tests methods that score highly across different reports.
+
+[Source grouping and rotating observations](scope-results.md) recover many compiler bindings. All 28 edited Synapse methods retain their original distances.
+
 [The nineteenth intake](nineteenth-audit.md) found one of six primary cases under both the registered baseline and the new ranking. All 11 edited methods entered the full candidate pool. Only two would survive hard filtering.
 
 [Full repository coverage](file-coverage.md) includes all 70 parent trees and eight nested dependencies. In TRAFODION-5 the Java edit only corrects a spelling error. The behavioral change is in C++.
 
-[The 145 distant or disconnected reports](strict-depth.md) have 650 mapped edits. The hard filter keeps 35. Even the union of 86 prior Top 10 lists covers only 43 reports. [The next experiment](distance-plan.md) tests whether prioritizing distant declarations helps.
+[The 145 distant or disconnected reports](strict-depth.md) have 650 mapped edits. The hard filter keeps 35. Even the union of 86 prior Top 10 lists covers only 43 reports. [The distance protocol](distance-plan.md) tests whether prioritizing distant declarations helps.
 
 [Reviewing four distant Synapse reports](synapse-review.md) separates logging changes from state updates and checks how a direct caller can escape observation. [Observation probes](observation-probes.md) test runtime state and whether source literals recover missing log sites.
 

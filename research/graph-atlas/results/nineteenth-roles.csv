@@ -1,0 +1,18 @@
+issue,id,role,evidence
+CAUSEWAY-435,17218,behavior,Uses the enum superclass for constant-specific overrides
+CAUSEWAY-947,5909,uncertain,Changes the append interface and handles an I/O failure
+CAUSEWAY-947,6061,support,Changes the argument used for the separator
+CAUSEWAY-947,6062,support,Adapts the string builder construction
+CAUSEWAY-947,6063,support,Adapts the string builder construction
+CAUSEWAY-947,6064,support,Adapts the string builder construction
+COCOON-2076,17199,behavior,Reloads the cached map when the application startup time changes
+GERONIMO-586,7643,unassessed,Aggregate evaluation only
+JOSHUA-287,660,behavior,Delegates native initialization to a helper during construction
+JOSHUA-287,659,behavior,Delegates native initialization to a helper during construction
+JOSHUA-287,708,support,Changes access to the pool cleanup API
+JOSHUA-287,706,support,Changes access to the pool in the scoring path
+TRAFODION-5,36115,incidental,Spelling change in Java with separate native behavior change
+WAVE-332,6345,behavior,Copies the personal wave view before handing it to the caller
+WAVE-333,6357,enclosing,Every affected position belongs to the nested apply method
+WAVE-333,6358,behavior,Builds the view from the in-memory wave population
+WAVE-333,6420,incidental,Replaces access through a getter with the same backing field

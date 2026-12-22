@@ -72,11 +72,21 @@ def check(wave):
                 uncovered += sum(
                     not any(touches(lo, hi, a, n) for lo, hi in spans) for a, n in hunks
                 )
-                j.update(
-                    (f, lo, hi)
-                    for lo, hi in spans
-                    if any(touches(lo, hi, a, n) for a, n in hunks)
-                )
+                if collection(wave) == "twentieth":
+                    direct = set()
+                    for a, n in hunks:
+                        for point in range(a, a + max(1, n)):
+                            inside = [(l, h) for l, h in spans if touches(l, h, point, min(n, 1))]
+                            for lo, hi in inside:
+                                if not any(lo <= l and h <= hi and h - l < hi - lo for l, h in inside):
+                                    direct.add((lo, hi))
+                    j.update((f, lo, hi) for lo, hi in spans if (lo, hi) in direct)
+                else:
+                    j.update(
+                        (f, lo, hi)
+                        for lo, hi in spans
+                        if any(touches(lo, hi, a, n) for a, n in hunks)
+                    )
             t = Counter()
             for g in d["gold"]:
                 f, span = g.rsplit(":", 1)

@@ -1,4 +1,5 @@
 from .sets import collection, prospective
+from .edit_owners import file_labels
 from .target_paths import production_for
 import os, re, json, gzip, math
 from pathlib import Path
@@ -165,17 +166,16 @@ def external_gold(r, g):
     ]
     assert len(files) == int(r["files"])
     gold = set()
+    enclosing = set()
     for path in files:
         patch = run(
             "diff", "--no-ext-diff", "--unified=0", r["parent"], r["fix"], "--", path
         )
-        for start, count in re.findall(r"^@@ -(\d+)(?:,(\d+))? ", patch, re.M):
-            a, x = int(start), int(count or 1)
-            for k in g.byfile[path]:
-                lo, hi, _ = g.mm[k][7]
-                if lo <= a < hi if not x else lo < a + x and hi >= a:
-                    gold.add(k)
-    return gold
+        spans = {k: tuple(g.mm[k][7][:2]) for k in g.byfile[path]}
+        selected, excluded = file_labels(collection(repo), spans, patch)
+        gold.update(selected)
+        enclosing.update(excluded)
+    return gold, enclosing
 
 
 def run():
@@ -218,7 +218,7 @@ def run():
         index.update(g)
         exact, stack, adjacent, vec = signals(g, index, fields[k]["description"] or "")
         if external:
-            gold = external_gold(r, g)
+            gold, enclosing = external_gold(r, g)
         assert gold <= g.mm.keys()
         same = bool(set(map(sg.fileof, exact)) & set(map(sg.fileof, gold)))
         scope = (
@@ -244,6 +244,8 @@ def run():
             stack=stack[:10],
             features=vec,
         )
+        if external and collection(repo) == "twentieth":
+            row["enclosing_only"] = sorted(enclosing)
         if collection(repo) in prospective:
             row["all_logs"] = anchors(g, list(lines(fields[k]["description"] or "")), None)
             row["all_frames"] = stack
