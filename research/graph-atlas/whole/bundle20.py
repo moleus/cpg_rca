@@ -35,7 +35,7 @@ def package(path):
     commit=git("rev-parse","HEAD")
     paths=["whole/"+key+".py" for key in
            ("offline20","order20","coverage20","chance20","quality_uncertainty20","root_quality20","report20",
-            "path_controls20","depth_curve20","test_order20","test_path_controls20","bundle20")]
+            "path_controls20","depth_curve20","overlap20","test_order20","test_path_controls20","bundle20")]
     paths+=["whole/test_report20.cjs","whole/report20.html.in","whole/TWENTIETH.md","twentieth-inputs.md","twentieth-acquisition.md"]
     paths+=["results/twentieth-"+key+".csv" for key in ("inventory","overlap","families")]
     paths+=git("ls-files","whole/results/twentieth").splitlines()
@@ -62,6 +62,7 @@ https://github.com/moleus/cpg_rca/tree/{commit}/research/graph-atlas
     python3 -Bm whole.quality_uncertainty20
     python3 -Bm whole.chance20
     python3 -Bm whole.path_controls20
+    python3 -Bm whole.overlap20
     python3 -Bm whole.depth_curve20
     python3 -Bm whole.report20
     sha256sum --check --quiet SHA256SUMS

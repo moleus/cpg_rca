@@ -21,6 +21,8 @@ def report():
         bykey={r["issue"]:r for r in rows}
         assert len(rows)==len(bykey)==39
         tables.append(bykey)
+    overlap={(r["issue"],r["view"]):r for r in read("context/overlap") if r["model"]=="registered"}
+    assert len(overlap)==39*11
     curves={}
     for point in read("context/depth-cases"):
         tag=(point["issue"],point["view"],int(point["cap"]))
@@ -45,6 +47,10 @@ def report():
                                 "both_reachable log_reachable"),
                              (s,"logger stack"),(g,"extra_unique parsed methods siteUncertain sourceInvocations")):
             x.update({c:int(source[c]) for c in names.split()})
+        for name in ("log","both","stack_only"):
+            a=overlap[k,name]
+            assert a["hit"]==r["registered_hit"] and a["path"]==c[name+"_path"]
+            x[name+"_same"]=int(a["same"])
         x["outside_edit"]=outside[k]
         x["curve"]={name:[curves[k,name,i] for i in range(1,25)] for name in views}
         for points in x["curve"].values():

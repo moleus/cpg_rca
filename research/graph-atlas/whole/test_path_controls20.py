@@ -1,10 +1,20 @@
 """Small checks that enumerate draws, including zero coverage and tied strata."""
 import itertools
 from unittest import TestCase
-from whole import path_controls20 as pc,depth_curve20 as curve
+from whole import path_controls20 as pc,depth_curve20 as curve,overlap20
 
 
 class Controls(TestCase):
+    def test_identity(self):
+        def stage(top,path):
+            return overlap20.classify({1,2},top,path,True)
+        self.assertEqual(stage({1},{2}),"different_edits")
+        self.assertEqual(stage({1,2},{2}),"same_edit")
+        self.assertEqual(stage({1},set()),"no_path")
+        self.assertEqual(stage(set(),{2}),"only_path")
+        self.assertEqual(overlap20.classify({1},{1},set(),False),"no_root")
+        self.assertEqual(overlap20.classify(set(),set(),set(),False),"no_label")
+
     def test_exact(self):
         for size in range(8):
             for reaches in range(size+1):

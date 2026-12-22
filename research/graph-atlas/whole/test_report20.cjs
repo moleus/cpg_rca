@@ -24,6 +24,8 @@ for(const el of nodes.cases.children){
  const b=el.children[0].children[0];b.onclick();assert(nodes.detail.children[0].textContent.startsWith(b.textContent));
  for(const item of nodes.detail.children)assert(!/undefined|NaN/.test(item.textContent))
 }
+assert.equal(nodes.sameBars.children.length,3);
+assert(nodes.sameBars.children[2].children[0].children[0].textContent.startsWith("4 / 13"));
 assert.equal(nodes.logs.children.length,5);
 assert.equal(nodes.frames.children.length,6);
 assert(nodes.breadth.textContent.includes("94"));
