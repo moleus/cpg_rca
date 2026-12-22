@@ -138,7 +138,7 @@ def main(lab, scratch, commit=None):
         else:
             published(commit, DEST, ("receipts",))
             assert read(DEST / "receipts.csv") == [{k: str(v) for k, v in r.items()} for r in receipts]
-            evaluate(receipts, features, distances, stream)
+            evaluate(receipts, features, stream)
 
 
 if __name__ == "__main__":
