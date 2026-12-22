@@ -50,6 +50,11 @@ def family(k):
     install("ninth_gate.pl","ninth_gate.pl",[
         ("eighteenth","twentieth"),("twentieth=>35","twentieth=>39"),
         ("twentieth=>34","twentieth=>39"),("tuscany-sca-2.x","netbeans")])
+    install("verify_remote.py","boundaries20.py",[
+        ('from .compare import waves','from pathlib import Path\nfrom .ninth import write_csv'),
+        ('for p in waves[wave]:','for p in sorted({r["repo"] for r in refs.values()}):'),
+        ('len(by_key("mechanism-" + wave))','len(refs) == 39'),
+        ('save("boundaries-" + wave, out)','write_csv(Path("whole/results/twentieth/boundaries.csv"),out)')])
     install("body_project.py","body20.py",[
         ('folder / "eligibility.csv"','folder / "root-counts.csv"'),
         ('keys = [r["issue"] for r in cohort if r["primary"] == "1"]','keys = sorted(census)')])
@@ -61,7 +66,15 @@ def family(k):
         ('flags=transfer.indexed(FOLDER/"eligibility.csv")','flags=transfer.indexed(Path("results/twentieth-census.csv"))'),
         ('len(flags)==35','len(flags)==39'),
         ('keys=[k for k,r in flags.items() if r["primary"]=="1"]','keys=sorted(flags)')])
-    for name in ("ninth_graph.py","ninth.py","sets.py","typed.py","ancestry.py","scenarios.py","slice_inputs.py",
+    # Import the exact parent-only source loader without importing atlas.ninth.
+    code=(ROOT/"atlas/ninth_graph.py").read_text()
+    reader=code[code.index("def sources("):code.index("def observations(")]
+    (TEMP/"atlas/sources20.py").write_text("""import hashlib, subprocess, sys
+from pathlib import Path
+from whole.source import filehash
+cache=Path(sys.argv[1])/"twentieth"
+"""+reader)
+    for name in ("sources20.py","boundaries20.py","ninth_graph.py","ninth.py","sets.py","typed.py","ancestry.py","scenarios.py","slice_inputs.py",
                  "variable_census.py","ninth_gate.pl","check20.py","body20.py","prepare20.py","fifteenth_blobs.py"):
         print(hashlib.sha256((TEMP/"atlas"/name).read_bytes()).hexdigest(),"atlas/"+name)
     print(hashlib.sha256((TEMP/"whole/ninth_replay.py").read_bytes()).hexdigest(),"whole/ninth_replay.py")
