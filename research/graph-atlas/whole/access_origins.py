@@ -8,7 +8,21 @@ import subprocess
 import sys
 from pathlib import Path
 
-from atlas import ninth_graph as engine
+# The historical reader takes its workspace from argv[1] at import time.
+# Here argv[1] is the subcommand or report key, so pass W only to the reader.
+def load_engine():
+    original = sys.argv
+    workspace = Path(os.environ["W"]).resolve(strict=True)
+    try:
+        sys.argv = [original[0], str(workspace)]
+        from atlas import ninth_graph as engine
+    finally:
+        sys.argv = original
+    assert engine.cache == workspace / "twentieth"
+    return engine
+
+
+engine = load_engine()
 
 
 def build(classes):
@@ -46,12 +60,14 @@ def build(classes):
 def validate(stats):
     extra = sum(v for k, v in stats.items() if k.startswith("extraParameter_"))
     assert extra == stats.get("varExtra_parameter", 0)
+    assert extra == sum(v for k, v in stats.items() if k.startswith("parameterSite_"))
     for op in ("read", "write"):
         observed = stats.get("varUnbound_" + op, 0)
         by_kind = sum(v for k, v in stats.items() if k.startswith("origin_" + op + "_"))
         by_identity = sum(v for k, v in stats.items() if k.startswith("touch_") and k.endswith("_" + op + "s"))
         init = sum(v for k, v in stats.items() if k.startswith("origin_" + op + "_initializer_"))
         assert observed == by_kind == by_identity + init
+        assert by_identity == sum(v for k, v in stats.items() if k.startswith("construct_" + op + "_"))
         assert init == (stats.get("unattributedInitializer", 0) if op == "write" else 0)
 
 
@@ -66,9 +82,18 @@ def replay(classes, key, graph, out):
     if large:
         os.environ["JAVA_TOOL_OPTIONS"] = os.environ.get("JAVA_TOOL_OPTIONS", "") + " -XX:NewSize=512m -XX:MaxNewSize=512m"
     worker = engine.Worker(heap=int(os.environ.get("BIG_HEAP", "9200")) if large else 2600, cpus=3, extra=True, log_info=True)
+    writers = {1: set(), 3: set()}
+
+    def observe(line):
+        if line.startswith(b"U\t"):
+            _, mode, method = line.split()
+            indices = writers[int(mode)]
+            assert 0 < int(method) <= int(graph["methods"]) and int(method) not in indices
+            indices.add(int(method))
+
     try:
         files = engine.sources(case)
-        stats = worker.run(files, seeds, engine.production_for(engine.wave, engine.prod), lambda _: None)
+        stats = worker.run(files, seeds, engine.production_for(engine.wave, engine.prod), observe)
     finally:
         worker.close()
     validate(stats)
@@ -76,6 +101,17 @@ def replay(classes, key, graph, out):
               "sourceInvocations", "varSyntax", "varUnbound_read", "varUnbound_write", "unattributedInitializer",
               "siteUncertain", "diagnostics", "syntax", "logs", "frameCalls", "exactFrameNodes"):
         assert str(stats.get(k, 0)) == (graph[k] or "0"), (key, k, graph[k], stats.get(k))
+    # Post-replay count only. Direct labels never enter javac or its searches.
+    with Path("whole/results/twentieth/evaluation/edits.csv").open() as f:
+        edits = {int(r["id"]): r for r in csv.DictReader(f) if r["issue"] == key}
+    for mode, name in ((1, "receiver"), (3, "log")):
+        group = "bridge_" + name + "_"
+        assert len(writers[mode]) == stats.get(group + "additional", 0)
+        hits = writers[mode] & edits.keys()
+        if mode == 1:
+            assert all(not 0 < int(edits[i]["deep_receiver"]) <= 24 for i in hits)
+        stats[group+"addedEdits"] = len(hits)
+        stats[group+"addedNonRootEdits"] = sum(edits[i]["role"] == "0" for i in hits)
     out.mkdir(exist_ok=True, parents=True)
     path = out / (key + ".csv")
     temp = path.with_suffix(".writing")
@@ -83,7 +119,8 @@ def replay(classes, key, graph, out):
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["issue", "digest", "counter", "n"])
         for k, v in sorted(stats.items()):
-            if k.startswith(("origin_", "touch_", "varUnbound_", "extraParameter_", "varExtra_")) or k == "parsed":
+            if k.startswith(("origin_", "touch_", "varUnbound_", "extraParameter_", "varExtra_",
+                             "bridge_", "parameterSite_", "construct_")) or k == "parsed":
                 writer.writerow([key, stats["digest"], k, v])
     if path.exists():
         assert path.read_bytes() == temp.read_bytes()

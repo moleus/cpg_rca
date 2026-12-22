@@ -8,6 +8,7 @@ import javax.lang.model.type.TypeKind;
 final class AccessOrigins extends VariableCoverage {
     static final class Touch {
         int reader, writer, reads, writes;
+        final ArrayList<Integer> positions = new ArrayList<>();
         void add(boolean write,int method) {
             if (write) writes++; else reads++;
             if (method==0) return;
@@ -54,9 +55,57 @@ final class AccessOrigins extends VariableCoverage {
             throw new IllegalStateException("unknown access producer");
         var touch=touches.computeIfAbsent(e,k->new Touch());
         touch.add(op.equals("write"),current);
+        touch.positions.add(id);
+        String category=switch(e.getSimpleName().toString()){
+            case "this","super","class" -> e.getSimpleName().toString();
+            case "length" -> t instanceof MemberSelectTree m && trees.getTypeMirror(
+                new com.sun.source.util.TreePath(getCurrentPath(),m.getExpression())) instanceof javax.lang.model.type.ArrayType
+                ? "arrayLength" : "otherLength";
+            default -> "ordinary";
+        };
+        count("construct_"+op+"_"+category+"_"+e.getKind()+"_"+origin(e));
         count(group+kind(e)+"_"+origin(e)+"_"+(e.asType().getKind()==TypeKind.ERROR?"error":"typed")+"_"+
               t.getKind()+"_"+getCurrentPath().getLeaf().getKind());
         return id;
+    }
+
+    // Observe the existing search; never insert a synthetic edge into the scored graph.
+    @Override Search search(int mode) {
+        Search s=super.search(mode);
+        if(mode!=1 && mode!=3) return s;
+        String group=mode==1 ? "bridge_receiver_" : "bridge_log_";
+        var writers=new BitSet();
+        for (Touch a:touches.values()) {
+            if (a.reader==0 || a.writer==0 || (a.reader==a.writer && a.reader>0)) continue;
+            int first=0;
+            for (int id:a.positions) {
+                var node=nodes.get(id);
+                if (!node.op().equals("read") || node.owner()==0) continue;
+                int distance=s.dist()[id];
+                if (distance<1 || distance>=CAP) continue;
+                count(group+"reads");
+                if(first==0) first=node.owner();
+                if(first!=node.owner()) first=-1;
+            }
+            if(first==0) continue;
+            count(group+"symbolsRead");
+            boolean potential=false;
+            for(int id:a.positions){
+                var node=nodes.get(id);
+                if (!node.op().equals("write") || node.owner()==0 || node.owner()==first) continue;
+                potential=true;
+                count(group+"writes");
+                writers.set(node.owner());
+            }
+            if(potential) count(group+"symbols");
+        }
+        totals.put(group+"writerMethods",(long)writers.cardinality());
+        for(int i=writers.nextSetBit(1);i>=0;i=writers.nextSetBit(i+1)){
+            if(methods.get(i).best[mode]>0) continue;
+            count(group+"additional");
+            outStream.println("U\t"+mode+"\t"+i);
+        }
+        return s;
     }
 
     @Override void output() {
@@ -78,9 +127,15 @@ final class AccessOrigins extends VariableCoverage {
             String parent=path==null ? "fallback" : path.getParentPath().getLeaf().getKind().toString();
             String end=path!=null && trees.getSourcePositions().getEndPosition(
                 path.getCompilationUnit(),path.getLeaf())>=0 ? "end" : "noEnd";
+            String syntaxOwner=path==null ? "fallback" :
+                path.getParentPath().getLeaf() instanceof MethodTree m
+                ? (methodIds.containsKey(m) ? "sourceMethod" : "introducedMethod") : "nonMethod";
+            String position=path==null ? "unknown" :
+                position(path.getCompilationUnit(),path.getLeaf())<0 ? "noStart" : "start";
+            count("parameterSite_"+syntaxOwner+"_"+position+"_"+end);
             count("extraParameter_"+(owner==null?"unknown":owner.getKind())+"_"+parent+"_"+end);
         }
-        touches.clear();
+
         owners.clear();
         super.output();
     }
