@@ -5,9 +5,14 @@ use lib $FindBin::Bin;
 use AtlasTables qw(rows index_by);
 use List::Util qw(min);
 my $wave=shift // 'seventeenth';
-die "unsupported intake" if @ARGV || $wave !~ /^(seventeenth|eighteenth)$/;
+die "unsupported intake" if @ARGV || $wave !~ /^(seventeenth|eighteenth|nineteenth)$/;
 my $root="whole/results/$wave";
 my $cases=index_by("$root/evaluation/cases.csv",'issue');
+if ($wave eq 'nineteenth') {
+    die "panel" unless keys(%$cases)==70;
+    $cases={map {$_->{issue}=>$_} grep {$_->{primary}} values %$cases};
+    die "primary" unless keys(%$cases)==8;
+}
 my $paths=index_by("$root/variable-census/paths.csv",qw(issue method view mode));
 my (%scores,%wanted,%hits);
 for my $t (rows("$root/targets.tsv.gz")) {

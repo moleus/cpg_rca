@@ -1,5 +1,19 @@
 # RCA graph atlas — 2026-12-19
 
+[The nineteenth intake](nineteenth-audit.md) found one of six primary cases under both the registered baseline and the new ranking. All 11 edited methods entered the full candidate pool. Only two would survive hard filtering.
+
+[Full repository coverage](file-coverage.md) includes all 70 parent trees and eight nested dependencies. In TRAFODION-5 the Java edit only corrects a spelling error. The behavioral change is in C++.
+
+[The 145 distant or disconnected reports](strict-depth.md) have 650 mapped edits. The hard filter keeps 35. Even the union of 86 prior Top 10 lists covers only 43 reports. [The next experiment](distance-plan.md) tests whether prioritizing distant declarations helps.
+
+[Reviewing four distant Synapse reports](synapse-review.md) separates logging changes from state updates and checks how a direct caller can escape observation. [Observation probes](observation-probes.md) test runtime state and whether source literals recover missing log sites.
+
+[Checking the two Drill conversions](cast-effects.md) isolates a decisive precedence change in a static initializer. The reported BIT and BIGINT pair still returns BIGINT after the other patch.
+
+[Unrestricted contrast promotions](contrast-results.md) lost eight hits on 228 reports and gained none. Two of 227 reports with a nomination contain a selected edit.
+
+[The historical PathMass replay](whole/PATHMASS-TRANSFER.md) gained four hits and lost three on 228 reports. [Matching paths and ranks on each edit](signal-limits.md) limits even ideal agreement promotions to 116 hits with the registered weight.
+
 [Channel coverage](channel-stages.md) distinguishes a missing seed from an eligibility failure and a zero weight. For exact lines the three losses are seven reports, 16 reports and zero reports, respectively.
 
 [Two source-to-log examples](variable-returns.md) show how a local and an argument reach the recorded value without using a field. In Pig, the value -1 suggests a different branch from the one used in the saved path. [Named values](named-scalars.md) appear in 69 of 228 reports.
@@ -8,7 +22,7 @@
 
 [Return coverage on all historical projects](return-coverage.md) recovers a consistent path in 25 reports where the first stored paths all failed. Even perfect use of this channel on top of the baseline can cover only 139 of 228 reports.
 
-[The next ranking experiment](contrast.md) lets two selection rules from the same graph promote a method from any position. [The reserved projects](next-projects.md) have not entered that comparison.
+[The contrast experiment](contrast.md) lets two selection rules from the same graph promote a method from any position. [The reserved projects](next-projects.md) have not entered that comparison.
 
 [A limit of the PathMass score](bonus-ceiling.md) puts at most 154 of 228 historical reports in the first ten when a call path is required. The target needs 183. This is a mathematical upper bound on this policy.
 

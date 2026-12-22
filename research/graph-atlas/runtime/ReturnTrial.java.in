@@ -1,0 +1,86 @@
+import java.util.*;
+
+public final class ReturnTrial {
+    static final class ApplicationContext {
+        final long date;
+        final Map<?, ?> bean = new HashMap<>();
+        int count;
+        ApplicationContext(long date) { this.date = date; }
+        long getStartupDate() { return date; }
+        Object getBean(String name) {
+            assert name.equals("org.apache.cocoon.servletservice.spring.BlockServletMap");
+            count++;
+            return bean;
+        }
+    }
+
+    static final class WebApplicationContextUtils {
+        static ApplicationContext getRequiredWebApplicationContext(ApplicationContext c) { return c; }
+    }
+
+    private Map blockServletCollector;
+    private long applicationContextStartDate;
+    private ApplicationContext context;
+    private ApplicationContext getServletContext() { return context; }
+
+@COCOON@
+
+    void reload(String transition) {
+        ApplicationContext initial = context = new ApplicationContext(100);
+        Map first = getBlockServletMap();
+        assert first == initial.bean && initial.count == 1;
+        if (!transition.equals("same")) {
+            context = new ApplicationContext(transition.equals("later") ? 101 : 100);
+        }
+        Map second = getBlockServletMap();
+        int reads = initial.count + (initial == context ? 0 : context.count);
+        System.out.printf("cache,%s,%b,%b,%d%n", transition, first == second, second == context.bean, reads);
+    }
+
+    static final class Multimap<K,V> extends LinkedHashMap<K,V> {}
+    static final class HashMultimap {
+        static <K,V> Multimap<K,V> create() { return new Multimap<>(); }
+    }
+    static final class WaveId {}
+    static final class WaveletId {}
+    static final class ParticipantId {}
+    final ParticipantId sharedDomainParticipantId = new ParticipantId();
+    final ParticipantId personal = new ParticipantId();
+    final Multimap<WaveId,WaveletId> personalView = new Multimap<>();
+    final Multimap<WaveId,WaveletId> sharedView = new Multimap<>();
+    final Subscriber subscriber = new Subscriber();
+
+    final class Subscriber {
+        Multimap<WaveId,WaveletId> getPerUserWaveView(ParticipantId id) {
+            assert id == personal || id == sharedDomainParticipantId;
+            return id == personal ? personalView : sharedView;
+        }
+    }
+
+@WAVE@
+
+    void iterate(boolean all, boolean mutate) {
+        personalView.put(new WaveId(), new WaveletId());
+        personalView.put(new WaveId(), new WaveletId());
+        sharedView.put(new WaveId(), new WaveletId());
+        var result = createWavesViewToFilter(personal, all);
+        int before = result.size();
+        var iterator = result.keySet().iterator();
+        iterator.next();
+        if (mutate) personalView.put(new WaveId(), new WaveletId());
+        boolean threw = false;
+        try {
+            iterator.next();
+        } catch (ConcurrentModificationException expected) {
+            threw = true;
+        }
+        System.out.printf("view,%b,%b,%b,%d,%d,%b%n", all, mutate, result == personalView, before, result.size(), threw);
+    }
+
+    public static void main(String[] args) {
+        for (String change : List.of("same", "equal", "later")) new ReturnTrial().reload(change);
+        for (boolean all : List.of(false, true)) {
+            for (boolean mutate : List.of(false, true)) new ReturnTrial().iterate(all, mutate);
+        }
+    }
+}

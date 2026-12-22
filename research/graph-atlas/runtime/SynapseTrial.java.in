@@ -1,0 +1,121 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import javax.xml.stream.XMLStreamException;
+
+public class SynapseTrial {
+    interface OMNode {}
+    static class OMElement implements OMNode {
+        final List<OMNode> children = new ArrayList<>();
+        void addChild(OMNode child) { children.add(child); }
+    }
+    static class AXIOMUtil {
+        static OMElement stringToOM(String ignored) throws XMLStreamException { throw new AssertionError(); }
+    }
+    static class SynapseException extends RuntimeException {
+        SynapseException(String s) { super(s); }
+    }
+    static class JaxenException extends Exception {}
+    static class SynapseLog {
+        final List<String> messages = new ArrayList<>();
+        boolean isTraceOrDebugEnabled() { return true; }
+        boolean isTraceTraceEnabled() { return false; }
+        void traceOrDebug(String s) { messages.add(s); }
+        void traceTrace(String s) { throw new AssertionError(); }
+    }
+    static class MessageContext {
+        final Map<String, Object> values = new HashMap<>();
+        final List<String> accesses = new ArrayList<>();
+        Object getProperty(String name) {
+            accesses.add("read-" + name);
+            return values.get(name);
+        }
+        void setProperty(String name, Object value) {
+            accesses.add("write-" + name);
+            values.put(name, value);
+        }
+        String getEnvelope() { throw new AssertionError(); }
+    }
+    static class Source {
+        final ArrayList<OMNode> values = new ArrayList<>();
+        ArrayList<OMNode> evaluate(MessageContext ctx, SynapseLog log) { return values; }
+    }
+    static class Target {
+        final int targetType = EnrichMediator.PROPERTY;
+        String action;
+        String property;
+@@CONSTANT@@
+@@INSERT@@
+@@CHILD@@
+    }
+    static class EnrichMediator {
+        static final int PROPERTY = 1;
+        final Target target = new Target();
+        final Source source = new Source();
+        final SynapseLog log = new SynapseLog();
+        SynapseLog getLog(MessageContext ctx) { return log; }
+        void handleException(Object... args) { throw new AssertionError(); }
+@@MEDIATE@@
+    }
+    static class ListenerManager {
+        boolean hook = true;
+        int writes;
+        int initializations;
+        void init(ConfigurationContext c) { initializations++; }
+        void setShutdownHookRequired(boolean enabled) {
+            writes++;
+            hook = enabled;
+        }
+    }
+    static class ConfigurationContext {
+        ListenerManager manager;
+        ListenerManager getListenerManager() { return manager; }
+    }
+    static class Controller {
+        ListenerManager listenerManager;
+        void createNewInstance(ConfigurationContext configurationContext) {
+@@HOOK@@
+        }
+    }
+
+    static void state(boolean exists, boolean sameKey, String op, int n) {
+        EnrichMediator m = new EnrichMediator();
+        MessageContext ctx = new MessageContext();
+        OMElement container = new OMElement();
+        if (exists) ctx.setProperty("A", container);
+        m.target.action = op;
+        m.target.property = sameKey ? "A" : "B";
+        for (int i = 0; i < n; i++) m.source.values.add(new OMElement());
+        if (!m.mediate(ctx)) throw new AssertionError();
+        String trace = String.join(" ", ctx.accesses);
+        Object result = ctx.getProperty("A");
+        String kind = result == null ? "missing" : result == container ? "same" :
+            result == m.source.values ? "list" : "unknown";
+        if (!container.children.isEmpty() && !container.children.equals(m.source.values)) throw new AssertionError();
+        if (!sameKey && ctx.getProperty("B") != m.source.values) throw new AssertionError();
+        System.out.println("property," + exists + "," + sameKey + "," + op + "," + n + "," +
+            trace + "," + kind + "," + container.children.size() + "," + String.join("|", m.log.messages));
+    }
+
+    static void lifecycle(int prior) {
+        Controller c = new Controller();
+        ConfigurationContext ctx = new ConfigurationContext();
+        if (prior >= 0) {
+            ctx.manager = new ListenerManager();
+            ctx.manager.hook = prior == 1;
+        }
+        c.createNewInstance(ctx);
+        ListenerManager manager = c.listenerManager;
+        System.out.println("manager," + prior + "," + (manager == ctx.manager) + "," +
+            manager.initializations + "," + manager.writes + "," + manager.hook);
+    }
+
+    public static void main(String[] args) {
+        for (boolean exists : new boolean[]{false, true})
+            for (boolean same : new boolean[]{false, true})
+                for (String op : List.of("child", "replace"))
+                    for (int n : new int[]{1, 2}) state(exists, same, op, n);
+        for (int i = -1; i < 2; i++) lifecycle(i);
+    }
+}

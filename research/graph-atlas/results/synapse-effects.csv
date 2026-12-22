@@ -1,0 +1,7 @@
+issue,method,before,after,effect,logs,matched_lines,group,case_registered,case_agreement
+SYNAPSE-131,67-159 mediate,6d601399536e4c27390f6e6eef54ee6e1f1208c4,5206af0f6f1d15470f0d29641a9ee72c8e073590,remove_duplicate,21,0,unreached,497,500
+SYNAPSE-131,145-183 mediate,23fb1c6b9e1ea8b679e09271d39a498313fe1dd9,bb7fcab66d922174957a01acb962e4c84fcc1ca0,clarify_result,21,0,unreached,497,500
+SYNAPSE-136,67-70 exception,d320f8e935b45dd395ead9d81ee6a4df792a0c64,04297a501f073af1a3baa21e87176c9ea84412d3,lower_severity,3,1,unreached,139,139
+SYNAPSE-692,564-592 createNewInstance,79f40c56d5bc72af40e18867d3ad01d68d3e4688,1e4a752f6720c484914475922346b4d7f767c8d6,reused_manager,9,1,distant,5,6
+SYNAPSE-887,132-168 populateTarget,562cf6f1ef5d3371d6e11c0be522bd5744e2f67c,0a67db9a57801ca157a4a70bd82437945f3a5788,clarify_config,19,0,unreached,78,78
+SYNAPSE-887,70-141 insert,ff5611da3ad94ba79d1ceccb44848782ef835072,5f049b7024150d90bc9ef5037ced2091b8eacb18,preserve_container,19,2,unreached,78,78
