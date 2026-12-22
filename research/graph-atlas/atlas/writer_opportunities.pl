@@ -43,6 +43,7 @@ my @fields=(@parts,@events,@arms,@effects,@ceilings,@prob);
 for my $w (@prev,'twentieth') {
     my $now=$w eq 'twentieth';
     my $pair=index_by("$folder/$w-paired.csv",'issue');
+    my $graph=index_by("$root/$w/all-audit.csv",'issue');
     my $receipt=index_by("$folder/$w-receipts.csv",'issue');
     my %edits;
     my %ids;
@@ -64,6 +65,9 @@ for my $w (@prev,'twentieth') {
             family=>$now?'unchecked':$old->{$k}{family},candidates=>$c->{pool},writers_active=>$c->{writer_count},
             links=>$c->{witnesses},labels=>scalar @e,marked=>scalar grep {$_->{credit}>0} @e);
         $x{touched}=grep {$_->{receiver}>0} @e;
+        my $audit=$graph->{$k};
+        die "$k graph" unless $audit && $audit->{gold}==@e && $x{touched}==$audit->{deep_receiver_targets};
+        die "$k short" unless $audit->{receiver_targets}==scalar grep {0<$_->{receiver} && $_->{receiver}<=24} @e;
         $x{both}=grep {$_->{receiver}>0 && $_->{credit}>0} @e;
         die $k unless $x{marked}==$r->{writer_count} && $x{marked}<=$x{writers_active} && $x{writers_active}<=$x{candidates};
         my ($a,$b)=map {flag($x{$_})} qw(touched marked);

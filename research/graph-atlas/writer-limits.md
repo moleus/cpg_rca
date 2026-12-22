@@ -8,7 +8,7 @@ On 145 difficult historical reports, **107** have either a hit in one of seven o
 
 Use the [published historical edits](whole/results/state-replay) for waves nine through sixteen and, separately, the preceding 39-report comparison. Preserve the label and split conventions of those replays. Historical labels include edits not known to be causal. Historical separate means the repository split in the original transfer study. These reports have already informed development.
 
-An edited candidate counts as marked if it has strictly positive rounded writer credit. This includes textual matches and does not establish a write to the same runtime object. A receiver path means a positive distance under the stored projection through 24 edges. A longer route, an unresolved read or a different producer could exist. Count each report once, even when both channels reach different edits.
+An edited candidate counts as marked if it has strictly positive rounded writer credit. This includes textual matches and does not establish a write to the same runtime object. The stored receiver distance comes from `deep_receiver`, which has no depth limit. The earlier description incorrectly said 24 edges. The [paired depth audit](flow43.md) verifies both definitions against every report. An unresolved read, an unmodeled receiver or a different producer could change the reachable set. Count each report once, even when both channels reach different edits.
 
 | Cases | Receiver alone | Writer alone | Both channels | Same edit in both | Neither |
 |---|---:|---:|---:|---:|---:|

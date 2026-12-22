@@ -1,0 +1,7 @@
+cohort,group,reports,projects,need,labels,within,beyond,absent,anyShort,onlyLong,noPath,base,list,marked,baseShort,baseDeep,listWriter,listWriterShort,listWriterDeep
+history,all,228,46,183,1027,192,192,643,96,32,100,75,84,129,130,159,152,176,186
+history,hard,145,42,116,650,57,114,479,32,26,87,39,45,74,62,86,89,98,107
+history,separate_hard,101,38,81,488,36,44,408,19,13,69,29,33,51,41,53,60,65,71
+twentieth,all,39,16,32,111,30,0,81,16,0,23,13,13,16,23,23,21,27,27
+twentieth,hard,3,2,3,11,2,0,9,1,0,2,1,1,2,1,1,3,3,3
+twentieth,separate_hard,3,2,3,11,2,0,9,1,0,2,1,1,2,1,1,3,3,3

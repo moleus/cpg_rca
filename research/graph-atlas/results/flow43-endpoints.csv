@@ -1,0 +1,13 @@
+edge,source,target,occurrences
+argument,call,parameter,177
+argument,literal,parameter,30
+argument,op,parameter,31
+argument,read,parameter,531
+load,instance,read,466
+load,static,read,8
+return,result,call,612
+store,write,instance,466
+store,write,static,8
+use,local,read,175
+use,parameter,read,769
+use,write,read,96

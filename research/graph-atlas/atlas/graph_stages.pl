@@ -6,11 +6,12 @@ use AtlasTables qw(rows index_by);
 use List::Util qw(sum0);
 
 my $wave=shift//'twentieth';
-die 'wave' unless $wave eq 'twentieth' || $wave eq 'nineteenth';
+my %sizes=(nineteenth=>70,twentieth=>39,twentyfirst=>178);
+my $count=$sizes{$wave} or die 'wave';
 my $root="whole/results/$wave";
 my $content=index_by("$root/source-content.csv",'issue');
 my $graphs=index_by("$root/graphs.csv",qw(issue view));
-my $count=$wave eq 'twentieth'?39:70;
+die 'arguments' if @ARGV;
 die 'inventory' unless keys(%$content)==$count && keys(%$graphs)==2*$count;
 my @kinds=qw(local parameter instance static);
 my @scopes=qw(local parameter field);
@@ -42,6 +43,9 @@ sub check {
     }
     die "$k initializers" unless $r->{unattributedInitializer}<=$r->{unattributedVariable}
         && $r->{unattributedInitializer}<=$r->{varUnbound_write};
+    die "$k field read count" unless $r->{edge_load}==$r->{varAccess_instance_read}+$r->{varAccess_static_read};
+    die "$k field write count" unless $r->{edge_store}==$r->{varAccess_instance_write}+$r->{varAccess_static_write};
+    die "$k local read edges" unless $r->{edge_use}=~/^\d+$/;
     die "$k accesses" unless $r->{unboundAccess}==$r->{varUnbound_read}+$r->{varUnbound_write}
         && $r->{boundAccess}==sum0(map {$r->{$_}} grep {/^varAccess_/} keys %$r);
 }
@@ -57,7 +61,7 @@ for my $k(sort keys %$content) {
             die "$k $field" unless defined($g->{$field}) && $g->{$field}=~/^\d+$/;
         }
         check($k,$g);
-        for my $field(@counts,'digest') {
+        for my $field(@counts,'edge_use','digest') {
             die "$k drift $field" unless $g->{$field} eq $prior->{$field};
         }
         print join(',', $k,$g->{repo},$view,@$g{@columns}),"\n";
