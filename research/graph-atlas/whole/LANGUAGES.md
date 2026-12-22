@@ -42,3 +42,18 @@ The native layer verifies all 2,126 paths missing from the first parser pass. Th
 The largest limitations are grammar coverage and role recognition. Of 1,060 SQL paths, 1,017 have diagnostics. Repeated files contribute but the proportion remains high at 191 of 203 distinct SQL blobs. Groovy has diagnostics in 62 of 66 paths and 23 of 25 distinct blobs. No operation should rely on complete declarations in these trees. SQL and Kotlin have call-site nodes but no named call edges under the current tagger. In Bash a variable assignment is tagged as a possible write, which leaves no declaration match for the spelling groups. Those limits are visible in the [per-language counts](results/languages/other-summary.csv) and [control](results/languages/other-control.csv).
 
 The graph stores structure and candidate name links. It does not merge same-spelled identifiers between languages, infer dynamic dispatch, or treat a file without diagnostics as correctly bound. A file matching the test heuristic may be a fixture or a reference output.
+
+## Inventory beyond the parser selection
+
+The [remaining suffixes](results/languages/gaps.csv) and [per-tree checks](results/languages/gap-cases.csv) cover all 108,309 regular paths in the original other category. These are path-based hints. No claim is made about file contents, execution or testing in production. The table keeps 11,917 paths unclassified. The 581 suffix groups include extensionless paths and opaque hashes for unusual suffixes. One suffix can have several hints. Each path is counted once. Counts include 1,119 C# paths, 563 Korn shell paths, 534 Thrift paths, 422 R paths, 250 Gradle paths, 220 inline C/C++ candidates and 34 Java template candidates. The original C/C++ claim is confined to the registered extension list.
+
+Test_paths uses the same path expression as the syntax layer. Regression separately marks numbered tests, expected outputs and names of test or regression directories. Either is the union. There are 19,149 paths with no suffix, of which 13,374 are marked as extensionless test candidates after checking special basenames. Extensionless Makefile and Dockerfile paths have their own hints. The extensionless test candidates and other path classifications are leads for later acquisition. They are outside the parsed layer.
+
+After both groups are ready, run the following in a fresh output directory containing the two file ledgers from the replay.
+
+```sh
+python3 -Bm whole.language_gaps "$M" "$Q/out"
+for f in gap-cases.csv gaps.csv diagnostics.csv; do
+  cmp "$Q/out/$f" "whole/results/languages/$f"
+done
+```

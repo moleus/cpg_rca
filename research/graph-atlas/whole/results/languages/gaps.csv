@@ -1,0 +1,608 @@
+suffix,hint,files,test_paths,regression,either,blobs,projects
+.xml,markup,15831,5607,1418,5694,7041,16
+(none),extensionless test candidate,13374,2995,13374,13374,2525,7
+.txt,text or docs,12133,2501,1400,3175,1259,15
+.png,archive or binary,8546,102,5,102,2256,13
+.adoc,text or docs,3953,58,0,58,1649,4
+(none),unclassified,3620,475,0,475,1139,16
+.html,markup,3043,429,107,429,1148,14
+.gif,archive or binary,2345,34,3,34,652,9
+.json,data or config,1973,756,460,756,1071,8
+.sha1,checksum sidecar,1959,34,0,34,648,1
+.zip,archive or binary,1917,1860,1856,1860,350,7
+.properties,data or config,1698,579,286,579,586,15
+.css,web styling,1478,21,10,21,495,12
+.jpg,archive or binary,1435,20,18,38,247,10
+.xsl,XSLT,1361,80,47,88,676,6
+.md,text or docs,1285,118,44,118,716,10
+(none),Make,1138,61,62,72,310,7
+.cs,C#,1119,168,182,182,695,4
+.known,reference output candidate,1009,0,1009,1009,93,1
+.sb,unclassified,683,0,683,683,120,1
+.vm,Velocity,662,107,2,107,136,6
+.xmap,Cocoon map candidate,626,80,92,96,525,1
+.exp,reference output candidate,579,0,572,572,106,1
+.ksh,Korn shell,563,11,502,502,123,1
+.gitignore,VCS metadata,541,25,21,25,160,11
+.thrift,Thrift,534,451,437,473,292,2
+.bmp,archive or binary,509,3,0,3,45,2
+.template,template .xml,508,70,54,70,166,2
+(none),text or docs,498,47,26,58,140,15
+.rst,text or docs,476,40,33,40,354,3
+.linux,unclassified,472,0,461,461,72,1
+.jar,archive or binary,449,91,73,91,282,10
+.yml,data or config,443,153,139,153,314,9
+.iml,build metadata,426,48,16,48,89,2
+.r,R,422,177,173,177,356,2
+.xsd,markup,412,94,8,94,176,9
+.xconf,data or config,395,15,15,17,247,2
+.1,unclassified,366,35,35,35,77,3
+.aff,dictionary data,366,366,358,366,100,1
+.proto,Protocol Buffers,365,8,6,8,60,4
+.idl,IDL,348,30,0,30,74,2
+.rd,R documentation,343,0,0,0,263,1
+.config,data or config,338,66,86,121,149,6
+.alg,unclassified,329,0,0,0,79,1
+.dic,dictionary data,320,320,312,320,86,1
+.am,Make,314,111,99,111,283,3
+.dtd,markup,311,81,19,81,79,5
+.sub,unclassified,308,110,231,242,56,1
+.txt,CMake,279,33,27,33,224,3
+.jsp,Java template,272,4,0,4,168,5
+.install,unclassified,261,0,0,0,104,2
+.cmake,CMake,256,9,4,9,185,2
+.xsp,Java Web,255,3,0,3,168,1
+.ent,markup entity,252,41,21,41,32,3
+.gradle,Gradle,250,26,0,26,230,4
+.apt,Apache documentation candidate,249,15,0,15,80,2
+(none),regression driver candidate,229,0,229,229,21,1
+.hx,Haxe,227,34,34,34,137,1
+.gmk,Make,221,0,0,0,52,1
+.bat,Windows shell,220,8,6,8,111,9
+.inl,C/C++ include candidate,220,0,0,0,40,1
+.conf,data or config,200,101,80,101,133,10
+.d,D or dependencies,194,33,33,33,91,1
+.xtest,unclassified,183,183,183,183,127,1
+.avsc,Avro,178,145,145,145,69,2
+.xsamples,unclassified,172,0,0,0,158,1
+.erl,Erlang,169,66,62,66,125,1
+.gz,archive or binary,161,146,46,146,96,3
+.dat,unclassified,156,7,11,18,31,4
+.pm,Perl,155,0,0,0,66,3
+.ddl,SQL dialect,154,0,154,154,28,1
+(none),Docker,150,0,0,0,119,6
+.dart,Dart,147,26,26,26,80,1
+.in,generated input,144,10,0,10,84,3
+.shtml,markup,144,39,0,39,37,1
+.ui,unclassified,143,0,0,0,26,1
+.os,unclassified,140,0,140,140,15,1
+.yaml,data or config,129,8,8,8,122,5
+.csv,data or config,126,97,56,97,35,4
+.filters,build metadata,123,7,7,7,25,2
+.vcxproj,build metadata,123,7,7,7,40,2
+.pdf,text or docs,122,52,1,52,38,6
+.tmpl,template .java,122,0,0,0,24,1
+.awk,AWK,119,0,66,66,20,2
+.parquet,data or config,119,115,19,115,45,1
+.ico,archive or binary,112,1,1,1,16,12
+.jx,JX template candidate,112,0,0,0,69,1
+.svg,markup,112,3,0,3,39,6
+.s,assembly candidate,111,0,0,0,61,1
+.fmt,unclassified,110,0,110,110,20,1
+.rc,Windows resource,107,2,0,2,37,2
+(none),Ruby,106,3,3,3,50,3
+.bin,archive or binary,106,106,0,106,32,2
+.cmd,Windows shell,106,22,46,66,35,4
+.st,unclassified,106,0,0,0,47,2
+.htm,markup,104,14,14,14,47,4
+.swift,Swift,103,18,20,20,73,1
+.dsp,build metadata,101,0,0,0,9,1
+.user,unclassified,101,0,0,0,8,2
+.def,unclassified,99,0,0,0,20,1
+.pas,Pascal,97,38,38,38,76,1
+.mod,unclassified,93,4,4,4,29,5
+.roles,unclassified,90,0,0,0,58,1
+.pxd,Python/Cython,89,0,0,0,66,1
+.as,ActionScript,88,0,0,0,50,2
+.google,unclassified,84,16,16,16,42,1
+.dockerfile,Docker,83,1,0,1,79,1
+.pyx,Python/Cython,80,5,5,5,69,1
+.schema,schema candidate,80,80,80,80,40,1
+.launch,metadata,79,35,0,35,40,2
+.hxml,build metadata,78,51,51,51,47,1
+.m4,Make,76,0,0,0,39,1
+.tokenfilterfactory,unclassified,75,1,1,1,18,1
+.tmpl,template,74,16,0,16,52,1
+.ttf,archive or binary,74,0,0,0,17,3
+.xslt,XSLT,74,7,2,7,45,3
+.mak,Make,72,0,0,0,8,1
+.data,unclassified,70,7,58,65,11,3
+.sln,build metadata,70,5,5,5,27,4
+.cfg,data or config,67,23,15,23,20,5
+.csproj,build metadata,67,26,29,29,58,3
+.arrow_file,unclassified,66,66,0,66,57,1
+.build,unclassified,66,0,0,0,47,2
+.release,unclassified,66,0,66,66,13,1
+.stream,unclassified,66,66,0,66,57,1
+.virtual,unclassified,66,11,11,11,18,1
+.meta,metadata,64,0,0,0,17,2
+.pxi,Python/Cython,64,0,0,0,58,1
+.prefs,data or config,61,0,0,0,24,5
+.pptx,Office,60,7,0,7,25,3
+.pdn,unclassified,59,3,0,3,20,1
+.jflex,parser generator,58,0,0,0,27,1
+.lua,Lua,58,6,6,6,29,2
+.mk,Make,56,2,2,2,14,3
+.idx,unclassified,55,0,44,44,10,1
+.jamon,Java template candidate,55,0,0,0,10,1
+.ln,unclassified,55,0,33,33,10,1
+.ini,data or config,54,11,11,11,21,5
+.postingsformat,unclassified,54,9,0,9,16,1
+.tokenizerfactory,unclassified,53,0,0,0,11,1
+.cvsignore,VCS metadata,50,13,1,13,11,4
+.wrong,failure fixture candidate,50,50,50,50,47,1
+.ml,OCaml,49,8,8,8,18,1
+.props,metadata,48,15,15,15,15,4
+.gdb,unclassified,44,0,0,0,8,1
+.mp,unclassified,44,0,44,44,8,1
+.rbbi,unclassified,44,27,27,27,8,1
+.tmpl,template .ini,44,44,44,44,8,1
+.hs,Haskell,43,17,17,17,40,1
+.jj,parser generator,43,0,0,0,18,2
+.swf,unclassified,43,0,0,0,14,4
+.class,archive or binary,42,42,0,42,9,1
+.gold,reference output candidate,42,38,38,38,38,1
+.map,unclassified,42,2,2,2,19,4
+.mf,metadata,42,10,0,10,19,5
+.dot,diagram,41,0,0,0,39,2
+.gitattributes,VCS metadata,40,0,0,0,15,6
+.good,failure fixture candidate,40,40,40,40,39,1
+.src,unclassified,40,3,36,36,13,2
+.env,unclassified,39,33,33,33,10,2
+.in,template .h,38,0,0,0,17,4
+.fbs,schema candidate,37,0,0,0,24,1
+.toml,data or config,37,7,4,7,32,3
+.2,unclassified,36,34,34,34,9,2
+.codec,unclassified,36,9,0,9,13,1
+.hsp,unclassified,36,0,0,0,10,1
+.pem,unclassified,36,36,9,36,13,3
+.slim,unclassified,36,0,0,0,36,1
+.fuzz,unclassified,35,35,0,35,25,1
+.docvaluesformat,unclassified,34,9,0,9,11,1
+.java-tmpl,Java template candidate,34,0,0,0,8,1
+.policy,unclassified,34,19,0,19,16,3
+.dpr,Delphi,33,27,27,27,27,1
+.explain,unclassified,33,0,33,33,6,1
+.mc,Windows resource,33,0,0,0,3,1
+.obey,SQL command candidate,33,0,33,33,6,1
+.patch,unclassified,33,0,0,0,28,3
+.sn,unclassified,33,0,33,33,6,1
+.tif,unclassified,33,3,0,3,3,2
+.y,parser generator,33,0,0,0,21,1
+.doc-base,unclassified,32,0,0,0,13,1
+.docx,Office,32,27,0,27,6,2
+.links,unclassified,32,0,0,0,12,1
+.mt,unclassified,32,32,0,32,4,1
+.hbase,unclassified,31,0,31,31,5,1
+.project,unclassified,31,1,0,1,8,5
+.xhtml,markup,31,0,0,0,21,1
+.imp,unclassified,30,0,0,0,11,1
+.hdp,unclassified,29,0,0,0,6,1
+.charfilterfactory,unclassified,28,1,1,1,5,1
+.in,template .cmake,28,0,0,0,27,2
+.rng,unclassified,28,0,0,0,13,1
+.passwords,unclassified,27,9,0,9,4,1
+.wsdl,unclassified,27,12,0,12,8,2
+.avro,unclassified,26,26,0,26,20,2
+.gemspec,Ruby,26,0,0,0,13,2
+.ll,unclassified,26,0,0,0,13,2
+.psd,unclassified,26,3,0,3,6,4
+.dproj,unclassified,25,19,19,19,20,1
+.tmpldata,unclassified,25,0,0,0,12,1
+.allow,unclassified,24,9,0,9,2,1
+.cpp-tmpl,unclassified,24,0,0,0,5,1
+.key,unclassified,24,21,12,21,9,2
+.lisp,unclassified,24,10,10,10,17,1
+.orc,unclassified,24,24,24,24,4,1
+.pen,unclassified,24,0,0,0,6,1
+.xweb,unclassified,24,1,0,1,18,1
+.doc,unclassified,23,19,0,19,5,2
+.jelly,unclassified,23,0,0,0,9,1
+.jpeg,archive or binary,23,0,0,0,23,1
+(none),build candidate,22,0,0,0,3,1
+.dsw,build metadata,22,0,0,0,2,1
+.help,unclassified,22,0,0,0,4,1
+.hive,unclassified,22,0,22,22,6,1
+.mx,unclassified,22,0,22,22,2,1
+.nmak,unclassified,22,0,0,0,2,1
+.noparaexec,unclassified,22,0,22,22,4,1
+.rc2,unclassified,22,0,0,0,3,1
+.sug,unclassified,22,22,22,22,21,1
+.template,template,22,0,0,0,6,3
+.war,archive or binary,22,22,0,22,3,1
+.apache,unclassified,21,0,0,0,6,2
+.ucd,unclassified,21,5,5,5,5,2
+.xlex,unclassified,21,0,0,0,14,1
+.in,template .xml,20,0,0,0,1,1
+.rdf,unclassified,20,1,1,1,19,6
+.script,unclassified,20,6,0,6,7,4
+.tbl,unclassified,20,0,11,11,3,2
+.ftl,template,19,1,1,1,12,2
+.pom,unclassified,19,19,19,19,15,1
+.rmd,R,19,0,0,0,19,1
+.utf8,unclassified,19,19,19,19,3,1
+.der,unclassified,18,18,0,18,4,1
+.keystore,unclassified,18,17,6,17,5,2
+.mem,unclassified,18,0,0,0,2,1
+.rslp,unclassified,18,0,0,0,2,1
+.sb028,unclassified,18,0,18,18,2,1
+.spec,unclassified,18,18,0,18,10,2
+.supp,unclassified,18,11,11,11,7,2
+.wsdd,unclassified,18,0,0,0,9,1
+.brk,unclassified,17,0,0,0,10,1
+.feather,unclassified,17,17,17,17,17,1
+.iss,unclassified,17,0,0,0,6,1
+.dict,unclassified,16,14,0,14,3,1
+.feature,unclassified,16,16,16,16,4,1
+.incl,unclassified,16,16,0,16,3,1
+.mxml,unclassified,16,0,0,0,8,1
+.po,unclassified,16,0,0,0,4,1
+.crt,unclassified,15,12,12,12,6,1
+.gy,unclassified,15,0,0,0,10,1
+.rss,unclassified,15,15,12,15,4,2
+.rtf,text or docs,15,3,0,3,2,2
+.sample,unclassified,15,0,0,0,7,3
+.tcc,C/C++ include candidate,15,4,4,4,12,1
+.xgrm,unclassified,15,0,0,0,10,1
+.editorconfig,unclassified,14,0,0,0,7,3
+.gxp,unclassified,14,0,0,0,7,1
+.hrl,Erlang,14,0,0,0,8,1
+.license,unclassified,14,0,0,0,7,5
+.test,unclassified,14,14,3,14,5,2
+.vue,unclassified,14,0,0,0,14,1
+.clang-format,unclassified,13,0,0,0,4,2
+.eot,unclassified,13,0,0,0,3,3
+.tld,unclassified,13,0,0,0,5,2
+.woff,archive or binary,13,0,0,0,3,3
+.ai,unclassified,12,0,0,0,3,1
+.bz2,archive or binary,12,12,9,12,2,1
+.dockerignore,unclassified,12,0,0,0,7,2
+.encrypted,unclassified,12,12,0,12,6,1
+.grm,unclassified,12,0,0,0,7,1
+.jmx,unclassified,12,0,0,0,9,1
+.jsonl,data or config,12,4,4,4,3,2
+.mid,unclassified,12,6,6,6,2,1
+.odp,unclassified,12,0,0,0,5,2
+.tdd,unclassified,12,0,0,0,9,1
+.xls,unclassified,12,3,0,3,2,1
+.32,unclassified,11,0,0,0,1,1
+.32d,unclassified,11,0,0,0,1,1
+.64,unclassified,11,0,0,0,1,1
+.64d,unclassified,11,0,0,0,1,1
+.ac,autotools,11,0,0,0,9,2
+.branch,unclassified,11,0,0,0,5,1
+.cluster,unclassified,11,11,11,11,4,1
+.debug,unclassified,11,0,11,11,2,1
+.dml,SQL dialect,11,0,11,11,2,1
+.dss,unclassified,11,0,11,11,2,1
+.el,unclassified,11,0,0,0,8,4
+.exclude,unclassified,11,0,0,0,2,1
+.exports,unclassified,11,0,0,0,2,1
+.hdp2_1,unclassified,11,0,0,0,1,1
+.hm,unclassified,11,0,0,0,1,1
+.id,unclassified,11,0,0,0,3,1
+.inca,unclassified,11,0,11,11,2,1
+.info,unclassified,11,9,0,9,2,1
+.init,unclassified,11,0,0,0,2,1
+.lnx,unclassified,11,0,0,0,3,1
+.mapr,unclassified,11,0,0,0,1,1
+.maya,unclassified,11,0,11,11,2,1
+.mdtext,unclassified,11,0,0,0,5,1
+.monitor,unclassified,11,0,0,0,3,1
+.old,unclassified,11,0,11,11,2,1
+.pep8,unclassified,11,11,11,11,2,1
+.pro,unclassified,11,0,0,0,3,1
+.qrc,unclassified,11,0,0,0,1,1
+.sample_events,unclassified,11,0,11,11,1,1
+.seabed,unclassified,11,0,0,0,3,1
+.squaw,unclassified,11,0,11,11,2,1
+.sscc,unclassified,11,0,0,0,1,1
+.stub,unclassified,11,0,0,0,2,1
+.t,Perl,11,5,5,5,6,1
+.tm,unclassified,11,0,0,0,4,1
+.tmpl,template .sh,11,11,11,11,2,1
+.version,unclassified,11,0,0,0,4,2
+.db,unclassified,10,0,0,0,2,2
+.enwiki,unclassified,10,0,0,0,2,1
+.fml,unclassified,10,0,0,0,3,2
+.sum,unclassified,10,3,3,3,9,2
+.xjb,unclassified,10,0,0,0,4,2
+.xsdconfig,unclassified,10,0,0,0,2,1
+.apache10,unclassified,9,0,0,0,2,1
+.apache11,unclassified,9,0,0,0,2,1
+.apache12,unclassified,9,0,0,0,2,1
+.cdh54,unclassified,9,0,0,0,1,1
+.cdh55,unclassified,9,0,0,0,1,1
+.cdh57,unclassified,9,0,0,0,1,1
+.classpath,unclassified,9,1,0,1,6,4
+.cmd-tmpl,unclassified,9,0,0,0,3,1
+.cproject,unclassified,9,0,0,0,1,1
+.driver,unclassified,9,0,0,0,2,2
+.g4,parser generator,9,0,0,0,1,1
+.gnuplot,unclassified,9,0,0,0,1,1
+.handlers,unclassified,9,0,0,0,5,1
+.hgignore,unclassified,9,0,0,0,1,1
+.hide,unclassified,9,6,6,6,3,1
+.hxproj,unclassified,9,6,6,6,8,1
+.input,unclassified,9,9,0,9,1,1
+.javacc,unclassified,9,0,0,0,1,1
+.lock,unclassified,9,0,0,0,5,3
+.nrm,unclassified,9,0,0,0,6,1
+.providers,unclassified,9,4,0,4,2,1
+.rat-excludes,unclassified,9,0,0,0,3,1
+.sbl,unclassified,9,0,0,0,1,1
+.schemas,unclassified,9,0,0,0,7,1
+.sh-tmpl,unclassified,9,0,0,0,3,1
+.stx,unclassified,9,0,0,0,9,1
+.utf-8,unclassified,9,9,9,9,1,1
+opaque-62bd93c3d52b4ea9,unclassified,9,0,0,0,6,1
+(none),Gradle launcher,8,0,0,0,4,4
+.jflex-macro,unclassified,8,0,0,0,4,1
+.jws,unclassified,8,8,0,8,2,1
+.list,unclassified,8,0,0,0,4,1
+.maven,unclassified,8,0,0,0,3,1
+.odt,unclassified,8,8,0,8,1,1
+.pig,unclassified,8,8,8,8,8,1
+.ppt,unclassified,8,3,0,3,2,2
+.template,template .c,8,0,0,0,5,1
+.template,template .h,8,0,0,0,3,1
+.0,unclassified,7,6,6,6,4,1
+.3,unclassified,7,6,6,6,4,1
+.bashrc,unclassified,7,0,0,0,2,1
+.defaults,unclassified,7,0,0,0,2,1
+.fmpp,unclassified,7,0,0,0,3,2
+.glue,unclassified,7,6,6,6,4,1
+.hql,unclassified,7,7,7,7,7,1
+.log,text or docs,7,3,0,3,2,2
+.mlet,unclassified,7,0,0,0,1,1
+.suppress,unclassified,7,7,7,7,3,1
+.tdc,unclassified,7,0,0,0,1,1
+.xlsx,Office,7,3,0,3,3,2
+.xwelcome,unclassified,7,0,0,0,3,1
+opaque-e6a655e666b147a2,unclassified,7,0,0,0,5,1
+.add,unclassified,6,0,0,0,6,1
+.bn,unclassified,6,6,6,6,4,1
+.cat,unclassified,6,0,0,0,1,1
+.clang-tidy,unclassified,6,0,0,0,4,1
+.clang-tidy-ignore,unclassified,6,0,0,0,2,1
+.empty-dir,unclassified,6,0,0,0,1,1
+.en,unclassified,6,4,4,4,6,1
+.expected,reference output candidate,6,6,6,6,6,1
+.graffle,unclassified,6,0,0,0,1,1
+.jxt,unclassified,6,0,0,0,4,1
+.mmd,unclassified,6,0,0,0,6,1
+.mup,unclassified,6,0,0,0,6,1
+.p12,unclassified,6,6,6,6,4,1
+.pagesheet,unclassified,6,0,0,0,4,1
+.pkcs1,unclassified,6,6,0,6,2,1
+.scss,web styling,6,0,0,0,4,2
+.snk,unclassified,6,0,0,0,2,2
+.woff2,unclassified,6,0,0,0,1,2
+.xmi,unclassified,6,6,6,6,4,1
+.cjs,JS module,5,1,1,1,5,1
+.default,unclassified,5,4,0,4,2,2
+.features,unclassified,5,4,4,4,5,1
+.gitmodules,VCS metadata,5,0,0,0,2,2
+.groupproj,unclassified,5,0,0,0,3,1
+.importorder,unclassified,5,0,0,0,1,1
+.ipr,unclassified,5,0,0,0,1,1
+.iws,unclassified,5,0,0,0,1,1
+.lookup,unclassified,5,4,4,4,5,1
+.otf,unclassified,5,0,0,0,1,1
+.source,unclassified,5,4,4,4,5,1
+.target,unclassified,5,4,4,4,5,1
+.template,template .yml,5,0,0,0,3,1
+.tsv,data or config,5,1,1,1,2,2
+.ucls,unclassified,5,0,0,0,1,1
+.vala,unclassified,5,0,0,0,5,1
+.vsdx,unclassified,5,5,0,5,1,1
+.win,unclassified,5,0,0,0,5,1
+(none),shell candidate,4,0,0,0,4,1
+.alpine,unclassified,4,0,0,0,3,1
+.bleu,unclassified,4,4,4,4,3,1
+.cabal,unclassified,4,0,0,0,4,1
+.cfs,unclassified,4,0,0,0,1,1
+.cgi,unclassified,4,0,0,0,1,1
+.cold,unclassified,4,0,0,0,1,1
+.coveragerc,unclassified,4,0,0,0,1,1
+.dcl,unclassified,4,0,0,0,2,1
+.es,unclassified,4,3,3,3,3,1
+.example,template .config,4,0,0,0,2,1
+.fedora,unclassified,4,0,0,0,4,1
+.gt,unclassified,4,0,0,0,4,1
+.j2,unclassified,4,0,0,0,4,1
+.jks,unclassified,4,3,3,3,3,2
+.mjs,JS module,4,0,0,0,2,1
+.npmrc,unclassified,4,0,0,0,2,1
+.orig,unclassified,4,0,0,0,2,1
+.persist,unclassified,4,0,0,0,1,1
+.pfx,unclassified,4,4,0,4,1,1
+.protodevel,unclassified,4,0,0,0,2,1
+.provider,unclassified,4,0,0,0,1,1
+.rbuildignore,unclassified,4,0,0,0,4,1
+.resx,unclassified,4,0,0,0,1,1
+.rproj,unclassified,4,0,0,0,1,1
+.tex,unclassified,4,3,0,3,2,1
+.truststore,unclassified,4,3,3,3,2,1
+.types,unclassified,4,0,0,0,1,1
+.vim,unclassified,4,0,0,0,2,1
+.wgt,unclassified,4,4,0,4,3,1
+.xcat,unclassified,4,0,0,0,2,1
+.yardopts,unclassified,4,0,0,0,1,1
+.yy,parser generator,4,0,0,0,4,1
+.aif,unclassified,3,3,0,3,1,1
+.backup,unclassified,3,0,0,0,1,1
+.bnd,unclassified,3,0,0,0,1,1
+.cshtml,unclassified,3,3,3,3,3,1
+.cython,unclassified,3,0,0,0,1,1
+.de,unclassified,3,2,2,2,3,1
+.dirs,unclassified,3,0,0,0,1,1
+.docs,unclassified,3,0,0,0,1,1
+.egrm,unclassified,3,0,0,0,2,1
+.eml,unclassified,3,3,0,3,1,1
+.emlx,unclassified,3,3,0,3,1,1
+.eslintignore,unclassified,3,0,0,0,2,2
+.example,template .properties,3,0,0,0,2,2
+.example,unclassified,3,0,0,0,3,2
+.extensionfactory,unclassified,3,0,0,0,3,1
+.fla,unclassified,3,0,0,0,1,1
+.flac,unclassified,3,3,0,3,1,1
+.flv,unclassified,3,3,0,3,1,1
+.generalcomputingservice,unclassified,3,0,0,0,2,1
+.inc,unclassified,3,0,0,0,1,1
+.inputstream,unclassified,3,3,3,3,1,1
+.javascript,unclassified,3,0,0,0,2,1
+.jdo,unclassified,3,0,0,0,2,1
+.lck,unclassified,3,3,0,3,1,1
+.ldif,unclassified,3,0,0,0,1,1
+.lhs,Haskell,3,0,0,0,2,1
+.m4a,unclassified,3,3,0,3,1,1
+.marker,unclassified,3,3,0,3,1,1
+.mbox,unclassified,3,3,0,3,1,1
+.mp3,unclassified,3,3,0,3,1,1
+.msg,unclassified,3,3,0,3,1,1
+.odg,unclassified,3,0,0,0,1,1
+.outputstream,unclassified,3,3,3,3,1,1
+.pages,unclassified,3,3,0,3,1,1
+.parquetcppversion,unclassified,3,0,0,0,1,1
+.podspec,unclassified,3,0,0,0,3,1
+.processor,unclassified,3,0,0,0,1,1
+.readme,unclassified,3,3,3,3,1,1
+.rep,unclassified,3,0,0,0,1,1
+.samplesxconf,unclassified,3,0,0,0,2,1
+.serializable,unclassified,3,3,3,3,1,1
+.sib,unclassified,3,0,0,0,1,1
+.sxw,unclassified,3,3,0,3,1,1
+.tac,unclassified,3,0,0,0,1,1
+.tmpl,template .bat,3,3,3,3,2,1
+.ur,unclassified,3,3,3,3,3,1
+.vsd,unclassified,3,3,0,3,1,1
+.w32,unclassified,3,0,0,0,1,1
+.wav,unclassified,3,3,0,3,1,1
+.xargs,unclassified,3,0,0,0,3,1
+.xegrm,unclassified,3,0,0,0,2,1
+.asd,unclassified,2,0,0,0,1,1
+.base,unclassified,2,0,0,0,1,1
+.berkeleylm,unclassified,2,1,1,1,1,1
+.cdh,unclassified,2,0,0,0,1,1
+.cnd,unclassified,2,0,0,0,2,1
+.component,unclassified,2,0,0,0,1,1
+.context,unclassified,2,0,0,0,1,1
+.debian-testing,unclassified,2,2,0,2,2,1
+.dist,unclassified,2,0,0,0,1,1
+.docker,unclassified,2,0,0,0,1,1
+.editortest-launch,unclassified,2,0,0,0,1,1
+.erb,template,2,0,0,0,1,1
+.flake8,unclassified,2,0,0,0,1,1
+.fr,unclassified,2,0,0,0,2,1
+.h-tmpl,unclassified,2,0,0,0,1,1
+.htaccess,unclassified,2,0,0,0,2,2
+.htc,unclassified,2,0,0,0,2,1
+.img_example-launch,unclassified,2,0,0,0,1,1
+.ism,unclassified,2,0,0,0,1,1
+.jfc,unclassified,2,2,0,2,1,1
+.jslib,unclassified,2,0,0,0,1,1
+.lm,unclassified,2,2,2,2,2,1
+.lng,unclassified,2,0,0,0,1,1
+.manifest,unclassified,2,2,0,2,1,1
+.mappings,unclassified,2,0,0,0,1,1
+.markdown,text or docs,2,0,0,0,2,1
+.namedwriter,unclassified,2,0,0,0,2,1
+.nopandas,unclassified,2,0,0,0,1,1
+.nuspec,unclassified,2,0,0,0,2,1
+.packed,unclassified,2,2,2,2,2,1
+.plg,unclassified,2,0,0,0,1,1
+.plist,unclassified,2,0,0,0,1,1
+.project_template,unclassified,2,0,0,0,1,1
+.pub,unclassified,2,0,0,0,1,1
+.puml,unclassified,2,0,0,0,1,1
+.repo,unclassified,2,0,0,0,2,1
+.res,unclassified,2,1,1,1,2,2
+.rnc,unclassified,2,2,0,2,1,1
+.scores,unclassified,2,2,2,2,2,1
+.skip,unclassified,2,0,0,0,1,1
+.targets,unclassified,2,0,0,0,1,1
+.tmp,unclassified,2,2,0,2,2,1
+.ubuntu,unclassified,2,0,0,0,2,1
+.ubuntu-bionic,unclassified,2,0,0,0,2,1
+.ubuntu-xenial,unclassified,2,0,0,0,2,1
+.vcproj,build metadata,2,2,2,2,1,1
+.vectorformat,unclassified,2,1,0,1,2,1
+opaque-cdb4ee2aea69cc6a,unclassified,2,0,0,0,1,1
+.a,unclassified,1,1,1,1,1,1
+.alignments,unclassified,1,0,0,0,1,1
+.all,unclassified,1,1,1,1,1,1
+.all-jdks,unclassified,1,0,0,0,1,1
+.arrow,unclassified,1,1,0,1,1,1
+.asax,unclassified,1,1,1,1,1,1
+.bnf,unclassified,1,0,0,0,1,1
+.broken,unclassified,1,1,1,1,1,1
+.ca,unclassified,1,0,0,0,1,1
+.ccf,unclassified,1,0,0,0,1,1
+.cnf,unclassified,1,1,1,1,1,1
+.conda,unclassified,1,0,0,0,1,1
+.cvspass,unclassified,1,0,0,0,1,1
+.diff,unclassified,1,0,0,0,1,1
+.ghkm,unclassified,1,0,0,0,1,1
+.git-blame-ignore-revs,unclassified,1,0,0,0,1,1
+.grammar,unclassified,1,1,1,1,1,1
+.hiero,unclassified,1,0,0,0,1,1
+.howto,unclassified,1,0,0,0,1,1
+.hu,unclassified,1,0,0,0,1,1
+.in,template .py,1,0,0,0,1,1
+.in,template .sh,1,1,1,1,1,1
+.is,unclassified,1,0,0,0,1,1
+.it,unclassified,1,0,0,0,1,1
+.itg,unclassified,1,0,0,0,1,1
+.java-version,unclassified,1,0,0,0,1,1
+.jinja,unclassified,1,0,0,0,1,1
+.kenlm,unclassified,1,1,1,1,1,1
+.licence,unclassified,1,0,0,0,1,1
+.lintr,unclassified,1,0,0,0,1,1
+.local,unclassified,1,0,0,0,1,1
+.logkit,unclassified,1,0,0,0,1,1
+.lv,unclassified,1,0,0,0,1,1
+.mdo,unclassified,1,1,1,1,1,1
+.metadata,unclassified,1,0,0,0,1,1
+.model,unclassified,1,0,0,0,1,1
+.nl,unclassified,1,0,0,0,1,1
+.norm,unclassified,1,1,1,1,1,1
+.opml,unclassified,1,1,1,1,1,1
+.phrase,unclassified,1,0,0,0,1,1
+.plf,unclassified,1,1,1,1,1,1
+.ps,unclassified,1,1,1,1,1,1
+.ps1,Windows shell,1,0,0,0,1,1
+.pt,unclassified,1,0,0,0,1,1
+.qsub,unclassified,1,0,0,0,1,1
+.ref,reference output candidate,1,0,0,0,1,1
+.ro,unclassified,1,0,0,0,1,1
+.rsync-filter,unclassified,1,0,0,0,1,1
+.ru,Ruby,1,0,0,0,1,1
+.samplesxpipe,unclassified,1,0,0,0,1,1
+.sed,unclassified,1,0,0,0,1,1
+.seek,unclassified,1,1,0,1,1,1
+.sha256,checksum sidecar,1,0,0,0,1,1
+.sk,unclassified,1,0,0,0,1,1
+.sl,unclassified,1,0,0,0,1,1
+.sortfieldprovider,unclassified,1,0,0,0,1,1
+.sv,unclassified,1,0,0,0,1,1
+.template,template .java,1,0,0,0,1,1
+.ubuntu-trusty,unclassified,1,0,0,0,1,1
+.ucrt,unclassified,1,0,0,0,1,1
+.uml,unclassified,1,0,0,0,1,1
+.verbosity1,unclassified,1,0,0,0,1,1
+.verbosity2,unclassified,1,0,0,0,1,1
+.withweights,unclassified,1,0,0,0,1,1
+.work,unclassified,1,0,0,0,1,1
+.wtpmodules,unclassified,1,1,0,1,1,1
+.xroles,unclassified,1,0,0,0,1,1
