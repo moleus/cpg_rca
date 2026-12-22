@@ -1,0 +1,4 @@
+issue,wave,repo,group,separate,labels,rules,candidates,marked,labeled,strongest,registered,distant,registered_contract,registered_rotated,registered_priority,distant_contract,distant_rotated,distant_priority
+FREEMARKER-42,sixteenth,freemarker,distant,1,1,,7634,0,0,0,3446,3323,3446,3446,3446,3323,3323,3323
+MARMOTTA-298,sixteenth,marmotta,near,1,1,,9567,0,0,0,8,8577,8,8,8,8577,8577,8577
+MARMOTTA-657,sixteenth,marmotta,near,1,1,,11843,0,0,0,26,10270,26,26,26,10270,10270,10270

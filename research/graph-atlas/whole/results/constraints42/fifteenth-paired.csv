@@ -1,0 +1,9 @@
+issue,wave,repo,group,separate,labels,rules,candidates,marked,labeled,strongest,registered,distant,registered_contract,registered_rotated,registered_priority,distant_contract,distant_rotated,distant_priority
+CELEBORN-1424,fifteenth,celeborn,distant,1,1,,3638,0,0,0,80,43,80,80,80,43,43,43
+CELEBORN-2248,fifteenth,celeborn,unreached,1,3,,5538,0,0,0,1,1,1,1,1,1,1,1
+HOP-4059,fifteenth,hop,near,1,9,,41981,0,0,0,43,95,43,43,43,95,95,95
+HOP-4189,fifteenth,hop,near,1,1,,41877,0,0,0,1,34009,1,1,1,34009,34009,34009
+HOP-4489,fifteenth,hop,near,1,1,,43427,0,0,0,1,33105,1,1,1,33105,33105,33105
+OODT-427,fifteenth,oodt,distant,1,2,,9666,0,0,0,3,3,3,3,3,3,3,3
+OODT-7,fifteenth,oodt,distant,1,1,,6286,0,0,0,7,5,7,7,7,5,5,5
+PLC4X-163,fifteenth,plc4x,distant,1,2,buffer,6157,817,0,0,1937,1751,2167,2223,2176,1998,2083,2038
