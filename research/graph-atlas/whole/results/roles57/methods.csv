@@ -1,0 +1,14 @@
+wave,issue,id,method
+twentieth,GUACAMOLE-942,726,extensions/guacamole-auth-jdbc/modules/guacamole-auth-jdbc-base/src/main/java/org/apache/guacamole/auth/jdbc/tunnel/AbstractGuacamoleTunnelService.java:622-660 getActiveConnections
+twentieth,HAWQ-1215,1553,pxf/pxf-hive/src/main/java/org/apache/hawq/pxf/plugins/hive/HiveORCSerdeResolver.java:54-68 parseUserData
+twentieth,HAWQ-1215,1555,pxf/pxf-hive/src/main/java/org/apache/hawq/pxf/plugins/hive/HiveORCSerdeResolver.java:95-127 initSerde
+twentieth,HAWQ-1215,1607,pxf/pxf-hive/src/main/java/org/apache/hawq/pxf/plugins/hive/utilities/HiveUtilities.java:432-462 makeUserData
+twentyfirst,SENTRY-1265,9886,sentry-provider/sentry-provider-db/src/main/java/org/apache/sentry/service/thrift/SentryKerberosContext.java:57-62 loginWithNewContext
+twentyfirst,SENTRY-1265,9890,sentry-provider/sentry-provider-db/src/main/java/org/apache/sentry/service/thrift/SentryKerberosContext.java:95-99 getRefreshTime
+twentyfirst,SENTRY-1265,9896,sentry-provider/sentry-provider-db/src/main/java/org/apache/sentry/service/thrift/SentryService.java:152-179 call
+twentyfirst,SENTRY-169,2529,sentry-provider/sentry-provider-db/src/main/java/org/apache/sentry/service/thrift/KerberosConfiguration.java:48-52 getKrb5LoginModuleName
+twentyfirst,SENTRY-169,2530,sentry-provider/sentry-provider-db/src/main/java/org/apache/sentry/service/thrift/KerberosConfiguration.java:54-76 getAppConfigurationEntry
+twentyfirst,STRATOS-362,2694,components/org.apache.stratos.manager/src/main/java/org/apache/stratos/manager/manager/CartridgeSubscriptionManager.java:99-232 subscribeToCartridgeWithProperties
+twentyfirst,STRATOS-849,4372,components/org.apache.stratos.manager/src/main/java/org/apache/stratos/manager/subscription/filter/LBCreationSubscriptionFilter.java:63-126 execute
+twentyfirst,STRATOS-956,398,components/org.apache.stratos.autoscaler/src/main/java/org/apache/stratos/autoscaler/api/AutoScalerServiceImpl.java:471-478 undeployServiceGroup
+twentyfirst,STRATOS-956,1308,components/org.apache.stratos.autoscaler/src/main/java/org/apache/stratos/autoscaler/registry/RegistryManager.java:482-495 removeServiceGroup
