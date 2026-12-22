@@ -1,0 +1,4 @@
+issue,path,position,line,parent,syntax,symbol,kind
+GERONIMO-252,sandbox/activation/src/java/javax/activation/MimeTypeParameterList.java,2981,101,FOR_LOOP,local,instance,ENUM_CONSTANT
+GERONIMO-294,sandbox/activation/src/java/javax/activation/MimeTypeParameterList.java,2981,101,FOR_LOOP,local,instance,ENUM_CONSTANT
+GERONIMO-349,sandbox/activation/src/java/javax/activation/MimeTypeParameterList.java,2948,101,FOR_LOOP,local,instance,ENUM_CONSTANT
