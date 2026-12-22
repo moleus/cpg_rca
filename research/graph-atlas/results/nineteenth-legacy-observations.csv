@@ -1,0 +1,6 @@
+issue,repo,dataset,lines,distinct_lines,severities,full_dates,offset_dates,repeated_threads,repeated_ids,timed_ids,id_mentions,bracket_threads
+CAUSEWAY-1600,causeway,nineteenth,1,1,1,0,0,0,0,0,0,0
+CAUSEWAY-1551,causeway,nineteenth,5,5,2,5,0,0,0,0,0,0
+CAUSEWAY-947,causeway,nineteenth,12,12,4,0,0,0,0,0,0,0
+CAUSEWAY-843,causeway,nineteenth,1,1,1,0,0,0,0,0,0,0
+CAUSEWAY-435,causeway,nineteenth,17,15,3,0,0,0,0,0,0,0

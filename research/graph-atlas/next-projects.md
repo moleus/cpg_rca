@@ -1,4 +1,16 @@
-# Apache projects reserved for a later test
+# Apache project selections
+
+## After the nineteenth registration
+
+The [next 43 repository heads](results/reserve20.json) have a [branch and family registry](results/reserve20.csv). The search used the same project list and public Git references as the earlier selection. It did not inspect issue text or fixes for the proposed projects. Of 46 proposed names, the selected mirrors for River and Torque were unavailable and ws-woden had no published HEAD. Five repository names were corrected before pinning. Using the same project family convention as before, 31 entries are provisionally separate. The other 12 share a family with another entry or an earlier project. Commons components are treated as separate repositories as in the earlier trials. This definition can miss reused code.
+
+The [check](atlas/reserve20.t) rejects repeated project names, repository names or revisions against the previous screen through intake 19. It also checks the five Causeway links and the old Jira keys found during that intake. A full history comparison, link verification, overlap checks on observations and pre-fix sources, and a frozen scoring policy are still needed before an independent claim. No cases from this list have been scored.
+
+```sh
+ARCHIVE_INPUTS="$W" prove atlas/reserve20.t
+```
+
+## Before the nineteenth registration
 
 [Revisions](results/next-projects.json) · [Branch names and project families](results/next-projects.csv) · [Check](atlas/later_pins.pl) · [Tests](atlas/later_pins.t)
 

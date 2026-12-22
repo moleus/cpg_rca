@@ -6,12 +6,13 @@ use AtlasTables qw(index_by);
 use ApacheFields qw(load_json log_lines production stamp);
 use Time::HiRes qw(usleep);
 
-my ($cache)=@ARGV;
-die "expected intake 18 cache" unless @ARGV==1;
+my ($cache,$wave)=@ARGV;
+$wave //= 'eighteenth';
+die "expected cache and optional intake" unless @ARGV && @ARGV<=2 && $wave =~ /^(eighteenth|nineteenth)$/;
 $ENV{GIT_NO_LAZY_FETCH}=$ENV{GIT_NO_REPLACE_OBJECTS}=1;
-my $pins=load_json('eighteenth.json');
-my $known=index_by('results/eighteenth-pairs.csv','issue');
-my $intake=index_by('results/eighteenth-link.csv','prefix');
+my $pins=load_json("$wave.json");
+my $known=index_by("results/$wave-pairs.csv",'issue');
+my $intake=index_by("results/$wave-link.csv",'prefix');
 my @steps=qw(with_logs no_match several early accepted no_java excluded_paths additions_deletions added_files deleted_files identical_moves);
 print join(',',qw(prefix repo),@steps),"\n";
 for my $k (sort keys %$pins) {
@@ -43,39 +44,29 @@ for my $k (sort keys %$pins) {
                 ++$count{accepted};
                 next;
             }
-            open my $diff,'-|',@git,'diff-tree','--no-commit-id','--no-renames','-r','-z','--name-status',
+            open my $diff,'-|',@git,'diff-tree','--no-commit-id','--no-renames','-r','-z','--raw','--no-abbrev',
                 $parent,$fix,'--','*.java' or die $!;
             my ($java,$prod)=(0,0);
+            my %content;
             {
                 local $/="\0";
-                while (my $status=<$diff>) {
+                while (my $raw=<$diff>) {
                     my $path=<$diff>;
-                    chomp($status,$path);
-                    die "$q change" unless $status=~/^[AMDT]$/ && $path=~/\.java$/;
+                    chomp($raw,$path);
+                    my ($old,$new,$status)=$raw=~/^:\d+ \d+ ([a-f0-9]{40}) ([a-f0-9]{40}) ([AMDT])$/;
+                    die "$q change" unless defined $status && $path=~/\.java$/;
                     ++$java;
-                    next unless production($path,'eighteenth');
+                    next unless production($path,$wave);
                     die "$q production $status" unless $status=~/^[AD]$/;
                     ++$prod;
+                    ++$content{$status eq 'A' ? $new : $old}{$status};
                     ++$count{$status eq 'A' ? 'added_files':'deleted_files'};
                 }
             }
             close $diff or die "$q tree";
-            if ($prod) {
-                die "$q changes" unless $q eq 'HTRACE-259' && $fix eq '3c20489f82135341e86f1725b748320f373a4afe';
-                open my $moves,'-|',@git,'diff-tree','--no-commit-id','-M100%','-r','-z','--name-status',
-                    $parent,$fix,'--','*.java' or die $!;
-                local $/="\0";
-                my $same=0;
-                while (my $status=<$moves>) {
-                    my $from=<$moves>;
-                    my $to=<$moves>;
-                    chomp($status,$from,$to);
-                    die "$q move" unless $status eq 'R100' && !!production($from,'eighteenth')==!!production($to,'eighteenth');
-                    ++$same if production($from,'eighteenth');
-                }
-                close $moves or die "$q moves";
-                die "$q moves" unless $same*2==$prod;
-                $count{identical_moves}+=$same;
+            for my $record (values %content) {
+                my ($add,$del)=map {$record->{$_}//0} qw(A D);
+                $count{identical_moves}+=($add<$del ? $add : $del);
             }
             ++$count{!$java?'no_java':!$prod?'excluded_paths':'additions_deletions'};
         }

@@ -1,5 +1,23 @@
 # RCA graph atlas — 2026-12-19
 
+[Channel coverage](channel-stages.md) distinguishes a missing seed from an eligibility failure and a zero weight. For exact lines the three losses are seven reports, 16 reports and zero reports, respectively.
+
+[Two source-to-log examples](variable-returns.md) show how a local and an argument reach the recorded value without using a field. In Pig, the value -1 suggests a different branch from the one used in the saved path. [Named values](named-scalars.md) appear in 69 of 228 reports.
+
+[Losses by patch type](target-families.md) separates 64 baseline misses with a consistent data path, 75 with only a call path and 14 with neither. Rechecking production method labels leaves two reports without a target.
+
+[Return coverage on all historical projects](return-coverage.md) recovers a consistent path in 25 reports where the first stored paths all failed. Even perfect use of this channel on top of the baseline can cover only 139 of 228 reports.
+
+[The next ranking experiment](contrast.md) lets two selection rules from the same graph promote a method from any position. [The reserved projects](next-projects.md) have not entered that comparison.
+
+[A limit of the PathMass score](bonus-ceiling.md) puts at most 154 of 228 historical reports in the first ten when a call path is required. The target needs 183. This is a mathematical upper bound on this policy.
+
+[The nineteenth intake](nineteenth-acquisition.md) covers 65 pre-fix trees with 119,201 regular Java paths. [Shared history](nineteenth-history.md) links projects even after renames. Five additional pairs recovered through old Jira keys remain a separate check.
+
+[Review of 25 off-stack reports](remote-panel.md) finds all 55 target methods in the full graph. The strict graph filter retains an answer for 13 reports, short of the 20 needed. It remains diagnostic.
+
+[Stack coverage and PathMass](whole/MASS-REPLAY.md) · [Return checks](whole/RETURN-REPLAY.md) · [Route implementation](whole/ROUTES.md) · [Input checks](whole/ROUTE-INPUTS.md) · [Replay](whole/ROUTE-REPLAY.md) · [Intake 18](whole/ROUTES-18.md)
+
 [The route replay](whole/results/routes/summary.csv) gives 72 hits in 228 historical reports against 75 for the registered reference. On ten development reports it gives five against four. [Audit](atlas/route_counts.t) · [FOP-3129 alternatives](whole/results/route18/branches.csv). The last step of a 53-edge path has four choices, including an edited line at 567. The stored witness goes to 704.
 
 [Repeated writes](repeated-writes.md) recover one known collection writer at rank one. The different-getter control produces the same result and there are no other gains in the 14 reports.
