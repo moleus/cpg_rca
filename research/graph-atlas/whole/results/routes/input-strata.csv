@@ -1,0 +1,7 @@
+group,n,projects,simple,full,gain,loss,p_project
+all,1482,20,343,346,44,41,0.82373046875
+same_revision,554,3,119,115,10,14,0.5
+same_count,328,3,62,60,5,7,0.75
+different_count,226,3,57,55,5,7,0.5
+same_flag,515,3,114,109,9,14,0.5
+different_flag,39,3,5,6,1,0,1.0
