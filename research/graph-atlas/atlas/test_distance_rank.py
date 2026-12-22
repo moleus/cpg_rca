@@ -40,7 +40,15 @@ class DistanceTest(unittest.TestCase):
         for arm, expected in first.items():
             actual = 1 + np.argsort(-results[arm])[:len(expected)]
             np.testing.assert_array_equal(actual, expected, err_msg=arm)
-        self.assertEqual(worst(results["shuffled"])[1], 10)
+        # Independently permute the eligible IDs, then apply their membership
+        # to the eligible positions. Tier two retains baseline order.
+        ids = np.flatnonzero(self.eligible)
+        perm = np.random.default_rng(2).permutation(ids)
+        preferred = set(ids[np.isin(perm + 1, first["remote"][:8])])
+        self.assertEqual(len(preferred), 8)
+        self.assertNotIn(1, preferred)
+        expected = sorted(range(len(self.base)), key=lambda i: (i not in preferred, self.base[i]))
+        np.testing.assert_array_equal(np.argsort(-results["shuffled"]), expected)
 
     def test_ties_and_empty_groups(self):
         self.eligible[:] = False
