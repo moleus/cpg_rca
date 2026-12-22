@@ -1,0 +1,5 @@
+grammar,views,changed,direct_reads,direct_writes,direct_calls,direct_single_name,direct_ambiguous_name,direct_unresolved_names,wrapped_reads,wrapped_writes,wrapped_calls,wrapped_single_name,wrapped_ambiguous_name,wrapped_unresolved_names
+cpp,2,2,580,16,120,40,70,644,514,16,162,44,106,604
+go,1555,1381,487609,0,25838,84864,189027,309173,334572,17725,122297,90807,288699,203558
+objc,88,52,14465,364,2034,1437,656,15553,14071,439,2184,1607,868,15171
+rust,483,378,267627,5253,9267,43425,108033,168037,231453,6345,44060,43677,108407,167411
