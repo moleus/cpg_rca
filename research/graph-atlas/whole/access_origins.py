@@ -153,6 +153,17 @@ def replay(classes, key, graph, out, probe):
             stats["slot"+name+"Edits"] = len(group)
             stats["slot"+name+"UnreachedEdits"] = sum(edits[i]["role"] == "0" and
                     not 0 < int(edits[i]["deep_receiver"]) <= 24 for i in group)
+        # Only aggregate counts after the frozen graph, method IDs and diagnostics match.
+        for tag,name in ((1,"Gap"), (3,"Parameter"), (4,"Recovered"), (5,"Wrapper"),
+                         (6,"ReadGap"), (7,"WriteGap")):
+            visible = [edits[i] for i in writers[tag] & edits.keys()]
+            stats["slotImpact"+name+"Direct"] = len(visible)
+            stats["slotImpact"+name+"Root"] = sum(r["role"] != "0" for r in visible)
+            stats["slotImpact"+name+"Reached"] = sum(0 < int(r["deep_receiver"]) <= 24 for r in visible)
+            stats["slotImpact"+name+"Top10"] = sum(0 < int(r["registered"]) <= 10 for r in visible)
+            stats["slotImpact"+name+"NotFound"] = sum(
+                r["role"] == "0" and not 0 < int(r["deep_receiver"]) <= 24
+                and int(r["registered"]) > 10 for r in visible)
         stats["slotParameterGapEdits"] = len(writers[1] & writers[3] & edits.keys())
         stats["slotParameterRecovered"] = len(writers[3] & writers[4])
         stats["slotParameterRecoveredEdits"] = len(writers[3] & writers[4] & edits.keys())
