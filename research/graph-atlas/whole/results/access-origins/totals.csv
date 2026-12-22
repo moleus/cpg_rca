@@ -1,0 +1,6 @@
+group,reports,projects,paths,read,write,initializer,extra,parameters,missing_source_parameter,array_length,class_literal,introduced,fallback,symbols,same,cross,cross_read,cross_write,receiver_reads,receiver_symbolsRead,receiver_symbols,receiver_writes,receiver_writerMethods,receiver_additional,receiver_addedEdits,receiver_addedNonRootEdits,log_reads,log_symbolsRead,log_symbols,log_writes,log_writerMethods,log_additional,log_addedEdits,log_addedNonRootEdits
+all,39,16,135937,718866,85838,6431,12766,1434228,5687,82573,236958,12766,0,59337,26,201,45158,78845,87,26,26,3599,1052,931,0,0,4,2,2,591,219,215,0,0
+without_netbeans,36,15,23598,36098,1501,1031,2810,172961,91,9902,16039,2810,0,8838,5,9,60,45,1,1,1,10,5,0,0,0,0,0,0,0,0,0,0,0
+netbeans,3,1,112339,682768,84337,5400,9956,1261267,5596,72671,220919,9956,0,50499,21,192,45098,78800,86,25,25,3589,1047,931,0,0,4,2,2,591,219,215,0,0
+with_roots,22,8,89649,475637,57381,4397,8391,940442,3802,54193,157508,8391,0,39325,15,137,30038,52472,87,26,26,3599,1052,931,0,0,4,2,2,591,219,215,0,0
+without_roots,17,13,46288,243229,28457,2034,4375,493786,1885,28380,79450,4375,0,20012,11,64,15120,26373,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

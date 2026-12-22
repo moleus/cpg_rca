@@ -22,6 +22,11 @@ def collect(key,graph):
     assert match("extraParameter_")==match("parameterSite_")==d["varExtra_parameter"]
     assert d["varExtra_parameter"]+int(graph["varMapped_parameter"] or 0)==int(graph["decl_parameter"] or 0)
     assert d["varUnbound_read"]+d["varUnbound_write"]==int(graph["unboundAccess"] or 0)
+    mapped=int(graph["varMapped_parameter"] or 0)
+    assert mapped==int(graph["var_parameter_mapped"] or 0)
+    assert mapped+int(graph["var_parameter_unbound"] or 0)==int(graph["var_parameter_syntax"] or 0)
+    bound=sum(int(n or 0) for k,n in graph.items() if k.startswith("varAccess_"))
+    assert bound==int(graph["boundAccess"] or 0)
     init=match("origin_write_initializer_")
     assert init==int(graph["unattributedInitializer"] or 0)
     for op in ("read","write"):
@@ -60,6 +65,14 @@ def main(checkpoint):
     assert detail
     if not checkpoint:
         assert len(detail)==39
+        total_counts=sum(counts,Counter())
+        def total(k):return sum(int(g[k] or 0) for g in base.values())
+        assert (total("boundAccess"),total("unboundAccess"))==(11224478,804704)
+        assert (total("var_parameter_syntax"),total("varMapped_parameter"))==(1427149,1421462)
+        assert total_counts["extraParameter_CONSTRUCTOR_METHOD_noEnd"]==12766
+        assert total_counts["parameterSite_introducedMethod_start_noEnd"]==12766
+        assert total_counts["construct_write_ordinary_FIELD_jdk"]==79407
+        assert total_counts["touch_instance_jdk_cross_symbols"]==sum(r["cross"] for r in detail)==201
         save(OUT/"summary.csv",detail)
         totals=[]
         for group in ("all","without_netbeans","netbeans","with_roots","without_roots"):
