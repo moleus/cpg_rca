@@ -1,6 +1,10 @@
 # RCA graph atlas — 2026-12-19
 
-[Starting at a precise stack line](whole/ANCHORS60.md) moves one behavioral edit into the first ten on the eight recent difficult reports. The result is 4 of 8. The 145 older difficult reports remain at 44 hits. [Cross-check the receipts](atlas/anchors60.t) against the original orders.
+[Direction of calls](directions67.md) matters for 40 of the 41 difficult misses with call evidence alone. Reaching an edited method within 24 edges requires at least one change of direction in those 40 reports. [Producer and consumer pairs](producers66.md) test a separate way to find an earlier writer when a data link is missing.
+
+[The GitHub pilot](whole/EVIDENCE64.md) covers 18 new histories and compares all of them against 5,259 earlier pairs. The anonymous issue pages omitted the last edit field in all 17 issue records.
+
+[Starting at a precise stack line](whole/ANCHORS60.md) gives 4 of 8 recent difficult reports and 44 of 145 older ones. [Tracing the gain](whole/WITNESS65.md) shows that the path for SENTRY-1265 starts in a test and crosses different call sites. With production starts alone the edit stays at rank 34. [Cross-check the receipts](atlas/anchors60.t) against the original orders.
 
 [Choosing among stored rankings](chooser63.md) leaves 95 difficult reports outside all ten historical orders. Only 27 of these misses have a data walk passing the return check. [The breakdown by patch type](results/gaps63.csv) separates them from cases with call evidence alone.
 

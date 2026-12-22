@@ -1,0 +1,34 @@
+use strict;
+use warnings FATAL => 'all';
+use Test::More;
+use FindBin;
+use lib $FindBin::Bin;
+use AtlasTables qw(rows);
+use List::Util qw(sum);
+my $out=qx{$^X atlas/directions67.pl};
+is $?,0;
+open my $f,'<','results/directions67.csv' or die $!;
+is $out,do {local $/; <$f>},'complete replay';
+my @r=rows('results/directions67.csv');
+is scalar(@r),145;
+is sum(map {$_->{labels}} @r),650;
+my @c=grep {$_->{callOnly}} @r;
+is scalar(@c),41;
+is sum(map {$_->{separate}} @c),32;
+is scalar(grep {$_->{channel} eq 'mixed'} @c),40;
+is scalar(grep {$_->{channel} eq 'mixed' && $_->{separate}} @c),31;
+is_deeply [map {$_->{issue}} grep {$_->{forward}} @c],['MASSEMBLY-333'];
+is scalar(grep {$_->{back} || $_->{data} || $_->{any10}} @c),0;
+is scalar(grep {$_->{channel} eq 'mixed'} @r),116;
+is scalar(grep {$_->{channel} eq 'absent'} @r),22;
+require 'transfers67.pl';
+my %walk=(id=>4,ids=>'1 2 3 4',clean=>1,call=>3,data=>-1,seq=>'UDD',shape=>'siblings',selected=>1);
+is path_kind(\%walk),'siblings';
+is path_kind({%walk,seq=>'DDU',shape=>'shared',selected=>0}),'shared';
+is path_kind({%walk,seq=>'DUD',shape=>'multi',selected=>0}),'multi';
+is path_kind({%walk,seq=>'DDD',shape=>'direct',selected=>0}),'direct';
+is path_kind({%walk,ids=>'',seq=>'',call=>25,clean=>0,shape=>'none',selected=>0}),'none';
+for my $bad ({ids=>'1 2 1 4'},{ids=>'1 2 3 5'},{ids=>''},{seq=>'UD'},{seq=>'DUD'},{clean=>0},{data=>2}) {
+    ok !eval {path_kind({%walk,%$bad});1};
+}
+done_testing;
