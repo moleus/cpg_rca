@@ -1,0 +1,7 @@
+revision,event,same,current,reads
+parent,same,true,true,1
+parent,equal,true,false,1
+parent,later,true,false,1
+fix,same,true,true,1
+fix,equal,true,false,1
+fix,later,false,true,2
