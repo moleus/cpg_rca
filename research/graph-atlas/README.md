@@ -1,5 +1,13 @@
 # RCA graph atlas — 2026-12-19
 
+[Locals and fields](variables74.md) can provide alternative paths. Among 801 directly edited methods, 28 require both categories of link and four keep a path if either category alone is removed. [Starting points](starts73.md) account for 1,964 complete snapshots. In 562 reports there is no matched starting method. [Stack coordinates](coordinates70.md) bound how many misses a change to the extracted frames alone could address.
+
+[The version check](versions68.md) accounts for all 6,625 GitHub links in the new project panel. Eleven candidates in seven repositories qualify for source checks. Two unavailable references remain unknown. No outcome is assigned at this stage.
+
+[Competition along call paths](branches72.md) tests whether the number of competing branches helps distinguish a rarely shared path from a common helper. This historical experiment uses all candidate methods and keeps the new panel separate.
+
+[The cloud replay](whole/TRANSFERS67.md) finds no change in Top-10 hits for the main producer and common-caller rules on the 145 difficult reports. Use the [per-arm results](whole/results/transfers67/burden.csv) for control coverage. The original transfer summary repeats the primary rule’s coverage on control rows.
+
 [Direction of calls](directions67.md) matters for 40 of the 41 difficult misses with call evidence alone. Reaching an edited method within 24 edges requires at least one change of direction in those 40 reports. [Producer and consumer pairs](producers66.md) test a separate way to find an earlier writer when a data link is missing.
 
 [The GitHub pilot](whole/EVIDENCE64.md) covers 18 new histories and compares all of them against 5,259 earlier pairs. The anonymous issue pages omitted the last edit field in all 17 issue records.

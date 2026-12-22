@@ -1,0 +1,11 @@
+group,unit,n,absent,survives,needsLocalGroup,needsFieldGroup,needsBoth,alternatives,localLoss,parameterLoss,instanceLoss,staticLoss,lossOnMiss
+all,report,287,141,124,10,4,7,1,6,16,9,2,11
+all,edit,801,519,181,51,18,28,4,24,76,43,3,72
+difficult,report,10,7,0,0,1,2,0,0,2,3,0,1
+difficult,edit,22,18,0,0,2,2,0,0,2,4,0,1
+nineteenth,report,70,31,33,3,1,2,0,3,4,1,2,4
+nineteenth,edit,141,74,44,9,6,5,3,8,12,9,2,18
+twentieth,report,39,23,11,4,1,0,0,0,4,1,0,2
+twentieth,edit,111,81,18,5,5,2,0,0,7,7,0,7
+twentyfirst,report,178,87,80,3,2,5,1,3,8,7,0,5
+twentyfirst,edit,549,364,119,37,7,21,1,16,57,27,1,47

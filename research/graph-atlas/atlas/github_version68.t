@@ -1,0 +1,33 @@
+use strict;
+use warnings FATAL => 'all';
+use Test::More;
+use FindBin;
+use lib $FindBin::Bin;
+use GithubVersion68 qw(batch first_pass details fingerprint);
+my $v={__typename=>'Issue',number=>4,id=>'N4',state=>'CLOSED',stateReason=>'COMPLETED',issueType=>undef,
+    labels=>{nodes=>[{name=>'kind/bug'}],pageInfo=>{hasNextPage=>0}},lastEditedAt=>undef,
+    title=>'scheduler',body=>"ERROR: late tick\n",createdAt=>'2023-12-30T00:00:00Z',closedAt=>'2024-01-03T00:00:00Z'};
+my $k={issue=>'GHDEMO-4',repo=>'demo',fix=>'a'x40,committed=>1704067200};
+is first_pass($v,4),'verify';
+is first_pass($v,5),'missing';
+is first_pass(undef,4),'missing';
+is first_pass({%$v,__typename=>'PullRequest'},4),'pull';
+is first_pass({%$v,state=>'OPEN'},4),'not_completed';
+is first_pass({%$v,stateReason=>'NOT_PLANNED'},4),'not_completed';
+my $clear={%$v,labels=>{nodes=>[],pageInfo=>{hasNextPage=>0}}};
+is first_pass($clear,4),'not_bug';
+is first_pass({%$clear,issueType=>{name=>'Bug'}},4),'verify';
+is first_pass({%$v,labels=>{nodes=>[],pageInfo=>{hasNextPage=>1}}},4),'verify';
+is details($k,$v),'rest';
+is details($k,{%$v,body=>'blank'}),'no_log';
+is details($k,{%$v,title=>'Security advisory'}),'excluded';
+is details($k,{%$v,createdAt=>'2024-01-02T00:00:00Z'}),'chronology';
+is details($k,{%$v,closedAt=>undef}),'rest';
+is details($k,$clear),'changed';
+like batch("demo",1,2,4),qr/n2:.*title body.*n4:/;
+unlike batch("demo",0,2,4),qr/title|body/;
+ok !eval { batch("demo",0,1,1);1 };
+ok !eval { batch("demo",1,1..51);1 };
+ok !eval { batch("demo!",1,1);1 };
+is fingerprint({a=>1,b=>2}),fingerprint({b=>2,a=>1});
+done_testing;
