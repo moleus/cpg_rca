@@ -1,0 +1,18 @@
+issue,id,method,retrieved,prior_rank,tie,all_values,all_receiver,all_deep_values,all_deep_receiver,all_raw_exact,all_raw_methods
+CAUSEWAY-435,17218,core/metamodel/src/main/java/org/apache/isis/core/metamodel/specloader/classsubstitutor/ClassSubstitutorAbstract.java:81-87 getClass,1,1425,1,-1,-1,-1,-1,-1,-1
+CAUSEWAY-947,5909,core/metamodel/src/main/java/org/apache/isis/core/commons/lang/ObjectExtensions.java:117-121 appendToString,1,566,1,-1,-1,-1,-1,-1,-1
+CAUSEWAY-947,6061,core/metamodel/src/main/java/org/apache/isis/core/commons/util/ToString.java:30-35 createAnonymous,0,29842,28395,-1,-1,-1,-1,-1,-1
+CAUSEWAY-947,6062,core/metamodel/src/main/java/org/apache/isis/core/commons/util/ToString.java:43-45 ToString,0,29842,28395,-1,-1,-1,-1,-1,-1
+CAUSEWAY-947,6063,core/metamodel/src/main/java/org/apache/isis/core/commons/util/ToString.java:47-51 ToString,1,633,1,-1,-1,-1,-1,-1,-1
+CAUSEWAY-947,6064,core/metamodel/src/main/java/org/apache/isis/core/commons/util/ToString.java:53-59 ToString,0,29842,28395,-1,-1,-1,-1,-1,-1
+COCOON-2076,17199,core/cocoon-servlet-service/cocoon-servlet-service-impl/src/main/java/org/apache/cocoon/servletservice/DispatcherServlet.java:118-126 getBlockServletMap,1,194,1,2,2,2,2,8,2
+GERONIMO-586,7643,modules/security/src/java/org/apache/geronimo/security/jacc/GeronimoPolicy.java:61-63 getPermissions,0,15846,14518,-1,-1,-1,-1,-1,-1
+JOSHUA-287,660,src/main/java/org/apache/joshua/decoder/ff/lm/KenLM.java:103-107 KenLM,1,36,1,-1,-1,-1,-1,-1,-1
+JOSHUA-287,659,src/main/java/org/apache/joshua/decoder/ff/lm/KenLM.java:91-96 KenLM,1,48,1,-1,-1,-1,-1,-1,-1
+JOSHUA-287,708,src/main/java/org/apache/joshua/decoder/ff/lm/StateMinimizingLanguageModel.java:171-175 destroyPool,1,313,1,-1,-1,-1,-1,-1,-1
+JOSHUA-287,706,src/main/java/org/apache/joshua/decoder/ff/lm/StateMinimizingLanguageModel.java:94-132 compute,1,109,1,-1,-1,-1,-1,-1,-1
+TRAFODION-5,36115,core/sql/executor/HTableClient.java:1168-1205 release,1,78,1,-1,-1,-1,-1,-1,-1
+WAVE-332,6345,src/org/waveprotocol/box/server/waveserver/MemorySearchProvider.java:121-134 createWavesViewToFilter,1,21,1,2,2,2,2,4,2
+WAVE-333,6357,src/org/waveprotocol/box/server/waveserver/PerUserWaveViewSubscriber.java:63-108 PerUserWaveViewSubscriber,1,19,1,-1,-1,-1,37,-1,-1
+WAVE-333,6358,src/org/waveprotocol/box/server/waveserver/PerUserWaveViewSubscriber.java:70-106 apply,1,20,1,-1,-1,30,30,-1,-1
+WAVE-333,6420,src/org/waveprotocol/box/server/waveserver/Wave.java:107-131 getWavelet,0,28171,27121,-1,-1,30,30,-1,-1
