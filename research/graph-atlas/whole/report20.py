@@ -1,6 +1,7 @@
 """One self-contained, offline reader of the public, count-only tables."""
 import csv
 import json
+from math import fsum,isclose
 from pathlib import Path
 
 BASE=Path("whole/results/twentieth")
@@ -20,6 +21,15 @@ def report():
         bykey={r["issue"]:r for r in rows}
         assert len(rows)==len(bykey)==39
         tables.append(bykey)
+    curves={}
+    for point in read("context/depth-cases"):
+        tag=(point["issue"],point["view"],int(point["cap"]))
+        assert tag not in curves
+        curves[tag]=[int(point["hit"]),float(point["matched"]),int(point["labels"]),int(point["reached"])]
+    views=("both","log","stack_only","bracket","error")
+    assert len(curves)==len(views)*39*24
+    outside={r["issue"]:int(r["labels"]) for r in read("context/controls")
+             if r["view"]=="both" and r["subset"]=="outside"}
     compact=[]
     for r in cases:
         k=r["issue"]
@@ -35,8 +45,19 @@ def report():
                                 "both_reachable log_reachable"),
                              (s,"logger stack"),(g,"extra_unique parsed methods siteUncertain sourceInvocations")):
             x.update({c:int(source[c]) for c in names.split()})
+        x["outside_edit"]=outside[k]
+        x["curve"]={name:[curves[k,name,i] for i in range(1,25)] for name in views}
+        for points in x["curve"].values():
+            assert all(h==int(m>0) and m<=x["outside_edit"] and 0<=z<=1 for h,z,m,w in points)
+            assert all(all(a<=b for a,b in zip(pt,after)) for pt,after in zip(points,points[1:]))
         compact.append(x)
     assert len(compact)==len({r["issue"] for r in compact})==39
+    summary=read("context/depth-curve")
+    assert len(summary)==24*len(views)
+    for record in summary:
+        rows=[r["curve"][record["view"]][int(record["cap"])-1] for r in compact]
+        assert all(isclose(fsum(r[j] for r in rows),float(record[name]),abs_tol=1e-11)
+                   for j,name in enumerate(("observed","matched","visible","reached")))
     ref={r["group"]:r for r in read("evaluation/summary")}
     for name,subset in (("primary",[r for r in compact if r["panel"]]),("all",compact),
                         ("strict_audited",[r for r in compact if r["audited"] and r["primary"]])):

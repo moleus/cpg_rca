@@ -6,7 +6,7 @@
 main{width:min(1120px,94%);margin:0 auto;padding:30px 0 56px}h1,h2,p{margin:0 0 .65em}h1{font-size:clamp(34px,6vw,66px);letter-spacing:-.055em;line-height:1.04;max-width:850px;margin-top:12px}
 h2{font-size:21px;letter-spacing:-.02em}header p{max-width:750px}small,.muted{color:#48616b;font-size:14px}
 label,button,select{font:inherit}select,button{padding:9px 13px;border:1px solid #acbabb;background:#fff;color:inherit;border-radius:6px;max-width:100%;cursor:pointer}select:focus-visible,button:focus-visible{outline:3px solid #dc8d27}
-.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:23px 0}label{display:grid;font-size:14px;gap:3px}
+input[type=range]{accent-color:#107a70;width:min(380px,100%)}.range{flex:1;min-width:170px}.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:23px 0}label{display:grid;font-size:14px;gap:3px}
 section,.detail{border:1px solid #d5dad6;padding:22px;border-radius:10px;background:white}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-bottom:15px}strong,b,td{font-variant-numeric:tabular-nums}
 .kicker{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:#007069;font-weight:700}
@@ -46,6 +46,14 @@ section+section{margin-top:16px}.grid>section{margin-top:0}.grid:last-child{marg
 <p class="message" id="added"></p>
 <p class="muted">Учитываем все методы, подходящие к выбранным строкам. «Первая» и «последняя» относятся к порядку в описании задачи. Дополнительный формат допускает поле в квадратных скобках после уровня. Проверка проведена после раскрытия ответов. Статический путь не доказывает, что запрос прошёл по нему.</p>
 </section>
+<section><h2>Помогает ли путь по данным при той же близости по вызовам</h2>
+<p>Исключаем методы, которые исходный журнал или стек уже указал напрямую. Среди остальных производственных методов сравниваем видимость правок с ожиданием при случайном выборе на том же расстоянии по вызовам. Все отчёты остаются в знаменателе.</p>
+<div class="controls">
+<label>Источники для обхода<select id="signal"><option value="both">Журнал и стек</option><option value="log">Журнал</option><option value="stack_only">Стек</option><option value="error">Только ERROR/FATAL</option><option value="bracket">Журнал с доп. форматом</option></select></label>
+<label class="range">Максимум рёбер по данным <b id="hops"></b><input id="limit" type="range" min="1" max="24" value="24" step="1"></label>
+</div>
+<div id="depths" aria-live="polite"></div><p class="message" id="breadth"></p>
+<p class="muted">Сохраняем число меток в каждом отчёте на каждом исходном расстоянии. Пути с разной длиной проверены после раскрытия ответов. Разница с ожиданием зависит от состава проектов. При расширении с 12 до 24 рёбер для журнала и стека на всей выборке добавилось 107 553 метода без новых прямых правок вне исходных точек входа. При совместной проверке 120 условий с повторным выбором проектов все диапазоны разницы охватывают ноль.</p></section>
 <section><h2>Отчёты и места правок</h2><p class="muted">Выберите номер задачи для подробностей. Тире означает, что сопоставленной правки нет. Это промах. Расстояние измеряется по вызовам в обе стороны.</p>
 <div class="scroll"><table><thead><tr><th>Задача</th><th>Строк</th><th>Совпали</th><th>Кадров</th><th>До правки</th><th>Кандидатов</th><th>Базовый</th><th>Далёкие</th></tr></thead><tbody id="cases"></tbody></table></div>
 <div class="detail" id="detail" aria-live="polite"></div></section>
@@ -69,7 +77,7 @@ function bar(title,k,n,alt=false){
  const wrap=document.createElement("div");
  const head=document.createElement("div");head.className="metric";
  head.textContent=title;
- const value=document.createElement("b");value.textContent=n?k+" / "+n+" · "+pct(k,n):"—";
+ const value=document.createElement("b");value.textContent=n?k.toLocaleString("ru-RU",{maximumFractionDigits:2})+" / "+n+" · "+pct(k,n):"—";
  head.append(value);
  const track=document.createElement("div");track.className="track";
  const fill=document.createElement("div");if(alt)fill.className="alt";fill.style.width=(n?100*k/n:0)+"%";
@@ -93,9 +101,21 @@ function show(x,row){
  if(x.bracket_lines) notes.push("Отклонённых строк с полем в скобках "+x.bracket_lines+". В отдельной проверке совпало "+x.bracket_matched+". В расчёт рангов эти строки не добавлялись.");
  for(const note of notes){const p=document.createElement("p");p.textContent=note;box.append(p);}
 }
+function depthPanel(rows){
+ const cap=Number(el("limit").value),source=el("signal").value;
+ el("hops").textContent=String(cap);
+ const n=rows.length,points=rows.map(x=>x.curve[source][cap-1]);
+ const total=i=>points.reduce((s,x)=>s+x[i],0);
+ const labels=rows.reduce((s,x)=>s+x.outside_edit,0);
+ const eligible=rows.filter(x=>x.outside_edit).length;
+ el("depths").replaceChildren(bar("Отчёты с путём к прямой правке",total(0),n),bar("Ожидание при случайном выборе",total(1),n,true));
+ el("breadth").textContent=n?"Вне исходных точек входа осталось "+labels+" прямых правок в "+eligible+" отчётах. Достижимых методов "+fmt(total(3))+", среди них правок "+total(2)+".":"Нет наблюдений.";
+}
 function render(){
  const g=el("group").value,repo=el("repo").value,e=el("evidence").value;
  const rows=all.filter(x=>groups[g](x)&&filters[e](x)&&(!repo||x.repo===repo));
+ depthPanel(rows);
+ el("limit").oninput=el("signal").onchange=()=>depthPanel(rows);
  const n=rows.length,count=fn=>rows.filter(fn).length,sum=k=>rows.reduce((s,x)=>s+x[k],0);
  const old=count(x=>hit(x.registered)),now=count(x=>hit(x.distant));
  const gain=count(x=>!hit(x.registered)&&hit(x.distant)),loss=count(x=>hit(x.registered)&&!hit(x.distant));
@@ -127,6 +147,6 @@ function render(){
  show(rows[0],tbody.firstElementChild);
 }
 for(const id of ["group","repo","evidence"])el(id).onchange=render;
-el("reset").onclick=()=>{el("group").value="all";el("repo").value="";el("evidence").value="all";render();};
+el("reset").onclick=()=>{el("signal").value="both";el("limit").value="24";el("group").value="all";el("repo").value="";el("evidence").value="all";render();};
 render();
 </script></html>
