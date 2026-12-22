@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>От журнала до метода · RCA 20</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182f39;background:#f6f5f0;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:0 auto;padding:30px 0 56px}h1,h2,p{margin:0 0 .65em}h1{font-size:clamp(34px,6vw,66px);letter-spacing:-.055em;line-height:1.04;max-width:850px;margin-top:12px}
+h2{font-size:21px;letter-spacing:-.02em}header p{max-width:750px}small,.muted{color:#48616b;font-size:14px}
+label,button,select{font:inherit}select,button{padding:9px 13px;border:1px solid #acbabb;background:#fff;color:inherit;border-radius:6px;max-width:100%;cursor:pointer}select:focus-visible,button:focus-visible{outline:3px solid #dc8d27}
+.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:23px 0}label{display:grid;font-size:14px;gap:3px}
+section,.detail{border:1px solid #d5dad6;padding:22px;border-radius:10px;background:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-bottom:15px}strong,b,td{font-variant-numeric:tabular-nums}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:#007069;font-weight:700}
+.count{font-size:26px;font-weight:700}.metric{display:flex;justify-content:space-between;font-size:15px;align-items:baseline;gap:6px}.metric b{white-space:nowrap}
+.track{margin:4px 0 15px;background:#edf0ef;height:10px;border-radius:3px;overflow:hidden}.track div{height:100%;background:#107a70}.track .alt{background:#435aaf}
+.message{background:#e5efeb;padding:14px 18px;margin:12px 0;border-radius:7px}.scroll{overflow:auto;max-height:510px}
+table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap}td,th{padding:8px 11px;text-align:right;border-bottom:1px solid #e6e9e9}
+th{position:sticky;top:0;background:#f0f3f4;color:#41565f;z-index:1}td:first-child,th:first-child{text-align:left}
+td button{font:inherit;padding:0;border:0;color:#174890;text-decoration:underline}tr:hover td,tr.selected td{background:#edf5f2}td.hit{color:#06633c;font-weight:750}
+section+section{margin-top:16px}.detail{margin-top:17px;background:#f7f9fa;overflow-wrap:anywhere}footer{margin-top:20px;max-width:910px}summary{cursor:pointer;font-weight:bold}
+@media (max-width:740px){.grid{grid-template-columns:1fr}section,.detail{padding:15px}main{padding-top:18px}.controls label{width:100%}}
+</style>
+<main>
+<header><div class="kicker">RCA · 20-я выборка · 16 проектов Apache</div>
+<h1>От журнала до метода</h1>
+<p>39 описаний Jira связаны с изменениями в производственном Java-коде. Для каждой задачи проверяем доступность наблюдений и место первой прямой правки в двух списках методов.</p>
+<p class="muted">У нас есть фрагменты, выбранные авторами задач. Без парной записи из приложения неизвестно, сколько строк потерялось при экспорте.</p></header>
+<div class="controls">
+<label>Выборка<select id="group">
+<option value="panel">Основная · далёкие и без пути</option><option value="strict">Строгая · отдельные проекты</option>
+<option value="audited">Отдельные проекты</option><option value="related">Связанные проекты</option><option value="all" selected>Все 39 отчётов</option>
+</select></label>
+<label>Проект<select id="repo"><option value="">Все проекты</option></select></label>
+<label>Наблюдения<select id="evidence"><option value="all">Любые</option><option value="single">Одна строка</option><option value="error">Есть ERROR или FATAL</option><option value="stack">Есть метод по стеку</option><option value="none">Не найден метод входа</option></select></label>
+<button id="reset">Сбросить</button>
+</div>
+<div class="grid">
+<section><h2>Покрытие наблюдений</h2><p id="n" class="count"></p><div id="coverage"></div>
+<p class="muted">Здесь считаются отчёты. Совпадение строки с шаблоном ещё не означает, что найден источник ошибки.</p></section>
+<section><h2>Хотя бы одна правка в первой десятке</h2><p id="change" class="count"></p><div id="orders"></div>
+<p id="decision" class="message" aria-live="polite"></p><p class="muted">Оба алгоритма используют признаки графа. Сравнение выделяет эффект дополнительного приоритета далёких методов.</p></section>
+</div>
+<section><h2>Строки, повторы и стек</h2><p id="counts"></p><p id="cut" class="muted"></p></section>
+<section><h2>Отчёты и места правок</h2><p class="muted">Выберите номер задачи для подробностей. Тире означает, что сопоставленной правки нет. Это промах. Расстояние измеряется по вызовам в обе стороны.</p>
+<div class="scroll"><table><thead><tr><th>Задача</th><th>Строк</th><th>Совпали</th><th>Кадров</th><th>До правки</th><th>Кандидатов</th><th>Базовый</th><th>Далёкие</th></tr></thead><tbody id="cases"></tbody></table></div>
+<div class="detail" id="detail" aria-live="polite"></div></section>
+<footer><details><summary>Как читать результат</summary>
+<p>Основа — 8 168 исправленных задач. Из них 246 прошли фильтр журнала, 126 получили единственную связь с коммитом, 125 прошли проверку времени, 39 имеют правку существующего производственного Java-файла. Дополнительные карточки только со стеком в тест не входят.</p>
+<p>Из 28 наблюдений в отдельных проектах основная группа оставляет только чистые удалённые правки вне распознанных кадров. Ближайшая прямая правка по положительному пути должна быть минимум в трёх шагах либо такого пути нет. Отсутствие связи в статической модели не доказывает невозможность исполнения.</p>
+<p>Алгоритм distant ставит выше производственные методы вне точек входа с расстоянием от трёх либо без пути, сохраняя порядок registered внутри каждой части. При равных оценках берётся последнее место группы. Достижение выборочного порога в 80% не гарантирует переноса. Правка в коммите служит ориентиром для локализации и сама по себе не устанавливает причину.</p>
+</details></footer></main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const all=JSON.parse(document.getElementById("data").textContent);
+const el=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString("ru-RU");
+const hit=x=>x>0&&x<=10;
+const pct=(x,n)=>n?(100*x/n).toLocaleString("ru-RU",{maximumFractionDigits:1})+"%":"—";
+const groups={all:x=>true,panel:x=>x.panel,strict:x=>x.primary&&x.audited,audited:x=>x.audited,related:x=>!x.audited};
+const filters={all:x=>true,single:x=>x.lines===1,error:x=>x.errors>0,stack:x=>x.stack>0,none:x=>!x.stack&&!x.logger};
+for(const name of Array.from(new Set(all.map(x=>x.repo))).sort())el("repo").add(new Option(name,name));
+function bar(title,k,n,alt=false){
+ const wrap=document.createElement("div");
+ const head=document.createElement("div");head.className="metric";
+ head.textContent=title;
+ const value=document.createElement("b");value.textContent=n?k+" / "+n+" · "+pct(k,n):"—";
+ head.append(value);
+ const track=document.createElement("div");track.className="track";
+ const fill=document.createElement("div");if(alt)fill.className="alt";fill.style.width=(n?100*k/n:0)+"%";
+ track.append(fill);wrap.append(head,track);return wrap;
+}
+function show(x,row){
+ for(const tr of el("cases").children)tr.classList.toggle("selected",tr===row);
+ const box=el("detail");box.replaceChildren();if(!x){box.textContent="Нет подходящих отчётов.";return;}
+ const title=document.createElement("h2");title.textContent=x.issue+" · "+x.repo;box.append(title);
+ const status={unmapped:"не определён метод правки",unresolved:"нет метода по логу",logger:"правка в методе логирования",same_file:"правка в том же файле",adjacent:"правка в соседнем методе",remote:"удалённая правка"};
+ const notes=[
+  "В журнале "+x.lines+" строк. Совпало с одним методом "+x.unique+", с несколькими "+(x.matched-x.unique)+". Из "+x.errors+" строк ERROR/FATAL сопоставлено "+x.error_matched+".",
+  "Методов по журналу "+x.logger+", по стеку "+x.stack+". Однозначных координат кода "+x.extra_unique+". Различных отметок времени суток "+x.distinct_ticks+".",
+  "В снимке "+fmt(x.parsed)+" Java-файлов и "+fmt(x.methods)+" объявлений. Не определён адресат у "+fmt(x.siteUncertain)+" из "+fmt(x.sourceInvocations)+" мест вызова.",
+  "Класс случая — "+status[x.scope]+". Прямых меток "+x.gold+", однозначно найдены в списке "+x.mapped+". "+(x.panel?"Входит в основную группу.":"Вне основной группы."),
+  "Путь по данным длиной до 24 рёбер при всех входах "+(x.full_path?"найден":"отсутствует")+", при сохранении первого метода лога и первого метода стека "+(x.first_both_path?"найден.":"отсутствует.")
+ ];
+ if(x.bracket_lines) notes.push("Отклонённых строк с полем в скобках "+x.bracket_lines+". В отдельной проверке совпало "+x.bracket_matched+". В расчёт рангов эти строки не добавлялись.");
+ for(const note of notes){const p=document.createElement("p");p.textContent=note;box.append(p);}
+}
+function render(){
+ const g=el("group").value,repo=el("repo").value,e=el("evidence").value;
+ const rows=all.filter(x=>groups[g](x)&&filters[e](x)&&(!repo||x.repo===repo));
+ const n=rows.length,count=fn=>rows.filter(fn).length,sum=k=>rows.reduce((s,x)=>s+x[k],0);
+ const old=count(x=>hit(x.registered)),now=count(x=>hit(x.distant));
+ const gain=count(x=>!hit(x.registered)&&hit(x.distant)),loss=count(x=>hit(x.registered)&&!hit(x.distant));
+ el("n").textContent="Отчётов "+n+" · проектов "+new Set(rows.map(x=>x.repo)).size;
+ el("coverage").replaceChildren(bar("Метод по логу",count(x=>x.logger),n),bar("Метод по стеку",count(x=>x.stack),n),
+  bar("Хотя бы один из двух",count(x=>x.logger||x.stack),n),bar("Найдена метка правки",count(x=>x.mapped),n));
+ el("change").textContent=n?"Выигрышей "+gain+" · потерь "+loss:"Нет наблюдений";
+ el("orders").replaceChildren(bar("Базовый · registered",old,n),bar("Далёкие · distant",now,n,true));
+ const primary=all.filter(x=>x.panel);
+ const total=primary.length,need=Math.ceil(4*total/5),main=primary.filter(x=>hit(x.distant)).length;
+ el("decision").textContent=total?"Во всей основной группе "+main+" из "+total+" попаданий distant. Для 80% нужно "+need+". Порог "+(main>=need?"достигнут.":"не достигнут."):"Основная группа пуста. Оценки по критерию 80% нет.";
+ el("counts").textContent=n?"Принято строк "+sum("lines")+", сопоставлено "+sum("matched")+", однозначно "+sum("unique")+". Кадров стека "+fmt(sum("frame_records"))+", отчётов с кадрами "+count(x=>x.frame_records)+". Отчётов с тремя разными отметками времени "+count(x=>x.distinct_ticks>=3)+".":"Выберите другую группу.";
+ el("cut").textContent=n?"При сохранении первого метода лога и первого метода стека путь по данным теряется в "+count(x=>x.full_path&&!x.first_both_path)+" случаях, появляется в "+count(x=>!x.full_path&&x.first_both_path)+". Считаем положительные пути до 24 рёбер. Это диагностика достижимости. Ранги при удалении входов не пересчитывались.":"";
+ const tbody=el("cases");tbody.replaceChildren();
+ for(const x of rows){
+  const tr=document.createElement("tr"),first=document.createElement("td"),button=document.createElement("button");
+  button.textContent=x.issue;button.onclick=()=>show(x,tr);first.append(button);tr.append(first);
+  for(const v of [x.lines,x.matched,x.frame_records,x.deep_bothcall>0?x.deep_bothcall:"нет пути",fmt(x.pool),x.registered||"—",x.distant||"—"]){
+   const td=document.createElement("td");td.textContent=v;
+   if(tr.children.length>=6&&hit(v))td.className="hit";tr.append(td);
+  }
+  tbody.append(tr);
+ }
+ show(rows[0],tbody.firstElementChild);
+}
+for(const id of ["group","repo","evidence"])el(id).onchange=render;
+el("reset").onclick=()=>{el("group").value="all";el("repo").value="";el("evidence").value="all";render();};
+render();
+</script></html>
