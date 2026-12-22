@@ -80,7 +80,7 @@ def audit(wave):
         assert int(r["writer_count"])==sum(int(e["credit"])>0 for e in edits[k])
         for a in ARMS:
             assert int(r[a])==min((int(e[a]) for e in edits[k]),default=0)
-        yield dict(**r,wave=wave,files=int(ref["files"]),pool=int(ref["pool"]),
+        yield dict(**r,wave=wave,category=prior["scope" if recent else "family"],files=int(ref["files"]),pool=int(ref["pool"]),
                    invalid=int(ref["invalid"]),promoted=int(ref["typed"]),credited=int(ref["writer_count"]),
                    witnesses=int(ref["witnesses"]),readersIfAbsent=int(collision[k]["readers"]),
                    writersIfAbsent=int(collision[k]["writers"]),hasPairs=int(any(int(e["witnesses"]) for e in edits[k])))
@@ -138,6 +138,31 @@ def metrics(stage,group,rows):
                 **{k:sum(int(r[k]) for r in rows) for k in counts})
 
 
+def outcomes(stage,rows):
+    for r in rows:
+        result={}
+        for arm in ARMS:
+            rank=int(r[arm])
+            assert bool(rank)==bool(int(r["labels"]))
+            result[arm]=("unmapped" if rank==0 else "hit" if rank<=10 else "11-30" if rank<=30 else "31+")
+        yield dict(panel=stage,wave=r["wave"],issue=r["issue"],repo=r["repo"],category=r["category"],
+                   group=r["group"],labels=r["labels"],with_credit=r["writer_count"],with_type=r["typed"],**result)
+
+
+def categories(stage,rows):
+    for group in ("all","difficult"):
+        subset=rows if group=="all" else [r for r in rows if r["group"] in ("difficult","distant","unreached")]
+        for cat in sorted({r["category"] for r in subset}):
+            part=[r for r in subset if r["category"]==cat]
+            for arm in ARMS:
+                yield dict(panel=stage,group=group,category=cat,model=arm,reports=len(part),
+                           projects=len({r["repo"] for r in part}),top10=sum(hit(r,arm) for r in part),
+                           gains=sum(hit(r,arm)>hit(r,"registered") for r in part),
+                           losses=sum(hit(r,arm)<hit(r,"registered") for r in part),
+                           writer_coverage=sum(int(r["writer_count"])>0 for r in part),
+                           type_coverage=sum(int(r["typed"])>0 for r in part))
+
+
 def main(selection):
     assert __debug__ and set(selection)<=set(WAVES+[RECENT])
     cases={}
@@ -147,10 +172,12 @@ def main(selection):
         print(w,len(rows),"cases",sum(r["pool"] for r in rows),"candidates",sum(r["invalid"] for r in rows),"invalid")
     if selection:
         return
-    changes,summary,counts,comparisons=[],[],[],[]
+    changes,summary,counts,comparisons,classified,factors=[],[],[],[],[],[]
     for stage,keys in (("historical",WAVES),("recent",[RECENT])):
         items=[r for w in keys for r in cases[w]]
         assert len(indexed(items))==len(items)
+        classified.extend(outcomes(stage,items))
+        factors.extend(categories(stage,items))
         groups=cohorts(stage,items)
         comparisons.extend(compare(stage,groups))
         for name,rows in list(groups.items())+[(w,cases[w]) for w in keys]:
@@ -166,7 +193,7 @@ def main(selection):
                     changes.append(dict(panel=stage,wave=r["wave"],group=r["group"],separate=r["separate"],
                         issue=r["issue"],reference=ref,model=arm,before=r[ref],after=r[arm],
                         change="gain" if d>0 else "loss",labels=r["labels"],typed=r["typed"],credited=r["writer_count"]))
-    for name,rows in (("comparisons",comparisons),("changes",changes),("coverage",counts),("metrics",summary)):
+    for name,rows in (("outcomes",classified),("categories",factors),("comparisons",comparisons),("changes",changes),("coverage",counts),("metrics",summary)):
         save(OUT/(name+".csv"),rows)
     print("verified",len(comparisons),"comparisons and",len(changes),"changes")
 
