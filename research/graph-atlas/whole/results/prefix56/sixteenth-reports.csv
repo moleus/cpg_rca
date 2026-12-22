@@ -1,0 +1,4 @@
+wave,issue,repo,separate,difficult,labels,registered,registered_data0,registered_data5,registered_data8,registered_dataShift5,registered_calls5,registered_farData5,distant,distant_data0,distant_data5,distant_data8,distant_dataShift5,distant_calls5,distant_farData5,common,common5,commonShift5
+sixteenth,FREEMARKER-42,freemarker,1,1,1,3446,4526,4526,4526,1298,2634,4519,3323,4507,4507,4507,1241,2513,4456,3323,4507,1241
+sixteenth,MARMOTTA-298,marmotta,1,0,1,8,2,6,8,122,8,91,8577,62,67,70,8577,2284,8600,8577,67,8577
+sixteenth,MARMOTTA-657,marmotta,1,0,1,26,274,274,274,277,16,256,10270,10407,10407,10407,10295,3753,10389,10270,10407,10295
