@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Что дал граф в поиске причины сбоя</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153245;background:#f6f7f5;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1190px,94%);margin:0 auto 60px}header{padding:32px 0 14px}h1{font-size:clamp(28px,4vw,47px);letter-spacing:-.04em;margin:10px 0;line-height:1.13}
+h2{font-size:21px;margin:6px 0 12px}p{margin:5px 0 13px}header p{max-width:80ch}
+.tag{color:#14685d;letter-spacing:.11em;text-transform:uppercase;font-size:12px;font-weight:750}
+section,article{background:white;border:1px solid #d5deda;border-radius:12px;padding:20px;margin-top:14px}
+nav,.controls,.band{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+button,input,select{font:inherit;border:1px solid #b1c3c4;background:white;border-radius:7px;color:inherit;padding:9px;min-height:44px;max-width:100%}
+button{cursor:pointer;background:#e4edeb;font-weight:650}button[aria-pressed=true]{color:white;background:#114956}
+button:hover{border-color:#156365}label{font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:3px;flex:1 1 200px;min-width:0}
+input,select{width:100%;font-weight:400}.band{align-items:stretch}.band>*{flex:1 1 310px;min-width:0}
+#totals{background:#e8f3ee;border-radius:8px;margin:14px 0;padding:13px;font-variant-numeric:tabular-nums;font-weight:650}
+.chart{margin-top:9px;display:grid;grid-template-columns:minmax(116px,32%) 1fr 54px;gap:10px;align-items:center;font-size:14px}
+.track{height:13px;border-radius:3px;background:#edf1ee}.fill{height:100%;border-radius:3px;background:#208279}
+.chart:nth-child(even) .fill{background:#236082}
+.scroller{overflow:auto;max-height:510px;margin-top:8px;border-top:1px solid #d5deda}
+table{width:100%;border-collapse:separate;border-spacing:0;font:14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #e1e6e5;padding:10px 12px}th{position:sticky;top:0;background:#e6eeed;z-index:2;min-width:82px}
+th:first-child,td:first-child{position:sticky;left:0;text-align:left;background:#f4f7f6;white-space:nowrap;z-index:1;font-weight:600}
+th:first-child{z-index:3;background:#e6eeed}tr:hover td{background:#f1f7f7}
+.gain{color:#016458;background:#ebf8f2;font-weight:700}.loss{color:#973c16;background:#fff0e7;font-weight:700}
+.muted,footer{font-size:14px;color:#425b69}footer{margin-top:20px}summary{cursor:pointer;font-weight:650}
+@media(max-width:600px){section,article{padding:12px}nav button{flex:1 1 100%}td,th{padding:8px 6px;font-size:12px}label{flex:1 1 140px}header{padding-top:18px}}
+</style></head>
+<body><main>
+<header><div class="tag">RCA · измерения и контроли · серия 39</div>
+<h1>Где граф помог найти причину сбоя</h1>
+<p>Сравните методы на одних и тех же случаях. Для сервиса считаем первое место, для метода и файла — попадание в первую десятку. Сравнивать эти доли между собой нельзя.</p></header>
+<nav aria-label="Набор наблюдений">
+<button id="service">30 запусков · сервис</button><button id="new">39 отчётов · метод</button><button id="past">228 исторических · метод</button>
+</nav>
+<section>
+<h2 id="heading"></h2><p id="intro"></p>
+<div class="controls">
+<label>Подвыборка<select id="group"></select></label>
+<label>С чем сравнить<select id="left"></select></label>
+<label>Что проверить<select id="right"></select></label>
+<label>Задача или проект<input type="search" id="query" placeholder="Поиск"></label></div>
+<div id="totals" aria-live="polite"></div>
+<div class="band"><div id="chart"></div><p class="muted" id="notes"></p></div>
+<div class="controls"><label>Строки таблицы<select id="filter"><option value="all">Все случаи</option><option value="change">Только выигрыш или потеря</option><option value="gain">Только выигрыши</option><option value="loss">Только потери</option><option value="different">Любое изменение места</option></select></label>
+<p class="muted" id="shown"></p></div>
+<div class="scroller" tabindex="0"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+<p class="muted" id="definition"></p>
+</section>
+<div class="band">
+<article><div class="tag">Качество сообщений</div><h2>Что пропадает при фильтрации</h2>
+<p>В 2 060 отчётах Jira возврат строк с кадрами и исключениями поднял число попаданий BM25 в нужный файл с 1 197 до 1 519. Выиграно 375, потеряно 53. Рост во всех восьми проектах. Проверка по проектам даёт p = 0,0078.</p>
+<p>При расширенном тексте привязка к месту печати дала 1 531 попадание, переход к вызывающему методу — 1 529. Итого −2 при 15 выигрышах и 17 потерях.</p>
+</article>
+<article><div class="tag">Путь в коде</div><h2>Почему путь ещё не даёт ответ</h2>
+<p>В 39 отчётах достижимая правка встречается 4 раза по журналу и 16 раз со стеком. В контроле с заменой правок на методы той же роли и расстояния ожидалось дополнительно 9,78 случая при наблюдаемых 12.</p>
+<p>В четырёх случаях добавленный путь дошёл до правки из исходной десятки. Снова ранжировать методы при удалении сообщений в этом опыте не пытались.</p>
+</article>
+</div>
+<section><details><summary>Чего нельзя установить по данным</summary>
+<p>В RCAEval использованы опубликованные журналы приложения после инъекций сбоя и окна до них. В Jira доступны выбранные людьми фрагменты. Ни один источник не содержит независимую перепись исходных событий до экспортёра. Долю утраченных при сборе строк по ним определить нельзя.</p>
+<p>В 39 снимках дополнительные обращения к записям полей JDK дали 931 новый метод без единой новой прямой правки. Все эти методы из двух снимков NetBeans. Общий символ не доказывает тождество экземпляра объекта во время выполнения.</p>
+<p>Первичное решение на трёх отчётах двух проектов осталось 1 из 3 у обеих стратегий. Варианты коррекции и дополнительные срезы изучались позднее. Результаты не подтверждают порог 80%.</p>
+</details></section>
+<footer>Автономный отчёт. Таблицы содержат идентификаторы и числа. Содержимого заявок и исходного кода здесь нет.</footer>
+</main>
+<script id="data" type="application/json">@ROWS@</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const db=JSON.parse(get("data").textContent);
+const methods={registered:"Исходный алгоритм",distant:"Приоритет дальних",difficult:"Совместная коррекция",structure:"Коррекция по структуре",flow:"Коррекция по потоку данных",all_reports:"Обучение на всех допустимых",placebo:"Сдвинутые метки"};
+const options={
+service:{logs:"Логи",scope:"Логи + RPC scope",proto_logs:"Логи + словарь RPC",all:"Логи + все RPC",templatesLogs:"Логи + две фразы",volume_change:"Изменение объёма",stack_change:"Прирост стеков",literal:"Слово error",error_count:"Число ошибок",error_change:"Прирост числа и доли ошибок",templates:"Две фразы",proto:"Словарь RPC"},
+new:{...methods,type_registered:"Исходный + тип",type_distant:"Дальние + тип",type_placebo:"Контроль типа"},
+past:methods};
+const groups={service:{original:"Опубликованные окна",no_frame:"Без записей со стеком"},
+new:{all:"Все 39",separate:"Отдельные проекты",primary:"Первичная группа",none:"Без входов",added:"Путь добавлен стеком",both:"Оба вида входов"},
+past:{all:"Все 228",hard:"Трудные",disjoint:"Трудные без пересечений",near:"Близкие",unreached:"Без пути"}};
+let view;
+function setMenu(id,choices,selected){
+ const node=get(id);node.replaceChildren();
+ for(const [key,name] of Object.entries(choices)){const el=document.createElement("option");el.value=key;el.textContent=name;node.append(el)}
+ node.value=selected;
+}
+function choose(v){
+ view=v;
+ for(const name of Object.keys(db))get(name).setAttribute("aria-pressed",String(name===v));
+ const s=v==="service";
+ setMenu("group",groups[v],s?"original":"all");
+ setMenu("left",options[v],s?"logs":"registered");setMenu("right",options[v],s?"scope":"distant");
+ get("filter").value="all";get("query").value="";
+ get("heading").textContent=s?"Кому ввели сбой в Online Boutique":v==="new"?"Где разработчик изменил метод":"Как переносится коррекция между проектами";
+ get("intro").textContent=s?"Десять пар «сервис и вид сбоя», по три запуска. Девять сервисов приложения и Redis. Случайная перестановка десяти имён даёт в среднем три первых места и MRR 0,293.":v==="new"?"Исходный алгоритм уже использует граф, текст и стек. Цель — хотя бы один прямо изменённый метод. Дополнительные варианты исследованы после первичной проверки.":"46 проектов. При расчёте коррекции для отчёта весь его репозиторий исключён из обучения. Исторический критерий правки отличается от критерия новых 39 отчётов.";
+ get("notes").textContent=s?"Словарь ищет слова из имён RPC в первых строках ошибок. Его сочетание с логами воспроизводит все 30 целевых рангов scope. Две фразы выбраны вручную после знакомства с данными.":"Полосы показывают долю попаданий. Ранги при равенстве оценок берутся по последнему месту. Пропуски остаются в знаменателе.";
+ get("definition").textContent=s?"Прочерк означает отсутствие голоса за цель. Последние три столбца показывают исходное число записей со стеком во всех контейнерах до и после инъекции и у самой цели после инъекции.":v==="new"?"Ж, С и Ж+С показывают существование пути до правки по журналу, стеку и обоим входам. «Та же» означает общий метод пути Ж+С и исходной десятки. «Доп.» показывает добавленные методы записи поля. Эти колонки фиксированы при смене алгоритма.":"Классы близости и семейства взяты из исторической таблицы. Прочерк в ранге означает пропуск.";
+ render();
+}
+function accepts(r,g){
+ if(view==="service")return r.group===g;
+ if(g==="all")return true;
+ if(view==="new")return g==="none"?!r.log_root&&!r.stack_only_root:g==="added"?!r.log_path&&r.both_path:g==="both"?r.log_root&&r.stack_only_root:r[g];
+ return g==="hard"?r.group!=="near":g==="disjoint"?r.group!=="near"&&r.overlap==="disjoint":r.group===g;
+}
+function el(tag,txt,cls){const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;return n}
+function render(){
+ const s=view==="service",a=get("left").value,b=get("right").value,f=get("filter").value,q=get("query").value.trim().toLowerCase();
+ const set=db[view].filter(r=>accepts(r,get("group").value)&&(r.id+" "+r.repo).toLowerCase().includes(q));
+ const n=set.length,k=s?1:10,hit=x=>+(x>0&&x<=k),diff=r=>hit(r[b])-hit(r[a]);
+ const wins=set.filter(r=>diff(r)>0).length,loss=set.filter(r=>diff(r)<0).length;
+ const count=m=>set.reduce((z,r)=>z+hit(r[m]),0);
+ const mrr=m=>(set.reduce((z,r)=>z+(r[m]>0?1/r[m]:0),0)/n).toFixed(3).replace(".",",");
+ get("totals").textContent=n?"Top "+k+"   ·   "+count(a)+" → "+count(b)+" из "+n+"   ·   Выигрыши "+wins+"   ·   Потери "+loss+(s?"   ·   MRR "+mrr(a)+" → "+mrr(b):""):"Нет подходящих случаев";
+ const chart=get("chart");chart.replaceChildren();
+ for(const m of [a,b]){const line=el("div","","chart"),track=el("div","","track"),fill=el("div","","fill");fill.style.width=(n?count(m)*100/n:0)+"%";track.append(fill);line.append(el("span",options[view][m]),track,el("b",n?Math.round(count(m)*100/n)+"%":"—"));chart.append(line)}
+ const header=el("tr",""),extra=s?["До","После","У цели"]:view==="new"?["Строки","Метки","Ж","С","Ж+С","Та же","Доп."]:["Группа","Семейство","Пересечения"];
+ for(const title of [s?"Сценарий и повтор":"Заявка",options[view][a],options[view][b],"Исход",...extra])header.append(el("th",title));
+ get("head").replaceChildren(header);const tbody=get("rows");tbody.replaceChildren();
+ let displayed=0;
+ for(const r of set){
+ const d=diff(r);
+ if((f==="change"&&!d)||(f==="gain"&&d<=0)||(f==="loss"&&d>=0)||(f==="different"&&r[a]===r[b]))continue;
+ const tr=el("tr",""),yn=x=>x?"да":"нет";
+ const details=s?[r.pre,r.post,r.target]:view==="new"?[r.lines,r.gold,...[r.log_path,r.stack_only_path,r.both_path,r.same].map(yn),r.extra]:[({near:"Близко",distant:"Далеко",unreached:"Без пути"})[r.group],r.family,yn(r.overlap==="shared")];
+ for(const val of [r.id,r[a]>0?r[a]:"—",r[b]>0?r[b]:"—"])tr.append(el("td",val));
+ tr.append(el("td",d>0?"Выигрыш":d<0?"Потеря":"Без смены",d>0?"gain":d<0?"loss":""));
+ for(const val of details)tr.append(el("td",val));
+ tbody.append(tr);displayed++;
+ }
+ get("shown").textContent="Показано "+displayed+" из "+n+". Фильтр строк не меняет сводку.";
+}
+for(const v of Object.keys(db))get(v).onclick=()=>choose(v);
+for(const id of ["group","left","right","filter","query"])get(id).oninput=render;
+choose("service");
+</script></body></html>
