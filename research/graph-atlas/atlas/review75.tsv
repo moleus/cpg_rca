@@ -1,0 +1,42 @@
+issue	mechanism	observation	measurement
+JSPWIKI-932	state	Iterating a shared attachment collection can encounter a concurrent change. The fix traverses a snapshot.	Collection version at iterator creation and at failure
+LENS-703	conversion	The partition writer supplies a class object. The patch also stores the substitute output format name for later loading.	Stored class string before the next partition read
+NUTCH-2386	conversion	The path escape test misses curly braces. The subsequent URI parser can reject the resulting path.	Normalized bytes reaching the client parser
+ODE-177	conversion	An empty message has no variable parts. The patch supplies a document for this case and changes reply handling.	Part count and content at reply creation
+ODE-65	state	Removing a route on one correlator can leave other routes of the same group behind. Cleanup moves to the process instance.	Remaining bindings by instance and route group
+ODE-49	guard	A link without a local role can still request the local endpoint. The patch checks the role first.	Role and endpoint lookup on the failing link
+ZEPPELIN-3818	uncertain	The change alters the interpreter group delimiter amid logging and scheduling edits. An assertion count alone cannot separate them.	Parsed group and event delivery times
+CHUKWA-487	lifetime	Shutdown waits on a writer lock. The new timed acquisition bounds the wait after an outage.	Lock holder and wait duration during shutdown
+FALCON-2084	state	The patch changes how Hive settings reach the replication workflow. A wrapped exception does not identify which setting mattered.	Presence of required settings by workflow stage
+FALCON-1969	diagnostic	The CLI reads errors for a broader set of server responses. The underlying rejection may still occur.	Response category and whether the client surfaced its explanation
+HAMA-950	build	The compiler reports a missing Commons IO package. The POM moves its dependency. The Java edit gates vertex setup by iteration.	Compile classpath under the failing profile
+JUDDI-91	conversion	Many handlers construct XML elements with a null namespace. The patch derives a namespace from the protocol version.	Qualified name and namespace at the serializer boundary
+SCB-2857	lifetime	Meter construction registers a gauge. The patch retains the handle and adds cleanup on destruction.	Gauge identity during registration and removal
+KNOX-2641	state	The response wrapper now receives the outbound request when selecting a backend for affinity.	Backend identity at dispatch and on the subsequent request
+QPID-8106	lifetime	Restoring an alternate binding can wait for an active destination. The patch accepts an opened destination.	Destination lifecycle states at binding time
+QPID-7196	state	Writing process properties when loading the driver can coincide with iteration. Configuration moves to earlier initialization.	Time of property writes versus enumeration
+QPID-6898	guard	A relative store directory can have no parent component. The patch first constructs an absolute path.	Parent component before checking writability
+QPID-6066	guard	A queue depth request can perform a binding check with a null exchange. A compatibility flag can bypass that check.	Protocol version and operation preceding the broker error
+QPID-5205	conversion	An alternate exchange returned to a model consumer needs adaptation from the underlying object.	Runtime type entering serialization
+QPID-3498	lifetime	The receiver can run before the sender starts. Startup order changes and the sender checks thread liveness.	Sender state at the first response
+SUREFIRE-2063	conversion	Replacing line endings leaves tab separators in JVM options. The launcher can treat an option as a class name.	Argument boundaries after normalization
+SUREFIRE-1800	state	The fork channel uses the host address. The patch selects the loopback address instead.	Endpoints chosen by both processes
+SUREFIRE-1614	lifetime	Output capture must begin before the runner can write to the stream used by the fork protocol.	Capture start and first write in the child
+USERGRID-1056	state	The index version filter moves into the application when selecting older documents for deletion.	Requested version versus versions returned and retained
+USERGRID-647	guard	A reverse traversal selected a forward filter. The replacement explicitly follows the reverse connection.	Traversal direction and existence of a matching edge
+MASSEMBLY-855	state	The build request now copies the project repositories into a fresh request in a multi-module build.	Repository identifiers on each resolution request
+MASSEMBLY-333	state	The interpolator gains settings properties. The requested local repository can otherwise remain unresolved.	Which property source supplied the expansion
+MRELEASE-232	guard	A missing POM can trigger a path lookup on null. The patch also guards deletion of the backup.	Presence of source and backup descriptors
+PHOENIX-1005	state	Dropping an index updates parent table metadata. Two other labels belong to integration testing.	Cached parent index list at the following upsert
+HTTPCLIENT-2364	state	Rebinding after a connection upgrade loses the prior socket relationship. The new bind receives both sockets.	Socket identities before upgrade and at close
+IVY-257	diagnostic	The transfer now reports its URL before download. This improves visibility while the underlying timeout can persist.	Event order relative to the blocked download
+DRILL-6746	lifetime	The queue polling interface gains timeout and interruption handling in the failure path.	Producer failure and progress of the waiting consumer
+DRILL-2758	lifetime	The writer must release buffers before upstream cleanup closes its accounting context.	Outstanding allocations at each cleanup step
+DRILL-1948	conversion	A single read may leave a partially filled page. The new loop checks remaining bytes before decompression.	Actual count per read and expected compressed size
+PDFBOX-2214	guard	Restoring the last saved graphics state can leave a later peek on an empty stack. The patch preserves one state.	Stack depth immediately before restore and peek
+PIG-5383	conversion	A Boolean reaches an explicit byte array cast. The patch uses a conversion. The frame names a different outer class.	Loaded nested class and value type before conversion
+PIG-1917	conversion	Quoted configuration options containing spaces need to remain a single argument through command splitting.	Token boundaries passed to the next process
+PIG-1731	guard	Equality compares the containing plan recursively. The change limits the comparison to the function specification.	Repeated pairs of plan objects on the comparison stack
+PIG-1591	diagnostic	The iteration failure was logged and treated as end of input. The change propagates an error.	Whether the caller saw end of input or an exception
+PLC4X-163	uncertain	The patch reverses a remaining-byte comparison and changes primitive array counting. The reported allocation failure does not isolate either change.	Cursor progress and allocations grouped by decoded type
+FREEMARKER-42	guard	The first element operation inherited a sequence requirement. The replacement handles other iterable collections.	Model interfaces and iterator state at evaluation
