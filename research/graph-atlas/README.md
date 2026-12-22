@@ -1,5 +1,13 @@
 # RCA graph atlas — 2026-12-19
 
+[The prospective test](stage-audit21.md) found the same 2 of 5 difficult reports with all seven orders. Four were required. On the full 178, promoting writers with the state model changed 68 hits to 64. All 549 directly changed methods were in the full pool. [The cloud run](whole/TWENTYFIRST.md) includes the blind checkpoint and repeat.
+
+[Data paths](flow43.md) separate local variables, parameters and fields, with a correction to the reported depth. [Source coordinates](contacts45.md) locate reports that lack an observed method. The retrospective tests cover [earlier changes](changes44.md) and [operation names across services](operations46.md).
+
+The [event order check](event-clock47.md) examines 5,464 log records. The only two reports with multiple offset-resolved times show Maven build completions. Neither justifies pruning branches within a method.
+
+The [historical operation test](whole/CONSTRAINTS42.md) moved the distance ranking from 44 to 47 hits on 145 difficult reports. Rotating the same boosts gave 45. See [the evidence review](whole/EVIDENCE41.md) for the distinction between service, file and method results.
+
 [Variable audit](whole/ACCESS39.md) separates 79,407 library writes from 6,431 initializers without declarations. The [other-language check](whole/LANGUAGES20.md) accounts for 40,606 additional paths. Open the [comparison report](whole/results/series39.html) offline to inspect the paired results for each experiment.
 
 [The historical replay](whole/STATE40.md) found 38 of 145 difficult cases with the writer model. [Even a perfect choice among seven lists and two signals](writer-limits.md) could recover 107. The target is 116. [The next project screen](next-projects.md) retains 30 repository heads for further checks.
