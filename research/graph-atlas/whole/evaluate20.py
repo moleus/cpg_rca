@@ -64,8 +64,9 @@ def minimum(values):
     return min((int(d) for d in values if d>0),default=-1)
 
 
-def grade(key,rows,a,p,g,rec,family,legacy):
+def grade(key,rows,a,p,g,rec,family,legacy,*,orders=ORDERS):
     assert key==a["issue"]==p["issue"]==legacy["issue"]==g["issue"]
+    assert tuple(rec)==orders
     assert a["built"]==p["built"]=="1"
     assert len(rows)==int(a["pool"])==int(p["pool"])
     assert int(g["methods"])==int(a["declarations"])
@@ -83,7 +84,7 @@ def grade(key,rows,a,p,g,rec,family,legacy):
     data=extras(key,g,active)
     with np.load(dest/"reproduced"/(key+".npz"),allow_pickle=False) as io:
         depth=io["depth"]
-        ranks={m:io[m] for m in ORDERS}
+        ranks={m:io[m] for m in orders}
     assert depth.shape==(2,int(g["methods"]))
     assert all(r["candidate_order"]==order and r["distances"]==sha(depth.tobytes()) and
                int(r["pool"])==len(rows) for r in rec.values())
@@ -91,7 +92,9 @@ def grade(key,rows,a,p,g,rec,family,legacy):
               separate=int(family["scope"]=="separate"))
     for name in "clean strict frame_gold strict6 primary unique outside gold retrieved declared_targets target_expr ambiguous_targets mapped pool old_pool unmatched hard_pool hard_targets hard old_dropped".split():
         case[name]=int(a[name])
-    assert case["primary"]==case["unique"]==int(case["clean"] and case["strict"] and not case["frame_gold"])
+    assert case["primary"]==int(case["clean"] and case["strict"] and not case["frame_gold"])
+    if orders==ORDERS:
+        assert case["primary"]==case["unique"]
     direct=[]
     for i in y:
         r=rows[i]
@@ -102,7 +105,7 @@ def grade(key,rows,a,p,g,rec,family,legacy):
         if r[1].isdigit():
             assert int(r[1])==i+1 and [item["deep_bothcall"],item["deep_receiver"]]==depth[:,i].tolist()
         assert item["deep_receiver"]==int(r[19])
-        for name in ORDERS:
+        for name in orders:
             item[name]=int(ranks[name][i])
         direct.append(item)
     for name in ("deep_bothcall","deep_receiver"):

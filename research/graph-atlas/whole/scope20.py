@@ -19,7 +19,7 @@ def label_scope(targets,anchors,adjacent):
 
 
 def review(repo):
-    assert __debug__ and wave=="twentieth" and (dest/"replay.commit").read_text().strip()==sys.argv[3]
+    assert __debug__ and wave in ("twentieth","twentyfirst") and (dest/"replay.commit").read_text().strip()==sys.argv[3]
     assert repo in {r["repo"] for r in pairs.values()}
     rows=[]
     graph=None

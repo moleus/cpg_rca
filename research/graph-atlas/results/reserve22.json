@@ -1,0 +1,122 @@
+{
+  "ASYNCWEB": [
+    "mina-asyncweb",
+    "a530d46ec3ec0912c9c799f22174ab3eeb9905d8"
+  ],
+  "CASSANALYTICS": [
+    "cassandra-analytics",
+    "0e372e39fbd06c83302b7d5a3c2d4b9cfc0a900b"
+  ],
+  "CASSSIDECAR": [
+    "cassandra-sidecar",
+    "a814827902b5aa86cee28d59a6a54c48fcd3bcbf"
+  ],
+  "CLIMATE": [
+    "climate",
+    "0e4248410ea95336dee907c0db8157f31348f77f"
+  ],
+  "COMMONSXML": [
+    "commons-xml",
+    "7a98e8f6f1ce3384d4b7092c7060bd8f9b4a9054"
+  ],
+  "CONCERTED": [
+    "incubator-retired-concerted",
+    "c51c9a21b390792252df191c82309c19d7dc8b8f"
+  ],
+  "CXFXJC": [
+    "cxf-xjc-utils",
+    "0373b4bdd4720a4ca0e099482f94f89c6d16dc38"
+  ],
+  "ESME": [
+    "esme",
+    "9cb9803ab740a31a24401d19fd0cd0e44ea68fd8"
+  ],
+  "ETCH": [
+    "etch",
+    "5a875755019a7f342a07c8c368a50e3efb6ae68c"
+  ],
+  "EXTCDI": [
+    "myfaces-extcdi",
+    "22079497b25497a0742411ee3dfbf2fe0be208b5"
+  ],
+  "EXTVAL": [
+    "myfaces-extval",
+    "3c909d2259876070b9fd03efb70f727aa1315ee7"
+  ],
+  "FOR": [
+    "forrest",
+    "ecd535ca6f2e50f2b371c6210499af232eeeb93b"
+  ],
+  "GOSSIP": [
+    "incubator-retired-gossip",
+    "db9bb4ccdf3bc985a1979a78c25307b5fd141bdb"
+  ],
+  "GSHELL": [
+    "geronimo-gshell",
+    "51c982761777b2ce2fbf0b18ab642a5cf0c169eb"
+  ],
+  "HUPA": [
+    "james-hupa",
+    "1a5cf37cb24419b7204ba837da9f30cd89f13afd"
+  ],
+  "IOTA": [
+    "incubator-retired-iota",
+    "bd95509b9c336db16ff3cae11001829adfde1c33"
+  ],
+  "JSIEVE": [
+    "james-jsieve",
+    "47c19660832ae438e6cecb0bb623c2cbec1a1d7f"
+  ],
+  "JSPF": [
+    "james-jspf",
+    "075edb45fc165cc699c4f25e5279f87fd80dccf3"
+  ],
+  "MESOS": [
+    "mesos",
+    "c1b42f79d157aa900be5cbb0c1023f1479962aa7"
+  ],
+  "MYFACESTEST": [
+    "myfaces-test",
+    "789d845b34393104c9315b266f1d1ad451207370"
+  ],
+  "OCM": [
+    "jackrabbit-ocm",
+    "e81eebffea81325b964d78f1299039b089da063a"
+  ],
+  "PIRK": [
+    "incubator-retired-pirk",
+    "d17a9f6de3bf77a053b495a225897791d251d295"
+  ],
+  "SB": [
+    "struts-sandbox",
+    "e9b8ac4c8b53387bd96da9bcc0dd01bbc2725e3b"
+  ],
+  "SINGA": [
+    "singa",
+    "4ddb56293e88c64ba577388c81400a0574339556"
+  ],
+  "TESTING": [
+    "commons-testing",
+    "7489fd7cc318b00e91f90582c73cbcd6f95ee271"
+  ],
+  "TRAINING": [
+    "training",
+    "91b79d52ca82978b1ad57ef257b6618b738d948d"
+  ],
+  "TRANSPORTS": [
+    "axis-axis2-java-transports",
+    "34953b9391b825bd32db41b405602e154f9d775d"
+  ],
+  "TREQ": [
+    "tiles-request",
+    "173352f3f8cb36466efa51926f7739e9e3f0e022"
+  ],
+  "UNITS": [
+    "commons-units",
+    "992404ac320d0637e629398419e4fd5b3cb93a48"
+  ],
+  "WHISKER": [
+    "creadur-whisker",
+    "4e9a6580aeb22f002b090090c18d6a45281b8514"
+  ]
+}

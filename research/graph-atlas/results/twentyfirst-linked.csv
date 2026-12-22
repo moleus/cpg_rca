@@ -1,0 +1,3 @@
+issue,path,mode,object,target,target_id,entries,regular_java
+MBUILDCACHE-15,maven/maven3,160000,9366ea7ba16c834e5fd74965dc10c184ca0ccb50,maven,9366ea7ba16c834e5fd74965dc10c184ca0ccb50,2037,986
+MBUILDCACHE-15,maven/maven4,160000,b0d9497595d7ba6d825d07d0f252fff71b9a2635,maven,b0d9497595d7ba6d825d07d0f252fff71b9a2635,1999,1043

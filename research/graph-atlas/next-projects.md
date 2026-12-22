@@ -1,5 +1,15 @@
 # Apache project selections
 
+## After the twenty-first registration
+
+We checked 61 additional candidate names against public Apache Git references. The [screen](results/reserve22.csv) keeps 31 failed repository lookups and 30 [resolved heads](results/reserve22.json). An unavailable lookup applies to the tested repository name. It does not establish that the project has no mirror. Fourteen retained names are provisionally separate, including three Commons components. The remaining 16 belong to known families. The [Jira project responses](results/reserve22-keys.csv) include the previous CASSANDRASC key for CASSSIDECAR. The [test](atlas/reserve22.t) checks identities against earlier panels, peer and archive metadata and recorded aliases.
+
+This is a reserve of repository names only. We have not collected report fields, counted eligible bugs or established independent histories. Prior to an evaluation, freeze the scoring rule, check commits and roots, verify the project and revision for each accepted case, and repeat the content audit. No score is attached to these names.
+
+```sh
+ARCHIVE_INPUTS="$W" prove atlas/reserve22.t
+```
+
 ## After the nineteenth registration
 
 The [next 43 repository heads](results/reserve20.json) have a [branch and family registry](results/reserve20.csv). The search used the same project list and public Git references as the earlier selection. It did not inspect issue text or fixes for the proposed projects. Of 46 proposed names, the selected mirrors for River and Torque were unavailable and ws-woden had no published HEAD. Five repository names were corrected before pinning. Using the same project family convention as before, 31 entries are provisionally separate. The other 12 share a family with another entry or an earlier project. Commons components are treated as separate repositories as in the earlier trials. This definition can miss reused code.

@@ -2,7 +2,9 @@
 
 [Variable audit](whole/ACCESS39.md) separates 79,407 library writes from 6,431 initializers without declarations. The [other-language check](whole/LANGUAGES20.md) accounts for 40,606 additional paths. Open the [comparison report](whole/results/series39.html) offline to inspect the paired results for each experiment.
 
-[Next independent test](twentyfirst-inputs.md) ranks possible writers using names from other methods and logs. [Held-out correction results](whole/FIT39.md) and [observation controls](whole/ANCHORS20.md) cover the previous comparisons.
+[The historical replay](whole/STATE40.md) found 38 of 145 difficult cases with the writer model. [Even a perfect choice among seven lists and two signals](writer-limits.md) could recover 107. The target is 116. [The next project screen](next-projects.md) retains 30 repository heads for further checks.
+
+[The new intake](twentyfirst-acquisition.md) covers 178 cases from 31 projects, including two nested Maven revisions. [The registered test](twentyfirst-inputs.md) ranks possible writers using names from other methods and logs. [Held-out correction results](whole/FIT39.md) and [observation controls](whole/ANCHORS20.md) cover the previous comparisons.
 
 [Variable paths in four recent panels](panel-routes.md) reach only three additional misses even with perfect selection and unlimited depth. [Isolated storage trials](whole/STORAGE_TRIAL.md) compare 16 synthetic states before and after three fixes.
 
