@@ -1,0 +1,2 @@
+issue,id,op,form,status,parent,candidate,n
+MYRIAD-170,245,read,member,errorType,NOT_EQUAL_TO,0,1

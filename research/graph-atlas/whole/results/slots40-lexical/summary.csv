@@ -1,0 +1,7 @@
+issue,AllEdits,AllMethods,AllReached,AllTop10,FormalEdits,FormalMethods,FormalReached,FormalTop10,ReadEdits,ReadMethods,ReadReached,ReadTop10,WriteEdits,WriteMethods,WriteReached,WriteTop10,lexicalCandidate_read_block,lexicalCandidate_read_method,lexicalCandidates,lexicalCheck_agree_read,lexicalCheck_agree_write
+AXIS-2033,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,28205,4890
+HAWQ-1215,0,3,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,3,3,8201,1151
+MYRIAD-135,0,2,0,0,0,0,0,0,0,2,0,0,0,0,0,0,5,0,5,1252,80
+MYRIAD-140,0,2,0,0,0,0,0,0,0,2,0,0,0,0,0,0,5,0,5,1258,80
+MYRIAD-170,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1363,82
+SUBMARINE-444,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4796,317

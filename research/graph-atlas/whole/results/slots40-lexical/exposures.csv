@@ -1,0 +1,10 @@
+issue,id,op,form,status,parent,candidate,n,role,deep_receiver,registered
+AXIS-2033,4444,read,member,errorType,METHOD_INVOCATION,0,3,0,5,4
+AXIS-2033,4449,read,member,errorType,METHOD_INVOCATION,0,2,0,5,22
+AXIS-2033,4458,read,member,errorType,EQUAL_TO,0,1,0,-1,1180
+HAWQ-1215,1555,read,member,errorType,METHOD_INVOCATION,0,2,0,3,1
+MYRIAD-135,409,read,member,errorType,METHOD_INVOCATION,0,1,0,-1,390
+MYRIAD-135,414,read,member,errorType,METHOD_INVOCATION,0,1,0,-1,328
+MYRIAD-140,80,read,member,errorType,METHOD_INVOCATION,0,1,0,5,116
+MYRIAD-170,245,read,member,errorType,NOT_EQUAL_TO,0,1,0,-1,2
+SUBMARINE-444,1473,read,member,errorType,NEW_CLASS,0,2,2,1,267
