@@ -1,0 +1,242 @@
+{
+  "APLO": [
+    "activemq-apollo",
+    "8e4b134b2a5d3576aa62cd8df9905a9fe2eba2d0"
+  ],
+  "ARCHETYPE": [
+    "maven-archetype",
+    "050ab93db86c1c8e789bcb96e25b5e32800eb656"
+  ],
+  "CASSJAVA": [
+    "cassandra-java-driver",
+    "a97824d08417db2af771456886209c23adcf4105"
+  ],
+  "CHAIN": [
+    "commons-chain",
+    "28233b0b61337b59823983d0faeb49041879b38a"
+  ],
+  "COMMONSRDF": [
+    "commons-rdf",
+    "409d4932ae783f33b992f67f867ecb16c2d52bc9"
+  ],
+  "DAEMON": [
+    "commons-daemon",
+    "bf2579e186c51a432b131433ebf9bc8929ffa8ce"
+  ],
+  "DOSGI": [
+    "cxf-dosgi",
+    "afa64c7dbdd4b2f38e5df208b0042e7c3e9d45bb"
+  ],
+  "DOXIA": [
+    "maven-doxia",
+    "e289c8e2abefd756b25a3ccc94510c0f76ad29fe"
+  ],
+  "DOXIASITETOOLS": [
+    "maven-doxia-sitetools",
+    "00575a6cd3b3230224747d759535cec062ce83b1"
+  ],
+  "EASYANT": [
+    "ant-easyant-core",
+    "490f0b15a740d947b18438fb65b5417213ed2be3"
+  ],
+  "FUNCTOR": [
+    "commons-functor",
+    "dac30f3fbdedc65b3758d930ceab7a56c35ab9cb"
+  ],
+  "HDT": [
+    "incubator-retired-hdt",
+    "12c9fcc9d02d0ba858f15eaa4c0a1c8ad2ecce75"
+  ],
+  "HTTPASYNC": [
+    "httpasyncclient",
+    "3c8ef96b5d836aa94ae765ee05ee525856633395"
+  ],
+  "JCI": [
+    "commons-jci",
+    "f5e87c355bca689575b26bea1c5609a8cc33ba7d"
+  ],
+  "JELLY": [
+    "commons-jelly",
+    "920cc651fe0b02e72275ee60f0ae524d701df591"
+  ],
+  "JXR": [
+    "maven-jxr",
+    "726cb9c886a5e24f321028d3052fe08691d2ca38"
+  ],
+  "LOGGING": [
+    "commons-logging",
+    "8c6fdd4674bad443772a7e30753c44228eafdbad"
+  ],
+  "MANTRUN": [
+    "maven-antrun-plugin",
+    "8165221e55db360f4a0a4ca71ef3c6dea7c1bfae"
+  ],
+  "MBUILDCACHE": [
+    "maven-build-cache-extension",
+    "ea7d0614838d152f997de20497caed7691d9f416"
+  ],
+  "MCLEAN": [
+    "maven-clean-plugin",
+    "de9d95fd3e6131f8171fa71ef6f844511ebc6e35"
+  ],
+  "MEAR": [
+    "maven-ear-plugin",
+    "46e90ad11cd3001815e00fa743baf7159d9eae2a"
+  ],
+  "MEJB": [
+    "maven-ejb-plugin",
+    "aed9b0600af1e2cc0781d7ea92747e511aeb5737"
+  ],
+  "MENFORCER": [
+    "maven-enforcer",
+    "67225044469f921e82d1144839fae4ad1ec75977"
+  ],
+  "MINDEXER": [
+    "maven-indexer",
+    "8777c4068453c38be3346989a54dba15c906b524"
+  ],
+  "MINIFI": [
+    "nifi-minifi",
+    "a57ffea36659fd9e0b67c328cab89e59d347af97"
+  ],
+  "MINVOKER": [
+    "maven-invoker-plugin",
+    "af8890accccabf2c30d67ac17de91855fa56b160"
+  ],
+  "MJAR": [
+    "maven-jar-plugin",
+    "808d0b853a5dc24e0a1fe3d96e21ee09013003fd"
+  ],
+  "MPLUGIN": [
+    "maven-plugin-tools",
+    "4945e8c62311e430f1c3f9a2bb0a5f10af55d4bd"
+  ],
+  "MRAR": [
+    "maven-rar-plugin",
+    "33e9f9b3eb973ca6bdb42195bb6de0e46e83cec8"
+  ],
+  "MRRESOURCES": [
+    "maven-remote-resources-plugin",
+    "b1ae2250ac9c06c65e65f1a8c316d71405f8da07"
+  ],
+  "MSOURCES": [
+    "maven-source-plugin",
+    "03752026067719c47861cb3d5826b8a6636de680"
+  ],
+  "MWRAPPER": [
+    "maven-wrapper",
+    "dc4127ddc5a2f80139d620640504c284a078b12d"
+  ],
+  "NIFIREG": [
+    "nifi-registry",
+    "ab9975139a87763fa1a66ce0d9e54ed445c03fcf"
+  ],
+  "NPANDAY": [
+    "npanday",
+    "8070cbb89290c3498f6227b67026df6f491933e0"
+  ],
+  "NUMBERS": [
+    "commons-numbers",
+    "73b603d2c2e0a421a87d1ba085d62674889f87c7"
+  ],
+  "ODFTOOLKIT": [
+    "odftoolkit",
+    "99975f3be40fc1c428167a3db7a9a63038acfa9f"
+  ],
+  "ONAMI": [
+    "onami",
+    "64f78173d52694bd9c87a5fa3dd5fc7f93430b6c"
+  ],
+  "OPENWIRE": [
+    "activemq-openwire",
+    "c5e91020adbf3864d0a920e4c76154285054d792"
+  ],
+  "PEGASUS": [
+    "incubator-pegasus",
+    "f8a713333cf2d9874407b582ea309ea53ef02d28"
+  ],
+  "PIO": [
+    "predictionio",
+    "d9628ca2f148b45a51bf4cea68699a72f25cb383"
+  ],
+  "PROTON": [
+    "qpid-proton-j",
+    "1e7b64b466164f9a4afdef33d5009f87f6a25389"
+  ],
+  "PROVISIONR": [
+    "incubator-retired-provisionr",
+    "b855368431d639ed94d3dc4e8c7ea65a606a38f9"
+  ],
+  "PROXY": [
+    "commons-proxy",
+    "3bd1354fb527349d6fd7cf77ed143f349ce954da"
+  ],
+  "RNG": [
+    "commons-rng",
+    "816f86a86a3a9897b0c80dc9204c6631ed3e012f"
+  ],
+  "SANDESHA2": [
+    "axis-axis2-java-sandesha",
+    "5bbb6dc75b9bf832cdece60ee5ad4eb7044759ac"
+  ],
+  "SENTRY": [
+    "sentry",
+    "ae2e91fd2e06ba6c2fedd5e5d6efdea164daf176"
+  ],
+  "SMX4": [
+    "servicemix4-bundles",
+    "9cda9b1334f9f38d74b529e92387b18855e3e41a"
+  ],
+  "SMX4NMR": [
+    "servicemix4-nmr",
+    "5de5b1da980af198803f5e39b4955b43e41c1852"
+  ],
+  "SMXCOMP": [
+    "servicemix-components",
+    "6bf1e46e7e173275a17571ab28c6174ff26f0651"
+  ],
+  "STATISTICS": [
+    "commons-statistics",
+    "aa5bc400cb533122074187402e27565460c5b33d"
+  ],
+  "STR": [
+    "struts1",
+    "02c9ff7485b1900515c6e0b32ed54ea46dd97d51"
+  ],
+  "STRATOS": [
+    "stratos",
+    "d3034a112d609a2381069d90d4e68205badbe239"
+  ],
+  "TAPESTRY": [
+    "tapestry4",
+    "29e4bc62755db00758788be45cba3b6b9f0c03a0"
+  ],
+  "TOBAGO": [
+    "myfaces-tobago",
+    "5b58788430be679753f7b3fed9e26fb2f953cc8e"
+  ],
+  "TOREE": [
+    "incubator-toree",
+    "2e979c143d9595a5d6b5bb5e964849a9a8a50f37"
+  ],
+  "TRINIDAD": [
+    "myfaces-trinidad",
+    "fd514d2e6178f18a95d856198ce0ef9206aa926c"
+  ],
+  "WEAVER": [
+    "commons-weaver",
+    "a37a9ef01cd26664e15a17f671ef04aa1603148f"
+  ],
+  "XGC": [
+    "xmlgraphics-commons",
+    "cd2201404c122184e5be3b09b97a94e3ab6ce5f4"
+  ],
+  "YUNIKORN": [
+    "yunikorn-scheduler-interface",
+    "dd838633f4bf06ab014f77abe690ab741cce9e5b"
+  ],
+  "ZIPKIN": [
+    "incubator-zipkin",
+    "942bbe9b3769e0c95768ae36472a371018ae4db4"
+  ]
+}

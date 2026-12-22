@@ -1,0 +1,67 @@
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+
+public final class StorageTrial {
+    @KEYS@
+    static String offer(int mask) {
+        @DEFAULTS@
+        if ((mask&1)>0) results.put("cpus", 2.0);
+        if ((mask&2)>0) results.put("mem", 8.0);
+        if ((mask&4)>0) results.put("ports", 1);
+        try {
+            @READ@
+            return (int)cpus+"_"+(int)mem+"_"+ports;
+        } catch (NullPointerException e) {
+            return "null_unbox";
+        }
+    }
+
+    static final class ActiveConnectionRecord {
+        ActiveConnectionRecord getConnection() { return this; }
+        String getIdentifier() { return "one"; }
+    }
+    static int query;
+    static Collection<ActiveConnectionRecord> list(int event) {
+        Map<String, ActiveConnectionRecord> activeTunnels=new ConcurrentHashMap<>();
+        activeTunnels.put("a", new ActiveConnectionRecord());
+        if (event==0) activeTunnels.remove("a");
+        @VIEW@
+        if (event==1) activeTunnels.remove("a");
+        @IDS@
+        if (event==2) activeTunnels.remove("a");
+        @GUARD@
+        query=identifiers.size();
+        return records;
+    }
+
+    static final class ColumnDescriptor {
+        Integer[] dbColumnTypeModifiers;
+        ColumnDescriptor(Integer[] items) { dbColumnTypeModifiers=items; }
+        ColumnDescriptor(ColumnDescriptor copy) {
+            @COPY@
+        }
+    }
+    static String copied(int n) {
+        Integer[] data=n<0 ? null : new Integer[n];
+        if (n>0) Arrays.fill(data,7);
+        try {
+            Integer[] other=new ColumnDescriptor(new ColumnDescriptor(data)).dbColumnTypeModifiers;
+            if (other==null) return "absent";
+            assert Arrays.equals(data,other);
+            data[0]=42;
+            return other[0]==7 ? "independent" : "alias";
+        } catch (NullPointerException e) {
+            return "null_dereference";
+        }
+    }
+
+    public static void main(String[] args) {
+        for (int mask=0;mask<8;mask++) System.out.println("MYRIAD-135,"+mask+","+offer(mask));
+        for (int event=0;event<4;event++) {
+            query=-1;
+            list(event);
+            System.out.println("GUACAMOLE-942,"+event+","+query);
+        }
+        for (int n=-1;n<=2;n++) System.out.println("HAWQ-1042,"+n+","+copied(n));
+    }
+}

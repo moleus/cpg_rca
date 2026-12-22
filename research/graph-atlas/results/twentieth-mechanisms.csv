@@ -1,0 +1,40 @@
+issue,mechanism,patch_observation,source
+AXIS-1966,dispatch,Changes how the deserializer selects indexed value targets for collection properties,https://github.com/apache/axis-axis1-java/commit/1727291a2d8e63f2a1d7f7c80fafd776d0ae197b
+AXIS-2033,configuration,Passes the HTTP chunking setting into the message entity and changes when it uses a known length,https://github.com/apache/axis-axis1-java/commit/aa21e161efce9a0e82c7970fe0dc9110ada2ec1a
+AXIS-2929,format,Extends the Java class file reader to handle newer constant pool tags,https://github.com/apache/axis-axis1-java/commit/fc446a148622375b775e80c53eb65f7440ce9fe5
+CLEREZZA-482,unassessed,No mechanism assigned in this review,https://github.com/apache/clerezza/commit/e84c1d0465b92756987c4ab99321cb2d1c054817
+CLEREZZA-523,configuration,Changes repository descriptors returned by the bootstrap code,https://github.com/apache/clerezza/commit/3776e35a7adae7eada69a91d4d5aae6540884533
+CLI-347,stale_state,Removes option keys from the required list when registering a group,https://github.com/apache/commons-cli/commit/42be7926be5599342a812c170b03ab73f8cbb35c
+CODEC-207,documentation,Corrects Java documentation for the documentation build,https://github.com/apache/commons-codec/commit/edb4ce323e9aad278d707be09fe1ef24fdba630d
+DIRAPI-139,logging,Removes separator messages from several request methods in the linked change,https://github.com/apache/directory-ldap-api/commit/64ef4b04aa71fda257a9f8e345b86a310a002ef2
+DIRAPI-173,unassessed,No mechanism assigned in this review,https://github.com/apache/directory-ldap-api/commit/a86ba0f0fd1a454b2abad20e64ce120d47f94e57
+DIRAPI-238,configuration,Uses an absolute packaged resource path to load the stylesheet,https://github.com/apache/directory-ldap-api/commit/008be6bfdf5c16133e555411e53dbed7c6e7b42b
+DIRAPI-295,validation,Accepts a zero controls length where the decoder previously threw an exception,https://github.com/apache/directory-ldap-api/commit/1c8ca1ce29287ce476dd1a277e373c175da80a14
+DIRAPI-364,unassessed,No mechanism assigned in this review,https://github.com/apache/directory-ldap-api/commit/8d16cfef572b6b223fd417405475f9021a5a49eb
+DIRSTUDIO-868,unassessed,No mechanism assigned in this review,https://github.com/apache/directory-studio/commit/3c51ae7438c434ce272d567958352340b44957d8
+DL-36,build,Changes assembly locations and build phase bindings in a mixed patch,https://github.com/apache/distributedlog/commit/2530fa9354aeea964d8c3507c9ee4be3e58aed40
+GUACAMOLE-1146,unassessed,No mechanism assigned in this review,https://github.com/apache/guacamole-client/commit/f0c96c1e1eca6c04257bcc45f208df808a53cc6b
+GUACAMOLE-1789,definition,Removes a duplicate static property including its anonymous getter,https://github.com/apache/guacamole-client/commit/43df5897c62ac00a49801ce82b38b84187ec81f3
+GUACAMOLE-2052,lifetime,Replaces later reads of a servlet request with saved request details in multiple consumers,https://github.com/apache/guacamole-client/commit/4670ad0b90e30cb1ac6fb33c3df9bd78e747432f
+GUACAMOLE-67,lifetime,Closes the connection on a read exception in four implementations,https://github.com/apache/guacamole-client/commit/12abb3c59cf0383619fc8f0bb162433a181e2b82
+GUACAMOLE-942,stale_state,Checks the collected identifiers before the query instead of checking the live tunnel view before iteration,https://github.com/apache/guacamole-client/commit/0bddff8bad958aac116eb82e460362bfa117ac9e
+GUACAMOLE-944,unassessed,No mechanism assigned in this review,https://github.com/apache/guacamole-client/commit/4ac1d1bb64833f2a97a186714e6eab29c9ee0093
+HAWQ-1042,copy,Guards missing modifiers and copies the source array into newly allocated destination storage,https://github.com/apache/hawq/commit/a3da49167b9d1dc3385446c71923ba96877c8ca9
+HAWQ-1057,validation,Propagates unsupported filter status through the expression builder and skips pushdown,https://github.com/apache/hawq/commit/6e921df29d25d846b5d4916994c807b8b619662a
+HAWQ-1215,format,Transports column types through fragment tokens and uses them during reader initialization,https://github.com/apache/hawq/commit/3b15739a009601049f7343131abe889b204b4d62
+HAWQ-1427,build,Switches a static import and drops a Gradle dependency,https://github.com/apache/hawq/commit/1a835a94565b9bca540a0a947e6ef52d01de8aab
+HAWQ-1434,format,Preserves table name case in the fallback branch,https://github.com/apache/hawq/commit/a3a5acbc9094ec3fb913088617f06747dff0a8b0
+JXPATH-85,definition,Adds an absent no-argument constructor for compatibility,https://github.com/apache/commons-jxpath/commit/2afb75f6bd8896153bc4abe0e3b4640b0a7bcd63
+MYRIAD-135,missing_value,Initializes resource totals before lookup and changes aggregation and zero checks,https://github.com/apache/incubator-myriad/commit/fceaf73013a38ba9e43e7f4ef1a258fbb96f09f1
+MYRIAD-140,validation,Moves profile lookup under the valid request guard in flexDown,https://github.com/apache/incubator-myriad/commit/90de2552fc5e2fc3edf5d1301af678a2c1912f78
+MYRIAD-170,dependency,Changes state store provisioning and looks up the store through the resource manager context,https://github.com/apache/incubator-myriad/commit/343a11aceb0fc9b5c84f46bba43b2423643eff6f
+NETBEANS-3903,format,Terminates the HTTP probe headers with a complete blank line,https://github.com/apache/netbeans/commit/8375ec8f8e351a8da1ea836533621d3cf13c295c
+NETBEANS-586,dispatch,Walks constructor member trees directly when looking for the super call,https://github.com/apache/netbeans/commit/8fa7812c140977cf7962a548c10a65c9bd732d34
+NETBEANS-6401,configuration,Sets executable permissions on the extracted project launcher scripts,https://github.com/apache/netbeans/commit/43cda59de35bbb488c42bfb946f5ccf227ee2d43
+SCXML-237,documentation,Updates documentation for the build with a whitespace change in a throws list,https://github.com/apache/commons-scxml/commit/e3c841e10f951fc54b51e7949d7a65f996c73b8d
+SCXML-82,dispatch,Adds transition parsing and resolution on parallel elements in a mixed patch,https://github.com/apache/commons-scxml/commit/3cafe820ce22f6607e64fddf046d2712766e1530
+SUBMARINE-1124,lifetime,Distinguishes resource lookup failures and removes deletion from the broad failure branch,https://github.com/apache/submarine/commit/a9b97bc040cabc40807637834eab2106502271e6
+SUBMARINE-1215,missing_value,Treats a missing available replica count as unavailable before the comparison,https://github.com/apache/submarine/commit/0d5bef77402506af2c07261b210709e67be60709
+SUBMARINE-444,unassessed,No mechanism assigned in this review,https://github.com/apache/submarine/commit/4a5f69d3efa2cb3ba1ae2924ef03c4d2a93e3efb
+TEXT-210,copy,Defensively copies registry and substitutor state and changes static analysis exclusions,https://github.com/apache/commons-text/commit/0ec85b01b043e0d838e706d14b0cd1d21dc48d54
+XMLSCHEMA-53,dispatch,Calls encoding accessors directly instead of using the reflective helper,https://github.com/apache/ws-xmlschema/commit/aa1120ce275919e0cc2a8c9b3f2a374c2ffa7f09

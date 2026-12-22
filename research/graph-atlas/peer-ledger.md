@@ -14,6 +14,12 @@ The [peer branch](https://github.com/moleus/cpg_rca/tree/61aee5224dc357846c9017a
 
 The [join](atlas/peer_ledger.awk) also checks for shared repositories, digests and parent or fix objects when the issue key differs and is absent from the catalogue. None occurred in the 824. This complements the [symptom and source checks](remote-replay.md#eighth-population). It cannot detect every downstream fork, similar change or reused report in another corpus.
 
+## Is the quality catalogue another independent test?
+
+The [5,165-entry index](https://github.com/moleus/cpg_rca/blob/61aee5224dc357846c9017a79742b81e2ff782aa/research/rca-evidence/quality/catalog.csv) is already in the 9,066. The [component check](results/peer-components.csv) reconstructs all rows from pinned sources and checks repository, issue, parent, fix and report field digest. Exactly 4,791 rows match the earlier Deep index and 374 come from Atlas's third intake. The other parts of the 9,066 are 3,676 frame-only records and 225 from Atlas's fourth intake. The peer file named `atlas_reserve.csv` is byte-identical to [fourth-pairs.csv](results/fourth-pairs.csv).
+
+The 3,356 casebook keys match the scored section exactly. Among the 5,165, 1,633 also occur in our linked panels through intake 20. The 225 shared fourth-intake cases bring the total to 1,858, unchanged after adding later cohorts. No later panel is enlarged by treating a second copy as new evidence.
+
 ## First-time method localization
 
 All predictions below come from the [recorded ranking for each wave](results/through-eight.csv), with the common frame exclusions. No ranking was fitted for this comparison. The projected scores reflect the changing models and the changing mix of cases.
@@ -73,6 +79,12 @@ git show "$peer:research/rca-evidence/hard/catalogue.csv.gz" |
     gzip -dc | cut -d, -f1-3,23,24,111 > "$W/peer-hard-audit.csv"
 git show "$peer:research/rca-evidence/advisor/casebook.csv" |
     cut -d, -f1,2 > "$W/casebook-peer.txt"
+git show "$peer:research/rca-evidence/deep/catalog.csv" > "$W/atlas-deep-39.csv"
+git show "$peer:research/rca-evidence/quality/catalog.csv" > "$W/atlas-quality-39.csv"
+git show "$peer:research/rca-evidence/quality/excluded_frames.csv" > "$W/atlas-excluded-39.csv"
+git show "$peer:research/rca-evidence/quality/atlas_reserve.csv" > "$W/atlas-reserve-39.csv"
+cmp "$W/atlas-reserve-39.csv" results/fourth-pairs.csv
+perl atlas/peer_components.pl "$W" | cmp - results/peer-components.csv
 awk -f atlas/peer_ledger.awk "$W/peer-hard-audit.csv" "$W/casebook-peer.txt" results/external-pairs.csv results/reserve-pairs.csv results/next-pairs.csv results/fourth-pairs.csv results/fifth-pairs.csv results/sixth-pairs.csv results/seventh-pairs.csv results/eighth-pairs.csv results/through-eight.csv | diff -u results/peer-ledger.csv -
 awk -f atlas/path_policy.awk "$W/peer-hard-audit.csv" results/through-eight.csv results/file-context-past.csv results/file-context-new.csv results/file-budget-past.csv results/file-budget-new.csv | diff -u results/path-policy.csv -
 ```

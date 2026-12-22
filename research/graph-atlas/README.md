@@ -1,5 +1,13 @@
 # RCA graph atlas — 2026-12-19
 
+[Further independent candidates](reserve21.md) lists 60 pinned repositories, 23 provisionally separate. [Peer catalogue reconstruction](peer-ledger.md#is-the-quality-catalogue-another-independent-test) checks the source of all 9,066 earlier records.
+
+[Held-out result and stage audit](twentieth-results.md) covers 111 direct edits in 39 reports. Both orders found one of three difficult cases. The distance rule lost four hits overall. [Per-report losses](results/twentieth-losses-cases.csv) and [patch mechanisms](results/twentieth-mechanisms.csv) identify different failure points.
+
+[Stack coverage and missing roots](type-anchors.md) compares the two frame parsers and checks class names in all 39 pinned trees. The [cross-project experiment](distant-fit-plan.md) tests whether data paths and nearby methods improve the distant order.
+
+[The 34 hardest misses](miss-contact.md) include [a buffer mutated inside Parquet](page-contract.md). A count model separates progress through a buffer from the number of bytes actually read.
+
 [Limits of reusing old rankings](path-rescue.md) compares 145 difficult cases with their recorded data paths and traces a local buffer through an external read in DRILL-1948.
 
 [The twentieth intake](twentieth-acquisition.md) covers 39 complete pre-fix trees and 135,937 Java paths under the [registered protocol](twentieth-inputs.md). An additional 223 reports have stack frames and no recognized log. [Direct edit ownership](enclosing-sensitivity.md) removes the only primary hit on the previous six cases. [Native graph coverage](file-coverage.md#native-declarations-and-value-paths) and [line movement](first-exit.md#does-the-line-that-starts-the-path-change) test two assumptions about data flow.
