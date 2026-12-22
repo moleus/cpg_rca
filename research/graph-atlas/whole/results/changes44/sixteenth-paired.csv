@@ -1,0 +1,4 @@
+issue,wave,repo,group,separate,labels,candidates,marked,labeled,strongest,registered_anyFile,registered_markedFile,distant_anyFile,distant_markedFile,registered,distant,archiveOnly,registered_archive,registered_rotated,registered_activity,distant_archive,distant_rotated,distant_activity
+FREEMARKER-42,sixteenth,freemarker,distant,1,1,7634,3137,1,397,0,0,0,0,3446,3323,3079,3697,3153,4177,3570,3070,4109
+MARMOTTA-298,sixteenth,marmotta,near,1,1,9567,8609,1,2395733,1,1,0,0,8,8577,646,16,10,19,8005,8622,6462
+MARMOTTA-657,sixteenth,marmotta,near,1,1,11843,1834,1,5541958,1,1,0,0,26,10270,99,26,28,9,8692,10083,592

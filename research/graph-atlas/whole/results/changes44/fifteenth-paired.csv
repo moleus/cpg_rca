@@ -1,0 +1,9 @@
+issue,wave,repo,group,separate,labels,candidates,marked,labeled,strongest,registered_anyFile,registered_markedFile,distant_anyFile,distant_markedFile,registered,distant,archiveOnly,registered_archive,registered_rotated,registered_activity,distant_archive,distant_rotated,distant_activity
+CELEBORN-1424,fifteenth,celeborn,distant,1,1,3638,2041,1,17874461,1,1,1,1,80,43,583,138,44,98,77,26,57
+CELEBORN-2248,fifteenth,celeborn,unreached,1,3,5538,2668,3,12456060,1,1,1,1,1,1,262,8,2,7,5,2,5
+HOP-4059,fifteenth,hop,near,1,9,41981,1230,0,0,1,0,1,0,43,95,41981,43,50,31,95,102,68
+HOP-4189,fifteenth,hop,near,1,1,41877,1274,0,0,1,1,1,0,1,34009,41877,2,1,1,34136,31214,33700
+HOP-4489,fifteenth,hop,near,1,1,43427,1610,1,8199940,1,1,1,1,1,33105,343,1,1,1,26032,33397,25607
+OODT-427,fifteenth,oodt,distant,1,2,9666,2676,2,1199877,1,1,1,1,3,3,1126,3,4,5,3,4,5
+OODT-7,fifteenth,oodt,distant,1,1,6286,0,0,0,1,1,1,1,7,5,6286,7,7,7,5,5,5
+PLC4X-163,fifteenth,plc4x,distant,1,2,6157,2143,0,0,1,0,1,0,1937,1751,6157,2026,2080,2130,1857,1926,2006

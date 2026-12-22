@@ -1,0 +1,7 @@
+cohort,group,n,repos,need,candidates,labels,used,active,contact,marked,registered,distant,archiveOnly,registered_archive,registered_rotated,registered_activity,distant_archive,distant_rotated,distant_activity,distant_activity_gain,distant_activity_loss,distant_anyFile,distant_archive_gain,distant_archive_loss,distant_markedFile,distant_rotated_gain,distant_rotated_loss,registered_activity_gain,registered_activity_loss,registered_anyFile,registered_archive_gain,registered_archive_loss,registered_markedFile,registered_rotated_gain,registered_rotated_loss
+history,all,228,46,183,3159772,1027,137602,224,182,1386936,75,58,6,66,65,61,55,51,51,2,9,194,4,7,163,2,9,6,20,214,6,15,185,3,13
+history,difficult,145,42,116,1985920,650,84849,142,114,916630,39,44,3,35,31,30,42,38,38,2,8,135,3,5,115,2,8,3,12,133,3,7,112,2,10
+history,separate_difficult,101,38,81,1080722,488,54592,99,82,444939,29,32,3,30,25,24,33,27,28,2,6,93,3,2,79,1,6,3,8,91,3,2,77,2,6
+twentieth,all,39,16,32,1556961,111,10379,36,19,375675,13,9,2,10,13,13,8,9,9,2,2,25,0,1,19,1,1,2,2,27,0,3,21,1,1
+twentieth,difficult,3,2,3,10640,11,185,3,2,1884,1,1,0,1,1,2,1,1,2,1,0,3,0,0,2,0,0,1,0,3,0,0,2,0,0
+twentieth,separate_difficult,3,2,3,10640,11,185,3,2,1884,1,1,0,1,1,2,1,1,2,1,0,3,0,0,2,0,0,1,0,3,0,0,2,0,0
