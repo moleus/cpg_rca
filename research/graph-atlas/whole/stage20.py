@@ -62,6 +62,8 @@ def stage():
         name=name.split("\\t",1)[1]
         if name.endswith(".java") and prod(name):''')
     replace("atlas/scenarios.py",'if " blob " in h and test_file.search(p)','if h.split()[0] in ("100644","100755") and " blob " in h and test_file.search(p)')
+    # Extend the previously tested ancestry retry only on this exact JDK failure.
+    replace("atlas/slice_inputs.py",'and group == "eleventh"','and group in ("eleventh","twentieth")')
     p=ST/"whole/ninth_replay.py"
     p.write_text(p.read_text().replace("eighteenth","twentieth").replace('"twentieth": 35','"twentieth": 39'))
     print("STAGED",ST)
