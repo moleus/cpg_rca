@@ -1,0 +1,11 @@
+# Establishing the pre-change version of a GitHub issue
+
+This is an acquisition check for [panel 23](github59.md). No outcomes from this panel are used to design the check. The [gate](atlas/GithubEvidence.pm) and its [tests](atlas/github_evidence64.t) use a normalized record for one link and a complete issue event stream. Exclude pull requests, reports with a different repository or number, topics outside the functional scope and issues without a completed closure. Require a bug issue type or an exact bug label, allowing a kind or type prefix with a slash, dash or colon. Require the existing log recognizer to find a line in the issue body.
+
+The committed time is the Git committer time at the pinned fix. Require creation strictly before it, and closure at or after it. Use UTC timestamps. Reject invalid or absent times. Require exactly one close event, the linked commit ID and matching close time. Exclude reopened issues, post-change renames, incomplete event pagination and unknown revisions. Compare the node identity, title and full body from the REST response with the version record. Require an explicit null lastEditedAt or a valid value between creation and the change, excluding the change itself. An omitted field cannot stand for null. A later update to unrelated metadata provides no evidence about the issue text.
+
+When collecting, preserve HTTP status and pagination completeness, a private digest of each input, plus a count by rejection reason per project. Use no comments, patches, author or identifying account data in scoring. Never infer zero eligible reports from an unavailable source. Do not select projects by observed performance. Any initial connectivity sample uses the first link per project in ascending SHA-256 of the UTF-8 bytes of its full synthetic issue key with no line terminator. It establishes feasibility only. The full population remains every eligible link at the registered pins.
+
+A candidate still needs the source change, independence checks, complete pre-change graph and blind ranking procedure in the protocol. Even a consistent event stream cannot rule out a wrong link, backdated commit or late report of behavior from a different version. The behavioral review belongs after disclosure.
+
+Run `prove atlas/github_evidence64.t` on synthetic records before processing any report.

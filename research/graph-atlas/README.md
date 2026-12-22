@@ -1,5 +1,11 @@
 # RCA graph atlas — 2026-12-19
 
+[Starting at a precise stack line](whole/ANCHORS60.md) moves one behavioral edit into the first ten on the eight recent difficult reports. The result is 4 of 8. The 145 older difficult reports remain at 44 hits. [Cross-check the receipts](atlas/anchors60.t) against the original orders.
+
+[Choosing among stored rankings](chooser63.md) leaves 95 difficult reports outside all ten historical orders. Only 27 of these misses have a data walk passing the return check. [The breakdown by patch type](results/gaps63.csv) separates them from cases with call evidence alone.
+
+[The new Git history screen](whole/GITHUB59.md) finds 6,625 candidate links across 18 Apache projects. [The issue version gate](evidence64.md) specifies how to check chronology and closure before including an observation.
+
 [The call-site replay](crossings62.md) traces 199 of 249 crossed returns to one Flink helper. For 119 of the 191 affected method/report pairs the full graph has another compatible route.
 
 [The 60 original difficult reports](mechanisms61.md) have a ceiling of 48 under a perfect augmentation of 17 old hits with compatible paths and edited roots. This ceiling assumes zero ranking mistakes.
