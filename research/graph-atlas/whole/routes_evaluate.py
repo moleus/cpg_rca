@@ -74,6 +74,8 @@ def summaries(cases,edits,metrics,arms):
                     groups.append("behavior")
             else:
                 groups = ["transfer",r["wave"],"overlap" if int(r["overlap"]) else "no_archive"]
+                if r["wave"]=="ninth" and int(r["shifts"]):
+                    groups.append("shifted")
             for group in groups:
                 rows[unit,group,r["model"]].append(r)
     for (unit,g,m),part in sorted(rows.items()):
@@ -108,6 +110,7 @@ def assess(cache):
     roles = {(r["issue"],r["id"]):r["role"] for r in read(RESULTS.parents[1]/"results/seventeenth-roles.csv")}
     archived = {(r["issue"],r["id"],r["model"]):r for r in read(LINE/"edits.csv")}
     metrics = {(r["issue"],r["model"],r["arm"]):r for r in read(OUT/"scores.csv")}
+    shifts = keyed(RESULTS/"ninth/observations-build.csv")
     targets = defaultdict(set)
     for w in WAVES:
         with gzip.open(RESULTS/w/"targets.tsv.gz","rt") as f:
@@ -116,7 +119,7 @@ def assess(cache):
     cases,edits,changes = [],[],[]
     for k,w,repo,m,rows,vs in replay(cache,True):
         counts = Counter(r[2] for r in rows)
-        base = dict(wave=w,issue=k,repo=repo,model=m,overlap=overlap[w,k] if w!="seventeenth" else "")
+        base = dict(wave=w,issue=k,repo=repo,model=m,shifts=shifts[k]["shifts"] if w=="ninth" else "",overlap=overlap[w,k] if w!="seventeenth" else "")
         found = []
         for i,row in enumerate(rows):
             if counts[row[2]]!=1 or row[2] not in targets[w,k]:
