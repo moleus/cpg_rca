@@ -1,0 +1,7 @@
+issue,repo,labels,marked,registered,literal,operation,object,rotate,bounded
+HTTPCLIENT-1340,httpcomponents-client,3,0,179,179,179,179,179,179
+HTTPCLIENT-2364,httpcomponents-client,1,0,22,22,22,22,22,22
+IVY-257,ant-ivy,1,0,765,767,767,767,770,767
+IVY-59,ant-ivy,1,0,2,2,2,2,2,2
+JDO-246,db-jdo,2,0,643,643,643,643,643,643
+PARQUET-363,parquet-java,3,0,51,51,51,51,51,51

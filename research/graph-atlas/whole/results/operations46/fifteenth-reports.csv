@@ -1,0 +1,9 @@
+issue,repo,labels,marked,registered,literal,operation,object,rotate,bounded
+CELEBORN-1424,celeborn,1,0,80,80,80,80,80,80
+CELEBORN-2248,celeborn,3,0,1,1,1,1,1,1
+HOP-4059,hop,9,0,43,43,43,43,43,43
+HOP-4189,hop,1,0,1,1,1,1,1,1
+HOP-4489,hop,1,0,1,1,1,1,1,1
+OODT-427,oodt,2,0,3,3,3,3,3,3
+OODT-7,oodt,1,0,7,7,7,7,7,7
+PLC4X-163,plc4x,2,0,1937,1937,1937,1937,1937,1937

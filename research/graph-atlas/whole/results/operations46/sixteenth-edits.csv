@@ -1,0 +1,4 @@
+issue,id,literal_flag,operation_flag,object_flag,rotate_flag,registered,literal,operation,object,rotate,bounded
+FREEMARKER-42,669,0,0,0,0,3446,3447,3447,3448,3448,3447
+MARMOTTA-298,9309,0,0,0,0,8,8,8,8,8,8
+MARMOTTA-657,6091,0,0,0,0,26,26,26,26,26,26
