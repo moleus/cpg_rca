@@ -1,0 +1,7 @@
+panel,group,n,need,base,ordinary,exact,broad,either,newly_exact,newly_broad,newly_either,union,new_edits,selected_edits,selected_cases,selected_first,selected_misses,bridge_ceiling,all_paths_ceiling,bridge_changed_best,first_reached,selected,missed_selected
+historical,all,228,183,58,128,79,92,92,1,1,1,129,2,2,1,1,1,59,161,5,ZEPPELIN-3818,ZEPPELIN-3818/3009 ZEPPELIN-3818/9415,ZEPPELIN-3818
+historical,hard,145,116,44,58,27,32,32,1,1,1,59,2,2,1,1,1,45,89,4,ZEPPELIN-3818,ZEPPELIN-3818/3009 ZEPPELIN-3818/9415,ZEPPELIN-3818
+historical,separateHard,101,81,32,32,18,19,19,1,1,1,33,2,2,1,1,1,33,55,3,ZEPPELIN-3818,ZEPPELIN-3818/3009 ZEPPELIN-3818/9415,ZEPPELIN-3818
+recent,all,217,174,67,107,94,104,104,2,3,3,110,6,5,3,3,2,69,155,5,SENTRY-1007 SENTRY-1265 SUBMARINE-1124,SENTRY-1007/217 SENTRY-1265/9896 SUBMARINE-1124/6372 SUBMARINE-1124/6373 SUBMARINE-1124/6621,SENTRY-1007 SENTRY-1265
+recent,hard,8,7,3,3,3,3,3,1,1,1,4,1,1,1,1,1,4,5,1,SENTRY-1265,SENTRY-1265/9896,SENTRY-1265
+recent,separateHard,8,7,3,3,3,3,3,1,1,1,4,1,1,1,1,1,4,5,1,SENTRY-1265,SENTRY-1265/9896,SENTRY-1265
