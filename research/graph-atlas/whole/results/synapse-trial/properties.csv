@@ -1,0 +1,33 @@
+revision,present,same,action,n,trace,readback,children,messages_sha256
+parent,false,false,child,1,write-B,missing,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+parent,false,false,child,2,write-B,missing,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+parent,false,false,replace,1,write-B,missing,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+parent,false,false,replace,2,write-B,missing,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+parent,false,true,child,1,write-A,list,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+parent,false,true,child,2,write-A,list,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+parent,false,true,replace,1,write-A,list,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+parent,false,true,replace,2,write-A,list,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+parent,true,false,child,1,write-A write-B,same,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+parent,true,false,child,2,write-A write-B,same,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+parent,true,false,replace,1,write-A write-B,same,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+parent,true,false,replace,2,write-A write-B,same,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+parent,true,true,child,1,write-A write-A,list,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+parent,true,true,child,2,write-A write-A,list,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+parent,true,true,replace,1,write-A write-A,list,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+parent,true,true,replace,2,write-A write-A,list,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+fix,false,false,child,1,read-B write-B,missing,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+fix,false,false,child,2,read-B write-B,missing,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+fix,false,false,replace,1,read-B write-B,missing,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+fix,false,false,replace,2,read-B write-B,missing,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+fix,false,true,child,1,read-A write-A,list,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+fix,false,true,child,2,read-A write-A,list,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+fix,false,true,replace,1,read-A write-A,list,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+fix,false,true,replace,2,read-A write-A,list,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+fix,true,false,child,1,write-A read-B write-B,same,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+fix,true,false,child,2,write-A read-B write-B,same,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+fix,true,false,replace,1,write-A read-B write-B,same,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+fix,true,false,replace,2,write-A read-B write-B,same,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+fix,true,true,child,1,write-A read-A write-A,same,1,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+fix,true,true,child,2,write-A read-A write-A,same,2,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+fix,true,true,replace,1,write-A read-A write-A,list,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
+fix,true,true,replace,2,write-A read-A write-A,list,0,0334ef47f44f31abbaeebbac434c4895bc23e22c673d762e76ffb7bda4efb264
