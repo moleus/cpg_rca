@@ -1,0 +1,2 @@
+issue,id,op,status,receiver,imports,n
+HAWQ-1215,1555,read,errorType,IDENTIFIER,topLevelMissing,2

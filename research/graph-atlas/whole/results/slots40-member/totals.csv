@@ -1,0 +1,14 @@
+counter,n,gap_edits_positions
+read_absent_errorType,703,14
+read_absent_noSource,2,0
+read_absent_noType,8,0
+read_bound_agree,5015,0
+read_bound_noDirectField,100,0
+read_unbound_noDirectField,32,0
+read_unbound_noSource,1094,0
+read_unbound_otherType,1122,0
+write_absent_errorType,17,0
+write_absent_noDirectField,1,0
+write_bound_agree,2827,0
+write_bound_noDirectField,50,0
+write_unbound_noSource,142,0

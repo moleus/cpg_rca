@@ -1,0 +1,10 @@
+issue,id,op,depth,status,n
+AXIS-2033,4444,read,0,importWithoutSource,3
+AXIS-2033,4449,read,0,importWithoutSource,2
+AXIS-2033,4458,read,0,importWithoutSource,1
+HAWQ-1215,1555,read,0,importWithoutSource,2
+MYRIAD-135,409,read,1,importWithoutSource,1
+MYRIAD-135,414,read,1,importWithoutSource,1
+MYRIAD-140,80,read,1,importWithoutSource,1
+MYRIAD-170,245,read,0,importWithoutSource,1
+SUBMARINE-444,1473,read,1,importWithoutSource,2

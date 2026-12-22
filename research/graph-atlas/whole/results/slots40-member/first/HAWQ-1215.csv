@@ -1,0 +1,2 @@
+issue,id,op,depth,status,n
+HAWQ-1215,1555,read,0,importWithoutSource,2

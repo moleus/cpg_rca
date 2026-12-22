@@ -1,0 +1,10 @@
+issue,id,op,status,receiver,imports,n
+AXIS-2033,4444,read,errorType,IDENTIFIER,topLevelMissing,3
+AXIS-2033,4449,read,errorType,IDENTIFIER,topLevelMissing,2
+AXIS-2033,4458,read,errorType,IDENTIFIER,topLevelMissing,1
+HAWQ-1215,1555,read,errorType,IDENTIFIER,topLevelMissing,2
+MYRIAD-135,409,read,errorType,MEMBER_SELECT,notIdentifier,1
+MYRIAD-135,414,read,errorType,MEMBER_SELECT,notIdentifier,1
+MYRIAD-140,80,read,errorType,MEMBER_SELECT,notIdentifier,1
+MYRIAD-170,245,read,errorType,IDENTIFIER,topLevelMissing,1
+SUBMARINE-444,1473,read,errorType,MEMBER_SELECT,notIdentifier,2
