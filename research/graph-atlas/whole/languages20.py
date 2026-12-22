@@ -12,10 +12,32 @@ from importlib.metadata import version
 from pathlib import Path
 
 from whole.language_inventory import TARGET, extension
-from whole.language_syntax import GRAMMARS, analyze
+from whole.language_syntax import GRAMMARS, check, generate, parser
 from whole.native_check import verify_stream
 from whole.native_graph import build
 from whole.native_sources import acquire, language, read_blob, sha
+
+
+def typed_lines(stream, counts):
+    """Hex never uses '-'. Preserve an empty node type as a distinct token."""
+    for line in stream:
+        if line.startswith(b"N ") and b"  " in line:
+            fields = line.rstrip(b"\n").split(b" ")
+            assert len(fields) == 9 and fields[6] == b"" and fields[7] and fields[8]
+            fields[6] = b"-"
+            line = b" ".join(fields) + b"\n"
+            counts["empty_types"] += 1
+        yield line
+
+
+def analyze(raw, lang, scratch):
+    root = parser(lang).parse(raw).root_node
+    counts = Counter()
+    with tempfile.TemporaryFile(dir=scratch) as stream:
+        generate(root, raw, stream)
+        stream.seek(0)
+        data = check(typed_lines(stream, counts), root, raw)
+    return dict(empty_types=counts["empty_types"], **data)
 
 
 def entries(row, mirrors):
