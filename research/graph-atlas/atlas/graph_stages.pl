@@ -6,7 +6,7 @@ use AtlasTables qw(rows index_by);
 use List::Util qw(sum0);
 
 my $wave=shift//'twentieth';
-my %sizes=(nineteenth=>70,twentieth=>39,twentyfirst=>178);
+my %sizes=(nineteenth=>70,twentieth=>39,twentyfirst=>178,twentysecond=>10);
 my $count=$sizes{$wave} or die 'wave';
 my $root="whole/results/$wave";
 my $content=index_by("$root/source-content.csv",'issue');

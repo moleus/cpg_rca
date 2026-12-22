@@ -1,5 +1,11 @@
 # RCA graph atlas — 2026-12-19
 
+[The call-site replay](crossings62.md) traces 199 of 249 crossed returns to one Flink helper. For 119 of the 191 affected method/report pairs the full graph has another compatible route.
+
+[The 60 original difficult reports](mechanisms61.md) have a ceiling of 48 under a perfect augmentation of 17 old hits with compatible paths and edited roots. This ceiling assumes zero ranking mistakes.
+
+[Checking the actual edits](behavior57.md) leaves five confirmed behavioral hits among 18 recent difficult reports. [Changing the starting expressions](anchors60.md) tests whether stack coordinates recover different writers. [Keeping five ranks](whole/PREFIX56.md) loses seven older hard hits and gains one. The [next project screen](github59.md) registers 18 Apache repositories using GitHub issue links. The [four stage readers](atlas/target_stages.pl) support the ten-case intake with regression checks on older intakes. Its blind scores are still pending.
+
 [The call audit](results/sites58.csv) reconciles 21,208,607 explicit sites across both projections of 287 snapshots. The walker visits 21,208,604. [The other three](whole/ARROW-SITES.md) are template conditions. [The verifier](atlas/sites58.pl) requires matching tree identities, source and graph coordinates, and no owning method. It keeps these outside the call graph. Another 3,876,569 visited sites still lack a resolved executable target. Run `prove atlas/sites58.t` to check the totals and rejected mismatches.
 
 [Protecting the first ranks](prefix56.md) tests how to keep strong candidates without paths. [Interface declarations](whole/BINDING50.md) avoided seven earlier losses, with one gain in the motivating example.

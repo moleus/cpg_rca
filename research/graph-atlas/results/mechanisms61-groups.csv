@@ -1,0 +1,13 @@
+mechanism,n,gold,prior,roots,ordinary24,first24,firstChanged,walk24,walk,values,fieldFree,fieldLocal,instance,static,rescueFirst,rescue24,rescueDeep,rescueValues,rescueAny,union,lost,ordinaryDeep,rejected
+all,60,246,17,6,41,28,8,31,39,31,11,10,35,6,21,23,29,23,31,48,5,44,4
+configuration,7,47,3,1,5,4,1,4,5,5,2,2,4,1,3,3,4,4,4,7,1,5,0
+context_transfer,7,21,5,2,3,3,2,3,5,4,2,2,3,1,1,1,2,2,2,7,1,5,0
+exception_transfer,5,52,1,1,4,3,1,4,4,2,1,1,3,0,2,3,3,1,4,5,0,4,0
+lifecycle,11,56,3,2,8,5,1,5,6,5,2,2,6,1,4,4,4,4,5,8,1,8,2
+ordering,4,16,0,0,3,2,0,2,3,2,1,0,3,0,2,2,3,2,3,3,0,3,0
+registration,4,9,1,0,4,1,0,3,4,4,1,1,3,0,1,2,3,3,3,4,0,4,0
+representation,5,10,0,0,3,3,2,3,3,2,1,1,2,0,3,3,3,2,3,3,0,3,0
+shared_state,6,23,2,0,6,4,1,4,5,4,1,1,6,2,3,3,4,3,4,6,1,6,0
+state_restore,5,5,0,0,3,1,0,1,2,1,0,0,3,1,1,1,2,1,2,2,0,3,1
+uncertain,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+validation,5,6,2,0,2,2,0,2,2,2,0,0,2,0,1,1,1,1,1,3,1,3,1

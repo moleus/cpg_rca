@@ -10,7 +10,7 @@ my @edges=qw(use load store argument return receiver unresolvedReceiver);
 my @metrics=(qw(edits reached missing unmapped),@nodes,@edges,qw(field bridge fieldOnly noField localOrParam
     localOrParamOnly noUseOrField control oneStep crossEdge extendedRoots extendedReceiver));
 my %sizes=(thirteenth=>91,fourteenth=>466,fifteenth=>91,sixteenth=>27,seventeenth=>81,
-    eighteenth=>35,nineteenth=>70,twentieth=>39,twentyfirst=>178);
+    eighteenth=>35,nineteenth=>70,twentieth=>39,twentyfirst=>178,twentysecond=>10);
 
 sub points {
     my ($p,$seq)=@_;
@@ -73,7 +73,8 @@ sub classify {
 sub inspect_wave {
     my ($wave,$edges)=@_;
     my $base="whole/results/$wave";
-    my $recent=$wave=~/^(nineteenth|twentieth|twentyfirst)$/;
+    my $numeric=$wave eq 'twentyfirst' || $wave eq 'twentysecond';
+    my $recent=$numeric || $wave eq 'nineteenth' || $wave eq 'twentieth';
     my $historic=$wave=~/^(thirteenth|fourteenth|fifteenth|sixteenth)$/;
     my $cases=index_by($recent ? "$base/evaluation/cases.csv" : "$base/all-audit.csv","issue");
     die 'size' unless keys(%$cases)==$sizes{$wave};
@@ -92,7 +93,7 @@ sub inspect_wave {
     }
     for my $p (rows("$base/variable-census/paths.csv")) {
         my $issue=$p->{issue};
-        my $id=$wave eq 'twentyfirst' ? $p->{id} : $p->{method_hash}//$p->{method};
+        my $id=$numeric ? $p->{id} : $p->{method_hash}//$p->{method};
         my $tag="$p->{view}/$p->{mode}";
         die 'mode or view' unless $tag=~m{^(prior|all)/(values|receiver)$};
         die 'key' unless $cases->{$issue} && length($id) && $p->{matches}=~/^[01]$/;
@@ -114,7 +115,7 @@ sub inspect_wave {
         my $key=$e->{issue};
         die 'edit' if !$cases->{$key} || $edits{$key}{$e->{id}}++;
         my $d=$recent ? $e->{deep_receiver} : $e->{deep_receiver_before};
-        if ($wave eq 'twentyfirst') {
+        if ($numeric) {
             my $p=$items{$key}{$e->{id}}{'all/receiver'};
             die "$key identity" unless $p && $p->[0]==($d>24?-1:$d);
         }
@@ -123,8 +124,8 @@ sub inspect_wave {
     }
     for my $issue(sort keys %$cases) {
         my $c=$cases->{$issue};
-        my $panel=$wave eq 'twentyfirst' || $wave eq 'twentieth' ? $c->{panel} : int(exists $hard{$issue});
-        my $hard=$wave eq 'twentyfirst' ? $panel : $hard{$issue}//0;
+        my $panel=$numeric || $wave eq 'twentieth' ? $c->{panel} : int(exists $hard{$issue});
+        my $hard=$numeric ? $panel : $hard{$issue}//0;
         die 'cohort' if $hard && !$panel;
         my $set=$items{$issue}//{};
         die 'gold' unless keys(%$set)==$c->{gold};

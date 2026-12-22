@@ -1,0 +1,74 @@
+{
+  "GHAMORO": [
+    "amoro",
+    "cbff4d88000292173055ecf2437145a874e8a3d2"
+  ],
+  "GHDOLPHINSCHEDULER": [
+    "dolphinscheduler",
+    "dc93c3296686dc9cdb0c78a73380eeb202864b4c"
+  ],
+  "GHDRUID": [
+    "druid",
+    "115b4f08e28e41ec894de0579ab467751e6d71cf"
+  ],
+  "GHFLUSS": [
+    "fluss",
+    "df0fcdc91296a72eef790e7c7c96f3d609a751bd"
+  ],
+  "GHFORY": [
+    "fory",
+    "9636a82a027e32bed7b447691c07797a8abd466a"
+  ],
+  "GHGRAVITINO": [
+    "gravitino",
+    "9d082bb48fba07be75c3df6c95aef371cf5e8ee5"
+  ],
+  "GHHUGEGRAPH": [
+    "hugegraph",
+    "1f489d2350fa8beaf7e6b9d70b0034a6452d1fe9"
+  ],
+  "GHICEBERG": [
+    "iceberg",
+    "33db10cdfd944352720d026044662f64ec8e3c63"
+  ],
+  "GHINLONG": [
+    "inlong",
+    "904158dd2414aa3734e408d3a85d526ac128f68a"
+  ],
+  "GHLINKIS": [
+    "linkis",
+    "2ad51412e54efc7b44ef61dbca7f53591782fcba"
+  ],
+  "GHPAIMON": [
+    "paimon",
+    "de1fb23787255bd8d8c7099c3ea6bafb36a1e81f"
+  ],
+  "GHPOLARIS": [
+    "polaris",
+    "223a395ff936f729408936ec13e2b639f2f51cc0"
+  ],
+  "GHSEATA": [
+    "incubator-seata",
+    "ab415559d5863d353910f386d486ab272a1321e6"
+  ],
+  "GHSEATUNNEL": [
+    "seatunnel",
+    "75ab428732725ca5ff7ade724173fce02a64abc7"
+  ],
+  "GHSHARDINGSPHERE": [
+    "shardingsphere",
+    "cdf9e0b2a1e80bd521b0e2cce1b8f733fb1d6ae7"
+  ],
+  "GHSHENYU": [
+    "shenyu",
+    "ecdc10b244aa0613ff0d6c1ee556c26fe80c3f31"
+  ],
+  "GHSKYWALKING": [
+    "skywalking",
+    "3f294d5aadb0ba04a4b84523f2aaebe48e983414"
+  ],
+  "GHUNIFFLE": [
+    "uniffle",
+    "1ac09faa6df3157524efe5579b59e3223f844c0c"
+  ]
+}

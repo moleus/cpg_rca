@@ -15,11 +15,14 @@ sub depth {
 
 sub inspect {
     my ($wave,$table)=@_;
-    my $new=$wave eq 'twentyfirst';
+    my $next=$wave eq 'twentysecond';
+    my $new=$next || $wave eq 'twentyfirst';
     die 'intake' unless $new || $wave eq 'twentieth';
-    my $n=$new?178:39;
+    my $n=$next?10:$new?178:39;
     my @orders=qw(registered distant);
-    push @orders,qw(soft qualified writers shifted state) if $new;
+    push @orders,qw(soft qualified writers shifted state) if $wave eq 'twentyfirst';
+    push @orders,qw(contract rotated specific commonShift common) if $next;
+    my $comparison=$next?'distant':'registered';
     my $model=$orders[-1];
     my $root="whole/results/$wave";
     my $family=index_by("results/$wave-families.csv",'repo');
@@ -106,8 +109,8 @@ sub inspect {
                 grep {$_->{$name}<=0 || $_->{$name}>$a->{pool}} @e;
             $d{$name}=hit($rank);
         }
-        $d{gain}=flag($d{$model} && !$d{registered});
-        $d{loss}=flag(!$d{$model} && $d{registered});
+        $d{gain}=flag($d{$model} && !$d{$comparison});
+        $d{loss}=flag(!$d{$model} && $d{$comparison});
         $d{anyOrder}=flag(grep {$d{$_}} @orders);
         $d{bestOrData}=flag($d{anyOrder} || $d{data});
         $d{bestOrEither}=flag($d{bestOrData} || $d{call});

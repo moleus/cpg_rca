@@ -1,0 +1,14 @@
+issue,id,method,role,evidence
+GUACAMOLE-942,726,extensions/guacamole-auth-jdbc/modules/guacamole-auth-jdbc-base/src/main/java/org/apache/guacamole/auth/jdbc/tunnel/AbstractGuacamoleTunnelService.java:622-660 getActiveConnections,behavior,Checks collected identifiers after iteration over a live view
+HAWQ-1215,1553,pxf/pxf-hive/src/main/java/org/apache/hawq/pxf/plugins/hive/HiveORCSerdeResolver.java:54-68 parseUserData,behavior,Reads the added column type token
+HAWQ-1215,1555,pxf/pxf-hive/src/main/java/org/apache/hawq/pxf/plugins/hive/HiveORCSerdeResolver.java:95-127 initSerde,behavior,Uses source types for mismatched column types
+HAWQ-1215,1607,pxf/pxf-hive/src/main/java/org/apache/hawq/pxf/plugins/hive/utilities/HiveUtilities.java:432-462 makeUserData,behavior,Adds the types to fragment metadata
+SENTRY-1265,9886,sentry-provider/sentry-provider-db/src/main/java/org/apache/sentry/service/thrift/SentryKerberosContext.java:57-62 loginWithNewContext,support,Changes visibility and adds a log message
+SENTRY-1265,9890,sentry-provider/sentry-provider-db/src/main/java/org/apache/sentry/service/thrift/SentryKerberosContext.java:95-99 getRefreshTime,support,Adds diagnostics without changing the refresh calculation
+SENTRY-1265,9896,sentry-provider/sentry-provider-db/src/main/java/org/apache/sentry/service/thrift/SentryService.java:152-179 call,behavior,Uses the configured renewal policy instead of an unconditional flag
+SENTRY-169,2529,sentry-provider/sentry-provider-db/src/main/java/org/apache/sentry/service/thrift/KerberosConfiguration.java:48-52 getKrb5LoginModuleName,support,Moves the existing vendor condition to a class field
+SENTRY-169,2530,sentry-provider/sentry-provider-db/src/main/java/org/apache/sentry/service/thrift/KerberosConfiguration.java:54-76 getAppConfigurationEntry,behavior,Changes the options for the affected runtime
+STRATOS-362,2694,components/org.apache.stratos.manager/src/main/java/org/apache/stratos/manager/manager/CartridgeSubscriptionManager.java:99-232 subscribeToCartridgeWithProperties,behavior,Prepares and reuses the same subscription parameter across persistence
+STRATOS-849,4372,components/org.apache.stratos.manager/src/main/java/org/apache/stratos/manager/subscription/filter/LBCreationSubscriptionFilter.java:63-126 execute,behavior,Removes property copying during subscription with uncertain effect on count
+STRATOS-956,398,components/org.apache.stratos.autoscaler/src/main/java/org/apache/stratos/autoscaler/api/AutoScalerServiceImpl.java:471-478 undeployServiceGroup,behavior,Narrows the caught failure in the service operation
+STRATOS-956,1308,components/org.apache.stratos.autoscaler/src/main/java/org/apache/stratos/autoscaler/registry/RegistryManager.java:482-495 removeServiceGroup,behavior,Reports failure when the requested group is missing

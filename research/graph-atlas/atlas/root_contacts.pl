@@ -14,7 +14,7 @@ $ENV{GIT_NO_LAZY_FETCH}=$ENV{GIT_NO_REPLACE_OBJECTS}=1;
 my ($w,$wave,$detail)=@ARGV;
 die if defined $detail && $detail ne 'detail';
 my %contacts;
-die unless $wave eq 'twentieth' || $wave eq 'twentyfirst';
+die unless $wave=~/^(twentieth|twentyfirst|twentysecond)$/;
 my $pairs=index_by("results/$wave-pairs.csv","issue");
 my $parents=index_by("results/$wave-census.csv","issue");
 my $roots=index_by("whole/results/$wave/root-counts.csv","issue");
