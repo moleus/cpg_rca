@@ -64,6 +64,16 @@ def project(repo):
         bracket=set(match(missed))
         assert bracket==set().union(*bracket_sets)
         assert set(match(clipped+missed))==set(ref)|bracket
+        if len(sys.argv)>3:
+            export=Path(sys.argv[3])
+            assert export.is_absolute()
+            export.mkdir(exist_ok=True)
+            selected=[set(ref),error,sets[0],sets[-1],bracket|set(ref)]
+            with (export/(k+".txt")).open("w") as f:
+                for group in selected:
+                    print(len(group),file=f)
+                    for key in sorted(group):
+                        print(key,file=f)
         uncapped=set(match(original))
         assert set(ref)<=uncapped
         rows.append(dict(issue=k,repo=repo,legacy_paths=len(manifest),scanned=scanned,with_templates=len(methods),

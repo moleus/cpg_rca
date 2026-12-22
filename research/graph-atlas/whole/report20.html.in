@@ -16,7 +16,7 @@ section,.detail{border:1px solid #d5dad6;padding:22px;border-radius:10px;backgro
 table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap}td,th{padding:8px 11px;text-align:right;border-bottom:1px solid #e6e9e9}
 th{position:sticky;top:0;background:#f0f3f4;color:#41565f;z-index:1}td:first-child,th:first-child{text-align:left}
 td button{font:inherit;padding:0;border:0;color:#174890;text-decoration:underline}tr:hover td,tr.selected td{background:#edf5f2}td.hit{color:#06633c;font-weight:750}
-section+section{margin-top:16px}.detail{margin-top:17px;background:#f7f9fa;overflow-wrap:anywhere}footer{margin-top:20px;max-width:910px}summary{cursor:pointer;font-weight:bold}
+section+section{margin-top:16px}.grid>section{margin-top:0}.grid:last-child{margin-bottom:0}.detail{margin-top:17px;background:#f7f9fa;overflow-wrap:anywhere}footer{margin-top:20px;max-width:910px}summary{cursor:pointer;font-weight:bold}
 @media (max-width:740px){.grid{grid-template-columns:1fr}section,.detail{padding:15px}main{padding-top:18px}.controls label{width:100%}}
 </style>
 <main>
@@ -40,6 +40,12 @@ section+section{margin-top:16px}.detail{margin-top:17px;background:#f7f9fa;overf
 <p id="decision" class="message" aria-live="polite"></p><p class="muted">Оба алгоритма используют признаки графа. Сравнение выделяет эффект дополнительного приоритета далёких методов.</p></section>
 </div>
 <section><h2>Строки, повторы и стек</h2><p id="counts"></p><p id="cut" class="muted"></p></section>
+<section><h2>Когда граф связывает наблюдение с правкой</h2>
+<p>Для каждого набора наблюдений считаем отчёты с положительным путём по данным к исправленному методу. В отчёте без входа или без метки такой путь отсутствует. Сравнить разные условия можно фильтрами вверху.</p>
+<div class="grid"><div><h3>Только сообщения</h3><div id="logs"></div></div><div><h3>Добавили стек</h3><div id="frames"></div></div></div>
+<p class="message" id="added"></p>
+<p class="muted">Учитываем все методы, подходящие к выбранным строкам. «Первая» и «последняя» относятся к порядку в описании задачи. Дополнительный формат допускает поле в квадратных скобках после уровня. Проверка проведена после раскрытия ответов. Статический путь не доказывает, что запрос прошёл по нему.</p>
+</section>
 <section><h2>Отчёты и места правок</h2><p class="muted">Выберите номер задачи для подробностей. Тире означает, что сопоставленной правки нет. Это промах. Расстояние измеряется по вызовам в обе стороны.</p>
 <div class="scroll"><table><thead><tr><th>Задача</th><th>Строк</th><th>Совпали</th><th>Кадров</th><th>До правки</th><th>Кандидатов</th><th>Базовый</th><th>Далёкие</th></tr></thead><tbody id="cases"></tbody></table></div>
 <div class="detail" id="detail" aria-live="polite"></div></section>
@@ -81,6 +87,9 @@ function show(x,row){
   "Класс случая — "+status[x.scope]+". Прямых меток "+x.gold+", однозначно найдены в списке "+x.mapped+". "+(x.panel?"Входит в основную группу.":"Вне основной группы."),
   "Путь по данным длиной до 24 рёбер при всех входах "+(x.full_path?"найден":"отсутствует")+", при сохранении первого метода лога и первого метода стека "+(x.first_both_path?"найден.":"отсутствует.")
  ];
+ const found=key=>x[key+"_path"]?"есть":"нет";
+ notes.push("Путь к правке только по журналу — "+found("log")+", только по стеку — "+found("stack_only")+", только по ERROR/FATAL — "+found("error")+". По первой строке — "+found("first_line")+", по последней — "+found("last_line")+".");
+ notes.push("Число достижимых методов по журналу — "+fmt(x.log_reachable)+", по журналу и стеку вместе — "+fmt(x.both_reachable)+".");
  if(x.bracket_lines) notes.push("Отклонённых строк с полем в скобках "+x.bracket_lines+". В отдельной проверке совпало "+x.bracket_matched+". В расчёт рангов эти строки не добавлялись.");
  for(const note of notes){const p=document.createElement("p");p.textContent=note;box.append(p);}
 }
@@ -100,6 +109,11 @@ function render(){
  el("decision").textContent=total?"Во всей основной группе "+main+" из "+total+" попаданий distant. Для 80% нужно "+need+". Порог "+(main>=need?"достигнут.":"не достигнут."):"Основная группа пуста. Оценки по критерию 80% нет.";
  el("counts").textContent=n?"Принято строк "+sum("lines")+", сопоставлено "+sum("matched")+", однозначно "+sum("unique")+". Кадров стека "+fmt(sum("frame_records"))+", отчётов с кадрами "+count(x=>x.frame_records)+". Отчётов с тремя разными отметками времени "+count(x=>x.distinct_ticks>=3)+".":"Выберите другую группу.";
  el("cut").textContent=n?"При сохранении первого метода лога и первого метода стека путь по данным теряется в "+count(x=>x.full_path&&!x.first_both_path)+" случаях, появляется в "+count(x=>!x.full_path&&x.first_both_path)+". Считаем положительные пути до 24 рёбер. Это диагностика достижимости. Ранги при удалении входов не пересчитывались.":"";
+ const choices=[["Все принятые строки","log","full"],["Только ERROR/FATAL","error","error_stack"],["Первая строка","first_line","first_line_stack"],["Последняя строка","last_line","last_line_stack"],["С дополнительным форматом","bracket","bracket_stack"]];
+ const pathBar=(name,key,alt)=>bar(name,count(x=>x[key+"_path"]),n,alt);
+ el("logs").replaceChildren(...choices.map(([name,key])=>pathBar(name,key,false)));
+ el("frames").replaceChildren(...choices.map(([name,_,key])=>pathBar(name,key,true)),pathBar("Только стек","stack_only",true));
+ el("added").textContent=n?"При добавлении стека к принятым строкам путь появился в "+count(x=>x.full_path&&!x.log_path)+" случаях, исчез в "+count(x=>!x.full_path&&x.log_path)+". При добавлении строк к стеку появился в "+count(x=>x.full_path&&!x.stack_only_path)+", исчез в "+count(x=>!x.full_path&&x.stack_only_path)+".":"Нет наблюдений.";
  const tbody=el("cases");tbody.replaceChildren();
  for(const x of rows){
   const tr=document.createElement("tr"),first=document.createElement("td"),button=document.createElement("button");
