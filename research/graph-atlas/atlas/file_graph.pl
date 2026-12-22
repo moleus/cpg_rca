@@ -5,20 +5,25 @@ use lib $FindBin::Bin;
 use AtlasTables qw(rows index_by);
 use Digest::SHA;
 use FileKind qw(kind);
+my $mode=@ARGV && $ARGV[0]=~/^--(?:inventory|twentieth)$/ ? shift : '';
+my $inventory=$mode eq '--inventory';
+my $wave=$mode ? 'twentieth' : 'nineteenth';
 my ($root,$show)=@ARGV;
 die "expected mirror directory and optional issue" if !$root || @ARGV>2;
 $ENV{GIT_NO_LAZY_FETCH}=$ENV{GIT_NO_REPLACE_OBJECTS}=1;
-my $g=index_by("whole/results/nineteenth/graphs.csv",qw(issue view));
-my $links=index_by("results/nineteenth-linked.csv",qw(issue path));
-my %parent=map {$_->{issue}=>$_} map {rows("results/nineteenth-".$_."census.csv")} ('','legacy-');
-die "size" unless keys(%parent)==70 && keys(%$links)==54;
+my $g=$inventory ? undef : index_by("whole/results/$wave/graphs.csv",qw(issue view));
+my $links=index_by("results/$wave-linked.csv",qw(issue path));
+my @parts=$mode ? ('') : ('','legacy-');
+my %parent=map {$_->{issue}=>$_} map {rows("results/$wave-".$_."census.csv")} @parts;
+die "size" unless keys(%parent)==($mode?39:70) && keys(%$links)==($mode?12:54);
 die "unknown issue" if defined $show && !$parent{$show};
 my @fields=qw(java native jvm scripts other links unresolved submodules nested directories nodes edges);
-print join(',',qw(issue repo parent entries),@fields,qw(cpg methods file_graph)),"\n" unless defined $show;
+my @tail=$inventory ? qw(manifest inventory) : qw(cpg methods file_graph);
+print join(',',qw(issue repo parent entries),@fields,@tail),"\n" unless defined $show;
 for my $k (sort keys %parent) {
     next if defined $show && $show ne $k;
     my $c=$parent{$k};
-    my $p=$g->{"$k/all"};
+    my $p=$inventory ? undef : $g->{"$k/all"};
     my $digest=Digest::SHA->new(256);
     my %n=map {$_=>0} @fields;
     my (%ids,%java,@alias);
@@ -83,9 +88,16 @@ for my $k (sort keys %parent) {
     }
     my $hash=Digest::SHA->new(256);
     $hash->add("$java{$_}  $_\n") for sort keys %java;
-    die "graph $k" unless $hash->hexdigest eq $p->{manifest} && $p->{manifest} eq $c->{java_manifest_sha256}
+    my $manifest=$hash->hexdigest;
+    die "manifest $k" unless $manifest eq $c->{java_manifest_sha256} && $c->{regular_java}==$n{java}
+        && $n{links}==$c->{links} && $n{submodules}==$c->{submodules};
+    if ($inventory) {
+        print join(',',@$c{qw(issue repo parent entries)},@n{@fields},$manifest,$digest->hexdigest),"\n" unless defined $show;
+        next;
+    }
+    die "graph $k" unless $manifest eq $p->{manifest}
         && $p->{parsed}==$n{java} && $p->{tree} eq $c->{tree} && $p->{parent} eq $c->{parent}
-        && $p->{digest} eq $g->{"$k/prior"}{digest} && $n{links}==$c->{links} && $n{submodules}==$c->{submodules};
+        && $p->{digest} eq $g->{"$k/prior"}{digest};
     my $cp=$n{nodes}++;
     $emit->('node',$cp,'cpg',$p->{digest},'');
     for my $path (sort keys %java) {

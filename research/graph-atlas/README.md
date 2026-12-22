@@ -1,6 +1,8 @@
 # RCA graph atlas — 2026-12-19
 
-[The next test](twentieth-inputs.md) freezes the ranking and 43 project heads before collecting reports. [Direct edit ownership](enclosing-sensitivity.md) removes the only primary hit on the previous six cases. [Native graph coverage](file-coverage.md#native-declarations-and-value-paths) and [line movement](first-exit.md#does-the-line-that-starts-the-path-change) test two assumptions about data flow.
+[Limits of reusing old rankings](path-rescue.md) compares 145 difficult cases with their recorded data paths and traces a local buffer through an external read in DRILL-1948.
+
+[The twentieth intake](twentieth-acquisition.md) covers 39 complete pre-fix trees and 135,937 Java paths under the [registered protocol](twentieth-inputs.md). An additional 223 reports have stack frames and no recognized log. [Direct edit ownership](enclosing-sensitivity.md) removes the only primary hit on the previous six cases. [Native graph coverage](file-coverage.md#native-declarations-and-value-paths) and [line movement](first-exit.md#does-the-line-that-starts-the-path-change) test two assumptions about data flow.
 
 [The independent review](nineteenth-review.md) traces the only primary Top 10 hit to a constructor enclosing the edited callback. The callback ranks 14th. [Controlled executions](state-trials.md) test field lifetime, local aliases and repeated writes.
 

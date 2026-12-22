@@ -41,6 +41,8 @@ The [source check](results/uid-paths.csv) joins the edited ranges to [two parent
 
 These line sequences are source witnesses. The first graph gives containment and possible accesses. Neither the runtime inputs nor a path from either return value to Java method `36115` has been established. The Java-only edit to the error message is a spelling correction.
 
+The [UID value graphs](whole/UID-FLOW.md) separate assignments, argument addresses, potential writes, reaching definitions and returns for all four witnesses. The [storage overlay](whole/storage_overlay.py) tests a second parse of four specific macro sites against the raw bindings, preserving their original offsets. Run `python3 -Bm unittest whole.test_storage_overlay` and `python3 -Bm whole.storage_overlay "$P" whole/results/storage-overlay` with the UID scratch directory P. Count corrected bindings only after a successful replay. The [additional language checks](whole/LANGUAGES.md) retain syntax diagnostics by language and blob.
+
 ## Repeat from the atlas directory
 
 W contains the retained partial mirrors under the intake names. Git must have the raw tree objects. The layout check also needs the four specific blobs named in the driver. Lazy fetching and Git replacement objects are disabled.

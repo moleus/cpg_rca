@@ -6,7 +6,9 @@ use AtlasTables qw(rows);
 use LegacyArchive qw(archive_index);
 use ApacheFields qw(load_json);
 
-my ($cache,$peer)=@ARGV;
+my ($cache,$peer,$wave)=@ARGV;
+$wave//='nineteenth';
+die "unknown wave" unless $wave=~/^(nineteenth|twentieth)$/ && @ARGV<=3;
 die "expected cache and peer ledger" unless defined $peer;
 my $archive=archive_index();
 my %sets=(archive=>$archive->{rev});
@@ -28,14 +30,18 @@ for my $w (qw(kafka flink zookeeper external next reserve fourth fifth sixth sev
     $n+=register_pairs('earlier',rows("results/$name.csv"));
 }
 die 'earlier count' unless $n==4962;
+if ($wave eq 'twentieth') {
+    $n+=register_pairs('earlier',rows('results/nineteenth-pairs.csv'),rows('results/nineteenth-legacy-pairs.csv'));
+    die 'previous count' unless $n==5032;
+}
 my @sets=qw(earlier peer archive);
-my $pins=load_json('nineteenth.json');
+my $pins=load_json("$wave.json");
 $ENV{GIT_NO_LAZY_FETCH}=1;
 $ENV{GIT_NO_REPLACE_OBJECTS}=1;
 print "prefix,repo,commits,earlier,peer,archive,full_pairs,partial_pairs,archive_repos\n";
 for my $prefix (sort keys %$pins) {
     my ($repo,$id)=@{$pins->{$prefix}};
-    my $dir="$cache/nineteenth/$repo.git";
+    my $dir="$cache/$wave/$repo.git";
     die $dir if -s "$dir/info/grafts" || -s "$dir/shallow" || $id !~ /^[0-9a-f]{40}$/;
     open my $h,'-|','git','-C',$dir,'rev-list',$id or die $dir;
     my %matches=map {$_=>0} @sets;

@@ -1,0 +1,13 @@
+issue,path,mode,object,target,target_id,entries,regular_java
+DL-36,distributedlog-service/conf,120000,451c30582a96526cd1221ce17bed8e7c7075ae95,distributedlog-core/conf,,7,0
+DL-36,distributedlog-tutorials/distributedlog-basic/bin/runner,120000,a0ce2ef6aa14e161ce098832c80c455e7b16340a,scripts/runner,7780f1a8f7f95ff73772490d99d09f504f830000,1,0
+DL-36,distributedlog-tutorials/distributedlog-kafka/bin/runner,120000,a0ce2ef6aa14e161ce098832c80c455e7b16340a,scripts/runner,7780f1a8f7f95ff73772490d99d09f504f830000,1,0
+DL-36,distributedlog-tutorials/distributedlog-messaging/bin/runner,120000,a0ce2ef6aa14e161ce098832c80c455e7b16340a,scripts/runner,7780f1a8f7f95ff73772490d99d09f504f830000,1,0
+HAWQ-1434,src/include/resourcemanager,120000,8afb70c26ab44a62be0e35b12f210bfa87b83c0b,src/backend/resourcemanager/include,,48,0
+HAWQ-1427,src/include/resourcemanager,120000,8afb70c26ab44a62be0e35b12f210bfa87b83c0b,src/backend/resourcemanager/include,,48,0
+HAWQ-1215,src/include/resourcemanager,120000,8afb70c26ab44a62be0e35b12f210bfa87b83c0b,src/backend/resourcemanager/include,,48,0
+HAWQ-1057,src/include/resourcemanager,120000,8afb70c26ab44a62be0e35b12f210bfa87b83c0b,src/backend/resourcemanager/include,,48,0
+HAWQ-1042,src/include/resourcemanager,120000,8afb70c26ab44a62be0e35b12f210bfa87b83c0b,src/backend/resourcemanager/include,,48,0
+SUBMARINE-1215,dev-support/submarine-installer/package/hadoop/yarn/etc,120000,c33e2a06e834e51813321e01fa56b740a19994b2,dev-support/submarine-installer/package/hadoop/yarn/etc_secure,,11,0
+SUBMARINE-1124,dev-support/submarine-installer/package/hadoop/yarn/etc,120000,c33e2a06e834e51813321e01fa56b740a19994b2,dev-support/submarine-installer/package/hadoop/yarn/etc_secure,,11,0
+SUBMARINE-444,dev-support/submarine-installer/package/hadoop/yarn/etc,120000,c33e2a06e834e51813321e01fa56b740a19994b2,dev-support/submarine-installer/package/hadoop/yarn/etc_secure,,11,0
