@@ -1,0 +1,10 @@
+family,limit,n,projects,tail_reports,tail_new,tail_wins,tail_losses,lines,accepted,original,preserved,extra,original_reports,preserved_reports,lost_last,all_recognized_loss,added_reports,substituted,no_accepted,tail_preserved,kept_if_unclipped,p_project,tail_p_project
+separate,64,45,12,12,0,5,0,213,207,54,17,0,19,7,12,11,0,0,4,33,53,0.03125,0.125
+separate,128,45,12,19,0,0,0,213,208,54,51,0,19,19,0,0,0,0,3,53,54,1.0,1.0
+separate,512,45,12,19,0,0,0,213,213,54,54,0,19,19,0,0,0,0,0,54,54,1.0,1.0
+related,64,20,3,1,0,1,0,38,35,3,0,0,3,0,3,3,0,0,1,1,3,0.5,1.0
+related,128,20,3,3,0,1,0,38,38,3,2,0,3,2,1,1,0,0,0,3,3,1.0,1.0
+related,512,20,3,3,0,0,0,38,38,3,3,0,3,3,0,0,0,0,0,3,3,1.0,1.0
+legacy,64,5,1,3,0,3,0,36,30,9,0,0,3,0,3,2,0,0,2,5,7,,
+legacy,128,5,1,3,0,0,0,36,36,9,9,0,3,3,0,0,0,0,0,9,9,,
+legacy,512,5,1,3,0,0,0,36,36,9,9,0,3,3,0,0,0,0,0,9,9,,
