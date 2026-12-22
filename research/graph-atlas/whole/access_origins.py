@@ -25,7 +25,7 @@ def load_engine():
 engine = load_engine()
 
 
-def build(classes):
+def build(classes, probe):
     assert not classes.exists()
     classes.mkdir(parents=True)
     inputs = []
@@ -36,10 +36,10 @@ def build(classes):
         source = source.replace("final class " + name + " extends ", "class " + name + " extends ")
         if name == "Whole":
             assert source.count("new Whole(") == 1
-            source = source.replace("new Whole(", "new AccessOrigins(")
+            source = source.replace("new Whole(", f"new {probe}(")
         (classes / path.name).write_text(source)
         inputs.append(classes / path.name)
-    inputs.extend(Path("whole", name + ".java") for name in ("Detail", "Extra", "Placebo", "LoopLinks", "AccessOrigins"))
+    inputs.extend(Path("whole", name + ".java") for name in ("Detail", "Extra", "Placebo", "LoopLinks", probe))
     subprocess.run(["java", "-m", "jdk.compiler/com.sun.tools.javac.Main", "-proc:none", "-d", classes, *inputs], check=True)
     worker = engine.Worker(heap=512, cpus=2, extra=True, log_info=True)
     try:
@@ -49,8 +49,18 @@ def build(classes):
           int get(java.awt.Point p) {int x = 1; return p.x + this.x + x;}
         }"""}
         stats = worker.run(files, {}, lambda _: True, lambda _: None)
-        validate(stats)
-        assert stats["touch_instance_jdk_cross_symbols"] == stats["touch_instance_jdk_write_symbols"] == 1
+        if probe == "MissingAccess":
+            validate_slots(stats)
+            assert stats["slot_write_member_unbound"] == 2 and stats["slot_read_simple_bound"] == 4
+            assert stats["slot_read_member_expected"] == 2 and stats["slotMethods"] == 0
+            other = {"B.java": b"class B { int f(int a) { (a)++; return a + unknown; } }"}
+            gap = worker.run(other, {}, lambda _: True, lambda _: None)
+            validate_slots(gap)
+            assert gap["slotMethods"] == gap["slot_read_simple_absent"] == gap["slot_write_simple_absent"] == 1
+            assert gap["slot_write_simple_cause_notVisited"] == gap["slot_write_simple_scope_parameter"] == 1
+        else:
+            validate(stats)
+            assert stats["touch_instance_jdk_cross_symbols"] == stats["touch_instance_jdk_write_symbols"] == 1
         assert stats["varAccess_instance_write"] == stats["varAccess_local_read"] - 1 == 1
         assert stats["varUnbound_write"] == 2 and stats["varUnbound_read"] == 1
     finally:
@@ -71,13 +81,26 @@ def validate(stats):
         assert init == (stats.get("unattributedInitializer", 0) if op == "write" else 0)
 
 
-def replay(classes, key, graph, out):
+def validate_slots(stats):
+    for op in ("read", "write"):
+        for form in ("simple", "member"):
+            group = f"slot_{op}_{form}_"
+            missing = stats.get(group + "absent", 0)
+            assert stats.get(group + "expected", 0) == missing + sum(
+                stats.get(group + k, 0) for k in ("bound", "unbound"))
+            for kind in ("cause_", "scope_"):
+                assert missing == sum(v for k, v in stats.items() if k.startswith(group + kind))
+    assert 0 <= stats["slotBothMethods"] <= min(stats["slotMethods"], stats["slotInitializerMethods"])
+    assert sum(v for k, v in stats.items() if k.startswith("slotParameter_")) == stats.get("var_parameter_unbound", 0)
+
+
+def replay(classes, key, graph, out, probe):
     assert graph["view"] == "all" and graph["issue"] == key
     case = engine.by_key("twentieth-census")[key]
     assert case["parent"] == graph["parent"] and case["java_manifest_sha256"] == graph["manifest"]
     seeds = engine.observations(key, "all")
     assert hashlib.sha256(json.dumps(seeds, sort_keys=True).encode()).hexdigest() == graph["roots_sha256"]
-    assert (classes / "AccessOrigins.class").is_file()
+    assert (classes / (probe + ".class")).is_file()
     large = case["repo"] == "netbeans"
     if large:
         os.environ["JAVA_TOOL_OPTIONS"] = os.environ.get("JAVA_TOOL_OPTIONS", "") + " -XX:NewSize=512m -XX:MaxNewSize=512m"
@@ -96,15 +119,27 @@ def replay(classes, key, graph, out):
         stats = worker.run(files, seeds, engine.production_for(engine.wave, engine.prod), observe)
     finally:
         worker.close()
-    validate(stats)
+    if probe == "MissingAccess":
+        validate_slots(stats)
+    else:
+        validate(stats)
     for k in ("digest", "parsed", "methods", "boundMethods", "edges", "nodes", "boundAccess", "unboundAccess",
               "sourceInvocations", "varSyntax", "varUnbound_read", "varUnbound_write", "unattributedInitializer",
-              "siteUncertain", "diagnostics", "syntax", "logs", "frameCalls", "exactFrameNodes"):
+              "siteUncertain", "diagnostics", "syntax", "logs", "frameCalls", "exactFrameNodes", "var_parameter_unbound"):
         assert str(stats.get(k, 0)) == (graph[k] or "0"), (key, k, graph[k], stats.get(k))
     # Post-replay count only. Direct labels never enter javac or its searches.
     with Path("whole/results/twentieth/evaluation/edits.csv").open() as f:
         edits = {int(r["id"]): r for r in csv.DictReader(f) if r["issue"] == key}
-    for mode, name in ((1, "receiver"), (3, "log")):
+    if probe == "MissingAccess":
+        assert len(writers[1]) == stats["slotMethods"] and len(writers[3]) == stats["slotParameterMethods"]
+        assert len(writers[1] & writers[3]) == stats["slotParameterGaps"]
+        stats["slotParameterEdits"] = len(writers[3] & edits.keys())
+        hits = writers[1] & edits.keys()
+        stats["slotEdits"] = len(hits)
+        stats["slotOffRootEdits"] = sum(edits[i]["role"] == "0" for i in hits)
+        stats["slotUnreachedEdits"] = sum(edits[i]["role"] == "0" and not 0 < int(edits[i]["deep_receiver"]) <= 24
+                                          for i in hits)
+    for mode, name in (() if probe == "MissingAccess" else ((1, "receiver"), (3, "log"))):
         group = "bridge_" + name + "_"
         assert len(writers[mode]) == stats.get(group + "additional", 0)
         hits = writers[mode] & edits.keys()
@@ -119,7 +154,7 @@ def replay(classes, key, graph, out):
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["issue", "digest", "counter", "n"])
         for k, v in sorted(stats.items()):
-            if k.startswith(("origin_", "touch_", "varUnbound_", "extraParameter_", "varExtra_",
+            if k.startswith(("slot", "origin_", "touch_", "varUnbound_", "extraParameter_", "varExtra_",
                              "bridge_", "parameterSite_", "construct_")) or k == "parsed":
                 writer.writerow([key, stats["digest"], k, v])
     if path.exists():
@@ -130,11 +165,15 @@ def replay(classes, key, graph, out):
 if __name__ == "__main__":
     assert __debug__ and engine.wave == "twentieth" and not os.getenv("WHOLE_PLACEBO")
     classes = Path(os.environ["WHOLE_CLASSES"])
+    probe = "AccessOrigins"
+    if sys.argv[1:2] == ["slots"]:
+        probe = "MissingAccess"
+        del sys.argv[1]
     if sys.argv[1:] == ["build"]:
-        build(classes)
+        build(classes, probe)
     else:
         _, issue, reference, output = sys.argv
         with open(reference) as f:
             graphs = [row for row in csv.DictReader(f) if row["view"] == "all" and row["issue"] == issue]
         assert len(graphs) == 1
-        replay(classes, issue, graphs[0], Path(output))
+        replay(classes, issue, graphs[0], Path(output), probe)

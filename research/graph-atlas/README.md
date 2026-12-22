@@ -1,5 +1,11 @@
 # RCA graph atlas — 2026-12-19
 
+[Variable audit](whole/ACCESS39.md) separates 79,407 library writes from 6,431 initializers without declarations. The [other-language check](whole/LANGUAGES20.md) accounts for 40,606 additional paths. Open the [comparison report](whole/results/series39.html) offline to inspect the paired results for each experiment.
+
+[Next independent test](twentyfirst-inputs.md) ranks possible writers using names from other methods and logs. [Held-out correction results](whole/FIT39.md) and [observation controls](whole/ANCHORS20.md) cover the previous comparisons.
+
+[Variable paths in four recent panels](panel-routes.md) reach only three additional misses even with perfect selection and unlimited depth. [Isolated storage trials](whole/STORAGE_TRIAL.md) compare 16 synthetic states before and after three fixes.
+
 [Further independent candidates](reserve21.md) lists 60 pinned repositories, 23 provisionally separate. [Peer catalogue reconstruction](peer-ledger.md#is-the-quality-catalogue-another-independent-test) checks the source of all 9,066 earlier records.
 
 [Held-out result and stage audit](twentieth-results.md) covers 111 direct edits in 39 reports. Both orders found one of three difficult cases. The distance rule lost four hits overall. [Per-report losses](results/twentieth-losses-cases.csv) and [patch mechanisms](results/twentieth-mechanisms.csv) identify different failure points.
