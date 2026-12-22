@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>От журнала к исправлению · RCA</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e35;--dim:#4d6265;--paper:#f4f4ed;--line:#c8d3ce;--jade:#006c5a;--hot:#b64b2c;--pale:#dcece5}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1080px;padding:0 4vw;margin:auto}
+header{padding-top:55px;padding-bottom:24px}
+h1,h2,h3,p{margin:0 0 16px}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.04;letter-spacing:-.03em}
+h1{font-size:clamp(2.6rem,6.6vw,5.3rem);max-width:16ch}
+h2{font-size:clamp(2rem,4vw,3rem)}
+h3{font-size:1.1rem;margin-top:24px}
+p{max-width:78ch}
+.k{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--jade)}
+.lead{font-size:1.16rem;max-width:63ch}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.95rem;margin-top:26px}
+a{color:var(--jade);text-underline-offset:4px}
+section{padding:34px 0 43px;border-top:1px solid #879998}
+.card{background:#fff;border-radius:12px;padding:clamp(12px,3vw,26px);border:1px solid var(--line);margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px 24px;align-items:end}
+label,small,.minor,footer{display:block;color:var(--dim);font-size:.91rem}
+label{font-weight:550}
+select,input{font:inherit;font-weight:400;border-radius:7px;border:1px solid #8b9b99;background:white;color:var(--ink);padding:10px;width:100%;margin:4px 0 0}
+select:disabled{opacity:.5}
+.bars{margin:22px 0}
+.line{display:grid;grid-template-columns:170px 1fr 92px;align-items:center;gap:10px;margin:9px 0;font-size:.9rem}
+.track{background:#ebefec;overflow:hidden;border-radius:3px;height:14px}
+.bar{background:var(--jade);height:100%}
+.line:first-child .bar{background:#567880}
+.line b{text-align:right}
+.callout{border-left:3px solid var(--jade);padding:10px 18px;background:var(--pale);margin:14px 0 4px;max-width:none}
+.scroll{overflow:auto;max-height:405px;margin:8px 0}
+table{width:100%;text-align:right;font-size:.87rem;white-space:nowrap;border-collapse:separate;border-spacing:0}
+td,th{padding:8px;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:#ecf0ed;z-index:1}
+td:first-child,th:first-child{text-align:left}
+tbody tr:hover{background:#eef6f1}
+summary{cursor:pointer;color:var(--jade);font-weight:600;margin:12px 0}
+.positive{color:var(--jade)}.negative{color:var(--hot)}
+footer{padding-bottom:40px}
+@media(max-width:600px){.line{grid-template-columns:1fr 80px;gap:4px}.track{grid-row:2;grid-column:span 2}.grid{grid-template-columns:1fr}.card{margin-inline:-5px}header{padding-top:30px}}
+@media print{body{background:white}.card{break-inside:avoid}nav{display:none}.track{print-color-adjust:exact}.scroll{max-height:none}details{display:none}}
+</style></head>
+<body><header><p class="k">RCA · Эксперименты 43–46</p>
+<h1>От журнала к исправлению</h1>
+<p class="lead">Что остаётся от подсказки, когда пропадают сообщения, кадры стека или сведения о связях в коде?</p>
+<p>Для сервиса считаем первые места. Для исправления — попадания в десятку. Для статического графа отдельно проверяем, существует ли путь к правке.</p>
+<nav><a href="#service">01 Сервис</a><a href="#archive">02 Архив</a><a href="#input">03 Обрезка</a><a href="#graph">04 Связи</a><a href="#tests">05 Другие подсказки</a></nav>
+</header><main>
+<section id="service"><p class="k">01 / Online Boutique</p><h2>Если один контейнер замолчал</h2>
+<p>В 30 запусках инъецировали 10 сочетаний сервиса и типа сбоя по три раза. При случайном выборе из девяти сервисов и Redis ожидаем три первых места. На emailservice приходится половина инъекций.</p>
+<div class="card">
+<div class="grid"><label>Окно или потеря данных<select id="serviceMode">
+<option value="full">Полные 5 минут с каждой стороны</option>
+<option value="before">Скрыть контейнер до инъекции</option>
+<option value="after">Скрыть контейнер после инъекции</option>
+<option value="both">Скрыть в обоих окнах</option>
+<option value="120">Окна по 2 минуты</option><option value="60">Окна по минуте</option><option value="30">Окна по 30 секунд</option><option value="15">Окна по 15 секунд</option><option value="5">Окна по 5 секунд</option></select></label>
+<label>Чей журнал скрыть<select id="missing"><option value="target">Сбойного сервиса</option><option value="other">Другого контейнера по очереди</option><option value="any">Все десять по очереди</option></select></label></div>
+<div id="svc" aria-live="polite"></div></div>
+<p>До сбоя было 11 записей с признаками стека, после — 2 695. В 18 запусках стек появился в целевом сервисе. Логи нашли цель во всех 18 и ни в одном из остальных 12. При замене кадров одним условным маркером и сохранении первой строки не изменились даже оценки кандидатов.</p>
+<p class="minor">Scope связывает первую строку ошибки с местом логирования и возможными RPC в коде. Словарь ищет слова названий RPC по схеме. Обоим доступна информация об интерфейсе. Одинаковое место цели не означает одинаковый список кандидатов.</p></section>
+<section id="archive"><p class="k">02 / Java · 20 проектов</p><h2>Сколько даёт граф сверх имён</h2>
+<p>В архиве один отчёт соответствует одному исправлению. На вход подан текст сообщений. Признак стека описывает исходную заявку, сами кадры в этот расчёт не вошли.</p>
+<div class="card"><label>Срез исходного архива<select id="cohort"></select></label><div id="arc" aria-live="polite"></div></div>
+<p>Расстояние до правки становится известно после проверки ответа. Группа соседних методов показывает, где граф полезен задним числом. По ней нельзя выбрать режим работы на новой заявке.</p></section>
+<section id="input"><p class="k">03 / 217 отчётов Jira · 47 проектов</p><h2>Где теряется путь</h2>
+<p>В 86 отчётах доступно лишь одно сообщение. В 40 из них нет и распознанных кадров. Три разных момента времени встречаются в 26 отчётах. Полного журнала приложения для этих заявок нет.</p>
+<div class="card"><label>Что оставить на входе графа<select id="view"></select></label><div id="observed" aria-live="polite"></div></div>
+<p>Вход фиксирует сообщения из заявки. Полноту исходной выгрузки можно измерить только при наличии параллельной записи на стороне приложения. Временная близость событий не подтверждает общий запрос.</p></section>
+<section id="graph"><p class="k">04 / Все 287 снимков · 801 прямая правка</p><h2>Какие связи необходимы</h2>
+<p>Сохраняем наблюдения и по очереди выключаем группы рёбер. Здесь глубина обхода не ограничена. Метод мог остаться достижимым по другому пути. Наличие статического пути не устанавливает, какое значение было передано во время сбоя.</p>
+<div class="card"><div class="grid"><label>Выборка<select id="wave"><option value="all">Все три</option><option value="nineteenth">19</option><option value="twentieth">20</option><option value="twentyfirst">21</option></select></label>
+<label>Отключить<select id="cut"></select></label>
+<label>Сложность<select id="hard"><option value="all">Все отчёты</option><option value="d">Сложные в своей выборке</option></select></label></div>
+<div id="g" aria-live="polite"></div>
+<details><summary>Посмотреть заявки</summary><label>Поиск по ключу или проекту<input type="search" id="search" placeholder="Например, STRATOS"></label><div id="cases"></div></details>
+</div><p class="minor">В таблице заявок указано число прямых правок, до которых есть путь. Сложные группы взяты из исходных протоколов. Их определения различаются между выборками.</p></section>
+<section id="tests"><p class="k">05 / Повторный анализ известных исправлений</p><h2>Помогают ли другие подсказки</h2>
+<p>Сравнение с исходным ранжированием. Первые две строки таблицы истории пересекаются. Один выигрыш означает, что раньше в десятке не было ни одной прямой правки, а теперь появилась хотя бы одна.</p>
+<div class="card"><div id="extra"></div></div>
+<p>Единственный новый успех при группировке глаголов — STRATOS-956. При совпадении действия и объекта две правки с мест 1 302 и 205 поднялись на 8-е и 5-е. Без глагола число продвигаемых методов выросло с 14 до 79, а правки опустились на 40-е и 21-е места.</p></section>
+</main><footer><p>Данные встроены. Для просмотра нужен только браузер с JavaScript. Результаты экспериментов с масками относятся к одним и тем же отчётам. Значения p разведочные, без поправки на число сравнений.</p>
+<p><a href="https://github.com/moleus/cpg_rca/tree/research/rca-graph-atlas-2026-12-19/research/graph-atlas/whole">Открыть расчёты и исходные таблицы на GitHub</a></p></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const data=JSON.parse(byId('data').textContent);
+const num=n=>Number(n).toLocaleString('ru-RU');
+const decimal=(n,d=3)=>Number(n).toFixed(d).replace('.',',');
+const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const total=(rows,key)=>rows.reduce((a,r)=>a+Number(r[key]),0);
+const names={logs:'Логи',all:'Логи и все RPC',scope:'Логи и scope',words:'Логи и словарь'};
+const groups={all:'Все исправления',one:'Одно сообщение',two:'Два сообщения',multi:'Два и более',three_plus:'Три и более',stack_flag:'В исходной заявке отмечен стек',no_stack_flag:'Нет отметки стека',adjacent_posthoc:'Сосед по вызову · известно после ответа'};
+const views={both:'Все сообщения и стек',log:'Все сообщения без стека',stack_only:'Только стек',error:'Только ERROR и FATAL',error_stack:'ERROR и FATAL со стеком',first_line:'Первое сообщение без стека',first_line_stack:'Первое сообщение и стек',last_line_stack:'Последнее сообщение и стек'};
+const cuts={variables:'Все проверяемые связи переменных',fields:'Все поля',localsAndParams:'Локальные и параметры',local:'Только локальные',parameter:'Только параметры',instance:'Только поля экземпляра',static:'Только статические поля'};
+const setOptions=(id,dict)=>{byId(id).innerHTML=Object.entries(dict).map(([v,n])=>'<option value="'+v+'">'+safe(n)+'</option>').join('');};
+function bars(items,max){
+ return '<div class="bars">'+items.map(([name,count])=>'<div class="line"><span>'+safe(name)+'</span><div class="track"><div class="bar" style="width:'+100*count/max+'%"></div></div><b>'+num(count)+' / '+num(max)+'</b></div>').join('')+'</div>';
+}
+const tab=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.map(s=>'<th>'+safe(s)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(s=>'<td>'+safe(s)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+function services(){
+ const s=byId('serviceMode').value, mask=['both','before','after'].includes(s), hidden=byId('missing');
+ hidden.disabled=!mask;
+ const rows=data.service.filter(r=>r.side===s&&(!mask||hidden.value==='any'||(r.target==='1')===(hidden.value==='target')));
+ const hits=k=>rows.filter(r=>r[k]==='1').length;
+ const rr=k=>decimal(rows.reduce((a,r)=>a+(+r[k]?1/r[k]:0),0)/rows.length);
+ const diff=rows.filter(r=>r.words!==r.scope).length;
+ byId('svc').innerHTML=bars(Object.keys(names).map(k=>[names[k],hits(k)]),rows.length)+
+ '<p>Первые места. Запусков 30, вариантов на каждый запуск — '+rows.length/30+'. MRR по логам '+rr('logs')+', со scope '+rr('scope')+'.</p>'+
+ '<p class="callout">Ранг цели у scope и словаря различается в '+diff+' из '+rows.length+' сравнений.</p>'+
+ '<details><summary>Ранг цели в каждом запуске</summary><p class="minor">Прочерк означает отсутствие положительного голоса. Последняя цифра имени запуска — номер повтора.</p>'+
+ tab(['Запуск','Скрыт','До, строк','После, строк',...Object.values(names)],rows.map(r=>[r.case.replace('re3ob_',''),r.hidden||'—',num(r.before),num(r.after),...Object.keys(names).map(k=>+r[k]?r[k]:'—')]))+'</details>';
+}
+function archive(){
+ const r=data.archive.find(x=>x.group===byId('cohort').value);
+ byId('arc').innerHTML=bars([['Текст и имена',r.names10],['Граф',r.graph10]],+r.n)+
+ '<p>В десятке <b class="positive">+'+r.gained+'</b> новых попаданий, <b class="negative">−'+r.lost+'</b> прежних. Проектов '+r.projects+'. При перестановке знака разности по проектам p = '+decimal(r.p_project,5)+'.</p>'+
+ tab(['Порядок','Top 1','Top 3','Top 10','MRR@30'],[['Текст и имена',r.names1,r.names3,r.names10,decimal(r.names_mrr30)],['Граф',r.graph1,r.graph3,r.graph10,decimal(r.graph_mrr30)]]);
+}
+function evidence(){
+ const r=data.context.find(x=>x.view===byId('view').value);
+ byId('observed').innerHTML=bars([['Все данные · путь',105],['Выбрано · путь',r.reports_reached],['Вне стартовых методов',r.outside]],217)+
+ '<p>В пределах 24 рёбер найдены '+r.edits_reached+' из 660 правок. Всего достижимы '+num(r.reached)+' методов по всем снимкам.</p>'+
+ '<p class="callout">В отчётах с путём до правки медиана размера списка равна '+num(r.median_reached_on_path)+'. Не больше десяти методов осталось в '+r.paths_up_to_ten+' отчётах. Это проверка достижимости, без ранжирования.</p>';
+}
+function graph(){
+ const w=byId('wave').value,cut=byId('cut').value;
+ const q=data.graphs.filter(r=>(w==='all'||w===r.wave)&&(byId('hard').value==='all'||r.difficult));
+ const left=q.filter(r=>r[cut]>0),base=q.filter(r=>r.full>0);
+ const loss=base.filter(r=>r[cut]===0);
+ byId('g').innerHTML=bars([['До отключения',base.length],['После отключения',left.length]],q.length)+
+ '<p>Последний путь к любой из правок исчез в <b>'+loss.length+'</b> отчётах. Из них '+loss.filter(r=>!r.hit).length+' ранее не имели попадания в десятку.</p>'+
+ '<p class="callout">Число достижимых прямых правок изменилось с '+total(q,'full')+' до '+total(q,cut)+' из '+total(q,'edits')+'. Всего проверено '+num(total(q,'methods'))+' методов.</p>';
+ const s=byId('search').value.trim().toLowerCase();
+ const found=q.filter(r=>(r.issue+' '+r.repo).toLowerCase().includes(s)).sort((a,b)=>(b.full-b[cut])-(a.full-a[cut]));
+ byId('cases').innerHTML=tab(['Заявка','Проект','Методов','Правок','До','После','Ранее в Top 10'],found.map(r=>[r.issue,r.repo,num(r.methods),r.edits,r.full,r[cut],r.hit?'Да':'Нет']));
+}
+function extras(){
+ const a={history_difficult:'История · сложные',history_separate_difficult:'История · отдельные сложные',twentieth_all:'История · выборка 20'};
+ const b={literal:'Точный глагол',operation:'Группа глаголов',object:'Без глагола',rotate:'Сдвиг маски',bounded:'Защита первых восьми'};
+ const q=[...data.changes.filter(r=>a[r.group]),...data.operations].map(r=>[a[r.group]||b[r.arm],r]);
+ byId('extra').innerHTML=tab(['Сравнение','Отчётов','До','После','Новые','Потери'],q.map(([n,r])=>[n,r.reports,r.before,r.after,r.gain,r.loss]))+
+ '<details><summary>Новые попадания и потери по заявкам</summary>'+q.map(([n,r])=>'<h3>'+safe(n)+'</h3><p class="positive">Новые — '+safe(r.gained||'нет')+'</p><p class="negative">Потери — '+safe(r.lost||'нет')+'</p>').join('')+'</details>';
+}
+setOptions('cohort',groups);setOptions('view',views);setOptions('cut',cuts);
+for(const [id,action] of Object.entries({serviceMode:services,missing:services,cohort:archive,view:evidence,wave:graph,cut:graph,hard:graph,search:graph})){
+ byId(id).addEventListener('input',action);
+}
+services();archive();evidence();graph();extras();
+</script></body></html>
