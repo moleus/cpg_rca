@@ -1,0 +1,9 @@
+{
+  "comparator": "\\bcomparison method violates its general contract\\b|\\bcomparator (?:contract|violat)",
+  "uri": "\\b(?:urisyntaxexception|malformedurlexception|unsupportedencodingexception|malformedinputexception)\\b|\\b(?:illegal|invalid|malformed|unescaped) (?:uri|url|character in (?:path|query)|escape|absolute path)\\b",
+  "property": "\\b(?:unrecognizedpropertyexception|unrecognized field|unknown property|no serializer found for class|invaliddefinitionexception|mismatchedinputexception)\\b",
+  "arguments": "\\b(?:classnotfoundexception|could not find or load main class)\\s*:?\\s*-|\\b(?:unknown|unrecognized|invalid|unexpected) (?:option|command line (?:argument|switch|option))\\b",
+  "numeric": "\\b(?:numeric value out of range|numberformatexception|arithmeticexception|data truncation|numeric overflow|integer overflow|precision out of range)\\b",
+  "buffer": "\\b(?:bufferunderflowexception|bufferoverflowexception|outofdirectmemoryerror|eofexception|negativearraysizeexception|arrayindexoutofboundsexception|indexoutofboundsexception)\\b|\\b(?:partial read|short read|unexpected end of (?:file|stream)|failed to allocate [0-9]+ bytes?)\\b",
+  "type": "\\b(?:classcastexception|cannot be cast to|arraystoreexception|invalidclassexception|notserializableexception)\\b"
+}
