@@ -1,0 +1,3 @@
+issue,round,groups,slots,schedule,digest,parsed,methods,boundMethods,siteSource,diagnostics,symbolGain,symbolLoss,dataGain,dataLoss,callGain,callLoss
+THRIFT-517,0,38,76,dcbbaa136b840d3ae743e5a3f4381ee0daa8796b6d7f49bef9036c024973db67,9fb995d76aa81a53cf369f9b6798e4f4c0d7ef3f5cdbf9a4ca5bc8e1fa9c5ec9,155,1377,1139,1707,1016,0,0,0,0,0,0
+THRIFT-517,1,38,76,fc5efe5b9618190e7cfefc83427ad70255b8221c0d9874c8ad39572154395b33,7970033a6a7f76958600f4e1bea8262357f4223263dec75ca82287ecfd8a5a3c,155,1377,1096,1533,1081,238,281,14,20,152,193
