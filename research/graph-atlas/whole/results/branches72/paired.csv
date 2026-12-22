@@ -1,0 +1,16 @@
+group,control,controlHits,branchHits,branchOnly,controlOnly,gains,losses,pReport,pRepo,pFamily
+hard,plain,40,41,1,0,MPIR-158,,1,1,1
+hard,length,44,41,1,4,MASSEMBLY-333,CONTINUUM-1105 CONTINUUM-1988 FALCON-829 ROL-1916,0.375,0.5,0.5
+hard,rotated,40,41,1,0,MASSEMBLY-333,,1,1,1
+separateHard,plain,28,29,1,0,MPIR-158,,1,1,1
+separateHard,length,32,29,1,4,MASSEMBLY-333,CONTINUUM-1105 CONTINUUM-1988 FALCON-829 ROL-1916,0.375,0.5,0.5
+separateHard,rotated,28,29,1,0,MASSEMBLY-333,,1,1,1
+all,plain,54,55,2,1,MPIR-158 PDFBOX-3377,DRILL-6999,1,1,1
+all,length,58,55,2,5,MASSEMBLY-333 PDFBOX-3377,CONTINUUM-1105 CONTINUUM-1988 DRILL-6999 FALCON-829 ROL-1916,0.453125,0.53125,0.53125
+all,rotated,53,55,2,0,MASSEMBLY-333 PDFBOX-3377,,0.5,0.5,0.5
+callOnly,plain,1,1,0,0,,,1,1,1
+callOnly,length,0,1,1,0,MASSEMBLY-333,,1,1,1
+callOnly,rotated,0,1,1,0,MASSEMBLY-333,,1,1,1
+separateCallOnly,plain,1,1,0,0,,,1,1,1
+separateCallOnly,length,0,1,1,0,MASSEMBLY-333,,1,1,1
+separateCallOnly,rotated,0,1,1,0,MASSEMBLY-333,,1,1,1

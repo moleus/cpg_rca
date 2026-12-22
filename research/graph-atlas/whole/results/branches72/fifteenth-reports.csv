@@ -1,0 +1,9 @@
+wave,issue,repo,separate,difficult,labels,distant,branch,plain,length,rotated,supported,entered,branchTop,plainTop,lengthTop,rotatedTop
+fifteenth,CELEBORN-1424,celeborn,1,1,1,43,71,70,43,71,629,1,10,8,0,10
+fifteenth,CELEBORN-2248,celeborn,1,1,3,1,1,1,1,1,649,4,9,9,0,9
+fifteenth,HOP-4059,hop,1,0,9,95,158,157,95,158,9058,4,9,10,0,9
+fifteenth,HOP-4189,hop,1,0,1,34009,34009,34009,34009,34009,9231,4,9,8,0,9
+fifteenth,HOP-4489,hop,1,0,1,33105,33105,33105,33105,33105,9684,3,8,10,0,8
+fifteenth,OODT-427,oodt,1,1,2,3,3,3,3,3,3746,0,5,10,0,5
+fifteenth,OODT-7,oodt,1,1,1,5,7,7,5,7,1762,4,10,9,0,10
+fifteenth,PLC4X-163,plc4x,1,1,2,1751,2202,1976,2165,519,1672,4,7,7,0,7

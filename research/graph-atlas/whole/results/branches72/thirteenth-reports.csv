@@ -1,0 +1,7 @@
+wave,issue,repo,separate,difficult,labels,distant,branch,plain,length,rotated,supported,entered,branchTop,plainTop,lengthTop,rotatedTop
+thirteenth,HTTPCLIENT-1340,httpcomponents-client,1,0,3,2957,2957,2957,2957,2957,917,4,10,9,0,10
+thirteenth,HTTPCLIENT-2364,httpcomponents-client,1,1,1,22,22,22,22,22,0,0,0,0,0,0
+thirteenth,IVY-257,ant-ivy,1,1,1,645,851,853,645,915,1292,3,10,10,0,10
+thirteenth,IVY-59,ant-ivy,1,0,1,801,801,801,801,801,270,4,9,8,0,9
+thirteenth,JDO-246,db-jdo,1,1,2,550,884,892,782,904,691,2,10,10,0,10
+thirteenth,PARQUET-363,parquet-java,1,1,3,26,43,42,26,43,1302,3,8,9,0,8
