@@ -1,0 +1,4 @@
+wave,issue,id,data,call,seq,shape,clean,ids,selected,distant,siblings,shared,multi,production,shift
+sixteenth,FREEMARKER-42,669,-1,4,UUDU,multi,1,1193 1172 1609 4961 669,0,3323,3323,3332,3285,3285,3332
+sixteenth,MARMOTTA-298,9309,3,2,DD,direct,1,9277 9285 9309,0,8577,8577,8577,8577,8577,8577
+sixteenth,MARMOTTA-657,6091,-1,2,DD,direct,1,6340 6097 6091,0,10270,10270,10270,10270,10270,10270

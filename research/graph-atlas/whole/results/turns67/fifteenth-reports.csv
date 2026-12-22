@@ -1,0 +1,9 @@
+wave,issue,repo,separate,difficult,labels,distant,siblings,shared,multi,production,shift,siblingsN,sharedN,multiN,productionN,shiftN
+fifteenth,CELEBORN-1424,celeborn,1,1,1,43,43,44,43,43,43,0,15,609,629,0
+fifteenth,CELEBORN-2248,celeborn,1,1,3,1,1,1,1,1,1,98,23,522,649,98
+fifteenth,HOP-4059,hop,1,0,9,95,95,95,95,95,95,20,953,8059,9058,20
+fifteenth,HOP-4189,hop,1,0,1,34009,34009,34009,34009,34009,34009,18,908,8253,9231,18
+fifteenth,HOP-4489,hop,1,0,1,33105,33105,33105,33105,33105,33105,86,797,8758,9684,86
+fifteenth,OODT-427,oodt,1,1,2,3,3,3,3,3,3,251,78,3358,3746,251
+fifteenth,OODT-7,oodt,1,1,1,5,5,5,5,5,5,0,49,1709,1762,0
+fifteenth,PLC4X-163,plc4x,1,1,2,1751,1751,1753,1758,1758,1751,0,81,1589,1672,0

@@ -1,0 +1,16 @@
+wave,issue,arm,mask,marked,markedEdits,markedIDs,entered,enteredEdits,dropped,droppedEdits
+sixteenth,FREEMARKER-42,siblings,575d6af6053a3964048dab37989ff5063b10df95a19a7b9e8f18c8517ec8fb6c,52,0,,0,0,0,0
+sixteenth,FREEMARKER-42,shared,d9488c456947ddb982e8daf34c1dc16a5b7bd85ffd164b2edea44b7d480f43bf,17,0,,0,0,0,0
+sixteenth,FREEMARKER-42,multi,979d454720a74c7dec9a238402987a5b1640a320b79b15fb894f084af6fec2f6,967,1,669,0,0,0,0
+sixteenth,FREEMARKER-42,production,3454147bc1dc2aba1a589f0992168469c958777ccf10da373c514944e11a29a1,1040,1,669,0,0,0,0
+sixteenth,FREEMARKER-42,shift,ceee88fbe71811d32e726264e599ac3d175e1a33a278a91e836767d93e00a37a,52,0,,0,0,0,0
+sixteenth,MARMOTTA-298,siblings,6a44e2e0c221427fe86d8ef69939cb7feb5ab1d54ae2538b3c73408b5428f91b,0,0,,0,0,0,0
+sixteenth,MARMOTTA-298,shared,19b7c7a55ddf6677e6b57ea2fdff2605a1d3adf759b7cc24fd5954296adbc650,37,0,,0,0,0,0
+sixteenth,MARMOTTA-298,multi,add782341c9defbc1c6400dafc9e8e9ad58be1026b1aa0a149e62459363afa64,1574,0,,0,0,0,0
+sixteenth,MARMOTTA-298,production,77f956ccebe0a5883155349f6e31f27ec46ce938b9e5a9c069b442115b92acb0,1611,0,,0,0,0,0
+sixteenth,MARMOTTA-298,shift,6a44e2e0c221427fe86d8ef69939cb7feb5ab1d54ae2538b3c73408b5428f91b,0,0,,0,0,0,0
+sixteenth,MARMOTTA-657,siblings,988ae4fd02e716cc3a45a4389df8d14ea9d3667c1ff012bc83cb44c1dbe68561,0,0,,0,0,0,0
+sixteenth,MARMOTTA-657,shared,ad72d3ce8fab9b858ec2a6b01048943c978ac1ac7e056649d373acc2172b1589,425,0,,0,0,0,0
+sixteenth,MARMOTTA-657,multi,da4fdcabfa91894be10ce1a9e05f107d426afa1f78a5274be6ac6a5c561c4792,2599,0,,0,0,0,0
+sixteenth,MARMOTTA-657,production,bdae1a87a50f148a827f4c4635a46d032185d11975216acaad3ee019cda9f9d0,3052,0,,0,0,0,0
+sixteenth,MARMOTTA-657,shift,988ae4fd02e716cc3a45a4389df8d14ea9d3667c1ff012bc83cb44c1dbe68561,0,0,,0,0,0,0

@@ -1,0 +1,11 @@
+wave,issue,id,producer,consumers,tokens,evidence,sameFile,otherFile,direct,data,line,before,after
+fourteenth,MCHECKSTYLE-205,165,set,get,2,1,1,0,0,1,0,16,1
+ninth,ODE-65,4051,add,get,2,1,0,1,0,1,1,5786,5066
+tenth,FALCON-1052,335,create,get,2,1,0,1,0,1,1,1318,717
+twentyfirst,STRATOS-1647,4367,add,get remove,2,4,0,4,0,4,3,1860,1784
+twentyfirst,STRATOS-1647,4379,add,get,1,1,1,0,0,1,0,694,667
+twentyfirst,STRATOS-1647,4380,update,get,1,1,1,0,0,1,0,2680,2573
+twentyfirst,STRATOS-1647,4401,add,get remove,2,6,1,5,0,6,0,2222,2132
+twentyfirst,STRATOS-1647,4406,create,get,2,1,0,1,0,1,0,2401,2301
+twentyfirst,STRATOS-1647,4418,add,remove,2,2,0,2,0,2,0,172,166
+twentyfirst,STRATOS-1647,5488,add,get remove,3,6,1,5,0,6,0,33,33
