@@ -1,0 +1,227 @@
+experiment,group,reports,repositories,baseline,arm,before,after,gain,loss,up,down,p_repository,omit_min_net,omit_max_net,gained,lost
+44,history_all,228,46,registered,registered_archive,75,66,6,15,4,7,0.294921875,-10,-3,FALCON-1882 FALCON-829 MRELEASE-1022 PDFBOX-3742 QPID-6898 ROL-1916,BROOKLYN-313 CONTINUUM-1513 DRILL-405 FALCON-2280 FALCON-760 MARMOTTA-298 MCHECKSTYLE-205 MCHECKSTYLE-26 PHOENIX-4960 PIG-153 PIG-1739 PIG-174 PIG-2122 PIG-315 PIG-5335
+44,history_all,228,46,registered,registered_rotated,75,65,3,13,3,8,0.1083984375,-11,-6,CONNECTORS-583 FALCON-829 JUDDI-91,DRILL-3245 DRILL-405 MCHECKSTYLE-205 MCHECKSTYLE-26 MPIR-158 MPMD-320 MRELEASE-364 OWB-1220 PIG-153 PIG-1739 PIG-174 PIG-315 QPID-2152
+44,history_all,228,46,registered,registered_activity,75,61,6,20,3,12,0.01983642578125,-15,-10,CONNECTORS-583 DRILL-5032 FALCON-829 HTTPCLIENT-2364 MARMOTTA-657 ROL-1916,CONTINUUM-1219 CONTINUUM-1513 DRILL-3245 DRILL-405 FALCON-1702 FALCON-2280 IVY-59 MARMOTTA-298 MCHECKSTYLE-205 MCHECKSTYLE-26 MPMD-320 MRELEASE-364 OWB-1220 PIG-1739 PIG-174 PIG-315 PIG-416 SCB-2255 SCM-216 WHIRR-363
+44,history_all,228,46,distant,distant_archive,58,55,4,7,3,4,0.59375,-4,-1,CONTINUUM-2207 QPID-6898 SCM-584 SUREFIRE-1800,CONTINUUM-1988 DRILL-6999 DRILL-7440 MCHECKSTYLE-26 PIG-2122 PIG-315 ZEPPELIN-2988
+44,history_all,228,46,distant,distant_rotated,58,51,2,9,1,8,0.0390625,-8,-6,DRILL-3554 JUDDI-91,DRILL-3245 DRILL-6999 MCHECKSTYLE-26 MPIR-158 MPMD-320 MRELEASE-364 OWB-1220 PIG-315 ROL-1916
+44,history_all,228,46,distant,distant_activity,58,51,2,9,2,7,0.12109375,-8,-5,HTTPCLIENT-2364 ODE-49,CONTINUUM-1219 CONTINUUM-1513 MCHECKSTYLE-26 MPMD-320 OWB-1220 PIG-174 PIG-315 SCB-2255 WHIRR-363
+44,history_difficult,145,42,registered,registered_archive,39,35,3,7,3,4,0.65625,-5,0,FALCON-829 QPID-6898 ROL-1916,BROOKLYN-313 DRILL-405 MCHECKSTYLE-26 PIG-174 PIG-2122 PIG-315 PIG-5335
+44,history_difficult,145,42,registered,registered_rotated,39,31,2,10,2,8,0.076171875,-9,-6,FALCON-829 JUDDI-91,DRILL-3245 DRILL-405 MCHECKSTYLE-26 MPIR-158 MPMD-320 MRELEASE-364 OWB-1220 PIG-174 PIG-315 QPID-2152
+44,history_difficult,145,42,registered,registered_activity,39,30,3,12,3,10,0.0625,-10,-7,FALCON-829 HTTPCLIENT-2364 ROL-1916,CONTINUUM-1219 DRILL-3245 DRILL-405 MCHECKSTYLE-26 MPMD-320 MRELEASE-364 OWB-1220 PIG-174 PIG-315 SCB-2255 SCM-216 WHIRR-363
+44,history_difficult,145,42,distant,distant_archive,44,42,3,5,2,3,0.75,-3,0,CONTINUUM-2207 QPID-6898 SUREFIRE-1800,CONTINUUM-1988 DRILL-7440 MCHECKSTYLE-26 PIG-2122 PIG-315
+44,history_difficult,145,42,distant,distant_rotated,44,38,2,8,1,7,0.0703125,-7,-5,DRILL-3554 JUDDI-91,DRILL-3245 MCHECKSTYLE-26 MPIR-158 MPMD-320 MRELEASE-364 OWB-1220 PIG-315 ROL-1916
+44,history_difficult,145,42,distant,distant_activity,44,38,2,8,2,7,0.1484375,-7,-4,HTTPCLIENT-2364 ODE-49,CONTINUUM-1219 MCHECKSTYLE-26 MPMD-320 OWB-1220 PIG-174 PIG-315 SCB-2255 WHIRR-363
+44,history_separate_difficult,101,38,registered,registered_archive,29,30,3,2,3,2,1.0,0,2,FALCON-829 QPID-6898 ROL-1916,BROOKLYN-313 MCHECKSTYLE-26
+44,history_separate_difficult,101,38,registered,registered_rotated,29,25,2,6,2,6,0.2890625,-5,-3,FALCON-829 JUDDI-91,MCHECKSTYLE-26 MPIR-158 MPMD-320 MRELEASE-364 OWB-1220 QPID-2152
+44,history_separate_difficult,101,38,registered,registered_activity,29,24,3,8,3,8,0.2265625,-6,-4,FALCON-829 HTTPCLIENT-2364 ROL-1916,CONTINUUM-1219 MCHECKSTYLE-26 MPMD-320 MRELEASE-364 OWB-1220 SCB-2255 SCM-216 WHIRR-363
+44,history_separate_difficult,101,38,distant,distant_archive,32,33,3,2,2,1,1.0,0,2,CONTINUUM-2207 QPID-6898 SUREFIRE-1800,CONTINUUM-1988 MCHECKSTYLE-26
+44,history_separate_difficult,101,38,distant,distant_rotated,32,27,1,6,1,6,0.125,-6,-4,JUDDI-91,MCHECKSTYLE-26 MPIR-158 MPMD-320 MRELEASE-364 OWB-1220 ROL-1916
+44,history_separate_difficult,101,38,distant,distant_activity,32,28,2,6,2,6,0.2890625,-5,-3,HTTPCLIENT-2364 ODE-49,CONTINUUM-1219 MCHECKSTYLE-26 MPMD-320 OWB-1220 SCB-2255 WHIRR-363
+44,twentieth_all,39,16,registered,registered_archive,13,10,0,3,0,2,0.5,-3,-1,,CLI-347 GUACAMOLE-1146 GUACAMOLE-67
+44,twentieth_all,39,16,registered,registered_rotated,13,13,1,1,1,1,1.0,-1,1,SCXML-82,HAWQ-1057
+44,twentieth_all,39,16,registered,registered_activity,13,13,2,2,2,2,1.0,-1,1,GUACAMOLE-944 SCXML-82,CLEREZZA-523 HAWQ-1057
+44,twentieth_all,39,16,distant,distant_archive,9,8,0,1,0,1,1.0,-1,0,,CLI-347
+44,twentieth_all,39,16,distant,distant_rotated,9,9,1,1,1,1,1.0,-1,1,SCXML-82,HAWQ-1057
+44,twentieth_all,39,16,distant,distant_activity,9,9,2,2,2,2,1.0,-1,1,GUACAMOLE-944 SCXML-82,CLEREZZA-523 HAWQ-1057
+44,twentieth_difficult,3,2,registered,registered_archive,1,1,0,0,0,0,1.0,0,0,,
+44,twentieth_difficult,3,2,registered,registered_rotated,1,1,0,0,0,0,1.0,0,0,,
+44,twentieth_difficult,3,2,registered,registered_activity,1,2,1,0,1,0,1.0,0,1,GUACAMOLE-944,
+44,twentieth_difficult,3,2,distant,distant_archive,1,1,0,0,0,0,1.0,0,0,,
+44,twentieth_difficult,3,2,distant,distant_rotated,1,1,0,0,0,0,1.0,0,0,,
+44,twentieth_difficult,3,2,distant,distant_activity,1,2,1,0,1,0,1.0,0,1,GUACAMOLE-944,
+44,twentieth_separate_difficult,3,2,registered,registered_archive,1,1,0,0,0,0,1.0,0,0,,
+44,twentieth_separate_difficult,3,2,registered,registered_rotated,1,1,0,0,0,0,1.0,0,0,,
+44,twentieth_separate_difficult,3,2,registered,registered_activity,1,2,1,0,1,0,1.0,0,1,GUACAMOLE-944,
+44,twentieth_separate_difficult,3,2,distant,distant_archive,1,1,0,0,0,0,1.0,0,0,,
+44,twentieth_separate_difficult,3,2,distant,distant_rotated,1,1,0,0,0,0,1.0,0,0,,
+44,twentieth_separate_difficult,3,2,distant,distant_activity,1,2,1,0,1,0,1.0,0,1,GUACAMOLE-944,
+46,all_none,297,73,registered,operation,112,106,0,6,0,5,0.0625,-6,-4,,BROOKLYN-313 GUACAMOLE-1146 HTTPASYNC-79 MBUILDCACHE-67 SCM-216 SCM-584
+46,all_none,297,73,registered,literal,112,106,0,6,0,5,0.0625,-6,-4,,BROOKLYN-313 GUACAMOLE-1146 HTTPASYNC-79 MBUILDCACHE-67 SCM-216 SCM-584
+46,all_none,297,73,registered,object,112,106,0,6,0,5,0.0625,-6,-4,,BROOKLYN-313 GUACAMOLE-1146 HTTPASYNC-79 MBUILDCACHE-67 SCM-216 SCM-584
+46,all_none,297,73,registered,rotate,112,106,0,6,0,5,0.0625,-6,-4,,BROOKLYN-313 GUACAMOLE-1146 HTTPASYNC-79 MBUILDCACHE-67 SCM-216 SCM-584
+46,all_none,297,73,registered,bounded,112,110,0,2,0,2,0.5,-2,-1,,HTTPASYNC-79 SCM-216
+46,all_schema,148,25,registered,operation,44,44,1,1,1,1,1.0,-1,1,STRATOS-956,QPID-2152
+46,all_schema,148,25,registered,literal,44,44,1,1,1,1,1.0,-1,1,STRATOS-956,QPID-2152
+46,all_schema,148,25,registered,object,44,42,0,2,0,2,0.5,-2,-1,,QPID-2152 SENTRY-1939
+46,all_schema,148,25,registered,rotate,44,42,0,2,0,2,0.5,-2,-1,,DRILL-4964 QPID-2152
+46,all_schema,148,25,registered,bounded,44,44,0,0,0,0,1.0,0,0,,
+46,all_total,445,93,registered,operation,156,150,1,7,1,6,0.109375,-7,-4,STRATOS-956,BROOKLYN-313 GUACAMOLE-1146 HTTPASYNC-79 MBUILDCACHE-67 QPID-2152 SCM-216 SCM-584
+46,all_total,445,93,registered,literal,156,150,1,7,1,6,0.109375,-7,-4,STRATOS-956,BROOKLYN-313 GUACAMOLE-1146 HTTPASYNC-79 MBUILDCACHE-67 QPID-2152 SCM-216 SCM-584
+46,all_total,445,93,registered,object,156,148,0,8,0,7,0.015625,-8,-6,,BROOKLYN-313 GUACAMOLE-1146 HTTPASYNC-79 MBUILDCACHE-67 QPID-2152 SCM-216 SCM-584 SENTRY-1939
+46,all_total,445,93,registered,rotate,156,148,0,8,0,7,0.015625,-8,-6,,BROOKLYN-313 DRILL-4964 GUACAMOLE-1146 HTTPASYNC-79 MBUILDCACHE-67 QPID-2152 SCM-216 SCM-584
+46,all_total,445,93,registered,bounded,156,154,0,2,0,2,0.5,-2,-1,,HTTPASYNC-79 SCM-216
+46,both_none,23,10,registered,operation,7,6,0,1,0,1,1.0,-1,0,,BROOKLYN-313
+46,both_none,23,10,registered,literal,7,6,0,1,0,1,1.0,-1,0,,BROOKLYN-313
+46,both_none,23,10,registered,object,7,6,0,1,0,1,1.0,-1,0,,BROOKLYN-313
+46,both_none,23,10,registered,rotate,7,6,0,1,0,1,1.0,-1,0,,BROOKLYN-313
+46,both_none,23,10,registered,bounded,7,7,0,0,0,0,1.0,0,0,,
+46,both_schema,15,6,registered,operation,3,3,0,0,0,0,1.0,0,0,,
+46,both_schema,15,6,registered,literal,3,3,0,0,0,0,1.0,0,0,,
+46,both_schema,15,6,registered,object,3,3,0,0,0,0,1.0,0,0,,
+46,both_schema,15,6,registered,rotate,3,3,0,0,0,0,1.0,0,0,,
+46,both_schema,15,6,registered,bounded,3,3,0,0,0,0,1.0,0,0,,
+46,both_total,38,16,registered,operation,10,9,0,1,0,1,1.0,-1,0,,BROOKLYN-313
+46,both_total,38,16,registered,literal,10,9,0,1,0,1,1.0,-1,0,,BROOKLYN-313
+46,both_total,38,16,registered,object,10,9,0,1,0,1,1.0,-1,0,,BROOKLYN-313
+46,both_total,38,16,registered,rotate,10,9,0,1,0,1,1.0,-1,0,,BROOKLYN-313
+46,both_total,38,16,registered,bounded,10,10,0,0,0,0,1.0,0,0,,
+46,difficult_none,99,32,registered,operation,28,26,0,2,0,2,0.5,-2,-1,,BROOKLYN-313 SCM-216
+46,difficult_none,99,32,registered,literal,28,26,0,2,0,2,0.5,-2,-1,,BROOKLYN-313 SCM-216
+46,difficult_none,99,32,registered,object,28,26,0,2,0,2,0.5,-2,-1,,BROOKLYN-313 SCM-216
+46,difficult_none,99,32,registered,rotate,28,26,0,2,0,2,0.5,-2,-1,,BROOKLYN-313 SCM-216
+46,difficult_none,99,32,registered,bounded,28,27,0,1,0,1,1.0,-1,0,,SCM-216
+46,difficult_schema,46,13,registered,operation,11,10,0,1,0,1,1.0,-1,0,,QPID-2152
+46,difficult_schema,46,13,registered,literal,11,10,0,1,0,1,1.0,-1,0,,QPID-2152
+46,difficult_schema,46,13,registered,object,11,10,0,1,0,1,1.0,-1,0,,QPID-2152
+46,difficult_schema,46,13,registered,rotate,11,9,0,2,0,2,0.5,-2,-1,,DRILL-4964 QPID-2152
+46,difficult_schema,46,13,registered,bounded,11,11,0,0,0,0,1.0,0,0,,
+46,difficult_total,145,42,registered,operation,39,36,0,3,0,3,0.25,-3,-2,,BROOKLYN-313 QPID-2152 SCM-216
+46,difficult_total,145,42,registered,literal,39,36,0,3,0,3,0.25,-3,-2,,BROOKLYN-313 QPID-2152 SCM-216
+46,difficult_total,145,42,registered,object,39,36,0,3,0,3,0.25,-3,-2,,BROOKLYN-313 QPID-2152 SCM-216
+46,difficult_total,145,42,registered,rotate,39,35,0,4,0,4,0.125,-4,-3,,BROOKLYN-313 DRILL-4964 QPID-2152 SCM-216
+46,difficult_total,145,42,registered,bounded,39,38,0,1,0,1,1.0,-1,0,,SCM-216
+46,history_none,151,36,registered,operation,53,50,0,3,0,2,0.5,-3,-1,,BROOKLYN-313 SCM-216 SCM-584
+46,history_none,151,36,registered,literal,53,50,0,3,0,2,0.5,-3,-1,,BROOKLYN-313 SCM-216 SCM-584
+46,history_none,151,36,registered,object,53,50,0,3,0,2,0.5,-3,-1,,BROOKLYN-313 SCM-216 SCM-584
+46,history_none,151,36,registered,rotate,53,50,0,3,0,2,0.5,-3,-1,,BROOKLYN-313 SCM-216 SCM-584
+46,history_none,151,36,registered,bounded,53,52,0,1,0,1,1.0,-1,0,,SCM-216
+46,history_schema,77,14,registered,operation,22,21,0,1,0,1,1.0,-1,0,,QPID-2152
+46,history_schema,77,14,registered,literal,22,21,0,1,0,1,1.0,-1,0,,QPID-2152
+46,history_schema,77,14,registered,object,22,21,0,1,0,1,1.0,-1,0,,QPID-2152
+46,history_schema,77,14,registered,rotate,22,20,0,2,0,2,0.5,-2,-1,,DRILL-4964 QPID-2152
+46,history_schema,77,14,registered,bounded,22,22,0,0,0,0,1.0,0,0,,
+46,history_total,228,46,registered,operation,75,71,0,4,0,3,0.25,-4,-2,,BROOKLYN-313 QPID-2152 SCM-216 SCM-584
+46,history_total,228,46,registered,literal,75,71,0,4,0,3,0.25,-4,-2,,BROOKLYN-313 QPID-2152 SCM-216 SCM-584
+46,history_total,228,46,registered,object,75,71,0,4,0,3,0.25,-4,-2,,BROOKLYN-313 QPID-2152 SCM-216 SCM-584
+46,history_total,228,46,registered,rotate,75,70,0,5,0,4,0.125,-5,-3,,BROOKLYN-313 DRILL-4964 QPID-2152 SCM-216 SCM-584
+46,history_total,228,46,registered,bounded,75,74,0,1,0,1,1.0,-1,0,,SCM-216
+46,neither_none,37,23,registered,operation,6,6,0,0,0,0,1.0,0,0,,
+46,neither_none,37,23,registered,literal,6,6,0,0,0,0,1.0,0,0,,
+46,neither_none,37,23,registered,object,6,6,0,0,0,0,1.0,0,0,,
+46,neither_none,37,23,registered,rotate,6,6,0,0,0,0,1.0,0,0,,
+46,neither_none,37,23,registered,bounded,6,6,0,0,0,0,1.0,0,0,,
+46,neither_schema,14,7,registered,operation,5,5,0,0,0,0,1.0,0,0,,
+46,neither_schema,14,7,registered,literal,5,5,0,0,0,0,1.0,0,0,,
+46,neither_schema,14,7,registered,object,5,5,0,0,0,0,1.0,0,0,,
+46,neither_schema,14,7,registered,rotate,5,4,0,1,0,1,1.0,-1,0,,DRILL-4964
+46,neither_schema,14,7,registered,bounded,5,5,0,0,0,0,1.0,0,0,,
+46,neither_total,51,30,registered,operation,11,11,0,0,0,0,1.0,0,0,,
+46,neither_total,51,30,registered,literal,11,11,0,0,0,0,1.0,0,0,,
+46,neither_total,51,30,registered,object,11,11,0,0,0,0,1.0,0,0,,
+46,neither_total,51,30,registered,rotate,11,10,0,1,0,1,1.0,-1,0,,DRILL-4964
+46,neither_total,51,30,registered,bounded,11,11,0,0,0,0,1.0,0,0,,
+46,newSeparate_none,5,4,registered,operation,1,1,0,0,0,0,1.0,0,0,,
+46,newSeparate_none,5,4,registered,literal,1,1,0,0,0,0,1.0,0,0,,
+46,newSeparate_none,5,4,registered,object,1,1,0,0,0,0,1.0,0,0,,
+46,newSeparate_none,5,4,registered,rotate,1,1,0,0,0,0,1.0,0,0,,
+46,newSeparate_none,5,4,registered,bounded,1,1,0,0,0,0,1.0,0,0,,
+46,newSeparate_schema,53,3,registered,operation,15,16,1,0,1,0,1.0,0,1,STRATOS-956,
+46,newSeparate_schema,53,3,registered,literal,15,16,1,0,1,0,1.0,0,1,STRATOS-956,
+46,newSeparate_schema,53,3,registered,object,15,14,0,1,0,1,1.0,-1,0,,SENTRY-1939
+46,newSeparate_schema,53,3,registered,rotate,15,15,0,0,0,0,1.0,0,0,,
+46,newSeparate_schema,53,3,registered,bounded,15,15,0,0,0,0,1.0,0,0,,
+46,newSeparate_total,58,6,registered,operation,16,17,1,0,1,0,1.0,0,1,STRATOS-956,
+46,newSeparate_total,58,6,registered,literal,16,17,1,0,1,0,1.0,0,1,STRATOS-956,
+46,newSeparate_total,58,6,registered,object,16,15,0,1,0,1,1.0,-1,0,,SENTRY-1939
+46,newSeparate_total,58,6,registered,rotate,16,16,0,0,0,0,1.0,0,0,,
+46,newSeparate_total,58,6,registered,bounded,16,16,0,0,0,0,1.0,0,0,,
+46,primary_schema,5,2,registered,operation,2,3,1,0,1,0,1.0,0,1,STRATOS-956,
+46,primary_schema,5,2,registered,literal,2,3,1,0,1,0,1.0,0,1,STRATOS-956,
+46,primary_schema,5,2,registered,object,2,2,0,0,0,0,1.0,0,0,,
+46,primary_schema,5,2,registered,rotate,2,2,0,0,0,0,1.0,0,0,,
+46,primary_schema,5,2,registered,bounded,2,2,0,0,0,0,1.0,0,0,,
+46,primary_total,5,2,registered,operation,2,3,1,0,1,0,1.0,0,1,STRATOS-956,
+46,primary_total,5,2,registered,literal,2,3,1,0,1,0,1.0,0,1,STRATOS-956,
+46,primary_total,5,2,registered,object,2,2,0,0,0,0,1.0,0,0,,
+46,primary_total,5,2,registered,rotate,2,2,0,0,0,0,1.0,0,0,,
+46,primary_total,5,2,registered,bounded,2,2,0,0,0,0,1.0,0,0,,
+46,receiver_none,14,7,registered,operation,1,1,0,0,0,0,1.0,0,0,,
+46,receiver_none,14,7,registered,literal,1,1,0,0,0,0,1.0,0,0,,
+46,receiver_none,14,7,registered,object,1,1,0,0,0,0,1.0,0,0,,
+46,receiver_none,14,7,registered,rotate,1,1,0,0,0,0,1.0,0,0,,
+46,receiver_none,14,7,registered,bounded,1,1,0,0,0,0,1.0,0,0,,
+46,receiver_schema,6,2,registered,operation,0,0,0,0,0,0,1.0,0,0,,
+46,receiver_schema,6,2,registered,literal,0,0,0,0,0,0,1.0,0,0,,
+46,receiver_schema,6,2,registered,object,0,0,0,0,0,0,1.0,0,0,,
+46,receiver_schema,6,2,registered,rotate,0,0,0,0,0,0,1.0,0,0,,
+46,receiver_schema,6,2,registered,bounded,0,0,0,0,0,0,1.0,0,0,,
+46,receiver_total,20,9,registered,operation,1,1,0,0,0,0,1.0,0,0,,
+46,receiver_total,20,9,registered,literal,1,1,0,0,0,0,1.0,0,0,,
+46,receiver_total,20,9,registered,object,1,1,0,0,0,0,1.0,0,0,,
+46,receiver_total,20,9,registered,rotate,1,1,0,0,0,0,1.0,0,0,,
+46,receiver_total,20,9,registered,bounded,1,1,0,0,0,0,1.0,0,0,,
+46,separate_none,79,30,registered,operation,23,21,0,2,0,2,0.5,-2,-1,,BROOKLYN-313 SCM-216
+46,separate_none,79,30,registered,literal,23,21,0,2,0,2,0.5,-2,-1,,BROOKLYN-313 SCM-216
+46,separate_none,79,30,registered,object,23,21,0,2,0,2,0.5,-2,-1,,BROOKLYN-313 SCM-216
+46,separate_none,79,30,registered,rotate,23,21,0,2,0,2,0.5,-2,-1,,BROOKLYN-313 SCM-216
+46,separate_none,79,30,registered,bounded,23,22,0,1,0,1,1.0,-1,0,,SCM-216
+46,separate_schema,22,11,registered,operation,6,5,0,1,0,1,1.0,-1,0,,QPID-2152
+46,separate_schema,22,11,registered,literal,6,5,0,1,0,1,1.0,-1,0,,QPID-2152
+46,separate_schema,22,11,registered,object,6,5,0,1,0,1,1.0,-1,0,,QPID-2152
+46,separate_schema,22,11,registered,rotate,6,5,0,1,0,1,1.0,-1,0,,QPID-2152
+46,separate_schema,22,11,registered,bounded,6,6,0,0,0,0,1.0,0,0,,
+46,separate_total,101,38,registered,operation,29,26,0,3,0,3,0.25,-3,-2,,BROOKLYN-313 QPID-2152 SCM-216
+46,separate_total,101,38,registered,literal,29,26,0,3,0,3,0.25,-3,-2,,BROOKLYN-313 QPID-2152 SCM-216
+46,separate_total,101,38,registered,object,29,26,0,3,0,3,0.25,-3,-2,,BROOKLYN-313 QPID-2152 SCM-216
+46,separate_total,101,38,registered,rotate,29,26,0,3,0,3,0.25,-3,-2,,BROOKLYN-313 QPID-2152 SCM-216
+46,separate_total,101,38,registered,bounded,29,28,0,1,0,1,1.0,-1,0,,SCM-216
+46,twentieth_none,23,10,registered,operation,7,6,0,1,0,1,1.0,-1,0,,GUACAMOLE-1146
+46,twentieth_none,23,10,registered,literal,7,6,0,1,0,1,1.0,-1,0,,GUACAMOLE-1146
+46,twentieth_none,23,10,registered,object,7,6,0,1,0,1,1.0,-1,0,,GUACAMOLE-1146
+46,twentieth_none,23,10,registered,rotate,7,6,0,1,0,1,1.0,-1,0,,GUACAMOLE-1146
+46,twentieth_none,23,10,registered,bounded,7,7,0,0,0,0,1.0,0,0,,
+46,twentieth_schema,16,6,registered,operation,6,6,0,0,0,0,1.0,0,0,,
+46,twentieth_schema,16,6,registered,literal,6,6,0,0,0,0,1.0,0,0,,
+46,twentieth_schema,16,6,registered,object,6,6,0,0,0,0,1.0,0,0,,
+46,twentieth_schema,16,6,registered,rotate,6,6,0,0,0,0,1.0,0,0,,
+46,twentieth_schema,16,6,registered,bounded,6,6,0,0,0,0,1.0,0,0,,
+46,twentieth_total,39,16,registered,operation,13,12,0,1,0,1,1.0,-1,0,,GUACAMOLE-1146
+46,twentieth_total,39,16,registered,literal,13,12,0,1,0,1,1.0,-1,0,,GUACAMOLE-1146
+46,twentieth_total,39,16,registered,object,13,12,0,1,0,1,1.0,-1,0,,GUACAMOLE-1146
+46,twentieth_total,39,16,registered,rotate,13,12,0,1,0,1,1.0,-1,0,,GUACAMOLE-1146
+46,twentieth_total,39,16,registered,bounded,13,13,0,0,0,0,1.0,0,0,,
+46,twentyfirst_none,123,27,registered,operation,52,50,0,2,0,2,0.5,-2,-1,,HTTPASYNC-79 MBUILDCACHE-67
+46,twentyfirst_none,123,27,registered,literal,52,50,0,2,0,2,0.5,-2,-1,,HTTPASYNC-79 MBUILDCACHE-67
+46,twentyfirst_none,123,27,registered,object,52,50,0,2,0,2,0.5,-2,-1,,HTTPASYNC-79 MBUILDCACHE-67
+46,twentyfirst_none,123,27,registered,rotate,52,50,0,2,0,2,0.5,-2,-1,,HTTPASYNC-79 MBUILDCACHE-67
+46,twentyfirst_none,123,27,registered,bounded,52,51,0,1,0,1,1.0,-1,0,,HTTPASYNC-79
+46,twentyfirst_schema,55,5,registered,operation,16,17,1,0,1,0,1.0,0,1,STRATOS-956,
+46,twentyfirst_schema,55,5,registered,literal,16,17,1,0,1,0,1.0,0,1,STRATOS-956,
+46,twentyfirst_schema,55,5,registered,object,16,15,0,1,0,1,1.0,-1,0,,SENTRY-1939
+46,twentyfirst_schema,55,5,registered,rotate,16,16,0,0,0,0,1.0,0,0,,
+46,twentyfirst_schema,55,5,registered,bounded,16,16,0,0,0,0,1.0,0,0,,
+46,twentyfirst_total,178,31,registered,operation,68,67,1,2,1,2,1.0,-2,0,STRATOS-956,HTTPASYNC-79 MBUILDCACHE-67
+46,twentyfirst_total,178,31,registered,literal,68,67,1,2,1,2,1.0,-2,0,STRATOS-956,HTTPASYNC-79 MBUILDCACHE-67
+46,twentyfirst_total,178,31,registered,object,68,65,0,3,0,3,0.25,-3,-2,,HTTPASYNC-79 MBUILDCACHE-67 SENTRY-1939
+46,twentyfirst_total,178,31,registered,rotate,68,66,0,2,0,2,0.5,-2,-1,,HTTPASYNC-79 MBUILDCACHE-67
+46,twentyfirst_total,178,31,registered,bounded,68,67,0,1,0,1,1.0,-1,0,,HTTPASYNC-79
+46,uncovered_none,29,18,registered,operation,0,0,0,0,0,0,1.0,0,0,,
+46,uncovered_none,29,18,registered,literal,0,0,0,0,0,0,1.0,0,0,,
+46,uncovered_none,29,18,registered,object,0,0,0,0,0,0,1.0,0,0,,
+46,uncovered_none,29,18,registered,rotate,0,0,0,0,0,0,1.0,0,0,,
+46,uncovered_none,29,18,registered,bounded,0,0,0,0,0,0,1.0,0,0,,
+46,uncovered_schema,9,6,registered,operation,0,0,0,0,0,0,1.0,0,0,,
+46,uncovered_schema,9,6,registered,literal,0,0,0,0,0,0,1.0,0,0,,
+46,uncovered_schema,9,6,registered,object,0,0,0,0,0,0,1.0,0,0,,
+46,uncovered_schema,9,6,registered,rotate,0,0,0,0,0,0,1.0,0,0,,
+46,uncovered_schema,9,6,registered,bounded,0,0,0,0,0,0,1.0,0,0,,
+46,uncovered_total,38,24,registered,operation,0,0,0,0,0,0,1.0,0,0,,
+46,uncovered_total,38,24,registered,literal,0,0,0,0,0,0,1.0,0,0,,
+46,uncovered_total,38,24,registered,object,0,0,0,0,0,0,1.0,0,0,,
+46,uncovered_total,38,24,registered,rotate,0,0,0,0,0,0,1.0,0,0,,
+46,uncovered_total,38,24,registered,bounded,0,0,0,0,0,0,1.0,0,0,,
+46,writer_none,25,18,registered,operation,14,13,0,1,0,1,1.0,-1,0,,SCM-216
+46,writer_none,25,18,registered,literal,14,13,0,1,0,1,1.0,-1,0,,SCM-216
+46,writer_none,25,18,registered,object,14,13,0,1,0,1,1.0,-1,0,,SCM-216
+46,writer_none,25,18,registered,rotate,14,13,0,1,0,1,1.0,-1,0,,SCM-216
+46,writer_none,25,18,registered,bounded,14,13,0,1,0,1,1.0,-1,0,,SCM-216
+46,writer_schema,11,8,registered,operation,3,2,0,1,0,1,1.0,-1,0,,QPID-2152
+46,writer_schema,11,8,registered,literal,3,2,0,1,0,1,1.0,-1,0,,QPID-2152
+46,writer_schema,11,8,registered,object,3,2,0,1,0,1,1.0,-1,0,,QPID-2152
+46,writer_schema,11,8,registered,rotate,3,2,0,1,0,1,1.0,-1,0,,QPID-2152
+46,writer_schema,11,8,registered,bounded,3,3,0,0,0,0,1.0,0,0,,
+46,writer_total,36,24,registered,operation,17,15,0,2,0,2,0.5,-2,-1,,QPID-2152 SCM-216
+46,writer_total,36,24,registered,literal,17,15,0,2,0,2,0.5,-2,-1,,QPID-2152 SCM-216
+46,writer_total,36,24,registered,object,17,15,0,2,0,2,0.5,-2,-1,,QPID-2152 SCM-216
+46,writer_total,36,24,registered,rotate,17,15,0,2,0,2,0.5,-2,-1,,QPID-2152 SCM-216
+46,writer_total,36,24,registered,bounded,17,16,0,1,0,1,1.0,-1,0,,SCM-216
