@@ -1,5 +1,11 @@
 # RCA graph atlas — 2026-12-19
 
+[The call audit](results/sites58.csv) reconciles 21,208,607 explicit sites across both projections of 287 snapshots. The walker visits 21,208,604. [The other three](whole/ARROW-SITES.md) are template conditions. [The verifier](atlas/sites58.pl) requires matching tree identities, source and graph coordinates, and no owning method. It keeps these outside the call graph. Another 3,876,569 visited sites still lack a resolved executable target. Run `prove atlas/sites58.t` to check the totals and rejected mismatches.
+
+[Protecting the first ranks](prefix56.md) tests how to keep strong candidates without paths. [Interface declarations](whole/BINDING50.md) avoided seven earlier losses, with one gain in the motivating example.
+
+[The new intake](twentysecond-acquisition.md) covers 4,046 fixed reports. Ten enter the blind comparison. Three come from separate projects before filtering by difficulty. [The completed variable audit](whole/FLOW43.md) covers 287 earlier snapshots.
+
 [The reachability tests](reach52.md) measure the cost of requiring a path and test whether source order changes bindings.
 
 [The log and stack audit](whole/QUALITY43.md) separates missing observations from missing links. [The field initializer check](origins51.md) follows the pre-fix object from creation to read and tests a concrete JDK runtime signal.

@@ -1,0 +1,11 @@
+issue,repo,blobs,raw,words,source,within_raw,within_words,within_source
+CASSANALYTICS-20,cassandra-analytics,1,,,,,,
+CXFXJC-41,cxf-xjc-utils,1,,,,,,
+CXFXJC-35,cxf-xjc-utils,1,,,,,,
+CXFXJC-30,cxf-xjc-utils,1,,,,,,
+ETCH-69,etch,1,,,,,,
+EXTCDI-234,myfaces-extcdi,1,,,,,,
+EXTCDI-50,myfaces-extcdi,9,,,,,,
+GOSSIP-32,incubator-retired-gossip,3,,,,,,
+HUPA-27,james-hupa,1,,,,,,
+MESOS-2161,mesos,1,,,,,,

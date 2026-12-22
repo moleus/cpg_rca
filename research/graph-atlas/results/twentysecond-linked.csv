@@ -1,0 +1,2 @@
+issue,path,mode,object,target,target_id,entries,regular_java
+MESOS-2161,.clang-format,120000,e7aa0844a03b9e2128473c42ae7d5c5493717b4a,support/clang-format,499d0e749e14e50256ae649afa0ced2b04589a0e,1,0

@@ -1,0 +1,11 @@
+issue,repo,dataset,with_uuid,ambiguous,usable,distinct_ids,repeated_ids,bracket_ids,dated_ids,timed_ids,tied_ids
+CASSANALYTICS-20,cassandra-analytics,twentysecond,0,0,0,0,0,0,0,0,0
+CXFXJC-41,cxf-xjc-utils,twentysecond,0,0,0,0,0,0,0,0,0
+CXFXJC-35,cxf-xjc-utils,twentysecond,0,0,0,0,0,0,0,0,0
+CXFXJC-30,cxf-xjc-utils,twentysecond,0,0,0,0,0,0,0,0,0
+ETCH-69,etch,twentysecond,0,0,0,0,0,0,0,0,0
+EXTCDI-234,myfaces-extcdi,twentysecond,0,0,0,0,0,0,0,0,0
+EXTCDI-50,myfaces-extcdi,twentysecond,0,0,0,0,0,0,0,0,0
+GOSSIP-32,incubator-retired-gossip,twentysecond,0,0,0,0,0,0,0,0,0
+HUPA-27,james-hupa,twentysecond,0,0,0,0,0,0,0,0,0
+MESOS-2161,mesos,twentysecond,0,0,0,0,0,0,0,0,0
