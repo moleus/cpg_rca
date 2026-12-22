@@ -1,0 +1,61 @@
+group,left,right,leftHits,rightHits,gained,lost,gains,losses,pReport,pRepo,pFamily
+all,method,owner,57,59,3,1,DRILL-3245 DRILL-6999 PIG-5383,QPID-1144,0.625,0.75,0.75
+all,owner,joint,59,63,4,0,JUDDI-91 NUTCH-2386 PDFBOX-2214 SUREFIRE-2063,,0.125,0.125,0.125
+all,operator,joint,62,63,1,0,PIG-5383,,1,1,1
+all,method,joint,57,63,7,1,DRILL-3245 DRILL-6999 JUDDI-91 NUTCH-2386 PDFBOX-2214 PIG-5383 SUREFIRE-2063,QPID-1144,0.0703125,0.109375,0.109375
+all,rotate,joint,58,63,5,0,JUDDI-91 NUTCH-2386 PDFBOX-2214 PIG-5383 SUREFIRE-2063,,0.0625,0.0625,0.0625
+difficult,method,owner,43,45,2,0,DRILL-3245 PIG-5383,,0.5,0.5,0.5
+difficult,owner,joint,45,49,4,0,JUDDI-91 NUTCH-2386 PDFBOX-2214 SUREFIRE-2063,,0.125,0.125,0.125
+difficult,operator,joint,48,49,1,0,PIG-5383,,1,1,1
+difficult,method,joint,43,49,6,0,DRILL-3245 JUDDI-91 NUTCH-2386 PDFBOX-2214 PIG-5383 SUREFIRE-2063,,0.03125,0.03125,0.03125
+difficult,rotate,joint,44,49,5,0,JUDDI-91 NUTCH-2386 PDFBOX-2214 PIG-5383 SUREFIRE-2063,,0.0625,0.0625,0.0625
+separate,method,owner,32,32,0,0,,,1,1,1
+separate,owner,joint,32,35,3,0,JUDDI-91 NUTCH-2386 SUREFIRE-2063,,0.25,0.25,0.25
+separate,operator,joint,35,35,0,0,,,1,1,1
+separate,method,joint,32,35,3,0,JUDDI-91 NUTCH-2386 SUREFIRE-2063,,0.25,0.25,0.25
+separate,rotate,joint,32,35,3,0,JUDDI-91 NUTCH-2386 SUREFIRE-2063,,0.25,0.25,0.25
+reviewed,method,owner,0,1,1,0,PIG-5383,,1,1,1
+reviewed,owner,joint,1,5,4,0,JUDDI-91 NUTCH-2386 PDFBOX-2214 SUREFIRE-2063,,0.125,0.125,0.125
+reviewed,operator,joint,4,5,1,0,PIG-5383,,1,1,1
+reviewed,method,joint,0,5,5,0,JUDDI-91 NUTCH-2386 PDFBOX-2214 PIG-5383 SUREFIRE-2063,,0.0625,0.0625,0.0625
+reviewed,rotate,joint,0,5,5,0,JUDDI-91 NUTCH-2386 PDFBOX-2214 PIG-5383 SUREFIRE-2063,,0.0625,0.0625,0.0625
+reviewedSeparate,method,owner,0,0,0,0,,,1,1,1
+reviewedSeparate,owner,joint,0,3,3,0,JUDDI-91 NUTCH-2386 SUREFIRE-2063,,0.25,0.25,0.25
+reviewedSeparate,operator,joint,3,3,0,0,,,1,1,1
+reviewedSeparate,method,joint,0,3,3,0,JUDDI-91 NUTCH-2386 SUREFIRE-2063,,0.25,0.25,0.25
+reviewedSeparate,rotate,joint,0,3,3,0,JUDDI-91 NUTCH-2386 SUREFIRE-2063,,0.25,0.25,0.25
+other,method,owner,43,44,1,0,DRILL-3245,,1,1,1
+other,owner,joint,44,44,0,0,,,1,1,1
+other,operator,joint,44,44,0,0,,,1,1,1
+other,method,joint,43,44,1,0,DRILL-3245,,1,1,1
+other,rotate,joint,44,44,0,0,,,1,1,1
+otherFamilies,method,owner,14,14,0,0,,,1,1,1
+otherFamilies,owner,joint,14,14,0,0,,,1,1,1
+otherFamilies,operator,joint,14,14,0,0,,,1,1,1
+otherFamilies,method,joint,14,14,0,0,,,1,1,1
+otherFamilies,rotate,joint,14,14,0,0,,,1,1,1
+otherRepos,method,owner,19,19,0,0,,,1,1,1
+otherRepos,owner,joint,19,19,0,0,,,1,1,1
+otherRepos,operator,joint,19,19,0,0,,,1,1,1
+otherRepos,method,joint,19,19,0,0,,,1,1,1
+otherRepos,rotate,joint,19,19,0,0,,,1,1,1
+allOther,method,owner,57,58,2,1,DRILL-3245 DRILL-6999,QPID-1144,1,1,1
+allOther,owner,joint,58,58,0,0,,,1,1,1
+allOther,operator,joint,58,58,0,0,,,1,1,1
+allOther,method,joint,57,58,2,1,DRILL-3245 DRILL-6999,QPID-1144,1,1,1
+allOther,rotate,joint,58,58,0,0,,,1,1,1
+allOtherRepos,method,owner,21,21,0,0,,,1,1,1
+allOtherRepos,owner,joint,21,21,0,0,,,1,1,1
+allOtherRepos,operator,joint,21,21,0,0,,,1,1,1
+allOtherRepos,method,joint,21,21,0,0,,,1,1,1
+allOtherRepos,rotate,joint,21,21,0,0,,,1,1,1
+allOtherFamilies,method,owner,16,16,0,0,,,1,1,1
+allOtherFamilies,owner,joint,16,16,0,0,,,1,1,1
+allOtherFamilies,operator,joint,16,16,0,0,,,1,1,1
+allOtherFamilies,method,joint,16,16,0,0,,,1,1,1
+allOtherFamilies,rotate,joint,16,16,0,0,,,1,1,1
+near,method,owner,14,14,1,1,DRILL-6999,QPID-1144,1,1,1
+near,owner,joint,14,14,0,0,,,1,1,1
+near,operator,joint,14,14,0,0,,,1,1,1
+near,method,joint,14,14,1,1,DRILL-6999,QPID-1144,1,1,1
+near,rotate,joint,14,14,0,0,,,1,1,1

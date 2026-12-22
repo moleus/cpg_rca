@@ -1,0 +1,4 @@
+wave,issue,names,unmatched,ambiguous,sameStem,observed,uniqueMoved,both,ownerIDs,operatorIDs,before,stack,tabs,namespace,bytes,uri123,uri125,ownerIn,ownerOut,ownerAfter,ownerChanged,ownerUp,methodIn,methodOut,methodAfter,methodChanged,methodUp,operatorIn,operatorOut,operatorAfter,operatorChanged,operatorUp,jointIn,jointOut,jointAfter,jointChanged,jointUp,rotateIn,rotateOut,rotateAfter,rotateChanged,rotateUp
+sixteenth,FREEMARKER-42,0,0,0,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0
+sixteenth,MARMOTTA-298,2,2,0,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,6007 6766 8455 8854,5635 6987 9310 9326,10,3022,11,,,10,0,0,,,10,0,0,,,10,0,0
+sixteenth,MARMOTTA-657,1,1,0,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,1375 7215 10289 10786,9137 9386 9526 9528,10,4267,21,,,10,0,0,,,10,0,0,,,10,0,0

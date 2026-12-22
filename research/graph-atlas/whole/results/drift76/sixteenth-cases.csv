@@ -1,0 +1,4 @@
+wave,issue,repo,group,separate,labels,candidates,distant,owner,method,operator,joint,rotate,ownerN,ownerEdits,methodN,methodEdits,operatorN,operatorEdits,jointN,jointEdits,rotateN,rotateEdits
+sixteenth,FREEMARKER-42,freemarker,distant,1,1,7634,3323,3323,3323,3323,3323,3323,0,0,0,0,0,0,0,0,0,0
+sixteenth,MARMOTTA-298,marmotta,near,1,1,9567,8577,8577,8577,8577,8577,8577,0,0,11,0,0,0,0,0,0,0
+sixteenth,MARMOTTA-657,marmotta,near,1,1,11843,10270,10270,10270,10270,10270,10270,0,0,21,0,0,0,0,0,0,0

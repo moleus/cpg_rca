@@ -1,0 +1,9 @@
+wave,issue,names,unmatched,ambiguous,sameStem,observed,uniqueMoved,both,ownerIDs,operatorIDs,before,stack,tabs,namespace,bytes,uri123,uri125,ownerIn,ownerOut,ownerAfter,ownerChanged,ownerUp,methodIn,methodOut,methodAfter,methodChanged,methodUp,operatorIn,operatorOut,operatorAfter,operatorChanged,operatorUp,jointIn,jointOut,jointAfter,jointChanged,jointUp,rotateIn,rotateOut,rotateAfter,rotateChanged,rotateUp
+fifteenth,CELEBORN-1424,2,2,0,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,273 1385 2187 2188,1670 1705 2100 3324,10,1726,7,,,10,0,0,,,10,0,0,,,10,0,0
+fifteenth,CELEBORN-2248,3,2,1,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,829 1618 2388 2878,1017 1041 1076 1407,10,4619,16,,,10,0,0,,,10,0,0,,,10,0,0
+fifteenth,HOP-4059,0,0,0,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0
+fifteenth,HOP-4189,0,0,0,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0
+fifteenth,HOP-4489,0,0,0,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0
+fifteenth,OODT-427,0,0,0,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0
+fifteenth,OODT-7,0,0,0,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0
+fifteenth,PLC4X-163,5,5,0,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,1200 5611 6030,3243 4167 4741,10,2921,28,,,10,0,0,,,10,0,0,,,10,0,0

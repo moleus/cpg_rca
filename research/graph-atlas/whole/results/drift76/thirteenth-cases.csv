@@ -1,0 +1,7 @@
+wave,issue,repo,group,separate,labels,candidates,distant,owner,method,operator,joint,rotate,ownerN,ownerEdits,methodN,methodEdits,operatorN,operatorEdits,jointN,jointEdits,rotateN,rotateEdits
+thirteenth,HTTPCLIENT-1340,httpcomponents-client,near,1,3,5380,2957,2957,2957,2957,2957,2957,0,0,0,0,0,0,0,0,0,0
+thirteenth,HTTPCLIENT-2364,httpcomponents-client,distant,1,1,6779,22,22,22,22,22,22,0,0,0,0,0,0,0,0,0,0
+thirteenth,IVY-257,ant-ivy,distant,1,1,2538,645,645,645,645,645,645,0,0,0,0,0,0,0,0,0,0
+thirteenth,IVY-59,ant-ivy,near,1,1,1496,801,801,801,801,801,801,0,0,0,0,0,0,0,0,0,0
+thirteenth,JDO-246,db-jdo,unreached,1,2,23324,550,550,550,550,550,550,0,0,0,0,0,0,0,0,0,0
+thirteenth,PARQUET-363,parquet-java,distant,1,3,6257,26,26,26,26,26,26,0,0,0,0,0,0,0,0,0,0

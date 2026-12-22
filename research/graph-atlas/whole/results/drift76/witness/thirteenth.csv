@@ -1,0 +1,7 @@
+wave,issue,names,unmatched,ambiguous,sameStem,observed,uniqueMoved,both,ownerIDs,operatorIDs,before,stack,tabs,namespace,bytes,uri123,uri125,ownerIn,ownerOut,ownerAfter,ownerChanged,ownerUp,methodIn,methodOut,methodAfter,methodChanged,methodUp,operatorIn,operatorOut,operatorAfter,operatorChanged,operatorUp,jointIn,jointOut,jointAfter,jointChanged,jointUp,rotateIn,rotateOut,rotateAfter,rotateChanged,rotateUp
+thirteenth,HTTPCLIENT-1340,0,0,0,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0
+thirteenth,HTTPCLIENT-2364,0,0,0,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0
+thirteenth,IVY-257,0,0,0,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0
+thirteenth,IVY-59,0,0,0,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0
+thirteenth,JDO-246,0,0,0,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0
+thirteenth,PARQUET-363,0,0,0,0,0,0,0,,,10,0,0,0,0,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0,,,10,0,0
