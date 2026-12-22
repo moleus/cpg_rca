@@ -1,5 +1,7 @@
 # RCA graph atlas — 2026-12-19
 
+[The invocation audit](sites77.md) accounts for 826 missing visits in 16 of the 41 reviewed graphs. [The cloud replay of operation and stack clues](whole/DRIFT76.md) gained five historical Top-10 hits. All five came from cases that informed those rules. The other 104 difficult reports stayed at 44 hits.
+
 [The review of 41 misses](review75.md) links each patch to a possible cause and a measurement that could test it. [Branch competition](whole/BRANCHES72.md) gained one report and lost four on the difficult historical group. [The frame and operation study](drift76.md) checks whether a different outer class or a missing precondition can explain some of the misses.
 
 [Locals and fields](variables74.md) can provide alternative paths. Among 801 directly edited methods, 28 require both categories of link and four keep a path if either category alone is removed. [Starting points](starts73.md) account for 1,964 complete snapshots. In 562 reports there is no matched starting method. [Stack coordinates](coordinates70.md) bound how many misses a change to the extracted frames alone could address.
