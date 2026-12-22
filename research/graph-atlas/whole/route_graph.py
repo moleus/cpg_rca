@@ -155,6 +155,9 @@ class Graph:
                 assert all(trees[v][i]==(p,edge) for i,(d,p,edge) in via.items() if p)
                 for i,r in scores.items():
                     assert best.get(i,(-1,0))==r[2*v:2*v+2]
+        else:
+            assert view=="prior"
+            self.prior_trees = trees
         return scores
 
     def roots(self,mode):
