@@ -1,0 +1,7 @@
+group,unit,n,declared,eligible,exact_reach,exact_positive,exact_usable,wide_reach,wide_positive,wide_usable,call_reach,call_positive,call_usable,data_reach,agreement_reach,data_positive,agreement_positive,data_usable,agreement_usable
+seventeenth,reports,10,10,10,8,7,7,8,8,8,10,10,10,8,8,8,8,8,8
+seventeenth,edits,24,24,24,17,13,13,16,16,16,24,24,24,17,17,17,17,17,17
+behavior,reports,10,8,8,6,5,5,5,5,5,8,8,8,6,6,6,6,6,6
+behavior,edits,12,12,12,8,7,7,7,7,7,12,12,12,8,8,8,8,8,8
+eighteenth,reports,4,4,4,1,0,0,1,0,0,4,4,4,1,1,0,0,0,0
+eighteenth,edits,8,8,8,1,0,0,1,0,0,6,6,6,1,1,0,0,0,0
