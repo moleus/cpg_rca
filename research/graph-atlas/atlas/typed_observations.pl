@@ -16,12 +16,14 @@ use Time::HiRes qw(sleep);
 my $root=shift or die 'expected intake root';
 my $joined=@ARGV && $ARGV[0] eq '--joined';
 my $property=@ARGV && $ARGV[0] eq '--properties';
-die 'unexpected argument' if @ARGV && ((!$joined && !$property) || @ARGV>1);
+my $http=@ARGV && $ARGV[0] eq '--http';
+my $later=$joined || $property || $http;
+die 'unexpected argument' if @ARGV && (!$later || @ARGV>1);
 my (%want,%expected,%seen,%skip);
 $skip{'QPID-8477'}=1;
 $skip{$_->{issue}}=1 for grep {$_->{label} eq 'unassessed'} rows('results/failed-cases.csv');
 my @files=('wrapped',map {"wrapped-$_"} qw(thirteenth fourteenth fifteenth sixteenth));
-push @files,'wrapped-seventeenth' if $joined || $property;
+push @files,'wrapped-seventeenth' if $later;
 for my $file (@files) {
     for my $r (rows("results/$file.csv")) {
         my ($q,$w)=@$r{qw(issue wave)};
@@ -32,8 +34,11 @@ for my $file (@files) {
         $expected{$q}=$r->{desc_sha256};
     }
 }
-die 'group' unless keys(%expected)==($joined || $property ? 298 : 288);
-print $property ? "wave,issue,logs,headers,properties,logs_only,headers_only\n" : $joined ? "wave,issue,lines,joined,entries,extra,extra_errors\n" : "wave,issue,messages,casts,unique_casts\n";
+die 'group' unless keys(%expected)==($later ? 298 : 288);
+print $http ? "wave,issue,context,explicit,code\n"
+    : $property ? "wave,issue,logs,headers,properties,logs_only,headers_only\n"
+    : $joined ? "wave,issue,lines,joined,entries,extra,extra_errors\n"
+    : "wave,issue,messages,casts,unique_casts\n";
 for my $w (sort keys %want) {
     for my $prefix (sort keys %{$want{$w}}) {
         my @pages=$w eq 'original' ? glob("$root/jira-all-*.json") : glob("$root/$w/jira/$prefix/*.json");
@@ -44,6 +49,20 @@ for my $w (sort keys %want) {
             my ($q,$text)=@{decode_json($_)};
             $text//='';
             die $q if $seen{$q}++ || sha256_hex(encode_utf8($text)) ne $expected{$q};
+            if ($http) {
+                my ($logs,$headers)=observations($text);
+                my %codes;
+                my ($context,$explicit)=(0,0);
+                for my $l (@$logs,@$headers) {
+                    ++$context if $l=~/\b(?:HTTP\S*|status|response)\b/i && $l=~/\b[45]\d\d\b/;
+                    while ($l=~m{\bHTTP(?:/\d(?:\.\d)?)?(?:\h+(?:response|status)(?:\h+code)?)?\h*[:=]?\h+([45]\d\d)\b}ig) {
+                        ++$codes{$1};
+                        ++$explicit;
+                    }
+                }
+                print join(',',$w,$q,$context,$explicit,join(' ',sort keys %codes)),"\n";
+                next;
+            }
             if ($property) {
                 my ($l,$x)=observations($text);
                 print join(',',$w,$q,scalar(@$l),scalar(@$x),scalar(@{properties($l,$x)}),

@@ -1,0 +1,14 @@
+use strict;
+use warnings FATAL => 'all';
+use Digest::SHA qw(sha256_hex);
+use Fcntl qw(O_WRONLY O_CREAT O_EXCL);
+my ($dest)=@ARGV;
+die "expected build directory" unless @ARGV==1 && -d $dest;
+open my $in,'<:raw','whole/Whole.java' or die $!;
+my $source=do { local $/; <$in> };
+close $in or die $!;
+die "Whole revision" unless sha256_hex($source) eq '4745276622ed19915d1d11d6241cb029ee1e43394600ffc2492ab1d53f08c554';
+die "hook" unless ($source=~s/^            g\.output\(\);$/            PathMass.run(g);\n            g.output();/mg)==1;
+sysopen my $h,"$dest/Whole.java",O_WRONLY|O_CREAT|O_EXCL or die $!;
+print $h $source;
+close $h or die $!;

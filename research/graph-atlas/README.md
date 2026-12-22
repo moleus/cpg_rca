@@ -1,5 +1,13 @@
 # RCA graph atlas — 2026-12-19
 
+[The route replay](whole/results/routes/summary.csv) gives 72 hits in 228 historical reports against 75 for the registered reference. On ten development reports it gives five against four. [Audit](atlas/route_counts.t) · [FOP-3129 alternatives](whole/results/route18/branches.csv). The last step of a 53-edge path has four choices, including an edited line at 567. The stored witness goes to 704.
+
+[Repeated writes](repeated-writes.md) recover one known collection writer at rank one. The different-getter control produces the same result and there are no other gains in the 14 reports.
+
+[Multi-path scoring](path-mass.md) and the [next independent test](nineteenth-inputs.md) are registered for evaluation. The new comparison combines evidence from calls and data flow while retaining every method.
+
+[Stack recovery](frame-sites.md) finds previously missing method observations in six of 65 reports without a logger or stack method. Four name an edit directly. None belongs to the primary off-stack group.
+
 [Four new remote failures](eighteenth-review.md) yielded two Top 10 hits against one initially. The [registered ranking](eighteenth-inputs.md) retained every candidate. Filtering by the bounded data path would lose all eight edited methods. [All 35 pre-fix snapshots](whole/results/eighteenth/source-content.csv) account for 59,708 Java file occurrences. [A further 32 repositories](next-projects.md) passed the initial identity check.
 
 [Where paths land](line-contact.md) verifies a request crossing a field, a constructor parameter, a local and a return in SLIDER-905. Only one of 24 edits is reached on a modified old line. [A serialization clue](property-diagnostic.md) moves one method from rank 202 to first. It occurs in only one of 298 reports.
