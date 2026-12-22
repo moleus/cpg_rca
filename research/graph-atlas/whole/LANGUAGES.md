@@ -34,3 +34,11 @@ done
 To stream an individual graph locally, take ISSUE, FILE and GRAMMAR from a files.csv.xz receipt. Run `python3 -Bm whole.language_check emit "$Q" "$ISSUE" "$FILE" "$GRAMMAR"` and pipe to sha256sum. The stream is revalidated on emission.
 
 The direct control tags a name from its immediate parent only. In Go that yielded zero potential writes because the left operands occur inside expression lists. The second pass carries roles through selected wrappers and to the named member of a selector, keeping its receiver separate. It also distinguishes unnamed syntax tokens from identifiers. The control checks the identity of every input, parser diagnostic count and tree size before comparing the two sets of role counts. The difference measures extraction sensitivity. It cannot measure accuracy without independent labels.
+
+## Coverage and diagnostics
+
+The native layer verifies all 2,126 paths missing from the first parser pass. The second layer verifies all 122 additional JVM paths and 10,740 script paths. Neither pass depends on inclusion in the ranking. The [project breakdown](results/languages/diagnostics.csv) keeps both path occurrences and distinct blob IDs per grammar. The ALL rows deduplicate within a grammar across repositories. A shared file can have different surrounding trees.
+
+The largest limitations are grammar coverage and role recognition. Of 1,060 SQL paths, 1,017 have diagnostics. Repeated files contribute but the proportion remains high at 191 of 203 distinct SQL blobs. Groovy has diagnostics in 62 of 66 paths and 23 of 25 distinct blobs. No operation should rely on complete declarations in these trees. SQL and Kotlin have call-site nodes but no named call edges under the current tagger. In Bash a variable assignment is tagged as a possible write, which leaves no declaration match for the spelling groups. Those limits are visible in the [per-language counts](results/languages/other-summary.csv) and [control](results/languages/other-control.csv).
+
+The graph stores structure and candidate name links. It does not merge same-spelled identifiers between languages, infer dynamic dispatch, or treat a file without diagnostics as correctly bound. A file matching the test heuristic may be a fixture or a reference output.
