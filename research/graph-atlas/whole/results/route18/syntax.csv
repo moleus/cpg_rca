@@ -1,0 +1,5 @@
+issue,path_id,line,column,code,production,in_file_root,in_file_edit,in_root,in_edit,methods
+TUSCANY-2229,83,74,9,compiler.err.illegal.start.of.type,1,0,0,0,0,
+TUSCANY-2229,83,77,12,compiler.err.preview.feature.disabled.plural,1,0,0,0,0,270
+TUSCANY-2229,83,213,1,compiler.err.expected4,1,0,0,0,0,
+TUSCANY-2229,83,19,1,compiler.err.unnamed.class.should.not.have.package.declaration,1,0,0,0,0,
