@@ -1,0 +1,6 @@
+factory,runtime,error
+newFixedThreadPool,java.util.concurrent.ThreadPoolExecutor,java.util.concurrent.ThreadPoolExecutor
+newCachedThreadPool,java.util.concurrent.ThreadPoolExecutor,java.util.concurrent.ThreadPoolExecutor
+newSingleThreadExecutor,java.util.concurrent.Executors$AutoShutdownDelegatedExecutorService,java.util.concurrent.Executors$AutoShutdownDelegatedExecutorService
+newScheduledThreadPool,java.util.concurrent.ScheduledThreadPoolExecutor,java.util.concurrent.ScheduledThreadPoolExecutor
+newSingleThreadScheduledExecutor,java.util.concurrent.Executors$DelegatedScheduledExecutorService,java.util.concurrent.Executors$DelegatedScheduledExecutorService
