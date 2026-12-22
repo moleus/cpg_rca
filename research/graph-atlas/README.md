@@ -1,8 +1,10 @@
 # RCA graph atlas — 2026-12-19
 
+[The next test](twentieth-inputs.md) freezes the ranking and 43 project heads before collecting reports. [Direct edit ownership](enclosing-sensitivity.md) removes the only primary hit on the previous six cases. [Native graph coverage](file-coverage.md#native-declarations-and-value-paths) and [line movement](first-exit.md#does-the-line-that-starts-the-path-change) test two assumptions about data flow.
+
 [The independent review](nineteenth-review.md) traces the only primary Top 10 hit to a constructor enclosing the edited callback. The callback ranks 14th. [Controlled executions](state-trials.md) test field lifetime, local aliases and repeated writes.
 
-[Distance results](distance-results.md) show five gains on 145 distant or disconnected reports, with 23 losses on 83 nearby reports. The score based only on the two recorded graph profiles has a worst-tie ceiling of 50/145. [The next comparison](recurrent-plan.md) tests methods that score highly across different reports.
+[Distance results](distance-results.md) show five gains on 145 distant or disconnected reports, with 23 losses on 83 nearby reports. The score based only on the two recorded graph profiles has a worst-tie ceiling of 50/145. [Penalizing methods that recur](recurrent-results.md) lost three hits overall.
 
 [Source grouping and rotating observations](scope-results.md) recover many compiler bindings. All 28 edited Synapse methods retain their original distances.
 

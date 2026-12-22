@@ -40,6 +40,19 @@ For each distinct projected frame position, match its file stem, method name and
 
 Among 265 assessed reports, 1,643 of 1,649 matching positions are unambiguous. A patch touches the enclosing method of 114. Of these, 105 correspond to a labelled declaration and nine to excluded test-tree positions across six reports. None of the latter six are strict. This check is limited to projected frames and saved roots. It provides no basis to relabel the cohort or credit extra hits.
 
+## Does the line that starts the path change?
+
+[Compare the removed line with additions](results/old-lines.csv) for the 58 compatible, assessed shortest receiver paths starting on an old edited line in 29 reports. Each diff is checked against its recorded hash. No entire line recurs byte for byte within its hunk. Two do after trimming outer whitespace. Across all additions in the same file the counts are three and six. Of the 51 starts with a checkable identifier on the removed line, 16 retain that identifier in the same hunk. This is a text check, so a retained name can still refer to another object.
+
+Ten paths reach a logging sink. Five rely on a receiver step. The other five avoid recorded unbound accesses, control steps, receiver steps and unresolved calls.
+
+* In ZOOKEEPER-1898 the call on 670 reappears on 643 after trimming whitespace. In ZOOKEEPER-2307 the two epoch assignments move from 2102 and 2108 to 2104 and 2110 unchanged. Movement can change write order. Retain all three candidates.
+* In ZOOKEEPER-907 the constructor arguments including `sessionId` on line 456 survive the change to how the request owner is set. In FLINK-18242 the factory assignment changes. Only the former belongs to the strict set among these last two paths.
+
+A traversable path from a changed line can carry an unchanged value. These tests cannot establish the value seen on a failing run. They make no exclusions from the ranking.
+
+Run `perl atlas/old_lines.pl "$W/review-original/diffs" | cmp - results/old-lines.csv` and `prove atlas/data_paths.t` from the atlas directory.
+
 ## Replay
 
 Run from the atlas directory. Use the same issue pages and zero-context diff cache as the [previous audit](witness-contact.md).

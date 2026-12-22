@@ -1,0 +1,174 @@
+{
+  "AMATERASU": [
+    "incubator-retired-amaterasu",
+    "b2eec0a0dc3de0368e8f7fea37c7d956c24c2f77"
+  ],
+  "AXIS": [
+    "axis-axis1-java",
+    "41f3b4e8d04e310ca81f86b92630ab2c11d608bd"
+  ],
+  "CHAINSAW": [
+    "logging-chainsaw",
+    "f77be3c3c742e3a99bcbc52357943ffeca4a7cf5"
+  ],
+  "CLEREZZA": [
+    "clerezza",
+    "a14071609b751843277e8d0dcc0fb52230a98712"
+  ],
+  "CLI": [
+    "commons-cli",
+    "dd32fcc838cc5f7ad19e9848d0fc964a6013b345"
+  ],
+  "CODEC": [
+    "commons-codec",
+    "5062e9e76815a6414a06a6b908808388676ca5fe"
+  ],
+  "DAFFODIL": [
+    "daffodil",
+    "2add613a52ba74338cad5fac75474bea64c0c359"
+  ],
+  "DATALAB": [
+    "incubator-datalab",
+    "743c36f7afbe7aa3cedb04ff3e4f2a890931966e"
+  ],
+  "DATASKETCHES": [
+    "datasketches-java",
+    "cc3d6318a391ef983f18498970bebbd2e5426301"
+  ],
+  "DBUTILS": [
+    "commons-dbutils",
+    "1c2cf7b2e87f058f787e906a306a501c79a61778"
+  ],
+  "DDLUTILS": [
+    "ddlutils",
+    "408ed74e935d509e87885e5acfb1b2f1acd02f9c"
+  ],
+  "DIRAPI": [
+    "directory-ldap-api",
+    "289cb974de6865e5b760d39bc325c64287e557af"
+  ],
+  "DIRECTMEMORY": [
+    "directmemory",
+    "4c3d85d594b81d3576ab986dae86f26916bf2b19"
+  ],
+  "DIRSTUDIO": [
+    "directory-studio",
+    "195ee516fd03a13ac4b70c18c3f61dc792163ca8"
+  ],
+  "DL": [
+    "distributedlog",
+    "083eddb9d5a255e0303255f12cd2d681e49d2f53"
+  ],
+  "FILEUPLOAD": [
+    "commons-fileupload",
+    "766ed531e07c4a64585e7246a17705100aa5dd07"
+  ],
+  "GEOMETRY": [
+    "commons-geometry",
+    "548c489f93a8bd5ed7decd2c83d3de2c9dddb13a"
+  ],
+  "GLUTEN": [
+    "incubator-gluten",
+    "d60dbfe16084cfcdb266d1424e6ae9fe0fa73736"
+  ],
+  "GUACAMOLE": [
+    "guacamole-client",
+    "ec7a4b46903a1c0867c3ab9d7eccd6c8d58955a1"
+  ],
+  "HAWQ": [
+    "hawq",
+    "e9d43144f7e947e071bba48871af9da354d177d0"
+  ],
+  "HERTZBEAT": [
+    "hertzbeat",
+    "b16676d1d6f80ab49e387420945765902f7e65c4"
+  ],
+  "IMAGING": [
+    "commons-imaging",
+    "5ac9a81a44c75634145f6d0d0335a5d3c7eb4336"
+  ],
+  "IVYDE": [
+    "ant-ivyde",
+    "d8ef5c20880c920772cdc970d16c118d143d9c29"
+  ],
+  "JXPATH": [
+    "commons-jxpath",
+    "41e1a8dc55033d02f0959ba761a64a75fe206316"
+  ],
+  "MAVIBOT": [
+    "directory-mavibot",
+    "ac6a5dcdc6eaa27fb70f9131e434e8f5dcc9fd29"
+  ],
+  "MRQL": [
+    "incubator-retired-mrql",
+    "fb470340658cfb06a44c2a2d573d8b1047bb8786"
+  ],
+  "MYRIAD": [
+    "incubator-myriad",
+    "9bd85f6d3c80cb7424c5886b872e2fe67d870bfa"
+  ],
+  "NEETHI": [
+    "ws-neethi",
+    "ec7e212fd87d689e9b5c73f7fa8046083dec2042"
+  ],
+  "NETBEANS": [
+    "netbeans",
+    "1f86e084045bddfe6800fe5303b0d8c1e15d8289"
+  ],
+  "NLPCRAFT": [
+    "incubator-nlpcraft",
+    "343f9fe5f4e0ddca74086e5e71ca2c6d996c4560"
+  ],
+  "OGNL": [
+    "commons-ognl",
+    "d68688db98e904c068316625269cac85d4c9be9e"
+  ],
+  "PULSAR": [
+    "pulsar",
+    "f00d3bfdb7ebb627a26e66faa71e0e921f6fc6b7"
+  ],
+  "SCXML": [
+    "commons-scxml",
+    "3c732fd520ef25dc04eff0f93f299397b31689c9"
+  ],
+  "STREAMPARK": [
+    "incubator-streampark",
+    "aa9cc9f2d1771f3a249e4b5d44c47481011a303e"
+  ],
+  "SUBMARINE": [
+    "submarine",
+    "7a1d551798c6785fc68fe028fc46f74c3ee6976d"
+  ],
+  "TEXT": [
+    "commons-text",
+    "a346c30d8881a8cf3895c8bf77e43ac5eea8cc7c"
+  ],
+  "TRB": [
+    "turbine-core",
+    "c1ae3bff418e6ee37d4bddac2be86e3b3af54700"
+  ],
+  "TUWENI": [
+    "incubator-tuweni",
+    "0852e0b01ad126b47edae51b26e808cb73e294b1"
+  ],
+  "VALIDATOR": [
+    "commons-validator",
+    "4e377788879a0ea0b5d716346fbd7e6e08506cac"
+  ],
+  "VELTOOLS": [
+    "velocity-tools",
+    "1554da5cc2a08c56499d600efa964f91a75b9eb1"
+  ],
+  "VYSPER": [
+    "mina-vysper",
+    "8db133fe19412105f289f3cdd05083299f5134d6"
+  ],
+  "XMLSCHEMA": [
+    "ws-xmlschema",
+    "b44463e2bd0d98396cca04fa63bbb1f4329420f0"
+  ],
+  "YOKO": [
+    "geronimo-yoko",
+    "e1e6d270dab5ef037aca55802103ad68ea53267b"
+  ]
+}
