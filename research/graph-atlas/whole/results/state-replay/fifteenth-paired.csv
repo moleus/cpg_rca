@@ -1,0 +1,9 @@
+issue,repo,group,separate,labels,typed,writer_count,registered,distant,soft,qualified,writers,shifted,state
+CELEBORN-1424,celeborn,distant,1,1,0,0,80,43,61,61,61,61,61
+CELEBORN-2248,celeborn,unreached,1,3,0,0,1,1,1,1,2,1,2
+HOP-4059,hop,near,1,9,0,5,43,95,54,55,55,55,56
+HOP-4189,hop,near,1,1,0,0,1,34009,5,5,7,5,7
+HOP-4489,hop,near,1,1,0,1,1,33105,5,5,4,5,4
+OODT-427,oodt,distant,1,2,0,0,3,3,3,3,3,3,3
+OODT-7,oodt,distant,1,1,0,1,7,5,5,5,1,5,1
+PLC4X-163,plc4x,distant,1,2,0,0,1937,1751,1836,1836,1836,1836,1836
