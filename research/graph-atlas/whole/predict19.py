@@ -13,6 +13,7 @@ from threadpoolctl import threadpool_limits
 from atlas import predict19 as previous
 from atlas import nineteenth_policy as policy
 from atlas.ninth_graph import cache, by_key, prod, production_for, sources, wave, dest
+from whole.parser19 import parser
 from whole.mass19 import SCRATCH, ROOT, digest, read, save, row_hash
 
 MODELS=previous.MODELS+("mass_exact","mass_wide","mass_call","mass_data","mass_agreement")
@@ -113,7 +114,8 @@ def collect(repeat):
             files=sources(pin) if any(previous.expanded(record)) or any(previous.rules.screen(record)) else {}
             for r in rows:
                 r[0]=""
-            scores,channels,info,marks,recovered=rank(rows,terms,weights,files,record,mass,production_for(wave,prod))
+            with parser(checks[key][0]["parser"]):
+                scores,channels,info,marks,recovered=rank(rows,terms,weights,files,record,mass,production_for(wave,prod))
             del files
             for r in rows:
                 r[0]=key

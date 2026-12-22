@@ -12,6 +12,7 @@ from atlas.ninth_graph import (Worker, observations, sources, production_for, pr
                                wave, dest, by_key)
 from atlas.nineteenth_policy import CHANNELS
 from whole.choice import HEADER
+from whole.parser19 import parser, statuses
 from whole.body_signal import row_hash
 
 ROOT=Path("whole/results/nineteenth")
@@ -123,7 +124,8 @@ def run():
     src={r["issue"]:r for r in read(ROOT/"source-content.csv")}
     pins=by_key(wave+"-census")
     assert len(pins)==70 and pins.keys()==src.keys()==graphs.keys()
-    worker=Worker(heap=5400,cpus=3,extra=True,log_info=True)
+    tags=statuses()
+    active=worker=None
     reports=[]
     try:
         with lzma.open(ROOT/"methods.tsv.xz","rt") as f:
@@ -137,11 +139,17 @@ def run():
                 receipt=SCRATCH/(k+".json")
                 path=SCRATCH/(k+".json.gz")
                 if not receipt.exists():
-                    stream,summary,values=scan(worker,k,rows,g,pins[k],src[k]["path_content_sha256"])
+                    if tags[k]!=active:
+                        if worker is not None:
+                            worker.close()
+                        active=tags[k]
+                        worker=Worker(heap=5400,cpus=3,extra=True,log_info=True)
+                    with parser(active):
+                        stream,summary,values=scan(worker,k,rows,g,pins[k],src[k]["path_content_sha256"])
                     blob=gzip.compress(json.dumps(values,separators=(",",":")).encode(),mtime=0)
                     path.write_bytes(blob)
                     tmp=receipt.with_suffix(".writing")
-                    tmp.write_text(json.dumps([dict(**key,stream=stream,credits=digest(blob),**{c:v for c,v in r.items() if c!="issue"}) for r in summary]))
+                    tmp.write_text(json.dumps([dict(**key,parser=active,stream=stream,credits=digest(blob),**{c:v for c,v in r.items() if c!="issue"}) for r in summary]))
                     tmp.replace(receipt)
                 meta=json.loads(receipt.read_bytes())
                 assert [r["channel"] for r in meta]==list(CHANNELS)
@@ -150,7 +158,8 @@ def run():
                 print("mass",k,len(rows),flush=True)
                 del rows
     finally:
-        worker.close()
+        if worker is not None:
+            worker.close()
     assert not graphs and len(reports)==210
     save(ROOT/"pathmass.csv",reports)
 

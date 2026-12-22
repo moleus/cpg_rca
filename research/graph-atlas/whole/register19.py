@@ -47,7 +47,7 @@ def family(k):
         prior_hits=sum(r["primary"]*(0<r["initialized"]<=10) for r in subset)))
     write_csv(dest/"families.csv",projects)''')])
     install("recent_stages.pl","recent_stages.pl",[("eighteenth","nineteenth")])
-    install("body_project.py","body19.py",[('keys = [r["issue"] for r in cohort if r["primary"] == "1"]',
+    install("body_project.py","body19.py",[('folder / "eligibility.csv"','folder / "root-counts.csv"'),('keys = [r["issue"] for r in cohort if r["primary"] == "1"]',
                                            'keys = sorted(census)')])
     # Full cases and their processing order are defined by the manifest alone.
     install("intake18_predict.py","predict19.py",[
