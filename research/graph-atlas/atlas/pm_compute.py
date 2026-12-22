@@ -147,6 +147,22 @@ def run():
     ref={r["issue"]:r for r in read(RESULTS/wave/"graphs.csv") if r["view"]=="all"}
     src=keyed(RESULTS/wave/"source-content.csv" if wave=="eighteenth" else LINE/"sources.csv")
     pins=by_key(wave+"-census")
+    assert not os.getenv("JAVA_TOOL_OPTIONS")
+    parser=None
+    if wave=="fourteenth":
+        fix=Path(os.environ["PM_PARSER"])
+        compiled=list(fix.rglob("*.class"))
+        assert len(compiled)==1 and compiled[0].name=="VirtualParser$VirtualScanner.class"
+        fingerprint=sha(compiled[0].read_bytes())
+        census=keyed(RESULTS/wave/"parser.csv")
+        stock={r["issue"]:r for r in read(RESULTS/wave/"stock.csv") if r["view"]=="all"}
+        saved=keyed(OUT/"inventory.csv")
+        parser={k:bool(int(census[k]["assertions"])) for k in wanted}
+        assert sum(parser.values())==33
+        for k,r in parser.items():
+            assert stock[k]["parser"]==(fingerprint if r else "stock")
+            assert stock[k]["stock_raw_sha256"]==saved[k]["stream"]
+    recovery=False
     worker=Worker(heap=5400,cpus=3,extra=True,log_info=wave not in LEGACY)
     try:
         for k,rows in batches(wave,wanted):
@@ -156,6 +172,13 @@ def run():
             if receipt.exists():
                 assert sha(node.read_bytes())==json.loads(receipt.read_bytes())[-1]
                 continue
+            if parser and parser[k]!=recovery:
+                worker.close()
+                recovery=parser[k]
+                if recovery:
+                    os.environ["JAVA_TOOL_OPTIONS"]="--patch-module=jdk.compiler="+str(fix)
+                else:
+                    os.environ.pop("JAVA_TOOL_OPTIONS",None)
             t=time.monotonic()
             print(wave,k,"start",len(rows),flush=True)
             data=scan(worker,k,rows,ref[k],pins[k],src[k]["path_content_sha256" if wave=="eighteenth" else "content"])
@@ -168,6 +191,7 @@ def run():
             del data,masses,single
     finally:
         worker.close()
+        os.environ.pop("JAVA_TOOL_OPTIONS",None)
     assert not wanted
     print(wave,"COMPLETE",flush=True)
 
