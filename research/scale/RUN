@@ -1,5 +1,8 @@
-dev
-sealed
-atlas
-# 5: execution order around the failing line, call stack rebuilt upwards from log lines
-# blind for sealed and atlas: labels stay unread until the model is frozen
+kafka
+cassandra
+flink:1
+flink:2
+hadoop:0
+hadoop:1
+hive
+# 5: the rest of the development set, same code as run 51655044881
