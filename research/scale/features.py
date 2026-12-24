@@ -418,7 +418,7 @@ def put(d, k, v):
         d[k] = v
 
 
-def compute(case, history, similar):
+def compute(case, history, similar, evolution=None):
     """Return (names, matrix over all methods, pool mask bits, info)."""
     s, o = case.s, case.o
     F = {}
@@ -596,6 +596,8 @@ def compute(case, history, similar):
         F["g_" + name] = np.log10(case.walk(g, sd) + 1e-9).astype(np.float32)
     F["g_in"] = np.log1p(np.diff(case.up.indptr)).astype(np.float32)
     F["g_out"] = np.log1p(np.diff(case.down.indptr)).astype(np.float32)
+    if evolution:
+        F.update(evolved(case, evolution, frames, seeds))
     ob = np.zeros(case.n, np.float32)
     ob[list(observed)] = 1
     pat = lambda g: sp.csr_matrix((np.ones_like(g.data), g.indices, g.indptr), shape=g.shape)
@@ -654,6 +656,9 @@ def compute(case, history, similar):
     best(F["g_rwr_any"] + 9.0, 600, 2)
     best(F["g_rwr_data"] + 9.0, 500, 2)
     best(np.where(F["g_dep_deep"] < 30, 31 - F["g_dep_deep"], 0), 300, 2)
+    if evolution:
+        for name in ("e_walk", "e_direct", "e_fixes", "e_cases"):
+            best(F[name], 300, 8)
     names = list(F)
     count = lambda mask: int((mask & ok).sum())
     sizes = {f"{g}<={d}": count(F[g] <= d) for g in ("g_any", "g_down_stack", "g_up_stack", "g_down_log", "g_up_log", "g_data_out", "g_data_in")
@@ -666,6 +671,31 @@ def compute(case, history, similar):
             "frame_methods": len({f[3] for f in frames}), "emitters": len(emitters), "logs": len(o["logs"]), "blocks": len(o["blocks"]),
             "throwers": len(throw_message), "test_frames": sum(bool(case.test[f[3]]) for f in frames), "weak": len(weak), "exc": kind, "pool": int((bits > 0).sum())}
     return names, F, bits, info, observed
+
+
+def evolved(case, view, frames, seeds):
+    """History of single methods (m_) and links through earlier changes and earlier bugs to the observed methods (e_)."""
+    s, ids = case.s, view.h.ids
+    top = [path.rsplit("/", 1)[-1][:-5] for path, _ in s.files]
+    own = np.fromiter((ids.get((top[s.m_file[i]], s.m(i)[M_NAME]), -1) for i in range(case.n)), np.int64, case.n)
+    take = lambda v: np.where(own >= 0, np.asarray(v)[np.maximum(own, 0)], 0).astype(np.float32)
+    F = {}
+    for name, v in zip(("changes", "fixes", "year", "age"), view.churn()):
+        F["m_" + name] = take(v)
+    F["m_age"][own < 0] = 5000
+    start = defaultdict(float)
+    for m, w in seeds.items():
+        if own[m] >= 0:
+            start[int(own[m])] += w
+    for name, v in zip(("direct", "fixes", "strongest", "walk"), view.together(start)):
+        F["e_" + name] = take(v)
+    places = {ids[p] for p in {(top[s.m_file[f[3]]], s.m(f[3])[M_NAME]) for f in frames} if p in ids}
+    past = view.cases(places)
+    v = np.zeros(view.h.n + 1, np.float32)
+    for k, x in past.items():
+        v[k] = x
+    F["e_cases"] = take(v)
+    return F
 
 
 def takewhile_equal(a, b):

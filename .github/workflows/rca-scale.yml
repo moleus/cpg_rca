@@ -66,7 +66,7 @@ jobs:
           name: ${{ matrix.part }}-labels-${{ matrix.name }}-${{ matrix.shard }}
           path: out/labels-*.jsonl
           retention-days: 60
-      - if: matrix.flags != ''
+      - if: contains(matrix.flags, 'graphs')
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.part }}-graphs-${{ matrix.name }}-${{ matrix.shard }}

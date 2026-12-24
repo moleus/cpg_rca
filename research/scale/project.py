@@ -24,6 +24,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import scipy.sparse as sp
 
+import evolution
 import features
 import javafacts
 import observe
@@ -293,7 +294,7 @@ def save_graph(path, case, truth):
                         truth=np.array(sorted(truth), np.int32))
 
 
-def run(name, worker, cases, repo, history, past, changes, out, graphs):
+def run(name, worker, cases, repo, history, past, evolved, changes, out, graphs):
     blobs, cache, store = Blobs(repo), features.FileCache(), {}
     writer, tables = None, 0
     report = (out / f"labels-{name}-{worker}.jsonl").open("w")
@@ -335,7 +336,8 @@ def run(name, worker, cases, repo, history, past, changes, out, graphs):
                 continue
             snap.build()
             case = features.Case(snap, [sha for _, sha in files], cache, c["obs"], c["summary"], blobs)
-            names, F, bits, info, observed = features.compute(case, history.at(c["time"]), past.at(c["time"], c["key"]))
+            names, F, bits, info, observed = features.compute(case, history.at(c["time"]), past.at(c["time"], c["key"]),
+                                                             evolved.at(c["time"], c["key"]) if evolved else None)
             truth, outside, edited_files = truth_of(snap, changes.get(c["fix"], {}))
             rows = np.flatnonzero(bits)
             meta = {"case": pa.array([c["key"]] * len(rows)).dictionary_encode(), "method": pa.array(rows.astype(np.int32)),
@@ -380,6 +382,7 @@ def main():
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--graphs", action="store_true", help="also store the graph of every bug whose true methods were not observed")
+    p.add_argument("--evolution", action="store_true", help="also compute features from the history of single methods")
     a = p.parse_args()
     sys.setrecursionlimit(20000)
     conf = {k: v for part in json.loads((HERE / "projects.json").read_text()).values() for k, v in part.items()}[a.name]
@@ -413,8 +416,12 @@ def main():
         mine = mine[:: max(1, len(mine) // a.limit)][:a.limit]
     history = History(repo, issues)
     past = PastBugs(sorted((v[2], k, issues[k]["summary"] + " " + issues[k]["description"], changed[k]) for k, v in links.items() if changed[k]))
+    t0 = time.time()
+    evolved = evolution.Evolution(repo, issues, links, observe.parse) if a.evolution else None
+    if evolved:
+        print("history of", evolved.n, "methods in", len(evolved.time), "commits,", len(evolved.past), "earlier bugs with a stack,", round(time.time() - t0), "s", flush=True)
     step = math.ceil(len(mine) / a.jobs) or 1
-    ps = [Process(target=run, args=(a.name, f"{a.shard}-{j}", mine[j * step:(j + 1) * step], repo, history, past, changes, a.out, a.graphs)) for j in range(a.jobs)]
+    ps = [Process(target=run, args=(a.name, f"{a.shard}-{j}", mine[j * step:(j + 1) * step], repo, history, past, evolved, changes, a.out, a.graphs)) for j in range(a.jobs)]
     for x in ps:
         x.start()
     for x in ps:

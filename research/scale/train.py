@@ -32,7 +32,7 @@ PARAMS = dict(objective="lambdarank", learning_rate=0.05, num_leaves=31, min_dat
               bagging_freq=1, lambda_l2=5.0, lambdarank_truncation_level=20, label_gain=[0, 1], max_bin=127, verbose=-1, deterministic=True,
               force_row_wise=True)
 ROUNDS, SEEDS, SAMPLE, MAX_TRUTH = 400, 3, 500, 10
-RELATIVE = ("f_bm", "t_bm", "g_near", "f_past", "t_past", "f_hist_together", "g_rwr")
+RELATIVE = ("e_", "f_bm", "t_bm", "g_near", "f_past", "t_past", "f_hist_together", "g_rwr")
 
 
 def projects(part):
@@ -62,7 +62,7 @@ def hard(r):
     return not any(t["observed"] for t in r["truth"])
 
 
-def load(data, names, truth, sample=0, seed=0, beyond=False):
+def load(data, names, truth, sample=0, seed=0, beyond=False, pool=3):
     """Yield (project, case key, columns {name: array}, y). Rows found only through the prose of the report are dropped.
 
     beyond: the engineer has already read every observed method, so these rows are dropped too.
@@ -87,7 +87,7 @@ def load(data, names, truth, sample=0, seed=0, beyond=False):
             seen.add(key)
             method = t.column("method").to_numpy()
             y = np.isin(method, [m["method"] for m in r["truth"]])
-            use = (t.column("pool").to_numpy() & 3) > 0
+            use = (t.column("pool").to_numpy() & pool) > 0
             if beyond:
                 if not sample and not hard(r):
                     continue
@@ -107,13 +107,14 @@ def load(data, names, truth, sample=0, seed=0, beyond=False):
 
 
 def design(cols, names, shuffle, seed):
-    """Matrix for one case. shuffle: None, 'all' or 'file' permutes the graph block between methods that were not observed."""
+    """Matrix for one case. shuffle: None, 'all' or 'file' permutes the graph block between methods that were not observed; a tuple names the blocks to permute."""
+    moved = shuffle if isinstance(shuffle, tuple) else ("g_",)
     n = len(cols["method"])
     perm = np.arange(n)
     if shuffle:
         rng = np.random.default_rng(seed)
         free = np.flatnonzero(~cols["observed"])
-        if shuffle == "all":
+        if shuffle != "file":
             perm[free] = rng.permutation(free)
         else:
             order = free[np.argsort(cols["file"][free], kind="stable")]
@@ -125,7 +126,7 @@ def design(cols, names, shuffle, seed):
         if c == "g_in" or c == "g_out":
             x = cols[c]
         else:
-            x = cols[c][perm] if c.startswith("g_") else cols[c]
+            x = cols[c][perm] if c.startswith(moved) else cols[c]
         out.append(x)
         if c.startswith(RELATIVE):
             top = x.max() if n else 0
@@ -134,6 +135,16 @@ def design(cols, names, shuffle, seed):
 
 
 def columns(variant, available):
+    """Named sets, or blocks joined by a plus: f (text, stack, files), m (history of the method), e (links through earlier changes), g (code graph), t (prose).
+
+    A capital letter permutes the block between the candidates of one bug.
+    """
+    if "+" in variant:
+        names, _, extra = variant.partition("-")
+        parts = names.split("+")
+        keep = tuple(x.lower() + "_" for x in parts) + ("c_",)
+        moved = tuple(x.lower() + "_" for x in parts if x.isupper())
+        return [c for c in available if c.startswith(keep) and c not in GROUPS.get(extra, ())], moved or None
     f = [c for c in available if c.startswith(("f_", "c_"))]
     g = [c for c in available if c.startswith("g_")]
     t = [c for c in available if c.startswith("t_")]
@@ -202,6 +213,7 @@ def main():
     p.add_argument("--params", default="{}")
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--save-top", type=int, default=0)
+    p.add_argument("--pool", type=int, default=3, help="bits of the candidate pool: 1 text and files, 2 code graph, 4 prose, 8 earlier changes")
     p.add_argument("--save-scores", action="store_true", help="store the score of every candidate of the test project")
     p.add_argument("--softmax", action="store_true", help="train for the first place with a softmax over the candidates instead of LambdaRank")
     p.add_argument("--beyond", action="store_true", help="rank only methods that were not observed")
@@ -211,10 +223,10 @@ def main():
     test = projects(a.test) if a.test in ("sealed", "atlas") else [a.test]
     train = [x for x in dev if x not in test]
     truth = labels(a.data, set(train) | set(test))
-    fit = list(load(a.data, set(train), truth, sample=SAMPLE, beyond=a.beyond))
+    fit = list(load(a.data, set(train), truth, sample=SAMPLE, beyond=a.beyond, pool=a.pool))
     group = np.array([len(y) for _, _, _, y in fit])
     y = np.concatenate([y for _, _, _, y in fit]).astype(np.int8)
-    available = [c for c in fit[0][2] if c[:2] in ("f_", "g_", "t_", "c_")]
+    available = [c for c in fit[0][2] if c[:2] in ("f_", "g_", "t_", "c_", "m_", "e_")]
     missing = [k for k, r in truth.items() if r["project"] in train and eligible(r) and k not in {x[1] for x in fit}]
     print("train cases", len(fit), "rows", len(y), "reports without a candidate:", len(missing), flush=True)
     models = {}
@@ -241,7 +253,7 @@ def main():
         done = set()
         tops = (a.out / f"top-{a.test}.jsonl").open("w") if a.save_top else None
         kept = []
-        for i, (project, key, c, yy) in enumerate(load(a.data, set(test), truth, beyond=a.beyond)):
+        for i, (project, key, c, yy) in enumerate(load(a.data, set(test), truth, beyond=a.beyond, pool=a.pool)):
             done.add(key)
             for name, s in simple_orders(c).items() if "simple" in a.variants else ():
                 w.writerow([project, key, name, rank_of(s, yy)])

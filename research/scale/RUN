@@ -1,3 +1,4 @@
 dev
 graphs
-# 6: same features as version five, plus the typed graph of every hard bug
+evolution
+# 7: version five plus the history of single methods, and the typed graph of every hard bug
