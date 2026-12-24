@@ -93,7 +93,7 @@ def traced_groups(rec, trace, n, static, lines, frames, entry, ef, ep, runs, pas
     recency = {m: i for i, m in enumerate(sorted(q, key=lambda m: -q[m][2]))}
     for m, (count, start, last, left, depth) in q.items():
         e1[m] = 1
-        order[m] = [math.log1p(count), start / end, math.log1p(end - last), math.log1p(end - max(left, 0)), left < last,
+        order[m] = [math.log1p(count), start / end, math.log1p(max(0, end - last)), math.log1p(max(0, end - max(left, 0))), left < last,
                     depth, recency[m], recency[m] / max(1, len(q)), len(q)]
     order[e1 == 0] = [0, -1, 20, 20, 0, -1, n, 2, len(q)]
     calls = [(u, v) for u, v, _ in first["edges"]]
