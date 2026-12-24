@@ -413,7 +413,7 @@ index aa125f3..82dea4c 100644
          self._return_sites = dict(sites)
          return self._return_sites
 diff --git a/src/offline/flow.py b/src/offline/flow.py
-index cab03e9..d53c170 100644
+index cab03e9..58aed7f 100644
 --- a/src/offline/flow.py
 +++ b/src/offline/flow.py
 @@ -638,6 +638,9 @@ class EntrypointFlow:
@@ -469,7 +469,7 @@ index cab03e9..d53c170 100644
 +            ]
 +            for catch_id in [p for p in parts if structure(p) == "CATCH"]:
 +                inside = {n for n in subtree(catch_id) if n in raw_cfg}
-+                for entry in [n for n in inside if not inside.intersection(raw_cfg.predecessors(n))]:
++                for entry in [n for n in inside if raw_cfg.out_degree(n) and not inside.intersection(raw_cfg.predecessors(n))]:
 +                    for thrower in throwers:
 +                        raw_cfg.add_edge(thrower, entry, condition="exception")
 +
