@@ -94,6 +94,30 @@ class Scale(unittest.TestCase):
         self.assertEqual({name(s, m) for m in d["data"]}, {"Conf.locate"})
         self.assertIn("Conf.setRoot", {name(s, m) for m in d["data_field"]})
 
+    def test_failing_test_reaches_production_code(self):
+        t = b"""package a;
+public class TestStore {
+  @Test public void testRead() {
+    Conf c = new Conf();
+    assertNotNull(c.locate("k"));
+  }
+}
+"""
+        trace = """java.lang.AssertionError: null
+	at org.junit.Assert.fail(Assert.java:86)
+	at a.TestStore.testRead(TestStore.java:5)"""
+        o = observe.parse(trace)
+        others = {"TestStore.java": [("src/test/java/a/TestStore.java", "T")]}
+        self.assertEqual(project.test_sources(o, others), {"src/test/java/a/TestStore.java": "T"})
+        s = Snapshot([("src/main/java/a/Conf.java", javafacts.parse(B)), ("src/test/java/a/TestStore.java", javafacts.parse(t))])
+        s.build()
+        c = features.Case(s, list("BT"), features.FileCache(), o, "", {"B": B, "T": t}.get)
+        frames = c.frames()
+        c.matrices()
+        d = c.dependencies(frames, c.emitters())
+        self.assertIn("Conf.locate", {name(s, m) for m in d["line"]})
+        self.assertFalse(c.body[frames[0][3]])
+
     def test_slice_guard(self):
         root = slices.tree(A)
         m = slices.find_method(root, 7, 14)

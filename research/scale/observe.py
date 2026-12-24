@@ -9,6 +9,7 @@ EXC = re.compile(r"\b((?:[a-z_][\w]*\.)+[A-Z][\w$]*(?:Exception|Error|Throwable|
 LEVEL = re.compile(r"(?<![\w.])(TRACE|DEBUG|INFO|WARN|WARNING|ERROR|FATAL|SEVERE)(?![\w.])")
 TIME = re.compile(r"\d{1,2}:\d{2}:\d{2}|\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{2}")
 AT = re.compile(r"([A-Z][\w$]*)@(\d+)\]")
+QUALIFIED = re.compile(r"\b(?:[a-z][\w]*\.)+([A-Z][\w$]*)")
 LOGGER = re.compile(r"\b((?:[a-z][\w]*\.)+)([A-Z][\w$]*)|\b()([A-Z][\w$]*)(?:\.java)?(?=\s*(?:[:@(\]]|- ))")
 SITE = re.compile(r"[:@(]\s*(?:line )?(\d+)\)?|(?:\.java)?:\w+\((\d+)\)")
 RANK = {"TRACE": 0, "DEBUG": 1, "INFO": 2, "WARN": 3, "WARNING": 3, "ERROR": 4, "FATAL": 5, "SEVERE": 5}
@@ -59,9 +60,9 @@ def parse(description):
             if a:
                 cls, at = a.group(1).split("$")[0], int(a.group(2))
             else:
-                c = LOGGER.search(rest[:160]) or LOGGER.search(line[:lv.start()])
+                c = QUALIFIED.search(rest[:160]) or QUALIFIED.search(line[:lv.start()]) or LOGGER.search(rest[:160]) or LOGGER.search(line[:lv.start()])
                 if c:
-                    cls = (c.group(2) or c.group(4)).split("$")[0]
+                    cls = [g for g in c.groups() if g and g[0].isupper()][0].split("$")[0]
                     n = SITE.match(c.string[c.end():])
                     at = int(n.group(1) or n.group(2) or 0) if n else 0
             logs.append({"level": RANK[lv.group(1)], "cls": cls, "line": at, "msg": rest[:600]})

@@ -1,3 +1,5 @@
+dev
 sealed
 atlas
-# blind feature tables; labels stay unread until the model is frozen
+# 4: sources of failing tests, logger lines, weak starting points
+# blind for sealed and atlas: labels stay unread until the model is frozen

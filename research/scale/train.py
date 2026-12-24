@@ -16,8 +16,8 @@ import pyarrow.parquet as pq
 
 HERE = Path(__file__).parent
 GROUPS = {
-    "distance": ["g_down_stack", "g_up_stack", "g_down_top", "g_up_top", "g_down_log", "g_up_log", "g_up_throw", "g_any"],
-    "walk": ["g_rwr_any", "g_rwr_down", "g_rwr_up", "g_rwr_stack", "g_rwr_log"],
+    "distance": ["g_down_stack", "g_up_stack", "g_down_top", "g_up_top", "g_down_log", "g_up_log", "g_up_throw", "g_any", "g_weak"],
+    "walk": ["g_rwr_any", "g_rwr_down", "g_rwr_up", "g_rwr_stack", "g_rwr_log", "g_rwr_weak"],
     "data": ["g_data_out", "g_data_in", "g_rwr_data", "g_dep_data_field", "g_dep_cond_field", "g_dep_log_data_field", "g_dep_log_cond_field"],
     "lines": ["g_dep_line", "g_dep_data", "g_dep_cond", "g_dep_before", "g_dep_after", "g_dep_log_data", "g_dep_log_cond", "g_dep_deep"],
     "degree": ["g_in", "g_out"],

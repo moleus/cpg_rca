@@ -218,6 +218,30 @@ class PastBugs:
         return similar
 
 
+def test_sources(observation, others):
+    """Test files named in the stack. others: {file name: [(path, sha)]} for sources that are not production code."""
+    out = {}
+    for b in observation["blocks"]:
+        for cls, _, _, _ in b["frames"]:
+            tail = cls.split("$")[0].replace(".", "/") + ".java"
+            for path, sha in others.get(tail.rsplit("/", 1)[-1], ()):
+                if ("/" + path).endswith("/" + tail):
+                    out[path] = sha
+    return dict(list(out.items())[:12])
+
+
+def parents_of(facts, path, others):
+    """Files declaring the direct superclasses of a test class."""
+    out = {}
+    wanted = {t[2][0].split(".")[-1] for t in facts[2] if t[2]}
+    for w in wanted:
+        found = others.get(w + ".java", ())
+        same = [x for x in found if x[0].rsplit("/", 1)[0] == path.rsplit("/", 1)[0]]
+        for p, sha in same or (found if len(found) == 1 else ()):
+            out[p] = sha
+    return out
+
+
 class Blobs:
     def __init__(self, repo):
         self.p = subprocess.Popen(["git", "-C", str(repo), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
@@ -238,7 +262,7 @@ def truth_of(snap, changes):
     out, outside, files = set(), 0, 0
     for path, hs in changes.items():
         fi = by_path.get(path)
-        if fi is None:
+        if fi is None or not production(path):
             continue
         files += 1
         for lines, kind in hs:
@@ -266,18 +290,31 @@ def run(name, worker, cases, repo, history, past, changes, out):
         t0 = time.time()
         try:
             listing = git(repo, "ls-tree", "-r", c["parent"]).decode("utf8", "replace").splitlines()
-            files = []
+            files, others = [], defaultdict(list)
             for line in listing:
                 meta, path = line.split("\t", 1)
-                if path.endswith(".java") and meta.startswith("100") and production(path):
-                    files.append((path, meta.split()[2]))
+                if path.endswith(".java") and meta.startswith("100"):
+                    if production(path):
+                        files.append((path, meta.split()[2]))
+                    else:
+                        others[path.rsplit("/", 1)[-1]].append((path, meta.split()[2]))
+
+            def load(shas):
+                bad = 0
+                for sha in set(shas) - store.keys():
+                    try:
+                        store[sha] = javafacts.parse(blobs(sha))
+                    except (RecursionError, AttributeError, IndexError, TypeError):
+                        store[sha] = ("", [], [], [])
+                        bad += 1
+                return bad
+            tests = test_sources(c["obs"], others)
+            failures += load(tests.values())
+            for path, sha in list(tests.items()):
+                tests.update(parents_of(store[sha], path, others))
+            files += sorted(tests.items())
             keep = {sha for _, sha in files}
-            for sha in keep - store.keys():
-                try:
-                    store[sha] = javafacts.parse(blobs(sha))
-                except (RecursionError, AttributeError, IndexError, TypeError):
-                    store[sha] = ("", [], [], [])
-                    failures += 1
+            failures += load(keep)
             for sha in [s for s in store if s not in keep]:
                 del store[sha]
             cache.keep(keep)

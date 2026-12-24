@@ -7,6 +7,7 @@ import numpy as np
 import scipy.sparse as sp
 
 import slices
+from snapshot import production
 from javafacts import (F_ABSTRACT, F_CATCH, F_CLINIT, F_CTOR, F_FIELD, F_NULLRET, F_PUBLIC, F_STATIC, F_SYNC, M_CALLS, M_END,
                        M_FLAGS, M_LOGS, M_NAME, M_PARAMS, M_START, M_THROWS, M_TOKENS, VOCAB, tokens)
 
@@ -84,7 +85,8 @@ class Case:
         self.offset = np.concatenate([[0], np.cumsum(counts)])
         flags = np.fromiter((snap.m(i)[M_FLAGS] for i in range(self.n)), np.int32, self.n)
         self.flags = flags
-        self.body = ((flags & F_ABSTRACT) == 0) & ((flags & F_FIELD) == 0)
+        self.test = np.array([not production(f[0]) for f in snap.files], bool)[self.file]
+        self.body = ((flags & F_ABSTRACT) == 0) & ((flags & F_FIELD) == 0) & ~self.test
         self.trees = {}
         self.calls_memo = {}
 
@@ -154,7 +156,28 @@ class Case:
                 if m not in out or v[0] > out[m][0]:
                     out[m] = v
         self.log_classes = simple
+        self.weak = {}
+        for j, (_, x) in enumerate(logs):
+            if j in best or not x["cls"]:
+                continue
+            sites = [(int(self.offset[fi] + a), line) for fi in self.by_simple(x["cls"]) for a, _, _, line in self.parts[fi][2]]
+            if x["line"]:
+                near = [(abs(line - x["line"]), m, line) for m, line in sites if abs(line - x["line"]) <= 12]
+                if near:
+                    _, m, line = min(near)
+                    out.setdefault(m, (4, x["level"], j, line))
+                    continue
+            for m in {m for m, _ in sites}:
+                self.weak[m] = max(self.weak.get(m, 0), (1 + x["level"]) / 5 / len({m for m, _ in sites}))
         return out
+
+    def by_simple(self, name):
+        """Files whose top-level class has this simple name."""
+        if not hasattr(self, "simple_files"):
+            self.simple_files = defaultdict(list)
+            for i, (path, _) in enumerate(self.s.files):
+                self.simple_files[path.rsplit("/", 1)[-1][:-5]].append(i)
+        return self.simple_files.get(name, ())
 
     def throwers(self):
         """Throw statements that fit an observed exception: {method: score}."""
@@ -435,13 +458,18 @@ def compute(case, history, similar):
         for k, (cls, method, _, _) in enumerate(b["frames"][:30]):
             for t in set(tokens(cls.split(".")[-1].replace("$", " ") + " " + method)):
                 frm[t] = max(frm[t], 1.0 / (1 + 0.2 * k))
+    tst = defaultdict(float)
+    for f in frames[:20]:
+        if case.test[f[3]]:
+            for t in s.m(f[3])[M_TOKENS]:
+                tst[t] = 1.0
     txt, smm = defaultdict(float), defaultdict(float)
     for t in tokens(case.summary):
         txt[t] = smm[t] = 1.0
     for t in tokens(o["prose"][:6000]):
         txt[t] = max(txt[t], 0.5)
     text = {}
-    for name, q in (("exc", exc), ("log", log), ("frames", frm), ("text", txt), ("summary", smm)):
+    for name, q in (("exc", exc), ("log", log), ("frames", frm), ("test", tst), ("text", txt), ("summary", smm)):
         a, fa = case.bm25(q, 0)
         b, _ = case.bm25(q, 1)
         pre = "t_" if name in ("text", "summary") else "f_"
@@ -490,6 +518,12 @@ def compute(case, history, similar):
     seeds = dict(log_seeds)
     for m, v in stack_seeds.items():
         seeds[m] = max(seeds.get(m, 0), 3 * v)
+    weak = dict(case.weak)
+    for m, v in throw_message.items():
+        weak[m] = max(weak.get(m, 0), min(v, 40) / 40)
+    if sum(weak.values()):
+        for m, v in weak.items():
+            seeds[m] = max(seeds.get(m, 0), (0.5 if seeds else 1.0) * v)
     tops = {f[3] for f in frames if f[2] == 0}
     bottoms = {}
     for f in frames:
@@ -500,6 +534,7 @@ def compute(case, history, similar):
     F["g_down_log"], F["g_up_log"] = case.distance(case.down, emitters, 4), case.distance(case.up, emitters, 4)
     F["g_up_throw"] = case.distance(case.up, throw_message, 3)
     F["g_any"] = case.distance(case.both, observed, 6)
+    F["g_weak"] = case.distance(case.both, weak, 3)
     F["g_data_out"] = case.distance(case.data, observed, 2)
     F["g_data_in"] = case.distance(case.data.T.tocsr(), observed, 2)
     a = case.distance(case.down, set(bottoms.values()) | set(emitters), 6)
@@ -507,7 +542,7 @@ def compute(case, history, similar):
     F["g_between"] = np.where((a < FAR) & (b < FAR), a + b, 2 * FAR).astype(np.float32)
     mixed = (case.both + case.data + case.data.T).tocsr()
     for name, g, sd in (("rwr_any", case.both, seeds), ("rwr_down", case.down, seeds), ("rwr_up", case.up, seeds), ("rwr_data", mixed, seeds),
-                        ("rwr_stack", case.both, stack_seeds), ("rwr_log", case.both, log_seeds)):
+                        ("rwr_stack", case.both, stack_seeds), ("rwr_log", case.both, log_seeds), ("rwr_weak", case.both, weak)):
         F["g_" + name] = np.log10(case.walk(g, sd) + 1e-9).astype(np.float32)
     F["g_in"] = np.log1p(np.diff(case.up.indptr)).astype(np.float32)
     F["g_out"] = np.log1p(np.diff(case.down.indptr)).astype(np.float32)
@@ -555,7 +590,7 @@ def compute(case, history, similar):
     add(ob > 0, 1)
     add((F["f_file_stack"] < 99) | (F["f_file_log"] < 99), 1)
     add((F["f_logger"] > 0) | (F["f_throw_msg"] > 0) | (F["f_throw_type"] > 0.02), 1)
-    for name, k in (("exc", 200), ("log", 200), ("frames", 200)):
+    for name, k in (("exc", 200), ("log", 200), ("frames", 200), ("test", 200)):
         best(text[name], k, 1)
     best(F["f_past_bugs"] * (1 + text["exc"] + text["log"] + text["frames"]), 200, 1)
     best(F["f_hist_together"] * (1 + text["exc"] + text["log"] + text["frames"]), 100, 1)
@@ -563,8 +598,8 @@ def compute(case, history, similar):
     add((F["g_dep_line"] < 30) | (F["g_dep_data"] < 30) | (F["g_dep_cond"] < 30) | (F["g_dep_data_field"] < 30) | (F["g_dep_cond_field"] < 30)
         | (F["g_dep_log_data"] < 30) | (F["g_dep_log_cond"] < 30) | (F["g_dep_log_data_field"] < 30) | (F["g_dep_log_cond_field"] < 30), 2)
     best(np.where(F["g_any"] <= 1, 10 + F["g_rwr_any"], 0), 600, 2)
-    best(F["g_rwr_any"] + 9.0, 400, 2)
-    best(F["g_rwr_data"] + 9.0, 400, 2)
+    best(F["g_rwr_any"] + 9.0, 600, 2)
+    best(F["g_rwr_data"] + 9.0, 500, 2)
     best(np.where(F["g_dep_deep"] < 30, 31 - F["g_dep_deep"], 0), 300, 2)
     names = list(F)
     count = lambda mask: int((mask & ok).sum())
@@ -576,7 +611,7 @@ def compute(case, history, similar):
         sizes["g_dep_" + name] = count(F["g_dep_" + name] < 30) if "g_dep_" + name in F else 0
     info = {"sizes": sizes, "methods": int(ok.sum()), "files": len(s.files), "frames": len(frames), "frames_total": sum(len(b["frames"]) for b in o["blocks"]),
             "frame_methods": len({f[3] for f in frames}), "emitters": len(emitters), "logs": len(o["logs"]), "blocks": len(o["blocks"]),
-            "throwers": len(throw_message), "exc": kind, "pool": int((bits > 0).sum())}
+            "throwers": len(throw_message), "test_frames": sum(bool(case.test[f[3]]) for f in frames), "weak": len(weak), "exc": kind, "pool": int((bits > 0).sum())}
     return names, F, bits, info, observed
 
 
