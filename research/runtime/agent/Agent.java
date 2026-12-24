@@ -195,11 +195,11 @@ public final class Agent {
                 w.println("C\t" + cn.name + "\t" + cn.superName + "\t" + String.join(",", cn.interfaces) + "\t" + cn.sourceFile);
                 for (MethodNode m : cn.methods) {
                     List<Integer> ls = new ArrayList<>();
-                    for (AbstractInsnNode n : m.instructions) if (n instanceof LineNumberNode) ls.add(((LineNumberNode) n).line);
+                    for (AbstractInsnNode n : m.instructions.toArray()) if (n instanceof LineNumberNode) ls.add(((LineNumberNode) n).line);
                     String key = cn.name + " " + m.name + " " + m.desc;
                     w.println("M\t" + key + "\t" + m.access + "\t" + ls.stream().map(String::valueOf).collect(Collectors.joining(",")));
                     int line = 0;
-                    for (AbstractInsnNode n : m.instructions) {
+                    for (AbstractInsnNode n : m.instructions.toArray()) {
                         if (n instanceof LineNumberNode) line = ((LineNumberNode) n).line;
                         else if (n instanceof MethodInsnNode) {
                             MethodInsnNode i = (MethodInsnNode) n;
