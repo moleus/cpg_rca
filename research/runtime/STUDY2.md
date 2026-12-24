@@ -54,5 +54,14 @@ From the theory text (J1 to J5, J9; J6 in phase 2), checked literally:
 Own expectations, from the tables of study 1 only: the graph gain over `flat` (+4.8 points) becomes smaller when the
 executed set is known, and stays above zero; the failing run adds more to `static` than the graph added to `flat`.
 
+The theory text was corrected after a review (version of 2026-12-25 01:34). Changed before any result of this study
+was seen: J4 compares only the order of executed methods; J5 is split in J5a (control group, a true method with
+`ep = P` never gains) and J5b (share of graph wins with `ep/P >= 0.5`); J1 counts execution before the failure, which
+only the phase 2 trace gives.
+
+Added on request, also before any result: every ranker is counted on the 395 bugs of Defects4J v1.2 (a bug that cannot
+be used is a miss), and the main rankers also get 10-fold training inside each project as a second number. The main
+number stays leave one project out.
+
 Already seen before this plan: a sanity check showed that 768 of 777 records have a true method in the coverage of the
 triggering tests, so J1 is not a blind prediction.

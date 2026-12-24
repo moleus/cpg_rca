@@ -32,6 +32,9 @@ TRACED = {
 VARIANTS = dict(LEARNED)
 VARIANTS.update({k + "_notn": tuple(g for g in LEARNED[k] if g != "TN") for k in NOTN})
 VARIANTS.update(TRACED)
+WITHIN = ("flat", "static", "flat_E", "static_E", "flat_S", "static_S", "flat_E1", "static_E1")
+VARIANTS.update({k + "_within": VARIANTS[k] for k in WITHIN})
+FOLDS = 10
 FORMULA_BASES = ("flat", "static", "flat_notn", "static_notn")
 
 
@@ -282,15 +285,27 @@ def formulas(feats, variant, bugs, scores, rows):
 def train(feats, variant, out):
     import lightgbm as lgb
     Path(out).mkdir(exist_ok=True)
-    bugs = load(feats, variant in TRACED)
+    within = variant.endswith("_within")
+    bugs = load(feats, variant.removesuffix("_within") in TRACED)
     data = []
     for b in bugs:
         z = np.load(f"{feats}/{b['project']}-{b['bug']}.npz")
         data.append((np.hstack([z[g] for g in VARIANTS[variant]]), z["y"], z["train"]))
     scores = [None] * len(bugs)
-    for held in sorted({b["project"] for b in bugs}):
-        fit = [i for i, b in enumerate(bugs) if b["project"] != held]
-        test = [i for i, b in enumerate(bugs) if b["project"] == held]
+    if within:
+        order = collections.defaultdict(list)
+        for i, b in enumerate(bugs):
+            order[b["project"]].append(i)
+        folds = []
+        for project, ids in sorted(order.items()):
+            shuffled = np.random.default_rng(len(ids)).permutation(ids)
+            for k in range(min(FOLDS, len(ids))):
+                test = [int(i) for i in shuffled[k::FOLDS]]
+                folds.append((f"{project}/{k}", [i for i in ids if i not in test], test))
+    else:
+        folds = [(held, [i for i, b in enumerate(bugs) if b["project"] != held],
+                  [i for i, b in enumerate(bugs) if b["project"] == held]) for held in sorted({b["project"] for b in bugs})]
+    for held, fit, test in folds:
         X = np.vstack([data[i][0][data[i][2]] for i in fit])
         y = np.concatenate([data[i][1][data[i][2]] for i in fit])
         group = [int(data[i][2].sum()) for i in fit]
@@ -320,6 +335,9 @@ OTHER = [("static", "flat"), ("static_S", "static"), ("flat_S", "flat"), ("stati
 PLAIN = ("ochiai", "tarantula", "jaccard", "dstar", "op")
 
 
+OLD = {"Chart": 26, "Closure": 133, "Lang": 65, "Math": 106, "Mockito": 38, "Time": 27}
+
+
 def report(feats, ranks, out):
     from scipy.stats import binomtest
     Path(out).mkdir(exist_ok=True)
@@ -330,8 +348,7 @@ def report(feats, ranks, out):
         with open(path) as fh:
             table[Path(path).stem] = {(p, int(b)): int(r) for p, b, r in csv.reader(fh)}
     info = {k: b for k, b in zip(keys, bugs)}
-    old = {("Chart", i) for i in range(1, 27)} | {("Lang", i) for i in range(1, 66)} | {("Math", i) for i in range(1, 107)}
-    old |= {("Time", i) for i in range(1, 28)} | {("Closure", i) for i in range(1, 134)} | {("Mockito", i) for i in range(1, 39)}
+    old = {(p, i) for p, last in OLD.items() for i in range(1, last + 1)}
     strata = {"all": keys, "hard": [k for k in keys if info[k]["hard"]],
               "one_test": [k for k in keys if info[k]["runs"] == 1],
               "one_test_hard": [k for k in keys if info[k]["runs"] == 1 and info[k]["hard"]],
@@ -349,6 +366,19 @@ def report(feats, ranks, out):
         w = csv.writer(fh)
         w.writerow("stratum ranker bugs top1 top3 top5 top10 top1_rate top3_rate top5_rate top10_rate mrr".split())
         w.writerows(summary)
+    counted = dict(table)
+    first = Path(__file__).parent / "results" / "ranks.csv"
+    with open(first) as fh:
+        for row in csv.DictReader(fh):
+            for name, value in row.items():
+                if name not in ("project", "bug", "candidates", "hard", "frames", "truth_in_entry_calls", "truth_executed_in_normal_runs"):
+                    counted.setdefault("study1:" + name, {})[(row["project"], int(row["bug"]))] = int(value)
+    with open(Path(out) / "old395.csv", "w") as fh:
+        w = csv.writer(fh)
+        w.writerow(["ranker", "usable_of_395", "top1", "top3", "top5", "top10"])
+        for name, ranks_of in sorted(counted.items()):
+            have = [ranks_of[k] for k in old if k in ranks_of]
+            w.writerow([name, len(have)] + [sum(r <= t for r in have) for t in (1, 3, 5, 10)])
     rng = np.random.default_rng(0)
     pairs = []
     for kind, listed in (("main", MAIN), ("other", OTHER)):
@@ -378,6 +408,12 @@ def report(feats, ranks, out):
         w.writerows(pairs)
     checks = {"J1_true_method_executed": [sum(b["executed"] for b in bugs), len(bugs)],
               "J1_one_test": [sum(b["executed"] for b in bugs if b["runs"] == 1), sum(b["runs"] == 1 for b in bugs)]}
+    cut = []
+    for b in bugs:
+        if b["traced"]:
+            z = np.load(f"{feats}/{b['project']}-{b['bug']}.npz")
+            cut.append(bool(z["e1"][b["truth"]].any()))
+    checks["J1_before_failure_first_test"] = [sum(cut), len(cut)]
     for path in glob.glob(f"{ranks}/**/*.json", recursive=True):
         rows = json.loads(Path(path).read_text())
         v = rows[0]["variant"]

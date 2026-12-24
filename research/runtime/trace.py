@@ -19,8 +19,10 @@ import collect as C
 def dumps(d):
     """Merge the trace and control lines of all JVM dumps, keyed by method."""
     nodes, edges, control, tests, end, frozen = {}, collections.Counter(), collections.Counter(), 0, 0, False
-    for path in glob.glob(f"{d}/*.tsv"):
-        lines = Path(path).read_text(errors="replace").split("\n")
+    files = [Path(path).read_text(errors="replace").split("\n") for path in glob.glob(f"{d}/*.tsv")]
+    # Build steps run under the agent too; in trace mode only the JVM that ran the test freezes its record.
+    tested = [f for f in files if any(line.startswith("QE") and line.endswith("true") for line in f)]
+    for lines in tested or files:
         keys, counts = {}, {}
         for line in lines:
             p = line.split("\t")
