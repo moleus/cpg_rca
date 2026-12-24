@@ -17,6 +17,7 @@ jobs:
       count: ${{ steps.p.outputs.count }}
       bugs: ${{ steps.p.outputs.bugs }}
       from_run: ${{ steps.p.outputs.from_run }}
+      from_run2: ${{ steps.p.outputs.from_run2 }}
       variants: ${{ steps.p.outputs.variants }}
     steps:
       - uses: actions/checkout@v4
@@ -31,6 +32,7 @@ jobs:
           esac >> "$GITHUB_OUTPUT"
           echo "bugs=$bugs" >> "$GITHUB_OUTPUT"
           echo "from_run=$from_run" >> "$GITHUB_OUTPUT"
+          echo "from_run2=$from_run2" >> "$GITHUB_OUTPUT"
           echo "variants=$(cd research/runtime && python3 -c 'import ast,json,re;s=open("rank.py").read();b=s[s.index("FLAT = ("):s.index("def bm25")];g={};exec(b,g);print(json.dumps(list(g["VARIANTS"])))')" >> "$GITHUB_OUTPUT"
   collect:
     needs: plan
@@ -87,6 +89,13 @@ jobs:
           path: records-earlier
           run-id: ${{ needs.plan.outputs.from_run }}
           github-token: ${{ github.token }}
+      - if: needs.plan.outputs.from_run2 != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: records-*
+          path: records-second
+          run-id: ${{ needs.plan.outputs.from_run2 }}
+          github-token: ${{ github.token }}
       - if: needs.plan.outputs.shards != '[]'
         uses: actions/download-artifact@v4
         with:
@@ -94,7 +103,7 @@ jobs:
           path: records
       - run: |
           pip install -q -r research/runtime/requirements.txt
-          python research/runtime/rank.py features records-earlier,records features
+          python research/runtime/rank.py features records-earlier,records-second,records features
       - uses: actions/upload-artifact@v4
         with:
           name: features

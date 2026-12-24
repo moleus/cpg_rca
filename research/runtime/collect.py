@@ -57,6 +57,15 @@ def export(work, prop):
     return value
 
 
+def disambiguate_module(work):
+    """Java 9 added java.lang.Module; an explicit import on the same line keeps old sources compiling and line numbers."""
+    wildcard = b"import com.fasterxml.jackson.databind.*;"
+    for path in work.rglob("*.java"):
+        text = path.read_bytes()
+        if wildcard in text and re.search(rb"\bModule\b", text) and b"import com.fasterxml.jackson.databind.Module;" not in text:
+            path.write_bytes(text.replace(wildcard, wildcard + b" import com.fasterxml.jackson.databind.Module;", 1))
+
+
 def keep_line_numbers(work):
     """Some build files compile without debug information, which drops the line tables that map bytecode to source."""
     for path in work.rglob("*.xml"):
@@ -354,6 +363,8 @@ def collect(project, bug, outdir):
         truth, checked, mismatched = patch_truth(patch, methods, by_file, src)
         rec.update(methods=methods, truth=truth, patch_lines=checked, patch_mismatch=mismatched, triggers=triggers)
         trigger_text = (meta / "trigger_tests" / str(bug)).read_bytes().decode("utf8", "replace")
+        if project == "JacksonDatabind":
+            disambiguate_module(work)
         if project == "Closure":
             keep_line_numbers(work)
         code, out = d4j(["compile", "-w", str(work)])
