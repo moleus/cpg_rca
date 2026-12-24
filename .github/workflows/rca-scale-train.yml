@@ -1,0 +1,70 @@
+name: RCA at scale, training
+
+on:
+  push:
+    branches:
+      - research/rca-scale-2026-12-24
+    paths:
+      - research/scale/TRAIN.json
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      runs: ${{ steps.plan.outputs.runs }}
+      parts: ${{ steps.plan.outputs.parts }}
+      extra: ${{ steps.plan.outputs.extra }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/scale
+      - id: plan
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
+          import json
+          c = json.load(open("research/scale/TRAIN.json"))
+          print("matrix=" + json.dumps([{"test": t, "variants": " ".join(v), "n": i} for t in c["tests"] for i, v in enumerate(c["variants"])]))
+          print("runs=" + " ".join(str(r) for r in c["runs"]))
+          print("parts=" + " ".join(c["parts"]))
+          print("extra=" + c.get("extra", ""))
+          PY
+
+  train:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/scale
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir data
+          for r in ${{ needs.plan.outputs.runs }}; do
+            for p in ${{ needs.plan.outputs.parts }}; do
+              gh run download "$r" -R "$GITHUB_REPOSITORY" -p "$p-*" -D "data/$r" || true
+            done
+          done
+          du -sh data
+      - run: |
+          python research/scale/train.py --data data --test '${{ matrix.test }}' --variants ${{ matrix.variants }} --out out ${{ needs.plan.outputs.extra }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ranks-${{ matrix.test }}-${{ matrix.n }}
+          path: out
+          retention-days: 60
