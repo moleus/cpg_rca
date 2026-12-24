@@ -59,6 +59,21 @@ def paired(a, b, cases, project, k=10, draws=4000, seed=0):
                 high=np.quantile(boot, 0.975), p_project=p_project, better=int((sums > 0).sum()), worse=int((sums < 0).sum()), projects=len(keys))
 
 
+def bits(ranks, methods):
+    """Search effort removed: log2(methods in the project / rank). A true method outside the pool brings nothing."""
+    return np.log2(methods / np.minimum(np.where(ranks >= 10 ** 6, methods, ranks), methods))
+
+
+def paired_bits(a, b, cases, project, methods, draws=4000, seed=0):
+    d = bits(np.array([a.get(c, 10 ** 6) for c in cases], float), methods) - bits(np.array([b.get(c, 10 ** 6) for c in cases], float), methods)
+    names = np.array([project[c] for c in cases])
+    keys = np.unique(names)
+    sums, sizes = np.array([d[names == x].sum() for x in keys]), np.array([(names == x).sum() for x in keys])
+    pick = np.random.default_rng(seed).integers(0, len(keys), (draws, len(keys)))
+    boot = sums[pick].sum(1) / sizes[pick].sum(1)
+    return d.mean(), np.quantile(boot, 0.025), np.quantile(boot, 0.975), stats.wilcoxon(d).pvalue if np.any(d) else 1.0
+
+
 def hill(ranks, share=0.2):
     """Tail index of ranks: P(rank > x) ~ x^-alpha. Smaller alpha, heavier tail."""
     x = np.sort(np.minimum(ranks, 10 ** 5).astype(float))[::-1]
@@ -73,28 +88,33 @@ def main():
     p.add_argument("--part", default="dev")
     p.add_argument("--base", default="flat")
     p.add_argument("--k", type=int, default=10)
+    p.add_argument("--only", nargs="*", help="strata to print")
+    p.add_argument("--variants", nargs="*")
     a = p.parse_args()
     names = set(train.projects(a.part))
     truth = {k: r for k, r in train.labels(a.data, names).items() if train.eligible(r)}
-    ranks = read(a.ranks)
+    ranks = {v: r for v, r in read(a.ranks).items() if not a.variants or v in a.variants}
     s = strata(truth)
     project = {k: r["project"] for k, r in truth.items()}
     order = ["all", "observed", "hard", "hard, stack", "hard, logs only", "hard, text only", "hard d=1", "hard d=2", "hard d=3", "hard d=4-6", "hard no path"]
     for name in order:
         cases = sorted(k for k in truth if name in s[k])
-        if not cases:
+        if not cases or a.only and name not in a.only:
             continue
+        methods = np.array([truth[c]["info"]["methods"] for c in cases], float)
         print(f"\n== {name}: {len(cases)} cases, {len({project[c] for c in cases})} projects")
-        print(f"{'variant':16s} top1  top5  top10 top10%  MRR   median  p90  tail")
+        print(f"{'variant':16s} top1  top5  top10 top10%  MRR   median  p90    bits")
         for v, r in ranks.items():
             x = np.array([r.get(c, 10 ** 6) for c in cases])
             print(f"{v:16s} {(x <= 1).sum():4d}  {(x <= 5).sum():4d}  {(x <= 10).sum():4d}  {100 * (x <= 10).mean():5.1f}  {np.where(x < 10 ** 6, 1 / x, 0).mean():.3f}"
-                  f"  {np.median(x):6.0f} {np.quantile(x, 0.9):7.0f}  {hill(x):.2f}")
+                  f"  {np.median(x):6.0f} {np.quantile(x, 0.9):7.0f}  {bits(x.astype(float), methods).mean():.2f}")
         for v in ranks:
             if v != a.base and a.base in ranks:
                 t = paired(ranks[v], ranks[a.base], cases, project, a.k)
                 print(f"  {v} vs {a.base}: +{t['win']}/-{t['loss']}  diff {100 * t['diff']:+.1f} pp [{100 * t['low']:+.1f}; {100 * t['high']:+.1f}]  p={t['p']:.2g}"
                       f"  projects +{t['better']}/-{t['worse']} of {t['projects']} p={t['p_project']:.3g}")
+                m, lo, hi, pw = paired_bits(ranks[v], ranks[a.base], cases, project, methods)
+                print(f"      bits {m:+.2f} [{lo:+.2f}; {hi:+.2f}] p={pw:.2g}")
 
 
 if __name__ == "__main__":

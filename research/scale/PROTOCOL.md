@@ -66,3 +66,17 @@ the worst 10% of incidents are compared, not the mean rank.
 
 The description can be edited after the fix. The parent of the fix is not the deployed version. A changed method is a
 proxy for the cause. Reports come from users, developers and test runs.
+
+## Amendments made on development data, before any sealed label was read
+
+1. Second task, `beyond`. The engineer has read every observed method and none of them is the cause. Observed methods leave the
+   candidate list, only `hard` reports are scored. This is the question the graph is supposed to answer.
+2. On development data the graph gain sits one call away from the observed methods. The sealed test therefore registers a
+   directional check: gain at distance 1 (`full` over `flat`, Top-10), no claim at distance 2 and more.
+3. Measure of effort in bits: log2(methods in the project / rank of the first true method), 0 when the method is outside the pool.
+   It uses the whole rank distribution and does not depend on the cut at ten. Reported with a bootstrap over projects.
+4. Language model study. A sample of `hard` sealed reports with at least one observed method, even over projects, fixed seed.
+   The same model reorders 30 candidates in three conditions: candidates of `flat`; candidates of `full`; candidates of `full`
+   with one line per candidate that says how the graph connects it to the observed methods. A fourth condition gets no
+   candidates and names methods from memory. Primary comparison: third against first, Top-10 and Top-5, exact paired test.
+5. Robustness: reports whose observed part changed after filing are removed and the primary comparison is repeated.
