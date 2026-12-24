@@ -1,0 +1,42 @@
+{
+ "dev": {
+  "hive": {"repo": "apache/hive", "keys": ["HIVE"]},
+  "hadoop": {"repo": "apache/hadoop", "keys": ["HADOOP", "HDFS", "YARN", "MAPREDUCE"]},
+  "zookeeper": {"repo": "apache/zookeeper", "keys": ["ZOOKEEPER"]},
+  "flink": {"repo": "apache/flink", "keys": ["FLINK"]},
+  "kafka": {"repo": "apache/kafka", "keys": ["KAFKA"]},
+  "hbase": {"repo": "apache/hbase", "keys": ["HBASE"]},
+  "cassandra": {"repo": "apache/cassandra", "keys": ["CASSANDRA"]}
+ },
+ "sealed": {
+  "ignite": {"repo": "apache/ignite", "keys": ["IGNITE"]},
+  "camel": {"repo": "apache/camel", "keys": ["CAMEL"]},
+  "solr": {"repo": "apache/solr", "keys": ["SOLR"]},
+  "phoenix": {"repo": "apache/phoenix", "keys": ["PHOENIX"]},
+  "accumulo": {"repo": "apache/accumulo", "keys": ["ACCUMULO"]},
+  "nifi": {"repo": "apache/nifi", "keys": ["NIFI"]},
+  "storm": {"repo": "apache/storm", "keys": ["STORM"]},
+  "tez": {"repo": "apache/tez", "keys": ["TEZ"]},
+  "cxf": {"repo": "apache/cxf", "keys": ["CXF"]},
+  "activemq": {"repo": "apache/activemq", "keys": ["AMQ"]},
+  "artemis": {"repo": "apache/activemq-artemis", "keys": ["ARTEMIS"]},
+  "calcite": {"repo": "apache/calcite", "keys": ["CALCITE"]},
+  "geode": {"repo": "apache/geode", "keys": ["GEODE"]},
+  "oak": {"repo": "apache/jackrabbit-oak", "keys": ["OAK"]},
+  "drill": {"repo": "apache/drill", "keys": ["DRILL"]},
+  "oozie": {"repo": "apache/oozie", "keys": ["OOZIE"]},
+  "kylin": {"repo": "apache/kylin", "keys": ["KYLIN"]},
+  "pig": {"repo": "apache/pig", "keys": ["PIG"]},
+  "wicket": {"repo": "apache/wicket", "keys": ["WICKET"]},
+  "hudi": {"repo": "apache/hudi", "keys": ["HUDI"]},
+  "iotdb": {"repo": "apache/iotdb", "keys": ["IOTDB"]},
+  "ranger": {"repo": "apache/ranger", "keys": ["RANGER"]},
+  "atlas": {"repo": "apache/atlas", "keys": ["ATLAS"]},
+  "jackrabbit": {"repo": "apache/jackrabbit", "keys": ["JCR"]},
+  "openjpa": {"repo": "apache/openjpa", "keys": ["OPENJPA"]},
+  "derby": {"repo": "apache/derby", "keys": ["DERBY"]},
+  "axis2": {"repo": "apache/axis-axis2-java-core", "keys": ["AXIS2"]},
+  "ofbiz": {"repo": "apache/ofbiz-framework", "keys": ["OFBIZ"]},
+  "groovy": {"repo": "apache/groovy", "keys": ["GROOVY"]}
+ }
+}
