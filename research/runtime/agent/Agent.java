@@ -76,6 +76,13 @@ public final class Agent {
             String top = (dollar < 0 ? name : name.substring(0, dollar)).replace('/', '.');
             boolean isProd = prod.contains(top), isTest = !isProd && test.contains(top);
             if (!isProd && !isTest) return null;
+            if (loader.getClass().getName().endsWith("AntClassLoader")) {
+                try {
+                    loader.getClass().getMethod("addSystemPackageRoot", String.class).invoke(loader, "rt");
+                } catch (Exception e) {
+                    return null;
+                }
+            }
             try {
                 ClassNode cn = new ClassNode();
                 new ClassReader(bytes).accept(cn, ClassReader.EXPAND_FRAMES);

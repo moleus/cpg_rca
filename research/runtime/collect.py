@@ -32,8 +32,12 @@ def sh(cmd, timeout, env=None, cwd=None):
     try:
         out = p.communicate(timeout=timeout)[0]
     except subprocess.TimeoutExpired:
-        os.killpg(p.pid, signal.SIGKILL)
-        out = p.communicate()[0]
+        os.killpg(p.pid, signal.SIGTERM)
+        try:
+            out = p.communicate(timeout=90)[0]
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL)
+            out = p.communicate()[0]
         return -9, out
     return p.returncode, out
 
@@ -51,6 +55,17 @@ def export(work, prop):
     value = Path(path).read_text().strip()
     os.unlink(path)
     return value
+
+
+def keep_line_numbers(work):
+    """Some build files compile without debug information, which drops the line tables that map bytecode to source."""
+    for path in work.rglob("*.xml"):
+        text = path.read_bytes()
+        if b"<javac" not in text:
+            continue
+        fixed = re.sub(rb"<javac\b[^>]*?(?=/?>)", lambda m: re.sub(rb'\s(debug|debuglevel)\s*=\s*"[^"]*"', b"", m.group(0)).replace(
+            b"<javac", b'<javac debug="true" debuglevel="lines,source"', 1), text)
+        path.write_bytes(fixed)
 
 
 class Sources:
@@ -318,6 +333,7 @@ def collect(project, bug, outdir):
         truth, checked, mismatched = patch_truth(patch, methods, by_file, src)
         rec.update(methods=methods, truth=truth, patch_lines=checked, patch_mismatch=mismatched, triggers=triggers)
         trigger_text = (meta / "trigger_tests" / str(bug)).read_bytes().decode("utf8", "replace")
+        keep_line_numbers(work)
         code, out = d4j(["compile", "-w", str(work)])
         if code:
             raise RuntimeError("compile: " + out[-2000:])
@@ -393,7 +409,7 @@ def collect(project, bug, outdir):
         (conf / "skip").write_text("\n".join(sorted(skip)))
         (conf / "out").write_text(str(prof))
         t0 = time.time()
-        code, out = d4j(["test", "-w", str(work)], timeout=1800, env=env)
+        code, out = d4j(["test", "-w", str(work)], timeout=2700, env=env)
         nodes, edges, exits, skipped, ntests, files, truncated = read_dumps(prof)
         failing = re.findall(r"(?m)^\s+- (\S+)", out)
         rec.update(profile_code=code, profile_seconds=round(time.time() - t0), tests_run=ntests, jvms=files,
