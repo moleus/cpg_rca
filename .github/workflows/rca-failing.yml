@@ -34,7 +34,7 @@ jobs:
           esac >> "$GITHUB_OUTPUT"
           pip install -q numpy==2.1.3 scipy==1.14.1 tree-sitter==0.25.2 tree-sitter-java==0.23.5
           cd research/runtime
-          echo "variants=$(TRACED="$trace_runs" python3 -c 'import json,os,rank2;within=[k+"_within" for k in rank2.WITHIN];print(json.dumps(list(rank2.TRACED)+within if os.environ["TRACED"] else [v for v in rank2.VARIANTS if v not in rank2.TRACED and not v.endswith("_within")]))')" >> "$GITHUB_OUTPUT"
+          echo "variants=$(TRACED="$trace_runs$([ "$mode" = trace ] && echo yes)" python3 -c 'import json,os,rank2;within=[k+"_within" for k in rank2.WITHIN];print(json.dumps(list(rank2.TRACED)+within if os.environ["TRACED"] else [v for v in rank2.VARIANTS if v not in rank2.TRACED and not v.endswith("_within")]))')" >> "$GITHUB_OUTPUT"
   trace:
     needs: plan
     if: needs.plan.outputs.shards != '[]'
@@ -92,6 +92,7 @@ jobs:
             i=$((i+1)); gh run download $run -R ${{ github.repository }} -p 'records-*' -D records$i
           done
           mkdir -p traces
+          if [ "${{ needs.plan.outputs.mode }}" = trace ]; then TRACE_RUNS="$TRACE_RUNS $GITHUB_RUN_ID"; fi
           for run in $TRACE_RUNS; do gh run download $run -R ${{ github.repository }} -p 'traces-*' -D traces/$run; done
       - run: |
           pip install -q -r research/runtime/requirements.txt
@@ -145,7 +146,7 @@ jobs:
         with:
           pattern: ranks2-*
           path: ranks
-      - if: needs.plan.outputs.trace_runs != ''
+      - if: needs.plan.outputs.trace_runs != '' || needs.plan.outputs.mode == 'trace'
         uses: actions/download-artifact@v4
         with:
           pattern: ranks2-*
