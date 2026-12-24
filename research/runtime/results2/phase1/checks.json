@@ -1,0 +1,78 @@
+{
+ "J1_true_method_executed": [
+  811,
+  819
+ ],
+ "J1_one_test": [
+  542,
+  547
+ ],
+ "J2_flat_notn": {
+  "top100_executed": 0.14037663191509345,
+  "project_executed": 0.0910247870684082
+ },
+ "J3_flat_notn": {
+  "predicted_top10": 0.5243412994268836,
+  "actual_top10": 0.6446886446886447,
+  "bugs": 819
+ },
+ "J2_static_notn": {
+  "top100_executed": 0.23646942800788956,
+  "project_executed": 0.0910247870684082
+ },
+ "J3_static_notn": {
+  "predicted_top10": 0.6748440813309143,
+  "actual_top10": 0.6788766788766789,
+  "bugs": 819
+ },
+ "J2_flat": {
+  "top100_executed": 0.19535831689677843,
+  "project_executed": 0.0910247870684082
+ },
+ "J3_flat": {
+  "predicted_top10": 0.8028884827226868,
+  "actual_top10": 0.8107448107448108,
+  "bugs": 819
+ },
+ "J2_static": {
+  "top100_executed": 0.25815440969287123,
+  "project_executed": 0.0910247870684082
+ },
+ "J3_static": {
+  "predicted_top10": 0.8080377858661227,
+  "actual_top10": 0.7997557997557998,
+  "bugs": 819
+ },
+ "J4_one_test": {
+  "top1": {
+   "ochiai": 90,
+   "tarantula": 90,
+   "jaccard": 90,
+   "dstar": 90,
+   "op": 90
+  },
+  "top3": {
+   "ochiai": 182,
+   "tarantula": 182,
+   "jaccard": 182,
+   "dstar": 182,
+   "op": 182
+  },
+  "top5": {
+   "ochiai": 229,
+   "tarantula": 229,
+   "jaccard": 229,
+   "dstar": 229,
+   "op": 229
+  },
+  "top10": {
+   "ochiai": 301,
+   "tarantula": 301,
+   "jaccard": 301,
+   "dstar": 301,
+   "op": 301
+  }
+ },
+ "J4_differences_when_true_executed": 0,
+ "J4_bugs_true_executed": 542
+}
