@@ -48,8 +48,10 @@ public final class Agent {
                     e.printStackTrace();
                 }
             }));
+            boolean trace = new File(conf, "trace").exists();
+            rt.getMethod("configure", boolean.class, Set.class).invoke(null, trace, lines(conf, "targets"));
             java.lang.reflect.Method register = rt.getMethod("register", String.class);
-            inst.addTransformer(new Transformer(prod, test, skip, register));
+            inst.addTransformer(new Transformer(prod, test, skip, register, trace));
         }
     }
 
@@ -61,8 +63,10 @@ public final class Agent {
     static final class Transformer implements ClassFileTransformer {
         final Set<String> prod, test, skip;
         final java.lang.reflect.Method register;
+        final boolean trace;
 
-        Transformer(Set<String> prod, Set<String> test, Set<String> skip, java.lang.reflect.Method register) {
+        Transformer(Set<String> prod, Set<String> test, Set<String> skip, java.lang.reflect.Method register, boolean trace) {
+            this.trace = trace;
             this.prod = prod;
             this.test = test;
             this.skip = skip;
@@ -121,6 +125,26 @@ public final class Agent {
             }
             if (annotated || junit3) {
                 head.add(call("testStart", "()V"));
+                if (trace) {
+                    for (AbstractInsnNode n : m.instructions.toArray()) {
+                        int op = n.getOpcode();
+                        if (op >= Opcodes.IRETURN && op <= Opcodes.RETURN) m.instructions.insertBefore(n, call("testExit", "()V"));
+                    }
+                    head.add(call("testEnter", "()V"));
+                    LabelNode start = new LabelNode(), end = new LabelNode();
+                    head.add(start);
+                    m.instructions.insert(head);
+                    m.instructions.add(end);
+                    List<Object> locals = new ArrayList<>();
+                    if ((m.access & Opcodes.ACC_STATIC) == 0) locals.add(cn.name);
+                    for (Type a : Type.getArgumentTypes(m.desc)) locals.add(frameType(a));
+                    if ((cn.version & 0xffff) >= 50)
+                        m.instructions.add(new FrameNode(Opcodes.F_NEW, locals.size(), locals.toArray(), 1, new Object[] {"java/lang/Throwable"}));
+                    m.instructions.add(call("testExit", "()V"));
+                    m.instructions.add(new InsnNode(Opcodes.ATHROW));
+                    m.tryCatchBlocks.add(new TryCatchBlockNode(start, end, end, null));
+                    return;
+                }
                 m.instructions.insert(head);
             }
         }

@@ -23,6 +23,29 @@ public final class Rt {
     static final ConcurrentHashMap<String, LongAdder> SKIPPED = new ConcurrentHashMap<>();
     static final ArrayList<State> STATES = new ArrayList<>();
 
+    static boolean trace;
+    static volatile boolean frozen;
+    static int seq;
+    static int testDepth;
+    static int[] first, lastIn, lastOut, deep;
+    static final java.util.HashSet<String> TARGETS = new java.util.HashSet<>();
+    static final boolean[] TARGET = new boolean[N];
+    static final ArrayList<Integer> CURRENT = new ArrayList<>();
+    static final int[] CONTROL = new int[N];
+    static int controlTests;
+    static volatile boolean hit;
+
+    public static void configure(boolean traceMode, java.util.Set<String> targets) {
+        TARGETS.addAll(targets);
+        if (traceMode) {
+            first = new int[N];
+            lastIn = new int[N];
+            lastOut = new int[N];
+            deep = new int[N];
+            trace = true;
+        }
+    }
+
     static final class State {
         int[] stack = new int[256];
         int depth;
@@ -66,18 +89,32 @@ public final class Rt {
     public static synchronized int register(String key) {
         if (ids >= N) return N - 1;
         KEYS[ids] = key;
+        TARGET[ids] = TARGETS.contains(key);
         return ids++;
     }
 
     public static void enter(int id) {
+        if (frozen) return;
         State s = TL.get();
         COUNT[id]++;
         int e = epoch;
         if (LAST[id] != e) {
             LAST[id] = e;
             TESTS[id]++;
+            if (!TARGETS.isEmpty()) {
+                synchronized (CURRENT) {
+                    CURRENT.add(id);
+                    if (TARGET[id]) hit = true;
+                }
+            }
         }
         int d = s.depth;
+        if (trace) {
+            int q = ++seq;
+            if (first[id] == 0) first[id] = q;
+            lastIn[id] = q;
+            deep[id] = d;
+        }
         if (d > 0) s.add(((long) s.stack[d - 1] << 32) | id, 1);
         if (d == s.stack.length) {
             if (d >= 1 << 16) return;
@@ -88,7 +125,9 @@ public final class Rt {
     }
 
     public static void exit(int id) {
+        if (frozen) return;
         State s = TL.get();
+        if (trace) lastOut[id] = ++seq;
         for (int i = s.depth - 1; i >= 0; i--) {
             if (s.stack[i] == id) {
                 s.depth = i;
@@ -112,7 +151,27 @@ public final class Rt {
         exit(id);
     }
 
+    static void flush() {
+        synchronized (CURRENT) {
+            if (hit) {
+                for (int id : CURRENT) CONTROL[id]++;
+                controlTests++;
+            }
+            CURRENT.clear();
+            hit = false;
+        }
+    }
+
+    public static void testEnter() {
+        testDepth++;
+    }
+
+    public static void testExit() {
+        if (--testDepth == 0 && trace) frozen = true;
+    }
+
     public static void testStart() {
+        flush();
         synchronized (STATES) {
             epoch++;
             started++;
@@ -126,6 +185,7 @@ public final class Rt {
 
     public static void dump(String dir) {
         try {
+            flush();
             if (started == 0 && SKIPPED.isEmpty()) {
                 boolean any = false;
                 for (int i = 0; i < ids && !any; i++) any = COUNT[i] > 0;
@@ -143,6 +203,15 @@ public final class Rt {
                 }
                 for (Map.Entry<String, LongAdder> e : EXITS.entrySet()) w.println("X\t" + e.getKey() + "\t" + e.getValue().sum());
                 for (Map.Entry<String, LongAdder> e : SKIPPED.entrySet()) w.println("S\t" + e.getKey() + "\t" + e.getValue().sum());
+                if (controlTests > 0) {
+                    w.println("CT\t" + controlTests);
+                    for (int i = 0; i < ids; i++) if (CONTROL[i] > 0) w.println("C\t" + i + "\t" + CONTROL[i]);
+                }
+                if (trace) {
+                    w.println("QE\t" + seq + "\t" + frozen);
+                    for (int i = 0; i < ids; i++)
+                        if (first[i] > 0) w.println("Q\t" + i + "\t" + first[i] + "\t" + lastIn[i] + "\t" + lastOut[i] + "\t" + deep[i]);
+                }
                 w.println("END");
             }
         } catch (Throwable t) {
