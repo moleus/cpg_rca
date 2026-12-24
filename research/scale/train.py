@@ -93,8 +93,10 @@ def load(data, names, truth, sample=0, seed=0, beyond=False, pool=3):
                     continue
                 use &= ~t.column("observed").to_numpy()
             allowed = use
+            stands = 1.0
             if sample:
                 neg = np.flatnonzero(use & ~y)
+                stands = max(1.0, len(neg) / sample)
                 pick = neg if len(neg) <= sample else rng.choice(neg, sample, replace=False)
                 use = np.zeros(len(y), bool)
                 use[pick] = True
@@ -103,6 +105,7 @@ def load(data, names, truth, sample=0, seed=0, beyond=False, pool=3):
                     continue
             rows = np.flatnonzero(use)
             cols = {c: t.column(c).to_numpy()[rows] for c in t.column_names if c not in ("case", "name")}
+            cols["weight"] = np.where(y[rows], 1.0, stands)
             yield project, key, cols, y[rows]
 
 
@@ -139,7 +142,7 @@ def columns(variant, available):
 
     A capital letter permutes the block between the candidates of one bug.
     """
-    if "+" in variant:
+    if "+" in variant or variant.partition("-")[0] in ("f", "m", "e", "g", "t"):
         names, _, extra = variant.partition("-")
         parts = names.split("+")
         keep = tuple(x.lower() + "_" for x in parts) + ("c_",)
@@ -179,17 +182,25 @@ def rank_of(score, y):
     return int((score >= score[y].max()).sum())
 
 
-def softmax_loss(pred, ds):
-    """Gradient of -log P(the first place holds any true method) when places are drawn by a softmax over the candidates of one bug."""
-    size = np.asarray(ds.get_group(), np.int64)
-    at = np.concatenate([[0], np.cumsum(size)[:-1]])
-    y = ds.get_label() > 0
-    e = np.exp(pred - np.repeat(np.maximum.reduceat(pred, at), size))
-    p = e / np.repeat(np.add.reduceat(e, at), size)
-    z = np.where(y, pred, -np.inf)
-    t = np.where(y, np.exp(z - np.repeat(np.maximum.reduceat(z, at), size)), 0)
-    q = t / np.repeat(np.add.reduceat(t, at), size)
-    return p - q, np.maximum(p * (1 - p), 1e-6)
+def softmax_loss(every):
+    """Gradient of the softmax loss over the candidates of one bug. every: -sum of ln p over the true methods; otherwise -ln of their total p.
+
+    The weight of a sampled false candidate says how many candidates it stands for.
+    """
+    def loss(pred, ds):
+        size = np.asarray(ds.get_group(), np.int64)
+        at = np.concatenate([[0], np.cumsum(size)[:-1]])
+        share = lambda e: e / np.repeat(np.add.reduceat(e, at), size)
+        y = ds.get_label() > 0
+        e = np.exp(pred - np.repeat(np.maximum.reduceat(pred, at), size))
+        p = share(e * ds.get_weight())
+        if every:
+            m = np.repeat(np.add.reduceat(y.astype(float), at), size)
+            return m * p - y, np.maximum(m * p * (1 - p), 1e-6)
+        z = np.where(y, pred, -np.inf)
+        q = share(np.where(y, np.exp(z - np.repeat(np.maximum.reduceat(z, at), size)), 0))
+        return p - q, np.maximum(p * (1 - p), 1e-6)
+    return loss
 
 
 def simple_orders(c):
@@ -215,7 +226,7 @@ def main():
     p.add_argument("--save-top", type=int, default=0)
     p.add_argument("--pool", type=int, default=3, help="bits of the candidate pool: 1 text and files, 2 code graph, 4 prose, 8 earlier changes")
     p.add_argument("--save-scores", action="store_true", help="store the score of every candidate of the test project")
-    p.add_argument("--softmax", action="store_true", help="train for the first place with a softmax over the candidates instead of LambdaRank")
+    p.add_argument("--loss", choices=["lambda", "every", "any"], default="lambda", help="LambdaRank, or a softmax over the candidates of one bug")
     p.add_argument("--beyond", action="store_true", help="rank only methods that were not observed")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
@@ -226,17 +237,18 @@ def main():
     fit = list(load(a.data, set(train), truth, sample=SAMPLE, beyond=a.beyond, pool=a.pool))
     group = np.array([len(y) for _, _, _, y in fit])
     y = np.concatenate([y for _, _, _, y in fit]).astype(np.int8)
+    weight = None if a.loss == "lambda" else np.concatenate([c["weight"] for _, _, c, _ in fit])
     available = [c for c in fit[0][2] if c[:2] in ("f_", "g_", "t_", "c_", "m_", "e_")]
     missing = [k for k, r in truth.items() if r["project"] in train and eligible(r) and k not in {x[1] for x in fit}]
     print("train cases", len(fit), "rows", len(y), "reports without a candidate:", len(missing), flush=True)
     models = {}
-    params = PARAMS | ({"objective": softmax_loss, "lambda_l2": 1.0} if a.softmax else {}) | json.loads(a.params) | {"num_threads": a.threads}
+    params = PARAMS | ({} if a.loss == "lambda" else {"objective": softmax_loss(a.loss == "every"), "lambda_l2": 1.0}) | json.loads(a.params) | {"num_threads": a.threads}
     for v in a.variants:
         if v == "simple":
             continue
         cols, shuffle = columns(v, available)
         x = np.concatenate([design(c, cols, shuffle, i) for i, (_, _, c, _) in enumerate(fit)])
-        ds = lgb.Dataset(x, y, group=group, params={k: q for k, q in params.items() if not callable(q)}, free_raw_data=True).construct()
+        ds = lgb.Dataset(x, y, group=group, weight=weight, params={k: q for k, q in params.items() if not callable(q)}, free_raw_data=True).construct()
         del x
         models[v] = (cols, shuffle, [lgb.train(params | {"seed": s, "bagging_seed": s, "feature_fraction_seed": s}, ds, a.rounds) for s in range(a.seeds)])
         names = [n for c in cols for n in ([c, c + "~"] if c.startswith(RELATIVE) else [c])]
@@ -266,8 +278,8 @@ def main():
                 if tops:
                     best = np.argsort(-s)[:a.save_top]
                     tops.write(json.dumps({"case": key, "variant": v, "top": [int(c["method"][j]) for j in best], "hit": [bool(yy[j]) for j in best]}) + "\n")
-            if a.save_scores:
-                kept.append(pa.table({"case": pa.array([key] * len(yy)).dictionary_encode(), "method": c["method"], "hit": yy} | scores))
+            if a.save_scores and len(yy):
+                kept.append(pa.table({"case": pa.array([key] * len(yy)).dictionary_encode(), "method": c["method"], "file": c["file"], "hit": yy, "calls": c["g_any"]} | scores))
         if kept:
             pq.write_table(pa.concat_tables(kept).unify_dictionaries(), a.out / f"scores-{a.test}.parquet", compression="zstd")
         for key, r in truth.items():
