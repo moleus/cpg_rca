@@ -92,7 +92,8 @@ def main():
     p.add_argument("--variants", nargs="*")
     a = p.parse_args()
     names = set(train.projects(a.part))
-    truth = {k: r for k, r in train.labels(a.data, names).items() if train.eligible(r)}
+    old = train.panel()
+    truth = {k: r for k, r in train.labels(a.data, names).items() if train.eligible(r) and not (a.part == "sealed" and k in old)}
     ranks = {v: r for v, r in read(a.ranks).items() if not a.variants or v in a.variants}
     s = strata(truth)
     project = {k: r["project"] for k, r in truth.items()}

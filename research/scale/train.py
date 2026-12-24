@@ -39,6 +39,11 @@ def projects(part):
     return list(json.loads((HERE / "projects.json").read_text())[part])
 
 
+def panel():
+    """Reports of the earlier graph atlas. They were already used to compare hand written rules, so the sealed set leaves them out."""
+    return {k for v in json.loads((HERE / "projects.json").read_text())["atlas"].values() for k in v.get("only", ())}
+
+
 def owner(path):
     """Project name from features-NAME-SHARD-WORKER.parquet or labels-NAME-SHARD-WORKER.jsonl."""
     return path.stem.split("-", 1)[1].rsplit("-", 2)[0]
@@ -278,6 +283,9 @@ def main():
                 if tops:
                     best = np.argsort(-s)[:a.save_top]
                     tops.write(json.dumps({"case": key, "variant": v, "top": [int(c["method"][j]) for j in best], "hit": [bool(yy[j]) for j in best]}) + "\n")
+            if "flat" in scores and "full" in scores and len(yy):
+                place = lambda v: np.argsort(np.argsort(-scores[v].to_numpy(), kind="stable"), kind="stable")
+                w.writerow([project, key, "turn", rank_of(-np.minimum(2 * place("full"), 2 * place("flat") + 1), yy)])
             if a.save_scores and len(yy):
                 kept.append(pa.table({"case": pa.array([key] * len(yy)).dictionary_encode(), "method": c["method"], "file": c["file"], "hit": yy, "calls": c["g_any"]} | scores))
         if kept:

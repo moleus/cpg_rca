@@ -80,3 +80,20 @@ proxy for the cause. Reports come from users, developers and test runs.
    with one line per candidate that says how the graph connects it to the observed methods. A fourth condition gets no
    candidates and names methods from memory. Primary comparison: third against first, Top-10 and Top-5, exact paired test.
 5. Robustness: reports whose observed part changed after filing are removed and the primary comparison is repeated.
+
+## Freeze, 2026-12-25, before any sealed label was read
+
+6. Frozen model: LambdaRank with the parameters in `train.py` at this commit, trained on the seven development repositories, tables of
+   version five. Variants `flat`, `full`, `shuffled`, `shufflefile`, and `turn` (the lists of `full` and `flat` read in turn, no repeats).
+   On development data other losses (softmax, LambdaRank without normalisation), a two level model of near and far causes, weighted sums
+   of the two rankers, the history of single methods and links through earlier common changes did not beat `full` (all p > 0.05 in Top-10),
+   so none of them enters the test.
+7. Reports of the earlier graph atlas that belong to sealed repositories are left out of the sealed set. They are scored only in the `atlas` set.
+8. Primary test: task `beyond`, `full` against `flat`, Top-10. The directional check at distance 1 is the second test; it is read only as a
+   description when the first one fails. Everything else is descriptive.
+9. The theory made predictions with a refutation rule each. `predictions.py` states the rules in code and was written before the sealed
+   labels were read. They cover: where the gain sits (G1, G2, C2), its spread between projects (G4), the shape of the hit curve (G5, G6),
+   the depth for half of the bugs (G10), reading two lists in turn (G8), the size of the neighbourhood (C4), order of execution (B1),
+   the path between two observed points as an unsafe filter (B5, A-P5), and callers against callees with and without a stack (E-P4).
+10. A test that flips signs by project is not exact when the models of the projects share training data. On development data
+   the bound min(1, K * smallest p of a project) is reported instead. On the sealed set one frozen model is used, so the test is valid there.

@@ -1,6 +1,5 @@
-{"runs": [51672429687], "parts": ["dev"], "tests": ["zookeeper", "cassandra", "kafka", "hbase", "flink", "hadoop", "hive"],
- "jobs": {"evo": {"variants": ["f", "f+m", "f+m+e", "f+m+E"], "extra": "--beyond --pool 11 --save-scores"},
-          "evograph": {"variants": ["f+g", "f+m+g", "f+m+e+g", "f+m+E+G"], "extra": "--beyond --pool 11 --save-scores"},
-          "every": {"variants": ["f", "f+g", "f+m+e+g"], "extra": "--beyond --pool 11 --save-scores --loss every"},
-          "any": {"variants": ["f", "f+g", "f+m+e+g"], "extra": "--beyond --pool 11 --save-scores --loss any"},
-          "plain": {"variants": ["f", "f+g"], "extra": "--beyond --pool 11 --save-scores --params '{\"lambdarank_norm\":false}'"}}}
+{"runs": [51655044881, 51660076640, 51661545292], "parts": ["dev", "sealed", "atlas"], "tests": ["sealed", "atlas"],
+ "jobs": {"beyond": {"variants": ["simple", "flat", "full"], "extra": "--beyond --save-top 100"},
+          "control": {"variants": ["shuffled", "shufflefile"], "extra": "--beyond"},
+          "main": {"variants": ["simple", "flat", "full"]},
+          "prose": {"variants": ["flattext", "fulltext"], "extra": "--beyond"}}}
