@@ -1,7 +1,8 @@
 {
- "note": "development, leave one repository out, tables of run 4",
+ "note": "development, leave one repository out, tables of version five",
  "runs": [
-  51649420099
+  51655044881,
+  51660076640
  ],
  "parts": [
   "dev"
@@ -23,19 +24,13 @@
     "full"
    ]
   },
-  "control": {
-   "variants": [
-    "shuffled",
-    "shufflefile"
-   ]
-  },
   "beyond": {
    "variants": [
     "simple",
     "flat",
     "full"
    ],
-   "extra": "--beyond --save-top 30"
+   "extra": "--beyond --save-top 100"
   },
   "beyondcontrol": {
    "variants": [
@@ -44,19 +39,17 @@
    ],
    "extra": "--beyond"
   },
-  "drop": {
+  "beyonddrop": {
    "variants": [
-    "full-distance",
-    "full-walk",
+    "full-order",
     "full-data"
    ],
    "extra": "--beyond"
   },
-  "drop2": {
+  "beyondtext": {
    "variants": [
-    "full-lines",
-    "full-narrow",
-    "full-text"
+    "flattext",
+    "fulltext"
    ],
    "extra": "--beyond"
   }
