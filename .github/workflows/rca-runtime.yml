@@ -37,6 +37,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
+      max-parallel: 7
       matrix:
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
@@ -98,6 +99,7 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
+      max-parallel: 7
       matrix:
         variant: ${{ fromJSON(needs.plan.outputs.variants) }}
     steps:
