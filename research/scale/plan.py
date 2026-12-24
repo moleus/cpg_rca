@@ -1,0 +1,23 @@
+"""Expand the RUN file into a job matrix. RUN lines: dev, sealed, or project names."""
+
+import json
+from pathlib import Path
+
+HERE = Path(__file__).parent
+SHARDS = {"hive": 3, "hadoop": 3, "flink": 3, "hbase": 2, "camel": 3, "ignite": 2, "geode": 2, "nifi": 2}
+
+
+def main():
+    parts = json.loads((HERE / "projects.json").read_text())
+    wanted = [x for x in (HERE / "RUN").read_text().split() if not x.startswith("#")]
+    jobs = []
+    for part, projects in parts.items():
+        for name in projects:
+            if part in wanted or name in wanted:
+                n = SHARDS.get(name, 1)
+                jobs += [{"part": part, "name": name, "shard": i, "shards": n} for i in range(n)]
+    print("matrix=" + json.dumps(jobs))
+
+
+if __name__ == "__main__":
+    main()
