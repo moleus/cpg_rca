@@ -281,7 +281,19 @@ def truth_of(snap, changes):
     return out, outside, files
 
 
-def run(name, worker, cases, repo, history, past, changes, out):
+def save_graph(path, case, truth):
+    """Typed edges, observed places and true methods of one bug, for experiments with other walks."""
+    s, (frames, emitters) = case.s, case.seen
+    over = [(m, t) for m in range(case.n) if case.body[m] for t in s.overrides(m)]
+    np.savez_compressed(path, call_ptr=case.down.indptr, call_to=case.down.indices, call_w=case.down.data.astype(np.float16),
+                        read_ptr=case.data.indptr, read_to=case.data.indices, read_w=case.data.data.astype(np.float16),
+                        over=np.array(over, np.int32).reshape(-1, 2), m_file=case.file, m_type=np.array(s.m_type, np.int32), body=case.body,
+                        frames=np.array([(b, k, m, at) for b, _, k, m, at, _ in frames], np.int32).reshape(-1, 4),
+                        logs=np.array([(m, v[1], v[2], v[3]) for m, v in emitters.items()], np.int32).reshape(-1, 4),
+                        truth=np.array(sorted(truth), np.int32))
+
+
+def run(name, worker, cases, repo, history, past, changes, out, graphs):
     blobs, cache, store = Blobs(repo), features.FileCache(), {}
     writer, tables = None, 0
     report = (out / f"labels-{name}-{worker}.jsonl").open("w")
@@ -336,6 +348,8 @@ def run(name, worker, cases, repo, history, past, changes, out):
                 writer = pq.ParquetWriter(out / f"features-{name}-{worker}.parquet", table.schema, compression="zstd", compression_level=9)
             writer.write_table(table.cast(writer.schema))
             tables += 1
+            if graphs and 1 <= len(truth) <= 10 and not truth & set(observed):
+                save_graph(out / "graphs" / f"{c['key']}.npz", case, truth)
             dist = F["g_any"]
             report.write(json.dumps({"key": c["key"], "project": name, "created": c["created"], "fix": c["fix"], "parent": c["parent"], "info": info,
                                      "outside": outside, "edited_files": edited_files, "changed_files": len(changes.get(c["fix"], {})),
@@ -365,11 +379,12 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--graphs", action="store_true", help="also store the graph of every bug whose true methods were not observed")
     a = p.parse_args()
     sys.setrecursionlimit(20000)
     conf = {k: v for part in json.loads((HERE / "projects.json").read_text()).values() for k, v in part.items()}[a.name]
     a.work.mkdir(parents=True, exist_ok=True)
-    a.out.mkdir(parents=True, exist_ok=True)
+    (a.out / "graphs").mkdir(parents=True, exist_ok=True)
     repo = a.work / f"{a.name}.git"
     if not repo.exists():
         subprocess.run(["git", "clone", "-q", "--bare", f"https://github.com/{conf['repo']}.git", str(repo)], check=True)
@@ -399,7 +414,7 @@ def main():
     history = History(repo, issues)
     past = PastBugs(sorted((v[2], k, issues[k]["summary"] + " " + issues[k]["description"], changed[k]) for k, v in links.items() if changed[k]))
     step = math.ceil(len(mine) / a.jobs) or 1
-    ps = [Process(target=run, args=(a.name, f"{a.shard}-{j}", mine[j * step:(j + 1) * step], repo, history, past, changes, a.out)) for j in range(a.jobs)]
+    ps = [Process(target=run, args=(a.name, f"{a.shard}-{j}", mine[j * step:(j + 1) * step], repo, history, past, changes, a.out, a.graphs)) for j in range(a.jobs)]
     for x in ps:
         x.start()
     for x in ps:

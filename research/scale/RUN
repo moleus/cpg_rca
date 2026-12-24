@@ -1,4 +1,3 @@
-sealed
-atlas
-# 5: same code as the development tables of version five
-# blind: labels stay unread until the model is frozen
+dev
+graphs
+# 6: same features as version five, plus the typed graph of every hard bug

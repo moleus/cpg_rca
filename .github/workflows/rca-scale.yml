@@ -49,7 +49,7 @@ jobs:
           OPENBLAS_NUM_THREADS: '1'
         run: |
           python research/scale/project.py --name '${{ matrix.name }}' --shard ${{ matrix.shard }} --shards ${{ matrix.shards }} \
-            --work work --out out --jobs 4
+            --work work --out out --jobs 4 ${{ matrix.flags }}
           ls -la out
       - if: always()
         uses: actions/upload-artifact@v4
@@ -66,3 +66,10 @@ jobs:
           name: ${{ matrix.part }}-labels-${{ matrix.name }}-${{ matrix.shard }}
           path: out/labels-*.jsonl
           retention-days: 60
+      - if: matrix.flags != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.part }}-graphs-${{ matrix.name }}-${{ matrix.shard }}
+          path: out/graphs
+          retention-days: 60
+          compression-level: 0

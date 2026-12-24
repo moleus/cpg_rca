@@ -424,6 +424,7 @@ def compute(case, history, similar):
     F = {}
     frames = case.frames()
     emitters = case.emitters()
+    case.seen = (frames, emitters)
     throw_message, throw_type = case.throwers()
     observed = {f[3] for f in frames} | set(emitters)
     last_cause = max([b for b, x in enumerate(o["blocks"][:12]) if x["cause"]], default=0)
