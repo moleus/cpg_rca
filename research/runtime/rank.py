@@ -303,7 +303,8 @@ def worst_rank(score, truth):
 def exclusion(rec):
     if rec["status"] != "ok":
         return rec["status"] + (": " + rec["error"].strip().split("\n")[-1][:80] if rec.get("error") else "")
-    if rec["leak"]:
+    # A skipped test with an expected exception is reported as failing, so only the skip hits show what ran.
+    if {t.split("::")[1] for t in rec["triggers"]} - {k.rsplit(".", 1)[1] for k in rec["skip_hits"]}:
         return "triggering test not provably excluded"
     if rec["patch_mismatch"]:
         return "patch lines do not match the buggy source"
@@ -330,9 +331,14 @@ def one(job):
 
 
 def build(records, out):
+    """`records` is a comma separated list of directories; a later record of the same bug replaces an earlier one."""
     Path(out).mkdir(exist_ok=True)
+    found = {}
+    for d in records.split(","):
+        for p in sorted(glob.glob(f"{d}/**/*.json.gz", recursive=True)):
+            found[Path(p).name] = p
     with ProcessPoolExecutor(4) as pool:
-        rows = list(pool.map(one, [(p, out) for p in sorted(glob.glob(f"{records}/**/*.json.gz", recursive=True))]))
+        rows = list(pool.map(one, [(found[k], out) for k in sorted(found)]))
     with open(Path(out) / "bugs.csv", "w") as fh:
         w = csv.DictWriter(fh, list(rows[0]))
         w.writeheader()

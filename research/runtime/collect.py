@@ -151,8 +151,25 @@ def patch_truth(patch, methods, by_file, src):
     """Methods of the buggy version touched by the patch; the Defects4J patch goes from fixed to buggy."""
     truth, checked, mismatched, rel, new = set(), 0, 0, None, 0
     in_hunk = False
+    lines = patch.split("\n")
+
+    def shifted(index, start):
+        """Hunk headers of a few patches are off; find where the new side of the hunk really is."""
+        side = []
+        for line in lines[index + 1:]:
+            if line.startswith(("@@", "diff ")):
+                break
+            if line.startswith(("+", " ")):
+                side.append(line[1:].rstrip())
+        text = [t.rstrip() for t in src.text[rel]]
+        for offset in sorted(range(-400, 401), key=abs):
+            at = start + offset - 1
+            if at >= 0 and text[at:at + len(side)] == side:
+                return start + offset
+        return start
+
     comment = lambda s: not s.strip() or s.strip().startswith(("//", "*", "/*"))
-    for line in patch.split("\n"):
+    for index, line in enumerate(lines):
         if line.startswith("diff "):
             in_hunk = False
         elif not in_hunk and line.startswith("+++ "):
@@ -162,6 +179,8 @@ def patch_truth(patch, methods, by_file, src):
             rel = max(found, key=len) if found else None
         elif line.startswith("@@"):
             new = int(re.search(r"\+(\d+)", line).group(1))
+            if rel:
+                new = shifted(index, new)
             in_hunk = True
         elif not in_hunk:
             continue
@@ -338,7 +357,7 @@ def collect(project, bug, outdir):
         keep_line_numbers(work)
         code, out = d4j(["compile", "-w", str(work)])
         if code:
-            raise RuntimeError("compile: " + out[-2000:])
+            raise RuntimeError("compile: " + "\n".join(l for l in out.split("\n") if "error" in l)[:1500] + out[-500:])
         bin_dir, bin_tests = work / export(work, "dir.bin.classes"), work / export(work, "dir.bin.tests")
         # The test output directory may contain the production classes too, so production is read last.
         code_index = Bytecode([bin_tests, bin_dir], scratch)
@@ -445,8 +464,7 @@ def collect(project, bug, outdir):
             for v in {sid.get(k) for k in read_dumps(d)[0]} - {None}:
                 covered[v] += 1
         rec.update(failing_covered=covered, failing_runs=min(len(triggers), 10))
-        ran_trigger = sorted(set(triggers) & set(failing))
-        rec["leak"] = bool(ran_trigger) or not all(skipped.get(s) for s in skip)
+        rec["leak"] = not all(skipped.get(s) for s in skip)
         rec["status"] = "ok" if counts and ntests else "no_profile"
     except Exception:
         rec["error"] = traceback.format_exc()[-4000:]
