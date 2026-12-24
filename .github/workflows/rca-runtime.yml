@@ -55,6 +55,7 @@ jobs:
           git clone -q --depth 1 --branch v3.0.1 https://github.com/rjust/defects4j "$RUNNER_TEMP/defects4j"
           cd "$RUNNER_TEMP/defects4j"
           ./init.sh > init.log 2>&1 || { tail -50 init.log; exit 1; }
+          sed -i 's/<java classname="org.joda.time.tz.ZoneInfoCompiler"/<java fork="true" classname="org.joda.time.tz.ZoneInfoCompiler"/' framework/projects/Time/Time.build.xml
           pip install -q -r "$GITHUB_WORKSPACE/research/runtime/requirements.txt"
           sh "$GITHUB_WORKSPACE/research/runtime/agent/build.sh" "$RUNNER_TEMP/agent"
       - name: Collect

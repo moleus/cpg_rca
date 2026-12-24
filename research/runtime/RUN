@@ -1,3 +1,3 @@
 mode=smoke
-bugs=Closure-1,Time-1,Lang-1,Mockito-1
+bugs=Closure-1,Time-1
 from_run=

@@ -199,6 +199,7 @@ class Bytecode:
                     self.classes[p[1]] = (p[2], [i for i in p[3].split(",") if i], p[4], n)
                 elif p[0] == "M":
                     self.methods[p[1]] = (int(p[2]), [int(x) for x in p[3].split(",") if x])
+                    self.calls.pop(p[1], None)
                 elif p[0] == "I":
                     self.calls[p[1]].append((int(p[2]), int(p[3]), p[4], p[5], p[6]))
         self.subs = collections.defaultdict(set)
@@ -271,8 +272,9 @@ class Bytecode:
 def read_dumps(d):
     nodes, edges = collections.defaultdict(lambda: [0, 0]), collections.Counter()
     exits, skipped, tests, files, truncated = collections.Counter(), collections.Counter(), 0, 0, 0
-    for path in glob.glob(f"{d}/*.tsv"):
-        lines = Path(path).read_text(errors="replace").split("\n")
+    dumps = [Path(path).read_text(errors="replace").split("\n") for path in glob.glob(f"{d}/*.tsv")]
+    tested = [lines for lines in dumps if lines[0] != "T\t0"]
+    for lines in tested or dumps:
         files += 1
         truncated += "END" not in lines
         keys = {}
@@ -338,11 +340,12 @@ def collect(project, bug, outdir):
         if code:
             raise RuntimeError("compile: " + out[-2000:])
         bin_dir, bin_tests = work / export(work, "dir.bin.classes"), work / export(work, "dir.bin.tests")
-        code_index = Bytecode([bin_dir, bin_tests], scratch)
+        # The test output directory may contain the production classes too, so production is read last.
+        code_index = Bytecode([bin_tests, bin_dir], scratch)
 
         sid = {}
         for key in code_index.methods:
-            if code_index.classes.get(key.split(" ")[0], (0, 0, 0, 1))[3] == 0:
+            if code_index.classes.get(key.split(" ")[0], (0, 0, 0, 0))[3] == 1:
                 sid[key] = code_index.source_id(key, methods, by_file)
         mapped = {v for v in sid.values() if v is not None}
         rec["mapped_methods"] = len(mapped)
@@ -376,7 +379,7 @@ def collect(project, bug, outdir):
                         seen.add(target)
                         if sid.get(target) is not None:
                             entry.add(sid[target])
-                        elif code_index.classes.get(target.split(" ")[0], (0, 0, 0, 0))[3] == 1:
+                        elif code_index.classes.get(target.split(" ")[0], (0, 0, 0, 1))[3] == 0:
                             following.append(target)
                 frontier = following
         rec["entry"] = sorted(entry)
