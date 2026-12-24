@@ -35,7 +35,7 @@ jobs:
           curl -fsSL -o /tmp/joern.zip https://github.com/joernio/joern/releases/download/v4.0.478/joern-cli.zip
           unzip -q /tmp/joern.zip -d "$HOME/joern"
           echo "$HOME/joern/joern-cli" >> "$GITHUB_PATH"
-          pip install -q -r source/requirements.txt pytest
+          pip install -q -r source/requirements.txt pytest graphviz
       - name: Record real traces and export graphs
         run: ./prepare.sh
       - name: Unmodified builder
