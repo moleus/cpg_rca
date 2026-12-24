@@ -1,6 +1,7 @@
 """Train and apply the rankers.
 
 python train.py --data DIR --train dev --test PROJECT|sealed --variants flat full ... --out OUT
+fold0 to fold5: development and sealed repositories together, one sixth of them is the test part.
 A project given in --test is removed from the training set, so each development fold is unseen.
 Writes one CSV row per case and variant: the worst tied rank of the best placed true method (empty when absent).
 """
@@ -237,6 +238,9 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     dev = projects("dev")
     test = projects(a.test) if a.test in ("sealed", "atlas") else [a.test]
+    if a.test.startswith("fold"):
+        dev = sorted(set(dev) | set(projects("sealed")))
+        test = dev[int(a.test[4:])::6]
     train = [x for x in dev if x not in test]
     truth = labels(a.data, set(train) | set(test))
     fit = list(load(a.data, set(train), truth, sample=SAMPLE, beyond=a.beyond, pool=a.pool))

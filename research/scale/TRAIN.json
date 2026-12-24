@@ -1,5 +1,1 @@
-{"runs": [51655044881, 51660076640, 51661545292], "parts": ["dev", "sealed", "atlas"], "tests": ["sealed", "atlas"],
- "jobs": {"beyond": {"variants": ["simple", "flat", "full"], "extra": "--beyond --save-top 100"},
-          "control": {"variants": ["shuffled", "shufflefile"], "extra": "--beyond"},
-          "main": {"variants": ["simple", "flat", "full"]},
-          "prose": {"variants": ["flattext", "fulltext"], "extra": "--beyond"}}}
+{"runs": [51655044881, 51660076640, 51661545292], "parts": ["dev", "sealed"], "tests": ["fold0", "fold1", "fold2", "fold3", "fold4", "fold5"], "jobs": {"wide": {"variants": ["flat", "full"], "extra": "--beyond"}, "widebig": {"variants": ["flat", "full"], "extra": "--beyond --rounds 800 --params '{\"num_leaves\":63,\"learning_rate\":0.04}'"}, "widecontrol": {"variants": ["shuffled", "shufflefile"], "extra": "--beyond"}}}
