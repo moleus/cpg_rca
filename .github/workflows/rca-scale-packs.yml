@@ -55,6 +55,8 @@ jobs:
           gh run download ${{ needs.plan.outputs.tables }} -R "$GITHUB_REPOSITORY" -p "*-${{ matrix.name }}-*" -D data
           gh run download ${{ needs.plan.outputs.ranks }} -R "$GITHUB_REPOSITORY" -p "${{ needs.plan.outputs.pattern }}" -D tops
           python research/scale/packs.py --name '${{ matrix.name }}' --tops tops --labels data --work work --out out
+          python research/scale/explore.py --name '${{ matrix.name }}' --cases research/scale/LLM_CASES.txt --tops tops --labels data --work work --out out
+          gzip -9 out/*.jsonl
           ls -la out
       - uses: actions/upload-artifact@v4
         with:

@@ -1,4 +1,4 @@
-"""Expand the RUN file into a job matrix. RUN lines: dev, sealed, or project names."""
+"""Expand the RUN file into a job matrix. RUN lines: a set (dev, sealed, atlas), a project, or project:shard."""
 
 import json
 from pathlib import Path
@@ -13,9 +13,9 @@ def main():
     jobs = []
     for part, projects in parts.items():
         for name in projects:
-            if part in wanted or name in wanted:
-                n = SHARDS.get(name, 1)
-                jobs += [{"part": part, "name": name, "shard": i, "shards": n} for i in range(n)]
+            n = SHARDS.get(name, 1)
+            jobs += [{"part": part, "name": name, "shard": i, "shards": n} for i in range(n)
+                     if part in wanted or name in wanted or f"{name}:{i}" in wanted]
     print("matrix=" + json.dumps(jobs))
 
 
