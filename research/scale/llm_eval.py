@@ -23,9 +23,12 @@ def main():
     p.add_argument("--input", type=Path, required=True)
     p.add_argument("--answers", type=Path, nargs="+", required=True)
     p.add_argument("--size", type=int, default=30)
+    p.add_argument("--near", type=int, choices=[0, 1], help="1: true method one call away, 0: farther")
     a = p.parse_args()
     rows = {r["case"]: r for r in map(json.loads, a.input.open())}
     ranks = {}
+    if a.near is not None:
+        rows = {k: r for k, r in rows.items() if (r["distance"] <= 1) == bool(a.near)}
     for arm in next(iter(rows.values()))["tops"]:
         ranks["rank:" + arm] = {k: next((i + 1 for i, m in enumerate(r["tops"][arm][:a.size]) if m in r["truth"]), MISS) for k, r in rows.items()}
     cost = 0
