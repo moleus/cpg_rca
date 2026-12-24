@@ -50,10 +50,10 @@ jobs:
           python-version: "3.12"
       - name: Defects4J
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq subversion cpanminus >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq subversion libdbd-csv-perl libdbi-perl libjson-perl libjson-parse-perl libstring-interpolate-perl liburi-perl >/dev/null
+          perl -MDBD::CSV -MJSON::Parse -MString::Interpolate -MURI -e1
           git clone -q --depth 1 --branch v3.0.1 https://github.com/rjust/defects4j "$RUNNER_TEMP/defects4j"
           cd "$RUNNER_TEMP/defects4j"
-          sudo cpanm -q --notest --installdeps .
           ./init.sh > init.log 2>&1 || { tail -50 init.log; exit 1; }
           pip install -q -r "$GITHUB_WORKSPACE/research/runtime/requirements.txt"
           sh "$GITHUB_WORKSPACE/research/runtime/agent/build.sh" "$RUNNER_TEMP/agent"

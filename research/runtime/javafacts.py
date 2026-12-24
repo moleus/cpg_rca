@@ -237,7 +237,7 @@ def walk(node, body, f, type_index):
         last = otext.split(".")[-1].replace("()", "")
         line = node.child_by_field_name("name").start_point[0] + 1
         if name in LEVELS and (LOGGER.match(last) or last in ("getLog", "getLogger", "atInfo", "atWarn", "atError")
-                               or (obj is None and name.startswith("log"))):
+                               or (obj is None and name.startswith("log") and name != "log")):
             level = name
             if name in ("log", "logp") and real:
                 level = _text(real[0]).split(".")[-1].lower()
