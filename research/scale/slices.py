@@ -185,9 +185,9 @@ class MethodSlice:
         return best
 
 
-def align(calls, line, callee):
+def align(calls, line, callee, owner):
     """The line of the call to callee closest to the reported line. Repairs small version drift."""
-    lines = [c[2] for c in calls if c[0] == callee]
+    lines = [c[2] for c in calls if c[0] == callee and (callee != "<init>" or c[3][2:].split(".")[-1] == owner or c[3] in ("", "^"))]
     if not lines:
         return 0
     return min(lines, key=lambda x: abs(x - line)) if line else lines[0]

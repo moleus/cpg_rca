@@ -9,7 +9,7 @@ SHARDS = {"hive": 3, "hadoop": 3, "flink": 3, "hbase": 2, "camel": 3, "ignite": 
 
 def main():
     parts = json.loads((HERE / "projects.json").read_text())
-    wanted = [x for x in (HERE / "RUN").read_text().split() if not x.startswith("#")]
+    wanted = [x.strip() for x in (HERE / "RUN").read_text().splitlines() if x.strip() and not x.startswith("#")]
     jobs = []
     for part, projects in parts.items():
         for name in projects:

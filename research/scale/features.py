@@ -96,14 +96,14 @@ class Case:
         """(block, position in block, position among project frames, method, line, callee name) for project frames."""
         out = []
         for b, block in enumerate(self.o["blocks"][:12]):
-            k, callee = 0, None
+            k, callee, owner = 0, None, ""
             for i, (cls, method, _, line) in enumerate(block["frames"][:80]):
                 mid = self.s.find_frame(cls, method, line)
                 if mid >= 0:
                     m = self.s.m(mid)
                     at = 0
                     if callee:
-                        at = slices.align(m[M_CALLS], line, callee)
+                        at = slices.align(m[M_CALLS], line, callee, owner)
                     else:
                         ty = block["exc"].split(".")[-1].split("$")[-1]
                         near = [t[2] for t in m[M_THROWS] if t[0].split(".")[-1] == ty]
@@ -113,7 +113,8 @@ class Case:
                         at = line
                     out.append((b, i, k, mid, at, callee))
                     k += 1
-                callee = method if not re.match(r"(access|lambda)\$", method) else callee
+                if not re.match(r"(access|lambda)\$", method):
+                    callee, owner = method, re.split(r"[.$]", cls)[-1]
         return out
 
     def emitters(self):

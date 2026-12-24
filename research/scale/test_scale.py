@@ -1,0 +1,116 @@
+"""python -m unittest test_scale, from this directory."""
+
+import unittest
+
+import features
+import javafacts
+import observe
+import project
+import slices
+from snapshot import Snapshot, production
+
+A = b"""package a;
+import java.util.*;
+public class Store extends Base {
+  private Conf conf;
+  static final Logger LOG = LoggerFactory.getLogger(Store.class);
+  Store(Conf conf) { this.conf = conf; }
+  String read(String key) {
+    String path = conf.locate(key);
+    if (path == null) {
+      LOG.warn("No path for key {} in store", key);
+      return null;
+    }
+    return open(path).trim();
+  }
+  private String open(String p) { throw new IllegalStateException("Cannot open " + p); }
+  void later() { new Thread(new Runnable() { public void run() { read("x"); } }).start(); }
+  class Inner { void go() { read("y"); } }
+}
+"""
+B = b"""package a;
+public class Conf {
+  String root;
+  String locate(String key) { return root + key; }
+  void setRoot(String r) { root = r; }
+}
+"""
+C = b"""package a;
+class Base { void close() { } }
+"""
+TRACE = """Reading fails:
+{noformat}
+2014-01-02 10:00:00,123 WARN [main] a.Store: No path for key k7 in store
+java.lang.IllegalStateException: Cannot open /tmp/k7
+\tat a.Store.open(Store.java:15)
+\tat a.Store.read(Store.java:14)
+\tat java.lang.Thread.run(Thread.java:745)
+Caused by: java.io.IOException: disk
+\tat a.Conf.locate(Conf.java:4)
+\t... 3 more
+{noformat}
+We should check the disk first."""
+
+
+def snap():
+    s = Snapshot([(p, javafacts.parse(x)) for p, x in (("src/main/java/a/Store.java", A), ("src/main/java/a/Conf.java", B), ("src/main/java/a/Base.java", C))])
+    s.build()
+    return s
+
+
+def name(s, m):
+    return s.type_facts(s.m_type[m])[0] + "." + s.m(m)[1]
+
+
+class Scale(unittest.TestCase):
+    def test_edges(self):
+        s = snap()
+        edges = {(name(s, a), name(s, b)) for a, b in zip(s.src, s.dst)}
+        for e in (("Store.read", "Conf.locate"), ("Store.read", "Store.open"), ("Store$1.run", "Store.read"), ("Store.later", "Store$1.run"),
+                  ("Store$Inner.go", "Store.read")):
+            self.assertIn(e, edges)
+        self.assertNotIn(("Store.open", "Store.read"), edges)
+        root = s.field_ids[(s.type_id["a.Conf"], "root")]
+        self.assertEqual([name(s, m) for m in s.writers[root]], ["Conf.setRoot"])
+
+    def test_observation(self):
+        o = observe.parse(TRACE)
+        self.assertEqual([len(b["frames"]) for b in o["blocks"]], [3, 1])
+        self.assertEqual([b["cause"] for b in o["blocks"]], [False, True])
+        self.assertEqual((o["logs"][0]["cls"], o["logs"][0]["level"]), ("Store", 3))
+        self.assertIn("check the disk", o["prose"])
+        self.assertNotIn("Cannot open", o["prose"])
+
+    def test_case(self):
+        s = snap()
+        blobs = {"A": A, "B": B, "C": C}
+        c = features.Case(s, list("ABC"), features.FileCache(), observe.parse(TRACE), "store", blobs.get)
+        frames = c.frames()
+        self.assertEqual([(name(s, f[3]), f[4]) for f in frames], [("Store.open", 15), ("Store.read", 13), ("Conf.locate", 4)])
+        em = c.emitters()
+        self.assertEqual([name(s, m) for m in em], ["Store.read"])
+        c.matrices()
+        d = c.dependencies(frames, em)
+        self.assertEqual({name(s, m) for m in d["data"]}, {"Conf.locate"})
+        self.assertIn("Conf.setRoot", {name(s, m) for m in d["data_field"]})
+
+    def test_slice_guard(self):
+        root = slices.tree(A)
+        m = slices.find_method(root, 7, 14)
+        out, params = slices.slice_at(m, 13)
+        self.assertIn(("call", "locate", 8, 1), out["data"])
+        self.assertEqual(params, {0})
+
+    def test_paths(self):
+        self.assertTrue(production("core/src/main/java/a/Store.java"))
+        for p in ("core/src/test/java/a/Store.java", "a/TestStore.java", "a/StoreTest.java", "x/gen/thrift/gen-javabean/A.java"):
+            self.assertFalse(production(p))
+
+    def test_comment_only_change(self):
+        self.assertTrue(project.COMMENT.match("   * text"))
+        self.assertTrue(project.COMMENT.match("  // text"))
+        self.assertFalse(project.COMMENT.match("  a = b * c; // text"))
+
+
+if __name__ == "__main__":
+    unittest.main()

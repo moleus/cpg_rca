@@ -262,6 +262,11 @@ class Snapshot:
         results, out = [], []
         for call in m[M_CALLS]:
             name, argc, _, recv = call
+            if recv[:1] == "@":
+                own = self.type_methods[self.first_type[self.types[tid][0]] + int(recv[1:])]
+                results.append(-1)
+                out.append((call, [t for ms in own.values() for t in ms][:MAX_VIRTUAL]))
+                continue
             rt = self.receiver(tid, recv, results)
             ts = []
             if rt >= 0:
@@ -280,6 +285,9 @@ class Snapshot:
             res = -1
             if name == "<init>":
                 res = rt
+                if rt >= 0 and recv[:1] == "T":
+                    own = self.type_methods[rt]
+                    ts = ts + [t for x in ("run", "call") for t in own.get(x, ()) if not self.m(t)[M_PARAMS]]
             elif ts:
                 d = self.m(ts[0])
                 res = self.resolve_type(d[M_RET], self.m_type[ts[0]])

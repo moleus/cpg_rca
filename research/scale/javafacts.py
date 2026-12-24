@@ -257,6 +257,7 @@ def walk(node, body, f, type_index):
         body.words.update(words(ty))
         for c in node.named_children:
             if c.type == "class_body":
+                body.calls.append(("<anonymous>", -1, node.start_point[0] + 1, "@%d" % len(f.types)))
                 anonymous(c, ty, f, type_index)
         return
     if t == "explicit_constructor_invocation":
