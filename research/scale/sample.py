@@ -18,7 +18,8 @@ def main():
     p.add_argument("--part", required=True)
     p.add_argument("--cases", type=int, default=300)
     a = p.parse_args()
-    truth = {k: r for k, r in train.labels(a.data, set(train.projects(a.part))).items() if train.eligible(r)}
+    old = train.panel()
+    truth = {k: r for k, r in train.labels(a.data, set(train.projects(a.part))).items() if train.eligible(r) and not (a.part == "sealed" and k in old)}
     s = evaluate.strata(truth)
     by = {}
     for k in sorted(truth):

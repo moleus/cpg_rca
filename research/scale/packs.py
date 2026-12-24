@@ -28,6 +28,7 @@ def main():
     p.add_argument("--tops", type=Path, required=True)
     p.add_argument("--labels", type=Path, required=True, help="directory with label and feature files")
     p.add_argument("--work", type=Path, required=True)
+    p.add_argument("--cases", type=Path, help="only the bugs listed in this file")
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
     sys.setrecursionlimit(20000)
@@ -37,11 +38,12 @@ def main():
         for line in f.open():
             r = json.loads(line)
             parents[r["key"]] = r["parent"]
+    chosen = set(a.cases.read_text().split()) if a.cases else set(parents)
     wanted = {}
     for f in a.tops.rglob("top-*.jsonl"):
         for line in f.open():
             r = json.loads(line)
-            if r["case"] in parents:
+            if r["case"] in parents and r["case"] in chosen:
                 wanted.setdefault(r["case"], set()).update(r["top"])
     graph = {}
     for f in sorted(a.labels.rglob(f"features-{a.name}-*.parquet")):

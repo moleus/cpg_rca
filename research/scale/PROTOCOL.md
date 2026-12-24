@@ -97,3 +97,11 @@ proxy for the cause. Reports come from users, developers and test runs.
    the path between two observed points as an unsafe filter (B5, A-P5), and callers against callees with and without a stack (E-P4).
 10. A test that flips signs by project is not exact when the models of the projects share training data. On development data
    the bound min(1, K * smallest p of a project) is reported instead. On the sealed set one frozen model is used, so the test is valid there.
+
+## Language model study on the sealed set, 2026-12-25, after the ranking test and before any call of a model
+
+11. 600 hard sealed bugs with at least one observed method, even over projects, seed 20261224 (`LLM_CASES.txt`). Arms: 30 candidates of `flat`,
+    30 of `full`, 30 of `full` with one line per candidate that says how the graph connects it, 30 of `turn`, and no candidates at all.
+    One model, one call per bug and arm. Expected from theory and development data: the model reads all 30 candidates, so the order hardly
+    matters, and the graph can help only by coverage (the difference of hits at 30 between the lists). Primary: `full` with the graph line
+    against `flat`, Top-5 and Top-10. With 600 bugs a difference below about 4 points cannot be detected; a null result is reported as such.

@@ -56,6 +56,9 @@ def main():
         code |= {r["case"]: r["code"] for r in lines(f) if r["case"] in want}
     for f in a.packs.rglob("explore-*.jsonl*"):
         walk |= {r["case"]: r for r in lines(f) if r["case"] in want}
+    for v in tops.values():
+        if "flat" in v and "full" in v:
+            v["turn"] = list(dict.fromkeys(m for pair in zip(v["full"], v["flat"]) for m in pair))[:len(v["flat"])]
     text = descriptions(sorted(want))
     a.out.mkdir(parents=True, exist_ok=True)
     counts = [0, 0]
