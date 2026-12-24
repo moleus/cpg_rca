@@ -1,5 +1,5 @@
 dev
 sealed
 atlas
-# 4: sources of failing tests, logger lines, weak starting points
+# 5: execution order around the failing line, call stack rebuilt upwards from log lines
 # blind for sealed and atlas: labels stay unread until the model is frozen

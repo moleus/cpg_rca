@@ -125,6 +125,33 @@ public class TestStore {
         self.assertIn(("call", "locate", 8, 1), out["data"])
         self.assertEqual(params, {0})
 
+    def test_execution_order(self):
+        src = b"""class X { void f(int a) {
+  first();
+  if (a > check()) {
+    inside();
+    crash();
+    after();
+  } else {
+    opposite();
+  }
+  for (int i = 0; i < a; i++) { looped(); }
+  try { tried(); } catch (E e) {
+    handler();
+  }
+  last();
+} }"""
+        m = slices.find_method(slices.tree(src), 1, 15)
+        at = lambda line: {k: sorted(n for n, _ in v) for k, v in slices.execution_order(m, line).items()}
+        x = at(5)
+        self.assertEqual(x["sure"], ["check", "crash", "first", "inside"])
+        self.assertEqual(x["never"], ["opposite"])
+        self.assertEqual(x["later"], ["after", "handler", "last", "looped", "tried"])
+        x = at(12)
+        self.assertIn("tried", x["maybe"])
+        self.assertIn("inside", x["maybe"])
+        self.assertIn("first", x["sure"])
+
     def test_paths(self):
         self.assertTrue(production("core/src/main/java/a/Store.java"))
         for p in ("core/src/test/java/a/Store.java", "a/TestStore.java", "a/StoreTest.java", "x/gen/thrift/gen-javabean/A.java"):

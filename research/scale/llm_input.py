@@ -11,7 +11,6 @@ import urllib.request
 from pathlib import Path
 
 import numpy as np
-import pyarrow.parquet as pq
 
 import evaluate
 import train
@@ -72,27 +71,11 @@ def main():
             r = json.loads(line)
             if r["case"] in want:
                 code[r["case"]] = r["code"]
-    graph = {k: {} for k in want}
-    names = set(train.projects(a.part))
-    for f in sorted(a.data.rglob("features-*.parquet")):
-        if train.owner(f) not in names:
-            continue
-        pf = pq.ParquetFile(f)
-        cols = [c for c in pf.schema_arrow.names if c.startswith("g_")]
-        for g in range(pf.num_row_groups):
-            key = pf.read_row_group(g, columns=["case"]).column("case")[0].as_py()
-            if key not in want:
-                continue
-            t = pf.read_row_group(g, columns=["method"] + cols)
-            need = {m for v in tops[key].values() for m in v}
-            m = t.column("method").to_numpy()
-            for i in np.flatnonzero(np.isin(m, list(need))):
-                graph[key][str(m[i])] = {c: round(float(t.column(c)[int(i)].as_py()), 3) for c in cols}
     text = descriptions(sorted(want))
     with a.out.open("w") as h:
         for k in chosen:
             if k in code and k in text and tops[k]:
-                h.write(json.dumps({"case": k, "project": truth[k]["project"], "description": text[k], "tops": tops[k], "code": code[k], "graph": graph[k],
+                h.write(json.dumps({"case": k, "project": truth[k]["project"], "description": text[k], "tops": tops[k], "code": code[k],
                                     "truth": [t["method"] for t in truth[k]["truth"]], "truth_names": [t["name"] for t in truth[k]["truth"]]}) + "\n")
 
 

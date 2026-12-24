@@ -37,37 +37,6 @@ jobs:
           print("projects=" + json.dumps([p for t in c["tests"] for p in (sets[t] if t in sets else [t])]))
           PY
 
-  packs:
-    needs: [plan, train]
-    if: contains(needs.plan.outputs.extra, 'save-top')
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      max-parallel: 18
-      matrix:
-        name: ${{ fromJson(needs.plan.outputs.projects) }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: research/scale
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install -q -r research/scale/requirements.txt
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir data tops
-          for r in ${{ needs.plan.outputs.runs }}; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p "*-labels-${{ matrix.name }}-*" -D "data/$r" || true; done
-          gh run download ${{ github.run_id }} -R "$GITHUB_REPOSITORY" -p "ranks-*" -D tops
-          python research/scale/packs.py --name '${{ matrix.name }}' --tops tops --labels data --work work --out out
-      - uses: actions/upload-artifact@v4
-        with:
-          name: packs-${{ matrix.name }}
-          path: out
-          retention-days: 30
-
   train:
     needs: plan
     runs-on: ubuntu-24.04

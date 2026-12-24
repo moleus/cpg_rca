@@ -20,6 +20,7 @@ GROUPS = {
     "walk": ["g_rwr_any", "g_rwr_down", "g_rwr_up", "g_rwr_stack", "g_rwr_log", "g_rwr_weak"],
     "data": ["g_data_out", "g_data_in", "g_rwr_data", "g_dep_data_field", "g_dep_cond_field", "g_dep_log_data_field", "g_dep_log_cond_field"],
     "lines": ["g_dep_line", "g_dep_data", "g_dep_cond", "g_dep_before", "g_dep_after", "g_dep_log_data", "g_dep_log_cond", "g_dep_deep"],
+    "order": ["g_dep_" + a + b for a in ("", "up_") for b in ("sure", "maybe", "never", "later", "sure2", "maybe2")] + ["g_dep_up_path"],
     "degree": ["g_in", "g_out"],
     "narrow": ["g_callers_seen", "g_callees_seen", "g_narrow_down", "g_narrow_up"],
     "text": ["g_near_exc", "g_near_log"],

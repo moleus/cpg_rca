@@ -138,7 +138,7 @@ class History:
         self.paths = defaultdict(list)
         self.commits = []
         raw = git(repo, "log", "--no-merges", "--name-only", "--format=@@@%ct%x09%s", "HEAD", "--", "*.java").decode("utf8", "replace")
-        for block in raw.split("@@@")[1:]:
+        for block in re.split(r"(?m)^@@@(?=\d+\t)", raw)[1:]:
             lines = [x for x in block.split("\n") if x]
             ct, _, subject = lines[0].partition("\t")
             m = re.search(r"\b([A-Z][A-Z0-9]+-\d+)\b", subject)

@@ -185,6 +185,72 @@ class MethodSlice:
         return best
 
 
+ARMS = {"consequence", "alternative", "body"}
+
+
+def execution_order(method, line):
+    """Split the calls of a method by what is known when control stands at the line.
+
+    'sure'  ran before the line on every path, 'maybe' ran before it on some path (another branch, an earlier loop round, a try body
+    left through its catch), 'never' sits in the opposite arm of an if, 'later' starts after the line.
+    Returns {kind: [(name, line)]}.
+    """
+    out = {"sure": [], "maybe": [], "never": [], "later": []}
+    target = MethodSlice.at(_Holder(method), line)
+    chain, n = {}, target
+    while n is not None:
+        chain[n.id] = n
+        if n == method:
+            break
+        n = n.parent
+    for c in nodes(method):
+        if c.type == "method_invocation":
+            name, at = text(c.child_by_field_name("name")), c.child_by_field_name("name").start_point[0] + 1
+        elif c.type == "object_creation_expression":
+            name, at = "<init>", c.start_point[0] + 1
+        else:
+            continue
+        conditional = opposite = loop = left_try = False
+        child, p = c, c.parent
+        while p is not None and child.id not in chain:
+            if p.type in BRANCH and p.id not in chain and not _is_condition(p, child):
+                conditional = True
+            if p.type in ("lambda_expression", "catch_clause", "switch_block_statement_group", "switch_rule") and p.id not in chain:
+                conditional = True
+            if p.id in chain and p.type == "if_statement" and not _is_condition(p, child):
+                opposite = True
+            if p.id in chain and p.type in ("try_statement", "try_with_resources_statement") and child.type == "block" and at < line:
+                left_try = True
+            child, p = p, p.parent
+        q = child if child.id in chain else p
+        while q is not None and q != method:
+            if q.type in ("while_statement", "for_statement", "do_statement", "enhanced_for_statement") and q.id in chain:
+                loop = True
+            q = q.parent
+        if opposite and not loop:
+            out["never"].append((name, at))
+        elif at > line:
+            out["maybe" if loop else "later"].append((name, at))
+        elif conditional or opposite or left_try:
+            out["maybe"].append((name, at))
+        else:
+            out["sure"].append((name, at))
+    return out
+
+
+class _Holder:
+    def __init__(self, method):
+        self.method = method
+
+
+def _is_condition(branch, child):
+    for f in ("condition", "init", "update", "value"):
+        x = branch.child_by_field_name(f)
+        if x is not None and x == child:
+            return True
+    return False
+
+
 def align(calls, line, callee, owner):
     """The line of the call to callee closest to the reported line. Repairs small version drift."""
     lines = [c[2] for c in calls if c[0] == callee and (callee != "<init>" or c[3][2:].split(".")[-1] == owner or c[3] in ("", "^"))]

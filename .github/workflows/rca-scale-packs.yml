@@ -1,0 +1,63 @@
+name: RCA at scale, candidate sources
+
+on:
+  push:
+    branches:
+      - research/rca-scale-2026-12-24
+    paths:
+      - research/scale/PACKS.json
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      projects: ${{ steps.plan.outputs.projects }}
+      tables: ${{ steps.plan.outputs.tables }}
+      ranks: ${{ steps.plan.outputs.ranks }}
+      pattern: ${{ steps.plan.outputs.pattern }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/scale
+      - id: plan
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
+          import json
+          c = json.load(open("research/scale/PACKS.json"))
+          print("projects=" + json.dumps(list(json.load(open("research/scale/projects.json"))[c["part"]])))
+          print(f"tables={c['tables']}\nranks={c['ranks']}\npattern={c['pattern']}")
+          PY
+
+  packs:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        name: ${{ fromJson(needs.plan.outputs.projects) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/scale
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download ${{ needs.plan.outputs.tables }} -R "$GITHUB_REPOSITORY" -p "*-${{ matrix.name }}-*" -D data
+          gh run download ${{ needs.plan.outputs.ranks }} -R "$GITHUB_REPOSITORY" -p "${{ needs.plan.outputs.pattern }}" -D tops
+          python research/scale/packs.py --name '${{ matrix.name }}' --tops tops --labels data --work work --out out
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packs-${{ matrix.name }}
+          path: out
+          retention-days: 30

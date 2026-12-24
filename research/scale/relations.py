@@ -9,8 +9,9 @@ import evaluate
 import train
 
 FIELD = {"g_dep_" + k: ("g_dep_" + k, 29.5) for k in ("line", "data", "data_field", "cond", "cond_field", "before", "after", "deep", "log_data",
-                                                     "log_data_field", "log_cond", "log_cond_field")}
-FIELD |= {f"{g}<={d}": (g, d + 0.5) for g in ("g_any", "g_down_stack", "g_up_stack", "g_down_log", "g_up_log", "g_data_out", "g_data_in") for d in (1, 2, 3, 4)}
+                                                     "log_data_field", "log_cond", "log_cond_field", "sure", "maybe", "never", "later", "sure2", "maybe2",
+                                                     "up_sure", "up_maybe", "up_never", "up_later", "up_sure2", "up_maybe2", "up_path")}
+FIELD |= {f"{g}<={d}": (g, d + 0.5) for g in ("g_any", "g_down_stack", "g_up_stack", "g_down_log", "g_up_log", "g_data_out", "g_data_in") for d in (1, 2, 3, 4) if d < 3 or "data" not in g}
 FIELD |= {"g_between": ("g_between", 17.5)}
 
 

@@ -69,14 +69,14 @@ def relations(g):
     return "; ".join(dict.fromkeys(out))
 
 
-def prompt(arm, case, pack, top, graph, description, size):
+def prompt(arm, case, pack, top, description, size):
     head = f"Project: {case['project']}\n\nObserved:\n{observation(description)}\n\n"
     if arm == "none":
         return TASK["none"] + "\n\n" + head
     parts = []
     for i, m in enumerate(top[:size]):
         c = pack[str(m)]
-        note = f"\nGraph: {relations(graph.get(str(m), {}))}" if arm == "graph" else ""
+        note = f"\nGraph: {relations(c["graph"])}" if arm == "graph" else ""
         parts.append(f"[{i + 1}] {c['name']}({', '.join(c['params'])})  {c['path']}:{c['start']}{note}\n{c['code'][:1500]}")
     return TASK["rank"] + "\n\n" + head + "Candidates:\n" + "\n\n".join(parts)
 
@@ -103,7 +103,7 @@ def main():
 
     def one(r):
         top = r["tops"].get(a.list, [])
-        text = prompt(a.arm, r, r["code"], top, r["graph"], r["description"], a.size)
+        text = prompt(a.arm, r, r["code"], top, r["description"], a.size)
         for attempt in range(3):
             try:
                 answer, cost, usage = ask(a.cmd.split(), text)

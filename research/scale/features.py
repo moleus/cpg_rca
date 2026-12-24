@@ -309,6 +309,42 @@ class Case:
                         if t != mid:
                             put(out[relation + "_field"], t, cost + depth + min(len(ws) / 25, 1))
 
+    def order(self, mid, node, at, callee, cost, out, prefix):
+        """Callees of one method sorted by what is known about their execution before the line."""
+        table = self.calls(mid)
+        for kind, calls in slices.execution_order(node, at).items():
+            for name, line in calls:
+                if name != callee or line != at:
+                    for t in table.get((name, line), ()):
+                        put(out[prefix + kind], t, cost)
+
+    def rebuilt_stack(self, frames, emitters):
+        """Callers above the places seen in the log or at the bottom of a stack, while the choice stays small: (method, line, callee, cost)."""
+        start = [(mid, v[3], 0) for mid, v in sorted(emitters.items(), key=lambda x: (-x[1][1], -x[1][0]))[:10]]
+        out, seen = [(m, line, None, 0) for m, line, _ in start], {m for m, _, _ in start} | {f[3] for f in frames}
+        last = {}
+        for f in frames:
+            last[f[0]] = f[3]
+        front = [(m, 0) for m, _, _ in start] + [(m, 0) for m in set(last.values())]
+        for depth in range(1, 5):
+            nxt = []
+            for m, _ in front:
+                callers = self.up.indices[self.up.indptr[m]:self.up.indptr[m + 1]]
+                if len(callers) > 4:
+                    continue
+                name = self.s.m(m)[M_NAME]
+                for c in callers:
+                    c = int(c)
+                    if c in seen:
+                        continue
+                    seen.add(c)
+                    lines = [k[1] for k, ts in self.calls(c).items() if m in ts]
+                    if lines:
+                        out.append((c, min(lines), name, depth))
+                        nxt.append((c, depth))
+            front = nxt[:12]
+        return out
+
     def dependencies(self, frames, emitters):
         out = defaultdict(dict)
         chains = defaultdict(list)
@@ -333,6 +369,19 @@ class Case:
                     if call[0] != callee:
                         for t in ts:
                             put(out["before" if call[2] <= at else "after"], t, k)
+                self.order(mid, node, at, callee, k, out, "")
+        for mid, at, callee, k in self.rebuilt_stack(frames, emitters):
+            node = self.method_node(mid)
+            if node is not None:
+                self.order(mid, node, at, callee, k, out, "up_")
+        for name in ("sure", "maybe", "up_sure", "up_maybe"):
+            wide = out[name + "2"]
+            for m, c in list(out[name].items()):
+                row = self.down.indices[self.down.indptr[m]:self.down.indptr[m + 1]]
+                if len(row) <= 25:
+                    for t in row:
+                        if t not in out[name]:
+                            put(wide, int(t), c + 1)
         logs = defaultdict(dict)
         for mid, (score, level, j, line) in sorted(emitters.items(), key=lambda x: (-x[1][1], -x[1][0]))[:15]:
             node = self.method_node(mid)
@@ -557,8 +606,10 @@ def compute(case, history, similar):
     for name in ("exc", "log"):
         F["g_near_" + name] = np.maximum(maxprod(case.down, text[name]), maxprod(case.up, text[name]))
     dep = case.dependencies(frames, emitters)
+    dep["up_path"] = {m: k for m, _, _, k in case.rebuilt_stack(frames, emitters) if k}
     for name in ("line", "data", "data_field", "cond", "cond_field", "before", "after", "log_data", "log_data_field", "log_cond",
-                 "log_cond_field", "deep"):
+                 "log_cond_field", "deep", "sure", "maybe", "never", "later", "sure2", "maybe2", "up_sure", "up_maybe", "up_never", "up_later",
+                 "up_sure2", "up_maybe2", "up_path"):
         c = case.column(30)
         for m, v in dep.get(name, {}).items():
             c[m] = v
@@ -596,6 +647,7 @@ def compute(case, history, similar):
     best(F["f_hist_together"] * (1 + text["exc"] + text["log"] + text["frames"]), 100, 1)
     best(text["text"], 300, 4)
     add((F["g_dep_line"] < 30) | (F["g_dep_data"] < 30) | (F["g_dep_cond"] < 30) | (F["g_dep_data_field"] < 30) | (F["g_dep_cond_field"] < 30)
+        | (F["g_dep_sure"] < 30) | (F["g_dep_maybe"] < 30) | (F["g_dep_up_path"] < 30) | (F["g_dep_up_sure"] < 30) | (F["g_dep_up_maybe"] < 30)
         | (F["g_dep_log_data"] < 30) | (F["g_dep_log_cond"] < 30) | (F["g_dep_log_data_field"] < 30) | (F["g_dep_log_cond_field"] < 30), 2)
     best(np.where(F["g_any"] <= 1, 10 + F["g_rwr_any"], 0), 600, 2)
     best(F["g_rwr_any"] + 9.0, 600, 2)
