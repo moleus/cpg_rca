@@ -1,5 +1,5 @@
 diff --git a/src/offline/finite_state_machine.py b/src/offline/finite_state_machine.py
-index aa125f3..1dc072c 100644
+index aa125f3..82dea4c 100644
 --- a/src/offline/finite_state_machine.py
 +++ b/src/offline/finite_state_machine.py
 @@ -210,21 +210,18 @@ class LogFlowExtractor:
@@ -65,7 +65,7 @@ index aa125f3..1dc072c 100644
              )
          }
          for method_name, graph in self._graphs.items():
-@@ -522,145 +512,138 @@ class _Explorer:
+@@ -522,145 +512,163 @@ class _Explorer:
                      continue
                  outcomes_by_source[marker.call_node_id] = self._resolve_source(
                      method_name,
@@ -115,17 +115,42 @@ index aa125f3..1dc072c 100644
 +        self._iterate_summaries()
 +        # A recursion with no visible base case can only end by an exception:
 +        # let it return, so that the observed prefix is still accepted.
-+        stuck = [
-+            name
-+            for name in cyclic
-+            if not any(kind == LogFlowExtractor._ABSTRACT_RETURN for _, kind in self._summaries[name])
-+        ]
++        stuck = cyclic - self._terminating_methods()
 +        if stuck:
 +            for name in stuck:
 +                self._summaries[name].update(
 +                    self._terminal_outcome(LogFlowExtractor._ABSTRACT_RETURN)
 +                )
 +            self._iterate_summaries()
++
++    def _terminating_methods(self) -> Set[str]:
++        """Methods with a CFG path to their end that needs no endless recursion."""
++        done: Set[str] = set()
++        grown = True
++        while grown:
++            grown = False
++            for name, graph in self._graphs.items():
++                if name in done:
++                    continue
++                successors = self._successors_map(name)
++                todo, seen = [graph.start_node_id], set()
++                while todo:
++                    node_id = todo.pop()
++                    if node_id in seen:
++                        continue
++                    seen.add(node_id)
++                    unit = graph.nodes.get(node_id)
++                    if unit is not None and any(
++                        callee in self._graphs and callee not in done
++                        for callee in unit.internal_callee_full_names
++                    ):
++                        continue
++                    if (unit is not None and unit.kind is SemanticUnitKind.RETURN) or not successors.get(node_id):
++                        done.add(name)
++                        grown = True
++                        break
++                    todo.extend(target for target, _ in successors[node_id])
++        return done
 +
 +    def _iterate_summaries(self) -> None:
 +        changed = True
@@ -322,7 +347,7 @@ index aa125f3..1dc072c 100644
          source_is_log: bool,
      ) -> Dict[Tuple[str, str], "_Outcome"]:
          """Fixpoint walk over one graph from one boundary source.
-@@ -669,6 +652,8 @@ class _Explorer:
+@@ -669,6 +677,8 @@ class _Explorer:
          only when that metadata changes. Therefore loops are finite and no CFG
          execution paths are enumerated.
          """
@@ -331,7 +356,7 @@ index aa125f3..1dc072c 100644
          facts_at_node: Dict[str, _SegmentFacts] = {}
          queue: deque[str] = deque()
  
-@@ -759,26 +744,9 @@ class _Explorer:
+@@ -759,26 +769,9 @@ class _Explorer:
                  if unit is not None
                  else []
              )
@@ -360,7 +385,7 @@ index aa125f3..1dc072c 100644
                          merged = local.copy()
                          merged.add_direct_method(callee)
                          merged.merge(sub_outcome.facts)
-@@ -787,15 +755,13 @@ class _Explorer:
+@@ -787,15 +780,13 @@ class _Explorer:
                                  sub_outcome.next_marker, "START_SEGMENT", merged
                              )
                          else:
@@ -378,7 +403,7 @@ index aa125f3..1dc072c 100644
          return outcomes
  
      # ── helpers ─────────────────────────────────────────────────────────
-@@ -848,7 +814,7 @@ class _Explorer:
+@@ -848,7 +839,7 @@ class _Explorer:
          for method_name, graph in self._graphs.items():
              for node_id, unit in graph.nodes.items():
                  for callee in unit.internal_callee_full_names:
@@ -387,3 +412,67 @@ index aa125f3..1dc072c 100644
                          sites[callee].append((method_name, node_id))
          self._return_sites = dict(sites)
          return self._return_sites
+diff --git a/src/offline/flow.py b/src/offline/flow.py
+index cab03e9..d53c170 100644
+--- a/src/offline/flow.py
++++ b/src/offline/flow.py
+@@ -638,6 +638,9 @@ class EntrypointFlow:
+                 self._G, raw_cfg, parent, root_raw_node_id, bound_arguments
+             )
+ 
++        if method.filename.endswith(".java"):
++            self._add_exception_edges(raw_cfg, ast_nodes)
++
+         # Each raw node has either a represented unit or is transparent.
+         represented_for_raw: Dict[str, Optional[str]] = {}
+         for raw_node_id in raw_cfg.nodes:
+@@ -736,6 +739,49 @@ class EntrypointFlow:
+ 
+         return graph
+ 
++    def _add_exception_edges(self, raw_cfg: nx.DiGraph, ast_nodes: Set[str]) -> None:
++        """Joern's Java CFG has no edge into a catch block: add one from each call in the try body."""
++
++        def children(node_id: str) -> List[str]:
++            return [
++                target
++                for _, target, data in self._G.out_edges(node_id, data=True)
++                if target in ast_nodes and _edge_label(data) == "AST"
++            ]
++
++        def subtree(node_id: str) -> Set[str]:
++            found, todo = set(), [node_id]
++            while todo:
++                current = todo.pop()
++                if current not in found:
++                    found.add(current)
++                    todo.extend(children(current))
++            return found
++
++        def structure(node_id: str) -> str:
++            return _node_attr(self._G, node_id, "CONTROL_STRUCTURE_TYPE").upper()
++
++        def may_throw(node_id: str) -> bool:
++            name = _node_attr(self._G, node_id, "NAME")
++            return _node_attr(self._G, node_id, "label") == "CALL" and (
++                name == "<operator>.throw" or not name.startswith("<operator>")
++            )
++
++        for try_id in [n for n in ast_nodes if structure(n) == "TRY"]:
++            parts = children(try_id)
++            throwers = [
++                node_id
++                for part in parts
++                if structure(part) not in {"CATCH", "FINALLY"}
++                for node_id in subtree(part)
++                if node_id in raw_cfg and may_throw(node_id)
++            ]
++            for catch_id in [p for p in parts if structure(p) == "CATCH"]:
++                inside = {n for n in subtree(catch_id) if n in raw_cfg}
++                for entry in [n for n in inside if not inside.intersection(raw_cfg.predecessors(n))]:
++                    for thrower in throwers:
++                        raw_cfg.add_edge(thrower, entry, condition="exception")
++
+     # ── indexes ──────────────────────────────────────────────────────────
+ 
+     def _build_fn_index(self) -> Dict[str, str]:
