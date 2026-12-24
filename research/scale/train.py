@@ -12,6 +12,7 @@ from pathlib import Path
 
 import lightgbm as lgb
 import numpy as np
+import pyarrow as pa
 import pyarrow.parquet as pq
 
 HERE = Path(__file__).parent
@@ -67,17 +68,23 @@ def load(data, names, truth, sample=0, seed=0, beyond=False):
     beyond: the engineer has already read every observed method, so these rows are dropped too.
     """
     rng = np.random.default_rng(seed)
+    seen = set()
     for f in sorted(data.rglob("features-*.parquet")):
         project = owner(f)
         if project not in names:
             continue
-        pf = pq.ParquetFile(f)
+        try:
+            pf = pq.ParquetFile(f)
+        except pa.ArrowInvalid:
+            print("skipped, the job was cancelled while writing:", f, flush=True)
+            continue
         for g in range(pf.num_row_groups):
             t = pf.read_row_group(g)
             key = t.column("case")[0].as_py()
             r = truth.get(key)
-            if r is None or not eligible(r):
+            if r is None or not eligible(r) or key in seen:
                 continue
+            seen.add(key)
             method = t.column("method").to_numpy()
             y = np.isin(method, [m["method"] for m in r["truth"]])
             use = (t.column("pool").to_numpy() & 3) > 0
@@ -193,7 +200,8 @@ def main():
     group = np.array([len(y) for _, _, _, y in fit])
     y = np.concatenate([y for _, _, _, y in fit]).astype(np.int8)
     available = [c for c in fit[0][2] if c[:2] in ("f_", "g_", "t_", "c_")]
-    print("train cases", len(fit), "rows", len(y), flush=True)
+    missing = [k for k, r in truth.items() if r["project"] in train and eligible(r) and k not in {x[1] for x in fit}]
+    print("train cases", len(fit), "rows", len(y), "reports without a candidate:", len(missing), flush=True)
     models = {}
     params = PARAMS | json.loads(a.params) | {"num_threads": a.threads}
     for v in a.variants:
