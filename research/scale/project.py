@@ -304,7 +304,8 @@ def run(name, worker, cases, repo, history, past, changes, out):
                                      "outside": outside, "edited_files": edited_files, "changed_files": len(changes.get(c["fix"], {})),
                                      "truth": [{"method": int(m), "path": snap.path(m), "name": snap.type_facts(snap.m_type[m])[0] + "." + snap.m(m)[M_NAME],
                                                 "start": snap.m(m)[M_START], "end": snap.m(m)[M_END], "observed": m in observed, "distance": float(dist[m]),
-                                                "pool": int(bits[m])} for m in sorted(truth)],
+                                                "pool": int(bits[m]), "file_seen": bool(min(F["f_file_stack"][m], F["f_file_log"][m]) < 99),
+                                                "graph": {k: round(float(v[m]), 4) for k, v in F.items() if k.startswith("g_")}} for m in sorted(truth)],
                                      "seconds": round(time.time() - t0, 2)}) + "\n")
             report.flush()
         except Exception:
@@ -345,7 +346,7 @@ def main():
     for k, (fix, parent, ct) in links.items():
         r = issues[k]
         o = observe.parse(r["description"])
-        if o["blocks"] or o["logs"]:
+        if (o["blocks"] or o["logs"]) and k in conf.get("only", (k,)):
             cases.append({"key": k, "fix": fix, "parent": parent, "time": r["time"], "created": r["created"], "ct": ct, "obs": o, "summary": r["summary"]})
     changes = hunks(repo, [fix for fix, _, _ in links.values()])
     changed = {k: [p for p in changes.get(v[0], {}) if production(p)] for k, v in links.items()}

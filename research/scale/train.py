@@ -37,10 +37,15 @@ def projects(part):
     return list(json.loads((HERE / "projects.json").read_text())[part])
 
 
+def owner(path):
+    """Project name from features-NAME-SHARD-WORKER.parquet or labels-NAME-SHARD-WORKER.jsonl."""
+    return path.stem.split("-", 1)[1].rsplit("-", 2)[0]
+
+
 def labels(data, names):
     out = {}
     for f in sorted(data.rglob("labels-*.jsonl")):
-        if f.name.split("-")[1] in names:
+        if owner(f) in names:
             for line in f.open():
                 r = json.loads(line)
                 out[r["key"]] = r
@@ -55,7 +60,7 @@ def load(data, names, truth, sample=0, seed=0, keep=None):
     """Yield (project, case key, columns {name: array}, y). Rows found only through the prose of the report are dropped."""
     rng = np.random.default_rng(seed)
     for f in sorted(data.rglob("features-*.parquet")):
-        project = f.name.split("-")[1]
+        project = owner(f)
         if project not in names:
             continue
         pf = pq.ParquetFile(f)
@@ -167,7 +172,7 @@ def main():
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     dev = projects("dev")
-    test = projects("sealed") if a.test == "sealed" else [a.test]
+    test = projects(a.test) if a.test in ("sealed", "atlas") else [a.test]
     train = [x for x in dev if x not in test]
     truth = labels(a.data, set(train) | set(test))
     fit = list(load(a.data, set(train), truth, sample=SAMPLE))

@@ -30,6 +30,9 @@ Hit. At least one true method has worst tied rank 10 or better. A true method mi
 
 The strata use the labels, so they describe results and never select a method at run time.
 
+A third set, `atlas` in `projects.json`, repeats the 228 historical reports of the graph atlas (62 of them belong to
+sealed projects). It compares the learned ranker with the hand written rules on the same bugs.
+
 ## Rankers
 
 * Simple orders: stack order, BM25, stack order followed by BM25, random walk with restart on the call graph.

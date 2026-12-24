@@ -338,6 +338,9 @@ class Case:
         return out
 
 
+F_DEPTH = {"g_any": 6, "g_down_stack": 4, "g_up_stack": 4, "g_down_log": 4, "g_up_log": 4, "g_data_out": 2, "g_data_in": 2}
+
+
 def put(d, k, v):
     if v < d.get(k, 1e9):
         d[k] = v
@@ -564,7 +567,14 @@ def compute(case, history, similar):
     best(F["g_rwr_data"] + 9.0, 400, 2)
     best(np.where(F["g_dep_deep"] < 30, 31 - F["g_dep_deep"], 0), 300, 2)
     names = list(F)
-    info = {"methods": int(ok.sum()), "files": len(s.files), "frames": len(frames), "frames_total": sum(len(b["frames"]) for b in o["blocks"]),
+    count = lambda mask: int((mask & ok).sum())
+    sizes = {f"{g}<={d}": count(F[g] <= d) for g in ("g_any", "g_down_stack", "g_up_stack", "g_down_log", "g_up_log", "g_data_out", "g_data_in")
+             for d in (1, 2, 3, 4, 6) if d <= F_DEPTH[g]}
+    sizes["g_between"] = count(F["g_between"] < 2 * FAR)
+    sizes["file"] = count((F["f_file_stack"] < 99) | (F["f_file_log"] < 99))
+    for name in dep:
+        sizes["g_dep_" + name] = count(F["g_dep_" + name] < 30) if "g_dep_" + name in F else 0
+    info = {"sizes": sizes, "methods": int(ok.sum()), "files": len(s.files), "frames": len(frames), "frames_total": sum(len(b["frames"]) for b in o["blocks"]),
             "frame_methods": len({f[3] for f in frames}), "emitters": len(emitters), "logs": len(o["logs"]), "blocks": len(o["blocks"]),
             "throwers": len(throw_message), "exc": kind, "pool": int((bits > 0).sum())}
     return names, F, bits, info, observed
