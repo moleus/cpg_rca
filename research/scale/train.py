@@ -168,6 +168,19 @@ def rank_of(score, y):
     return int((score >= score[y].max()).sum())
 
 
+def softmax_loss(pred, ds):
+    """Gradient of -log P(the first place holds any true method) when places are drawn by a softmax over the candidates of one bug."""
+    size = np.asarray(ds.get_group(), np.int64)
+    at = np.concatenate([[0], np.cumsum(size)[:-1]])
+    y = ds.get_label() > 0
+    e = np.exp(pred - np.repeat(np.maximum.reduceat(pred, at), size))
+    p = e / np.repeat(np.add.reduceat(e, at), size)
+    z = np.where(y, pred, -np.inf)
+    t = np.where(y, np.exp(z - np.repeat(np.maximum.reduceat(z, at), size)), 0)
+    q = t / np.repeat(np.add.reduceat(t, at), size)
+    return p - q, np.maximum(p * (1 - p), 1e-6)
+
+
 def simple_orders(c):
     """Rankers without training."""
     pos = np.where(c["f_stack_pos"] < 99, 1000 - c["f_stack_pos"], 0) + np.where(c["f_log_score"] > 0, 100 + c["f_log_level"], 0)
@@ -189,6 +202,8 @@ def main():
     p.add_argument("--params", default="{}")
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--save-top", type=int, default=0)
+    p.add_argument("--save-scores", action="store_true", help="store the score of every candidate of the test project")
+    p.add_argument("--softmax", action="store_true", help="train for the first place with a softmax over the candidates instead of LambdaRank")
     p.add_argument("--beyond", action="store_true", help="rank only methods that were not observed")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
@@ -203,13 +218,13 @@ def main():
     missing = [k for k, r in truth.items() if r["project"] in train and eligible(r) and k not in {x[1] for x in fit}]
     print("train cases", len(fit), "rows", len(y), "reports without a candidate:", len(missing), flush=True)
     models = {}
-    params = PARAMS | json.loads(a.params) | {"num_threads": a.threads}
+    params = PARAMS | ({"objective": softmax_loss, "lambda_l2": 1.0} if a.softmax else {}) | json.loads(a.params) | {"num_threads": a.threads}
     for v in a.variants:
         if v == "simple":
             continue
         cols, shuffle = columns(v, available)
         x = np.concatenate([design(c, cols, shuffle, i) for i, (_, _, c, _) in enumerate(fit)])
-        ds = lgb.Dataset(x, y, group=group, params=params, free_raw_data=True).construct()
+        ds = lgb.Dataset(x, y, group=group, params={k: q for k, q in params.items() if not callable(q)}, free_raw_data=True).construct()
         del x
         models[v] = (cols, shuffle, [lgb.train(params | {"seed": s, "bagging_seed": s, "feature_fraction_seed": s}, ds, a.rounds) for s in range(a.seeds)])
         names = [n for c in cols for n in ([c, c + "~"] if c.startswith(RELATIVE) else [c])]
@@ -225,17 +240,24 @@ def main():
         w.writerow(["project", "case", "variant", "rank"])
         done = set()
         tops = (a.out / f"top-{a.test}.jsonl").open("w") if a.save_top else None
+        kept = []
         for i, (project, key, c, yy) in enumerate(load(a.data, set(test), truth, beyond=a.beyond)):
             done.add(key)
             for name, s in simple_orders(c).items() if "simple" in a.variants else ():
                 w.writerow([project, key, name, rank_of(s, yy)])
+            scores = {}
             for v, (cols, shuffle, ms) in models.items():
                 x = design(c, cols, shuffle, 10 ** 6 + i)
                 s = sum(m.predict(x) for m in ms)
+                scores[v] = pa.array((s / len(ms)).astype(np.float32))
                 w.writerow([project, key, v, rank_of(s, yy)])
                 if tops:
                     best = np.argsort(-s)[:a.save_top]
                     tops.write(json.dumps({"case": key, "variant": v, "top": [int(c["method"][j]) for j in best], "hit": [bool(yy[j]) for j in best]}) + "\n")
+            if a.save_scores:
+                kept.append(pa.table({"case": pa.array([key] * len(yy)).dictionary_encode(), "method": c["method"], "hit": yy} | scores))
+        if kept:
+            pq.write_table(pa.concat_tables(kept).unify_dictionaries(), a.out / f"scores-{a.test}.parquet", compression="zstd")
         for key, r in truth.items():
             if r["project"] in test and eligible(r) and key not in done and (hard(r) or not a.beyond):
                 for v in list(models) + (list(["stack", "bm25"]) if "simple" in a.variants else []):
