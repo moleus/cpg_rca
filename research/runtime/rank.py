@@ -25,7 +25,7 @@ ROUNDS = 300
 NEGATIVES = 400
 FLAT = ("F", "TN")
 VARIANTS = {
-    "flat": FLAT, "static": FLAT + ("GS",), "executed": FLAT + ("R",), "runtime": FLAT + ("R", "GR", "ER"),
+    "flat": FLAT, "flat_entry": FLAT + ("E",), "static": FLAT + ("GS",), "executed": FLAT + ("R",), "runtime": FLAT + ("R", "GR", "ER"),
     "both": FLAT + ("R", "GS", "GR", "ER"), "static_perm": FLAT + ("GSP",), "runtime_perm": FLAT + ("R", "GRP", "ERP"),
 }
 VARIANTS.update({k + "_notn": tuple(g for g in v if g != "TN") for k, v in list(VARIANTS.items()) if not k.endswith("perm")})
@@ -256,8 +256,10 @@ def features(rec):
         R[i] = [c > 0, math.log1p(c), math.log1p(t), t / max(1, rec["tests_run"]), math.log1p(sum(e.values())),
                 bool(exceptions & set(e))]
 
+    called = np.zeros((n, 1), np.float32)
+    called[entry] = 1
     groups = {
-        "F": F, "TN": TN, "R": R,
+        "F": F, "TN": TN, "E": called, "R": R,
         "GS": graph_features(n, static, static_lines, frames, entry),
         "GR": graph_features(n, runtime, runtime_lines, frames, entry),
         "ER": weight_features(n, runtime, counts, frames, entry),
@@ -379,7 +381,7 @@ def train(feats, variant, out):
 
 
 PAIRS = [("runtime", "static"), ("runtime", "flat"), ("both", "static"), ("runtime", "executed")]
-SECONDARY = [("static", "flat"), ("executed", "flat"), ("both", "runtime"), ("static", "static_perm"),
+SECONDARY = [("static", "flat_entry"), ("runtime", "flat_entry"), ("runtime_notn", "flat_entry_notn"), ("static", "flat"), ("executed", "flat"), ("both", "runtime"), ("static", "static_perm"),
              ("runtime", "runtime_perm"), ("runtime_notn", "static_notn"), ("runtime_notn", "flat_notn"),
              ("both_notn", "static_notn"), ("runtime_notn", "executed_notn")]
 
@@ -401,7 +403,8 @@ def report(feats, ranks, out):
             w.writerow([*k, b["n"], int(b["hard"]), b["frames"], int(b["truth_entry"]), int(b["truth_executed"])]
                        + [table[x][k] for x in names])
     strata = {"all": keys, "hard": [k for b, k in zip(bugs, keys) if b["hard"]],
-              "observed": [k for b, k in zip(bugs, keys) if not b["hard"]]}
+              "observed": [k for b, k in zip(bugs, keys) if not b["hard"]],
+              "hard_not_called_by_test": [k for b, k in zip(bugs, keys) if b["hard"] and not b["truth_entry"]]}
     summary = []
     for stratum, ks in strata.items():
         for x in names:
