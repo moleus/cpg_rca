@@ -56,8 +56,15 @@ def eligible(r):
     return 1 <= len(r["truth"]) <= MAX_TRUTH
 
 
-def load(data, names, truth, sample=0, seed=0, keep=None):
-    """Yield (project, case key, columns {name: array}, y). Rows found only through the prose of the report are dropped."""
+def hard(r):
+    return not any(t["observed"] for t in r["truth"])
+
+
+def load(data, names, truth, sample=0, seed=0, beyond=False):
+    """Yield (project, case key, columns {name: array}, y). Rows found only through the prose of the report are dropped.
+
+    beyond: the engineer has already read every observed method, so these rows are dropped too.
+    """
     rng = np.random.default_rng(seed)
     for f in sorted(data.rglob("features-*.parquet")):
         project = owner(f)
@@ -73,12 +80,17 @@ def load(data, names, truth, sample=0, seed=0, keep=None):
             method = t.column("method").to_numpy()
             y = np.isin(method, [m["method"] for m in r["truth"]])
             use = (t.column("pool").to_numpy() & 3) > 0
+            if beyond:
+                if not sample and not hard(r):
+                    continue
+                use &= ~t.column("observed").to_numpy()
+            allowed = use
             if sample:
                 neg = np.flatnonzero(use & ~y)
                 pick = neg if len(neg) <= sample else rng.choice(neg, sample, replace=False)
                 use = np.zeros(len(y), bool)
                 use[pick] = True
-                use |= y & ((t.column("pool").to_numpy() & 3) > 0)
+                use |= y & allowed
                 if not (y & use).any():
                     continue
             rows = np.flatnonzero(use)
@@ -169,13 +181,14 @@ def main():
     p.add_argument("--params", default="{}")
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--save-top", type=int, default=0)
+    p.add_argument("--beyond", action="store_true", help="rank only methods that were not observed")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     dev = projects("dev")
     test = projects(a.test) if a.test in ("sealed", "atlas") else [a.test]
     train = [x for x in dev if x not in test]
     truth = labels(a.data, set(train) | set(test))
-    fit = list(load(a.data, set(train), truth, sample=SAMPLE))
+    fit = list(load(a.data, set(train), truth, sample=SAMPLE, beyond=a.beyond))
     group = np.array([len(y) for _, _, _, y in fit])
     y = np.concatenate([y for _, _, _, y in fit]).astype(np.int8)
     available = [c for c in fit[0][2] if c[:2] in ("f_", "g_", "t_", "c_")]
@@ -203,7 +216,7 @@ def main():
         w.writerow(["project", "case", "variant", "rank"])
         done = set()
         tops = (a.out / f"top-{a.test}.jsonl").open("w") if a.save_top else None
-        for i, (project, key, c, yy) in enumerate(load(a.data, set(test), truth)):
+        for i, (project, key, c, yy) in enumerate(load(a.data, set(test), truth, beyond=a.beyond)):
             done.add(key)
             for name, s in simple_orders(c).items() if "simple" in a.variants else ():
                 w.writerow([project, key, name, rank_of(s, yy)])
@@ -215,7 +228,7 @@ def main():
                     best = np.argsort(-s)[:a.save_top]
                     tops.write(json.dumps({"case": key, "variant": v, "top": [int(c["method"][j]) for j in best], "hit": [bool(yy[j]) for j in best]}) + "\n")
         for key, r in truth.items():
-            if r["project"] in test and eligible(r) and key not in done:
+            if r["project"] in test and eligible(r) and key not in done and (hard(r) or not a.beyond):
                 for v in list(models) + (list(["stack", "bm25"]) if "simple" in a.variants else []):
                     w.writerow([r["project"], key, v, None])
 

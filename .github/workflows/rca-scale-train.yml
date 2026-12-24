@@ -19,6 +19,7 @@ jobs:
       runs: ${{ steps.plan.outputs.runs }}
       parts: ${{ steps.plan.outputs.parts }}
       extra: ${{ steps.plan.outputs.extra }}
+      projects: ${{ steps.plan.outputs.projects }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,11 +29,44 @@ jobs:
           python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
           import json
           c = json.load(open("research/scale/TRAIN.json"))
-          print("matrix=" + json.dumps([{"test": t, "variants": " ".join(v), "n": i} for t in c["tests"] for i, v in enumerate(c["variants"])]))
+          print("matrix=" + json.dumps([{"test": t, "variants": " ".join(j["variants"]), "n": n, "extra": j.get("extra", "")} for n, j in c["jobs"].items() for t in c["tests"]]))
           print("runs=" + " ".join(str(r) for r in c["runs"]))
           print("parts=" + " ".join(c["parts"]))
-          print("extra=" + c.get("extra", ""))
+          print("extra=" + " ".join(j.get("extra", "") for j in c["jobs"].values()))
+          sets = json.load(open("research/scale/projects.json"))
+          print("projects=" + json.dumps([p for t in c["tests"] for p in (sets[t] if t in sets else [t])]))
           PY
+
+  packs:
+    needs: [plan, train]
+    if: contains(needs.plan.outputs.extra, 'save-top')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        name: ${{ fromJson(needs.plan.outputs.projects) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/scale
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir data tops
+          for r in ${{ needs.plan.outputs.runs }}; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p "*-labels-${{ matrix.name }}-*" -D "data/$r" || true; done
+          gh run download ${{ github.run_id }} -R "$GITHUB_REPOSITORY" -p "ranks-*" -D tops
+          python research/scale/packs.py --name '${{ matrix.name }}' --tops tops --labels data --work work --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packs-${{ matrix.name }}
+          path: out
+          retention-days: 30
 
   train:
     needs: plan
@@ -62,7 +96,7 @@ jobs:
           done
           du -sh data
       - run: |
-          python research/scale/train.py --data data --test '${{ matrix.test }}' --variants ${{ matrix.variants }} --out out ${{ needs.plan.outputs.extra }}
+          python research/scale/train.py --data data --test '${{ matrix.test }}' --variants ${{ matrix.variants }} --out out ${{ matrix.extra }}
       - uses: actions/upload-artifact@v4
         with:
           name: ranks-${{ matrix.test }}-${{ matrix.n }}

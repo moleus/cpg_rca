@@ -1,8 +1,64 @@
 {
- "note": "development, leave one repository out",
- "runs": [51645863985, 51646228587],
- "parts": ["dev"],
- "tests": ["hive", "hadoop", "zookeeper", "flink", "kafka", "hbase", "cassandra"],
- "variants": [["simple", "flat", "full"], ["shuffled", "shufflefile"], ["degree", "graph"]],
- "extra": ""
+ "note": "development, leave one repository out, tables of run 4",
+ "runs": [
+  51649420099
+ ],
+ "parts": [
+  "dev"
+ ],
+ "tests": [
+  "hive",
+  "hadoop",
+  "zookeeper",
+  "flink",
+  "kafka",
+  "hbase",
+  "cassandra"
+ ],
+ "jobs": {
+  "main": {
+   "variants": [
+    "simple",
+    "flat",
+    "full"
+   ]
+  },
+  "control": {
+   "variants": [
+    "shuffled",
+    "shufflefile"
+   ]
+  },
+  "beyond": {
+   "variants": [
+    "simple",
+    "flat",
+    "full"
+   ],
+   "extra": "--beyond --save-top 30"
+  },
+  "beyondcontrol": {
+   "variants": [
+    "shuffled",
+    "shufflefile"
+   ],
+   "extra": "--beyond"
+  },
+  "drop": {
+   "variants": [
+    "full-distance",
+    "full-walk",
+    "full-data"
+   ],
+   "extra": "--beyond"
+  },
+  "drop2": {
+   "variants": [
+    "full-lines",
+    "full-narrow",
+    "full-text"
+   ],
+   "extra": "--beyond"
+  }
+ }
 }
