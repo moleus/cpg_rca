@@ -354,7 +354,8 @@ def collect(project, bug, outdir):
         truth, checked, mismatched = patch_truth(patch, methods, by_file, src)
         rec.update(methods=methods, truth=truth, patch_lines=checked, patch_mismatch=mismatched, triggers=triggers)
         trigger_text = (meta / "trigger_tests" / str(bug)).read_bytes().decode("utf8", "replace")
-        keep_line_numbers(work)
+        if project == "Closure":
+            keep_line_numbers(work)
         code, out = d4j(["compile", "-w", str(work)])
         if code:
             raise RuntimeError("compile: " + "\n".join(l for l in out.split("\n") if "error" in l)[:1500] + out[-500:])
@@ -497,7 +498,8 @@ if __name__ == "__main__":
     ap.add_argument("--budget-minutes", type=int, default=240)
     a = ap.parse_args()
     Path(a.out).mkdir(exist_ok=True)
-    todo = [(b.split("-")[0], int(b.split("-")[1])) for b in a.bugs.split(",")] if a.bugs else active_bugs()[a.shard::a.shards]
+    listed = [(b.split("-")[0], int(b.split("-")[1])) for b in a.bugs.split(",") if b]
+    todo = (listed or active_bugs())[a.shard::a.shards]
     deadline = time.time() + a.budget_minutes * 60
 
     def one(item):

@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-22.04
     outputs:
       shards: ${{ steps.p.outputs.shards }}
+      count: ${{ steps.p.outputs.count }}
       bugs: ${{ steps.p.outputs.bugs }}
       from_run: ${{ steps.p.outputs.from_run }}
       variants: ${{ steps.p.outputs.variants }}
@@ -23,8 +24,9 @@ jobs:
         run: |
           . research/runtime/RUN
           case "$mode" in
-            smoke) echo 'shards=[0]' ;;
-            full) echo "shards=[$(seq -s, 0 19)]" ;;
+            smoke) echo 'shards=[0]'; echo count=1 ;;
+            full) echo "shards=[$(seq -s, 0 19)]"; echo count=20 ;;
+            redo) echo "shards=[$(seq -s, 0 6)]"; echo count=7 ;;
             rank) echo 'shards=[]' ;;
           esac >> "$GITHUB_OUTPUT"
           echo "bugs=$bugs" >> "$GITHUB_OUTPUT"
@@ -62,7 +64,7 @@ jobs:
       - name: Collect
         run: |
           D4J_HOME="$RUNNER_TEMP/defects4j" AGENT_DIR="$RUNNER_TEMP/agent" python research/runtime/collect.py \
-            --shard ${{ matrix.shard }} --bugs "${{ needs.plan.outputs.bugs }}" --out "$RUNNER_TEMP/records"
+            --shard ${{ matrix.shard }} --shards ${{ needs.plan.outputs.count }} --bugs "${{ needs.plan.outputs.bugs }}" --out "$RUNNER_TEMP/records"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
