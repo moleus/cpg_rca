@@ -1,0 +1,389 @@
+diff --git a/src/offline/finite_state_machine.py b/src/offline/finite_state_machine.py
+index aa125f3..1dc072c 100644
+--- a/src/offline/finite_state_machine.py
++++ b/src/offline/finite_state_machine.py
+@@ -210,21 +210,18 @@ class LogFlowExtractor:
+     global observable boundary identified by its physical CPG CALL node id, so
+     segments and transitions connect across method boundaries naturally.
+ 
+-    * Downward calls use per-method summaries: ``_within(method, seeds)``
+-      walks one graph, crossing into callees through their own summaries, and
+-      reports callee-internal logger CALLs as outcomes plus an abstract RETURN
+-      outcome when the callee can finish. Summaries are memoized per
+-      (method, seed set); re-entry (recursion) is cut off and reported.
++    * Downward calls use per-method summaries, computed as a least fixpoint:
++      the logger CALLs that can come first and whether the method can return.
++      Recursion and repeated calls need no cut-off; ``max_call_depth`` is kept
++      for compatibility and has no effect.
+     * A callee that finishes continues the caller *at the local call site
+       successors only* — never at another call site's continuation.
+-    * When the walk of a non-root method reaches its return, the abstract
+-      RETURN is resolved at every known call site of that method (union over
+-      callers). This is a sound over-approximation: every emitted sequence is
+-      physically possible, but segments that share the same observable
+-      boundary (prev log, next log, kind) are merged per project semantics.
++    * When the walk of a method reaches its return after a logger CALL, the
++      RETURN is followed to every known call site of that method (union over
++      callers, plain graph reachability).
+     * Top-level (root) returns become RETURN_SEGMENT terminal states.
+     * Abstract returns that cannot be resolved (no call site in the flow,
+-      recursion cut off, depth limit) become INCOMPLETE_SEGMENT terminals and
++      no terminating path) become INCOMPLETE_SEGMENT terminals and
+       are reported in the diagnostics — the normal flow is never dropped.
+     """
+ 
+@@ -489,12 +486,9 @@ class _Explorer:
+         self._known = known_methods
+         self._graphs = flow.semantic_graphs
+         self._successors: Dict[str, Dict[str, List[Tuple[str, str]]]] = {}
+-        self._within_memo: Dict[Tuple[str, str], Dict[Tuple[str, str], _Outcome]] = {}
+-        self._within_progress: Set[Tuple[str, str]] = set()
+-        self._resolve_memo: Dict[Tuple[str, str], Dict[Tuple[str, str], _Outcome]] = {}
+-        self._resolve_progress: Set[Tuple[str, str]] = set()
++        self._summaries: Dict[str, Dict[Tuple[str, str], _Outcome]] = {}
++        self._within_memo: Dict[Tuple[str, str, bool], Dict[Tuple[str, str], _Outcome]] = {}
+         self._return_sites: Optional[Dict[str, List[Tuple[str, str]]]] = None
+-        self._resolve_method_stack: List[str] = []
+         self.limited: List[str] = []
+         self.touched_methods: Set[str] = set()
+         self.all_call_ids_in_touched: Set[str] = set()
+@@ -504,15 +498,11 @@ class _Explorer:
+     def run(
+         self, root_name: str
+     ) -> Dict[Optional[str], Dict[Tuple[str, str], "_Outcome"]]:
++        self._solve_summaries()
+         root_graph = self._graphs[root_name]
+         outcomes_by_source: Dict[Optional[str], Dict[Tuple[str, str], _Outcome]] = {
+             None: self._resolve_source(
+-                root_name,
+-                "",
+-                root_graph.start_node_id,
+-                depth=0,
+-                is_root=True,
+-                source_is_log=False,
++                root_name, root_name, root_graph.start_node_id, source_is_log=False
+             )
+         }
+         for method_name, graph in self._graphs.items():
+@@ -522,145 +512,138 @@ class _Explorer:
+                     continue
+                 outcomes_by_source[marker.call_node_id] = self._resolve_source(
+                     method_name,
+-                    marker.call_node_id,
++                    root_name,
+                     node_id,
+-                    depth=0,
+-                    is_root=method_name == root_name,
+                     source_is_log=True,
+                 )
+         return outcomes_by_source
+ 
+-    def _resolve_source(
+-        self,
+-        method_name: str,
+-        source_key: str,
+-        source_node_id: str,
+-        depth: int,
+-        is_root: bool,
+-        source_is_log: bool,
+-    ) -> Dict[Tuple[str, str], "_Outcome"]:
+-        """Outcomes for one boundary source; abstract returns are resolved."""
+-        memo_key = (method_name, source_key)
+-        if memo_key in self._resolve_memo:
+-            return self._resolve_memo[memo_key]
+-        if memo_key in self._resolve_progress:
++    def _solve_summaries(self) -> None:
++        """What each method does before its first log or its return.
++
++        Least fixpoint over all methods, so recursion and repeated calls need
++        no cut-off and the result does not depend on the order of analysis.
++        """
++        self._summaries = {name: {} for name in self._graphs}
++        cyclic = self._cyclic_methods()
++        for name in sorted(cyclic):
+             self.limited.append(
+-                f"cycle while resolving returns of '{method_name}' "
+-                f"(source '{source_key or 'START'}')"
++                f"recursive method '{name}': the balance of calls and returns is not tracked"
+             )
+-            return self._terminal_outcome("INCOMPLETE_SEGMENT")
+-        self._resolve_progress.add(memo_key)
+-        self._resolve_method_stack.append(method_name)
+-        try:
+-            within = self._within(
+-                method_name, source_node_id, depth, source_is_log
++        self._iterate_summaries()
++        # A recursion with no visible base case can only end by an exception:
++        # let it return, so that the observed prefix is still accepted.
++        stuck = [
++            name
++            for name in cyclic
++            if not any(kind == LogFlowExtractor._ABSTRACT_RETURN for _, kind in self._summaries[name])
++        ]
++        if stuck:
++            for name in stuck:
++                self._summaries[name].update(
++                    self._terminal_outcome(LogFlowExtractor._ABSTRACT_RETURN)
++                )
++            self._iterate_summaries()
++
++    def _iterate_summaries(self) -> None:
++        changed = True
++        while changed:
++            changed = False
++            for name, graph in self._graphs.items():
++                found = self._walk(
++                    name, self._successors_map(name), graph.start_node_id, source_is_log=False
++                )
++                summary = self._summaries[name]
++                for outcome in found.values():
++                    before = self._fingerprint(summary)
++                    self._merge_outcome(summary, outcome)
++                    changed = changed or before != self._fingerprint(summary)
++
++    @staticmethod
++    def _fingerprint(outcomes):
++        return sorted(
++            (key, len(o.facts.direct_methods), len(o.facts.external_calls), len(o.facts.conditions))
++            for key, o in outcomes.items()
++        )
++
++    def _cyclic_methods(self) -> Set[str]:
++        calls = {
++            name: {
++                callee
++                for unit in graph.nodes.values()
++                for callee in unit.internal_callee_full_names
++                if callee in self._graphs
++            }
++            for name, graph in self._graphs.items()
++        }
++        cyclic: Set[str] = set()
++        for name in calls:
++            seen: Set[str] = set()
++            todo = list(calls[name])
++            while todo:
++                callee = todo.pop()
++                if callee not in seen:
++                    seen.add(callee)
++                    todo.extend(calls[callee])
++            if name in seen:
++                cyclic.add(name)
++        return cyclic
++
++    def _within(
++        self, method_name: str, node_id: str, source_is_log: bool
++    ) -> Dict[Tuple[str, str], _Outcome]:
++        key = (method_name, node_id, source_is_log)
++        if key not in self._within_memo:
++            self._within_memo[key] = self._walk(
++                method_name, self._successors_map(method_name), node_id, source_is_log
+             )
+-            resolved: Dict[Tuple[str, str], _Outcome] = {}
+-            for outcome in within.values():
++        return self._within_memo[key]
++
++    def _resolve_source(
++        self, method_name: str, root_name: str, source_node_id: str, source_is_log: bool
++    ) -> Dict[Tuple[str, str], "_Outcome"]:
++        """Outcomes for one boundary source; returns are followed to all call sites."""
++        start = (method_name, source_node_id, source_is_log)
++        carried = {start: _SegmentFacts()}
++        todo = deque([start])
++        resolved: Dict[Tuple[str, str], _Outcome] = {}
++        while todo:
++            key = todo.popleft()
++            name = key[0]
++            for outcome in self._within(*key).values():
++                facts = carried[key].copy()
++                facts.merge(outcome.facts)
+                 if outcome.kind != LogFlowExtractor._ABSTRACT_RETURN:
+-                    self._merge_outcome(resolved, outcome)
+-                    continue
+-                facts = outcome.facts.copy()
+-                if is_root:
+                     self._merge_outcome(
+-                        resolved,
+-                        _Outcome(next_marker=None, kind="RETURN_SEGMENT", facts=facts),
++                        resolved, _Outcome(outcome.next_marker, outcome.kind, facts)
+                     )
+                     continue
+-                sites = self._return_sites_map().get(method_name, [])
+-                if not sites:
+-                    self._merge_outcome(
+-                        resolved,
+-                        _Outcome(
+-                            next_marker=None, kind="INCOMPLETE_SEGMENT", facts=facts
+-                        ),
+-                    )
++                sites = self._return_sites_map().get(name, [])
++                if name == root_name:
++                    self._merge_outcome(resolved, _Outcome(None, "RETURN_SEGMENT", facts.copy()))
++                elif not sites:
++                    self._merge_outcome(resolved, _Outcome(None, "INCOMPLETE_SEGMENT", facts.copy()))
+                     self.limited.append(
+-                        f"no call site of '{method_name}' inside the flow; "
++                        f"no call site of '{name}' inside the flow; "
+                         f"its return was modelled as an incomplete exit"
+                     )
+-                    continue
+-                if depth >= self._x.max_call_depth:
+-                    self._merge_outcome(
+-                        resolved,
+-                        _Outcome(
+-                            next_marker=None, kind="INCOMPLETE_SEGMENT", facts=facts
+-                        ),
+-                    )
+-                    self.limited.append(
+-                        f"call depth limit {self._x.max_call_depth} reached at "
+-                        f"returns of '{method_name}'"
+-                    )
+-                    continue
+-                for caller_name, call_node_id in sites:
+-                    caller_successors = self._successors_map(caller_name).get(
+-                        call_node_id, []
+-                    )
+-                    for target_id, condition in caller_successors:
+-                        continuation = self._resolve_source(
+-                            caller_name,
+-                            f"after:{method_name}:{call_node_id}:{target_id}",
+-                            target_id,
+-                            depth + 1,
+-                            is_root=False,
+-                            source_is_log=False,
+-                        )
+-                        for sub in continuation.values():
+-                            merged = _Outcome(
+-                                next_marker=sub.next_marker,
+-                                kind=sub.kind,
+-                                facts=facts.copy(),
+-                            )
+-                            merged.facts.add_condition(condition)
+-                            merged.facts.merge(sub.facts)
+-                            self._merge_outcome(resolved, merged)
+-            self._resolve_memo[memo_key] = resolved
+-            return resolved
+-        finally:
+-            self._resolve_progress.discard(memo_key)
+-            self._resolve_method_stack.pop()
+-
+-    # ── within one method (downward summaries) ──────────────────────────
+-
+-    def _within(
+-        self,
+-        method_name: str,
+-        source_node_id: str,
+-        depth: int,
+-        source_is_log: bool,
+-    ) -> Dict[Tuple[str, str], _Outcome]:
+-        graph = self._graphs[method_name]
+-        memo_key = (method_name, f"{source_node_id}|{'log' if source_is_log else 'start'}")
+-        if memo_key in self._within_memo:
+-            return self._within_memo[memo_key]
+-        if memo_key in self._within_progress:
+-            # Downward recursion: approximate the recursive call as a call
+-            # that simply returns.
+-            self.limited.append(f"recursive call into '{method_name}' was cut off")
+-            return {
+-                ("", LogFlowExtractor._ABSTRACT_RETURN): _Outcome(
+-                    next_marker=None, kind=LogFlowExtractor._ABSTRACT_RETURN
+-                )
+-            }
+-        self._within_progress.add(memo_key)
+-        self.touched_methods.add(method_name)
+-        try:
+-            successors = self._successors_map(method_name)
+-            outcomes = self._walk(
+-                method_name, graph, successors, source_node_id, depth, source_is_log
+-            )
+-            self._within_memo[memo_key] = outcomes
+-            return outcomes
+-        finally:
+-            self._within_progress.discard(memo_key)
++                for caller, call_node_id in sites:
++                    for target_id, condition in self._successors_map(caller).get(call_node_id, []):
++                        continuation = (caller, target_id, False)
++                        passed = facts.copy()
++                        passed.add_condition(condition)
++                        if continuation not in carried:
++                            carried[continuation] = passed
++                            todo.append(continuation)
++                        elif carried[continuation].merge(passed):
++                            todo.append(continuation)
++        return resolved or self._terminal_outcome("INCOMPLETE_SEGMENT")
+ 
+     def _walk(
+         self,
+         method_name: str,
+-        graph: SemanticFlowGraph,
+         successors: Dict[str, List[Tuple[str, str]]],
+         source_node_id: str,
+-        depth: int,
+         source_is_log: bool,
+     ) -> Dict[Tuple[str, str], "_Outcome"]:
+         """Fixpoint walk over one graph from one boundary source.
+@@ -669,6 +652,8 @@ class _Explorer:
+         only when that metadata changes. Therefore loops are finite and no CFG
+         execution paths are enumerated.
+         """
++        graph = self._graphs[method_name]
++        self.touched_methods.add(method_name)
+         facts_at_node: Dict[str, _SegmentFacts] = {}
+         queue: deque[str] = deque()
+ 
+@@ -759,26 +744,9 @@ class _Explorer:
+                 if unit is not None
+                 else []
+             )
+-            if internal and depth < self._x.max_call_depth:
++            if internal:
+                 for callee in internal:
+-                    if callee in self._resolve_method_stack:
+-                        # Recursive re-entry: approximate the call as one that
+-                        # simply returns, and report the cut-off explicitly.
+-                        self.limited.append(
+-                            f"recursive call into '{callee}' was cut off"
+-                        )
+-                        merged = local.copy()
+-                        merged.add_direct_method(callee)
+-                        propagate(merged, outgoing)
+-                        continue
+-                    callee_graph = self._graphs[callee]
+-                    sub = self._within(
+-                        callee,
+-                        callee_graph.start_node_id,
+-                        depth + 1,
+-                        source_is_log=False,
+-                    )
+-                    for sub_outcome in sub.values():
++                    for sub_outcome in list(self._summaries[callee].values()):
+                         merged = local.copy()
+                         merged.add_direct_method(callee)
+                         merged.merge(sub_outcome.facts)
+@@ -787,15 +755,13 @@ class _Explorer:
+                                 sub_outcome.next_marker, "START_SEGMENT", merged
+                             )
+                         else:
+-                            # Callee finished (or was cut off): continue the
+-                            # caller strictly at this call site's successors.
++                            # Callee finished: continue the caller strictly
++                            # at this call site's successors.
+                             propagate(merged, outgoing)
+                 continue
+ 
+             propagate(local, outgoing)
+ 
+-        if not outcomes:
+-            add_outcome(None, "INCOMPLETE_SEGMENT", _SegmentFacts())
+         return outcomes
+ 
+     # ── helpers ─────────────────────────────────────────────────────────
+@@ -848,7 +814,7 @@ class _Explorer:
+         for method_name, graph in self._graphs.items():
+             for node_id, unit in graph.nodes.items():
+                 for callee in unit.internal_callee_full_names:
+-                    if callee in self._graphs and callee != method_name:
++                    if callee in self._graphs:
+                         sites[callee].append((method_name, node_id))
+         self._return_sites = dict(sites)
+         return self._return_sites

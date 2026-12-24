@@ -1,0 +1,67 @@
+name: automaton-check
+on:
+  push:
+    branches: ["research/automaton-check-*"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        include:
+          - name: master
+            sha: a8b8ab1e203583dc11d686ac53a4e0bba29af1c9
+          - name: enhance-experiments
+            sha: ba0a3c22fa6c2d6a9455a3aa4d9884b8fedfe677
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+          path: source
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Joern 4.0.478 (the version recorded in the committed graphs) and requirements
+        run: |
+          curl -fsSL -o /tmp/joern.zip https://github.com/joernio/joern/releases/download/v4.0.478/joern-cli.zip
+          unzip -q /tmp/joern.zip -d "$HOME/joern"
+          echo "$HOME/joern/joern-cli" >> "$GITHUB_PATH"
+          pip install -q -r source/requirements.txt pytest
+      - name: Record real traces and export graphs
+        run: ./prepare.sh
+      - name: Unmodified builder
+        run: ./run.sh source original
+      - name: Existing tests, unmodified
+        run: cd source && python -m pytest tests -q -p no:cacheprovider 2>&1 | tail -40
+        continue-on-error: true
+      - name: Patched builder
+        run: |
+          shopt -s nullglob
+          for patch in patches/${{ matrix.name }}/*.patch; do
+            label=$(basename "$patch" .patch)
+            echo "######## $label"
+            rm -rf "patched-$label" && cp -r source "patched-$label"
+            git -C "patched-$label" apply "$PWD/$patch"
+            ./run.sh "patched-$label" "$label"
+            echo "-------- tests with $label"
+            (cd "patched-$label" && python -m pytest tests -q -p no:cacheprovider 2>&1 | tail -40) || echo "TESTS FAILED with $label"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.name }}
+          path: |
+            work/*.json
+            work/*.log
+            work/out-*
+            work/traces
+            work/services

@@ -1,0 +1,21 @@
+diff --git a/src/offline/finite_state_machine.py b/src/offline/finite_state_machine.py
+index aa125f3..63335b5 100644
+--- a/src/offline/finite_state_machine.py
++++ b/src/offline/finite_state_machine.py
+@@ -761,16 +761,6 @@ class _Explorer:
+             )
+             if internal and depth < self._x.max_call_depth:
+                 for callee in internal:
+-                    if callee in self._resolve_method_stack:
+-                        # Recursive re-entry: approximate the call as one that
+-                        # simply returns, and report the cut-off explicitly.
+-                        self.limited.append(
+-                            f"recursive call into '{callee}' was cut off"
+-                        )
+-                        merged = local.copy()
+-                        merged.add_direct_method(callee)
+-                        propagate(merged, outgoing)
+-                        continue
+                     callee_graph = self._graphs[callee]
+                     sub = self._within(
+                         callee,
