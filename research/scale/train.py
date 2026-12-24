@@ -1,0 +1,219 @@
+"""Train and apply the rankers.
+
+python train.py --data DIR --train dev --test PROJECT|sealed --variants flat full ... --out OUT
+A project given in --test is removed from the training set, so each development fold is unseen.
+Writes one CSV row per case and variant: the worst tied rank of the best placed true method (empty when absent).
+"""
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import lightgbm as lgb
+import numpy as np
+import pyarrow.parquet as pq
+
+HERE = Path(__file__).parent
+GROUPS = {
+    "distance": ["g_down_stack", "g_up_stack", "g_down_top", "g_up_top", "g_down_log", "g_up_log", "g_up_throw", "g_any"],
+    "walk": ["g_rwr_any", "g_rwr_down", "g_rwr_up", "g_rwr_stack", "g_rwr_log"],
+    "data": ["g_data_out", "g_data_in", "g_rwr_data", "g_dep_data_field", "g_dep_cond_field", "g_dep_log_data_field", "g_dep_log_cond_field"],
+    "lines": ["g_dep_line", "g_dep_data", "g_dep_cond", "g_dep_before", "g_dep_after", "g_dep_log_data", "g_dep_log_cond", "g_dep_deep"],
+    "degree": ["g_in", "g_out"],
+    "narrow": ["g_callers_seen", "g_callees_seen", "g_narrow_down", "g_narrow_up"],
+    "text": ["g_near_exc", "g_near_log"],
+    "override": ["g_override"],
+    "between": ["g_between"],
+}
+PARAMS = dict(objective="lambdarank", learning_rate=0.05, num_leaves=31, min_data_in_leaf=100, feature_fraction=0.5, bagging_fraction=0.8,
+              bagging_freq=1, lambda_l2=5.0, lambdarank_truncation_level=20, label_gain=[0, 1], max_bin=127, verbose=-1, deterministic=True,
+              force_row_wise=True)
+ROUNDS, SEEDS, SAMPLE, MAX_TRUTH = 400, 3, 500, 10
+RELATIVE = ("f_bm", "t_bm", "g_near", "f_past", "t_past", "f_hist_together", "g_rwr")
+
+
+def projects(part):
+    return list(json.loads((HERE / "projects.json").read_text())[part])
+
+
+def labels(data, names):
+    out = {}
+    for f in sorted(data.rglob("labels-*.jsonl")):
+        if f.name.split("-")[1] in names:
+            for line in f.open():
+                r = json.loads(line)
+                out[r["key"]] = r
+    return out
+
+
+def eligible(r):
+    return 1 <= len(r["truth"]) <= MAX_TRUTH
+
+
+def load(data, names, truth, sample=0, seed=0, keep=None):
+    """Yield (project, case key, columns {name: array}, y). Rows found only through the prose of the report are dropped."""
+    rng = np.random.default_rng(seed)
+    for f in sorted(data.rglob("features-*.parquet")):
+        project = f.name.split("-")[1]
+        if project not in names:
+            continue
+        pf = pq.ParquetFile(f)
+        for g in range(pf.num_row_groups):
+            t = pf.read_row_group(g)
+            key = t.column("case")[0].as_py()
+            r = truth.get(key)
+            if r is None or not eligible(r):
+                continue
+            method = t.column("method").to_numpy()
+            y = np.isin(method, [m["method"] for m in r["truth"]])
+            use = (t.column("pool").to_numpy() & 3) > 0
+            if sample:
+                neg = np.flatnonzero(use & ~y)
+                pick = neg if len(neg) <= sample else rng.choice(neg, sample, replace=False)
+                use = np.zeros(len(y), bool)
+                use[pick] = True
+                use |= y & ((t.column("pool").to_numpy() & 3) > 0)
+                if not (y & use).any():
+                    continue
+            rows = np.flatnonzero(use)
+            cols = {c: t.column(c).to_numpy()[rows] for c in t.column_names if c not in ("case", "name")}
+            yield project, key, cols, y[rows]
+
+
+def design(cols, names, shuffle, seed):
+    """Matrix for one case. shuffle: None, 'all' or 'file' permutes the graph block between methods that were not observed."""
+    n = len(cols["method"])
+    perm = np.arange(n)
+    if shuffle:
+        rng = np.random.default_rng(seed)
+        free = np.flatnonzero(~cols["observed"])
+        if shuffle == "all":
+            perm[free] = rng.permutation(free)
+        else:
+            order = free[np.argsort(cols["file"][free], kind="stable")]
+            keys = cols["file"][order]
+            mixed = order[np.lexsort((rng.random(len(order)), keys))]
+            perm[order] = mixed
+    out = []
+    for c in names:
+        if c == "g_in" or c == "g_out":
+            x = cols[c]
+        else:
+            x = cols[c][perm] if c.startswith("g_") else cols[c]
+        out.append(x)
+        if c.startswith(RELATIVE):
+            top = x.max() if n else 0
+            out.append(x - top if c.startswith("g_rwr") else x / top if top > 0 else x)
+    return np.column_stack(out).astype(np.float32)
+
+
+def columns(variant, available):
+    f = [c for c in available if c.startswith(("f_", "c_"))]
+    g = [c for c in available if c.startswith("g_")]
+    t = [c for c in available if c.startswith("t_")]
+    base, _, extra = variant.partition("-")
+    shuffle = None
+    if base in ("flat", "flattext"):
+        cols = list(f)
+    elif base in ("full", "fulltext"):
+        cols = f + g
+    elif base in ("shuffled", "shufflefile"):
+        cols, shuffle = f + g, "all" if base == "shuffled" else "file"
+    elif base == "degree":
+        cols = f + GROUPS["degree"]
+    elif base == "only":
+        cols = f + GROUPS[extra]
+        extra = ""
+    elif base == "graph":
+        cols = g + [c for c in f if c.startswith("c_")]
+    else:
+        raise ValueError(variant)
+    if extra:
+        cols = [c for c in cols if c not in GROUPS[extra]]
+    if base.endswith("text"):
+        cols += t
+    return cols, shuffle
+
+
+def rank_of(score, y):
+    """Worst tied rank of the best placed true method."""
+    if not y.any():
+        return None
+    return int((score >= score[y].max()).sum())
+
+
+def simple_orders(c):
+    """Rankers without training."""
+    pos = np.where(c["f_stack_pos"] < 99, 1000 - c["f_stack_pos"], 0) + np.where(c["f_log_score"] > 0, 100 + c["f_log_level"], 0)
+    bm = c["f_bm_exc"] + c["f_bm_log"] + c["f_bm_frames"] + c["f_bmname_exc"] + c["f_bmname_log"] + c["f_bmname_frames"]
+    file = c["f_bmfile_exc"] + c["f_bmfile_log"] + c["f_bmfile_frames"]
+    near = np.where(c["f_line_gap"] < 9999, 1 / (1 + c["f_line_gap"]), 0)
+    return {"stack": pos, "bm25": bm, "bm25file": file * 100 + bm, "stack+bm25": pos * 100 + bm, "stack+near": pos * 100 + near * 50 + bm / 100,
+            "walk": c["g_rwr_any"], "walkdata": c["g_rwr_data"], "stack+walk": pos * 100 + c["g_rwr_any"]}
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--data", type=Path, required=True)
+    p.add_argument("--test", required=True)
+    p.add_argument("--variants", nargs="+", required=True)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--rounds", type=int, default=ROUNDS)
+    p.add_argument("--seeds", type=int, default=SEEDS)
+    p.add_argument("--params", default="{}")
+    p.add_argument("--threads", type=int, default=4)
+    p.add_argument("--save-top", type=int, default=0)
+    a = p.parse_args()
+    a.out.mkdir(parents=True, exist_ok=True)
+    dev = projects("dev")
+    test = projects("sealed") if a.test == "sealed" else [a.test]
+    train = [x for x in dev if x not in test]
+    truth = labels(a.data, set(train) | set(test))
+    fit = list(load(a.data, set(train), truth, sample=SAMPLE))
+    group = np.array([len(y) for _, _, _, y in fit])
+    y = np.concatenate([y for _, _, _, y in fit]).astype(np.int8)
+    available = [c for c in fit[0][2] if c[:2] in ("f_", "g_", "t_", "c_")]
+    print("train cases", len(fit), "rows", len(y), flush=True)
+    models = {}
+    params = PARAMS | json.loads(a.params) | {"num_threads": a.threads}
+    for v in a.variants:
+        if v == "simple":
+            continue
+        cols, shuffle = columns(v, available)
+        x = np.concatenate([design(c, cols, shuffle, i) for i, (_, _, c, _) in enumerate(fit)])
+        ds = lgb.Dataset(x, y, group=group, params=params, free_raw_data=True).construct()
+        del x
+        models[v] = (cols, shuffle, [lgb.train(params | {"seed": s, "bagging_seed": s, "feature_fraction_seed": s}, ds, a.rounds) for s in range(a.seeds)])
+        names = [n for c in cols for n in ([c, c + "~"] if c.startswith(RELATIVE) else [c])]
+        gain = sum(m.feature_importance("gain") for m in models[v][2])
+        with (a.out / f"gain-{a.test}-{v}.csv").open("w") as h:
+            for n, g in sorted(zip(names, gain / gain.sum()), key=lambda z: -z[1]):
+                h.write(f"{n},{g:.5f}\n")
+        for i, m in enumerate(models[v][2]):
+            m.save_model(a.out / f"model-{a.test}-{v}-{i}.txt")
+        print("trained", v, len(cols), flush=True)
+    with (a.out / f"ranks-{a.test}.csv").open("w", newline="") as h:
+        w = csv.writer(h)
+        w.writerow(["project", "case", "variant", "rank"])
+        done = set()
+        tops = (a.out / f"top-{a.test}.jsonl").open("w") if a.save_top else None
+        for i, (project, key, c, yy) in enumerate(load(a.data, set(test), truth)):
+            done.add(key)
+            for name, s in simple_orders(c).items() if "simple" in a.variants else ():
+                w.writerow([project, key, name, rank_of(s, yy)])
+            for v, (cols, shuffle, ms) in models.items():
+                x = design(c, cols, shuffle, 10 ** 6 + i)
+                s = sum(m.predict(x) for m in ms)
+                w.writerow([project, key, v, rank_of(s, yy)])
+                if tops:
+                    best = np.argsort(-s)[:a.save_top]
+                    tops.write(json.dumps({"case": key, "variant": v, "top": [int(c["method"][j]) for j in best], "hit": [bool(yy[j]) for j in best]}) + "\n")
+        for key, r in truth.items():
+            if r["project"] in test and eligible(r) and key not in done:
+                for v in list(models) + (list(["stack", "bm25"]) if "simple" in a.variants else []):
+                    w.writerow([r["project"], key, v, None])
+
+
+if __name__ == "__main__":
+    main()

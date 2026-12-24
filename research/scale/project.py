@@ -81,7 +81,7 @@ def link(repo, keys, issues):
     """Issue key -> (fix, parent, commit time) when exactly one ordinary commit names exactly this key."""
     pattern = re.compile(r"\b((?:%s)-\d+)\b" % "|".join(keys), re.I)
     found = defaultdict(list)
-    for line in git(repo, "log", "--no-merges", "--format=%H%x09%P%x09%ct%x09%s", "HEAD").decode("utf8", "replace").splitlines():
+    for line in git(repo, "log", "--no-merges", "--format=%H%x09%P%x09%ct%x09%s", "HEAD").decode("utf8", "replace").rstrip("\n").split("\n"):
         sha, parents, ct, subject = line.split("\t", 3)
         ks = {k.upper() for k in pattern.findall(subject)}
         if len(ks) == 1 and len(parents.split()) == 1:
