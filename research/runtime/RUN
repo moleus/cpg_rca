@@ -1,3 +1,4 @@
 mode=smoke
 bugs=Lang-1,Math-5,Closure-1,Mockito-1,JacksonDatabind-1,Chart-1,Jsoup-2,Time-1,Collections-25,JxPath-1,Gson-3,Compress-5
 from_run=
+attempt=2
