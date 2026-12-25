@@ -540,6 +540,8 @@ class Method:
         r = n.child_by_field_name("resources")
         outer = dict(self.scope)
         for x in r.named_children if r is not None else ():
+            if x.type != "resource":
+                continue
             v = x.child_by_field_name("value")
             if v is not None:
                 self.visit(v, ctrl)
@@ -548,8 +550,11 @@ class Method:
                 self.defs.setdefault(name, []).append(Def(atoms, ctrl, x.start_point[0] + 1))
                 self.alias(name, v)
                 self.spot(x, atoms, ctrl)
+                self.close(x, "=" + name, ("v", name), ctrl)
             else:
-                self.visit(x, ctrl)
+                held = inner(x)
+                self.visit(held, ctrl)
+                self.close(x, self.recv(held), self.root(held), ctrl)
         leaves, more = self.visit(n.child_by_field_name("body"), ctrl)
         self.scope = outer
         source = frozenset([("x", tuple(sorted(set(self.calls) - before)))]).union(*[d.atoms for d in self.throws[thrown:]])
@@ -574,6 +579,12 @@ class Method:
                 leaves |= a
                 more = merge(more, b)
         return leaves, more
+
+    def close(self, resource, where, root, ctrl):
+        """try (...) calls close() on the resource when the block is left."""
+        i = self.f.anon[resource.id]
+        holder = frozenset([root]) if root else EMPTY
+        self.calls[i] = Call("close", where, holder, (), ctrl, root, (), (), True, resource.start_point[0] + 1)
 
     def call(self, n, ctrl):
         o = n.child_by_field_name("object")
