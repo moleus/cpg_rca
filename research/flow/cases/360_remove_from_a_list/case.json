@@ -1,0 +1,1 @@
+{"feature": "result type of a library method", "comment": "List.remove(int) returns the element, the table RESULT says boolean"}

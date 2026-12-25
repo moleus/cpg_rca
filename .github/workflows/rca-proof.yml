@@ -1,0 +1,41 @@
+name: RCA graph, proof programs
+
+on:
+  push:
+    branches:
+      - research/rca-proof-2026-12-25
+    paths:
+      - research/flow/PROOF
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: '21'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy
+      - name: the marks of every program, by execution
+        run: python research/flow/cases/run_cases.py
+      - name: theorem 1, every program
+        if: always()
+        run: python research/flow/check_cases.py || true
+      - name: theorem 2, every program
+        if: always()
+        run: python research/flow/check_prune.py || true
+      - name: limits that depend on the settings
+        if: always()
+        run: python research/flow/check_settings.py

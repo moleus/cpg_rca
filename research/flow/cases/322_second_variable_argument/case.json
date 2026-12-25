@@ -1,0 +1,1 @@
+{"feature": "variable arity", "comment": "JLS 15.12.4.2: all arguments from the position of the array on go into it"}

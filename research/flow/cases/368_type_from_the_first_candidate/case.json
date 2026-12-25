@@ -1,0 +1,1 @@
+{"feature": "type of the result of a guessed call", "comment": "the receiver is unknown, two classes have get(), the type comes from the first"}
