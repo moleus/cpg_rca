@@ -364,7 +364,7 @@ class Method:
                     self.visit(v, ctrl)
                     atoms = self.uses(v)
                     ty = n.child_by_field_name("type")
-                    if text(ty) == "var" and v.type == "object_creation_expression":
+                    if text(ty) == "var" and v.type == "object_creation_expression" and v.id not in self.f.class_of:
                         ty = v.child_by_field_name("type")
                     x = self.declared(d.child_by_field_name("name"), ty, javafacts.dims(d))
                     self.defs.setdefault(x, []).append(Def(atoms, ctrl, line))
