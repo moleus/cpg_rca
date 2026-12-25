@@ -263,3 +263,23 @@ hold the number of tests per method, so the sample is drawn per method (hypergeo
 normal runs, permuted between the methods that the failing run executed. Same 818 bugs, two seed sets. Compared with TA (378 / 376 hard bugs in Top-10).
 Expected: `perm` gives no gain over TA (below 10 bugs); 100 runs keep at least half of the gain of all runs; 3 runs give less than a third.
 Refuted if a stated bound is missed in both seed sets.
+
+### Result (run 51748675614)
+
+Hard bugs with the cause in Top-10 (of 620), seed set 1 / 2; TA = 378 / 376. p: exact McNemar against TA.
+
+| normal runs known | Top-10 | won / lost | p | Top-1 |
+|---|---|---|---|---|
+| 0 (TA) | 378 / 376 | | | 128 / 132 |
+| all, permuted between executed methods | 373 / 381 | 23/28, 30/25 | 0.58 / 0.59 | 126 / 118 |
+| 3 | 390 / 386 | 41/29, 32/22 | 0.19 / 0.22 | 139 / 157 |
+| 10 | 411 / 405 | 60/27, 56/27 | 0.0005 / 0.002 | 155 / 145 |
+| 30 | 413 / 413 | 64/29, 74/37 | 0.0004 / 0.0006 | 150 / 161 |
+| 100 | 430 / 423 | 85/33, 79/32 | 2e-6 / 1e-5 | 160 / 157 |
+| 1000 | 434 / 437 | 96/40, 99/38 | 2e-6 / 2e-7 | 170 / 181 |
+| all | 439 / 431 | 98/37, 92/37 | 2e-7 / 1e-6 | 179 / 179 |
+
+All three expectations held in both seed sets: the permuted control changes nothing (−5 / +5), 100 runs keep 85 % of the gain (52 of 61, 47 of 55), 3 runs keep
+20 % and 18 %. Ten runs keep about half. By project (sign flips over 17 projects): 10 runs p = 0.012 / 0.044, 100 runs 0.001 / 0.003, all 0.004 / 0.007.
+Limits: the gain is concentrated, Closure and JxPath give 29 of the 61 won bugs net in seed set 1; methods are sampled independently, so real runs, whose methods come in
+groups, carry less information per run and the needed number may be larger; tests of one project are more alike in purpose than production requests are.
