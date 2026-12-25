@@ -221,7 +221,7 @@ def run(first, last, opts):
         try:
             q = Program(files)
             row.update(check(q, server, seed), used=sorted(used))
-            if kept and row["status"] == "OK":
+            if kept and row["status"] == "OK" and total["OK"] < 1500:
                 kept.write(json.dumps({"seed": seed, "off": off, "files": files, "plan": q.answer[0], "answer": q.answer[1]}) + "\n")
             row["errors"] = errors_of(q, row)
             if row["errors"]:
