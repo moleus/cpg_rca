@@ -212,6 +212,23 @@ CONSTANT = re.compile('''),
         if (name, call.name) in RESULT and not (call.name == "remove" and name == "List" and call.shapes and self.typed(mid, call.shapes[0], depth + 1)[0] in ("int", "short", "char", "byte")):
             return RESULT[name, call.name], (), tid
         t = '''),
+    # more library methods that give the collection or its element; when too many methods have the name, pruning keeps them all
+    (541, G, '''KEEP = {"descendingSet",''', '''KEEP = {"takeWhile", "dropWhile", "onClose", "or", "toList", "reversed", "whenComplete", "exceptionally", "orTimeout", "completeOnTimeout", "ceilingEntry", "higherEntry",
+        "lowerEntry", "pollFirstEntry", "pollLastEntry", "descendingSet",'''),
+    (541, G, '''ELEMENT = {"get",''', '''ELEMENT = {"push", "resultNow", "getOpaque", "accumulateAndGet", "getAndAccumulate", "compareAndExchange", "setValue", "replace", "putFirst", "putLast", "get",'''),
+    (541, G, '''RENAMED = {"iterator": "Iterator",''', '''RENAMED = {**dict.fromkeys(("ceilingEntry", "higherEntry", "lowerEntry", "pollFirstEntry", "pollLastEntry"), "Entry"), "toList": "List", "iterator": "Iterator",'''),
+    (541, G, '''        self.open = set()  ''', '''        self.crowd = defaultdict(set)
+        self.open = set()  '''),
+    (541, G, '''        if argc >= 0 and (name, argc) not in OBJECT and name not in ("toString", "getClass", "clone", "notify", "notifyAll", "wait"):
+''', '''        if argc >= 0 and (name, argc) not in OBJECT and name not in ("toString", "getClass", "clone", "notify", "notifyAll", "wait"):
+            many = self.heirs(name, argc, 10 ** 9)
+            if len(many) > (60 if written else 6):
+                self.crowd[mid].update(many)
+'''),
+    (541, P, '''        out.update(graph.implicit.get(mid, ()))
+''', '''        out.update(graph.implicit.get(mid, ()))
+        out.update(graph.crowd.get(mid, ()))
+'''),
     # a kept method reference does not replace the library method that is called
     (526, G, '''                            out = self.s.targets_of[mid]
 ''', '''                            out = self.s.targets_of[mid]

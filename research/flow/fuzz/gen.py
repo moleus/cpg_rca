@@ -3023,6 +3023,14 @@ def build(seed, off=()):
         main.members += ['@interface Note {\nString value() default "x";\nint[] level() default {1, 2};\n}', '@Note(value = "a", level = {3, 4})\nstatic int noted = 7;']
     for t in [x for x in g.classes if x.abstract and x.kind in ("class", "interface") and x.done and g.chance(0.3)]:
         g.implement(t, 1)
+    if "crowd" not in g.off and g.chance(1 if "+crowd" in g.off else 0.1):          # a large project: many classes that have nothing to do with it have methods with the same names
+        g.used.add("crowd")
+        for x, params, R, _ in r.sample(ops := [o for t in g.classes for o in t.ops], min(len(ops), 3)):
+            crowd = g.new_class()
+            for i in range(7):
+                g.count += 1
+                crowd.members.append("static class Crowd%d%s {\npublic %s %s(%s) { zz.P.enter(%d);\nreturn %s;\n}\n}" % (
+                    i, x[:1].upper() + x[1:], g.tn(R), x, ", ".join("%s p%d" % (g.tn(p), k) for k, p in enumerate(params)), g.number(), g.mark(g.literal(R), R) if scalar(R) else "null"))
     text = ' + "," + '.join(g.atom(e) for e, _ in parts)
     line = lambda k, s: k.out.append(r.choice(["System.out.println(%s);", "System.out.println(%s);", 'System.out.printf("%%s%%n", %s);']) % ('"r=" + ' + s) + " // LOG")
     guarded = "guarded" not in g.off and g.chance(0.5)
