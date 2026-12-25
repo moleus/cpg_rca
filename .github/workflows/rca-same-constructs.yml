@@ -14,14 +14,14 @@ permissions:
 env:
   GH_TOKEN: ${{ github.token }}
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
-  same:
+  golden:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
-    strategy:
-      fail-fast: false
-      matrix:
-        set: [d4j, apache]
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,29 +30,55 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
-      - name: Golden output of the code before the change, checked with the code after it
+      - name: The commit that made the build faster, against its parent, on the Defects4J bugs
         run: |
-          if [ ${{ matrix.set }} = d4j ]; then
-            for i in 0 1 2 3 4 5 6 7 8 9; do gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n "fixtures-d4j-$i" -D packs/$i; done
-          else
-            for p in kafka zookeeper; do gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n "fixtures-apache-$p" -D packs/$p; done
-          fi
-          mkdir base out && git archive "$(cat research/flow/BENCH_SAME)" research/flow research/scale | tar x -C base
-          cp research/flow/golden.py base/research/flow/golden.py
-          files=$([ ${{ matrix.set }} = d4j ] && ls packs/*/*.zip || (ls packs/kafka/*.zip | head -6; ls packs/zookeeper/*.zip | head -6))
-          BENCH_STATE=$(mktemp -d) python base/research/flow/golden.py save out/before.json $files
-          BENCH_STATE=$(mktemp -d) python research/flow/golden.py check out/before.json $files | tee out/golden.txt
-      - name: Building time per Apache bug, before the construct fixes and now
-        if: matrix.set == 'apache' && !cancelled()
+          for i in 0 1 2 3 4 5 6 7 8 9; do gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n "fixtures-d4j-$i" -D packs/$i; done
+          mkdir before after out
+          git archive 44d50cc research/flow research/scale | tar x -C before
+          git archive c550f46 research/flow research/scale | tar x -C after
+          # both sides get the fix of the walk order, or their costs differ from run to run
+          python - <<'PY'
+          for side in ("before", "after"):
+              f = side + "/research/flow/flowgraph.py"
+              s = open(f).read()
+              old = "        done = self.before.get(mid, 0)\n        if line <= done:\n            return\n        self.before[mid] = line\n"
+              new = ("        seen = self.before.setdefault(mid, [])\n        done = max((l for l, c in seen if c <= cost), default=0)\n"
+                     "        if line <= done:\n            return\n        seen[:] = [(l, c) for l, c in seen if l > line or c < cost] + [(line, cost)]\n")
+              assert s.count(old) == 1
+              open(f, "w").write(s.replace(old, new))
+          PY
+          PYTHONHASHSEED=1 BENCH_STATE=$(mktemp -d) python before/research/flow/golden.py save out/before.json packs/*/*.zip
+          PYTHONHASHSEED=2 BENCH_STATE=$(mktemp -d) python after/research/flow/golden.py check out/before.json packs/*/*.zip | tee out/golden.txt
+      - name: The present code gives one answer under two hash seeds
+        if: ${{ !cancelled() }}
         run: |
-          mkdir old && git archive cc6dce03a0e486d22ff788970bd298e9608f5a39 research/flow research/scale | tar x -C old
-          cp research/flow/bench.py old/research/flow/bench.py
-          for code in old/research research; do
-            echo "== $code"; BENCH_STATE=$(mktemp -d) python research/flow/build_time.py $PWD/$code/flow $PWD/'packs/*/*.zip' 8 2>/dev/null | tee out/time-${code%%/*}.txt
-          done 2>&1
-          true
+          PYTHONHASHSEED=1 BENCH_STATE=$(mktemp -d) python research/flow/golden.py save out/GOLDEN.json packs/*/*.zip
+          PYTHONHASHSEED=2 BENCH_STATE=$(mktemp -d) python research/flow/golden.py check out/GOLDEN.json packs/*/*.zip | tee out/seeds.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: same-${{ matrix.set }}
+          name: same-d4j
           path: out
+  build-time:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        code: [cc6dce03a0e486d22ff788970bd298e9608f5a39, 3801651bd0e8f859d74d52def3119cf142374eb0, head]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
+      - name: Building time and memory of three Apache bugs, one process
+        run: |
+          for p in kafka zookeeper; do gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n "fixtures-apache-$p" -D packs/$p; done
+          mkdir code
+          git archive "${{ matrix.code == 'head' && github.sha || matrix.code }}" research/flow research/scale | tar x -C code
+          cp research/flow/bench.py code/research/flow/bench.py
+          first_zk=$(python -c "import glob,sys; sys.path[:0]=['code/research/flow','code/research/scale']; import bench; print(sorted(bench.Store(glob.glob('packs/zookeeper/*.zip'),10**9).bugs)[0])")
+          BENCH_STATE=$(mktemp -d) python research/flow/build_time.py "$PWD/code/research/flow" "$PWD/packs/*/*.zip" "$first_zk" KAFKA-19898 KAFKA-16600
