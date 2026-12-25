@@ -460,7 +460,8 @@ def members(body, f, index):
                  [b] if b is not None else [], f, index)
         elif t in ("constructor_declaration", "compact_constructor_declaration"):
             b = m.child_by_field_name("body")
-            emit(m, "<init>", parameters(m), "", flags_of(m) | F_CTOR, [b] if b is not None else [], f, index)
+            header = m.parent.parent if t == "compact_constructor_declaration" else m      # a compact one has the record's
+            emit(m, "<init>", parameters(header), "", flags_of(m) | F_CTOR, [b] if b is not None else [], f, index)
         elif t == "static_initializer":
             emit(m, "<clinit>", [], "", F_CLINIT | F_STATIC, m.named_children, f, index)
         elif t == "block":
