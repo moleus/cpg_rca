@@ -57,8 +57,31 @@ jobs:
           for code in base/research/flow research/flow; do
             echo "== $code"; BENCH_STATE=$(mktemp -d) BENCH_JOBS=3 BENCH_VIEW= python -I /tmp/quick.py $PWD/$code
           done
-      - name: Twenty bugs in detail, before and after
+      - name: Golden output, then save the new one
         run: |
+          BENCH_STATE=$(mktemp -d) python research/flow/golden.py check research/flow/GOLDEN.json packs/*/*.zip || true
+          BENCH_STATE=$(mktemp -d) python research/flow/golden.py save out/GOLDEN.json packs/*/*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gate
+          path: out
+
+
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
+      - name: Twenty bugs before the fixes, without the rule for libraries outside the JDK, and now
+        run: |
+          for i in 0 1 2 3 4 5 6 7 8 9; do gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n "fixtures-d4j-$i" -D packs/$i; done
+          for s in base:$BASE nowrite:e214b84923160489e05624071c48e34bc82bcf43 head:$GITHUB_SHA; do mkdir ${s%%:*} && git archive ${s#*:} research/flow research/scale | tar x -C ${s%%:*} && cp research/flow/bench.py ${s%%:*}/research/flow/bench.py; done
           cat > /tmp/places.py <<'PY'
           import glob, json, os, sys, time
           os.environ["BENCH_VIEW"] = "line"
@@ -74,27 +97,27 @@ jobs:
               targets = sum(len(ts) for all_ts in x.snap.targets_of.values() for ts in all_ts)
               t = time.process_time()
               r = bench.study(store, n, quick=True)[0]
-              return n, {"targets": targets, "reached": r["size"], "place": r["place"], "ran_place": r["ran_place"], "lost": len(r["lost"]),
-                         "gone": sum(v[2] for v in r["cuts"].values()), "cpu": round(time.process_time() - t, 2)}
+              return n, {"targets": targets, "invocable": len(x.graph.invocable), "reached": r["size"], "place": r["place"], "ran_place": r["ran_place"],
+                         "lost": len(r["lost"]), "kept10": r["cuts"]["10"][0], "kept30": r["cuts"]["30"][0], "gone": sum(v[2] for v in r["cuts"].values()),
+                         "cpu": round(time.process_time() - t, 2)}
           rows = dict(bench.split(open("research/flow/QUICK.txt").read().split(), 3, record))
           json.dump(rows, open(out, "w"), indent=1)
           PY
           mkdir out
-          for code in base research; do BENCH_STATE=$(mktemp -d) python -I /tmp/places.py $PWD/$([ $code = base ] && echo base/)research/flow out/$code.json; done
+          for s in base nowrite head; do BENCH_STATE=$(mktemp -d) python -I /tmp/places.py $PWD/$s/research/flow out/$s.json; done
           python3 - <<'PY'
           import json
-          a, b = json.load(open("out/base.json")), json.load(open("out/research.json"))
-          print("bug | targets | reached | place | executed place | cpu s")
-          for n in a:
-              print(n, *[f"{a[n][k]} -> {b[n][k]}" for k in ("targets", "reached", "place", "ran_place", "cpu")], "lost", b[n]["lost"], "gone", b[n]["gone"], sep=" | ")
-          print("cpu total", round(sum(r["cpu"] for r in a.values()), 1), "->", round(sum(r["cpu"] for r in b.values()), 1))
+          runs = {s: json.load(open(f"out/{s}.json")) for s in ("base", "nowrite", "head")}
+          keys = ("targets", "invocable", "reached", "place", "ran_place", "kept10", "kept30", "cpu")
+          print("bug | " + " | ".join(keys) + " (base / nowrite / head)")
+          for n in runs["base"]:
+              print(n, *["/".join(str(runs[s][n][k]) for s in runs) for k in keys], sep=" | ")
+          for s, rows in runs.items():
+              mid = lambda k: sorted(r[k] for r in rows.values())[len(rows) // 2]
+              print(s, "median kept10", mid("kept10"), "kept30", mid("kept30"), "invocable total", sum(r["invocable"] for r in rows.values()),
+                    "cpu", round(sum(r["cpu"] for r in rows.values()), 1), "gone", sum(r["gone"] for r in rows.values()), "lost", sum(r["lost"] for r in rows.values()))
           PY
-      - name: Golden output, then save the new one
-        run: |
-          BENCH_STATE=$(mktemp -d) python research/flow/golden.py check research/flow/GOLDEN.json packs/*/*.zip || true
-          BENCH_STATE=$(mktemp -d) python research/flow/golden.py save out/GOLDEN.json packs/*/*.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: gate
+          name: measure
           path: out
-
