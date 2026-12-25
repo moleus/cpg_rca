@@ -1492,6 +1492,7 @@ class FlowGraph:
         self.cost, self.best, self.heap, self.known = {}, {}, [], known or {}
         self.link, self.fields, self.barred, self.only, self.real = {}, {}, barred, only, real
         self.at, self.starts = None, starts
+        self.site_memo = {}                            # method -> sites(); it does not depend on the cost, only on what this walk was given
         for mid, line, whole, cost in starts:
             self.start(mid, line, whole, cost)
             if not line:                               # the line is unknown: it may be another method with this name
@@ -1819,6 +1820,11 @@ class FlowGraph:
             self.push(("E", c), step)
 
     def sites(self, mid):
+        if mid not in self.site_memo:
+            self.site_memo[mid] = self.find_sites(mid)
+        return self.site_memo[mid]
+
+    def find_sites(self, mid):
         """Calls that can enter the method, and groups of methods it is called as a part of; only the call in the stack when the stack names it."""
         if mid in self.known:
             all_sites = self.callers.get(mid, []) + [x for g in self.member_of.get(mid, ()) for x in self.group_callers[g]]
