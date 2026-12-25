@@ -548,6 +548,11 @@ class Method:
             return not self.lambdas, ()
         if t == "field_access":
             self.loads.append((self.recv(n.child_by_field_name("object")), ctrl))
+        if t == "method_invocation" and text(n.child_by_field_name("name")) == "forName":      # it initializes the class it names (JLS 12.4.1)
+            a = [x for x in n.child_by_field_name("arguments").named_children if not x.type.endswith("comment")]
+            s = joined(a[0]) if a else None
+            if s:
+                self.loads.append(("T:" + s.replace("$", "."), ctrl))
         if t == "assert_statement":                       # a throw that happens when the condition is false
             for c in n.named_children:
                 self.visit(c, ctrl)

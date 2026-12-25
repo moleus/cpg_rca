@@ -226,18 +226,42 @@ class FlowGraph:
 
     def note_loads(self, mid):
         """The first use of a class runs its static initializers: a static field, a static method or a new object."""
-        F, mine = self.facts(mid), self.line(self.s.m_type[mid])
+        mine = self.line(self.s.m_type[mid])
+        for tid, ctrl in self.loads_of(mid):
+            for u in self.line(tid):
+                if u not in mine:
+                    for m in self.initializers(u):
+                        self.loaders[m].append((mid, ctrl))
+
+    def initializers(self, tid):
+        """Methods that run when the class is initialized. An enum creates its constants then, some of them with a body of their own (JLS 8.9)."""
+        ms = list(self.s.type_methods[tid].get("<clinit>", ()))
+        if self.s.type_facts(tid)[1] == "enum":
+            bodies = [u for u in self.tree(tid) if self.s.outer(u) == tid and self.s.type_facts(u)[1] == "anonymous"]
+            for u in [tid] + bodies:
+                ms += self.s.type_methods[u].get("<init>", ())
+        return ms
+
+    def loads_of(self, mid):
+        """(class, conditions) for every class that the method can initialize."""
+        F = self.facts(mid)
         used = [(self.class_of_name(mid, shape), ctrl) for shape, ctrl in F.loads]
         for i, c in F.calls.items():
             if c.name == "<init>":
                 used.append((self.type_of(mid, c.where) if c.where not in ("", "^") else -1, c.ctrl))
             else:
                 used += [(self.s.m_type[t], c.ctrl) for t in self.targets(mid, i) if self.s.m(t)[M_FLAGS] & F_STATIC]
-        for tid, ctrl in used:
-            for u in self.line(tid) if tid >= 0 else ():
-                if u not in mine:
-                    for m in self.s.type_methods[u].get("<clinit>", ()):
-                        self.loaders[m].append((mid, ctrl))
+                if c.name in ("values", "valueOf") and c.where and not self.targets(mid, i):     # an enum has them without a text
+                    t = self.type_of(mid, c.where)
+                    used.append((t if t >= 0 and self.s.type_facts(t)[1] == "enum" else -1, c.ctrl))
+        for atoms, ctrl in [(s.atoms, s.ctrl) for s in F.spots] + [(d.atoms, d.ctrl) for ds in F.defs.values() for d in ds] \
+                + [(x, c.ctrl) for c in F.calls.values() for x in c.args + (c.recv,)]:
+            for a in atoms:
+                if a[0] == "f" and a[1] == "":                  # a field by its bare name: inherited, of an outer class or imported
+                    p = self.place(mid, "", a[2])
+                    if p and p[0] == "F":
+                        used.append((p[1][0], ctrl))
+        return [(t, ctrl) for t, ctrl in used if t >= 0]
 
     def class_of_name(self, mid, shape):
         """The project class that X in X.field names, -1 when X is a value."""
