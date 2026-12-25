@@ -66,5 +66,7 @@ A new error needs a minimal program that is proven by execution. An error of the
 3. Check: whether a method raises an exception or fills a parameter is remembered by the graph; it was computed inside a walk that is limited to some calls. Now it does not depend on the walk.
 4. Check: a store into an element of an array (`values[i] = x`) had no element, so its statement was reported as not used.
 5. Check: the content of an object that a constructor keeps is asked for without a node of the walk, so a statement like `out.write(x)` was reported as not used.
-6. Check: the condition of a loop was looked for by equal atoms, but the graph adds the conditions of `break` to it; now the smallest condition that has all atoms of the statement is taken.
+6. Check: the condition of a loop was looked for by equal atoms, but the graph adds the conditions of `break` to it; now every condition of the method that has all atoms of the statement is taken.
 7. Check: mutants that keep the class of the test from loading are not judged, JUnit does not say where that failed.
+8. Check: the result was lost when a process pool of Python hung; every bug is a process of its own now.
+9. Check: `super.put(x)` and a condition on a line of its own had no element.

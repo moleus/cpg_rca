@@ -20,10 +20,12 @@ sys.path[:0] = [str(FLOW), str(FLOW.parent / "scale")]
 
 import flowfacts
 import javafacts
+import flowgraph
 from flowgraph import FILL, FlowGraph
 from javafacts import F_ABSTRACT, F_CLINIT, M_END, M_FLAGS, M_NAME, M_PARAMS, M_START
 from snapshot import Snapshot
 
+THIS = getattr(flowgraph, "THIS", None)       # name of the content that a class inherits from the library, in later versions of the graph
 FIRST_VIA = 1 << 28
 MANY = 1
 EXCUSED = ("TIME", "java.lang.OutOfMemoryError", "java.lang.StackOverflowError")
@@ -108,15 +110,16 @@ class Walk(FlowGraph):
                 either("C", m, i)
                 either("Y", m, i)
                 calls.add((m, i))
+                if THIS and self.on_this(m, i, c):                   # super.put(x) changes what the library parent keeps
+                    nodes.add(("F", (self.s.m_type[m], THIS)))
                 for r in (c.root,) + (c.roots if c.name in FILL else ()):
                     for p in self.holders(m, r) if r else ():
                         content(p)
         words = set(re.findall(r"\w+", " ".join(self.text[self.s.path(m)][a - 1:b])))
-        for s in spots if words & {"if", "while", "for", "switch", "case", "do"} else ():
+        for s in spots if words & {"if", "while", "for", "switch", "case", "do"} or not nodes and not calls else ():
             wider = [(len(atoms), k) for k, atoms in enumerate(F.conds) if (s.atoms <= atoms if s.atoms else not atoms)]        # the condition of a loop also has the conditions of its breaks
             for n, k in wider:
-                if n == min(wider)[0]:
-                    either("Q", m, k)
+                either("Q", m, k)
         for root, atoms, ctrl in F.stores:                          # an element of an array; the facts do not keep its line
             if str(root[-1]).split("~")[0] in words and any(s.atoms <= atoms for s in spots):
                 for p in self.holders(m, root):
