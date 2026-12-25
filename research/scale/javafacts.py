@@ -68,8 +68,10 @@ class _File:
         self.types = []
         self.methods = []
         self.anon = {}         # node id of a call -> its index in the calls of its method
+        self.logged = set()    # node ids of the calls that are both a log statement and a call without a receiver
         self.nodes = []        # per method: (declaration, body nodes, _Body)
         self.enclosing = {}    # index of a class declared inside a method -> index of that method
+        self.class_of = {}     # node id of a class declaration or of a creation with a body -> index of the class
 
 
 class _Body:
@@ -165,6 +167,16 @@ def receiver(node, body, f):
     return "!"
 
 
+def arity(args):
+    return sum(not a.type.endswith("comment") for a in args.named_children)
+
+
+def dims(node):
+    """int x[] is an array too."""
+    d = node.child_by_field_name("dimensions")
+    return "[]" * _text(d).count("[") if d is not None else ""
+
+
 def _declare(node, body):
     typ = base_type(node.child_by_field_name("type"))
     if typ == "var":
@@ -176,7 +188,7 @@ def _declare(node, body):
         if not ty and v is not None and v.type == "object_creation_expression":
             ty = base_type(v.child_by_field_name("type"))
         if n is not None:
-            body.locals[_text(n)] = ty
+            body.locals[_text(n)] = ty + dims(d) if ty else ty
 
 
 def walk(node, body, f, type_index):
@@ -246,6 +258,10 @@ def walk(node, body, f, type_index):
                 level = _text(real[0]).split(".")[-1].lower()
             body.logs.append((level.lower().replace("log", ""), message(real), line, node.end_point[0] + 1))
             body.words.update(words(" ".join(p for p in body.logs[-1][1] if p)))
+            if obj is None:                     # log(x) may be a method of the class: a logger helper or a logarithm
+                f.logged.add(node.id)
+                f.anon[node.id] = len(body.calls)
+                body.calls.append((name, len(real), line, ""))
             return
         f.anon[node.id] = len(body.calls)
         body.calls.append((name, len(real), line, receiver(obj, body, f)))
@@ -257,13 +273,21 @@ def walk(node, body, f, type_index):
         for a in args.named_children:
             walk(a, body, f, type_index)
         f.anon[node.id] = len(body.calls)
-        body.calls.append(("<init>", len(args.named_children), node.start_point[0] + 1, "T:" + ty))
+        body.calls.append(("<init>", arity(args), node.start_point[0] + 1, "T:" + ty))
         body.words.update(words(ty))
         for c in node.named_children:
             if c.type == "class_body":
                 body.calls.append(("<anonymous>", -1, node.start_point[0] + 1, "@%d" % len(f.types)))
                 f.enclosing[len(f.types)] = body.slot
+                f.class_of[node.id] = len(f.types)
                 anonymous(c, ty, f, type_index)
+        return
+    if t == "enum_constant":
+        args = node.child_by_field_name("arguments")
+        for a in args.named_children if args is not None else ():
+            walk(a, body, f, type_index)
+        f.anon[node.id] = len(body.calls)
+        body.calls.append(("<init>", arity(args) if args is not None else 0, node.start_point[0] + 1, "T:" + f.types[type_index][0].split("$")[-1]))
         return
     if t == "explicit_constructor_invocation":
         args = node.child_by_field_name("arguments")
@@ -271,7 +295,7 @@ def walk(node, body, f, type_index):
             walk(a, body, f, type_index)
         c = node.child_by_field_name("constructor")
         f.anon[node.id] = len(body.calls)
-        body.calls.append(("<init>", len(args.named_children), node.start_point[0] + 1, "^" if c.type == "super" else ""))
+        body.calls.append(("<init>", arity(args), node.start_point[0] + 1, "^" if c.type == "super" else ""))
         return
     if t == "method_reference":
         kids = node.named_children
@@ -391,7 +415,7 @@ def parameters(node):
     p = node.child_by_field_name("parameters")
     for x in p.named_children if p is not None else ():
         if x.type == "formal_parameter":
-            out.append((_text(x.child_by_field_name("name")), base_type(x.child_by_field_name("type"))))
+            out.append((_text(x.child_by_field_name("name")), base_type(x.child_by_field_name("type")) + dims(x)))
         elif x.type == "spread_parameter":
             d = [c for c in x.named_children if c.type == "variable_declarator"]
             ty = [c for c in x.named_children if c.type not in ("modifiers", "variable_declarator")]
@@ -400,20 +424,23 @@ def parameters(node):
     return out
 
 
+def has_constructor(body):
+    return any(m.type == "constructor_declaration" for b in body.named_children if b.type == "enum_body_declarations" for m in b.named_children)
+
+
 def members(body, f, index):
-    init = []
     for m in body.named_children:
         t = m.type
         if t in ("field_declaration", "constant_declaration"):
             ty = base_type(m.child_by_field_name("type"))
             for d in m.children_by_field_name("declarator"):
-                f.types[index][5][_text(d.child_by_field_name("name"))] = ty
+                f.types[index][5][_text(d.child_by_field_name("name"))] = ty + dims(d)
     for m in body.named_children:
         t = m.type
         if t == "method_declaration":
             b = m.child_by_field_name("body")
             fl = flags_of(m) | (0 if b is not None else F_ABSTRACT)
-            emit(m, _text(m.child_by_field_name("name")), parameters(m), base_type(m.child_by_field_name("type")), fl,
+            emit(m, _text(m.child_by_field_name("name")), parameters(m), base_type(m.child_by_field_name("type")) + dims(m), fl,
                  [b] if b is not None else [], f, index)
         elif t in ("constructor_declaration", "compact_constructor_declaration"):
             b = m.child_by_field_name("body")
@@ -436,7 +463,10 @@ def members(body, f, index):
         elif t == "enum_constant":
             f.types[index][5][_text(m.child_by_field_name("name"))] = f.types[index][0].split("$")[-1]
             b = m.child_by_field_name("body")
+            if m.child_by_field_name("arguments") is not None or b"(" in body.text and has_constructor(body):
+                emit(m, "<clinit>", [], "", F_CLINIT | F_FIELD | F_STATIC, [m], f, index)
             if b is not None:
+                f.class_of[m.id] = len(f.types)
                 anonymous(b, f.types[index][0].split("$")[-1], f, index)
 
 
@@ -457,7 +487,7 @@ def supers_of(node):
 def declare_type(node, f, outer):
     name = _text(node.child_by_field_name("name"))
     binary = f.types[outer][0] + "$" + name if outer >= 0 else name
-    index = len(f.types)
+    index = f.class_of[node.id] = len(f.types)
     f.types.append((binary, TYPES[node.type], supers_of(node), node.start_point[0] + 1, node.end_point[0] + 1, {}, outer))
     if node.type == "record_declaration":
         for n, ty in parameters(node):

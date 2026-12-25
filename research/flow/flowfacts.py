@@ -6,7 +6,12 @@ An atom is one source of a value:
   ('s', receiver)     text of an object: its toString  ('t',)                the object itself
   ('i', receiver)     elements of an object: its iterator
   ('l', i, k)         the code is a lambda passed as argument k to call i
-A receiver may also be '.name|receiver' (field of an object) and '=name' (local variable without a declared type).
+Two variables with one name in different blocks are two variables: the second is called name~2.
+
+A shape says what is known about the type of an expression, on top of the forms of javafacts.receiver:
+  '=x' local variable     '.x|shape' field of an object     '[shape' element of an array     '@k' object of the class k of the file
+  '$k' type written with its arguments, Facts.written[k]     'N:X|shape' class X of the class of an object     '0' null
+  '%n:ab' arithmetic on a and b, n is the length of a     '\\shape' code whose value has this shape     '!' unknown
 """
 
 import re
@@ -19,15 +24,16 @@ Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
 Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line")
 Spot = namedtuple("Spot", "start end atoms ctrl")
-Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores")
+Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes")
+EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {})
 EMPTY = frozenset()
 CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
 SIMPLE = {"expression_statement", "local_variable_declaration", "return_statement", "throw_statement", "assert_statement",
           "explicit_constructor_invocation", "yield_statement", "field_declaration"}
 LOOPS = {"while_statement", "do_statement", "for_statement", "enhanced_for_statement"}
-LITERAL = {"string_literal": "T:String", "decimal_integer_literal": "T:int", "true": "T:boolean", "false": "T:boolean", "character_literal": "T:char",
-           "decimal_floating_point_literal": "T:double", "null_literal": "0"}
-SHAPED = {"identifier", "field_access", "method_invocation", "object_creation_expression", "cast_expression", "this"}
+LITERAL = {"string_literal": "T:String", "true": "T:boolean", "false": "T:boolean", "character_literal": "T:char", "null_literal": "0",
+           "text_block": "T:String", "instanceof_expression": "T:boolean"}
+LOGIC = {"==", "!=", "<", ">", "<=", ">=", "&&", "||"}
 SKIP = {"class_body", "line_comment", "block_comment", "type_identifier", "generic_type", "modifiers", "annotation", "marker_annotation",
         "class_literal", "this", "super"} | set(TYPES)
 
@@ -52,59 +58,128 @@ def type_args(node):
     return tuple(out)
 
 
+def lambda_names(n):
+    p = n.child_by_field_name("parameters")
+    if p is None:
+        return []
+    return [(p, None)] if p.type == "identifier" else [(y.child_by_field_name("name") or y, y.child_by_field_name("type")) for y in p.named_children]
+
+
 class Method:
     def __init__(self, node, bodies, body, f):
-        self.body, self.f, self.locals = body, f, body.locals
+        self.body, self.f = body, f
         self.defs, self.writes, self.calls, self.returns, self.throws = {}, [], {}, [], []
         self.conds, self.spots, self.stores = [], [], []
-        self.lambdas, self.args = 0, {}
-        self.generics(node)
+        self.lambdas, self.types, self.args, self.written = 0, {}, {}, []
+        self.scope, self.scopes, self.yields = {}, {}, {}   # name in this place -> its variable; the same at the place of an inner class; lambda -> shape
+        params = ()
+        if node.type in ("method_declaration", "constructor_declaration", "compact_constructor_declaration"):
+            holder = node if node.type != "compact_constructor_declaration" else node.parent.parent
+            p = holder.child_by_field_name("parameters")
+            for (n, ty), x in zip(javafacts.parameters(holder), [x for x in p.named_children if x.type in ("formal_parameter", "spread_parameter")] if p is not None else ()):
+                t = x.child_by_field_name("type") or next((c for c in x.named_children if c.type == "generic_type"), None)
+                params += (self.declare(n, ty, type_args(t)),)
         if node.type in ("field_declaration", "constant_declaration"):
             for d in node.children_by_field_name("declarator"):
                 v = d.child_by_field_name("value")
                 if v is not None:
+                    self.visit(v, ())
                     self.writes.append(Write("", text(d.child_by_field_name("name")), self.uses(v), (), d.start_point[0] + 1))
                     self.spot(node, self.writes[-1].atoms, ())
-                    self.visit(v, ())
+        elif node.type == "enum_constant":
+            self.call(node, ())
+            self.writes.append(Write("", text(node.child_by_field_name("name")), frozenset([("c", f.anon[node.id])]), (), node.start_point[0] + 1))
         else:
             ctrl = ()
             for b in bodies:
                 _, more = self.visit(b, ctrl)
                 ctrl = merge(ctrl, more)
-        params = tuple(n for n, _ in javafacts.parameters(node)) if node.type in ("method_declaration", "constructor_declaration") else ()
-        self.facts = Facts(params, dict(body.locals), self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores)
+        self.facts = Facts(params, self.types, self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores,
+                           self.written, self.scopes)
 
-    def generics(self, node):
-        """Type arguments of the locals."""
-        stack = [node]
-        while stack:
-            n = stack.pop()
-            if n.type in ("class_body",):
-                continue
-            ty = n.child_by_field_name("type") if n.type in ("local_variable_declaration", "formal_parameter", "enhanced_for_statement", "resource") else None
-            a = type_args(ty)
-            if a:
-                names = [d.child_by_field_name("name") for d in n.children_by_field_name("declarator")] or [n.child_by_field_name("name")]
-                for x in names:
-                    if x is not None:
-                        self.args[text(x)] = a
-            stack.extend(n.named_children)
+    def declare(self, name, ty, args=()):
+        x, k = name, 2
+        while x in self.types:
+            x, k = f"{name}~{k}", k + 1
+        self.scope[name], self.types[x] = x, "" if ty.startswith("var") and ty in ("var", "var[]") else ty
+        if args:
+            self.args[x] = args
+        return x
+
+    def declared(self, n, ty, more=""):
+        return self.declare(text(n), base_type(ty) + more if ty is not None else "", type_args(ty))
+
+    def noted(self, node):
+        """Shape of a written type."""
+        a = type_args(node)
+        if not a:
+            return "T:" + base_type(node)
+        self.written.append((base_type(node), a))
+        return "$%d" % (len(self.written) - 1)
 
     def recv(self, n):
-        """javafacts.receiver, with fields of other objects and untyped locals kept."""
-        while n is not None and n.type == "parenthesized_expression" and n.named_children:
-            n = n.named_children[0]
-        if n is not None and n.type == "field_access":
-            o = n.child_by_field_name("object")
-            if o.type not in ("this", "super"):
-                x = javafacts.receiver(n, self.body, self.f)
-                return "." + text(n.child_by_field_name("field")) + "|" + self.recv(o) if x == "!" or x[:1] == "?" else x
-        if n is not None and n.type == "identifier" and self.locals.get(text(n), "x") in ("", "var"):
-            return "=" + text(n)
-        if n is not None and n.type == "array_access":
-            x = self.recv(n.child_by_field_name("array"))
-            return x[:-2] if x.endswith("[]") else x
-        return javafacts.receiver(n, self.body, self.f)
+        """What is known about the type of the expression."""
+        if n is None or n.type == "this":
+            return ""
+        t = n.type
+        if t in LITERAL:
+            return LITERAL[t]
+        if t == "super":
+            return "^"
+        if t == "identifier":
+            x = text(n)
+            return "=" + self.scope[x] if x in self.scope else "?" + x
+        if t == "field_access":
+            o, x = n.child_by_field_name("object"), text(n.child_by_field_name("field"))
+            if x == "this":
+                return "T:" + text(o)
+            if o.type in ("this", "super"):
+                return "?" + x
+            s = text(n)
+            if re.fullmatch(r"[\w.]+", s) and s.split(".")[0] not in self.scope:
+                if x[:1].isupper():
+                    return "T:" + s
+            return "." + x + "|" + self.recv(o)
+        if t in ("method_invocation", "method_reference"):
+            return "#%d" % self.f.anon[n.id] if n.id in self.f.anon else "!"
+        if t == "object_creation_expression":
+            if n.id in self.f.class_of:
+                return "@%d" % self.f.class_of[n.id]
+            return self.noted(n.child_by_field_name("type"))
+        if t == "parenthesized_expression":
+            return self.recv(next((c for c in n.named_children if not c.type.endswith("comment")), None))
+        if t == "cast_expression":
+            return self.noted(n.child_by_field_name("type"))
+        if t == "array_access":
+            return "[" + self.recv(n.child_by_field_name("array"))
+        if t == "class_literal":
+            self.written.append(("Class", ((base_type(n.named_children[0]), ()),) if n.named_children else ()))
+            return "$%d" % (len(self.written) - 1)
+        if t == "array_creation_expression":
+            return "T:" + base_type(n.child_by_field_name("type")) + "[]" * max(1, sum(c.type in ("dimensions", "dimensions_expr") for c in n.children))
+        if t == "assignment_expression":
+            return self.recv(n.child_by_field_name("left"))
+        if t == "ternary_expression":
+            a, b = (self.recv(n.child_by_field_name(x)) for x in ("consequence", "alternative"))
+            return b if a in ("0", "!") else a
+        if t == "unary_expression":
+            return "T:boolean" if text(n.child_by_field_name("operator")) == "!" else self.recv(n.child_by_field_name("operand"))
+        if t == "update_expression":
+            return self.recv(n.named_children[0])
+        if t == "binary_expression":
+            if text(n.child_by_field_name("operator")) in LOGIC:
+                return "T:boolean"
+            a, b = self.recv(n.child_by_field_name("left")), self.recv(n.child_by_field_name("right"))
+            if "T:String" in (a, b):
+                return "T:String"
+            return "!" if "!" in (a, b) else a if a == b else "%%%d:%s%s" % (len(a), a, b)
+        if t == "lambda_expression":
+            return self.yields.get(n.id, "\\!")
+        if t.endswith("integer_literal"):
+            return "T:long" if text(n)[-1] in "lL" else "T:int"
+        if t.endswith("floating_point_literal"):
+            return "T:float" if text(n)[-1] in "fF" else "T:double"
+        return "!"
 
     def spot(self, n, atoms, ctrl):
         self.spots.append(Spot(n.start_point[0] + 1, n.end_point[0] + 1, atoms, ctrl))
@@ -120,17 +195,32 @@ class Method:
             return EMPTY
         if t == "identifier":
             x = text(n)
-            return frozenset([("v", x)]) if x in self.locals else frozenset([("f", "", x)])
+            return frozenset([("v", self.scope[x])]) if x in self.scope else frozenset([("f", "", x)])
+        if t == "lambda_expression":
+            outer = self.scope
+            self.scope = dict(outer)
+            stack = [n.child_by_field_name("body")]
+            for x, _ in lambda_names(n):
+                self.scope[text(x)] = "~" + text(x)
+            while stack:
+                x = stack.pop()
+                if x is not None and x.type != "class_body":
+                    if x.type == "variable_declarator":
+                        self.scope[text(x.child_by_field_name("name"))] = "~" + text(x.child_by_field_name("name"))
+                    stack.extend(x.named_children)
+            out = self.uses(n.child_by_field_name("body"))
+            self.scope = outer
+            return out
         if t == "field_access":
             o = n.child_by_field_name("object")
             out = {("f", self.recv(o), text(n.child_by_field_name("field")))}
             return frozenset(out | self.uses(o))
         if t in ("method_invocation", "object_creation_expression", "explicit_constructor_invocation", "method_reference"):
             i = self.f.anon.get(n.id)
-            if i is not None:
+            if i is not None and n.id not in self.f.logged:
                 return frozenset([("c", i)])
             a = n.child_by_field_name("arguments")
-            return self.shown(a) if a is not None else EMPTY
+            return (self.shown(a) if a is not None else EMPTY) | (frozenset([("c", i)]) if i is not None else EMPTY)
         if t == "assignment_expression":
             out = self.uses(n.child_by_field_name("right"))
             return out if text(n.child_by_field_name("operator")) == "=" else out | self.uses(n.child_by_field_name("left"))
@@ -150,10 +240,9 @@ class Method:
         out = EMPTY
         for c in n.named_children:
             out |= self.uses(c)
-            if c.type in ("identifier", "field_access", "method_invocation"):
-                r = self.recv(c)
-                if r[:1] in ("T", "?", "#", ".", "="):
-                    out |= {("s", r)}
+            r = self.recv(c)
+            if r not in ("!", "0", "T:String", "T:int", "T:boolean", "T:char"):
+                out |= {("s", r)}
         return out
 
     def root(self, n):
@@ -164,7 +253,7 @@ class Method:
             return None
         if n.type == "identifier":
             x = text(n)
-            return ("v", x) if x in self.locals else ("f", "", x)
+            return ("v", self.scope[x]) if x in self.scope else ("f", "", x)
         if n.type == "field_access":
             return ("f", self.recv(n.child_by_field_name("object")), text(n.child_by_field_name("field")))
         if n.type in ("method_invocation", "object_creation_expression") and self.f.anon.get(n.id) is not None:
@@ -195,19 +284,31 @@ class Method:
     def visit(self, n, ctrl):
         """Record definitions, writes, calls. Returns (leaves early, conditions that decide whether the code after it runs)."""
         t = n.type
+        if t in TYPES:
+            self.scopes[self.f.class_of.get(n.id, -1)] = {k: v for k, v in self.scope.items() if k != v}
         if t in SKIP:
             return False, ()
         line = n.start_point[0] + 1
         if t in SIMPLE:
             self.spot(n, self.uses(n) if t != "local_variable_declaration" else self.children(n), ctrl)
         if t == "block" or t in ("switch_block_statement_group", "constructor_body", "switch_block", "program"):
-            return self.sequence(n.named_children, ctrl)
+            outer = dict(self.scope)
+            out = self.sequence(n.named_children, ctrl)
+            if t != "switch_block_statement_group":
+                self.scope = outer
+            return out
         if t == "local_variable_declaration":
             for d in n.children_by_field_name("declarator"):
                 v = d.child_by_field_name("value")
                 if v is not None:
-                    self.defs.setdefault(text(d.child_by_field_name("name")), []).append(Def(self.uses(v), ctrl, line))
                     self.visit(v, ctrl)
+                    atoms = self.uses(v)
+                    ty = n.child_by_field_name("type")
+                    if text(ty) == "var" and v.type == "object_creation_expression":
+                        ty = v.child_by_field_name("type")
+                    self.defs.setdefault(self.declared(d.child_by_field_name("name"), ty, javafacts.dims(d)), []).append(Def(atoms, ctrl, line))
+                else:
+                    self.declared(d.child_by_field_name("name"), n.child_by_field_name("type"), javafacts.dims(d))
             return False, ()
         if t == "assignment_expression":
             left, right = n.child_by_field_name("left"), n.child_by_field_name("right")
@@ -250,9 +351,14 @@ class Method:
             return not self.lambdas, ()
         if t == "lambda_expression":
             self.lambdas += 1
+            outer = dict(self.scope)
+            for x, ty in lambda_names(n):
+                self.declared(x, ty)
             b = n.child_by_field_name("body")
             if b is not None:
                 self.visit(b, ctrl)
+                self.yields[n.id] = "\\" + ("!" if b.type == "block" else self.recv(b))
+            self.scope = outer
             self.lambdas -= 1
             return False, ()
         if t in ("method_invocation", "object_creation_expression", "explicit_constructor_invocation", "method_reference"):
@@ -285,36 +391,43 @@ class Method:
     def loop(self, n, ctrl):
         head = n.child_by_field_name("condition") or n.child_by_field_name("value")
         inner = ctrl
-        for part in ("init", "update"):
-            for x in n.children_by_field_name(part):
-                self.visit(x, ctrl)
+        outer = dict(self.scope)
+        for x in n.children_by_field_name("init"):
+            self.visit(x, ctrl)
         if head is not None:
             self.visit(head, ctrl)
             uses = self.uses(head)
-            if n.type == "enhanced_for_statement" and head.type in SHAPED:
+            if n.type == "enhanced_for_statement":
                 uses |= {("i", self.recv(head))}
             k = self.cond(uses)
             self.spot(head, self.conds[k], ctrl)
             inner = merge(ctrl, (k,))
             if n.type == "enhanced_for_statement":
-                self.defs.setdefault(text(n.child_by_field_name("name")), []).append(Def(self.conds[k], ctrl, n.start_point[0] + 1))
+                x = self.declared(n.child_by_field_name("name"), n.child_by_field_name("type"))
+                self.defs.setdefault(x, []).append(Def(self.conds[k], ctrl, n.start_point[0] + 1))
+        for x in n.children_by_field_name("update"):
+            self.visit(x, inner)
         b = n.child_by_field_name("body")
-        if b is None:
-            return False, ()
-        leaves, more = self.visit(b, inner)
+        leaves, more = self.visit(b, inner) if b is not None else (False, ())
+        self.scope = outer
         return leaves, merge(inner[len(ctrl):], more) if leaves else ()
 
     def attempt(self, n, ctrl):
         before = set(self.calls)
         thrown = len(self.throws)
         r = n.child_by_field_name("resources")
+        outer = dict(self.scope)
         for x in r.named_children if r is not None else ():
             v = x.child_by_field_name("value")
             if v is not None:
-                self.defs.setdefault(text(x.child_by_field_name("name")), []).append(Def(self.uses(v), ctrl, x.start_point[0] + 1))
-                self.spot(x, self.uses(v), ctrl)
-            self.visit(x, ctrl)
+                self.visit(v, ctrl)
+                atoms = self.uses(v)
+                self.defs.setdefault(self.declared(x.child_by_field_name("name"), x.child_by_field_name("type")), []).append(Def(atoms, ctrl, x.start_point[0] + 1))
+                self.spot(x, atoms, ctrl)
+            else:
+                self.visit(x, ctrl)
         leaves, more = self.visit(n.child_by_field_name("body"), ctrl)
+        self.scope = outer
         source = frozenset([("x", tuple(sorted(set(self.calls) - before)))]).union(*[d.atoms for d in self.throws[thrown:]])
         guards = ()
         for d in self.throws[thrown:]:
@@ -324,9 +437,12 @@ class Method:
                 p = [x for x in c.named_children if x.type == "catch_formal_parameter"]
                 name = p[0].child_by_field_name("name") if p else None
                 if name is not None:
-                    self.defs.setdefault(text(name), []).append(Def(source, merge(ctrl, guards), c.start_point[0] + 1))
+                    ty = [x for x in p[0].named_children if x.type == "catch_type"]
+                    x = self.declared(name, ty[0].named_children[0] if ty and ty[0].named_children else None)
+                    self.defs.setdefault(x, []).append(Def(source, merge(ctrl, guards), c.start_point[0] + 1))
                 k = self.cond(source)
                 a, b = self.visit(c.child_by_field_name("body"), merge(ctrl, (k,)))
+                self.scope = dict(outer)
                 leaves |= a
                 more = merge(more, merge((k,), b) if a else b)
             elif c.type == "finally_clause":
@@ -339,6 +455,8 @@ class Method:
         o = n.child_by_field_name("object")
         if n.type == "method_reference" and n.named_children:
             o = n.named_children[0]
+        elif n.type in ("object_creation_expression", "explicit_constructor_invocation") and n.named_children and n.children[1].type == ".":
+            o = n.named_children[0]                         # outer.new Inner(), outer.super()
         a = n.child_by_field_name("arguments")
         args = [x for x in a.named_children if not x.type.endswith("comment")] if a is not None else []
         if o is not None:
@@ -348,27 +466,47 @@ class Method:
         i = self.f.anon.get(n.id)
         for j, x in enumerate(args):
             if x.type == "lambda_expression":
-                source = base.union(*[v for i, v in enumerate(values) if i != j])
-                p = x.child_by_field_name("parameters")
-                names = [p] if p is not None and p.type == "identifier" else p.named_children if p is not None else []
+                source = base.union(*[v for k, v in enumerate(values) if k != j])
+                outer = dict(self.scope)
+                names = [self.declared(y, ty) for y, ty in lambda_names(x)]
                 for y in names:
-                    y = y.child_by_field_name("name") or y
-                    self.defs.setdefault(text(y), []).append(Def(source, ctrl, n.start_point[0] + 1))
-                if i is not None:
-                    self.visit(x, merge(ctrl, (self.cond(frozenset([("l", i, j)])),)))
-                    continue
+                    self.defs.setdefault(y, []).append(Def(source, ctrl, n.start_point[0] + 1))
+                b = x.child_by_field_name("body")
+                self.lambdas += 1
+                if b is not None:
+                    self.visit(b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),)) if i is not None else ctrl)
+                    self.yields[x.id] = "\\" + ("!" if b.type == "block" else self.recv(b))
+                self.lambdas -= 1
+                self.scope = outer
+                continue
             self.visit(x, ctrl)
+        if n.id in self.f.class_of:
+            self.scopes[self.f.class_of[n.id]] = {k: v for k, v in self.scope.items() if k != v}
         if i is None:
             self.spot(n, self.uses(n), ctrl)
             return
         name = n.child_by_field_name("name")
         bare = n.parent is not None and (n.parent.type == "expression_statement"
                                          or n.parent.type == "lambda_expression" and n.parent.child_by_field_name("body") == n)
-        self.calls[i] = Call(text(name) if name is not None and n.type == "method_invocation" else "<init>" if n.type != "method_reference" else "<ref>",
-                             self.recv(o) if o is not None else "T:" + base_type(n.child_by_field_name("type")) if n.type == "object_creation_expression" else "",
-                             base, tuple(values), ctrl, self.root(o) if o is not None else None, tuple(self.root(x) for x in args),
-                             tuple(LITERAL.get(x.type) or (self.recv(x) if x.type in SHAPED else "!") for x in args), bare,
-                             (name or n).start_point[0] + 1)
+        if n.type == "object_creation_expression":
+            ty = base_type(n.child_by_field_name("type"))
+            where = f"N:{ty}|{self.recv(o)}" if o is not None else "T:" + ty
+        elif n.type == "explicit_constructor_invocation":
+            where = "^" if n.child_by_field_name("constructor").type == "super" else ""
+        elif n.type == "enum_constant":
+            where = "T:" + self.f.types[self.owner(n)][0].split("$")[-1]
+        else:
+            where = self.recv(o) if o is not None else ""
+        plain = n.type in ("method_invocation", "method_reference")
+        self.calls[i] = Call(text(name) if name is not None and n.type == "method_invocation" else "<ref>" if n.type == "method_reference" else "<init>",
+                             where, base, tuple(values), ctrl, self.root(o) if o is not None and plain else None, tuple(self.root(x) for x in args),
+                             tuple(self.recv(x) for x in args), bare, (name or n).start_point[0] + 1)
+
+    def owner(self, n):
+        n = n.parent
+        while n.id not in self.f.class_of:
+            n = n.parent
+        return self.f.class_of[n.id]
 
 
 def merge(a, b):
@@ -391,9 +529,9 @@ def bounds(node):
 def members(f, root):
     """Type arguments of fields {(class index, field): args} and of method results {method index: args}; bounds of type variables
     {(class index, name): bound} and {(None, method index, name): bound}; methods marked @Override;
-    classes named by a literal, X.class or "a.b.X"."""
+    classes named by a literal, X.class or "a.b.X"; type arguments of the supertypes; classes named in annotations inside a class."""
     fields, results = {}, {}
-    limits = {}
+    limits, parents, marks = {}, {}, {}
     starts = {(t[3], t[4], t[0].split("$")[-1]): i for i, t in enumerate(f.types)}
     stack = [(root, -1)]
     while stack:
@@ -401,10 +539,17 @@ def members(f, root):
         if n.type in TYPES:
             ti = starts.get((n.start_point[0] + 1, n.end_point[0] + 1, text(n.child_by_field_name("name"))), -1)
             limits.update({(ti, k): v for k, v in bounds(n).items()})
+            parents[ti] = generic_supers(n)
+        elif n.type == "object_creation_expression" and n.id in f.class_of:
+            parents[f.class_of[n.id]] = [type_args(n.child_by_field_name("type"))]
         elif n.type == "field_declaration":
             a = type_args(n.child_by_field_name("type"))
             for d in n.children_by_field_name("declarator") if a else ():
                 fields[ti, text(d.child_by_field_name("name"))] = a
+        if n.type == "class_body" and n.parent.id in f.class_of:
+            ti = f.class_of[n.parent.id]
+        if n.type == "class_literal" and n.named_children and inside_annotation(n):
+            marks.setdefault(ti, set()).add(base_type(n.named_children[0]))
         stack.extend((c, ti) for c in n.named_children)
     for slot, (node, _, _) in enumerate(f.nodes):
         a = type_args(node.child_by_field_name("type")) if node.type == "method_declaration" else ()
@@ -423,17 +568,40 @@ def members(f, root):
                 named.add(s)
         stack.extend(n.named_children)
     return fields, results, limits, {slot for slot, (node, _, _) in enumerate(f.nodes) if node.type == "method_declaration" and any(
-        c.type == "modifiers" and b"@Override" in c.text for c in node.children)}, named
+        c.type == "modifiers" and b"@Override" in c.text for c in node.children)}, named, parents, marks
+
+
+def generic_supers(node):
+    """Type arguments of the supertypes, in the order of javafacts.supers_of."""
+    out = []
+    for c in node.children:
+        if c.type in ("superclass", "super_interfaces", "extends_interfaces"):
+            stack = list(c.named_children)
+            while stack:
+                x = stack.pop(0)
+                if x.type == "type_list":
+                    stack = list(x.named_children) + stack
+                else:
+                    out.append(type_args(x))
+    return out
+
+
+def inside_annotation(n):
+    while n is not None and n.type not in TYPES and n.type != "block":
+        if n.type == "annotation":
+            return True
+        n = n.parent
+    return False
 
 
 def safe(data, n):
     """parse, or empty facts for the n methods of a file that cannot be read."""
     if not n:
-        return [], {}, {}, {}, {}, set(), set()
+        return [], {}, {}, {}, {}, set(), set(), {}, {}
     try:
         return parse(data)
     except (RecursionError, AttributeError, IndexError, TypeError):
-        return [Facts((), {}, {}, {}, [], {}, [], [], [], [], [])] * n, {}, {}, {}, {}, set(), set()
+        return [EMPTY_FACTS] * n, {}, {}, {}, {}, set(), set(), {}, {}
 
 
 def parse(data):

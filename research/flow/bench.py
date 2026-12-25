@@ -148,7 +148,7 @@ def study(store, name, detail=False):
         cost = graph.slice(starts, known, barred=barred)
         skip = set()
         ours = known_calls(graph)
-        lost = sorted(real - ours)
+        lost = sorted((u, v) for u, v in real - ours if not through_test(graph, u, v))
     else:
         import features
         case = features.Case(snap, [s for _, s in b["files"]], features.FileCache(), b["observed"], "", None)
@@ -219,6 +219,8 @@ def calls(store, name):
     sha = dict(b["files"])
     out = []
     for u, v in sorted(real - known_calls(graph)):
+        if through_test(graph, u, v):
+            continue
         want = snap.m(v)[M_NAME]
         text = store.source(sha[snap.path(u)]).decode("utf8", "replace").split("\n")
         places = []
@@ -226,8 +228,23 @@ def calls(store, name):
             for i, c in graph.facts(m).calls.items():
                 if c.name == want and (want != "<init>" or c.where[2:].split(".")[-1] in label(v) or c.where in ("", "^")):
                     places.append(f"{c.line}: {text[c.line - 1].strip()[:110]}   [on {c.where or 'this'} = {graph.typed(m, c.where)[0] if c.where else ''}; found {[label(t) for t in graph.targets(m, i)][:3]}]")
-        out.append((label(u) + " -> " + label(v), places[:2] or [f"no such call in the text of the caller, {snap.path(u)}:{snap.m(u)[M_START]}; the callee is {snap.path(v)}:{snap.m(v)[M_START]}"]))
+        out.append((label(u) + f" -> {label(v)}({', '.join(snap.m(v)[2])})", places[:2] or [f"no such call in the text of the caller, {snap.path(u)}:{snap.m(u)[M_START]}; the callee is {snap.path(v)}:{snap.m(v)[M_START]}"]))
     return name, len(real), out
+
+
+def through_test(graph, u, v):
+    """The record skips the methods of the test itself: a call u -> test code -> v is written as u -> v."""
+    import prune
+    front, seen = [m for m in prune.callees(graph, u) if graph.s.path(m).startswith("T/")], set()
+    while front:
+        m = front.pop()
+        if m not in seen:
+            seen.add(m)
+            next_ = prune.callees(graph, m)
+            if v in next_:
+                return True
+            front += [x for x in next_ if graph.s.path(x).startswith("T/")]
+    return False
 
 
 def known_calls(graph):

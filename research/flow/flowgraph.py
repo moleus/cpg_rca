@@ -15,8 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[1] / "scale"))
 
 import flowfacts
-from javafacts import F_CLINIT, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
-from snapshot import MAX_VIRTUAL
+from javafacts import F_CLINIT, F_STATIC, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
 
 MUTATORS = ("add", "put", "set", "remove", "append", "push", "offer", "poll", "pop", "clear", "insert", "write", "incr", "decr", "compareAnd",
             "getAnd", "accumulate", "update", "delete", "compute", "merge", "complete", "replace", "retain", "mark", "reset", "increment", "submit",
@@ -47,7 +46,9 @@ JDK = {"List": "Collection Iterable", "Set": "Collection Iterable", "SortedSet":
        "StringWriter": "Writer Closeable Appendable", "BufferedWriter": "Writer Closeable", "Closeable": "AutoCloseable", "Thread": "Runnable", "TimerTask": "Runnable",
        "FutureTask": "Runnable Future", "ThreadPoolExecutor": "ExecutorService Executor", "ExecutorService": "Executor",
        "ScheduledExecutorService": "ExecutorService Executor", "AbstractExecutorService": "ExecutorService Executor", "Number": "", "ClassLoader": "",
-       "URLClassLoader": "ClassLoader", "Exception": "Throwable", "RuntimeException": "Exception Throwable", "IOException": "Exception Throwable", "Error": "Throwable"}
+       "URLClassLoader": "ClassLoader", "Exception": "Throwable", "RuntimeException": "Exception Throwable", "IOException": "Exception Throwable", "Error": "Throwable", "Comparator": "", "Iterable": "", "Iterator": "",
+       "Runnable": "", "Callable": "", "Comparable": "", "Serializable": "", "Cloneable": "", "Map": "", "Entry": "", "Date": "", "Calendar": "", "Class": "", "File": "",
+       "StringBuilder": "CharSequence Appendable", "StringBuffer": "CharSequence Appendable", "BigDecimal": "Number", "BigInteger": "Number", "Locale": "", "TimeZone": ""}
 KEEP = {"iterator", "stream", "entrySet", "filter", "sorted", "entry", "subList", "listIterator", "descendingMap", "tailMap", "headMap", "parallelStream",
         "firstEntry", "lastEntry", "floorEntry", "distinct", "limit", "skip", "peek", "descendingIterator"}
 KEYED = {"get", "containsKey", "contains", "remove", "put", "indexOf", "equals", "add", "computeIfAbsent", "computeIfPresent", "compute", "merge", "putIfAbsent",
@@ -57,6 +58,15 @@ FILL = {"arraycopy", "read", "readFully", "addAll", "sort", "fill", "shuffle", "
         "putAll", "copyInto", "decode", "populate"}
 OBJECT = (("equals", 1), ("hashCode", 0), ("compareTo", 1))
 OWN = frozenset([("t",)])
+TEXT = {"append", "print", "println", "printf", "format", "valueOf", "join", "toString", "deepToString", "write", "concat", "insert"}
+QUIET = {"size", "isEmpty", "length", "iterator", "entrySet", "keySet", "values", "getKey", "getValue", "clear", "charAt", "substring", "intValue", "getClass",
+         "getName", "isInterface", "currentTimeMillis", "nanoTime", "arraycopy", "asList", "unmodifiableList", "emptyList", "requireNonNull"}
+RECAST = {"map", "flatMap", "mapToObj", "collect", "reduce", "thenApply", "thenCompose", "thenCombine", "handle", "supplyAsync", "transform"}
+WIDER = {"byte": "short int long float double", "short": "int long float double", "char": "int long float double", "int": "long float double",
+         "long": "float double", "float": "double", "double": "", "boolean": ""}
+BOXES = {"Byte": "byte", "Short": "short", "Character": "char", "Integer": "int", "Long": "long", "Float": "float", "Double": "double", "Boolean": "boolean"}
+FINAL = {"String": {"Object", "CharSequence", "Comparable", "Serializable"},
+         **{b: {"Object", "Comparable", "Serializable"} | ({"Number"} if b not in ("Character", "Boolean") else set()) for b in BOXES}}
 STEP = {"call": 1.0, "caller": 1.0, "field": 1.0, "ctrl": 0.5, "raise": 1.5, "run": 1.0, "before": 2.0, "text": 1.0, "out": 1.0, "silent": 2.5, "library": 2.0}
 
 
@@ -76,15 +86,7 @@ class FlowGraph:
         self.out_memo, self.version_memo = {}, {}
         self.statics = [{n.rsplit(".", 1)[-1]: n.rsplit(".", 1)[0] for n, static, wild in f[1][1] if static and not wild} for f in snap.files]
         self.static_all = [[n for n, static, wild in f[1][1] if static and wild] for f in snap.files]
-        self.foreign = defaultdict(list)       # (simple name of a library type, method name, arity) -> project methods that implement it
         self.invoked = defaultdict(list)       # field -> (method, call) where the object in the field is called
-        for tid, ms in enumerate(snap.type_methods):
-            for up in snap.type_facts(tid)[2]:
-                if snap.resolve_type(up, tid) < 0:
-                    for name, ids in ms.items():
-                        for m in ids if name[0] != "<" else ():
-                            for lib in [up.split(".")[-1]] + JDK.get(up.split(".")[-1], "").split():
-                                self.foreign[lib, name, len(snap.m(m)[M_PARAMS])].append(m)
         self.reflected = set()                 # classes that the code names by a literal: reflection can create them
         for fi, p in enumerate(parsed):
             for x in p[6]:
@@ -95,18 +97,24 @@ class FlowGraph:
                     self.reflected.add(t)
         self.created = [m for t in self.reflected for m in snap._own(t, "<init>", 0) if not snap.m(m)[M_FLAGS] & F_CLINIT]
         self.open = set()                      # calls whose receiver has a library type: the library method can run as well
-        self.common = [m for name in ("equals", "hashCode", "compareTo") for m in snap.by_name.get(name, ()) if len(snap.m(m)[M_PARAMS]) == (name != "hashCode")]
+        self.lib_memo, self.tree_memo, self.found_memo, self.foreign_memo, self.up_memo, self.object_memo, self.class_memo, self.like = {}, {}, {}, {}, {}, {}, {}, {}
+        self.by_lib = defaultdict(list)        # simple name of a library type -> project classes that have it as a supertype
+        for t in range(len(snap.types)):
+            for lib in self.lib_ups(t):
+                self.by_lib[lib].append(t)
+        self.marks = {}                        # class -> classes that its annotations name: a library creates them
+        for fi, p in enumerate(parsed):
+            for ti, names in p[8].items():
+                if ti >= 0:
+                    found = [snap.resolve_type(x, snap.first_type[fi] + ti) for x in names]
+                    self.marks[snap.first_type[fi] + ti] = [x for x in found if x >= 0]
+        self.maybe = []
+        self.imported = {name for exact, _ in snap.imports for name in exact.values()}
+        self.asked, self.pending = defaultdict(set), []   # library type -> (method, arity) that the project calls on it
         for mid in range(snap.n):
             self.resolve(mid)
-        self.made_with = defaultdict(set)      # variable or field -> project types handed to the library constructor of its object
-        for mid in range(snap.n):
-            F = self.facts(mid)
-            for place, atoms in [(self.place(mid, w.recv, w.name), w.atoms) for w in F.writes] + [(("L", mid, v), d.atoms) for v, ds in F.defs.items() for d in ds]:
-                if place and len(atoms) == 1:
-                    (a,) = atoms
-                    c = F.calls.get(a[1]) if a[0] == "c" else None
-                    if c and c.name == "<init>" and not self.targets(mid, a[1]):
-                        self.made_with[place] |= {t for t in (self.type_of(mid, x) for x in c.shapes if x[:1] in "T?.#=") if t >= 0 and self.outside(t)}
+        self.guess_supertypes()
+        self.keep_callbacks()
         self.implicit = defaultdict(list)      # constructor -> field initializers of its class and the constructor of the superclass
         for tid, ms in enumerate(snap.type_methods):
             inits = ms.get("<init>", ())
@@ -147,146 +155,498 @@ class FlowGraph:
         return ts if self.real is None else [t for t in ts if (mid, t) in self.real]
 
     def resolve(self, mid):
-        """Targets of the calls that the first pass left open: static imports, elements of containers, fields of other objects."""
-        ts = self.s.targets_of.get(mid)
-        if not ts:
+        """Targets of every call of the method by the rules of the language: the receiver type, the visible declarations, the argument types, the overrides."""
+        first = self.s.targets_of.get(mid)
+        if not first:
             return
-        tid = self.s.m_type[mid]
         F = self.facts(mid)
-        for i, c in F.calls.items():
-            if i < len(ts) and len(ts[i]) >= MAX_VIRTUAL:
-                ts[i] = self.all_versions(ts[i])
-            if i < len(ts) and len(ts[i]) > 1:
-                ts[i] = self.overload(mid, c, ts[i])
-            if i >= len(ts) or ts[i] or c.name[0] == "<":
-                continue
-            if c.where == "":
-                fi = self.s.m_file[mid]
-                for cls in [self.statics[fi][c.name]] if c.name in self.statics[fi] else self.static_all[fi]:
-                    t = self.s.type_id.get(cls, -1)
-                    if t >= 0:
-                        ts[i] = self.s.targets(t, c.name, len(c.args))
-            else:
-                name, _, at = self.typed(mid, c.where)
-                t = self.named(name, at, mid) if name and at >= 0 else -1
-                if t >= 0:
-                    ts[i] = self.s.targets(t, c.name, len(c.args)) or self.below(t, c.name, len(c.args))
-                elif name:
+        self.s.targets_of[mid] = out = []
+        for i, (name, argc, _, recv) in enumerate(self.s.m(mid)[M_CALLS]):
+            c = F.calls.get(i)
+            out.append(first[i] if c is None else self.find(mid, i, c, name, argc))
+
+    def find(self, mid, i, c, name, argc):
+        s, tid = self.s, self.s.m_type[mid]
+        if c.where == "" and name != "<init>":
+            scope = tid
+            while scope >= 0:
+                if self.declared(scope, name, -1):
+                    return self.choose(mid, c, scope, self.declared(scope, name, argc), True)
+                scope = s.outer(scope)
+            fi = s.m_file[mid]
+            for cls in [self.statics[fi][name]] if name in self.statics[fi] else self.static_all[fi]:
+                t = s.type_id.get(cls, -1)
+                if t < 0:
+                    t = s.type_id.get("$".join(cls.rsplit(".", 1)), -1)
+                if t >= 0 and self.declared(t, name, argc):
+                    return self.choose(mid, c, t, self.declared(t, name, argc), True)
+            scope = tid
+            while scope >= 0:
+                if self.outside(scope):
                     self.open.add((mid, i))
-                    ts[i] = self.foreign.get((name.split(".")[-1], c.name, len(c.args)), [])[:MAX_VIRTUAL] or self.heirs(name, c.name, len(c.args))
-                elif c.where[:1] != "T":
-                    ts[i] = self.heirs("", c.name, len(c.args))
+                    return self.fitting(mid, c, self.below(scope, name, argc))
+                scope = s.outer(scope)
+            return []
+        written, _, at = self.typed(mid, c.where)
+        t = self.named(written, at, mid) if written and at >= 0 else -1
+        if name == "<init>":
+            own = [m for m in s.type_methods[t].get("<init>", ()) if not s.m(m)[M_FLAGS] & F_CLINIT] if t >= 0 else []
+            return self.choose(mid, c, t, [m for m in own if self.takes(m, argc)], False)
+        if written.endswith("[]"):
+            return []
+        if t >= 0:
+            ms = self.declared(t, name, argc)
+            if ms:
+                return self.choose(mid, c, t, ms, c.where != "^")
+            if self.outside(t):
+                self.open.add((mid, i))
+            return self.fitting(mid, c, self.below(t, name, argc)) if c.where != "^" else []
+        if written and written not in ("Object", "λ") and not self.bound(written, at, mid):
+            self.open.add((mid, i))
+            lib = self.library(written, at)
+            self.asked[lib].add((name, argc))
+            self.pending.append((mid, i, lib, c, name, argc))
+            return self.fitting(mid, c, self.foreign(lib, name, argc))
+        if argc >= 0 and (name, argc) not in OBJECT and name != "toString" and not written:
+            return self.fitting(mid, c, self.heirs(name, argc))
+        return []
+
+    def guess_supertypes(self):
+        """class Parser extends LibraryBase, and LibraryBase may well be a LibraryParser: the project has no source of it. The class counts as a
+        LibraryParser when it has the methods that the project calls on a LibraryParser."""
+        self.maybe = [t for t in range(len(self.s.types)) if any(u not in JDK and u not in COMMON and u != "Enum" for u in self.lib_ups(t))]
+        shape = {t: {(n, len(self.s.m(m)[M_PARAMS])) for u in self.line(t) for n, ms in self.s.type_methods[u].items() for m in ms if not self.s.m(m)[M_FLAGS] & F_STATIC}
+                 for t in self.maybe}
+        for lib, asked in self.asked.items():
+            asked = {x for x in asked if x[0] not in ("equals", "hashCode", "toString", "close", "getClass")}
+            last = lib.rsplit(".", 1)[-1]
+            if lib in COMMON or lib in FINAL or not asked:
+                continue
+            fit = [t for t in self.maybe if last not in self.lib_ups(t) and len(asked & shape[t]) >= min(3, len(asked))]
+            if len(asked) < 2 and len(fit) > 12:
+                continue
+            self.like[lib] = fit
+        self.foreign_memo.clear()
+        self.class_memo.clear()
+        for mid, i, lib, c, name, argc in self.pending:
+            if self.like.get(lib):
+                self.s.targets_of[mid][i] = self.fitting(mid, c, self.foreign(lib, name, argc))
+
+    def takes(self, m, argc):
+        """Can the method be called with this number of arguments?"""
+        ps = self.s.m(m)[M_PARAMS]
+        return argc < 0 or len(ps) == argc or bool(ps) and ps[-1].endswith("[]") and len(ps) - 1 <= argc
+
+    def same_signature(self, upper, lower):
+        """Does the lower method override the upper one?"""
+        a, b = self.s.m(upper)[M_PARAMS], self.s.m(lower)[M_PARAMS]
+        if a == b:
+            return True
+        tu, tl = self.s.m_type[upper], self.s.m_type[lower]
+        if len(a) != len(b) or tu == tl:
+            return False
+        plain = lambda ps: [p.rsplit(".", 1)[-1] for p in ps]
+        a, b, name = plain(a), plain(b), self.s.m(upper)[M_NAME]
+        if a == b:
+            return True
+        if not all(x == y or self.bound(x, tu, upper) or self.bound(y, tl, lower) for x, y in zip(a, b)):
+            return False
+        # a type variable fits everything: an exact match with another overload is the better answer
+        return not any(plain(self.s.m(m)[M_PARAMS]) == b for m in self.s.type_methods[tu].get(name, ()) if m != upper) and not any(
+            plain(self.s.m(m)[M_PARAMS]) == a for m in self.s.type_methods[tl].get(name, ()) if m != lower)
+
+    def declared(self, tid, name, argc):
+        """Methods with this name that an object of the type has, the nearest declaration of every signature."""
+        key = (tid, name, argc)
+        if key not in self.found_memo:
+            out = []
+            for t in self.line(tid):
+                for m in self.s.type_methods[t].get(name, ()):
+                    if self.takes(m, argc) and not any(self.same_signature(m, x) for x in out):
+                        out.append(m)
+            self.found_memo[key] = out
+        return self.found_memo[key]
+
+    def line(self, tid):
+        """The type and its project supertypes, nearest first."""
+        if tid not in self.up_memo:
+            out, queue = {tid: None}, [tid]
+            while queue:
+                for u in self.s._supers(queue.pop(0)):
+                    if u not in out:
+                        out[u] = None
+                        queue.append(u)
+            self.up_memo[tid] = out
+        return self.up_memo[tid]
+
+    def tree(self, tid):
+        """The type and its project subtypes."""
+        if tid not in self.tree_memo:
+            out, queue = {tid: None}, [tid]
+            while queue:
+                for u in self.s.subs.get(queue.pop(0), ()):
+                    if u not in out:
+                        out[u] = None
+                        queue.append(u)
+            self.tree_memo[tid] = out
+        return self.tree_memo[tid]
+
+    def versions(self, tid, m):
+        """Bodies that can run when the declared method m is called on an object whose static type is tid."""
+        key = (tid, m)
+        if key not in self.version_memo:
+            out = {m: None}
+            f = self.s.m(m)
+            if not f[M_FLAGS] & F_STATIC and f[M_NAME] != "<init>":
+                line, tree = self.line(tid), self.tree(tid)
+                for t in tree:
+                    own = [x for x in self.s.type_methods[t].get(f[M_NAME], ()) if self.same_signature(m, x)]
+                    out.update(dict.fromkeys(own))
+                    if not own:
+                        for u in self.s._supers(t):
+                            if u not in tree and u not in line:
+                                out.update(dict.fromkeys([x for x in self.declared(u, f[M_NAME], len(f[M_PARAMS])) if self.same_signature(m, x)][:1]))
+            self.version_memo[key] = list(out)
+        return self.version_memo[key]
+
+    def choose(self, mid, c, tid, ms, virtual):
+        """The overloads that accept the arguments, with their overrides."""
+        ms = self.fitting(mid, c, ms)
+        if not virtual:
+            return list(ms)
+        if len(ms) == 1:
+            return self.versions(tid, ms[0])
+        return list(dict.fromkeys(x for m in ms for x in self.versions(tid, m)))
+
+    def fitting(self, mid, c, ms):
+        """Of the methods with one name keep those that accept the arguments; of these the most specific one when all argument types are known."""
+        if len(ms) < 2 or c.name == "<ref>":
+            return ms
+        n = len(c.shapes)
+        if len({self.s.m(m)[M_PARAMS] for m in ms}) < 2:
+            return ms
+        given = [self.typed(mid, x) for x in c.shapes]
+        ranks = {}
+        for m in ms:
+            ps = self.s.m(m)[M_PARAMS]
+            r = [self.accepts(mid, x, g, p, m) for x, g, p in zip(c.shapes, given, ps)] if len(ps) == n else [0]
+            if len(ps) != n or 0 in r and ps and ps[-1].endswith("[]"):
+                k = len(ps) - 1
+                if n < k:
+                    continue
+                r = [self.accepts(mid, x, g, p, m) for x, g, p in zip(c.shapes, given, ps[:k] + (ps[-1][:-2],) * (n - k))]
+                r = [min(x, 1) for x in r] + [1]
+            if 0 not in r:
+                ranks[m] = min(r, default=3)
+        if not ranks:
+            return ms
+        if all(g[0] or x == "0" for g, x in zip(given, c.shapes)):
+            best = max(ranks.values())
+            fit = [m for m, r in ranks.items() if r == best]
+            sharp = [m for m in fit if not any(self.sharper(x, m) for x in fit if x != m)]
+            return sharp or fit
+        return list(ranks)
+
+    def sharper(self, a, b):
+        """Is every parameter of a a proper subtype of the parameter of b, or the same?"""
+        s, pa, pb = self.s, self.s.m(a)[M_PARAMS], self.s.m(b)[M_PARAMS]
+        if len(pa) != len(pb) or pa == pb or s.m_type[a] != s.m_type[b] and pa == pb:
+            return False
+        ta, tb = s.m_type[a], s.m_type[b]
+        return all(x == y or self.accepts(a, "?", (x, (), ta), y, b) == 3 and not self.accepts(b, "?", (y, (), tb), x, a) == 3 for x, y in zip(pa, pb))
+
+    def accepts(self, mid, shape, given, param, m):
+        """0: the parameter cannot take the argument, 1: only by boxing, 2: may be, 3: yes."""
+        name, _, at = given
+        if shape == "0":
+            return 0 if param in WIDER else 3
+        if not name:
+            return 0 if shape[:1] == "\\" and (param in WIDER or param in FINAL or param.endswith("[]")) else 2
+        if name == "λ":
+            return 0 if param in WIDER or param in FINAL or param.endswith("[]") else 2
+        name, param = name.rsplit(".", 1)[-1] if name[:1].islower() else name, param.rsplit(".", 1)[-1] if param[:1].islower() and "." in param else param
+        at_m = self.s.m_type[m]
+        if param == name and (name in WIDER or name in FINAL):
+            return 3
+        if param == "Object" or self.bound(param, at_m, m) and not param.endswith("[]"):
+            limit = self.bound(param, at_m, m)
+            if param != "Object" and limit != ("Object",) and name not in WIDER:
+                return max(self.accepts(mid, shape, given, x, m) if x != param else 2 for x in limit) and 3
+            return 1 if name in WIDER else 3
+        if name in WIDER:
+            return 3 if param in WIDER[name].split() else 1 if BOXES.get(param) == name or param in ("Number", "Comparable", "Serializable") else 0
+        if param in WIDER:
+            return 1 if name in BOXES and (BOXES[name] == param or param in WIDER[BOXES[name]].split()) else 2 if self.bound(name, at, mid) else 0
+        if name in FINAL:
+            return 3 if param in FINAL[name] else 0
+        if name.endswith("[]") or param.endswith("[]"):
+            if name.endswith("[]") and param.endswith("[]"):
+                x, y = name[:-2], param[:-2]
+                return (3 if x == y else 0) if x in WIDER or y in WIDER else min(3, self.accepts(mid, shape, (x, (), at), y, m))
+            return 2 if self.bound(name, at, mid) or name == "Object" else 3 if param in ("Cloneable", "Serializable") else 0
+        t, p = self.named(name, at, mid), self.s.resolve_type(param, at_m)
+        if t >= 0 and p >= 0:
+            return 3 if p in self.line(t) else 0
+        last = param.split(".")[-1]
+        if t >= 0:
+            ups = self.lib_ups(t)
+            return 3 if last in ups else 0 if param in FINAL or all(u in JDK for u in ups) and (last in JDK or not ups) else 2
+        if self.bound(name, at, mid):
+            return 2
+        mine = name.split(".")[-1]
+        if p >= 0:
+            return 0 if mine in JDK or mine == "Object" else 2
+        if mine == last or last in JDK.get(mine, "").split():
+            return 3
+        return 0 if param in FINAL or mine == "Object" or mine in JDK and last in JDK else 2
+
+    def library(self, name, tid):
+        """Full name of a library type when an import gives it, otherwise the simple name. Standard library types have simple names."""
+        head = name.split(".")[0]
+        full = ""
+        if tid >= 0:
+            exact, wild = self.s.imports[self.s.types[tid][0]]
+            full = exact.get(head) or next((w + "." + head for w in wild if w + "." + head in self.imported), "")
+        last = name.split(".")[-1]
+        return last if not full or full.startswith(("java.", "javax.")) else full + name[len(head):]
+
+    def classes(self, lib):
+        """Project classes that are of a library type."""
+        if lib not in self.class_memo:
+            last = lib.rsplit(".", 1)[-1]
+            out = self.by_lib.get(last, [])
+            if "." in lib:
+                out = [t for t in out if not any(x != lib and x.endswith("." + last) for u in self.line(t) for x in (self.library(y, u) for y in self.s.type_facts(u)[2]))]
+            out = out + self.like.get(lib, [])
+            if not out and "." in lib:              # nothing is known: the classes that extend something of the same library
+                home = lib.split(".")[:2]
+                out = [t for t in self.maybe if any(x.split(".")[:2] == home for u in self.line(t) for x in (self.library(y, u) for y in self.s.type_facts(u)[2]))]
+            self.class_memo[lib] = out
+        return self.class_memo[lib]
+
+    def lib_ups(self, t):
+        """Simple names of the library supertypes of a project type, through its project supertypes."""
+        if t not in self.lib_memo:
+            out = set()
+            for u in self.line(t):
+                f = self.s.type_facts(u)
+                for up in f[2]:
+                    if self.s.resolve_type(up, u) < 0:
+                        x = up.split(".")[-1]
+                        out.add(x)
+                        out.update(JDK.get(x, "").split())
+                if f[1] == "enum":
+                    out.update(("Comparable", "Serializable", "Enum"))
+            self.lib_memo[t] = out
+        return self.lib_memo[t]
+
+    def foreign(self, lib, name, argc):
+        """Project methods that a call on an object of a library type can enter."""
+        key = (lib, name, argc)
+        if key not in self.foreign_memo:
+            self.foreign_memo[key] = list(dict.fromkeys(m for t in self.classes(lib) for m in self.declared(t, name, argc)
+                                                        if not self.s.m(m)[M_FLAGS] & F_STATIC))
+        return self.foreign_memo[key]
+
+    def on_objects(self, name, tid=-1):
+        """equals, hashCode, compareTo or toString of an object of the type; of any object when the type is not known."""
+        key = (name, tid)
+        if key not in self.object_memo:
+            n = name in ("equals", "compareTo")
+            if tid < 0:
+                self.object_memo[key] = [m for m in self.s.by_name.get(name, ()) if len(self.s.m(m)[M_PARAMS]) == n and not self.s.m(m)[M_FLAGS] & F_STATIC]
+            else:
+                ms = self.declared(tid, name, int(n))
+                self.object_memo[key] = self.versions(tid, ms[0]) if ms else self.below(tid, name, int(n))
+        return self.object_memo[key]
+
+    def texts(self, mid, shape):
+        """toString methods that run when the object becomes text."""
+        name, args, at = self.typed(mid, shape)
+        if not name or name.rstrip("[]") in WIDER or name in FINAL or name.endswith("[]"):
+            return []
+        t = self.named(name, at, mid)
+        if t >= 0:
+            return self.on_objects("toString", t)
+        if name == "Object" or self.bound(name, at, mid):
+            return self.on_objects("toString")
+        out = list(self.foreign(self.library(name, at), "toString", 0))
+        for a in args:
+            u = self.named(a[0], at, mid) if a[0] else -1
+            out += self.on_objects("toString", u) if u >= 0 else []
+        return out
+
+    def elements(self, mid, shape):
+        """Methods that a for-each loop over the object runs."""
+        name, _, at = self.typed(mid, shape)
+        if not name or name.endswith("[]"):
+            return []
+        t = self.named(name, at, mid)
+        out = self.iteration(t) if t >= 0 else [x for m in self.foreign(self.library(name, at), "iterator", 0) for x in [m] + self.iteration(self.s.m_type[m])]
+        for u in self.held(mid, shape):
+            out = out + self.entries(u)
+        return list(dict.fromkeys(out))
+
+    # ---------- what the library does with project objects ----------
+    def handed(self, mid, shape):
+        """Project classes whose methods the library can call on an argument."""
+        name, args, at = self.typed(mid, shape)
+        if not name or name in WIDER or name in FINAL:
+            return ()
+        t = self.named(name, at, mid)
+        if t >= 0:
+            return [u for u in self.tree(t) if self.outside(u)]
+        lib = self.library(name, at)
+        return self.classes(lib) if lib not in COMMON else ()
+
+    def keep_callbacks(self):
+        """held_by: place or result of a library call -> project classes whose objects the library object got and can call later."""
+        self.held_by = defaultdict(set)
+        for _ in range(2):
+            for mid in range(self.s.n):
+                F = self.facts(mid)
+                for i, c in F.calls.items():
+                    if self.targets(mid, i) and (mid, i) not in self.open:
+                        for t in self.targets(mid, i):
+                            if ("R", t) in self.held_by:
+                                self.held_by["C", mid, i] |= self.held_by["R", t]
+                        continue
+                    got = set()
+                    for x in c.shapes:
+                        got.update(self.handed(mid, x))
+                    for r in c.roots + (c.root,):
+                        if r:
+                            for p in self.keepers(mid, r):
+                                got |= self.held_by.get(p, set())
+                    if got:
+                        self.held_by["C", mid, i] |= got
+                        if c.root and (c.bare or c.name.startswith(MUTATORS)):
+                            for p in self.keepers(mid, c.root):
+                                self.held_by[p] |= got
+                for place, atoms in [(self.place(mid, w.recv, w.name), w.atoms) for w in F.writes] + [(("L", mid, v), d.atoms) for v, ds in F.defs.items() for d in ds] + [
+                        (("R", mid), d.atoms) for d in F.returns]:
+                    for a in atoms:
+                        if a[0] in "cvf" and place:
+                            for p in self.keepers(mid, a):
+                                if p in self.held_by and p != place:
+                                    self.held_by[place] |= self.held_by[p]
+
+    def keepers(self, mid, root):
+        if root[0] == "c":
+            return [("C", mid, root[1])]
+        p = self.place(mid, root[1], root[2]) if root[0] == "f" else ("L", mid, root[1])
+        return [p] if p else []
+
+    def held(self, mid, shape):
+        if shape[:1] == "#":
+            return self.held_by.get(("C", mid, int(shape[1:])), ())
+        p = ("L", mid, shape[1:]) if shape[:1] == "=" else self.place(mid, "", shape[1:]) if shape[:1] == "?" else None
+        return self.held_by.get(p, ())
 
     def through_library(self, mid):
         """Project methods that a library method or the language itself can run on the objects it is given."""
         F = self.facts(mid)
         hidden = set()
-        for atoms in [s.atoms for s in F.spots] + F.conds:
+        for atoms in [s.atoms for s in F.spots] + F.conds + [x for c in F.calls.values() for x in c.args + (c.recv,)]:
             for a in atoms:
-                if a[0] == "s" or a[0] == "i":
-                    t = self.type_of(mid, a[1])
-                    if t >= 0:
-                        hidden.update(self.s.targets(t, "toString", 0) if a[0] == "s" else self.iteration(t))
-                    elif a[0] == "i":
-                        for m in self.foreign.get((self.typed(mid, a[1])[0].split(".")[-1], "iterator", 0), ()):
-                            hidden.update(self.iteration(self.s.m_type[m]))
+                if a[0] == "s":
+                    hidden.update(self.texts(mid, a[1]))
+                elif a[0] == "i":
+                    hidden.update(self.elements(mid, a[1]))
         for m in hidden:
             self.callers[m].append((mid, -1))
         self.hidden[mid] = hidden
-        for i, c in self.facts(mid).calls.items():
+        for i, c in F.calls.items():
             if self.targets(mid, i) and (mid, i) not in self.open:
                 continue
-            found = list(self.created) if c.name == "newInstance" else []
-            if c.root:
-                p = self.place(mid, c.root[1], c.root[2]) if c.root[0] == "f" else ("L", mid, c.root[1]) if c.root[0] == "v" else None
-                for t in self.made_with.get(p, ()):
-                    found += self.entries(t)
-            for x in c.shapes + ((c.where,) if c.where else ()):
-                t = self.type_of(mid, x) if x not in ("!", "0", "", "T:String", "T:int", "T:boolean") else -1
-                if t < 0:
-                    if c.name in KEYED or c.name in ("<init>", "addAll", "containsAll", "putAll", "sort", "hashCode", "toString"):
-                        name, args, at = self.typed(mid, x)
-                        if c.name in KEYED and x is not c.where and at >= 0 and (name == "Object" or self.bound(name, at, mid)):
-                            found += self.common
-                        for a in args[:1]:
-                            u = self.named(a[0], at, mid) if a[0] and at >= 0 else -1
-                            if u >= 0:
-                                found += [m for name, n in (OBJECT if c.name != "toString" else (("toString", 0),)) for m in self.s.targets(u, name, n)]
-                    continue
-                if c.name in KEYED or c.name == "sort":
-                    found += [m for name, n in OBJECT for m in self.s.targets(t, name, n)]
+            name = self.s.m(mid)[M_CALLS][i][0]
+            found = list(self.created) if name == "newInstance" else []
+            for x in c.shapes + (c.where,) if name != "<init>" else c.shapes:
+                found += self.touched(mid, name, x, x is c.where)
+            for t in self.held_by.get(("C", mid, i), ()):
                 found += self.entries(t)
             if found:
                 self.lib[mid, i] = tuple(dict.fromkeys(found))
                 for m in self.lib[mid, i]:
                     self.callers[m].append((mid, i))
 
+    def touched(self, mid, call, shape, receiver):
+        """Methods of one object that the library can run during the call."""
+        name, args, at = self.typed(mid, shape)
+        if not name or name in WIDER or name in FINAL:
+            return []
+        out = []
+        t = self.named(name, at, mid)
+        if t >= 0:
+            out += self.entries(t)
+            for u in self.tree(t):
+                for x in self.marks.get(u, ()):
+                    out += self.s.type_methods[x].get("<init>", []) + self.entries(x)
+            if receiver:
+                return out + (self.on_objects(call, t) if call in ("equals", "hashCode", "compareTo", "toString") else [])
+            for x in ("equals", "hashCode", "compareTo") if call not in TEXT else ():
+                out += self.on_objects(x, t)
+            return out + self.on_objects("toString", t)
+        if name == "Object" or self.bound(name, at, mid):
+            if call in ("equals", "hashCode", "compareTo", "toString") and receiver:
+                return self.on_objects(call)
+            if call in TEXT:
+                return self.on_objects("toString")
+            return self.on_objects("equals") + self.on_objects("hashCode") + self.on_objects("compareTo") if call in KEYED else []
+        lib = self.library(name, at)
+        for u in self.classes(lib):
+            if lib not in COMMON:
+                out += self.entries(u)
+            elif not receiver:
+                out += [m for x in ("iterator", "size", "toArray", "entrySet", "get", "contains", "isEmpty", "keySet") for m in self.declared(u, x, -1)] + self.iteration(u)
+        if call not in QUIET:
+            for a in args:
+                u = self.named(a[0], at, mid) if a[0] else -1
+                if u >= 0:
+                    for x in ("equals", "hashCode", "compareTo") if call not in TEXT else ("toString",):
+                        out += self.on_objects(x, u)
+                    out += self.entries(u)
+                elif a[0] and self.library(a[0], at) not in COMMON:
+                    for u in self.classes(self.library(a[0], at)):
+                        out += self.entries(u)
+        return out
+
     def iteration(self, t):
         """Methods that a for-each loop over the type runs."""
-        out = list(self.s.targets(t, "iterator", 0))
+        out = list(self.on_objects("iterator", t))
         for m in list(out):
-            for x in self.made_in(m):
-                out += [u for name in ("hasNext", "next") for u in self.s.targets(x, name, 0)]
+            for x in self.made_in(m) | {self.s.m_type[m]}:
+                out += [u for name in ("hasNext", "next") for u in self.declared(x, name, 0)]
         return out
 
     def entries(self, tid):
-        """Methods of a class that override something declared outside the project."""
+        """Methods of a class that can override something declared outside the project: the marked ones, and the others when the class marks none."""
         if tid not in self.entry_memo:
-            out, seen, queue = [], {tid}, [tid]
-            while queue and self.outside(tid):
-                t = queue.pop(0)
-                if len(self.s._supers(t)) < len(self.s.type_facts(t)[2]):
-                    ms = [m for name, ids in self.s.type_methods[t].items() if name[0] != "<" for m in ids]
-                    marked = [m for m in ms if self.s.m_local[m] in self.parsed[self.s.m_file[m]][5]]
-                    out += marked or ms
-                for u in self.s._supers(t) + self.s.subs.get(t, []):
-                    if u not in seen and len(seen) < 60:
-                        seen.add(u)
-                        queue.append(u)
-            self.entry_memo[tid] = out[:120]
+            out = {}
+            if self.outside(tid):
+                for t in list(self.line(tid)) + list(self.tree(tid)):
+                    if self.outside(t):
+                        for name, ids in self.s.type_methods[t].items():
+                            if name[0] != "<":
+                                out.update(dict.fromkeys(m for m in ids if not self.s.m(m)[M_FLAGS] & F_STATIC and (
+                                    self.s.m_local[m] in self.parsed[self.s.m_file[m]][5] or not self.is_new(m))))
+            self.entry_memo[tid] = list(out)
         return self.entry_memo[tid]
 
-    def overload(self, mid, call, ts):
-        """Of several methods with one name and arity keep those whose parameter types are exactly the argument types, if there are such."""
-        if len({tuple(self.s.m(t)[M_PARAMS]) for t in ts}) < 2 or not call.shapes:
-            return ts
-        given = []
-        for x in call.shapes:
-            name = self.typed(mid, x)[0] if x not in ("!", "0", "") else self.s.type_facts(self.s.m_type[mid])[0].split("$")[-1] if x == "" else ""
-            given.append(name.split(".")[-1])
-        if not all(given):
-            return ts
-        same = [t for t in ts if [p.split(".")[-1] for p in self.s.m(t)[M_PARAMS]] == given]
-        return same or ts
+    def is_new(self, m):
+        """The method has no @Override although the class marks its other overrides."""
+        fi = self.s.m_file[m]
+        marked = self.parsed[fi][5]
+        return any(self.s.m_local[x] in marked for ids in self.s.type_methods[self.s.m_type[m]].values() for x in ids)
 
-    def all_versions(self, ts):
-        """The snapshot keeps the first 25 implementations of a method; here all of them are needed."""
-        top = ts[0]
-        if top not in self.version_memo:
-            m = self.s.m(top)
-            self.version_memo[top] = [top] + self.below(self.s.m_type[top], m[M_NAME], len(m[M_PARAMS]), 1000)
-        return list(dict.fromkeys(ts + self.version_memo[top]))
-
-    def below(self, tid, name, n, most=MAX_VIRTUAL):
+    def below(self, tid, name, argc):
         """The method is inherited from a library class; the implementations are in the project subclasses."""
-        out, seen, queue = [], {tid}, [tid]
-        while queue and len(out) < most and len(seen) < 4000:
-            for s in self.s.subs.get(queue.pop(0), ()):
-                if s not in seen:
-                    seen.add(s)
-                    queue.append(s)
-                    out += self.s._own(s, name, n)
-        return out[:most]
+        return list(dict.fromkeys(m for t in self.tree(tid) for m in self.declared(t, name, argc) if not self.s.m(m)[M_FLAGS] & F_STATIC))
 
-    def heirs(self, owner, name, n):
-        """Receiver of a library or unknown type: the few project methods with this name and arity whose class extends a library class."""
-        if owner.rstrip("[]") in COMMON:
-            return []
+    def heirs(self, name, n):
+        """Receiver of unknown type: the few project methods with this name and arity."""
         same = [m for m in self.s.by_name.get(name, ()) if len(self.s.m(m)[M_PARAMS]) == n]
-        if len(same) > 60:
-            return []
-        same = [m for m in same if self.outside(self.s.m_type[m]) or not owner]
-        return same if len(same) <= (12 if owner else 6) else []
+        return same if len(same) <= 6 else []
 
     def outside(self, tid):
         """Does the class have a supertype that is not in the project?"""
@@ -321,8 +681,11 @@ class FlowGraph:
             if t >= 0:
                 return ("F", (t, name))
             m = self.encl.get(tid)
-            if m is not None and name in self.facts(m).types:
-                return ("L", m, name)
+            if m is not None:
+                F = self.facts(m)
+                x = F.scopes.get(self.s.types[tid][1], {}).get(name, name)
+                if x in F.types:
+                    return ("L", m, x)
             tid = self.s.outer(tid)
         return None
 
@@ -333,19 +696,22 @@ class FlowGraph:
 
     def named(self, name, tid, mid=-1):
         """Project type of a written name; a type variable stands for its bound."""
+        if name[:1] == "@":
+            return self.s.first_type[self.s.types[tid][0]] + int(name[1:])
+        b = self.bound(name, tid, mid) if "." not in name else None
+        for up in b or ():
+            t = self.s.resolve_type(up, tid)
+            if t < 0 and up != name:
+                t = next((x for x in (self.s.resolve_type(u, tid) for u in self.bound(up, tid, mid) or ()) if x >= 0), -1)
+            if t >= 0:
+                return t
+        if b:
+            return -1
         t = self.s.resolve_type(name, tid)
-        if t < 0 and "." in name:
-            t = self.s.constant(name, tid)
-        if t < 0 and "." not in name:
-            for up in self.bound(name, tid, mid) or ():
-                t = self.s.resolve_type(up, tid)
-                if t < 0 and up != name:
-                    t = next((x for x in (self.s.resolve_type(u, tid) for u in self.bound(up, tid, mid) or ()) if x >= 0), -1)
-                if t >= 0:
-                    break
-        return t
+        return self.s.constant(name, tid) if t < 0 and "." in name else t
 
     def bound(self, name, tid, mid):
+        """Bounds of a type variable, None for other names."""
         name = name.rstrip("[]")
         if mid >= 0:
             b = self.parsed[self.s.m_file[mid]][4].get((None, self.s.m_local[mid], name))
@@ -359,75 +725,172 @@ class FlowGraph:
             tid = self.s.outer(tid)
         return None
 
+    def actual(self, name, tid, args, at, owner):
+        """What a type variable of the class owner stands for in an object of type tid<args>."""
+        env, queue, seen = {}, [(tid, args, at)], {tid}
+        while queue:
+            t, args, at = queue.pop(0)
+            fi, ti = self.s.types[t]
+            limits = self.parsed[fi][4]
+            names = [k[1] for k in limits if len(k) == 2 and k[0] == ti]
+            env = dict(zip(names, [(a[0], a[1], at) for a in args]))
+            if t == owner:
+                return env.get(name)
+            for up, given in zip(self.s.type_facts(t)[2], self.parsed[fi][7].get(ti, ())):
+                u = self.s.resolve_type(up, t)
+                if u >= 0 and u not in seen:
+                    seen.add(u)
+                    queue.append((u, tuple((env[a[0]][0], env[a[0]][1]) if a[0] in env else a for a in given), t if not any(a[0] in env for a in given) else at))
+        return None
+
+    def library_args(self, tid):
+        """Type arguments that a project type gives to its library supertype."""
+        for t in self.line(tid):
+            fi, ti = self.s.types[t]
+            for up, given in zip(self.s.type_facts(t)[2], self.parsed[fi][7].get(ti, ())):
+                if given and self.s.resolve_type(up, t) < 0:
+                    return up, given, t
+        return "", (), -1
+
     def typed(self, mid, recv, depth=0):
         """(type name as written, its type arguments, class where the name is written)."""
         s, tid = self.s, self.s.m_type[mid]
         none = ("", (), -1)
-        if depth > 6 or recv == "!":
+        if depth > 8 or recv == "!":
             return none
         if recv == "":
-            return s.type_facts(tid)[0].split("$")[-1], (), tid
+            return "@%d" % s.types[tid][1], (), tid
         c, rest = recv[0], recv[1:]
         if c == "T":
-            for x, a in self.facts(mid).args.items():
-                if self.facts(mid).types.get(x) == rest[1:]:
-                    return rest[1:], a, tid
             return rest[1:], (), tid
+        if c == "@":
+            return recv, (), tid
+        if c == "$":
+            return self.facts(mid).written[int(rest)] + (tid,)
+        if c == "[":
+            name, args, at = self.typed(mid, rest, depth + 1)
+            return (name[:-2], args, at) if name.endswith("[]") else none
+        if c == "\\":
+            return "λ", (self.typed(mid, rest, depth + 1),), tid
+        if c == "N":
+            name, outer = rest[1:].split("|", 1)
+            t = self.type_of(mid, outer)
+            return name, (), t if t >= 0 else tid
+        if c == "%":
+            n, rest = rest.split(":", 1)
+            a, b = self.typed(mid, rest[:int(n)], depth + 1)[0], self.typed(mid, rest[int(n):], depth + 1)[0]
+            if "String" in (a, b):
+                return "String", (), tid
+            a, b = BOXES.get(a, a), BOXES.get(b, b)
+            if a not in WIDER or b not in WIDER:
+                return none
+            return next((x for x in ("double", "float", "long") if x in (a, b)), "int"), (), tid
         if c == "^":
             up = s._supers(tid)
-            return (s.type_facts(up[0])[0].split("$")[-1], (), up[0]) if up else none
+            if up:
+                return "@%d" % s.types[up[0]][1], (), up[0]
+            ups = s.type_facts(tid)[2]
+            return (ups[0], (), tid) if ups else none
         if c == "?" or c == ".":
+            inner = ""
             if c == ".":
                 rest, inner = rest.split("|", 1)
-                p = self.place(mid, inner, rest)
-            else:
-                p = self.place(mid, "", rest)
+                if rest == "length" and self.typed(mid, inner, depth + 1)[0].endswith("[]"):
+                    return "int", (), tid
+            p = self.place(mid, inner, rest)
             if p and p[0] == "F":
                 t, x = p[1]
                 fi, ti = s.types[t]
-                return s.type_facts(t)[5][x], self.parsed[fi][2].get((ti, x), ()), t
+                name, args = s.type_facts(t)[5][x], self.parsed[fi][2].get((ti, x), ())
+                if inner and self.bound(name, t, -1):
+                    r = self.typed(mid, inner, depth + 1)
+                    return self.actual(name, self.named(r[0], r[2], mid), r[1], r[2], t) or (name, args, t)
+                return name, args, t
             if p:
-                F = self.facts(p[1])
-                return F.types.get(p[2], ""), F.args.get(p[2], ()), s.m_type[p[1]]
-            if c == "?" and rest[:1].isupper():
-                return rest, (), tid
-            return none
+                return self.typed(p[1], "=" + p[2], depth + 1)
+            return (rest, (), tid) if c == "?" and rest[:1].isupper() else none
         if c == "=":
-            for d in self.facts(mid).defs.get(rest, ()):
-                if len(d.atoms) == 1:
+            F = self.facts(mid)
+            if F.types.get(rest):
+                return F.types[rest], F.args.get(rest, ()), tid
+            for d in F.defs.get(rest, ()):
+                code = [a for a in d.atoms if a[0] == "i"]
+                got = self.typed(mid, code[0][1], depth + 1) if code else none
+                if not code and len(d.atoms) == 1:
                     (a,) = d.atoms
-                    if a[0] == "c":
-                        got = self.typed(mid, "#%d" % a[1], depth + 1)
-                    elif a[0] == "v" and a[1] != rest:
-                        F = self.facts(mid)
-                        got = (F.types.get(a[1], ""), F.args.get(a[1], ()), tid) if F.types.get(a[1]) else self.typed(mid, "=" + a[1], depth + 1)
-                    elif a[0] == "f":
-                        got = self.typed(mid, "?" + a[2] if a[1] == "" else "." + a[2] + "|" + a[1], depth + 1)
-                    else:
-                        continue
-                    if got[1] and s.resolve_type(got[0], got[2]) < 0:
-                        return got[1][-1][0], got[1][-1][1], got[2]
-                    if got[0]:
-                        return got
+                    got = self.typed(mid, "#%d" % a[1] if a[0] == "c" else "=" + a[1] if a[0] == "v" and a[1] != rest else
+                                     ("?" + a[2] if a[1] == "" else "." + a[2] + "|" + a[1]) if a[0] == "f" else "!", depth + 1)
+                t = self.named(got[0], got[2], mid) if got[0] and got[2] >= 0 else -1
+                if code and got[0].endswith("[]"):
+                    return got[0][:-2], (), got[2]
+                if code and t >= 0:
+                    got, t = self.library_args(t), -1
+                if got[1] and t < 0:
+                    return got[1][-1][0], got[1][-1][1], got[2]
+                if got[0]:
+                    return got
             return none
         if c == "#":
-            i = int(rest)
-            call = self.facts(mid).calls.get(i)
-            if call is None:
-                return none
-            ts = self.targets(mid, i)
-            if ts:
-                d = s.m(ts[0])
-                if d[M_NAME] == "<init>":
-                    return s.type_facts(s.m_type[ts[0]])[0].split("$")[-1], (), s.m_type[ts[0]]
-                return d[M_RET], self.parsed[s.m_file[ts[0]]][3].get(s.m_local[ts[0]], ()), s.m_type[ts[0]]
-            if call.name == "<init>":
-                return call.where[2:], (), tid
-            name, args, at = self.typed(mid, call.where, depth + 1)
-            if args:
-                pick = args[0] if call.name in ("keySet", "getKey", "firstKey", "lastKey") else args[-1]
-                keep = call.name in KEEP
-                return (name, args, at) if keep else (pick[0], pick[1], at)
+            return self.result(mid, int(rest), depth)
+        return none
+
+    def result(self, mid, i, depth):
+        """Type of the value that a call returns."""
+        s, tid, none = self.s, self.s.m_type[mid], ("", (), -1)
+        call = self.facts(mid).calls.get(i)
+        if call is None:
+            return none
+        ts = self.targets(mid, i)
+        if ts and (mid, i) not in self.open:
+            t = ts[0]
+            d = s.m(t)
+            if d[M_NAME] == "<init>":
+                return "@%d" % s.types[s.m_type[t]][1], (), s.m_type[t]
+            name, args, at = d[M_RET], self.parsed[s.m_file[t]][3].get(s.m_local[t], ()), s.m_type[t]
+            var = name.rstrip("[]")
+            if self.parsed[s.m_file[t]][4].get((None, s.m_local[t], var)):
+                F = self.facts(t)
+                for x, shape in zip(F.params, call.shapes):
+                    if F.types.get(x) == var:
+                        got = self.typed(mid, shape, depth + 1)
+                    else:
+                        k = next((k for k, a in enumerate(F.args.get(x, ())) if a[0] == var), -1)
+                        got = self.typed(mid, shape, depth + 1) if k >= 0 else none
+                        got = (got[1][k][0], got[1][k][1], got[2]) if k >= 0 and k < len(got[1]) and got[0] != "λ" else none
+                    if got[0] and got[0] != "λ" and not self.bound(got[0], got[2], mid):
+                        return got[0] + name[len(var):], got[1], got[2]
+            elif self.bound(var, at, -1) and call.where not in ("", "^"):
+                r = self.typed(mid, call.where, depth + 1)
+                rt = self.named(r[0], r[2], mid) if r[0] and r[2] >= 0 else -1
+                got = self.actual(var, rt, r[1], r[2], at) if rt >= 0 else None
+                if got and got[0]:
+                    return got[0] + name[len(var):], got[1], got[2]
+            return name, args, at
+        if call.name == "<init>":
+            return call.where[2:].split("|")[0], (), tid
+        if call.name == "getClass":
+            return "Class", (), tid
+        if call.name in ("toString", "getName", "substring", "trim", "format", "toLowerCase", "toUpperCase", "getSimpleName", "name") and not ts:
+            return "String", (), tid
+        if call.name in ("size", "length", "hashCode", "indexOf", "compareTo", "intValue", "ordinal"):
+            return "int", (), tid
+        if call.name in ("equals", "isEmpty", "contains", "containsKey", "startsWith", "endsWith", "hasNext"):
+            return "boolean", (), tid
+        name, args, at = self.typed(mid, call.where, depth + 1)
+        t = self.named(name, at, mid) if name and at >= 0 else -1
+        if t >= 0:
+            name, args, at = self.library_args(t)
+        if call.name in RECAST:
+            got = next((self.typed(mid, x, depth + 1) for x in call.shapes if x[:1] in "#\\"), none)
+            got = got[1][0] if got[0] == "λ" else got
+            return (name, ((got[0], got[1]),), got[2]) if got[0] and name else none
+        if args:
+            if call.name in KEEP and (call.name != "peek" or name.endswith("Stream")):
+                return name, args, at
+            pick = args[0] if call.name in ("keySet", "getKey", "firstKey", "lastKey") else args[-1]
+            if call.name in ("values", "keySet"):
+                return "Collection", (pick,), at
+            return pick[0], pick[1], at
         return none
 
     # ---------- who changes what ----------
@@ -641,15 +1104,13 @@ class FlowGraph:
                     if not self.targets(mid, i) and i in self.facts(mid).calls:
                         self.push(("C", mid, i, up), cost + STEP["raise"])
             elif k == "s":
-                t = self.type_of(mid, a[1])
-                if t >= 0:
-                    for m in self.s.targets(t, "toString", 0):
-                        self.push(("R", m), cost + STEP["text"])
-
+                ms = self.texts(mid, a[1])
+                for m in ms:
+                    self.push(("R", m), cost + STEP["text"] + 0.5 * math.log2(len(ms)))
             elif k == "i":
-                t = self.type_of(mid, a[1])
-                for m in self.iteration(t) if t >= 0 else ():
-                    self.push(("R", m), cost + STEP["call"])
+                ms = self.elements(mid, a[1])
+                for m in ms:
+                    self.push(("R", m), cost + STEP["call"] + 0.5 * math.log2(len(ms)))
             elif k == "l":
                 for t in self.targets(mid, a[1]):
                     self.push(("U", t, a[2]), cost + STEP["call"])
@@ -668,7 +1129,7 @@ class FlowGraph:
         """Project classes whose objects the method creates, anonymous ones included."""
         out = set(self.inside.get(mid, ()))
         for c in self.facts(mid).calls.values():
-            if c.name == "<init>" and c.where[:2] == "T:":
+            if c.name == "<init>" and c.where[:1] in "TN" and c.where:
                 out.add(self.type_of(mid, c.where))
         return out - {-1}
 
@@ -725,7 +1186,7 @@ class FlowGraph:
         if self.outside(self.s.m_type[mid]):
             for d in F.returns:
                 for a in d.atoms:
-                    t = self.type_of(mid, "#%d" % a[1] if a[0] == "c" else "?" + a[2] if a[0] == "f" and a[1] == "" else "T:" + F.types.get(a[1], "") if a[0] == "v" else "!")
+                    t = self.type_of(mid, "#%d" % a[1] if a[0] == "c" else "?" + a[2] if a[0] == "f" and a[1] == "" else "=" + a[1] if a[0] == "v" else "!")
                     for m in self.entries(t) if t >= 0 else ():
                         self.push(("R", m), cost + STEP["library"])
                         self.push(("X", m), cost + STEP["library"] + STEP["raise"])
