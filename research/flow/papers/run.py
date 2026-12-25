@@ -228,7 +228,7 @@ def work(command, out, records, extra, zips):
             _, ep, _, np_ = bug.spectrum
             np.savez_compressed(f"normal/{name}.npz", share=ep / np.maximum(1, ep + np_), y=bug.truth)
         Path(out, name + ".json").write_text(json.dumps({"name": name, "hard": int(x.hard), "kind": bug.kind, "places": got, "notes": notes}))
-        return name
+        return [name]                                                          # a string would mean a failure to bench.split
     Path(out).mkdir(parents=True, exist_ok=True)
     bench.split(names, int(os.environ.get("BENCH_JOBS", os.cpu_count())), one)
     done = {f.stem for f in Path(out).glob("*.json")}
