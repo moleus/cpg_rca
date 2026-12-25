@@ -127,5 +127,5 @@ the program. Counted as they do, all with the same script:
 Corrections, all by general rules, programs 113 to 117 proven by execution: a method named by a string in a file that looks methods up by name can be run by `Method.invoke` and by a method
 handle; a class named by a string can be loaded, its static block runs; writing a static field loads the class; streams run readObject, readExternal, readResolve, validateObject and their
 counterparts and make objects without a constructor (this matters for the proof "nobody created an object"); `finalize`; `toString` of a value of unknown type.
-Left: a name from the arguments of the program (3), a class written as bytes (1), subclasses that only a user of the library could write (3).
+Left: a name from the arguments of the program (1) or put together from parts (2), a class written as bytes (1), subclasses that only a user of the library could write (3).
 The tables of the recount and the runs with one known line were computed with the graph before these corrections.
