@@ -2,11 +2,13 @@
 
 Every named node kind of tree-sitter-java 0.23.5 (142 kinds): what it means for data flow, conditions or calls, which program in `cases/` checks it, and whether the graph passes.
 
-A program passes when every `CAUSE` method is in the slice of the `LOG` line and no `NOT` method is. `cases/run_cases.py` proves the marks by execution (all 251 programs, Java 21 with preview features). `check_cases.py` checks the graph: causes 306, lost 8, of them reached as a forgotten update 3; unrelated 277, taken by mistake 10.
+A program passes when every `CAUSE` method is in the slice of the `LOG` line and no `NOT` method is. `cases/run_cases.py` proves the marks by execution (all 257 programs, Java 21 with preview features). `check_cases.py` checks the graph: causes 312, lost 8, of them reached as a forgotten update 3; unrelated 286, taken by mistake 10.
 
-The first check of the programs 118-249 (commit `a9cd958` of the graph) found 29 errors. 26 are corrected, 3 are left as limitations. Of the 134 programs from 118 on, 128 pass now. The older programs that still fail are unchanged: 59 and 73 (an update that nobody wrote) and the extra methods of 29, 46-49, 51, 68, 76, 81, 109.
+The first check of the programs 118-249 (commit `a9cd958` of the graph) found 29 errors. 26 are corrected, 3 are left as limitations. Of the 140 programs from 118 on, 134 pass now. The older programs that still fail are unchanged: 59 and 73 (an update that nobody wrote) and the extra methods of 29, 46-49, 51, 68, 76, 81, 109.
 
 A pass means this one program passes.
+
+What a library may call on a project object (programs 250-257): a lambda or a method that it can see. A private method without an annotation, a serialization hook (only an object stream or a library that serializes by itself calls it) and a method without an access modifier under a library parent of another package are left out. `lib/` in a program is compiled but not given to the graph.
 
 ## Node kinds
 
@@ -90,7 +92,7 @@ A pass means this one program passes.
 | `method_declaration` | unit of the graph | 6 5 207 | pass |
 | `method_invocation` | call | 6 206 214 | pass |
 | `method_reference` | call of the referenced method later | 180 181 182 183 184 185 186 247 | pass |
-| `modifiers` | static, abstract, synchronized: dispatch and initialization | 106 245 | pass |
+| `modifiers` | static, abstract, synchronized: dispatch and initialization; private and package access: what a library can call | 106 245 252 256 257 | pass |
 | `module_body` | no flow inside code: `module-info.java` is excluded by `snapshot.production`. Only `provides ... with` creates classes (ServiceLoader); NOT tested | - | not tested |
 | `module_declaration` | no flow inside code: `module-info.java` is excluded by `snapshot.production`. Only `provides ... with` creates classes (ServiceLoader); NOT tested | - | not tested |
 | `multiline_string_fragment` | text block content | 135 | pass |
