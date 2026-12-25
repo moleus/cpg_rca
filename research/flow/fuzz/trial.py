@@ -11,16 +11,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 G, F, P, J, S = "flow/flowgraph.py", "flow/flowfacts.py", "flow/prune.py", "scale/javafacts.py", "scale/snapshot.py"
 EDITS = [
-    # values() and valueOf() of an enum give its constants
-    (600, G, '''        if call.name in ANY_RESULT:
-            return ANY_RESULT[call.name], (), tid''', '''        if call.name in ("values", "valueOf") and call.where != "^":
-            made = tid if call.where == "" else self.type_of(mid, call.where)
-            while made >= 0 and call.where == "" and s.type_facts(made)[1] != "enum":
-                made = s.outer(made)
-            if made >= 0 and s.type_facts(made)[1] == "enum":
-                return "&%d" % made + ("[]" if call.name == "values" else ""), (), made
-        if call.name in ANY_RESULT:
-            return ANY_RESULT[call.name], (), tid'''),
     # the expression before :: is code
     (602, J, '''        kids = node.named_children
         if kids:
@@ -35,8 +25,6 @@ CONSTANT = re.compile('''),
     (605, G, '''                found.append(got)
         return self.common(mid, found)''', '''                found.append((BOXED.get(got[0], got[0]),) + tuple(got[1:]))
         return self.common(mid, found)'''),
-    (607, G, '''            return (name, ((got[0], got[1]),), got[2]) if got[0] and name else none''',
-     '''            return (name, (({v: k for k, v in BOXES.items()}.get(got[0], got[0]), got[1]),), got[2]) if got[0] and name else none'''),
     # c ? Integer : int is an int
     (606, G, '''        found = [x for x in found if x[0]]
         classes''', '''        found = [x for x in found if x[0]]
@@ -44,9 +32,6 @@ CONSTANT = re.compile('''),
         if len(plain) > 1 and any(x[0] in WIDER for x in found) and all(x in WIDER for x in plain):
             return next((x for x in ("double", "float", "long", "int") if x in plain), plain[0]), (), found[0][2]
         classes'''),
-    # targets found by the name only: the library method can run as well, and they give no type
-    (608, G, '''            return self.fitting(mid, c, self.heirs(name, argc, 60 if written else 6))''', '''            self.open.add((mid, i))
-            return self.fitting(mid, c, self.heirs(name, argc, 60 if written else 6))'''),
     # the value of a lambda with a block: what its return statements give, with the variables of the lambda
     (609, F, '''        self.lambdas, self.types, self.args, self.written = 0, {}, {}, []''', '''        self.results, self.gathered = {}, []
         self.lambdas, self.types, self.args, self.written = 0, {}, {}, []'''),
@@ -87,13 +72,6 @@ CONSTANT = re.compile('''),
                 self.visit(c, ctrl)
             return not self.lambdas, ()''', '''                self.exits.append((t, label_of(n), ctrl))
             return not self.lambdas, ()'''),
-    # reduce(identity, operator) gives an element
-    (612, G, '''        if call.name in RECAST:''', '''        if call.name == "reduce" and len(call.shapes) > 1:
-            got = self.typed(mid, call.shapes[0], depth + 1)
-            return ({v: k for k, v in BOXES.items()}.get(got[0], got[0]),) + tuple(got[1:])
-        if call.name in ("reduce", "collect"):
-            return ("Optional", args, at) if call.name == "reduce" and args else none
-        if call.name in RECAST:'''),
     # an iterator, or another method, that a project class inherits from a library collection calls what the class overrides
     (614, G, '''        for u in self.held(mid, shape):
             out = out + self.entries(u)
@@ -129,13 +107,6 @@ CONSTANT = re.compile('''),
             for x in c.shapes + (c.where,):
                 self.record_text(mid, x, cost)
 '''),
-    # an argument is read after its patterns declared their variables
-    (617, F, '''            self.visit(x, ctrl)
-        for j, x in enumerate(args):
-            k = self.f.anon''', '''            self.visit(x, ctrl)
-        values = [v | (EMPTY if x.type == "lambda_expression" else self.uses(x)) | getattr(self, "results", {}).get(x.id, EMPTY) for v, x in zip(values, args)]
-        for j, x in enumerate(args):
-            k = self.f.anon'''),
     # a static initializer that throws
     (618, G, '''    def go_E(self, cost, mid):
 ''', '''    def go_E(self, cost, mid):
@@ -146,14 +117,6 @@ CONSTANT = re.compile('''),
     # a type variable that was not found out is unknown, not Object
     (620, G, '''                return self.parsed[s.m_file[t]][4][None, s.m_local[t], var][0] + name[len(var):], (), at''', '''                limit = self.parsed[s.m_file[t]][4][None, s.m_local[t], var][0]
                 return (limit + name[len(var):], (), at) if limit != "Object" else none'''),
-    # a field of a value of unknown type: the few fields with this name
-    (622, G, '''                if p:
-                    self.push(("F", p[1]) if p[0] == "F" else ("L", p[1], p[2], True), cost + (STEP["field"] if p[0] == "F" else 0))''', '''                if p:
-                    self.push(("F", p[1]) if p[0] == "F" else ("L", p[1], p[2], True), cost + (STEP["field"] if p[0] == "F" else 0))
-                elif a[1] != "" and not self.typed(mid, a[1])[0]:
-                    same = [t for t in range(len(self.s.types)) if a[2] in self.s.type_facts(t)[5]]
-                    for t in same if len(same) <= 6 else ():
-                        self.push(("F", (t, a[2])), cost + STEP["field"] + 0.5 * math.log2(len(same)))'''),
     # import a.b.Outer.Middle.Inner
     (624, S, '''                outer, _, inner = q.rpartition(".")
                 found = get(outer + "$" + inner, -1)''', '''                outer, inner = q, ""
@@ -161,27 +124,15 @@ CONSTANT = re.compile('''),
                     outer, _, last = outer.rpartition(".")
                     inner = "$" + last + inner
                     found = get(outer + inner, -1)'''),
-    # import static of one name from several classes
-    (625, G, '''        self.static_all = ''', '''        self.static_more = [defaultdict(list) for _ in snap.files]
-        for fi, f in enumerate(snap.files):
-            for n, static, wild in f[1][1]:
-                if static and not wild:
-                    self.static_more[fi][n.rsplit(".", 1)[-1]].append(n.rsplit(".", 1)[0])
-        self.static_all = '''),
-    (625, G, '''            for cls in [self.statics[fi][name]] if name in self.statics[fi] else self.static_all[fi]:
-                t = s.type_id.get(cls, -1)''', '''            many = self.static_more[fi].get(name, ())
-            if len(many) > 1:
-                types = [s.type_id.get(x, s.type_id.get("$".join(x.rsplit(".", 1)), -1)) for x in many]
-                return self.fitting(mid, c, [m for t in types if t >= 0 for m in self.declared(t, name, argc)])
-            for cls in [self.statics[fi][name]] if name in self.statics[fi] else self.static_all[fi]:
-                t = s.type_id.get(cls, -1)'''),
     # import static imports static methods only
     (636, G, '''                if t >= 0 and self.declared(t, name, argc):
-                    return self.choose(mid, i, c, t, self.declared(t, name, argc), True)
-''', '''                ms = [m for m in self.declared(t, name, argc) if s.m(m)[M_FLAGS] & F_STATIC] if t >= 0 else []
-                if ms:
-                    return self.choose(mid, i, c, t, ms, True)
-'''),
+                    found.append(t)
+            if len(found) == 1:
+                return self.choose(mid, i, c, found[0], self.declared(found[0], name, argc), True)
+            if found:
+                return self.fitting(mid, c, [m for t in found for m in self.declared(t, name, argc)])''', '''                found += [m for m in self.declared(t, name, argc) if s.m(m)[M_FLAGS] & F_STATIC] if t >= 0 else []
+            if found:
+                return self.fitting(mid, c, found)'''),
     # the class of x.new Inner() is inside the class of x
     (637, F, '''                return "@%d" % self.f.class_of[n.id]
             return self.noted(n.child_by_field_name("type"))
@@ -197,44 +148,6 @@ CONSTANT = re.compile('''),
                         ty = v.child_by_field_name("type")
                     x = self.declared(d.child_by_field_name("name"), ty, javafacts.dims(d))
                     if text(ty) == "var" and self.recv(v)[:1] in ("|", "N"):'''),
-    # Class.forName(..) is a class
-    (638, G, '''        if call.name in ANY_RESULT:
-            return ANY_RESULT[call.name], (), tid''', '''        if call.name == "forName" and call.where in ("?Class", "T:Class"):
-            return "Class", (), tid
-        if call.name in ANY_RESULT:
-            return ANY_RESULT[call.name], (), tid'''),
-    # the table of results against the JDK; remove(int) of a list is program 360
-    (640, G, '''"toLowerCase toUpperCase toChars:char isDigit''', '''"toLowerCase toUpperCase:char toChars:char[] isDigit'''),
-    (640, G, '''        if (name, call.name) in RESULT:
-            return RESULT[name, call.name], (), tid
-        t = ''', '''        if (name, call.name) == ("System", "getenv") and not call.args:
-            return "Map", (("String", ()), ("String", ())), tid
-        if (name, call.name) in RESULT and not (call.name == "remove" and name == "List" and call.shapes and self.typed(mid, call.shapes[0], depth + 1)[0] in ("int", "short", "char", "byte")):
-            return RESULT[name, call.name], (), tid
-        t = '''),
-    # more library methods that give the collection or its element; when too many methods have the name, pruning keeps them all
-    (641, G, '''KEEP = {"descendingSet",''', '''KEEP = {"takeWhile", "dropWhile", "onClose", "or", "toList", "reversed", "whenComplete", "exceptionally", "orTimeout", "completeOnTimeout", "ceilingEntry", "higherEntry",
-        "lowerEntry", "pollFirstEntry", "pollLastEntry", "descendingSet",'''),
-    (641, G, '''ELEMENT = {"get",''', '''ELEMENT = {"push", "resultNow", "getOpaque", "accumulateAndGet", "getAndAccumulate", "compareAndExchange", "setValue", "replace", "putFirst", "putLast", "get",'''),
-    (641, G, '''RENAMED = {"iterator": "Iterator",''', '''RENAMED = {**dict.fromkeys(("ceilingEntry", "higherEntry", "lowerEntry", "pollFirstEntry", "pollLastEntry"), "Entry"), "toList": "List", "iterator": "Iterator",'''),
-    (641, G, '''        self.open = set()  ''', '''        self.crowd = defaultdict(set)
-        self.open = set()  '''),
-    (641, G, '''        if argc >= 0 and (name, argc) not in OBJECT and name not in ("toString", "getClass", "clone", "notify", "notifyAll", "wait"):
-''', '''        if argc >= 0 and (name, argc) not in OBJECT and name not in ("toString", "getClass", "clone", "notify", "notifyAll", "wait"):
-            many = self.heirs(name, argc, 10 ** 9)
-            if len(many) > (60 if written else 6):
-                self.crowd[mid].update(many)
-'''),
-    (641, P, '''        out.update(graph.implicit.get(mid, ()))
-''', '''        out.update(graph.implicit.get(mid, ()))
-        out.update(graph.crowd.get(mid, ()))
-'''),
-    # a kept method reference does not replace the library method that is called
-    (626, G, '''                            out = self.s.targets_of[mid]
-''', '''                            out = self.s.targets_of[mid]
-                            if not out[i]:
-                                self.open.add((mid, i))
-'''),
     # a parameter of a lambda is not the object whose method takes the lambda
     (627, G, '''                if got[1] and t < 0:
                     return got[1][-1][0], got[1][-1][1], got[2]
@@ -249,11 +162,9 @@ CONSTANT = re.compile('''),
     (630, F, '''                return self.recv(n.child_by_field_name("left"))       # the distance does not widen the result''', '''                a = self.recv(n.child_by_field_name("left"))
                 return "!" if a == "!" else "%%%d:%s%s" % (len(a), a, a)'''),
     # nobody inherits a static method of an interface
-    (631, G, '''                for m in self.s.type_methods[t].get(name, ()):
-                    if self.takes(m, argc)''', '''                for m in self.s.type_methods[t].get(name, ()):
-                    if t != tid and self.s.m(m)[M_FLAGS] & F_STATIC and self.s.type_facts(t)[1] == "interface":
+    (631, G, '''                    if (t == tid or not self.s.m(m)[M_FLAGS] & F_PRIVATE) and self.takes(m, argc)''', '''                    if t != tid and self.s.m(m)[M_FLAGS] & F_STATIC and self.s.type_facts(t)[1] == "interface":
                         continue
-                    if self.takes(m, argc)'''),
+                    if (t == tid or not self.s.m(m)[M_FLAGS] & F_PRIVATE) and self.takes(m, argc)'''),
     # javac puts the tables of all switches over enums of one outer class into one class: the first such switch loads all these enums
     (635, F, '''        if t in LOOPS or t in ("switch_expression", "switch_statement"):
 ''', '''        if t == "switch_expression":
@@ -278,10 +189,6 @@ CONSTANT = re.compile('''),
             new |= load.tables[load.top[m]]
         for t in graph.made_in(m):
             create(t)'''),
-    # get()[0] = x
-    (633, J, '''    if node.type == "field_access" and node.child_by_field_name("object").type not in''', '''    if node.type in ("method_invocation", "parenthesized_expression", "cast_expression"):
-        return walk(node, body, f, type_index)
-    if node.type == "field_access" and node.child_by_field_name("object").type not in'''),
 ]
 
 
