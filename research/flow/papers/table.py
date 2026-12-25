@@ -1,0 +1,75 @@
+"""python table.py RANKS [TITLE PART of last.py]: every published method against our graph with the same information, 711 bugs. The rules are in RULES.md."""
+
+import csv
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parent)]
+
+import last
+
+OURS = {"all": "all.tsug", "lines10": "logs10.tsupgl", "logs10": "logs10.tsupgl", "lines30": "logs30.tsupgl", "logs30": "logs30.tsupgl", "ran": "ran.tsugn", "tests": "ran.tsugn"}
+PRIMARY = {"P1": ["lines10." + x for x in ("bm25", "buglocator", "bluir", "pathidea", "slice", "thin")], "P2": ["tests." + x for x in ("ochiai", "dstar", "prfl-ochiai", "prfl-dstar")]}
+CUTS = (1, 3, 5, 10, 20, 50, 100)
+OLD = {"Chart": 26, "Closure": 133, "Lang": 65, "Math": 106, "Time": 27}
+
+
+def read(folder):
+    names = ("hard", "n", "place", "read", "far", "field", "production", "other")
+    return {f.stem: {r[0]: dict(zip(names, map(int, r[1:]))) for r in csv.reader(open(f))} for f in sorted(Path(folder).rglob("*.csv"))}
+
+
+def found(table, names):
+    return [sum(0 < table[n]["place"] <= q for n in names) for q in CUTS]
+
+
+def against(ranks, ours, other, names, first=5):
+    text = last.compare(ranks, ours, other, names, lambda r: 0 < r["place"] <= first)
+    return text, *map(float, re.search(r"McNemar p (\S+), by project p (\S+)", text).groups())
+
+
+def main(folder):
+    ranks = read(folder)
+    for title, part in last.PARTS:
+        print("\n" + title)
+        for pool, ours in OURS.items():
+            if ours not in ranks:
+                print("no ranks of", ours)
+                continue
+            print(f"  {ours:26s} {'/'.join(map(str, found(ranks[ours], [n for n, r in ranks[ours].items() if part(r)])))}")
+            for k in sorted(ranks):
+                if k.split(".")[0] == pool and k.split(".")[1][0] != "t" or k.split(".")[0] == pool and re.match(r"thin", k.split(".")[1]):
+                    names = [n for n, r in ranks[ours].items() if part(r) and n in ranks[k]]
+                    if names:
+                        print(f"    {k:24s} {'/'.join(map(str, found(ranks[k], names))):32s} of {len(names)}   ours first 5: {against(ranks, ours, k, names)[0]};   first 1: {against(ranks, ours, k, names, 1)[0]}")
+    hard = last.PARTS[0][1]
+    print("\nPrimary, 711 bugs, first 5: ours +, the method -")
+    for label, methods in PRIMARY.items():
+        got = []
+        for k in methods:
+            ours = OURS[k.split(".")[0]]
+            if k in ranks and ours in ranks:
+                names = [n for n, r in ranks[ours].items() if hard(r) and n in ranks[k]]
+                family = [v for v in ranks if v == k or v.startswith(k + "-")] if "prfl" not in k else [k]
+                best = max(family, key=lambda v: found(ranks[v], [n for n in names if n in ranks[v]])[2])
+                got.append((against(ranks, ours, k, names), k, ours, names, best))
+        worst = 0.0
+        for i, ((text, p, by), k, ours, names, best) in enumerate(sorted(got, key=lambda x: x[0][1])):
+            worst = max(worst, min(1.0, p * (len(got) - i)))
+            other = against(ranks, ours, best, [n for n in names if n in ranks[best]])
+            win = worst < 0.05 and by < 0.05 and other[1] < 0.05 and other[2] < 0.05 and found(ranks[ours], names)[2] > found(ranks[best], [n for n in names if n in ranks[best]])[2]
+            print(f"{label} {ours} {found(ranks[ours], names)[2]} against {k} {found(ranks[k], names)[2]} of {len(names)}: {text}, with Holm {worst:.2g}; "
+                  f"best variant {best} {found(ranks[best], [n for n in names if n in ranks[best]])[2]}: {other[0]}  ->  {'better' if win else 'NOT shown to be better'}")
+    print("\nBugs that PRFL reported on, middle place, first 1/3/5 (paper: ochiai 73/172/215, prfl-ochiai 104/195/244, dstar 73/171/209, prfl-dstar 104/193/235, of 357)")
+    for k in ("ochiai", "prfl-ochiai", "dstar", "prfl-dstar"):
+        t = ranks.get("middle." + k, {})
+        names = [n for n in t if int(n.rsplit("-", 1)[1]) <= OLD.get(n.rsplit("-", 1)[0], 0)]
+        print(f"  {k:12s} {found(t, names)[:3]} of {len(names)}")
+    same = [n for n in ranks.get("tests.ochiai-table", {}) if n in ranks.get("tests.ochiai", {})]
+    print("Ochiai from the new table and from the old records, first 5:", found(ranks.get("tests.ochiai-table", {}), same)[2], found(ranks.get("tests.ochiai", {}), same)[2], "of", len(same))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
