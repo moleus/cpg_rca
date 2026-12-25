@@ -2,10 +2,12 @@
 """Check the graph with random programs whose right answer comes from a run. The rules are in RULES.md.
 
 fuzz.py run FROM TO [off=B1,B2] [out=FILE] [seconds=N]   check the programs with these seeds, one line of JSON for each
+fuzz.py replay KEPT [out=FILE]                           check another graph (FUZZ_FLOW=folder) with the answers that run kept with keep=FILE
 fuzz.py show SEED [off=...] [probed]                     print one program
 """
 
 import base64
+import gzip
 import json
 import os
 import random
@@ -104,16 +106,23 @@ class Program:
         return {g for g in self.marks if (self.field_held(g) if isinstance(g, tuple) else g in cost)} | set(cost)
 
 
-def check(program, server, seed=0):
+def check(q, server, seed=0):
     """What the run says about the program, and where the graph disagrees."""
-    q, r = program, random.Random(seed)
-    groups = list(q.marks)
-    status, answer = server.ask(q.main, q.plain, q.probed, [q.marks[g] for g in groups])
-    out = {"status": status, "methods": q.snap.n, "files": len(q.plain)}
+    groups = list(q.marks.values())
+    status, answer = server.ask(q.main, q.plain, q.probed, groups)
     if status != "OK":
-        out["why"] = answer[0][:600] if answer else ""
-        return out
+        return {"status": status, "methods": q.snap.n, "files": len(q.plain), "why": answer[0][:600] if answer else ""}
+    q.answer = groups, answer
+    return judge(q, groups, answer, seed)
+
+
+def judge(q, plan, answer, seed):
+    """plan: the marks of every group; answer: what the runner said about them."""
+    r = random.Random(seed)
     base, found, ran = answer
+    out = {"status": "OK", "methods": q.snap.n, "files": len(q.plain)}
+    owner = {k: g for g, ks in q.marks.items() for k in ks}
+    groups = [owner[ks[0]] for ks in plan]
     got = q.slice()
     out["text"], kinds, lost, extra = base, Counter(), [], Counter()
     sets = [(who, {q.enters[int(k)] for k in ks.split(",") if k and int(k) in q.enters}) for who, ks in (x.split("=") for x in ran.split(";") if x)]
@@ -160,11 +169,11 @@ def errors_of(q, row):
     return list({(x["what"], x["method"]): x for x in out}.values())
 
 
-def shrink_all(rows, server, seconds, out, each=60):
+def shrink_all(rows, server, seconds, out, each=120):
     """Reduce the errors of the smallest programs first."""
     until = time.time() + seconds
     for row in sorted(rows, key=lambda r: r["methods"]):
-        for e in row["errors"]:
+        for e in row["errors"][:3]:
             if time.time() > until:
                 return
             started = time.time()
@@ -183,6 +192,7 @@ def run(first, last, opts):
     off = tuple(x for x in opts.get("off", "").split(",") if x)
     server, total, failed, until = Server(), Counter(), [], time.time() + float(opts.get("seconds", 1e9))
     out = open(opts["out"], "a") if "out" in opts else sys.stdout
+    kept = gzip.open(opts["keep"], "wt") if "keep" in opts else None
     for seed in range(first, last):
         if time.time() > until:
             break
@@ -195,6 +205,8 @@ def run(first, last, opts):
         try:
             q = Program(files)
             row.update(check(q, server, seed), used=sorted(used))
+            if kept and row["status"] == "OK":
+                kept.write(json.dumps({"seed": seed, "off": off, "files": files, "plan": q.answer[0], "answer": q.answer[1]}) + "\n")
             row["errors"] = errors_of(q, row)
             if row["errors"]:
                 failed.append(row)
@@ -217,11 +229,33 @@ def run(first, last, opts):
         shrink_all(failed, server, float(opts["shrink"]), out)
 
 
+def replay(path, opts):
+    """Check another version of the graph against answers that are already known, without Java. One line for a program: the methods in the slice, the methods that
+    pruning keeps, the errors."""
+    out = open(opts["out"], "w") if "out" in opts else sys.stdout
+    until = time.time() + float(opts.get("seconds", 1e9))
+    for line in gzip.open(path, "rt"):
+        if time.time() > until:
+            break
+        x = json.loads(line)
+        try:
+            q = Program(x["files"])
+            row = judge(q, x["plan"], x["answer"], x["seed"])
+            main_ = next(m for m in range(q.snap.n) if q.snap.m(m)[M_NAME] == "main")
+            row = {"seed": x["seed"], "lost": sorted({y["method"] + "@" + y["at"] for y in row["lost"] if y["kind"] in CLAIMED}), "dead": sorted({y["method"] + "@" + y["at"] for y in row["dead"]}),
+                   "slice": sorted(map(q.name, q.slice())), "possible": sorted(map(q.name, prune.possible(q.graph, [main_], ()))), "kinds": row["kinds"]}
+        except Exception:
+            row = {"seed": x["seed"], "crash": traceback.format_exc()[-600:]}
+        out.write(json.dumps(row) + "\n")
+
+
 def main():
     opts, args = options(sys.argv[2:])
     sys.setrecursionlimit(5000)
     if sys.argv[1] == "run":
         run(int(args[0]), int(args[1]), opts)
+    elif sys.argv[1] == "replay":
+        replay(args[0], opts)
     elif sys.argv[1] == "show":
         files, used = gen.program(int(args[0]), tuple(x for x in opts.get("off", "").split(",") if x))
         for p, s in files.items():

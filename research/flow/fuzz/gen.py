@@ -23,7 +23,7 @@ FIELDS = "value count name state next data total items level flag size id".split
 METHODS = "get compute next value load read make find apply run accept add put set update build resolve process handle size state of step merge push convert".split()
 WORDS = ["a", "bc", "x1", "key", "on", "off", "main", "value", "zed", "north", "42", "7", "low"]
 JDK = {"java.util": """List ArrayList Map HashMap TreeMap LinkedHashMap Deque ArrayDeque Optional Arrays Collections Iterator Set HashSet TreeSet LinkedHashSet Comparator
-LinkedList EnumMap Objects PriorityQueue ListIterator Collection NoSuchElementException StringJoiner""".split(),
+LinkedList EnumMap Objects  PriorityQueue ListIterator Collection NoSuchElementException StringJoiner""".split(),
        "java.util.function": """Function Supplier Consumer BiFunction Predicate UnaryOperator BinaryOperator IntUnaryOperator IntBinaryOperator IntSupplier BiConsumer
 ToIntFunction IntFunction BooleanSupplier IntPredicate ObjIntConsumer""".split(),
        "java.util.stream": ["Stream", "IntStream", "Collectors"], "java.util.concurrent": ["CompletableFuture", "Callable"],
@@ -1671,6 +1671,386 @@ def assign_inside(g, c, T, d):
     if T == "int" and g.chance(0.4):
         return "%s + %s++ + %s" % (x, x, x)
     return g.combine(T, g.atom(e), x) if g.chance(0.7) else e
+
+
+@production(1)
+def registry(g, c, T, d):
+    """Listeners kept in a field of an object; an event reaches them later and changes a third object."""
+    if g.full() or not scalar(T):
+        return None
+    r, E = g.r, g.T()
+    own = g.chance(0.5)
+    if own:
+        i = g.new_class(kind="interface")
+        m = g.mname(i)
+        i.members.append("void %s(%s event);" % (m, g.tn(E)))
+        word = i.path
+    else:
+        m, word = "accept", "Consumer<%s>" % g.tn(E, True)
+    t = g.new_class()
+    g.count += 2
+    add, fire = g.mname(t), g.mname(t)
+    f = r.choice(["listeners", "handlers", "items"])
+    b = Context(t, True, [("event", E, True)], None, ["event"], False)
+    t.members += ["private final List<%s> %s = new ArrayList<>();" % (word, f),
+                  "public void %s(%s one) { zz.P.enter(%d);\nif (zz.P.on(%d)) %s.add(one);\n}" % (add, word, g.number(), g.number(), f),
+                  "public void %s(%s event) { zz.P.enter(%d);\n%s\n}" % (fire, g.tn(E), g.number(), r.choice([
+                      "for (%s one : %s) {\nzz.P.step();\none.%s(%s);\n}" % (word, f, m, g.leaf(b, E)), "%s.forEach(one -> one.%s(%s));" % (f, m, g.leaf(b, E)),
+                      "%s.get(0).%s(%s);" % (f, m, g.leaf(b, E))]))]
+    t.done = True
+    S = g.r.choice([("ref", T), ("arr", T), ("box", g.box(), T), ("o", g.data_class(T))])
+    if not g.can_change(S):
+        S = ("ref", T)
+    h = g.hold(c, S, d)
+    bus = g.local(c, ("o", t), "new %s()" % t.path)
+    k = c.code()
+    x = g.name(k)
+    k.vars.append((x, E, True))
+    g.mutate(k, h, S, d)
+    g.stmt(c, "%s.%s(%s -> {\nzz.P.step();\n%s\n})" % (bus, add, x, "\n".join(k.out)), 0)
+    g.stmt(c, "%s.%s(%s)" % (bus, fire, g.gen(c, E, d)))
+    return g.use(c, h, S, T, d)
+
+
+@production(1)
+def library_parent(g, c, T, d):
+    """A class of the program that extends a class of the library and changes what it does."""
+    if g.full() or not scalar(T):
+        return None
+    r, t = g.r, g.new_class()
+    B = g.tn(T, True)
+    way = r.choice(["ArrayList", "HashMap", "AbstractList", "Thread"])
+    k = Context(t, True, [("item", T, True)], None, ["item"], False)
+    g.count += 1
+    n = [g.number() for _ in range(6)]
+    x = g.name(c)
+    if way == "ArrayList":
+        t.sup = "ArrayList<%s>" % B
+        t.members.append("@Override\npublic boolean add(%s item) { zz.P.enter(%d);\nreturn super.add(%s);\n}" % (B, n[0], g.gen(k, T, d)))
+        c.out.append("%s %s = new %s();" % (r.choice([t.path, "List<%s>" % B]), x, t.path))
+        for _ in range(2):
+            g.stmt(c, "%s.add(%s)" % (x, g.gen(c, T, d)), 0)
+        return "%s.get(%s)" % (x, r.choice("01"))
+    if way == "HashMap":
+        t.sup = "HashMap<String, %s>" % B
+        t.members.append("@Override\npublic %s get(Object key) { zz.P.enter(%d);\n%s item = super.get(key);\nreturn %s;\n}" % (B, n[0], g.tn(T), g.gen(k, T, d)))
+        c.out.append("%s %s = new %s();" % (r.choice([t.path, "Map<String, %s>" % B]), x, t.path))
+        g.stmt(c, '%s.put("a", %s)' % (x, g.gen(c, T, d)), 0)
+        return '%s.get("a")' % x
+    if way == "AbstractList":
+        t.sup = "java.util.AbstractList<%s>" % B
+        t.members += ["private %s item;" % g.tn(T), "public %s(%s item) { zz.P.enter(%d);\nthis.item = item;\n}" % (t.name, g.tn(T), n[1]),
+                      "@Override\npublic %s get(int at) { zz.P.enter(%d);\nreturn %s;\n}" % (B, n[0], g.gen(k, T, d)),
+                      "@Override\npublic int size() { zz.P.enter(%d);\nreturn %s;\n}" % (n[2], g.mark("2", "int"))]
+        c.out.append("List<%s> %s = new %s(%s);" % (B, x, t.path, g.gen(c, T, d)))
+        return g.use(c, x, ("list", T), T, d)
+    t.sup = "Thread"
+    t.members += ["public volatile %s out = %s;" % (g.tn(T), g.literal(T)), "private %s item;" % g.tn(T), "public %s(%s item) { zz.P.enter(%d);\nthis.item = item;\n}" % (t.name, g.tn(T), n[1]),
+                  "@Override\npublic void run() { zz.P.enter(%d);\nout = %s;\n}" % (n[0], g.gen(k, T, d))]
+    c.out.append("%s %s = new %s(%s);" % (t.path, x, t.path, g.gen(c, T, d)))
+    c.out.append("%s.start();\ntry {\n%s.join();\n} catch (InterruptedException stop) {\nthrow new IllegalStateException(stop);\n}" % (x, x) if g.chance(0.6) else x + ".run();")
+    return x + ".out"
+
+
+@production(1)
+def library_interface(g, c, T, d):
+    """An object of the program that the library calls through its own interface: Comparator, Function, Supplier, Callable."""
+    if g.full() or not scalar(T):
+        return None
+    r, t, B = g.r, g.new_class(), g.tn(T, True)
+    A = r.choice(["int", "String"])
+    g.count += 1
+    n = g.number()
+    F = g.T()
+    t.members += ["private %s own;" % g.tn(F), "public %s(%s own) { zz.P.enter(%d);\nthis.own = %s;\n}" % (t.name, g.tn(F), g.number(), g.mark("own", F))]
+    way = r.choice(["Function", "Comparator", "Supplier", "BiFunction", "Predicate"])
+    k = lambda *vs: Context(t, True, [("own", F, True)] + list(vs), [], ["own"] + [v[0] for v in vs], False)
+    made = "new %s(%s)" % (t.path, g.gen(c, F, d))
+
+    def body(ctx, R):
+        e = g.gen(ctx, R, d)
+        return "".join(x + "\n" for x in ctx.out) + "return %s;" % g.mark(e, R)
+    if way == "Function":
+        t.impls.append("Function<%s, %s>" % (g.tn(A, True), B))
+        t.members.append("@Override\npublic %s apply(%s a) { zz.P.enter(%d);\n%s\n}" % (B, g.tn(A, True), n, body(k(("a", A, True)), T)))
+        a = g.gen(c, A, d)
+        return r.choice(["Optional.of(%s).map(%s).get()", "Stream.of(%s).map(%s).findFirst().get()", "Map.of(\"k\", %s).entrySet().iterator().next().getValue() == null ? null : %s.apply(" + g.leaf(c, A) + ")"][:2]) % (a, made)
+    if way == "Comparator":
+        t.impls.append("Comparator<%s>" % B)
+        t.members.append("@Override\npublic int compare(%s a, %s b) { zz.P.enter(%d);\n%s\n}" % (B, B, n, body(k(("a", T, True), ("b", T, True)), "int")))
+        x = g.name(c)
+        c.out.append("List<%s> %s = new ArrayList<>(List.of(%s, %s));" % (B, x, g.gen(c, T, d), g.gen(c, T, d)))
+        if g.chance(0.6):
+            c.out.append(r.choice(["%s.sort(%s);", "Collections.sort(%s, %s);"]) % (x, made))
+            return "%s.get(0)" % x
+        return r.choice(["Collections.max(%s, %s)", "%s.stream().sorted(%s).findFirst().get()"]) % (x, made)
+    if way == "Supplier":
+        t.impls.append("Supplier<%s>" % B)
+        t.members.append("@Override\npublic %s get() { zz.P.enter(%d);\n%s\n}" % (B, n, body(k(), T)))
+        return r.choice(["Stream.generate(%s).limit(1).findFirst().get()", "Optional.<%s>empty().orElseGet(%%s)" % B, "CompletableFuture.supplyAsync(%s, Runnable::run).join()"]) % made
+    if way == "Predicate":
+        t.impls.append("Predicate<%s>" % g.tn(A, True))
+        t.members.append("@Override\npublic boolean test(%s a) { zz.P.enter(%d);\n%s\n}" % (g.tn(A, True), n, body(k(("a", A, True)), "boolean")))
+        return g.convert(c, "Stream.of(%s, %s).%s(%s)" % (g.gen(c, A, d), g.leaf(c, A), r.choice(["anyMatch", "allMatch"]), made), "boolean", T)
+    t.impls.append("BiFunction<%s, %s, %s>" % (B, B, B))
+    t.members.append("@Override\npublic %s apply(%s a, %s b) { zz.P.enter(%d);\n%s\n}" % (B, B, B, n, body(k(("a", T, True), ("b", T, True)), T)))
+    x = g.name(c)
+    c.out.append('Map<String, %s> %s = new HashMap<>(Map.of("a", %s));' % (B, x, g.gen(c, T, d)))
+    c.out.append('%s.merge("a", %s, %s);' % (x, g.gen(c, T, d), made))
+    return '%s.get("a")' % x
+
+
+@production(1)
+def parent_calls_child(g, c, T, d):
+    """The constructor or a method of the parent runs a method that the child overrides; the child may hide a field of the parent."""
+    if g.full() or not scalar(T):
+        return None
+    r = g.r
+    up, t = g.new_class(), g.new_class()
+    up.abstract = g.chance(0.5)
+    t.sup, t.up = up.path, up
+    hook, f = g.mname(up), r.choice(FIELDS)
+    k = lambda u, *vs: Context(u, True, list(vs), [], [v[0] for v in vs], False)
+
+    def body(ctx, e=None):
+        e = e or g.gen(ctx, T, d)
+        return "".join(x + "\n" for x in ctx.out) + "return %s;" % g.mark(e, T)
+    g.count += 4
+    up.members += ["protected %s %s;" % (g.tn(T), f), "public %s() { zz.P.enter(%d);\n%s = %s();\n}" % (up.name, g.number(), f, hook)]
+    up.members.append("protected abstract %s %s();" % (g.tn(T), hook) if up.abstract else "protected %s %s() { zz.P.enter(%d);\n%s\n}" % (g.tn(T), hook, g.number(), body(k(up))))
+    hide = g.chance(0.3)
+    if hide:
+        t.members.append("protected %s %s = zz.P.init(%d, %s);" % (g.tn(T), f, g.number(), g.gen(Context(t, True, [], None, [], False), T, 0)))
+    if g.chance(0.5):
+        t.members.append("public %s() { zz.P.enter(%d);\n%s = %s;\n}" % (t.name, g.number(), f, g.combine(T, f, g.gen(k(t), T, 0))))
+    t.members.append("@Override\nprotected %s %s() { zz.P.enter(%d);\n%s\n}" % (
+        g.tn(T), hook, g.number(), body(k(t), g.combine(T, "super.%s()" % hook, g.gen(k(t), T, 0)) if not up.abstract and g.chance(0.4) else None)))
+    x, get = g.mname(up), g.mname(up)
+    up.members.append("public %s %s() { zz.P.enter(%d);\nreturn %s;\n}" % (g.tn(T), x, g.number(), g.combine(T, f, "%s()" % hook) if g.chance(0.4) else f))
+    t.members.append("public %s %s() { zz.P.enter(%d);\nreturn %s;\n}" % (g.tn(T), get, g.number(), r.choice(["super.", "this.", ""]) + f))
+    v = g.name(c)
+    c.out.append("%s %s = new %s();" % (t.path, v, t.path))
+    return "%s.%s()" % (v, r.choice([x, get]))
+
+
+@production(1)
+def visitor(g, c, T, d):
+    """Double dispatch: accept(visitor) runs visitor.visit(this)."""
+    if g.full() or not scalar(T):
+        return None
+    r = g.r
+    shape, seen = g.new_class(kind="interface"), g.new_class(kind="interface")
+    leaves = [g.new_class() for _ in range(2)]
+    accept, visit = g.mname(shape, ["accept", "take", "apply"]), g.mname(seen, ["visit", "on", "accept"])
+    shape.members.append("%s %s(%s with);" % (g.tn(T), accept, seen.path))
+    g.count += 6
+    F = g.T()
+    for t in leaves:
+        t.impls.append(shape.path)
+        t.members += ["public %s part;" % g.tn(F), "public %s(%s part) { zz.P.enter(%d);\nthis.part = %s;\n}" % (t.name, g.tn(F), g.number(), g.mark("part", F)),
+                      "public %s %s(%s with) { zz.P.enter(%d);\nreturn with.%s(this);\n}" % (g.tn(T), accept, seen.path, g.number(), visit)]
+        t.fields.append(("part", F, None, None, True))
+        t.ctor, t.done = [F], True
+        seen.members.append("%s %s(%s one);" % (g.tn(T), visit, t.path))
+    who = g.new_class()
+    who.impls.append(seen.path)
+    for t in leaves:
+        g.define(who, visit, [("one", ("o", t))], T, False, lambda k: g.gen(k, T, d))
+    x = g.name(c)
+    a, b = leaves
+    c.out.append("%s %s = %s ? new %s(%s) : new %s(%s);" % (shape.path, x, g.atom(g.cond(c, d)), a.path, g.gen(c, F, d), b.path, g.gen(c, F, 0)))
+    return "%s.%s(new %s())" % (x, accept, who.path)
+
+
+@production(1)
+def enum_bodies(g, c, T, d):
+    """An enum whose constants have their own methods, and a map with its constants as keys."""
+    if g.full() or not scalar(T):
+        return None
+    r, t = g.r, g.new_class(kind="enum")
+    x = g.mname(t)
+    names = r.sample(["RED", "LOW", "FIRST", "MAIN", "COLD"], 2)
+    A = g.T()
+    g.count += 3
+    bodies = []
+    for n in names:
+        k = Context(t, True, [("a", A, True)], [], ["a"], False)
+        e = g.gen(k, T, d)
+        bodies.append("%s {\n@Override\npublic %s %s(%s a) { zz.P.enter(%d);\n%sreturn %s;\n}\n}" % (n, g.tn(T), x, g.tn(A), g.number(), "".join(y + "\n" for y in k.out), g.mark(e, T)))
+    t.constants, t.constants_names = bodies, names
+    if g.chance(0.5):
+        t.members.append("public abstract %s %s(%s a);" % (g.tn(T), x, g.tn(A)))
+    else:
+        t.members.append("public %s %s(%s a) { zz.P.enter(%d);\nreturn %s;\n}" % (g.tn(T), x, g.tn(A), g.number(), g.mark(g.literal(T), T)))
+    way = r.random()
+    y = g.name(c)
+    if way < 0.4:
+        c.out.append("%s %s = %s ? %s.%s : %s.%s;" % (t.path, y, g.atom(g.cond(c, d)), t.path, names[0], t.path, names[1]))
+        return "%s.%s(%s)" % (y, x, g.gen(c, A, d))
+    if way < 0.7:
+        c.out.append("Map<%s, %s> %s = new EnumMap<>(%s.class);" % (t.path, g.tn(A, True), y, t.path))
+        g.stmt(c, "%s.put(%s.%s, %s)" % (y, t.path, names[0], g.gen(c, A, d)), 0)
+        return "%s.%s.%s(%s.get(%s.%s))" % (t.path, names[1], x, y, t.path, names[0])
+    if "N1" in g.off:
+        return None
+    out = g.local(c, T, g.leaf(c, T), final=False)
+    c.out.append("for (%s %s : %s.values()) {\nzz.P.step();\n%s = %s;\n}" % (t.path, y, t.path, out, g.combine(T, out, "%s.%s(%s)" % (y, x, g.leaf(c, A)))))
+    return out
+
+
+@production(0.8)
+def builder(g, c, T, d):
+    """new X.Builder().a(...).b(...).build()"""
+    if g.full() or not scalar(T):
+        return None
+    t = g.new_class()
+    F = g.T()
+    g.count += 5
+    n = [g.number() for _ in range(5)]
+    a, b = g.r.sample(["size", "name", "state", "level"], 2)
+    t.fields += [(a, T, None, None, True), (b, F, None, None, True)]
+    t.members += ["public %s %s;\npublic %s %s;" % (g.tn(T), a, g.tn(F), b),
+                  "private %s(Builder from) { zz.P.enter(%d);\nthis.%s = from.%s;\nthis.%s = from.%s;\n}" % (t.name, n[0], a, a, b, b),
+                  "public static class Builder {\nprivate %s %s = %s;\nprivate %s %s = %s;" % (g.tn(T), a, g.literal(T), g.tn(F), b, g.literal(F)),
+                  "public Builder %s(%s value) { zz.P.enter(%d);\nif (zz.P.on(%d)) this.%s = value;\nreturn this;\n}" % (a, g.tn(T), n[1], g.number(), a),
+                  "public Builder %s(%s value) { zz.P.enter(%d);\n%s = %s;\nreturn this;\n}" % (b, g.tn(F), n[2], b, g.mark("value", F)),
+                  "public %s build() { zz.P.enter(%d);\nreturn new %s(this);\n}\n}" % (t.name, n[3], t.name),
+                  "public static Builder builder() { zz.P.enter(%d);\nreturn new Builder();\n}" % n[4]]
+    t.ctor = []                                     # done stays False: only the builder makes its objects
+    first, second = g.gen(c, T, d), g.gen(c, F, d)
+    x = g.name(c, avoid=first + second)
+    c.out.append("%s %s = %s.%s(%s).%s(%s).build();" % (t.path, x, ("%s.builder()" if g.chance(0.5) else "new %s.Builder()") % t.path, a, first, b, second))
+    return "%s.%s" % (x, a)
+
+
+@production(1, expr=True)
+def comparing(g, c, T, d):
+    """Comparators and collectors made from methods of the program."""
+    if g.full() or not scalar(T):
+        return None
+    t = g.data_class(T)
+    f = next(f for u in t.line() for f in u.fields if f[1] == T)
+    if not f[2]:
+        return None
+    r = g.r
+    a, b = g.object(c, t, 1 if d > 0 else 0), g.object(c, t, 0)
+    x = r.choice(LOCALS) + str(g.number())
+    way = r.random()
+    if way < 0.5:
+        return "Stream.of(%s, %s).%s(Comparator.comparing(%s::%s)).get().%s()" % (a, b, r.choice(["max", "min"]), t.path, f[2], f[2])
+    if way < 0.75:
+        return "Stream.of(%s, %s).sorted(Comparator.comparing(%s -> %s.%s())).toList().get(%s).%s()" % (a, b, x, x, f[2], r.choice("01"), f[2]) if False else \
+            "Stream.of(%s, %s).sorted(Comparator.comparing(%s::%s)).toList().get(%s).%s()" % (a, b, t.path, f[2], r.choice("01"), f[2])
+    return 'Stream.of(%s, %s).collect(Collectors.toMap(%s -> "k" + %s.%s(), %s -> %s.%s(), (one, two) -> two)).values().iterator().next()' % (a, b, x, x, f[2], x, x, f[2])
+
+
+@production(0.7)
+def object_typed(g, c, T, d):
+    """The value goes through a variable or a parameter of type Object and a cast."""
+    x = g.name(c)
+    c.out.append("Object %s = %s;" % (x, g.gen(c, T, d)))
+    generic = not scalar(T) and T[0] not in ("o", "sb") or not scalar(T) and T[0] == "arr" and g.generic_array(T[1])
+    if generic:
+        return None
+    word = g.tn(T, True)
+    return r_choice(g.r, ["(%s) %s" % (word, x), "%s instanceof %s ? (%s) %s : %s" % (x, word, word, x, g.leaf(c, T))])
+
+
+def r_choice(r, options):
+    return "(" + r.choice(options) + ")"
+
+
+@production(0.8)
+def identity(g, c, T, d):
+    """The same object or another one: a == b."""
+    if not scalar(T):
+        return None
+    t = g.data_class(g.T())
+    S = ("o", t)
+    if t.kind == "enum":
+        return None
+    a = g.local(c, S, g.gen(c, S, d))
+    b = g.local(c, S, "%s ? %s : %s" % (g.atom(g.cond(c, d)), a, g.object(c, t, 0)))
+    return g.convert(c, "(%s == %s)" % (a, b), "boolean", T)
+
+
+@production(0.8)
+def singleton(g, c, T, d):
+    """A lazily made object in a static field, and a constructor that registers the object."""
+    if g.full() or not scalar(T):
+        return None
+    t = g.new_class()
+    f, get = r_name(g, ["value", "state", "level"]), g.mname(t, ["get", "instance", "of"])
+    g.count += 2
+    k = Context(t, True, [], None, [], False)
+    t.fields.append((f, T, None, None, True))
+    t.members += ["private static %s only;" % t.name, "public %s %s;" % (g.tn(T), f)]
+    if g.chance(0.5):
+        t.members += ["private %s(%s start) { zz.P.enter(%d);\n%s = start;\n}" % (t.name, g.tn(T), g.number(), f),
+                      "public static %s %s() { zz.P.enter(%d);\nif (only == null) {\nonly = new %s(%s);\n}\nreturn only;\n}" % (t.name, get, g.number(), t.name, g.gen(k, T, d))]
+    else:
+        t.members += ["public %s(%s start) { zz.P.enter(%d);\n%s = %s;\nif (zz.P.on(%d)) only = this;\n}" % (t.name, g.tn(T), g.number(), f, g.mark("start", T), g.number()),
+                      "public static %s %s() { zz.P.enter(%d);\nreturn only;\n}" % (t.name, get, g.number())]
+        c.out.append("new %s(%s);" % (t.path, g.gen(c, T, d)))
+    if g.chance(0.4):
+        g.stmt(c, "%s.%s().%s = %s" % (t.path, get, f, g.gen(c, T, d)))
+    t.local = False
+    t.ctor = None
+    t.done = False
+    return "%s.%s().%s" % (t.path, get, f)
+
+
+def r_name(g, pool):
+    return g.r.choice(pool)
+
+
+@production(0.7)
+def return_in_try(g, c, T, d):
+    """return inside try, catch and finally; the last one wins."""
+    if g.full():
+        return None
+    t = g.host(c)
+    x = g.mname(t)
+
+    def body(k):
+        k.out.append("try {")
+        b = k.block()
+        k.out.append("if (%s) {\nthrow new IllegalArgumentException(%s);\n}" % (g.cond(b, d), g.leaf(b, "String")))
+        k.out.append("return %s;" % g.gen(b, T, d))
+        k.out.append("} catch (IllegalArgumentException e) {")
+        b = k.block()
+        k.out.append("return %s;" % g.gen(b, T, d))
+        if g.chance(0.4):
+            k.out.append("} finally {")
+            b = k.block()
+            k.out.append("if (%s) {\nreturn %s;\n}" % (g.cond(b, d), g.gen(b.block(), T, 0)))
+        k.out.append("}")
+        lines = k.out[:]
+        k.out[:] = []
+        k.out.append("RAW")
+        body.lines = lines
+        return g.leaf(Context(k.cls, k.static, [], None, [], False), T)
+    params, args = g.params_for(c, d, 2)
+    m = g.define(t, x, params, T, True, body)
+    m.lines[:] = body.lines
+    return "%s.%s(%s)" % (t.path, x, ", ".join(args))
+
+
+@production(0.8)
+def cause_chain(g, c, T, d):
+    """An exception wrapped into another one; the first one is found again with getCause."""
+    if not scalar(T):
+        return None
+    x, e, f = g.name(c), g.name(c, ["e", "failure", "wrong"]), g.name(c, ["inner", "why"])
+    k = c.block()
+    c.out.append("%s %s = %s;" % (g.tn(T), x, g.leaf(c, T)))
+    c.out.append("try {\ntry {")
+    c.out.append("if (%s) {\nthrow new IllegalStateException(%s);\n}" % (g.cond(k, d), g.gen(c.code(False), "String", d)))
+    c.out.append("} catch (IllegalStateException %s) {\nthrow new RuntimeException(%s, %s);\n}" % (f, g.leaf(c.code(False), "String"), f))
+    c.out.append("} catch (RuntimeException %s) {" % e)
+    c.out.append("%s = %s;\n}" % (x, g.combine(T, x, g.convert(k, "%s.%s" % (e, g.r.choice(["getCause().getMessage()", "getMessage()"])), "String", T) or g.leaf(k, T))))
+    c.vars.append((x, T, False))
+    return x
 
 
 # ================= wrappers =================

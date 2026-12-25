@@ -1,0 +1,276 @@
+diff -ru a/research/flow/flowfacts.py b/research/flow/flowfacts.py
+--- a/research/flow/flowfacts.py	2026-12-25 22:41:18
++++ b/research/flow/flowfacts.py	2026-12-25 22:41:18
+@@ -112,6 +112,7 @@
+         self.aliases = {}                                 # variable -> roots of the objects it can be
+         self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
+         self.labels = []                                  # atoms of the labels and guards of the switches that are read now
++        self.results, self.gathered = {}, []               # lambda -> atoms of its value, with the variables of the lambda itself; the lambdas that are read now
+         self.lambdas, self.types, self.args, self.written = 0, {}, {}, []
+         self.home, self.block = {}, None                   # variable -> block of its declaration; the block that is read now
+         self.scope, self.scopes, self.yields = {}, {}, {}   # name in this place -> its variable; the same at the place of an inner class; lambda -> shape
+@@ -271,7 +272,7 @@
+                     stack.extend(x.named_children)
+             out = self.uses(n.child_by_field_name("body"))
+             self.scope = outer
+-            return out | {("n", self.function_of[n.id])} if n.id in self.function_of else out
++            return out | self.results.get(n.id, EMPTY) | {("n", self.function_of[n.id])} if n.id in self.function_of else out
+         if t == "field_access":
+             o = n.child_by_field_name("object")
+             out = {("f", self.recv(o), text(n.child_by_field_name("field")))}
+@@ -405,6 +406,7 @@
+             if text(n.child_by_field_name("operator")) != "=":
+                 atoms = atoms | self.uses(left)
+             self.visit(right, ctrl)
++            atoms |= self.results.get(right.id, EMPTY)
+             self.visit(left, ctrl)
+             self.assign(left, atoms, ctrl, line, right if n.child_by_field_name("operator").type == "=" else None)
+             return False, ()
+@@ -429,6 +431,12 @@
+             return self.loop(n, ctrl)
+         if t in ("try_statement", "try_with_resources_statement"):
+             return self.attempt(n, ctrl)
++        if t in ("return_statement", "throw_statement", "yield_statement") and any(c.type == "lambda_expression" for c in n.named_children):
++            for c in n.named_children:                    # the value of a lambda is known after its body was read
++                self.visit(c, ctrl)
++        if t == "return_statement" and self.gathered:
++            got, first = self.gathered[-1]
++            got |= self.uses(n).union(*[self.conds[k] for k in ctrl if k not in first])
+         if t == "return_statement" and not self.lambdas:
+             own = n.named_children and n.named_children[0].type == "this"
+             self.returns.append(Def(frozenset([("t",)]) if own else self.uses(n), ctrl, line))
+@@ -438,7 +446,8 @@
+             if not self.lambdas:
+                 self.exits.append((t, label_of(n), ctrl))
+             for c in n.named_children:
+-                self.visit(c, ctrl)
++                if c.type != "lambda_expression" or t not in ("return_statement", "throw_statement", "yield_statement"):
++                    self.visit(c, ctrl)
+             return not self.lambdas, ()
+         if t == "field_access":
+             self.loads.append((self.recv(n.child_by_field_name("object")), ctrl))
+@@ -464,7 +473,7 @@
+             f = self.function(n, [self.declared(x, ty) for x, ty in lambda_names(n)])
+             b = n.child_by_field_name("body")
+             if b is not None:
+-                self.visit(b, merge(ctrl, (self.cond(frozenset([("d", f)])),)))
++                self.body_of(n, b, merge(ctrl, (self.cond(frozenset([("d", f)])),)))
+                 self.yields[n.id] = "\\" + ("!" if b.type == "block" else self.recv(b))
+             self.scope = outer
+             self.lambdas -= 1
+@@ -634,12 +643,13 @@
+                 b = x.child_by_field_name("body")
+                 self.lambdas += 1
+                 if b is not None:
+-                    self.visit(b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),)) if i is not None else ctrl)
++                    self.body_of(x, b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),)) if i is not None else ctrl)
+                     self.yields[x.id] = "\\" + ("!" if b.type == "block" else self.recv(b))
+                 self.lambdas -= 1
+                 self.scope = outer
+                 continue
+             self.visit(x, ctrl)
++        values = [v | self.results.get(x.id, EMPTY) for v, x in zip(values, args)]
+         for j, x in enumerate(args):
+             k = self.f.anon.get(x.id) if x.type == "method_reference" else None
+             source = base.union(*[v for other, v in enumerate(values) if other != j])
+@@ -668,6 +678,13 @@
+         self.calls[i] = Call(text(name) if name is not None and n.type == "method_invocation" else "<ref>" if n.type == "method_reference" else "<init>",
+                              where, base, tuple(values), ctrl, self.root(o) if o is not None and plain else None, tuple(self.root(x) for x in args),
+                              tuple(self.recv(x) for x in args), bare, (name or n).start_point[0] + 1, explicit_type_arguments(n))
++
++    def body_of(self, n, b, ctrl):
++        """Read the body of a lambda; its value is what the body gives or what its return statements give under their conditions."""
++        self.gathered.append((set(), ctrl))
++        self.visit(b, ctrl)
++        got, _ = self.gathered.pop()
++        self.results[n.id] = frozenset(got) if b.type == "block" else self.uses(b)
+ 
+     def owner(self, n):
+         n = n.parent
+diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
+--- a/research/flow/flowgraph.py	2026-12-25 22:41:18
++++ b/research/flow/flowgraph.py	2026-12-25 22:41:18
+@@ -65,7 +65,7 @@
+ KEYED = {"get", "containsKey", "contains", "remove", "put", "indexOf", "equals", "add", "computeIfAbsent", "computeIfPresent", "compute", "merge", "putIfAbsent",
+          "getOrDefault", "hash", "assertEquals", "removeAll", "retainAll"}
+ PART = ("get", "compute", "peek", "first", "last", "values", "key", "next", "element", "put", "poll", "as")
+-FILL = {"arraycopy", "read", "readFully", "addAll", "sort", "fill", "shuffle", "reverse", "copy", "drainTo", "getChars", "readFields", "mergeFrom",
++FILL = {"swap", "rotate", "setAll", "arraycopy", "read", "readFully", "addAll", "sort", "fill", "shuffle", "reverse", "copy", "drainTo", "getChars", "readFields", "mergeFrom",
+         "putAll", "copyInto", "decode", "populate"}
+ OBJECT = (("equals", 1), ("hashCode", 0), ("compareTo", 1))
+ OWN = frozenset([("t",)])
+@@ -78,6 +78,7 @@
+ WIDER = {"byte": "short int long float double", "short": "int long float double", "char": "int long float double", "int": "long float double",
+          "long": "float double", "float": "double", "double": "", "boolean": ""}
+ BOXES = {"Byte": "byte", "Short": "short", "Character": "char", "Integer": "int", "Long": "long", "Float": "float", "Double": "double", "Boolean": "boolean"}
++BOXED = {v: k for k, v in BOXES.items()}
+ CONSTANT = re.compile(r"[A-Z][A-Z0-9]*_[A-Z0-9_]*|[A-Z][A-Z0-9]{4,}")
+ ANY_RESULT = {"toString": "String", "getClass": "Class", "hashCode": "int", "equals": "boolean", "compareTo": "int", "hasNext": "boolean", "isEmpty": "boolean",
+               "intValue": "int", "longValue": "long", "doubleValue": "double", "floatValue": "float", "booleanValue": "boolean", "charValue": "char"}
+@@ -139,6 +140,7 @@
+         self.created = [m for t in self.reflected for m in snap.type_methods[t].get("<init>", ()) if not snap.m(m)[M_FLAGS] & F_CLINIT]
+         self.invocable = [m for t in self.reflected for n, ms in snap.type_methods[t].items() if n[0] != "<" for m in ms if snap.m(m)[M_FLAGS] & F_PUBLIC]
+         self.invocable += [m for ms in snap.type_methods for n in looked_up & ms.keys() for m in ms[n]]
++        self.guessed = set()                   # calls whose targets were found by the name only
+         self.open = set()                      # calls whose receiver has a library type: the library method can run as well
+         self.lib_memo, self.tree_memo, self.found_memo, self.foreign_memo, self.up_memo, self.object_memo, self.class_memo, self.like = {}, {}, {}, {}, {}, {}, {}, {}
+         self.by_lib = defaultdict(list)        # simple name of a library type -> project classes that have it as a supertype
+@@ -213,7 +215,7 @@
+             if c.name == "<init>":
+                 used.append((self.type_of(mid, c.where) if c.where not in ("", "^") else -1, c.ctrl))
+             else:
+-                used += [(self.s.m_type[t], c.ctrl) for t in self.targets(mid, i) if self.s.m(t)[M_FLAGS] & F_STATIC]
++                used += [(self.enum_of(mid, c), c.ctrl)] + [(self.s.m_type[t], c.ctrl) for t in self.targets(mid, i) if self.s.m(t)[M_FLAGS] & F_STATIC]
+         for tid, ctrl in used:
+             for u in self.line(tid) if tid >= 0 else ():
+                 if u not in mine:
+@@ -299,6 +301,7 @@
+             self.library_calls.append((mid, i, lib))
+             return self.fitting(mid, c, self.foreign(lib, name, argc))
+         if argc >= 0 and (name, argc) not in OBJECT and name not in ("toString", "getClass", "clone", "notify", "notifyAll", "wait"):
++            self.guessed.add((mid, i))
+             return self.fitting(mid, c, self.heirs(name, argc, 60 if written else 6))   # the type was not found out: every method with this name
+         return []
+ 
+@@ -1251,6 +1254,15 @@
+             return self.result(mid, int(rest), depth)
+         return none
+ 
++    def enum_of(self, mid, call):
++        """The enum X of a call X.values() or X.valueOf(name): the compiler writes these methods."""
++        if call.name not in ("values", "valueOf") or call.where in ("^", "!"):
++            return -1
++        t = self.s.m_type[mid] if call.where == "" else self.type_of(mid, call.where)
++        while t >= 0 and call.where == "" and self.s.type_facts(t)[1] != "enum":
++            t = self.s.outer(t)
++        return t if t >= 0 and self.s.type_facts(t)[1] == "enum" else -1
++
+     def is_variable(self, t, name):
+         """Is the name a type variable of the method itself?"""
+         return (None, self.s.m_local[t], name) in self.parsed[self.s.m_file[t]][4]
+@@ -1278,12 +1290,15 @@
+             if k >= 0:
+                 got = (got[1][k][0], got[1][k][1], got[2]) if k < len(got[1]) and got[0] != "λ" else ("", (), -1)
+             if got[0] and got[0] != "λ" and not self.bound(got[0], got[2], mid):
+-                found.append(got)
++                found.append((BOXED.get(got[0], got[0]),) + tuple(got[1:]))
+         return self.common(mid, found)
+ 
+     def common(self, mid, found):
+         """Type of a value that can come from several places: the nearest supertype of the project that all of them have, else the first known one."""
+         found = [x for x in found if x[0]]
++        plain = [BOXES.get(x[0], x[0]) for x in found]
++        if len(plain) > 1 and any(x[0] in WIDER for x in found) and all(x in WIDER for x in plain):       # c ? Integer : int is an int
++            return next((x for x in ("double", "float", "long", "int") if x in plain), plain[0]), (), found[0][2]
+         classes = [self.named(x[0], x[2], mid) for x in found]
+         if len(set(classes)) > 1 and min(classes) >= 0:
+             shared = next((t for t in self.line(classes[0]) if all(t in self.line(u) for u in classes)), -1)
+@@ -1297,7 +1312,7 @@
+         if call is None:
+             return none
+         ts = self.targets(mid, i)
+-        if ts and (mid, i) not in self.open:
++        if ts and (mid, i) not in self.open and (mid, i) not in self.guessed:
+             t = ts[0]
+             d = s.m(t)
+             if d[M_NAME] == "<init>":
+@@ -1320,6 +1335,9 @@
+             return name, args, at
+         if call.name == "<init>":
+             return call.where if call.where[:1] == "@" else call.where[2:].split("|")[0], (), tid
++        made = self.enum_of(mid, call)
++        if made >= 0:
++            return "&%d" % made + ("[]" if call.name == "values" else ""), (), made
+         if call.name in ANY_RESULT:
+             return ANY_RESULT[call.name], (), tid
+         name, args, at = self.typed(mid, call.where, depth + 1)
+@@ -1328,10 +1346,14 @@
+         t = self.named(name, at, mid) if name and at >= 0 else -1
+         if t >= 0:
+             name, args, at = self.library_args(t)
++        if call.name == "reduce" and len(call.shapes) > 1:
++            return self.typed(mid, call.shapes[0], depth + 1)
++        if call.name in ("reduce", "collect"):
++            return ("Optional", args, at) if call.name == "reduce" and args else none
+         if call.name in RECAST:
+             got = next((self.typed(mid, x, depth + 1) for x in call.shapes if x[:1] in "#\\"), none)
+             got = got[1][0] if got[0] == "λ" else got
+-            return (name, ((got[0], got[1]),), got[2]) if got[0] and name else none
++            return (name, ((BOXED.get(got[0], got[0]), got[1]),), got[2]) if got[0] and name else none
+         if args:
+             if call.name in KEEP and (call.name != "peek" or name.endswith("Stream")):
+                 return RENAMED.get(call.name, name), args, at
+@@ -1450,7 +1472,8 @@
+         for w in self.facts(t).writes:
+             if w.atoms == {("v", name)}:
+                 p = self.place(t, w.recv, w.name)
+-                if p and p[0] == "F" and any(len(c) > 3 for c in self.writers.get(p[1], ())):
++                if p and p[0] == "F" and (any(len(c) > 3 for c in self.writers.get(p[1], ())) or any(
++                        self.fills(u, j) for m, i, j in self.passed.get(p, ()) for u in self.targets(m, i))):
+                     out.append(p[1])
+         return out
+ 
+@@ -1582,6 +1605,16 @@
+         if any(self.raises(t) for t in self.targets(mid, i)):
+             self.push(("Y", mid, i, up), cost + STEP["raise"])
+ 
++    def before(self, mid, line, cost, up):
++        """Code on this line runs only when the calls above it did not throw."""
++        if any(c.line < line and any(map(self.raises, self.targets(mid, i))) for i, c in self.facts(mid).calls.items()):
++            self.push(("B", mid, line, up), cost + STEP["before"])
++
++    def go_B(self, cost, mid, line, up):
++        for i, c in self.facts(mid).calls.items():
++            if c.line < line:
++                self.failure(mid, i, cost - STEP["raise"], up)
++
+     def go_Y(self, cost, mid, i, up):
+         for t in self.targets(mid, i):
+             if self.raises(t):
+@@ -1691,6 +1724,7 @@
+                 self.touch(mid, cost)
+             self.atoms(mid, d.atoms, cost, False)
+             self.conditions(mid, d.ctrl, cost, False)
++            self.before(mid, d.line, cost, False)
+ 
+     def go_X(self, cost, mid):
+         F = self.facts(mid)
+@@ -1707,6 +1741,7 @@
+             self.touch(mid, cost)
+             self.atoms(mid, d.atoms, cost, up)
+             self.conditions(mid, d.ctrl, cost, up)
++            self.before(mid, d.line, cost, up)
+         self.changes(("L", mid, name), self.changed.get((mid, name), ()), cost, up)
+         if (mid, name) in self.lambda_params:
+             f, k = self.lambda_params[mid, name]
+@@ -1791,6 +1826,7 @@
+             call = self.facts(c).calls.get(i)
+             if call:
+                 self.conditions(c, call.ctrl, step, True)
++                self.before(c, call.line, step, True)
+             self.push(("E", c), step)
+ 
+     def sites(self, mid):
+diff -ru a/research/flow/prune.py b/research/flow/prune.py
+--- a/research/flow/prune.py	2026-12-25 22:41:18
++++ b/research/flow/prune.py	2026-12-25 22:41:18
+@@ -86,6 +86,7 @@
+         if s.m(m)[M_NAME] == "<init>":
+             create(home)
+         new = {home} | load.reads.get(m, set()) | graph.made_in(m)
++        new.update(t for t in (graph.enum_of(m, c) for c in graph.facts(m).calls.values()) if t >= 0)
+         for t in graph.made_in(m):
+             create(t)
+             front += graph.entries(t)                 # the library can call what a new object overrides
+diff -ru a/research/scale/javafacts.py b/research/scale/javafacts.py
+--- a/research/scale/javafacts.py	2026-12-25 22:41:18
++++ b/research/scale/javafacts.py	2026-12-25 22:41:18
+@@ -312,6 +312,8 @@
+     if t == "method_reference":
+         kids = node.named_children
+         if kids:
++            if kids[0].type != "super":
++                walk(kids[0], body, f, type_index)
+             r = receiver(kids[0], body, f)
+             name = _text(kids[-1]) if len(kids) > 1 else "<init>"
+             if r.startswith("?") and r[1:2].isupper():
