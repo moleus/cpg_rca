@@ -1702,7 +1702,7 @@ class FlowGraph(JdkTyping):
         if call is None:
             return none
         ts = self.targets(mid, i)
-        if ts and (mid, i) not in self.open and not ((mid, i) in self.unknown_calls and len({s.m(t)[M_RET] for t in ts}) > 1):
+        if ts and (mid, i) not in self.open and (mid, i) not in self.unknown_calls:      # the object may be of a library type
             t = ts[0]
             d = s.m(t)
             if d[M_NAME] == "<init>":
