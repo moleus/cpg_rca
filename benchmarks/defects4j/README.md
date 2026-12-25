@@ -27,7 +27,8 @@ Run 51839680572, 711 bugs, cause among the first 5 methods of the list:
 Median number of methods to choose from, with log lines in 10 % of the methods: 3806 in the project, 1140 after pruning.
 
 Where the gain is not proven: when the failing line is code of the project and not of the test (136 bugs), 18 -> 26 at 10 % (p = 0.12) and 22 -> 33 at 30 % (p = 0.035, by project
-0.049). This is the case closest to the log of a service.
+0.049). This is the case closest to the log of a service. When the list is cut at 8000 tokens of code instead of 5 methods, the gain is not stable over the projects
+at 10 % (297 -> 339, by project p = 0.17) and without log lines (252 -> 282, p = 0.28).
 
 The model in `src/javagraph/model.txt` is trained on all 818 bugs with log lines in 10 % of the methods: `python -m benchmarks.defects4j.experiment model tables`.
 
