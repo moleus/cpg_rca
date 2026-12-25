@@ -537,35 +537,67 @@ class FlowGraph:
 
     def keep_callbacks(self):
         """held_by: place or result of a library call -> project classes whose objects the library object got and can call later."""
-        self.held_by = defaultdict(set)
-        for _ in range(2):
-            for mid in range(self.s.n):
-                F = self.facts(mid)
-                for i, c in F.calls.items():
-                    if self.targets(mid, i) and (mid, i) not in self.open:
-                        for t in self.targets(mid, i):
-                            if ("R", t) in self.held_by:
-                                self.held_by["C", mid, i] |= self.held_by["R", t]
-                        continue
-                    got = set()
-                    for x in c.shapes:
-                        got.update(self.handed(mid, x))
-                    for r in c.roots + (c.root,):
-                        if r:
-                            for p in self.keepers(mid, r):
-                                got |= self.held_by.get(p, set())
+        bits, flows, wide = defaultdict(int), defaultdict(set), {}       # sets of classes as bits of a number
+        for mid in range(self.s.n):
+            F = self.facts(mid)
+            for i, c in F.calls.items():
+                result, ts = ("C", mid, i), self.targets(mid, i)
+                if ts and (mid, i) not in self.open:
+                    for t in ts:
+                        flows["R", t].add(result)
+                    for k, r in enumerate(c.roots):
+                        for p in self.keepers(mid, r) if r else ():
+                            for t in ts:
+                                ps = self.facts(t).params
+                                if ps:
+                                    flows[p].add(("L", t, ps[min(k, len(ps) - 1)]))
+                    continue
+                for x in c.shapes:
+                    got = self.handed(mid, x)
                     if got:
-                        self.held_by["C", mid, i] |= got
-                        if c.root and (c.bare or c.name.startswith(MUTATORS)):
-                            for p in self.keepers(mid, c.root):
-                                self.held_by[p] |= got
-                for place, atoms in [(self.place(mid, w.recv, w.name), w.atoms) for w in F.writes] + [(("L", mid, v), d.atoms) for v, ds in F.defs.items() for d in ds] + [
-                        (("R", mid), d.atoms) for d in F.returns]:
-                    for a in atoms:
-                        if a[0] in "cvf" and place:
-                            for p in self.keepers(mid, a):
-                                if p in self.held_by and p != place:
-                                    self.held_by[place] |= self.held_by[p]
+                        if id(got) not in wide:
+                            wide[id(got)] = got, sum(1 << t for t in set(got))
+                        bits[result] |= wide[id(got)][1]
+                for r in c.roots + (c.root,):
+                    for p in self.keepers(mid, r) if r else ():
+                        flows[p].add(result)
+                if c.root and (c.bare or c.name.startswith(MUTATORS)):
+                    for p in self.keepers(mid, c.root):
+                        flows[result].add(p)
+            for place, atoms in [(self.place(mid, w.recv, w.name), w.atoms) for w in F.writes] + [(("L", mid, v), d.atoms) for v, ds in F.defs.items() for d in ds] + [
+                    (("R", mid), d.atoms) for d in F.returns]:
+                for a in atoms:
+                    if a[0] in "cvf" and place:
+                        for p in self.keepers(mid, a):
+                            flows[p].add(place)
+        front, fit = list(bits), {}
+        while front:
+            p = front.pop()
+            for q in flows.get(p, ()):
+                if bits[p] & ~bits[q]:
+                    if q not in fit:
+                        fit[q] = self.can_hold(q)
+                    if fit[q]:
+                        bits[q] |= bits[p]
+                        front.append(q)
+        sets = {}
+        for b in set(bits.values()):
+            sets[b] = [t for t in range(b.bit_length()) if b >> t & 1]
+        self.held_by = {p: sets[b] for p, b in bits.items() if b}
+
+    def can_hold(self, p):
+        """Is it a place for a library object?"""
+        if p[0] == "C":
+            return True
+        if p[0] == "F":
+            t, x = p[1]
+            name, at, mid = self.s.type_facts(t)[5][x], t, -1
+        elif p[0] == "L":
+            name, _, at = self.typed(p[1], "=" + p[2])
+            mid = p[1]
+        else:
+            name, at, mid = self.s.m(p[1])[M_RET], self.s.m_type[p[1]], p[1]
+        return name not in WIDER and name not in FINAL and name != "void" and (not name or self.named(name, at, mid) < 0)
 
     def keepers(self, mid, root):
         if root[0] == "c":
@@ -815,7 +847,15 @@ class FlowGraph:
             return "@%d" % s.types[tid][1], (), tid
         c, rest = recv[0], recv[1:]
         if c == "T":
-            return rest[1:], (), tid
+            name = rest[1:]
+            if "." in name and not name.endswith("[]") and s.resolve_type(name, tid) < 0:
+                owner, _, last = name.rpartition(".")
+                got = self.typed(mid, "T:" + owner, depth + 1) if owner[:1].isupper() or "." in owner else none
+                t = self.named(got[0], got[2], mid) if got[0] else -1
+                f = self.own_field(t, last) if t >= 0 else -1
+                if f >= 0:
+                    return s.type_facts(f)[5][last], self.parsed[s.types[f][0]][2].get((s.types[f][1], last), ()), f
+            return name, (), tid
         if c == "@":
             return recv, (), tid
         if c == "$":
@@ -861,6 +901,13 @@ class FlowGraph:
                 return name, args, t
             if p:
                 return self.typed(p[1], "=" + p[2], depth + 1)
+            if c == "?":
+                fi = s.types[tid][0]
+                for cls in [self.statics[fi][rest]] if rest in self.statics[fi] else self.static_all[fi]:
+                    t = s.type_id.get(cls, s.type_id.get("$".join(cls.rsplit(".", 1)), -1))
+                    f = self.own_field(t, rest) if t >= 0 else -1
+                    if f >= 0:
+                        return s.type_facts(f)[5][rest], self.parsed[s.types[f][0]][2].get((s.types[f][1], rest), ()), f
             return (rest, (), tid) if c == "?" and rest[:1].isupper() else none
         if c == "=":
             F = self.facts(mid)

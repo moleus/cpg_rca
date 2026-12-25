@@ -1,0 +1,1 @@
+Csv-1 Cli-15 Cli-27 Cli-30 Cli-35 Codec-14 Jsoup-73 Jsoup-24 Gson-8 Gson-10 Gson-18 JxPath-2 Mockito-27 Compress-36 Compress-44 Math-74 Lang-64 JacksonCore-10 JacksonXml-1 Time-10

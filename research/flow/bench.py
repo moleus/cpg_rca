@@ -5,6 +5,7 @@ python bench.py serve FIXTURES.zip ... [--max-size BYTES]     start the server
 python bench.py cases [prefix ...]      conformance programs
 python bench.py bug NAME ...            one bug in detail: place of the cause, the path to it, lost calls
 python bench.py calls [NAME ...]        real calls that the graph does not have, with the line of code (default: the bugs in CALLS.txt)
+python bench.py quick                   the bugs of QUICK.txt: one small bug per project and every bug that was once a defect of the graph
 python bench.py misses                  only the bugs whose cause was not reached in the last full run
 python bench.py all [PROJECT ...]       every loaded bug: summary and what changed since the last full run
 python bench.py batch OUT.json FIXTURES.zip ...     without a server: study every bug and store the records
@@ -18,8 +19,10 @@ import io
 import json
 import os
 import pickle
+import signal
 import socket
 import sys
+import threading
 import time
 import traceback
 import zipfile
@@ -116,7 +119,7 @@ def study(store, name, detail=False):
     snap.build(False)
     graph = FlowGraph(snap, [f[1] for f in facts])
     label = lambda m: snap.type_facts(snap.m_type[m])[0] + "." + snap.m(m)[M_NAME]
-    cuts = {}
+    cuts, ranks = {}, {}
     ids = {(snap.path(m), snap.m(m)[M_START], snap.m(m)[M_NAME]): m for m in range(snap.n)}
     out = io.StringIO()
     if "stack" in b:
@@ -177,6 +180,10 @@ def study(store, name, detail=False):
             logged = {m for m in good if zlib.crc32(f"{label(m)}/{len(snap.m(m)[2])}".encode()) % 100 < share}
             kept = prune.possible(graph, roots, logged - ran, logged & ran) & good
             cuts[str(share)] = (len(kept), bool(truth & kept), len(ran & good - kept))
+            if share in (10, 30):
+                part = graph.slice(starts, known, barred=barred, only=kept | seen | {m for m in range(snap.n) if snap.path(m).startswith("T/")} | {p for ps in graph.implicit.values() for p in ps})
+                inside = sorted([(c, m) for m, c in part.items() if m in kept] + [(c + 1, m) for m, c in graph.silent().items() if m in kept and m not in part])
+                ranks[str(share)] = (next((i + 1 for i, (c, m) in enumerate(inside) if m in truth), 0), len(inside))
         r_gone = [label(m) for m in ran & good - (prune.possible(graph, roots, set()) & good)][:10]
     track_order = sorted((c, m) for m, c in track.items())
     order = sorted((c, m) for m, c in cost.items() if m in good)
@@ -184,7 +191,7 @@ def study(store, name, detail=False):
     r = {"name": name, "place": place(good), "size": len(order), "ran": len(ran & good), "ran_place": place(ran), "ran_size": sum(1 for _, m in order if m in ran),
          "in_place": next((i + 1 for i, (c, m) in enumerate(inner_order) if m in truth), 0), "in_size": len(inner), "track_place": next((i + 1 for i, (c, m) in enumerate(track_order) if m in truth), 0), "track_size": len(track), "cost": round(min([cost[t] for t in truth if t in cost], default=0), 1),
          "sizes": [sum(1 for c, _ in order if c <= q) for q in (3, 6, 9, 12)],
-         "n": len(good), "cuts": cuts, "gone": r_gone if ran else [],
+         "n": len(good), "cuts": cuts, "ranks": ranks, "gone": r_gone if ran else [],
          "silent": round(min([silent[t] for t in truth if t in silent], default=0), 1), "ran_truth": bool(truth & ran), "edges": len(real), "lost": [label(u) + " -> " + label(v) for u, v in lost],
          "starts": len(starts), "seconds": round(time.time() - t0, 2)}
     if detail:
@@ -258,6 +265,23 @@ def known_calls(graph):
     return ours
 
 
+def stages(rs):
+    """The five questions, one line each."""
+    ran = [r for r in rs if r["cuts"]]
+    n = len(rs)
+    lines = [f"2. a path to the cause: {sum(r['place'] > 0 for r in rs)} of {n}, and {sum(r['place'] == 0 and r['silent'] > 0 for r in rs)} more as code that somebody forgot to write; "
+             f"none: {' '.join(r['name'] for r in rs if not r['place'] and not r['silent']) or '-'}"]
+    if ran:
+        e, l = sum(r["edges"] for r in ran), sum(len(r["lost"]) for r in ran)
+        lines.insert(0, f"1. real calls that the graph has: {e - l} of {e}, lost {l} in {sum(bool(r['lost']) for r in ran)} bugs")
+        mid = lambda xs: sorted(xs)[len(xs) // 2]
+        for k in ("10", "30"):
+            lines.append(f"3. log lines in {k} % of methods: the cause stays in {sum(r['cuts'][k][1] or not r['ran_truth'] for r in ran)} of {len(ran)}; executed methods removed by mistake {sum(r['cuts'][k][2] for r in ran)} of {sum(r['ran'] for r in ran)}")
+            lines.append(f"4.    methods in the project {mid([r['n'] for r in ran])}, after pruning {mid([r['cuts'][k][0] for r in ran])}, on a data path after pruning {mid([r['ranks'][k][1] for r in ran])} (medians)")
+            lines.append("5.    the cause among the first 1/3/5/10/30: " + "/".join(str(sum(0 < r["ranks"][k][0] <= q for r in ran)) for q in (1, 3, 5, 10, 30)) + f" of {len(ran)}")
+    return lines
+
+
 def summary(rs, before):
     n = len(rs)
     hits = lambda k: "/".join(str(sum(0 < r[k] <= q for r in rs)) for q in (1, 5, 10, 30, 100))
@@ -271,7 +295,7 @@ def summary(rs, before):
                      f"walk inside the executed methods: reached {sum(r['in_place'] > 0 for r in rs)}, first 1/5/10/30/100: {hits('in_place')}, median {med('in_size')}; "
                      f"walk along the calls that happened: reached {sum(r['track_place'] > 0 for r in rs)}, first 1/5/10/30/100: {hits('track_place')}, median {med('track_size')}; "
                      f"executed holds the cause {sum(r['ran_truth'] for r in rs)}; real calls {e}, lost {l} ({l / max(e, 1):.1%})")
-        rs, everyone = [r for r in rs if r["cuts"]], rs
+        total, rs = rs, [r for r in rs if r["cuts"]]
         n = len(rs)
         for k in rs[0]["cuts"]:
             lines.append(f"   log lines in {k:>4s} % of methods: median {sorted(r['cuts'][k][0] for r in rs)[n // 2]} of {med('n')} methods stay, cause stays in {sum(r['cuts'][k][1] for r in rs)}, "
@@ -279,7 +303,8 @@ def summary(rs, before):
         lines.append("   executed but unreachable: " + str(collections.Counter(x for r in rs for x in r["gone"]).most_common(12)))
         for k, v in collections.Counter(x for r in rs for x in set(r["lost"])).most_common(12):
             lines.append(f"   {v:4d} {k}")
-        rs = everyone
+        rs = total
+    everyone = rs
     miss = [r["name"] for r in rs if not r["place"]]
     lines.append("not reached: " + " ".join(miss))
     if before:
@@ -288,7 +313,7 @@ def summary(rs, before):
         up = sum(r["place"] and (not before[r["name"]] or r["place"] < before[r["name"]]) for r in rs if r["name"] in before)
         down = sum(bool(before[r["name"]]) and (not r["place"] or r["place"] > before[r["name"]]) for r in rs if r["name"] in before)
         lines.append(f"cause placed higher in {up}, lower in {down}")
-    return "\n".join(lines)
+    return "\n".join(lines + ["", *stages(everyone)])
 
 
 def split(items, jobs, work):
@@ -347,7 +372,8 @@ def answer(store, words):
         for n in args:
             print(study(store, n, True)[1])
         return
-    names = [n for n, (_, size) in store.bugs.items() if command == "all" and size <= store.limit and (not args or n.split("-")[0] in args)
+    chosen = set((HERE / "QUICK.txt").read_text().split()) if command == "quick" else ()
+    names = [n for n, (_, size) in store.bugs.items() if n in chosen or command == "all" and size <= store.limit and (not args or n.split("-")[0] in args)
              or command == "misses" and before.get(n, 1) == 0]
     jobs = min(int(os.environ.get("BENCH_JOBS", "3")), len(names)) or 1
     rs = split(names, jobs, lambda n: study(store, n)[0])
@@ -374,6 +400,8 @@ def serve(paths, limit):
         if not os.fork():
             if not os.fork():
                 t0 = time.time()
+                os.setpgrp()
+                threading.Thread(target=lambda: c.recv(1) or os.killpg(0, signal.SIGKILL), daemon=True).start()   # the client went away
                 os.dup2(c.fileno(), 1)
                 os.dup2(c.fileno(), 2)
                 try:
