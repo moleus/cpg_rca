@@ -1,0 +1,190 @@
+
+the cause is not in the method that reported the failure
+all.g          of 711 found among the first 1/3/5/10/20/50/100: 61/127/156/186/223/288/355; within 2000/8000/32000 tokens of code: 197/288/419; methods to choose from 3806
+all.t          of 711 found among the first 1/3/5/10/20/50/100: 23/41/63/88/121/182/242; within 2000/8000/32000 tokens of code: 58/116/246; methods to choose from 3806
+all.ts         of 711 found among the first 1/3/5/10/20/50/100: 20/62/83/121/162/246/323; within 2000/8000/32000 tokens of code: 48/128/250; methods to choose from 3806
+all.tsg        of 711 found among the first 1/3/5/10/20/50/100: 93/160/190/246/305/377/441; within 2000/8000/32000 tokens of code: 157/267/392; methods to choose from 3806
+lines10.tsp    of 711 found among the first 1/3/5/10/20/50/100: 30/92/123/163/219/345/440; within 2000/8000/32000 tokens of code: 77/197/376; methods to choose from 3457
+lines30.tsp    of 711 found among the first 1/3/5/10/20/50/100: 52/128/172/243/342/449/526; within 2000/8000/32000 tokens of code: 123/305/492; methods to choose from 2766
+logs10.tsp     of 711 found among the first 1/3/5/10/20/50/100: 60/123/171/237/312/416/502; within 2000/8000/32000 tokens of code: 123/279/440; methods to choose from 850
+logs10.tspgl   of 711 found among the first 1/3/5/10/20/50/100: 112/187/240/299/366/464/529; within 2000/8000/32000 tokens of code: 215/336/490; methods to choose from 850
+logs30.tsp     of 711 found among the first 1/3/5/10/20/50/100: 81/164/218/296/371/490/560; within 2000/8000/32000 tokens of code: 171/345/525; methods to choose from 642
+logs30.tspgl   of 711 found among the first 1/3/5/10/20/50/100: 116/222/279/350/418/511/575; within 2000/8000/32000 tokens of code: 240/386/547; methods to choose from 642
+ran.ts         of 711 found among the first 1/3/5/10/20/50/100: 137/251/306/386/474/588/649; within 2000/8000/32000 tokens of code: 277/447/618; methods to choose from 158
+ran.tsg        of 711 found among the first 1/3/5/10/20/50/100: 138/259/334/421/499/595/645; within 2000/8000/32000 tokens of code: 302/465/623; methods to choose from 158
+L1 only the failing line is known: the graph adds to the text: all.tsg against all.ts
+      first 5: +134 -27, McNemar p 3e-18, by project p 0.0029
+      first 1: +83 -10, McNemar p 1.8e-15, by project p 0.0037
+      8000 tokens: +161 -22, McNemar p 2.7e-27, by project p 0.00031
+L2 the same log lines in 10 % of the methods, with and without the graph: logs10.tspgl against lines10.tsp
+      first 5: +146 -29, McNemar p 5.6e-20, by project p 0.0018
+      first 1: +92 -10, McNemar p 9.4e-18, by project p 0.00037
+      8000 tokens: +174 -35, McNemar p 2.3e-23, by project p 0.0012
+the same with log lines in 30 % of the methods: logs30.tspgl against lines30.tsp
+      first 5: +134 -27, McNemar p 3e-18, by project p 0.0016
+      first 1: +83 -19, McNemar p 1e-10, by project p 0.0044
+      8000 tokens: +122 -41, McNemar p 1.5e-10, by project p 0.00024
+log lines help the graph: logs10.tspgl against all.tsg
+      first 5: +81 -31, McNemar p 2.5e-06, by project p 0.025
+      first 1: +43 -24, McNemar p 0.027, by project p 0.07
+      8000 tokens: +94 -25, McNemar p 1.3e-10, by project p 0.027
+log lines help without a graph: lines10.tsp against all.ts
+      first 5: +72 -32, McNemar p 0.00011, by project p 0.075
+      first 1: +20 -10, McNemar p 0.099, by project p 0.039
+      8000 tokens: +108 -39, McNemar p 1.1e-08, by project p 0.014
+the graph, when every call is recorded: ran.tsg against ran.ts
+      first 5: +66 -38, McNemar p 0.0078, by project p 0.16
+      first 1: +39 -38, McNemar p 1, by project p 1
+      8000 tokens: +47 -29, McNemar p 0.05, by project p 0.043
+
+the same, the cause is three or more steps away
+all.g          of 336 found among the first 1/3/5/10/20/50/100: 1/5/10/21/33/61/104; within 2000/8000/32000 tokens of code: 24/65/139; methods to choose from 5137
+all.t          of 336 found among the first 1/3/5/10/20/50/100: 8/15/23/36/49/75/107; within 2000/8000/32000 tokens of code: 22/48/106; methods to choose from 5137
+all.ts         of 336 found among the first 1/3/5/10/20/50/100: 8/27/34/48/66/108/148; within 2000/8000/32000 tokens of code: 19/52/111; methods to choose from 5137
+all.tsg        of 336 found among the first 1/3/5/10/20/50/100: 7/22/34/54/82/126/162; within 2000/8000/32000 tokens of code: 21/64/136; methods to choose from 5137
+lines10.tsp    of 336 found among the first 1/3/5/10/20/50/100: 9/31/43/63/90/151/196; within 2000/8000/32000 tokens of code: 23/83/168; methods to choose from 4674
+lines30.tsp    of 336 found among the first 1/3/5/10/20/50/100: 14/44/64/99/149/197/237; within 2000/8000/32000 tokens of code: 34/124/214; methods to choose from 3758
+logs10.tsp     of 336 found among the first 1/3/5/10/20/50/100: 12/35/53/82/116/175/220; within 2000/8000/32000 tokens of code: 30/99/181; methods to choose from 1773
+logs10.tspgl   of 336 found among the first 1/3/5/10/20/50/100: 12/29/50/79/115/174/213; within 2000/8000/32000 tokens of code: 38/98/194; methods to choose from 1773
+logs30.tsp     of 336 found among the first 1/3/5/10/20/50/100: 17/51/73/110/146/209/249; within 2000/8000/32000 tokens of code: 43/125/223; methods to choose from 1154
+logs30.tspgl   of 336 found among the first 1/3/5/10/20/50/100: 20/50/68/102/141/201/243; within 2000/8000/32000 tokens of code: 50/121/224; methods to choose from 1154
+ran.ts         of 336 found among the first 1/3/5/10/20/50/100: 32/77/102/138/185/254/292; within 2000/8000/32000 tokens of code: 79/162/271; methods to choose from 274
+ran.tsg        of 336 found among the first 1/3/5/10/20/50/100: 19/58/85/133/186/247/283; within 2000/8000/32000 tokens of code: 65/161/274; methods to choose from 274
+L1 only the failing line is known: the graph adds to the text: all.tsg against all.ts
+      first 5: +18 -18, McNemar p 1, by project p 1
+      first 1: +7 -8, McNemar p 1, by project p 1
+      8000 tokens: +24 -12, McNemar p 0.065, by project p 0.19
+L2 the same log lines in 10 % of the methods, with and without the graph: logs10.tspgl against lines10.tsp
+      first 5: +26 -19, McNemar p 0.37, by project p 0.52
+      first 1: +9 -6, McNemar p 0.61, by project p 0.62
+      8000 tokens: +40 -25, McNemar p 0.082, by project p 0.44
+the same with log lines in 30 % of the methods: logs30.tspgl against lines30.tsp
+      first 5: +24 -20, McNemar p 0.65, by project p 0.55
+      first 1: +13 -7, McNemar p 0.26, by project p 0.82
+      8000 tokens: +29 -32, McNemar p 0.8, by project p 0.86
+log lines help the graph: logs10.tspgl against all.tsg
+      first 5: +29 -13, McNemar p 0.02, by project p 0.08
+      first 1: +9 -4, McNemar p 0.27, by project p 0.5
+      8000 tokens: +45 -11, McNemar p 5.4e-06, by project p 0.024
+log lines help without a graph: lines10.tsp against all.ts
+      first 5: +26 -17, McNemar p 0.22, by project p 0.55
+      first 1: +6 -5, McNemar p 1, by project p 1
+      8000 tokens: +47 -16, McNemar p 0.00012, by project p 0.0098
+the graph, when every call is recorded: ran.tsg against ran.ts
+      first 5: +13 -30, McNemar p 0.014, by project p 0.16
+      first 1: +6 -19, McNemar p 0.015, by project p 0.5
+      8000 tokens: +21 -22, McNemar p 1, by project p 1
+
+the same, the failing line is in the code of the project, not in the test
+all.g          of 136 found among the first 1/3/5/10/20/50/100: 0/7/12/15/21/43/52; within 2000/8000/32000 tokens of code: 14/41/66; methods to choose from 4823
+all.t          of 136 found among the first 1/3/5/10/20/50/100: 2/5/9/18/22/37/50; within 2000/8000/32000 tokens of code: 11/25/49; methods to choose from 4823
+all.ts         of 136 found among the first 1/3/5/10/20/50/100: 2/11/14/20/29/48/64; within 2000/8000/32000 tokens of code: 12/27/54; methods to choose from 4823
+all.tsg        of 136 found among the first 1/3/5/10/20/50/100: 1/13/15/25/40/57/75; within 2000/8000/32000 tokens of code: 10/31/62; methods to choose from 4823
+lines10.tsp    of 136 found among the first 1/3/5/10/20/50/100: 1/10/17/22/35/64/86; within 2000/8000/32000 tokens of code: 11/34/69; methods to choose from 4355
+lines30.tsp    of 136 found among the first 1/3/5/10/20/50/100: 4/12/23/37/55/83/100; within 2000/8000/32000 tokens of code: 16/54/93; methods to choose from 3417
+logs10.tsp     of 136 found among the first 1/3/5/10/20/50/100: 2/11/21/34/45/70/91; within 2000/8000/32000 tokens of code: 15/41/79; methods to choose from 1244
+logs10.tspgl   of 136 found among the first 1/3/5/10/20/50/100: 1/16/26/41/55/81/95; within 2000/8000/32000 tokens of code: 23/48/87; methods to choose from 1244
+logs30.tsp     of 136 found among the first 1/3/5/10/20/50/100: 4/18/28/42/57/84/103; within 2000/8000/32000 tokens of code: 21/55/95; methods to choose from 931
+logs30.tspgl   of 136 found among the first 1/3/5/10/20/50/100: 2/27/39/50/66/90/101; within 2000/8000/32000 tokens of code: 31/59/101; methods to choose from 931
+ran.ts         of 136 found among the first 1/3/5/10/20/50/100: 9/30/42/65/88/117/123; within 2000/8000/32000 tokens of code: 43/86/119; methods to choose from 180
+ran.tsg        of 136 found among the first 1/3/5/10/20/50/100: 10/31/51/77/89/119/124; within 2000/8000/32000 tokens of code: 51/92/119; methods to choose from 180
+L1 only the failing line is known: the graph adds to the text: all.tsg against all.ts
+      first 5: +7 -6, McNemar p 1, by project p 1
+      first 1: +0 -1, McNemar p 1, by project p 1
+      8000 tokens: +12 -8, McNemar p 0.5, by project p 0.52
+L2 the same log lines in 10 % of the methods, with and without the graph: logs10.tspgl against lines10.tsp
+      first 5: +13 -4, McNemar p 0.049, by project p 0.17
+      first 1: +0 -0, McNemar p 1, by project p 1
+      8000 tokens: +21 -7, McNemar p 0.013, by project p 0.22
+the same with log lines in 30 % of the methods: logs30.tspgl against lines30.tsp
+      first 5: +20 -4, McNemar p 0.0015, by project p 0.02
+      first 1: +0 -2, McNemar p 0.5, by project p 0.5
+      8000 tokens: +16 -11, McNemar p 0.44, by project p 0.44
+log lines help the graph: logs10.tspgl against all.tsg
+      first 5: +15 -4, McNemar p 0.019, by project p 0.12
+      first 1: +1 -1, McNemar p 1, by project p 1
+      8000 tokens: +23 -6, McNemar p 0.0023, by project p 0.22
+log lines help without a graph: lines10.tsp against all.ts
+      first 5: +9 -6, McNemar p 0.61, by project p 0.62
+      first 1: +0 -1, McNemar p 1, by project p 1
+      8000 tokens: +16 -9, McNemar p 0.23, by project p 0.26
+the graph, when every call is recorded: ran.tsg against ran.ts
+      first 5: +15 -6, McNemar p 0.078, by project p 0.094
+      first 1: +2 -1, McNemar p 1, by project p 1
+      8000 tokens: +12 -6, McNemar p 0.24, by project p 0.44
+
+the same, the way goes through a field that another method wrote
+all.g          of 175 found among the first 1/3/5/10/20/50/100: 0/3/8/13/17/31/54; within 2000/8000/32000 tokens of code: 14/34/76; methods to choose from 5443
+all.t          of 175 found among the first 1/3/5/10/20/50/100: 4/7/12/22/30/44/62; within 2000/8000/32000 tokens of code: 10/28/53; methods to choose from 5443
+all.ts         of 175 found among the first 1/3/5/10/20/50/100: 3/17/18/26/34/57/75; within 2000/8000/32000 tokens of code: 10/27/56; methods to choose from 5443
+all.tsg        of 175 found among the first 1/3/5/10/20/50/100: 2/9/18/32/49/64/80; within 2000/8000/32000 tokens of code: 9/35/69; methods to choose from 5443
+lines10.tsp    of 175 found among the first 1/3/5/10/20/50/100: 2/15/24/32/50/87/103; within 2000/8000/32000 tokens of code: 11/45/91; methods to choose from 4895
+lines30.tsp    of 175 found among the first 1/3/5/10/20/50/100: 4/24/28/52/86/105/130; within 2000/8000/32000 tokens of code: 17/67/116; methods to choose from 3777
+logs10.tsp     of 175 found among the first 1/3/5/10/20/50/100: 5/15/26/47/65/97/119; within 2000/8000/32000 tokens of code: 14/50/96; methods to choose from 1885
+logs10.tspgl   of 175 found among the first 1/3/5/10/20/50/100: 8/21/31/46/64/92/119; within 2000/8000/32000 tokens of code: 20/58/106; methods to choose from 1885
+logs30.tsp     of 175 found among the first 1/3/5/10/20/50/100: 5/19/33/59/84/117/137; within 2000/8000/32000 tokens of code: 18/69/123; methods to choose from 1213
+logs30.tspgl   of 175 found among the first 1/3/5/10/20/50/100: 7/26/38/57/75/114/134; within 2000/8000/32000 tokens of code: 23/66/122; methods to choose from 1213
+ran.ts         of 175 found among the first 1/3/5/10/20/50/100: 16/37/54/70/99/137/157; within 2000/8000/32000 tokens of code: 34/87/143; methods to choose from 246
+ran.tsg        of 175 found among the first 1/3/5/10/20/50/100: 10/31/46/74/96/137/155; within 2000/8000/32000 tokens of code: 33/90/150; methods to choose from 246
+L1 only the failing line is known: the graph adds to the text: all.tsg against all.ts
+      first 5: +11 -11, McNemar p 1, by project p 1
+      first 1: +2 -3, McNemar p 1, by project p 1
+      8000 tokens: +15 -7, McNemar p 0.13, by project p 0.2
+L2 the same log lines in 10 % of the methods, with and without the graph: logs10.tspgl against lines10.tsp
+      first 5: +15 -8, McNemar p 0.21, by project p 0.25
+      first 1: +8 -2, McNemar p 0.11, by project p 0.12
+      8000 tokens: +24 -11, McNemar p 0.041, by project p 0.13
+the same with log lines in 30 % of the methods: logs30.tspgl against lines30.tsp
+      first 5: +16 -6, McNemar p 0.052, by project p 0.11
+      first 1: +6 -3, McNemar p 0.51, by project p 0.67
+      8000 tokens: +16 -17, McNemar p 1, by project p 1
+log lines help the graph: logs10.tspgl against all.tsg
+      first 5: +20 -7, McNemar p 0.019, by project p 0.07
+      first 1: +7 -1, McNemar p 0.07, by project p 0.25
+      8000 tokens: +24 -1, McNemar p 1.5e-06, by project p 0.0098
+log lines help without a graph: lines10.tsp against all.ts
+      first 5: +16 -10, McNemar p 0.33, by project p 0.53
+      first 1: +2 -3, McNemar p 1, by project p 1
+      8000 tokens: +24 -6, McNemar p 0.0014, by project p 0.0078
+the graph, when every call is recorded: ran.tsg against ran.ts
+      first 5: +10 -18, McNemar p 0.18, by project p 0.32
+      first 1: +3 -9, McNemar p 0.15, by project p 0.5
+      8000 tokens: +14 -11, McNemar p 0.69, by project p 0.75
+
+all bugs
+all.g          of 818 found among the first 1/3/5/10/20/50/100: 168/234/263/293/330/395/462; within 2000/8000/32000 tokens of code: 301/395/526; methods to choose from 3680
+all.t          of 818 found among the first 1/3/5/10/20/50/100: 47/83/111/141/178/251/321; within 2000/8000/32000 tokens of code: 102/171/326; methods to choose from 3680
+all.ts         of 818 found among the first 1/3/5/10/20/50/100: 125/169/190/228/269/353/430; within 2000/8000/32000 tokens of code: 152/235/357; methods to choose from 3680
+all.tsg        of 818 found among the first 1/3/5/10/20/50/100: 199/267/297/353/412/484/548; within 2000/8000/32000 tokens of code: 261/374/499; methods to choose from 3680
+lines10.tsp    of 818 found among the first 1/3/5/10/20/50/100: 132/197/229/269/326/452/547; within 2000/8000/32000 tokens of code: 179/304/483; methods to choose from 3328
+lines30.tsp    of 818 found among the first 1/3/5/10/20/50/100: 154/232/276/348/448/556/633; within 2000/8000/32000 tokens of code: 225/411/599; methods to choose from 2623
+logs10.tsp     of 818 found among the first 1/3/5/10/20/50/100: 164/229/277/344/419/523/609; within 2000/8000/32000 tokens of code: 226/385/547; methods to choose from 773
+logs10.tspgl   of 818 found among the first 1/3/5/10/20/50/100: 216/291/345/405/473/571/636; within 2000/8000/32000 tokens of code: 316/442/597; methods to choose from 773
+logs30.tsp     of 818 found among the first 1/3/5/10/20/50/100: 183/269/324/402/478/597/667; within 2000/8000/32000 tokens of code: 274/452/632; methods to choose from 548
+logs30.tspgl   of 818 found among the first 1/3/5/10/20/50/100: 217/327/385/456/525/618/682; within 2000/8000/32000 tokens of code: 342/492/654; methods to choose from 548
+ran.ts         of 818 found among the first 1/3/5/10/20/50/100: 239/356/412/493/581/695/756; within 2000/8000/32000 tokens of code: 381/554/725; methods to choose from 117
+ran.tsg        of 818 found among the first 1/3/5/10/20/50/100: 239/365/441/528/606/702/752; within 2000/8000/32000 tokens of code: 405/572/730; methods to choose from 117
+L1 only the failing line is known: the graph adds to the text: all.tsg against all.ts
+      first 5: +134 -27, McNemar p 3e-18, by project p 0.0029
+      first 1: +85 -11, McNemar p 2.5e-15, by project p 0.0034
+      8000 tokens: +161 -22, McNemar p 2.7e-27, by project p 0.00031
+L2 the same log lines in 10 % of the methods, with and without the graph: logs10.tspgl against lines10.tsp
+      first 5: +146 -30, McNemar p 1.7e-19, by project p 0.0018
+      first 1: +96 -12, McNemar p 2e-17, by project p 0.00012
+      8000 tokens: +174 -36, McNemar p 6.8e-23, by project p 0.0012
+the same with log lines in 30 % of the methods: logs30.tspgl against lines30.tsp
+      first 5: +136 -27, McNemar p 1.1e-18, by project p 0.0013
+      first 1: +84 -21, McNemar p 4.2e-10, by project p 0.0044
+      8000 tokens: +122 -41, McNemar p 1.5e-10, by project p 0.00024
+log lines help the graph: logs10.tspgl against all.tsg
+      first 5: +81 -33, McNemar p 8e-06, by project p 0.038
+      first 1: +43 -26, McNemar p 0.053, by project p 0.14
+      8000 tokens: +94 -26, McNemar p 3.1e-10, by project p 0.032
+log lines help without a graph: lines10.tsp against all.ts
+      first 5: +72 -33, McNemar p 0.00018, by project p 0.091
+      first 1: +20 -13, McNemar p 0.3, by project p 0.2
+      8000 tokens: +108 -39, McNemar p 1.1e-08, by project p 0.014
+the graph, when every call is recorded: ran.tsg against ran.ts
+      first 5: +67 -38, McNemar p 0.006, by project p 0.13
+      first 1: +40 -40, McNemar p 1, by project p 1
+      8000 tokens: +47 -29, McNemar p 0.05, by project p 0.043

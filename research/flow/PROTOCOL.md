@@ -81,3 +81,23 @@ Calls: 34 bugs, two per Defects4J project, chosen by a hash of the name before a
 Calls that the recorder wrote without the method in between are left out for both. Calls written in the text of the caller and calls made by a library or the language are counted apart.
 Flows: the 112 conformance programs, walk back from the argument of the log line: data only, and data with the conditions that decide whether the code runs.
 This is a description, not a test: our graph was corrected on these programs and on the calls of these bugs, Joern was not. An independent comparison needs other programs.
+
+## Result of the run with one known line (run 51807357872, 19:38 MSK)
+
+711 bugs (the graph finds the method of the line more exactly than the first count of 708), cause in the first 5; full tables in `LINE_RESULT.txt`.
+L1 confirmed. One line, no other logs: 83 -> 190, +134 -27, McNemar p = 3e-18, by project p = 0.003.
+L2 confirmed. The same log lines in 10 % of the methods: 123 -> 240, +146 -29, p = 6e-20, by project p = 0.002.
+L3 not confirmed. Cause three or more steps away (336 bugs): 43 -> 50, +26 -19, p = 0.37.
+L4 confirmed. Cause within 8,000 tokens of code: 197 -> 336, +174 -35, p = 2e-23, by project p = 0.001.
+Not registered: when the failing line is code of the project and not of the test (136 bugs) 17 -> 26, p = 0.049, by project p = 0.17; with log lines in 30 % of the methods 23 -> 39,
+p = 0.0015, by project p = 0.02. When every call is recorded, the distances in the graph make far causes worse (102 -> 85).
+So the gain without a stack trace is large, but most of it comes from causes one or two steps from the failing line, and most of the failing lines are in tests.
+Path to the cause without the stack trace (run 51807357914): 815 of 818, the other 3 are code that somebody forgot to write; 806 of 810 along calls that happened.
+
+# Rules for the check with a stronger method without a graph (2026-12-25, 19:40 MSK)
+
+Weak point of the run above. In 575 of the 711 bugs the failing line is in the test, and the text method knew only the names on this line. An engineer reads the whole test. New features
+without a graph (`u`): is the method called by name in the whole text of the method that reported the failure, is its class named there, how many methods have this name, words in common.
+R1. `all.tsug` better than `all.tsu`; R2. `logs10.tsupgl` better than `lines10.tsup`; 711 bugs, first 5, McNemar and by project p < 0.05. If one of them fails, the gain of L1 or L2
+was mostly the text of the test. The bugs are the same, so this is a check of an explanation and not an independent confirmation.
+Trial, without a claim: for far causes the kind of the way (`c`: steps, fields, returns, callers, how many turns were possible) and normal runs (`n`).

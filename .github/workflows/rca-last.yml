@@ -52,12 +52,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {pool: all, variants: 't ts tsg g'}
-          - {pool: lines10, variants: 'tsp'}
-          - {pool: lines30, variants: 'tsp'}
-          - {pool: logs10, variants: 'tsp tspgl'}
-          - {pool: logs30, variants: 'tsp tspgl'}
-          - {pool: ran, variants: 'ts tsg'}
+          - {pool: all, variants: 'ts tsg'}
+          - {pool: all, variants: 'tsu tsug tsugc'}
+          - {pool: lines10, variants: 'tsp tsup tsupn'}
+          - {pool: lines30, variants: 'tsup'}
+          - {pool: logs10, variants: 'tspgl tsupgl'}
+          - {pool: logs10, variants: 'tsupglc tsupgln'}
+          - {pool: logs30, variants: 'tsupgl tsupglc'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -75,7 +76,7 @@ jobs:
       - run: for v in ${{ matrix.variants }}; do python research/flow/last.py rank tables ranks ${{ matrix.pool }} $v; done
       - uses: actions/upload-artifact@v4
         with:
-          name: last-${{ matrix.pool }}
+          name: last-${{ matrix.pool }}-${{ strategy.job-index }}
           path: ranks
 
   report:

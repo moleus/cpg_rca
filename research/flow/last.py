@@ -7,7 +7,7 @@ python last.py report RANKS                            the comparison
 POOL, the methods to choose from: all; lines10, lines30 (10 or 30 % of the methods write a log line; without those whose line is absent); logs10, logs30 (what the graph leaves
 with the same log lines); ran (every call recorded).
 VARIANT, letters: t text of the failure, s form of the method and the stack, p methods with a log line, their classes and files, g distances in the graph from the failure,
-l distances in the graph from the log lines, n share of normal runs that execute the method.
+l distances in the graph from the log lines, u names in the text of the whole method that reported the failure, c what the way to the method is like, n share of normal runs that execute the method.
 BENCH_VIEW=line: of the failure only the line that reported it is known, no stack trace."""
 
 import csv
@@ -64,6 +64,30 @@ def message_words(record):
     return {token(w) for m in record["messages"] for w in words(m) if len(w) > 1}
 
 
+def ways(graph):
+    """For every method on the walk, what its nearest way from the failure is like: steps between methods, fields, returns, callers, and how many turns were possible on it."""
+    children = Counter(graph.link.values())
+    memo = {None: (0, 0, 0, 0, 0.0, None)}
+
+    def kind(node):
+        chain = []
+        while node not in memo:
+            chain.append(node)
+            node = graph.link.get(node)
+        for x in reversed(chain):
+            steps, fields, returns, callers, turns, last = memo[graph.link.get(x)]
+            m = x[1] if x[0] not in "FHGKP" else last
+            memo[x] = (steps + (m != last and last is not None), fields + (x[0] == "F"), returns + (x[0] in "RX"), callers + (x[0] in "EK"),
+                       turns + math.log2(max(1, children[graph.link.get(x)])) * (graph.link.get(x) is not None), m)
+            node = x
+        return memo[node][:5]
+    best = {}
+    for x, c in graph.best.items():
+        if x[0] not in "FHGKP" and c < best.get(x[1], (1e9,))[0]:
+            best[x[1]] = c, x
+    return {m: kind(x) for m, (_, x) in best.items()}
+
+
 def table(x, record):
     from javafacts import (F_ABSTRACT, F_CTOR, F_NULLRET, F_PUBLIC, F_STATIC, M_CALLS, M_END, M_FLAGS, M_LOGS, M_NAME, M_PARAMS, M_READS, M_START, M_THROWS,
                            M_TOKENS, M_WRITES, token, words)
@@ -84,6 +108,22 @@ def table(x, record):
         home = {token(w) for w in words(snap.type_facts(snap.m_type[m])[0])}
         text.append([f(part, said) for said in (said, seen_lines) for part in (own, name, home) for f in (
             lambda a, b: sum(idf(t) for t in a & b) / whole(b), lambda a, b: sum(idf(t) for t in a & b) / math.sqrt(1 + len(a)))])
+    # the whole text of the method that reported the failure: what it calls and names
+    import re
+    here = x.starts[0][0] if x.starts else None
+    shown, tokens = set(), set()
+    if here is not None:
+        f = snap.m(here)
+        shown = set(re.findall(rb"\w+", b"\n".join(x.text(snap.m_file[here]).split(b"\n")[f[M_START] - 1:f[M_END]])))
+        tokens = set(f[M_TOKENS])
+    same = Counter(snap.m(m)[M_NAME] for m in ms)
+    report_text = []
+    for m in ms:
+        name, home = snap.m(m)[M_NAME], snap.type_facts(snap.m_type[m])[0].split("$")[-1]
+        called = (home if name[0] == "<" else name).encode() in shown
+        own = set(snap.m(m)[M_TOKENS])
+        report_text.append([called, home.encode() in shown, called and home.encode() in shown, math.log2(same[name]), sum(idf(t) for t in own & tokens) / whole(tokens),
+                            sum(idf(t) for t in own & tokens) / math.sqrt(1 + len(own))])
     # form and stack
     frames = {}
     for k, (m, *_ ) in enumerate(x.starts):
@@ -111,13 +151,17 @@ def table(x, record):
                 a[at[m], 2 if kind == "R" else 3] = min(a[at[m], 2 if kind == "R" else 3], c)
         order = np.sort(a[:, :2].min(1))
         a[:, 4] = np.searchsorted(order, a[:, :2].min(1)) / n * 100
-        return a
+        w = np.full((n, 5), FAR)
+        for m, kinds in ways(graph).items():
+            if m in at:
+                w[at[m]] = kinds
+        return a, w
     import bench
-    keep, graphs, known, logs, path = {}, {}, {}, {}, None
+    keep, graphs, kinds, known, logs, path = {}, {}, {}, {}, {}, None
     for pool, share in POOLS.items():
         kept = set(ms) if share is None else bench.pruned(x, share) if share < 100 else x.ran & x.good
         keep[pool] = np.array([m in kept for m in ms])
-        graphs[pool] = distances(None if share is None else kept | x.seen | x.tests | x.parts)
+        graphs[pool], kinds[pool] = distances(None if share is None else kept | x.seen | x.tests | x.parts)
         if share is None:
             path = bench.way(x, x.truth)
         elif share < 100:
@@ -149,10 +193,11 @@ def table(x, record):
             code[fi] = [len(line) + 1 for line in x.text(fi).split(b"\n")]
     size = np.array([sum(code[snap.m_file[m]][snap.m(m)[M_START] - 1:snap.m(m)[M_END]]) for m in ms], np.int32)
     here = {snap.path(s[0]) for s in x.starts[:1]}
-    return dict(t=np.array(text, np.float32), s=np.array(form, np.float32), n=usual.astype(np.float32), y=y, hard=x.hard, size=size,
+    return dict(t=np.array(text, np.float32), u=np.array(report_text, np.float32), s=np.array(form, np.float32), n=usual.astype(np.float32), y=y, hard=x.hard, size=size,
                 far=path[0] if path else 99, field=bool(path and path[1]), production=bool(x.starts) and x.starts[0][0] not in x.tests,
                 other=not {snap.path(m) for m in x.truth} & here,
                 **{"p_" + k: v.astype(np.float32) for k, v in known.items()}, **{"l_" + k: v.astype(np.float32) for k, v in logs.items()},
+                **{"c_" + k: v.astype(np.float32) for k, v in kinds.items()},
                 **{"g_" + k: v.astype(np.float32) for k, v in graphs.items()}, **{"in_" + k: v for k, v in keep.items()})
 
 
@@ -177,7 +222,7 @@ def tables(out, records, zips):
 
 
 def features(z, pool, variant):
-    return np.hstack([z[{"g": "g_" + pool, "p": "p_" + pool[-2:], "l": "l_" + pool[-2:]}.get(c, c)] for c in variant])
+    return np.hstack([z[{"g": "g_" + pool, "c": "c_" + pool, "p": "p_" + pool[-2:], "l": "l_" + pool[-2:]}.get(c, c)] for c in variant])
 
 
 def rank(folder, out, pool, variant):
@@ -216,10 +261,13 @@ def rank(folder, out, pool, variant):
     print(pool, variant, len(r), [sum(0 < x <= q for x in r) for q in (1, 3, 5, 10)])
 
 
-COMPARE = [("all.tsg", "all.ts", "L1 only the failing line is known: the graph adds to the text"),
-           ("logs10.tspgl", "lines10.tsp", "L2 the same log lines in 10 % of the methods, with and without the graph"),
-           ("logs30.tspgl", "lines30.tsp", "the same with log lines in 30 % of the methods"),
-           ("logs10.tspgl", "all.tsg", "log lines help the graph"), ("lines10.tsp", "all.ts", "log lines help without a graph"), ("ran.tsg", "ran.ts", "the graph, when every call is recorded")]
+COMPARE = [("all.tsg", "all.ts", "only the failing line is known: the graph adds to the text"), ("all.tsug", "all.tsu", "R1 the same, the text of the whole failing method is known"),
+           ("logs10.tspgl", "lines10.tsp", "the same log lines in 10 % of the methods, with and without the graph"),
+           ("logs10.tsupgl", "lines10.tsup", "R2 the same, the text of the whole failing method is known"),
+           ("logs30.tsupgl", "lines30.tsup", "R2 with log lines in 30 % of the methods"),
+           ("logs10.tsupglc", "logs10.tsupgl", "what the way is like"), ("logs30.tsupglc", "logs30.tsupgl", "what the way is like, 30 %"),
+           ("logs10.tsupgln", "logs10.tsupgl", "normal runs"), ("logs10.tsupgln", "lines10.tsupn", "graph with normal runs against the same without the graph"),
+           ("all.tsu", "all.ts", "the text of the whole failing method")]
 CUTS, BUDGETS = (1, 3, 5, 10, 20, 50, 100), (2000, 8000, 32000)
 PARTS = [("the cause is not in the method that reported the failure", lambda r: r["hard"]),
          ("the same, the cause is three or more steps away", lambda r: r["hard"] and r["far"] >= 3),
