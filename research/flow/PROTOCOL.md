@@ -102,3 +102,11 @@ without a graph (`u`): is the method called by name in the whole text of the met
 R1. `all.tsug` better than `all.tsu`; R2. `logs10.tsupgl` better than `lines10.tsup`; 711 bugs, first 5, McNemar and by project p < 0.05. If one of them fails, the gain of L1 or L2
 was mostly the text of the test. The bugs are the same, so this is a check of an explanation and not an independent confirmation.
 Trial, without a claim: for far causes the kind of the way (`c`: steps, fields, returns, callers, how many turns were possible) and normal runs (`n`).
+
+## Result of the comparison with Joern (runs 51807955735 and 51814764153, 2026-12-25)
+
+Calls, 34 bugs. Written in the text of the caller: 7838 happened, Joern has 7167 (91 %), this graph all. Made by a library or the language: 138, Joern 5, this graph all.
+Joern 4.0.478 drops the bodies of enum constants and does not resolve a call when a type of a missing library takes part in it.
+Flows, 112 programs. Joern reaches 83 of 141 causes by data and 90 with conditions; it also takes 38 and 41 of 114 unrelated methods. This graph: 139 and 10.
+Three earlier versions of the script for the flows were wrong (the engine stopped at nodes that were sources themselves; types) and their numbers, 6, 30 and 35 causes, are not results.
+Not independent: this graph was corrected on these programs and on the calls of these projects, Joern was not; Joern had no compiled libraries.
