@@ -56,7 +56,7 @@ jobs:
           javac -d classes research/flow/fuzz/Runner.java research/flow/fuzz/zz/P.java
           for i in 0 1 2 3; do
             first=$((${from:-0} + (${{ matrix.machine }} * 4 + i) * 1000000))
-            python research/flow/fuzz/fuzz.py ${task:-run} $first $((first + ${count:-1000000})) seconds=$((${minutes:-5} * 60)) off=$off out=out/${{ matrix.machine }}-$i.jsonl 2> out/${{ matrix.machine }}-$i.txt &
+            python research/flow/fuzz/fuzz.py ${task:-run} $first $((first + ${count:-1000000})) seconds=$((${minutes:-5} * 60)) off=$off shrink=$((${shrink:-0} * 60)) out=out/${{ matrix.machine }}-$i.jsonl 2> out/${{ matrix.machine }}-$i.txt &
           done
           wait
           tail -n 40 out/*.txt

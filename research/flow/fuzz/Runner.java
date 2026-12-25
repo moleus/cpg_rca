@@ -121,7 +121,7 @@ public class Runner {
     }
 
     static String un64(String s) {
-        return new String(Base64.getDecoder().decode(s), StandardCharsets.UTF_8);
+        return s.equals("=") ? "" : new String(Base64.getDecoder().decode(s), StandardCharsets.UTF_8);
     }
 
     /** Request: main class, plain sources, probed sources, plan "mark,mark;mark" (marks of one method between semicolons), number of starting points.
@@ -130,12 +130,12 @@ public class Runner {
         String[] f = line.split(" ");
         String main = un64(f[0]);
         StringBuilder errors = new StringBuilder();
-        Map<String, byte[]> plain = compile(un64(f[1]), errors);
-        if (plain == null) {
+        boolean both = !f[1].equals("=");                   // without the plain sources only the probed form is checked
+        Map<String, byte[]> plain = both ? compile(un64(f[1]), errors) : null;
+        if (both && plain == null) {
             return "COMPILE " + b64("plain " + errors);
         }
         int[] none = {-1, 0};
-        Result first = run(plain, main, none, -1, 0, Long.MAX_VALUE);
         Map<String, byte[]> probed = compile(un64(f[2]), errors);
         if (probed == null) {
             return "COMPILE " + b64("probed " + errors);
@@ -144,6 +144,7 @@ public class Runner {
         if (!base.kind.equals("ok") || base.text.isEmpty()) {
             return "BASE " + b64(base.kind + " " + base.error);
         }
+        Result first = both ? run(plain, main, none, -1, 0, Long.MAX_VALUE) : base;
         if (!first.text.equals(base.text) || !run(probed, main, none, -1, 0, 30000).text.equals(base.text)) {
             return "DIFFER " + b64(first.kind + " " + first.error + " " + first.text + " / " + base.text);
         }

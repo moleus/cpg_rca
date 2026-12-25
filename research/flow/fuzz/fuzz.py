@@ -26,6 +26,7 @@ import flowfacts
 import gen
 import javafacts
 import prune
+import shrink
 from flowgraph import FlowGraph
 from javafacts import M_END, M_NAME, M_START
 from snapshot import Snapshot
@@ -141,12 +142,37 @@ def check(program, server, seed=0):
         for how, absent in (("none", ()), ("tenth", [m for m in rest if m in logged]), ("all", rest)):
             left = prune.possible(q.graph, [main], absent)
             checks += len(live)
-            q.dead += [{"run": who, "absent": how, "method": q.name(m), "at": "%s:%d" % (q.snap.path(m), q.snap.m(m)[M_START])} for m in live - set(left)]
+            q.dead += [{"run": who, "absent": how, "method": q.name(m), "at": "%s:%d" % (q.snap.path(m), q.snap.m(m)[M_START]),
+                        "id": next(k for k, x in q.enters.items() if x == m)} for m in live - set(left)]
             if who == "-1:0":
                 kept.append(len(left))
     out.update(kinds=dict(kinds), lost=lost, extra=dict(extra), dead=q.dead[:40], prune_checks=checks, prune_runs=len(sets), ran=len(sets[0][1]), ran_somewhere=len(alive), kept=kept,
                slice=len({g for g in got if not isinstance(g, tuple)}))
     return out
+
+
+def errors_of(q, row):
+    """The errors of a program as shrink.py takes them, one for every method."""
+    out = [{"what": "lost", "mark": x["mark"], "from": x["from"], "method": x["method"]} for x in row.get("lost", ()) if x["kind"] in CLAIMED and not x.get("far")]
+    for x in row.get("dead", ()):
+        if x["absent"] == "none":
+            out.append({"what": "dead", "id": x["id"], "from": list(map(int, x["run"].split(":"))), "method": x["method"]})
+    return list({(x["what"], x["method"]): x for x in out}.values())
+
+
+def shrink_all(rows, server, seconds, out, each=60):
+    """Reduce the errors of the smallest programs first."""
+    until = time.time() + seconds
+    for row in sorted(rows, key=lambda r: r["methods"]):
+        for e in row["errors"]:
+            if time.time() > until:
+                return
+            started = time.time()
+            s = shrink.Shrinker(gen.program(row["seed"], row["off"])[0], e, server, Program, min(until, started + each))
+            small = s.run()
+            out.write(json.dumps({"seed": row["seed"], "off": row["off"], "error": e, "small": small, "shape": shrink.shape(small) if small else None,
+                                  "asked": s.asked, "seconds": round(time.time() - started, 1)}) + "\n")
+            out.flush()
 
 
 def options(args):
@@ -155,7 +181,7 @@ def options(args):
 
 def run(first, last, opts):
     off = tuple(x for x in opts.get("off", "").split(",") if x)
-    server, total, until = Server(), Counter(), time.time() + float(opts.get("seconds", 1e9))
+    server, total, failed, until = Server(), Counter(), [], time.time() + float(opts.get("seconds", 1e9))
     out = open(opts["out"], "a") if "out" in opts else sys.stdout
     for seed in range(first, last):
         if time.time() > until:
@@ -167,7 +193,11 @@ def run(first, last, opts):
             total["generator"] += 1
             continue
         try:
-            row.update(check(Program(files), server, seed), used=sorted(used))
+            q = Program(files)
+            row.update(check(q, server, seed), used=sorted(used))
+            row["errors"] = errors_of(q, row)
+            if row["errors"]:
+                failed.append(row)
         except Exception:
             row.update(status="CRASH", why=traceback.format_exc()[-1500:])
         total[row["status"]] += 1
@@ -182,7 +212,9 @@ def run(first, last, opts):
             total["no influence, " + k] += v
         out.write(json.dumps(row) + "\n")
         out.flush()
-    print(json.dumps(total, indent=1), file=sys.stderr)
+    print(json.dumps(total, indent=1), file=sys.stderr, flush=True)
+    if "shrink" in opts:
+        shrink_all(failed, server, float(opts["shrink"]), out)
 
 
 def main():
