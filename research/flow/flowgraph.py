@@ -1809,7 +1809,7 @@ class FlowGraph:
             self.touch(m, cost + extra)
             self.atoms(m, atoms, cost + extra, up if place[0] == "L" else True)
             self.conditions(m, ctrl, cost + extra, up if place[0] == "L" else True)
-            if place[0] == "F" and not self.static_initializer(m):
+            if place[0] == "F" and not self.constant_of_own_class(m, place[1][0], atoms, ctrl):
                 self.push(("E", m), cost + extra + STEP["run"])
         for m, i, k in self.passed.get(place, ()):
             for t in self.targets(m, i):
@@ -1820,8 +1820,10 @@ class FlowGraph:
                     self.atoms(m, frozenset().union(*c.args), cost + STEP["out"], up if place[0] == "L" else True)
                     self.conditions(m, c.ctrl, cost + STEP["out"], up if place[0] == "L" else True)
 
-    def static_initializer(self, mid):
-        return self.s.m(mid)[M_FLAGS] & (F_CLINIT | F_STATIC) == F_CLINIT | F_STATIC
+    def constant_of_own_class(self, mid, owner, atoms, ctrl):
+        """A static initializer writes a literal into a field of its own class: whenever the class is loaded, the value is the same."""
+        static = self.s.m(mid)[M_FLAGS] & (F_CLINIT | F_STATIC) == F_CLINIT | F_STATIC
+        return static and self.s.m_type[mid] == owner and not atoms and not ctrl
 
     def go_M(self, cost, mid, k):
         ps = self.facts(mid).params
