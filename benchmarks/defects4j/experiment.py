@@ -1,4 +1,5 @@
-"""Does the graph help to find the cause when only one line of the failure is known? 818 bugs of Defects4J, every project is judged by a model that has not seen it.
+"""Does the graph help to find the cause when only one line of the failure is known? 818 bugs of Defects4J.
+Every project is judged by a model that has not seen it.
 
 python -m benchmarks.defects4j.experiment tables OUT PACKS.zip ...     features of every method of every bug
 python -m benchmarks.defects4j.experiment rank TABLES OUT METHOD       place of the cause, METHOD is a key of METHODS
@@ -175,8 +176,8 @@ def report(folder):
             rows = part[method].values()
             found = "/".join(str(sum(0 < r["place"] <= q for r in rows)) for q in CUTS)
             cheap = "/".join(str(sum(0 < r["letters"] <= q * LETTERS_PER_TOKEN for r in rows)) for q in BUDGETS)
-            print(f"{method:18s} of {len(rows)}: cause among the first {'/'.join(map(str, CUTS))}: {found}; within {'/'.join(map(str, BUDGETS))} tokens of code: {cheap}; "
-                  f"methods to choose from {int(np.median([r['choices'] for r in rows]))}")
+            print(f"{method:18s} of {len(rows)}: cause among the first {'/'.join(map(str, CUTS))}: {found}; "
+                  f"within {'/'.join(map(str, BUDGETS))} tokens of code: {cheap}; methods to choose from {int(np.median([r['choices'] for r in rows]))}")
         for a, b in COMPARE:
             if part.get(a) and part.get(b):
                 print(f"{a} against {b}")

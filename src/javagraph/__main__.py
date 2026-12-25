@@ -84,7 +84,8 @@ def main():
     args = arguments()
     found = Analysis(args.repo, args.log, args.at, args.entry)
     project, rows = found.project, found.rows(args.top)
-    places = [f"{found.explainer.name(s.method)} ({project.path(s.method)}:{s.line or project.methods[s.method].start})" for s in found.observed.starts if s.cost == 0]
+    observed = [(s.method, s.line or project.methods[s.method].start) for s in found.observed.starts if s.cost == 0]
+    places = [f"{found.explainer.name(m)} ({project.path(m)}:{line})" for m, line in observed]
     print(f"Failure, line {found.record.number} of the log: {found.record.text[0]}")
     print(f"Written by {', '.join(places)}")
     print(f"{len(found.written)} methods in {len(project.paths)} files, {len(found.kept)} can have run\n")

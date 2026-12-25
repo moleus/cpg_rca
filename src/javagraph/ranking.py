@@ -131,8 +131,8 @@ class Candidates:
 
     def table(self, message, starts, failing, source, present, pruning, kept, walk):
         """All features in the order that the trained model expects."""
-        return np.hstack([self.text(message, starts), self.form(starts, failing), self.named_in_failing_method(starts[0].method, source), self.near_logs(present),
-                          self.distances(walk), self.calls_to_logs(pruning, kept, present)])
+        return np.hstack([self.text(message, starts), self.form(starts, failing), self.named_in_failing_method(starts[0].method, source),
+                          self.near_logs(present), self.distances(walk), self.calls_to_logs(pruning, kept, present)])
 
 
 def steps_from(starts, links):
@@ -155,7 +155,8 @@ def training_rows(name, is_cause, text, distance=None):
     if not is_cause.any():
         return []
     nearest = lambda key: np.argsort(key, kind="stable")[:100].tolist()
-    chosen = {*np.flatnonzero(is_cause).tolist(), *nearest(-text.sum(1)), *np.random.default_rng(zlib.crc32(name.encode())).permutation(len(is_cause))[:200].tolist()}
+    at_random = np.random.default_rng(zlib.crc32(name.encode())).permutation(len(is_cause))[:200]
+    chosen = {*np.flatnonzero(is_cause).tolist(), *nearest(-text.sum(1)), *at_random.tolist()}
     if distance is not None:
         chosen.update(nearest(distance[:, :2].min(1)))
     return sorted(chosen)

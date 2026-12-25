@@ -169,8 +169,9 @@ class Dependences:
         self._add_sources(out, m, self.project.values[m].calls[i].args[k], 0, True)
 
     def _of_group_argument(self, out, g, k):
+        step = TO_CALLER + self._spread_of_group(g)
         for b in self.graph.groups.bundles_of[g]:
-            out.add(TO_CALLER + self._spread_of_group(g), ARGUMENTS, b, k)
+            out.add(step, ARGUMENTS, b, k)
 
     def _of_arguments(self, out, b, k):
         self._add_arguments(out, self._bundle(b), k, 0)
@@ -266,8 +267,9 @@ class Dependences:
             out.add(0, GROUP_RUN, g)
 
     def _of_group_run(self, out, g):
+        step = TO_RUN + self._spread_of_group(g)
         for b in self.graph.groups.bundles_of[g]:
-            out.add(TO_RUN + self._spread_of_group(g), SITES, b)
+            out.add(step, SITES, b)
 
     def _of_sites(self, out, b):
         for site in self._bundle(b):
