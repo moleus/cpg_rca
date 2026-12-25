@@ -94,7 +94,18 @@ def study(job):
         wide = {m: min(cost.get(m, 99), silent.get(m, 99)) for m in cost.keys() | silent.keys()}
         run_wide = {m: c for m, c in wide.items() if m in ran}
         label = lambda m: snap.type_facts(snap.m_type[m])[0] + "." + snap.m(m)[M_NAME]
-        x = {"key": name, "hard": hard, "n": len(readable), "truth": [label(t) for t in truth], "starts": [label(s[0]) + f":{s[1]}" for s in starts][:6],
+        real = {(here[u], here[v]) for u, v, _ in run["edges"]} if run["edges"] else set()
+        real = {(u, v) for u, v in real if u >= 0 and v >= 0 and u != v}
+        ours = {(c, m) for m, cs in graph.callers.items() for c, _ in cs}
+        lost = sorted(real - ours)
+        reach, front = set(), [s[0] for s in starts] + [m for m in ran if not any(v == m for _, v in real)]
+        while front:
+            m = front.pop()
+            if m not in reach:
+                reach.add(m)
+                front += [t for ts in snap.targets_of.get(m, ()) for t in ts]
+        x = {"key": name, "edges": len(real), "edges_lost": len(lost), "lost": [label(u) + " -> " + label(v) for u, v in lost[:12]], "unreachable": len(ran - reach),
+             "hard": hard, "n": len(readable), "truth": [label(t) for t in truth], "starts": [label(s[0]) + f":{s[1]}" for s in starts][:6],
              "ran": len(ran), "ran_truth": bool(truth & ran), "flow": places(cost, truth, set(), 0), "flow_size": len(cost), "full": graph.exhausted,
              "both": places(both, truth, set(), 0), "both_size": len(both),
              "wide": places(wide, truth, set(), 0), "wide_size": len(wide), "run_wide": places(run_wide, truth, set(), 0), "run_wide_size": len(run_wide), "seconds": round(time.time() - t0, 1)}
