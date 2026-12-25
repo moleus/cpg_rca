@@ -4,8 +4,11 @@ python last.py table OUT RECORDS FIXTURES.zip ...      features of every bug
 python last.py rank TABLES OUT POOL VARIANT            place of the cause for one set of features
 python last.py report RANKS                            the comparison
 
-POOL, the methods to choose from: all, logs10, logs30 (what stays when 10 or 30 % of the methods write a log line), ran (every call recorded).
-VARIANT, letters: t text of the failure, s form of the method and the stack, g distances in the graph, n share of normal runs that execute the method."""
+POOL, the methods to choose from: all; lines10, lines30 (10 or 30 % of the methods write a log line; without those whose line is absent); logs10, logs30 (what the graph leaves
+with the same log lines); ran (every call recorded).
+VARIANT, letters: t text of the failure, s form of the method and the stack, p methods with a log line, their classes and files, g distances in the graph from the failure,
+l distances in the graph from the log lines, n share of normal runs that execute the method.
+BENCH_VIEW=line: of the failure only the line that reported it is known, no stack trace."""
 
 import csv
 import gzip
@@ -23,8 +26,37 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "scale")]
 
 POOLS = {"all": None, "logs10": 10, "logs30": 30, "ran": 100}
-VARIANTS = ("ts", "tsg", "tsn", "tsgn", "g", "gn")
 FAR = 40.0
+CHARS = 3.5                      # letters of Java code in one token of a language model, roughly
+
+
+def around(graph, kept, present):
+    """Calls between a method and the nearest log line of the run: down from a line, up from a line. Only through methods that stay."""
+    import prune
+    down, up = defaultdict(set), defaultdict(set)
+    for m in kept:
+        direct, groups = prune.callees(graph, m)
+        for t in [t for t in direct if t in kept] + [("g", g) for g in groups]:
+            down[m].add(t)
+            up[t].add(m)
+    for g in {t for ts in down.values() for t in ts if type(t) is tuple}:
+        for t in graph.groups[g[1]]:
+            if t in kept:
+                down[g].add(t)
+                up[t].add(g)
+    out = []
+    for links in (down, up):
+        got, front, step = dict.fromkeys(present, 0), list(present), 0
+        while front and step < 8:
+            step, later = step + 1, []
+            while front:
+                for t in links.get(front.pop(), ()):
+                    if t not in got:
+                        got[t] = step
+                        (front if type(t) is tuple else later).append(t)       # a group is not a step of its own
+            front = later
+        out.append(got)
+    return out
 
 
 def message_words(record):
@@ -81,11 +113,21 @@ def table(x, record):
         a[:, 4] = np.searchsorted(order, a[:, :2].min(1)) / n * 100
         return a
     import bench
-    keep, graphs = {}, {}
+    keep, graphs, known, logs, path = {}, {}, {}, {}, None
     for pool, share in POOLS.items():
         kept = set(ms) if share is None else bench.pruned(x, share) if share < 100 else x.ran & x.good
         keep[pool] = np.array([m in kept for m in ms])
         graphs[pool] = distances(None if share is None else kept | x.seen | x.tests | x.parts)
+        if share is None:
+            path = bench.way(x, x.truth)
+        elif share < 100:
+            present, absent = bench.lines(x, share)
+            classes, homes = {snap.m_type[m] for m in present}, {snap.m_file[m] for m in present}
+            keep["lines" + pool[4:]] = np.array([m not in absent for m in ms])
+            graphs["lines" + pool[4:]] = graphs["all"]
+            known[pool[4:]] = np.array([[m in present, snap.m_type[m] in classes, snap.m_file[m] in homes] for m in ms])
+            below, above = around(graph, kept, present)
+            logs[pool[4:]] = np.array([[below.get(m, 9), above.get(m, 9)] for m in ms])
     # normal runs
     by = defaultdict(list)
     for i, m in enumerate(record["methods"]):
@@ -100,7 +142,17 @@ def table(x, record):
             usual[at[m]] = max(0, record["counts"].get(i, [0, 0])[1] - failing.get(i, 0)) / tests
     usual[:, 1] = np.log2(1 + 1000 * usual[:, 0])
     y = np.array([m in x.truth for m in ms])
-    return dict(t=np.array(text, np.float32), s=np.array(form, np.float32), n=usual.astype(np.float32), y=y, hard=x.b["hard"],
+    code = {}
+    for m in ms:
+        fi = snap.m_file[m]
+        if fi not in code:
+            code[fi] = [len(line) + 1 for line in x.text(fi).split(b"\n")]
+    size = np.array([sum(code[snap.m_file[m]][snap.m(m)[M_START] - 1:snap.m(m)[M_END]]) for m in ms], np.int32)
+    here = {snap.path(s[0]) for s in x.starts[:1]}
+    return dict(t=np.array(text, np.float32), s=np.array(form, np.float32), n=usual.astype(np.float32), y=y, hard=x.hard, size=size,
+                far=path[0] if path else 99, field=bool(path and path[1]), production=bool(x.starts) and x.starts[0][0] not in x.tests,
+                other=not {snap.path(m) for m in x.truth} & here,
+                **{"p_" + k: v.astype(np.float32) for k, v in known.items()}, **{"l_" + k: v.astype(np.float32) for k, v in logs.items()},
                 **{"g_" + k: v.astype(np.float32) for k, v in graphs.items()}, **{"in_" + k: v for k, v in keep.items()})
 
 
@@ -125,7 +177,7 @@ def tables(out, records, zips):
 
 
 def features(z, pool, variant):
-    return np.hstack([z["g_" + pool] if c == "g" else z[c] for c in variant])
+    return np.hstack([z[{"g": "g_" + pool, "p": "p_" + pool[-2:], "l": "l_" + pool[-2:]}.get(c, c)] for c in variant])
 
 
 def rank(folder, out, pool, variant):
@@ -136,63 +188,82 @@ def rank(folder, out, pool, variant):
         inside = np.flatnonzero(z["in_" + pool])
         X, y = features(z, pool, variant)[inside], z["y"][inside].astype(int)
         rng = np.random.default_rng(zlib.crc32(f.stem.encode()))
-        g = z["g_" + pool][inside][:, :2].min(1)
-        fit = set(np.flatnonzero(y)) | set(np.argsort(g, kind="stable")[:100]) | set(rng.permutation(len(y))[:200]) if y.any() else set()
-        bugs.append((f.stem, X, y, sorted(int(i) for i in fit), int(z["hard"])))
+        near = lambda key: set(np.argsort(key, kind="stable")[:100])                 # wrong methods that look right: by the text, with a graph also by the distance
+        fit = set(np.flatnonzero(y)) | near(-z["t"][inside].sum(1)) | set(rng.permutation(len(y))[:200]) if y.any() else set()
+        if fit and "g" in variant:
+            fit |= near(z["g_" + pool][inside][:, :2].min(1))
+        bugs.append((f.stem, X, y, sorted(int(i) for i in fit), int(z["hard"]), z["size"][inside], [int(z[k]) for k in ("far", "field", "production", "other")]))
     params = dict(objective="lambdarank", learning_rate=0.05, num_leaves=31, min_data_in_leaf=50, feature_fraction=0.6, bagging_fraction=0.8, bagging_freq=1,
                   lambda_l2=5.0, lambdarank_truncation_level=20, label_gain=[0, 1], verbose=-1, deterministic=True, force_row_wise=True)
-    places = {}
+    places, read = {}, {}
     project = lambda name: name.rsplit("-", 1)[0]
     for held in sorted({project(b[0]) for b in bugs}):
         train = [b for b in bugs if project(b[0]) != held and b[3]]
         data = lambda: lgb.Dataset(np.vstack([b[1][b[3]] for b in train]), np.concatenate([b[2][b[3]] for b in train]), group=[len(b[3]) for b in train])
         models = [lgb.train(dict(params, seed=s), data(), 200) for s in (1, 2, 3)]
-        for name, X, y, _, hard in bugs:
+        for name, X, y, _, hard, size, _ in bugs:
             if project(name) == held:
                 if not y.any():
-                    places[name] = 0
+                    places[name] = read[name] = 0
                     continue
                 score = sum(m.predict(X, raw_score=True) for m in models)
-                places[name] = int((score >= score[y > 0].max()).sum())
+                before = score >= score[y > 0].max()
+                places[name], read[name] = int(before.sum()), int(size[before].sum())
     Path(out).mkdir(parents=True, exist_ok=True)
     with open(Path(out) / f"{pool}.{variant}.csv", "w") as h:
-        csv.writer(h).writerows([[b[0], b[4], len(b[2]), places[b[0]]] for b in bugs])
+        csv.writer(h).writerows([[b[0], b[4], len(b[2]), places[b[0]], read[b[0]], *b[6]] for b in bugs])
     r = list(places.values())
     print(pool, variant, len(r), [sum(0 < x <= q for x in r) for q in (1, 3, 5, 10)])
 
 
-COMPARE = [("logs10.tsg", "logs10.ts", "H1 the graph adds to the text"), ("logs10.tsg", "all.tsg", "H2 pruning helps to find the cause"),
-           ("logs10.tsgn", "logs10.tsn", "H3 the graph adds to the text and the normal runs"), ("logs30.tsgn", "all.ts", "all together against the text alone"),
-           ("ran.tsgn", "ran.tsn", "the graph, when every call is recorded"), ("logs10.tsgn", "logs10.tsg", "the normal runs add to the graph"), ("all.tsg", "all.ts", "the graph without pruning")]
+COMPARE = [("all.tsg", "all.ts", "L1 only the failing line is known: the graph adds to the text"),
+           ("logs10.tspgl", "lines10.tsp", "L2 the same log lines in 10 % of the methods, with and without the graph"),
+           ("logs30.tspgl", "lines30.tsp", "the same with log lines in 30 % of the methods"),
+           ("logs10.tspgl", "all.tsg", "log lines help the graph"), ("lines10.tsp", "all.ts", "log lines help without a graph"), ("ran.tsg", "ran.ts", "the graph, when every call is recorded")]
+CUTS, BUDGETS = (1, 3, 5, 10, 20, 50, 100), (2000, 8000, 32000)
+PARTS = [("the cause is not in the method that reported the failure", lambda r: r["hard"]),
+         ("the same, the cause is three or more steps away", lambda r: r["hard"] and r["far"] >= 3),
+         ("the same, the failing line is in the code of the project, not in the test", lambda r: r["hard"] and r["production"]),
+         ("the same, the way goes through a field that another method wrote", lambda r: r["hard"] and r["field"]), ("all bugs", lambda r: True)]
+
+
+def compare(ranks, a, b, names, hit):
+    """Exact McNemar test and sign flips by project."""
+    from math import comb
+    up, down = (sum(hit(ranks[p][n]) and not hit(ranks[q][n]) for n in names) for p, q in ((a, b), (b, a)))
+    n = up + down
+    p = min(1.0, 2 * sum(comb(n, i) for i in range(min(up, down) + 1)) / 2 ** n) if n else 1.0
+    gain = defaultdict(int)
+    for x in names:
+        gain[x.rsplit("-", 1)[0]] += hit(ranks[a][x]) - hit(ranks[b][x])
+    g = np.array([v for v in gain.values() if v])
+    signs = np.array(np.meshgrid(*[[1, -1]] * len(g))).reshape(len(g), -1) if 0 < len(g) <= 17 else np.ones((1, 1))
+    by = float(np.mean(np.abs(g @ signs) >= abs(g.sum()))) if len(g) else 1.0
+    return f"+{up} -{down}, McNemar p {p:.2g}, by project p {by:.2g}"
 
 
 def report(folder):
-    from math import comb
     ranks = {}
     for f in sorted(Path(folder).rglob("*.csv")):
-        ranks[f.stem] = {r[0]: (int(r[1]), int(r[2]), int(r[3])) for r in csv.reader(open(f))}
-    for hard in (0, 1):
-        print("\n" + ("Hard bugs: the cause is neither in the stack nor in the observed line" if hard else "All bugs"))
+        ranks[f.stem] = {r[0]: dict(zip(("hard", "n", "place", "read", "far", "field", "production", "other"), map(int, r[1:]))) for r in csv.reader(open(f))}
+    curves = {}
+    for title, part in PARTS:
+        print("\n" + title)
         for k, table in ranks.items():
-            rows = [r for r in table.values() if r[0] >= hard]
-            print(f"{k:14s} first 1/3/5/10/30: " + "/".join(str(sum(0 < r[2] <= q for r in rows)) for q in (1, 3, 5, 10, 30)) +
-                  f" of {len(rows)}, mean 1/place {np.mean([1 / r[2] if r[2] else 0 for r in rows]):.3f}, methods to choose from {int(np.median([r[1] for r in rows]))}")
-        for a, b, what in COMPARE:
-            if a not in ranks or b not in ranks:
+            rows = [r for r in table.values() if part(r)]
+            if not rows:
                 continue
-            names = [n for n in ranks[a] if n in ranks[b] and ranks[a][n][0] >= hard]
-            for q in (1, 5):
-                hit = lambda k, n: 0 < ranks[k][n][2] <= q
-                up, down = sum(hit(a, n) and not hit(b, n) for n in names), sum(hit(b, n) and not hit(a, n) for n in names)
-                n = up + down
-                p = min(1.0, 2 * sum(comb(n, i) for i in range(min(up, down) + 1)) / 2 ** n) if n else 1.0
-                gain = defaultdict(int)
-                for x in names:
-                    gain[x.rsplit("-", 1)[0]] += hit(a, x) - hit(b, x)
-                g = np.array([v for v in gain.values() if v])
-                signs = np.array(np.meshgrid(*[[1, -1]] * len(g))).reshape(len(g), -1) if 0 < len(g) <= 17 else np.ones((1, 1))
-                by = float(np.mean(np.abs(g @ signs) >= abs(g.sum()))) if len(g) else 1.0
-                print(f"{what}: {a} against {b}, first {q}: +{up} -{down}, McNemar p {p:.2g}, by project p {by:.2g}")
+            found = [sum(0 < r["place"] <= q for r in rows) for q in CUTS]
+            cheap = [sum(0 < r["read"] <= q * CHARS for r in rows) for q in BUDGETS]
+            curves[f"{title}|{k}"] = [len(rows), found, cheap]
+            print(f"{k:14s} of {len(rows)} found among the first {'/'.join(map(str, CUTS))}: {'/'.join(map(str, found))}; within {'/'.join(map(str, BUDGETS))} tokens of code: "
+                  f"{'/'.join(map(str, cheap))}; methods to choose from {int(np.median([r['n'] for r in rows]))}")
+        for a, b, what in COMPARE:
+            if a in ranks and b in ranks:
+                names = [n for n in ranks[a] if n in ranks[b] and part(ranks[a][n])]
+                print(f"{what}: {a} against {b}\n      first 5: {compare(ranks, a, b, names, lambda r: 0 < r['place'] <= 5)}\n"
+                      f"      first 1: {compare(ranks, a, b, names, lambda r: r['place'] == 1)}\n      8000 tokens: {compare(ranks, a, b, names, lambda r: 0 < r['read'] <= 8000 * CHARS)}")
+    Path("curves.json").write_text(json.dumps(curves))
 
 
 if __name__ == "__main__":

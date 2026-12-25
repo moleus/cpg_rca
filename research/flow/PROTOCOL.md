@@ -52,3 +52,24 @@ H3 confirmed. The graph adds to the text and the normal runs: 157 -> 208, +77 -2
 Not registered: text alone 84, everything together with log lines in 30 % of the methods 228. When every call of the failing run is recorded, the graph adds nothing in the
 first 5 (359 -> 360), only in the first place (158 -> 174, by project p = 0.047). The share of normal runs adds nothing to the graph in the first 5.
 Limits: log lines are simulated from real runs; the calls of the graph were corrected on the same bugs; the text ranker has no names of tests and no language model.
+
+# Rules written before the run with one known line (2026-12-25, 18:30 MSK)
+
+Why. All earlier runs on Defects4J started from every frame of the stack trace, and the place in the stack was also a feature of the ranker. A log of a service often has no stack
+trace. In this run only the line that reported the failure is known (the first frame that is a method of the project), without its callers, and its message. The cause must not be in
+the method of that line: 708 bugs of 818 (620 before). The program entered through the class of the failing test; this is still known to the pruning.
+`BENCH_VIEW=line`, `last.py`. The graph is the same, nothing in it was tuned for this run; the new mode was tried on 20 bugs of `QUICK.txt` (is there a path) and five tables.
+
+Log lines. As before, a hash of the name decides which 10 or 30 % of the methods write a line, the real run decides whether the line is there. New: the method without a graph gets the
+same lines (`lines10`: methods whose line is absent are left out, methods with a line, their classes and files are features). The graph uses them to prune and measures the distance
+to them (`logs10`). The wrong methods for the training of a ranker without a graph are chosen by the text and at random, not by the graph.
+
+Expected, 708 bugs, cause in the first 5, exact McNemar and sign flips by project, both p < 0.05:
+L1. One line, no other logs: `all.tsg` better than `all.ts`.
+L2. Primary. The same log lines in 10 % of the methods: `logs10.tspgl` better than `lines10.tsp`.
+L3. L2 also holds when the cause is three or more steps of the path away.
+L4. L2 also holds when the reader has 8,000 tokens of code (3.5 letters each) instead of five methods.
+Everything else is a description. Limits: in 567 bugs the failing line is a check in the test, only in 251 it is code of the project; log lines are simulated.
+
+Addition for the recount on Apache, written before any of its ranks were seen. Of the 4,535 test bugs 345 have no stack trace in the report and a log line that was found in the code.
+On them `flow` is expected to be better than `flat` (Top-10, McNemar p < 0.05). The number of bugs is small, so a gain without significance decides nothing.

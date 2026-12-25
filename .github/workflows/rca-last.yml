@@ -37,6 +37,7 @@ jobs:
           i=0
           for run in 51654410774 51666407002 51674342629; do i=$((i+1)); gh run download $run -R "$GITHUB_REPOSITORY" -p 'records-*' -D records/$i; done
           mkdir -p state
+          export BENCH_VIEW=$(sed -n 's/^view=//p' research/flow/LAST)
           BENCH_STATE=state python research/flow/last.py table tables records packs/*.zip
       - uses: actions/upload-artifact@v4
         with:
@@ -50,8 +51,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pool: [all, logs10, logs30, ran]
-        variant: [ts, tsg, tsn, tsgn, gn]
+        include:
+          - {pool: all, variants: 't ts tsg g'}
+          - {pool: lines10, variants: 'tsp'}
+          - {pool: lines30, variants: 'tsp'}
+          - {pool: logs10, variants: 'tsp tspgl'}
+          - {pool: logs30, variants: 'tsp tspgl'}
+          - {pool: ran, variants: 'ts tsg'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,10 +72,10 @@ jobs:
         with:
           pattern: table-*
           path: tables
-      - run: python research/flow/last.py rank tables ranks ${{ matrix.pool }} ${{ matrix.variant }}
+      - run: for v in ${{ matrix.variants }}; do python research/flow/last.py rank tables ranks ${{ matrix.pool }} $v; done
       - uses: actions/upload-artifact@v4
         with:
-          name: last-${{ matrix.pool }}-${{ matrix.variant }}
+          name: last-${{ matrix.pool }}
           path: ranks
 
   report:
@@ -92,4 +98,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: last-report
-          path: last.txt
+          path: |
+            last.txt
+            curves.json

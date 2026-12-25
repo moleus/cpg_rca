@@ -37,6 +37,7 @@ SOCK = str(STATE / "sock")
 PARSERS = [HERE / "flowfacts.py", HERE.parent / "scale/javafacts.py"]
 CODE = ("prune", "check_cases", "flowgraph", "snapshot", "flowfacts", "javafacts")
 FAR = 99
+VIEW = os.environ.get("BENCH_VIEW") or "stack"     # what is known about the failure: "stack" all frames of the stack trace, "line" only the line that reported it
 
 
 def parser_version():
@@ -117,10 +118,13 @@ def opened(store, name):
     from snapshot import Snapshot
     x = types.SimpleNamespace(b=store.bug(name), t0=time.time())
     b = x.b
+    x.text = lambda fi: store.source(b["files"][fi][1])
     facts = [store.facts(s) for _, s in b["files"]]
+    built = time.time()
     x.snap = snap = Snapshot([(p, f[0]) for (p, _), f in zip(b["files"], facts)])
     snap.build(False)
     x.graph = graph = FlowGraph(snap, [f[1] for f in facts])
+    x.built = time.time() - built
     x.label = lambda m: snap.type_facts(snap.m_type[m])[0] + "." + snap.m(m)[M_NAME]
     ids = {(snap.path(m), snap.m(m)[M_START], snap.m(m)[M_NAME]): m for m in range(snap.n)}
     x.tests = {m for m in range(snap.n) if snap.path(m).startswith("T/")}
@@ -149,6 +153,9 @@ def opened(store, name):
                 if snap.m(m)[M_NAME] == method and snap.path(m) == "T/" + cls.replace(".", "/") + ".java":
                     x.starts.append((m, 0, True, 0.0))
                     x.seen.add(m)
+        if VIEW == "line" and x.starts:
+            x.starts, x.known = [(*x.starts[0][:2], True, 0.0)], {}
+            x.seen = {x.starts[0][0]}
         x.homes = {snap.path(m) for m in x.seen}
         test = snap.type_id.get(b["trigger"][0], -1)
         x.homes |= {snap.files[snap.types[t][0]][0] for t in (graph.line(test) if test >= 0 else ())}
@@ -159,19 +166,36 @@ def opened(store, name):
         x.starts, x.known = starts_of(case.frames(), case.emitters())
         x.truth = {ids.get(tuple(k), -1) for k in b["truth"]} - {-1}
         skip = {s[0] for s in x.starts}
+    x.hard = not x.truth & (x.seen | skip)
     x.roots = [m for m in range(snap.n) if snap.path(m) in x.homes]
     x.good = {m for m in range(snap.n) if m not in x.tests and not snap.m(m)[M_FLAGS] & (F_ABSTRACT | F_FIELD)} - skip
     return x
 
 
-def pruned(x, share):
-    """Methods that stay when `share` % of the methods write a log line and the lines of the failing run are known. The real run gives the lines."""
-    import prune
+def lines(x, share):
+    """Log lines of the failing run when `share` % of the methods write one: (methods with a line, methods whose line is absent). The real run gives the lines."""
     import zlib
     from javafacts import F_CLINIT, M_FLAGS
     logged = {m for m in x.good if not x.snap.m(m)[M_FLAGS] & F_CLINIT       # the record has no static blocks
               and zlib.crc32(f"{x.label(m)}/{len(x.snap.m(m)[2])}".encode()) % 100 < share}
-    return prune.possible(x.graph, x.roots, logged - x.ran, logged & x.ran) & x.good
+    return logged & x.ran, logged - x.ran
+
+
+def pruned(x, share):
+    """Methods that stay when the log lines of the failing run are known."""
+    import prune
+    present, absent = lines(x, share)
+    return prune.possible(x.graph, x.roots, absent, present) & x.good
+
+
+def way(x, targets):
+    """The path of the last walk to the nearest of the targets: (steps from method to method, does it go through a field that another method wrote), None without a path."""
+    ends = [n for n in x.graph.best if n[0] not in "FHGKP" and n[1] in targets]
+    if not ends:
+        return None
+    nodes = x.graph.why(min(ends, key=lambda n: x.graph.best[n]))
+    ms = [n[1] for n in nodes if n[0] not in "FHGKP"]
+    return sum(a != b for a, b in zip(ms, ms[1:])), any(n[0] == "F" for n in nodes)
 
 
 def study(store, name, detail=False, quick=False):
@@ -183,6 +207,7 @@ def study(store, name, detail=False, quick=False):
     cuts, ranks, gone = {}, {}, set()
     out = io.StringIO()
     cost = graph.slice(starts, known, barred=barred)
+    path = way(x, truth)
     absent = sorted((u, v) for u, v in real if not graph.can_call(u, v))
     lost = [(u, v) for u, v in absent if not through_test(x, u, v)]
     silent = graph.silent()
@@ -212,6 +237,7 @@ def study(store, name, detail=False, quick=False):
          "sizes": [sum(1 for c, _ in order if c <= q) for q in (3, 6, 9, 12)],
          "n": len(good), "cuts": cuts, "ranks": ranks, "gone": [label(m) + "<-" + ",".join(label(u) for u, v in real if v == m)[:200] for m in gone][:10],
          "silent": round(min([silent[t] for t in truth if t in silent], default=0), 1), "ran_truth": bool(truth & ran), "edges": len(real), "explained": len(absent) - len(lost), "lost": [label(u) + " -> " + label(v) for u, v in lost],
+         "hard": x.hard, "built": round(x.built, 2), "path": path, "production": bool(starts) and starts[0][0] not in tests, "other_file": not {snap.path(m) for m in truth} & {snap.path(s[0]) for s in starts[:1]},
          "starts": len(starts), "seconds": round(time.time() - t0, 2)}
     if detail:
         print(json.dumps(r | {"lost": len(lost)}), file=out)

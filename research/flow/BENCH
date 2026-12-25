@@ -1,1 +1,2 @@
-packs=apache-flink:4
+view=line
+packs=d4j-0:1 d4j-1:1 d4j-2:1 d4j-3:1 d4j-4:1 d4j-5:1 d4j-6:1 d4j-7:1 d4j-8:1 d4j-9:1

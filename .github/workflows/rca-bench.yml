@@ -57,6 +57,7 @@ jobs:
         run: |
           gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n 'fixtures-${{ matrix.pack }}' -D packs
           mkdir -p out state
+          export BENCH_VIEW=$(sed -n 's/^view=//p' research/flow/BENCH)
           BENCH_STATE=state python research/flow/bench.py batch 'out/${{ matrix.pack }}.json' packs/*.zip
       - uses: actions/upload-artifact@v4
         with:
