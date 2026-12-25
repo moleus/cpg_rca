@@ -92,7 +92,8 @@ L4 confirmed. Cause within 8,000 tokens of code: 197 -> 336, +174 -35, p = 2e-23
 Not registered: when the failing line is code of the project and not of the test (136 bugs) 17 -> 26, p = 0.049, by project p = 0.17; with log lines in 30 % of the methods 23 -> 39,
 p = 0.0015, by project p = 0.02. When every call is recorded, the distances in the graph make far causes worse (102 -> 85).
 So the gain without a stack trace is large, but most of it comes from causes one or two steps from the failing line, and most of the failing lines are in tests.
-Path to the cause without the stack trace (run 51807357914): 815 of 818, the other 3 are code that somebody forgot to write; 806 of 810 along calls that happened.
+Path to the cause without the stack trace (run 51807357914): 815 of 818, the other 3 are code that somebody forgot to write. Along calls that
+happened 802 of 810 in the run; in 4 of the other 8 the record lacks calls into the test or a method that ran out of memory (`Happened` counts them as possible since then), 4 are forgotten checks.
 
 # Rules for the check with a stronger method without a graph (2026-12-25, 19:40 MSK)
 
