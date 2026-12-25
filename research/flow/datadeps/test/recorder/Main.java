@@ -4,6 +4,18 @@ import java.util.*;
 /** Every line "PAIR kind writer reader name" below is a pair that the recorder must give; it must give no other pair between two methods. */
 public class Main {
     static int total;
+    static final int[] SQUARES = new int[5];
+
+    static {
+        for (int i = 0; i < SQUARES.length; i++) {
+            if (i == 0) continue;
+            SQUARES[i] = i * i;
+        }
+    }
+
+    static int square() {
+        return SQUARES[3];                      // PAIR A <clinit> square ; PAIR S <clinit> square SQUARES
+    }
     long wide;
     double ratio;
     private int hidden;
@@ -171,7 +183,10 @@ public class Main {
         int a;
 
         Rewritten() {
-            a = 1;
+            for (int i = 0; i < 3; i++) a = i > 1 ? 1 : a;
+            while (a > 5) {
+                a--;
+            }
         }
 
         void again() {
@@ -187,6 +202,7 @@ public class Main {
         Main m = new Main(3);
         m.setWide(2, 1.5);
         m.getWide();
+        square();
         addTotal(1);
         getTotal();
         Inner in = m.new Inner();

@@ -29,6 +29,8 @@ D4J = Path(os.environ.get("D4J_HOME", "defects4j")).resolve()
 TOOLS = Path(os.environ.get("TOOLS", "tools")).resolve()
 JUNIT = D4J / "framework/projects/lib/junit-4.12-hamcrest-1.3.jar"
 ASM = [x for p in ("", ".tree", ".commons") for x in ("--add-exports", f"java.base/jdk.internal.org.objectweb.asm{p}=ALL-UNNAMED")]
+# the class path of JxPath has an old Xerces that hides the parser of the JDK
+XML = [f"-Djavax.xml.parsers.{k}Factory=com.sun.org.apache.xerces.internal.jaxp.{k}FactoryImpl" for k in ("DocumentBuilder", "SAXParser")]
 MUTANT = re.compile(r"^(\d+):([A-Z]+):(.*?):(.*?):([\w.$]+(?:@[\w<>$]+\([^)]*\))?):(\d+):(\d+):(.*)$")     # number, operator, from, to, class@method(types), line, position, change
 
 
@@ -73,7 +75,7 @@ def prepare(project, work):
 def start(work, cp, test, out, seconds, mutant=-1):
     """One JVM with one test method."""
     out.unlink(missing_ok=True)
-    log, code = sh(["java", "-Xmx2g", "-Xss2m", "-XX:TieredStopAtLevel=1", f"-Xbootclasspath/a:{TOOLS / 'boot.jar'}", f"-Dmutant={mutant}", "-cp", cp, "Driver", *test, out, seconds],
+    log, code = sh(["java", *XML, "-Xmx2g", "-Xss2m", "-XX:TieredStopAtLevel=1", f"-Xbootclasspath/a:{TOOLS / 'boot.jar'}", f"-Dmutant={mutant}", "-cp", cp, "Driver", *test, out, seconds],
                    timeout=seconds + 60, cwd=work)
     r = record.output(out)
     out.unlink(missing_ok=True)
@@ -97,7 +99,7 @@ def study(name, limit, jobs):
             files += [(prefix + p.relative_to(root).as_posix(), p.read_bytes()) for p in sorted(root.rglob("*.java"))]
         cp = export(work, "cp.test")
         r["trigger"] = test = export(work, "tests.trigger").split("\n")[0].split("::")
-        tail = f"{TOOLS / 'driver'}:{cp}:{JUNIT}"
+        tail = f"{TOOLS / 'driver'}:{cp}:{classes}:{tests}:{JUNIT}"
         plain, log = start(work, tail, test, scratch / "out", 300)
         if plain is None or plain["outcome"] != "PASS":
             r["status"], r["error"] = "does not pass", log + str(plain and (plain["outcome"], plain["error"], plain["message"]))
@@ -129,9 +131,18 @@ def study(name, limit, jobs):
 def mutants(r, rows, run, project, work, scratch, classes, tests, tail, test, limit, jobs, lap):
     executed = {rows[x][1] for pair in run["calls"] for x in pair if x and r["source"].get(rows[x][1], "PT")[1] == "P"}
     listed = scratch / "classes"
-    listed.write_text("\n".join(sorted({c.replace("/", ".") for c in executed} | {c.split("$")[0].replace("/", ".") for c in executed})) + "\n")
+    named = {c.replace("/", ".") for c in executed} | {c.split("$")[0].replace("/", ".") for c in executed}
+    listed.write_text("\n".join(sorted(c for c in named if re.fullmatch(r"\w+(\.\w+)*(\$\w+)*", c))) + "\n")       # the language of Major has no names like $Gson$Types
     out, code = sh(["perl", HERE / "mutate.pl", project, work, listed], timeout=1200, env=dict(os.environ, D4J_HOME=str(D4J)))
     changed = work / ".classes_mutated"
+    if code and (work / ".mml/default.mml.bin").exists():                                     # the build of the project does not take the compiler of Major
+        root, args = work / export(work, "dir.src.classes").split("\n")[-1], scratch / "args"
+        args.write_text("\n".join(str(p) for p in sorted(root.rglob("*.java")) if p.name not in ("module-info.java", "package-info.java")))
+        shutil.rmtree(changed, ignore_errors=True)
+        changed.mkdir()
+        more, code = sh([D4J / "major/bin/major", "-nowarn", "-g", "-source", "8", "-target", "8", "-encoding", "UTF-8", "-cp", tail, "-d", changed, f"@{args}"], timeout=600, cwd=work,
+                        env=dict(os.environ, MML=f"mml:{work / '.mml/default.mml.bin'}"))
+        out += "\nMAJOR " + more[-1000:]
     if code or not changed.exists():
         raise RuntimeError("mutate: " + out[-1200:])
     lap("mutate")

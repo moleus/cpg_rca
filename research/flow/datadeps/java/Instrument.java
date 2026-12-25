@@ -196,7 +196,9 @@ public final class Instrument implements Opcodes {
                     l.add(number(id));
                     l.add(number(t.id("L\t" + place(cn, m, ((LineNumberNode) n).line))));
                     l.add(rt("move", "(II)V"));
-                    m.instructions.insert(n, l);
+                    AbstractInsnNode at = n;                    // a frame belongs to the label before it
+                    while (at.getNext() != null && at.getNext().getOpcode() < 0) at = at.getNext();
+                    m.instructions.insert(at, l);
                 }
         Set<LabelNode> handlers = new HashSet<>();
         for (TryCatchBlockNode b : m.tryCatchBlocks) handlers.add(b.handler);
