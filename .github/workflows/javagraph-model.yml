@@ -1,0 +1,28 @@
+name: Temporary, one model or three
+
+on:
+  push:
+    paths: [.github/verify/MODEL]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r benchmarks/defects4j/requirements.txt
+      - run: gh run download 51839680572 -R moleus/cpg_rca -p 'table-*' -D tables
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python .github/verify/seeds.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model
+          path: out

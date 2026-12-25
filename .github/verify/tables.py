@@ -7,14 +7,16 @@ os.environ["BENCH_VIEW"] = "line"
 sys.path[:0] = [research + "/flow", research + "/scale"]
 sys.setrecursionlimit(20000)
 import bench, flowgraph, last
-flowgraph.math = types.SimpleNamespace(log2=lambda n: round(math.log2(n) * 2 ** 38) / 2 ** 38)      # exact sums, as in the new code
+if os.environ.get('PATCHED'):
+    flowgraph.math = types.SimpleNamespace(log2=lambda n: round(math.log2(n) * 2 ** 38) / 2 ** 38)      # exact sums, as in the new code
 import flowfacts
 def safe(data, n, f=None):                  # the original drops the type arguments of a file without methods
     try:
         return flowfacts.parse(data, f)
     except (RecursionError, AttributeError, IndexError, TypeError):
         return [flowfacts.EMPTY_FACTS] * n, {}, {}, {}, {}, set(), set(), {}, {}
-flowfacts.safe = safe
+if os.environ.get('PATCHED'):
+    flowfacts.safe = safe
 messages = json.loads(Path("benchmarks/defects4j/messages.json").read_text())
 store = bench.Store(zips, 10 ** 9)
 store.fresh()
