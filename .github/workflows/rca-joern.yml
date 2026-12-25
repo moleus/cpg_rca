@@ -15,13 +15,26 @@ env:
   GH_TOKEN: ${{ github.token }}
 
 jobs:
+  # research/flow/joern/RUN: parts=["cases", 0, 1, 2, 3]
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      parts: ${{ steps.plan.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/flow/joern
+      - id: plan
+        run: grep '^parts=' research/flow/joern/RUN | tee -a "$GITHUB_OUTPUT"
+
   compare:
+    needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
-        part: [cases, 0, 1, 2, 3]
+        part: ${{ fromJson(needs.plan.outputs.parts) }}
     steps:
       - uses: actions/checkout@v4
         with:

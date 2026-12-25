@@ -12,13 +12,15 @@ import scala.collection.mutable
     try {
       importCpg(s"$cpgs/$name.cpg")
       val every = cpg.all.collect { case n: CfgNode => n }.toList
+      // The engine does not enter a method when the call itself is one of the sources, so calls of methods with a text are not sources.
+      val sources = every.filter { case c: Call => !Iterator(c).callee(NoResolve).exists(m => !m.isExternal); case _ => true }
       val seen = mutable.Set[Long]()
       def file(n: CfgNode) = n.file.name.headOption.getOrElse("?")
       var sinks: List[CfgNode] = every.collect { case c: Call if rows.exists(r => file(c).endsWith(r(1)) && c.lineNumber.contains(r(2).toInt)) => c }
         .flatMap(c => c.argument.collect { case n: CfgNode => n }.toList)
       var round = 0
       while (sinks.nonEmpty && round < 10) {
-        val reached = sinks ++ sinks.iterator.reachableBy(every.iterator).toList
+        val reached = sinks ++ sinks.iterator.reachableBy(sources.iterator).toList
         val fresh = reached.filter(n => seen.add(n.id))
         fresh.foreach(n => w.println(List("R", name, round, file(n), n.lineNumber.getOrElse(-1), n.method.name, n.method.lineNumber.getOrElse(-1), n.label).mkString("\t")))
         val calls = fresh.map(_.method).distinct.flatMap(m => Iterator(m).callIn(NoResolve).toList)
