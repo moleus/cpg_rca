@@ -109,3 +109,12 @@ proxy for the cause. Reports come from users, developers and test runs.
 12. Replication, registered on 2026-12-25 after the first 600 bugs were evaluated and before any call on the new ones. The next 600 bugs of the same
     random order (`LLM_CASES_2.txt`), two arms: 30 candidates of `flat` and 30 of `full` without the graph line. Same model, one call per bug and arm.
     Primary: Top-10, exact paired test, two sided. The result of this half is reported alone and pooled with the first half.
+
+13. Result of the replication (12): not confirmed. Second half alone: text list 206, graph list 198 of 600 in Top-10. Pooled 408 and 424 of 1,200.
+    The gain of the model follows the coverage of the 30 candidates (first half 247 and 268, second half 249 and 242), as the theory says, and
+    the coverage itself was read from the ranks: 1,052 for `flat`, 1,113 for `full`, 1,134 for `turn` over all 2,675 bugs with something observed.
+    So the expected effect is 2 to 3 points and 600 bugs are too few.
+14. Powered test, registered on 2026-12-25 before any call on these bugs. All remaining hard sealed bugs with something observed (`LLM_CASES_3.txt`).
+    Two arms: 30 candidates of `flat` and 30 of `turn`. The arm `turn` is also run on the second 600. Primary: Top-10, `turn` against `flat`, exact paired
+    test, two sided, on the second 600 and the remaining bugs together; the first 600 are not part of it, because `turn` was already seen there.
+    With 2,075 bugs and 10% of differing pairs the standard error is 0.7 points. The test is final: no further sample exists.
