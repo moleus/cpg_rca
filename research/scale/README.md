@@ -32,23 +32,31 @@ Panel of the earlier graph atlas, 144 hard bugs: text 32, graph 40 (+9/-1, p = 0
 
 Without the 249 reports whose stack or log lines changed after filing (2,426 bugs with something observed): 636 -> 706 (+160/-90, p = 1e-5).
 
-## A language model reads 30 candidates (600 sealed bugs, one call of a small model per bug)
+## A language model reads 30 candidates (one call of a small model per bug)
 
-| hits of 600 | Top-1 | Top-3 | Top-5 | Top-10 | cause among the 30 |
+All 2,675 hard sealed bugs with something observed. `turn` = both lists read in turn, so it contains candidates that only the graph finds.
+
+| hits of 2,675 | Top-1 | Top-3 | Top-5 | Top-10 | cause among the 30 |
 |---|---:|---:|---:|---:|---:|
-| BM25 | 21 | 36 | 48 | 76 | |
-| walk with restart, calls and field data flow | 21 | 47 | 64 | 113 | |
-| the model names methods from memory | 24 | 57 | 73 | 98 | |
-| text ranker | 45 | 95 | 122 | 171 | 247 |
-| graph ranker | 55 | 111 | 141 | 194 | 268 |
-| text list, read by the model | 110 | 151 | 168 | 202 | 247 |
-| graph list, read by the model | 124 | 168 | 191 | 226 | 268 |
-| graph list with a line about the graph link | 115 | 164 | 188 | 223 | 268 |
-| both lists in turn, read by the model | 112 | 164 | 188 | 222 | 265 |
+| BM25 | 62 | 126 | 177 | 303 |  |
+| walk with restart, calls and field data flow | 98 | 199 | 273 | 416 |  |
+| text ranker | 195 | 396 | 511 | 707 | 1052 |
+| both lists in turn, no model | 225 | 439 | 567 | 785 | 1134 |
+| text list, read by the model | 456 | 652 | 750 | 889 | 1052 |
+| both lists in turn, read by the model | 505 | 716 | 823 | 959 | 1134 |
 
-Registered comparison, graph list with the line against the text list: Top-5 +44/-24, p = 0.02; Top-10 +45/-24, p = 0.015, 95% interval over
-projects +1.2 to +6.0 points. The line itself adds nothing. The gain comes from candidates that the text ranker does not offer, as the theory
-says for a reader that sees the whole list.
+| test | bugs | Top-1 | Top-10 |
+|---|---:|---|---|
+| registered, powered (PROTOCOL 14) | 2075 | 346 -> 393, +104/-57, p = 3e-4 | 687 -> 737, +104/-54, p = 9e-5, 17 projects better, 3 worse |
+| everything | 2675 | 456 -> 505, +126/-77, p = 7e-4 | 889 -> 959, +144/-74, p = 3e-6 |
+| cause one call away | 627 | 202 -> 244, +63/-21, p = 5e-6 | 351 -> 401, +69/-19, p = 8e-8 |
+| farther | 2048 | 254 -> 261, p = 0.6 | 538 -> 558, p = 0.1 |
+
+History of this test. The first 600 bugs gave a significant gain for three lists with graph candidates (222 to 226 against 202 in Top-10); a line that
+explains the graph link added nothing (223 against 226). A replication of `full` on 600 other bugs failed (198 against 206): in that half the
+graph list happened to contain the cause less often. The theory says that a reader of the whole list gains only through the candidates that
+it is shown, so the size of the effect was predicted from the coverage and the last test was sized for it. From memory, without candidates,
+the model finds 98 of the first 600 bugs.
 
 ## Development: 7 repositories, 2,454 hard bugs, leave one repository out
 
