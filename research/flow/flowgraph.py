@@ -1061,7 +1061,7 @@ class FlowGraph:
         if name == "Object" or self.bound(name, at, mid):
             if call in ("equals", "hashCode", "compareTo", "toString") and receiver:
                 return [self.object_group(call)]
-            return [self.object_group(x) for x in keys] if call in TEXT or call in KEYED else []
+            return [] if call in QUIET else [self.object_group(x) for x in dict.fromkeys(keys + ("toString",))]
         lib = self.library(name, at)
         for u in self.classes(lib):
             if lib not in COMMON:
@@ -1076,8 +1076,7 @@ class FlowGraph:
         if call not in QUIET:
             for a in args:
                 if a[0] == "Object" or a[0] and self.bound(a[0], at, mid):
-                    if call in KEYED or call in ("addAll", "putAll", "<init>", "containsAll", "sort") or call in TEXT:
-                        out += [self.object_group(x) for x in keys]
+                    out += [self.object_group(x) for x in dict.fromkeys(keys + ("toString",))]     # any library code can run them
                     continue
                 u = self.named(a[0], at, mid) if a[0] else -1
                 if u >= 0:
