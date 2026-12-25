@@ -600,6 +600,11 @@ class Method:
                 self.scope = outer
                 continue
             self.visit(x, ctrl)
+        for j, x in enumerate(args):
+            k = self.f.anon.get(x.id) if x.type == "method_reference" else None
+            source = base.union(*[v for other, v in enumerate(values) if other != j])
+            if k is not None and source:
+                self.calls[k] = self.calls[k]._replace(args=(source,))
         if n.id in self.f.class_of:
             self.scopes[self.f.class_of[n.id]] = {k: v for k, v in self.scope.items() if k != v}
         if i is None:

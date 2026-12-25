@@ -69,6 +69,7 @@ FILL = {"arraycopy", "read", "readFully", "addAll", "sort", "fill", "shuffle", "
         "putAll", "copyInto", "decode", "populate"}
 OBJECT = (("equals", 1), ("hashCode", 0), ("compareTo", 1))
 OWN = frozenset([("t",)])
+NOT_INVOKING = {"equals", "hashCode", "toString", "getClass", "andThen", "compose", "negate", "and", "or", "reversed", "thenComparing", "identity"}
 THIS = "this"      # no field can have this name: stands for the content that a project object keeps in its library parent
 TEXT = {"append", "print", "println", "printf", "format", "valueOf", "join", "toString", "deepToString", "write", "concat", "insert"}
 QUIET = {"size", "isEmpty", "length", "iterator", "entrySet", "keySet", "values", "getKey", "getValue", "clear", "charAt", "substring", "intValue", "getClass",
@@ -161,6 +162,7 @@ class FlowGraph:
         self.guess_supertypes()
         self.settled = True                    # every call has its targets: what is found out from now on can be kept
         self.keep_callbacks()
+        self.link_functions()
         self.open_libraries()
         self.implicit = defaultdict(list)      # constructor -> field initializers of its class and the constructor of the superclass
         for tid, ms in enumerate(snap.type_methods):
@@ -717,20 +719,58 @@ class FlowGraph:
                     if a[0] in "cvf" and place:
                         for p in self.keepers(mid, a):
                             flows[p].add(place)
+        self.flows = flows
+        self.spread(bits)
+        sets = {}
+        for b in set(bits.values()):
+            sets[b] = [t for t in range(b.bit_length()) if b >> t & 1]
+        self.held_by = {p: sets[b] for p, b in bits.items() if b}
+
+    def spread(self, bits):
+        """Carry sets (bits of a number) from place to place along the flows of objects."""
         front, fit = list(bits), {}
         while front:
             p = front.pop()
-            for q in flows.get(p, ()):
+            for q in self.flows.get(p, ()):
                 if bits[p] & ~bits[q]:
                     if q not in fit:
                         fit[q] = self.can_hold(q)
                     if fit[q]:
                         bits[q] |= bits[p]
                         front.append(q)
-        sets = {}
-        for b in set(bits.values()):
-            sets[b] = [t for t in range(b.bit_length()) if b >> t & 1]
-        self.held_by = {p: sets[b] for p, b in bits.items() if b}
+
+    # ---------- functions kept in variables and fields ----------
+    def functions_in(self, mid):
+        """(place, function) for every function that the method creates and keeps."""
+        for i, c in self.facts(mid).calls.items():
+            if c.name == "<ref>" and self.targets(mid, i):
+                yield ("C", mid, i), ("method", tuple(self.targets(mid, i)))
+
+    def link_functions(self):
+        """A call on an object that holds a function runs that function with the arguments of the call."""
+        functions, bits = [], defaultdict(int)
+        for mid in range(self.s.n):
+            for place, f in self.functions_in(mid):
+                bits[place] |= 1 << len(functions)
+                functions.append(f)
+        if not functions:
+            return
+        self.spread(bits)
+        for mid in range(self.s.n):
+            for i, c in self.facts(mid).calls.items():
+                if c.name in NOT_INVOKING or c.name[0] == "<" or not c.root or self.targets(mid, i) and (mid, i) not in self.open:
+                    continue
+                held = 0
+                for p in self.keepers(mid, c.root):
+                    held |= bits.get(p, 0)
+                for k in range(held.bit_length()):
+                    if held >> k & 1:
+                        self.invoke(mid, i, functions[k])
+
+    def invoke(self, mid, i, function):
+        kind, targets = function
+        out = self.s.targets_of[mid]
+        out[i] = list(dict.fromkeys([*out[i], *targets]))
 
     def can_hold(self, p):
         """Is it a place for a library object?"""
