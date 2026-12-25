@@ -231,3 +231,27 @@ the normal runs (spectrum, frequency of calls). `ablation.py`, 12 combinations, 
 Known: T 255, TG 297 / 288, TA 378 / 376, TGA 378 / 378. Expectations: R adds nothing to T and to TG (below 10 bugs). S adds at least 20 bugs to TA, because
 normal runs show which executed methods are ordinary. D adds at least 10 bugs to TA. G adds nothing to TADS. Refuted if p of the pair is above 0.05 in either
 seed set for an expected gain, or below 0.05 in both for an expected zero.
+
+### Result: ablation of the sources
+
+Run 51745849972, 818 bugs, 620 hard, two seed sets, ranks in `results4/`. Hard bugs:
+
+| sources | Top-1 | Top-5 | Top-10 |
+|---|---|---|---|
+| T text, stack, entry calls, neighbourhood | 89 / 84 | 191 / 182 | 252 / 250 |
+| T + graph | 99 / 97 | 223 / 234 | 288 / 284 |
+| T + normal runs | 98 / 94 | 185 / 189 | 257 / 256 |
+| T + graph + normal runs | 103 / 105 | 235 / 237 | 293 / 296 |
+| T + methods of the failing run | 128 / 132 | 296 / 289 | 378 / 376 |
+| the same + graph | 124 / 118 | 293 / 292 | 378 / 378 |
+| T + failing run with number of calls, order, depth | 136 / 137 | 319 / 316 | 396 / 394 |
+| **T + failing run compared with normal runs** | **176 / 173** | **365 / 364** | **437 / 440** |
+| the same + graph | 177 / 168 | 360 / 360 | 437 / 434 |
+| all sources | 171 / 168 | 370 / 366 | 434 / 436 |
+
+Expectations. Normal runs alone add nothing to T (+33/-28, +33/-27) and to T + graph: held. Normal runs next to the failing run add 59 and 64 bugs
+(+97/-38, p = 4e-7; +96/-32, p = 1e-8): held, also at Top-1 (+82/-34, p = 1e-5; +77/-36, p = 1e-4). Details of the failing run add 18 bugs, p = 0.066 and 0.079:
+refuted by the rule. The graph on top of all run-time sources: +15 and +9, p = 0.014 and 0.16: the expected zero is not refuted, a small effect stays open.
+
+A source that is useless alone becomes useful next to another one: normal runs do not point to the cause, but they show which of the executed methods are ordinary.
+Limits: one test stands for the failed request, the developer tests stand for normal work, and the failing run must be recorded.
