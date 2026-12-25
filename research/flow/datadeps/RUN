@@ -1,0 +1,2 @@
+parts=1
+args=--bugs Csv-1,Csv-5,Cli-10

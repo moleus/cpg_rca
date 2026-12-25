@@ -2,7 +2,7 @@
 
 The calls of the graph are already compared with real calls. This directory compares the data: who wrote what was read, and which method can change the result of a test.
 
-## Rules, written before the first result (2026-12-25, 22:40 MSK)
+## Rules, written before the first result (2026-12-25, 21:57 MSK)
 
 Program. The fixed version (`Nf`) of a Defects4J bug and its first triggering test, the test passes there. The run is one JVM with one test method. Classes of the project and of its tests are
 instrumented on disk, before the run (ASM of the JDK), libraries are not. A bug is left out, and counted, when the test does not pass without the instrumentation or with it.

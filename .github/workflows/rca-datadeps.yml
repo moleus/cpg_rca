@@ -1,0 +1,79 @@
+name: RCA data dependences of real runs
+
+on:
+  push:
+    branches:
+      - research/rca-datadeps-2026-12-25
+    paths:
+      - research/flow/datadeps/RUN
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  TZ: America/Los_Angeles
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  # research/flow/datadeps/RUN: parts=N, args=arguments of run.py
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+      count: ${{ steps.p.outputs.count }}
+      args: ${{ steps.p.outputs.args }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/flow/datadeps
+      - id: p
+        run: |
+          n=$(sed -n 's/^parts=//p' research/flow/datadeps/RUN)
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+          echo "parts=[$(seq -s, 0 $((n-1)))]" >> "$GITHUB_OUTPUT"
+          echo "args=$(sed -n 's/^args=//p' research/flow/datadeps/RUN)" >> "$GITHUB_OUTPUT"
+
+  record:
+    needs: plan
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Defects4J
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq subversion libdbd-csv-perl libdbi-perl libjson-perl libjson-parse-perl libstring-interpolate-perl liburi-perl >/dev/null
+          git clone -q --depth 1 --branch v3.0.1 https://github.com/rjust/defects4j "$RUNNER_TEMP/defects4j"
+          cd "$RUNNER_TEMP/defects4j"
+          ./init.sh > init.log 2>&1 || { tail -50 init.log; exit 1; }
+          sed -i 's/<java classname="org.joda.time.tz.ZoneInfoCompiler"/<java fork="true" classname="org.joda.time.tz.ZoneInfoCompiler"/' framework/projects/Time/Time.build.xml
+          pip install -q -r "$GITHUB_WORKSPACE/research/scale/requirements.txt"
+          sh "$GITHUB_WORKSPACE/research/flow/datadeps/java/build.sh" "$RUNNER_TEMP/tools" framework/projects/lib/junit-4.12-hamcrest-1.3.jar
+      - name: Record
+        env:
+          ARGS: ${{ needs.plan.outputs.args }}
+        run: |
+          D4J_HOME="$RUNNER_TEMP/defects4j" TOOLS="$RUNNER_TEMP/tools" python research/flow/datadeps/run.py --part ${{ matrix.part }}/${{ needs.plan.outputs.count }} --out out $ARGS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: datadeps-${{ matrix.part }}
+          path: out
+          retention-days: 30
+          compression-level: 0
