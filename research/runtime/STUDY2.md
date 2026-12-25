@@ -322,3 +322,11 @@ The gain holds when the cause itself is not recorded: 10 % +24 / +49, 30 % +26 /
 Top-1: a gain only at 30 % (+19, p = 0.04; +26, p = 0.004; by project 0.14 / 0.03).
 With 30 % of the methods recorded in the failing and the normal runs, the ranker with the graph reaches the level of the complete record of the failing run alone (378 / 376).
 Recording everything is still much better: `graph_pkg` loses 97 / 90 bugs net to TAS. Limits: random choice of methods, not a tuned one; a normal run is a developer test.
+
+## Do the exact edges matter in partial recording? (written before the run)
+
+The control at 10 % gave a split answer. New: three more choices of recorded methods and seeds (sets 3, 4, 5), levels 10 % and 30 %, `flat`, `graph`, `mixed` (edge targets
+exchanged inside one file). The decision uses the new sets only. For every hard bug the Top-10 hits are averaged over the three sets; the difference is tested by exact sign flips by project.
+Primary: `graph` against `mixed` at 10 % and at 30 %, Holm for two tests. The exact edges matter if at least one level has p < 0.05 after Holm and both mean differences are above zero.
+Otherwise the claim is "structure at the level of files", not "calls". Also a replication of the main result: `graph` against `flat`, p < 0.05 by project at both levels.
+Expected: replication passes; `mixed` keeps about half of the gain; edges matter at 30 %.

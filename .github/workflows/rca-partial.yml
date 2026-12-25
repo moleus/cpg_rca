@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       matrix:
-        replicate: [1, 2]
+        replicate: [3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -45,8 +45,8 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        replicate: [1, 2]
-        variant: [flat_p03, flat_p10, flat_p30, flat_pkg, graph_p03, graph_p10, graph_p30, graph_pkg, mixed_p10]
+        replicate: [3, 4, 5]
+        variant: [flat_p10, flat_p30, graph_p10, graph_p30, mixed_p10, mixed_p30]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -25,7 +25,7 @@ import rank as R
 LEVELS = ("p03", "p10", "p30", "pkg")
 BASE = ("F", "E", "N")
 VARIANTS = {f"flat_{s}": (*BASE, f"P_{s}") for s in LEVELS} | {f"graph_{s}": (*BASE, "GS", f"P_{s}", f"Q_{s}") for s in LEVELS}
-VARIANTS["mixed_p10"] = (*BASE, "GSC", "P_p10", "QC_p10")
+VARIANTS |= {f"mixed_{s}": (*BASE, "GSC", f"P_{s}", f"QC_{s}") for s in ("p10", "p30")}
 
 
 def recorded(methods, static, level, replicate):
@@ -124,8 +124,8 @@ def build_one(job):
         facts = (seen, ran, usual, suspicion)
         data[f"P_{level}"] = flat(methods, *facts)
         data[f"Q_{level}"] = graph(n, static, *facts, rec["entry"], rec["frames"])
-        if level == "p10":
-            data["QC_p10"] = graph(n, mixed, *facts, rec["entry"], rec["frames"])
+        if level in ("p10", "p30"):
+            data[f"QC_{level}"] = graph(n, mixed, *facts, rec["entry"], rec["frames"])
         info["recorded"][level] = float(seen.mean())
         info["seen"][level] = bool(seen[rec["truth"]].any())
     name = f"{rec['project']}-{rec['bug']}"
@@ -144,7 +144,7 @@ def features(records, out, replicate):
 
 def train(feats, variant, replicate, out):
     R.VARIANTS = VARIANTS
-    R.SEEDS = (1, 2, 3) if replicate == "1" else (4, 5, 6)
+    R.SEEDS = tuple(3 * int(replicate) - k for k in (2, 1, 0))
     R.train(feats, variant, out)
     Path(out, f"{variant}.csv").rename(Path(out, f"{variant}.r{replicate}.csv"))
 
