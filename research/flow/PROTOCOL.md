@@ -27,6 +27,10 @@ Note, 18:10 MSK. In run 51792636498 nine tables (parts of Hive and Flink, both d
 machine. These tables are computed again with the same graph, one or two processes on a machine; the finished ones are kept. The training starts only when `complete.py` finds every
 development service and the test bugs. No ranks were computed or seen.
 
+Note, 21:52 MSK. The recount (runs 51792636498, 51804232579, 51809546504) was stopped before any training: no ranks were computed or seen. 132 new programs showed 29 defects of the
+graph (`research/rca-constructs-2026-12-25`), among them conditions of `&&`, `||` and `?:`. The recount starts again, once, when the correctness checks are finished; the expectations
+above stay as they are.
+
 # Rules written before the last-stage run (2026-12-25, 15:21 MSK)
 
 Question: does the repaired graph find the cause when it is used as intended, first to remove what did not run, then to order the rest. `last.py`, 818 bugs of Defects4J.
@@ -139,3 +143,13 @@ The text of the whole failing method alone gives 83 -> 168, so about half of the
 Not registered. Within 8,000 tokens 297 -> 346, p = 7e-6, but by project p = 0.09. Cause three or more steps away: 35 -> 54, p = 0.003, by project p = 0.04; the best method without a
 graph finds 43 there, so this proves nothing yet. Failing line in the code of the project: 18 -> 26, p = 0.1; with 30 % of log lines 22 -> 34, p = 0.02, by project p = 0.02.
 The kind of the way (`c`) adds nothing (260 -> 258). Normal runs add little to the graph (260 -> 265); without the graph they give 211.
+
+# Full check after the corrections of the evening, and the entry points of the pruning (2026-12-25, 23:10 MSK)
+
+Run 51825700455, 818 bugs, one known line, compared with run 51807357914 on the same bugs. Nothing is lost: path 815, along the calls that happened 806 of 810, one real call lost.
+Executed methods removed by mistake 17 and 13. But the pruning keeps more methods: median 774 -> 927 with log lines in 10 % of the methods, 549 -> 656 with 30 %.
+Cause, found on Collections-4, Math-24, Chart-8, Closure-62. (1) Every method of the test class was an entry point, also its other tests; one of them writes and reads an object, and then every
+serializable class counts as created. The framework runs only the failing test, so `bench.entered` leaves the other tests out unless a method calls them. (2) The list of methods that a library
+may call on an object had private methods and the hooks of serialization in it; this is corrected in the graph.
+This changes the input of every method that uses pruning, with and without the graph. It was decided on the number of kept methods; no ranking was looked at. Rankings are computed again once, on
+the finished graph, with the rules R1, R2 and the four expectations of the recount as they are.

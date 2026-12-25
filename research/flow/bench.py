@@ -19,6 +19,7 @@ import io
 import json
 import os
 import pickle
+import re
 import resource
 import signal
 import socket
@@ -168,9 +169,33 @@ def opened(store, name):
         x.truth = {ids.get(tuple(k), -1) for k in b["truth"]} - {-1}
         skip = {s[0] for s in x.starts}
     x.hard = not x.truth & (x.seen | skip)
-    x.roots = [m for m in range(snap.n) if snap.path(m) in x.homes]
+    x.roots, x.others = entered(x, b.get("trigger"))
     x.good = {m for m in range(snap.n) if m not in x.tests and not snap.m(m)[M_FLAGS] & (F_ABSTRACT | F_FIELD)} - skip
     return x
+
+
+TEST = re.compile(r"@(?:[\w.]+\.)?(?:Test|Theory|ParameterizedTest|RepeatedTest|TestFactory|TestTemplate)\b")
+
+
+def entered(x, trigger):
+    """Where the failing run enters the project: the files of the failing test without its other tests, because the framework runs only the one that failed.
+    Returns (entry points, other tests that no method calls)."""
+    from javafacts import M_END, M_NAME, M_PARAMS, M_START
+    snap, texts = x.snap, {}
+    homes = [m for m in range(snap.n) if snap.path(m) in x.homes]
+    name = trigger[1].split("[")[0] if trigger else ""
+    if not any(snap.m(m)[M_NAME] == name for m in homes):
+        return homes, set()
+
+    def is_test(m):
+        fi = snap.m_file[m]
+        if fi not in texts:
+            texts[fi] = x.text(fi).decode("utf8", "replace").split("\n")
+        text = "\n".join(texts[fi][snap.m(m)[M_START] - 1:snap.m(m)[M_END]])
+        head = re.split(rf"\b{re.escape(snap.m(m)[M_NAME])}\s*\(", text, maxsplit=1)[0]      # the annotations and the return type
+        return snap.m(m)[M_NAME].startswith("test") and not snap.m(m)[M_PARAMS] or bool(TEST.search(head))
+    others = {m for m in homes if snap.m(m)[M_NAME] != name and snap.path(m).startswith("T/") and is_test(m)}
+    return [m for m in homes if m not in others], {m for m in others if not x.graph.callers.get(m)}
 
 
 def lines(x, share):
@@ -186,7 +211,7 @@ def pruned(x, share):
     """Methods that stay when the log lines of the failing run are known."""
     import prune
     present, absent = lines(x, share)
-    return prune.possible(x.graph, x.roots, absent, present) & x.good
+    return prune.possible(x.graph, x.roots, absent | x.others, present) & x.good
 
 
 def way(x, targets):
