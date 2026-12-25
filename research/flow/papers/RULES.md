@@ -40,6 +40,12 @@ SBEST (2024) and the retrieval layer of INQUEST (November 2026) work for a failu
 before any result was opened. `sbest`: 15 stand-in tests, chosen by the methods that wrote a log line; it knows the runs of the passing tests, so with 10 % of log lines it is compared
 with `logs10.tsupgln`. `inquest`: the layer without the language model and without earlier incidents, equal weights. They are not in the primary family; the same two tests are reported.
 
+## How to repeat the comparison
+
+One push of the file `RUN`. `do=rank ours prfl`: what to compute (`report` alone for the table only). `tests=`: run with the methods of every test (`coverage/`); it does not depend on the graph.
+`ranked=`: run of `rca-last.yml` with our tables and ranks, on the same version of the graph. `ranks=`: earlier runs of this workflow whose results are used again, empty for a full repeat.
+The log lines, the pruning and the graph come from `bench.py`, `prune.py` and `flowgraph.py` of the branch.
+
 ## Comparisons
 
 Our side: `all.tsug` without log lines, `logs10.tsupgl` and `logs30.tsupgl` with them (run 51816069582, trained on 16 projects, judged on the 17th). For the methods with coverage

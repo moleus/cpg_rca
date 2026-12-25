@@ -114,7 +114,7 @@ def rank(bug):
         nonlocal clock
         spent[what] += time.time() - clock
         clock = time.time()
-    everything = set(range(x.snap.n))
+    everything, others = set(range(x.snap.n)), getattr(x, "others", set())                      # others: tests of the same class, which did not run
     lines = {share: bug.lines(share) for share in (0, 10, 30)}
     not_run = frozenset(set(bug.methods) - x.ran)
     texts = text_scores(bug, {s: p for s, (p, _) in lines.items() if s})
@@ -140,7 +140,7 @@ def rank(bug):
             out[f"{pool}.{name}"] = bug.place(score, absent)
         out[f"{pool}.inquest"] = bug.place(inquest_scores(bug, share, files, contents, paths, summary + description, names), absent)
         lap("pathidea")
-        slices(bug, pool, out, everything - absent, absent)
+        slices(bug, pool, out, everything - absent - others, absent)
         lap("slices")
         if share:
             kept = bench.pruned(x, share)
@@ -238,15 +238,15 @@ def work(command, out, records, extra, zips):
 
 
 def merge(folder, sources):
-    rows = collections.defaultdict(list)
+    rows = collections.defaultdict(dict)                                                          # a later run replaces an earlier one
     for f in [f for s in sources for f in sorted(Path(s).rglob("*-*.json"))]:                  # Project-number.json
         r = json.loads(f.read_text())
         for name, (n, place, read) in r["places"].items():
-            rows[name].append([r["name"], r["hard"], n, place, read, *r["kind"]])
+            rows[name][r["name"]] = [r["name"], r["hard"], n, place, read, *r["kind"]]
     Path(folder).mkdir(parents=True, exist_ok=True)
     for name, r in rows.items():
         with open(Path(folder) / f"{name}.csv", "w") as h:
-            csv.writer(h).writerows(sorted(r))
+            csv.writer(h).writerows(sorted(r.values()))
         print(name, len(r))
 
 

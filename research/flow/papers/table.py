@@ -11,6 +11,7 @@ sys.path[:0] = [str(HERE.parent)]
 import last
 
 OURS = {"all": "all.tsug", "lines10": "logs10.tsupgl", "logs10": "logs10.tsupgl", "lines30": "logs30.tsupgl", "logs30": "logs30.tsupgl", "ran": "ran.tsugn", "tests": "ran.tsugn"}
+TEXT = {"all": "all.tsu", "lines10": "lines10.tsup", "lines30": "lines30.tsup", "ran": "ran.tsun", "tests": "ran.tsun"}          # our ranker without the graph
 PRIMARY = {"P1": ["lines10." + x for x in ("bm25", "buglocator", "bluir", "pathidea", "slice", "thin")], "P2": ["tests." + x for x in ("ochiai", "dstar", "prfl-ochiai", "prfl-dstar")]}
 SAME = {"lines10.sbest": "logs10.tsupgln"}                      # knows the runs of the passing tests as well
 CUTS = (1, 3, 5, 10, 20, 50, 100)
@@ -39,7 +40,8 @@ def main(folder):
             if ours not in ranks:
                 print("no ranks of", ours)
                 continue
-            print(f"  {ours:26s} {'/'.join(map(str, found(ranks[ours], [n for n, r in ranks[ours].items() if part(r)])))}")
+            for k in [ours] + [TEXT[pool]] * (TEXT.get(pool) in ranks):
+                print(f"  {k:26s} {'/'.join(map(str, found(ranks[k], [n for n, r in ranks[k].items() if part(r)])))}" + "   the ranker without the graph" * (k != ours))
             for k in sorted(ranks):
                 if k.split(".")[0] == pool and k.split(".")[1][0] != "t" or k.split(".")[0] == pool and re.match(r"thin", k.split(".")[1]):
                     own = SAME.get(k, ours)
@@ -69,6 +71,12 @@ def main(folder):
             win = worst < 0.05 and by < 0.05 and other[1] < 0.05 and other[2] < 0.05 and found(ranks[ours], names)[2] > found(ranks[best], [n for n in names if n in ranks[best]])[2]
             print(f"{label} {ours} {found(ranks[ours], names)[2]} against {k} {found(ranks[k], names)[2]} of {len(names)}: {text}, with Holm {worst:.2g}; "
                   f"best variant {best} {found(ranks[best], [n for n in names if n in ranks[best]])[2]}: {other[0]}  ->  {'better' if win else 'NOT shown to be better'}")
+    print("\nWithout any training, 711 bugs, first 5: distances of our graph (+) against the methods and their variants (-)")
+    for ours in ("logs10.distance", "logs10.slice-queue"):
+        for k in sorted(ranks):
+            if ours in ranks and k.startswith("lines10.") and not k.startswith("lines10.ts"):
+                names = [n for n, r in ranks[ours].items() if hard(r) and n in ranks[k]]
+                print(f"  {ours} {found(ranks[ours], names)[2]} against {k} {found(ranks[k], names)[2]}: {against(ranks, ours, k, names)[0]}")
     print("\nBugs that PRFL reported on, middle place, first 1/3/5 (paper: ochiai 73/172/215, prfl-ochiai 104/195/244, dstar 73/171/209, prfl-dstar 104/193/235, of 357)")
     for k in ("ochiai", "prfl-ochiai", "dstar", "prfl-dstar"):
         t = ranks.get("middle." + k, {})

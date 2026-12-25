@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - research/rca-papers-2026-12-25
+      - research/rca-dataflow-2026-12-25
     paths:
       - research/flow/papers/RUN
 
@@ -14,9 +15,9 @@ permissions:
 env:
   GH_TOKEN: ${{ github.token }}
   PYTHONUNBUFFERED: '1'
+  PYTHONHASHSEED: '0'          # the order inside one distance (variants -queue) follows the order of sets
   FIXTURES: '51759794931'
   TRACES: '51681079050'
-  RANKED: '51816069582'
 
 jobs:
   test:
@@ -25,6 +26,7 @@ jobs:
       do: ${{ steps.p.outputs.do }}
       tests: ${{ steps.p.outputs.tests }}
       ranks: ${{ steps.p.outputs.ranks }}
+      ranked: ${{ steps.p.outputs.ranked }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,7 +39,7 @@ jobs:
       - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
       - run: python research/flow/papers/test_papers.py
       - id: p
-        run: for k in do tests ranks; do echo "$k=$(sed -n "s/^$k=//p" research/flow/papers/RUN)" >> "$GITHUB_OUTPUT"; done
+        run: for k in do tests ranks ranked; do echo "$k=$(sed -n "s/^$k=//p" research/flow/papers/RUN)" >> "$GITHUB_OUTPUT"; done
 
   rank:
     needs: test
@@ -123,7 +125,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy lightgbm==4.6.0
       - run: |
-          gh run download $RANKED -R "$GITHUB_REPOSITORY" -p 'table-*' -D tables
+          gh run download ${{ needs.test.outputs.ranked }} -R "$GITHUB_REPOSITORY" -p 'table-*' -D tables
           python research/flow/papers/run.py distance ranks tables
           for v in tsugn tsun; do python research/flow/last.py rank tables ranks ran $v; done
       - uses: actions/upload-artifact@v4
@@ -132,7 +134,7 @@ jobs:
           path: ranks
 
   corrected:
-    needs: prfl
+    needs: [test, prfl]
     if: always() && needs.prfl.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -147,7 +149,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy lightgbm==4.6.0
       - run: |
-          gh run download $RANKED -R "$GITHUB_REPOSITORY" -p 'table-*' -D tables
+          gh run download ${{ needs.test.outputs.ranked }} -R "$GITHUB_REPOSITORY" -p 'table-*' -D tables
           gh run download $GITHUB_RUN_ID -R "$GITHUB_REPOSITORY" -p 'prfl-*' -D new
           python research/flow/papers/run.py corrected new tables fixed
           python research/flow/last.py rank fixed again ran tsugn
@@ -179,7 +181,7 @@ jobs:
             gh run download $run -R "$GITHUB_REPOSITORY" -n ours -D ranks || true
             gh run download $run -R "$GITHUB_REPOSITORY" -n corrected -D ranks || true
           done
-          gh run download $RANKED -R "$GITHUB_REPOSITORY" -p 'last-*' -D ranks
+          gh run download ${{ needs.test.outputs.ranked }} -R "$GITHUB_REPOSITORY" -p 'last-*' -D ranks
           python research/flow/papers/run.py merge ranks json
           python research/flow/papers/table.py ranks | tee papers.txt
           python research/flow/last.py report ranks > last.txt
