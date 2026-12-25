@@ -91,7 +91,8 @@ def main():
     print(f"{len(found.written)} methods in {len(project.paths)} files, {len(found.kept)} can have run\n")
     for place, row in enumerate(rows, 1):
         print(f"{place:3d}  {row['method']}  {row['file']}:{row['line']}  score {row['score']:.2f}")
-        print("     " + (" <- ".join(row["path"]) or ("could have changed a field on the way, but does not" if row["forgotten"] else "no way from the failure")))
+        no_way = "could have changed a field on the way, but does not" if row["forgotten"] else "no way from the failure"
+        print("     " + (" <- ".join(row["path"]) or no_way))
     if args.json:
         args.json.write_text(json.dumps({"failure": {"log_line": found.record.number, "text": found.record.text[0], "written_by": places},
                                          "methods": len(found.written), "can_have_run": len(found.kept), "ranked": rows}, indent=1, ensure_ascii=False) + "\n")

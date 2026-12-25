@@ -5,7 +5,7 @@ from typing import NamedTuple
 from .java import (BOXES, COMMON, CONSTANT, MADE_BY_FUNCTION, ONE_ELEMENT, ONE_KEY, RESULTS, RESULTS_BY_NAME, SAME_ELEMENTS, SAME_ELEMENTS_TYPE, SUPERTYPES,
                    WIDER)
 from .syntax import CONSTRUCTOR, TypeRef
-from .values import SUPER, THIS, UNKNOWN
+from .values import SUPER, THIS
 
 LAMBDA = "λ"
 MAX_DEPTH = 8

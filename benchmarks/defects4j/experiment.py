@@ -101,7 +101,7 @@ def make_tables(out, *paths):
         np.savez_compressed(folder / f"{name}.npz", **table(Bug(packs, name), " ".join(messages[name])))
         print(name, flush=True)
         return name
-    names = [n for n in sorted(packs.zip_of_bug) if not os.environ.get("ONLY") or n in os.environ["ONLY"].split()]
+    names = sorted(packs.zip_of_bug)
     done = in_processes(names, os.cpu_count(), work)
     print(len(done), "of", len(names))
     sys.exit(len(done) != len(names))
@@ -167,8 +167,14 @@ def compare(a, b, hit):
     return f"+{only_a} -{only_b}, McNemar p {by_bug:.2g}, by project p {by_project:.2g}"
 
 
+def read_ranks(file):
+    """bug -> its row of numbers"""
+    with open(file) as lines:
+        return {row.pop("bug"): {k: int(v) for k, v in row.items()} for row in csv.DictReader(lines)}
+
+
 def report(folder):
-    ranks = {f.stem: {r.pop("bug"): {k: int(v) for k, v in r.items()} for r in csv.DictReader(open(f))} for f in sorted(Path(folder).rglob("*.csv"))}
+    ranks = {file.stem: read_ranks(file) for file in sorted(Path(folder).rglob("*.csv"))}
     for title, is_in in PARTS:
         print("\n" + title)
         part = {method: {name: r for name, r in rows.items() if is_in(r)} for method, rows in ranks.items()}

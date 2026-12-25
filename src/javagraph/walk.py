@@ -3,7 +3,7 @@
 import heapq
 from typing import NamedTuple
 
-from .dependence import FIELD, START, WITHOUT_METHOD, spread
+from .dependence import FIELD, START, spread
 
 LIMIT = 40.0                # farther methods are not looked for
 TO_FORGOTTEN = 2.5

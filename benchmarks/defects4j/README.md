@@ -14,6 +14,23 @@ Two rankers get the same evidence. One of them also has the graph.
 
 Every project is judged by a model that was trained on the other 16.
 
+## Result
+
+Run 51839680572, 711 bugs, cause among the first 5 methods of the list:
+
+| Evidence | without the graph | with the graph | only one of the two finds it | McNemar p | by project p |
+|---|---|---|---|---|---|
+| no log lines but the failing one | 168 | 222 | +70 -16 | 3e-9 | 0.005 |
+| log lines in 10 % of the methods | 194 | 251 | +80 -23 | 2e-8 | 0.005 |
+| log lines in 30 % of the methods | 235 | 292 | +87 -30 | 1e-7 | 0.01 |
+
+Median number of methods to choose from, with log lines in 10 % of the methods: 3806 in the project, 1140 after pruning.
+
+Where the gain is not proven: when the failing line is code of the project and not of the test (136 bugs), 18 -> 26 at 10 % (p = 0.12) and 22 -> 33 at 30 % (p = 0.035, by project
+0.049). This is the case closest to the log of a service.
+
+The model in `src/javagraph/model.txt` is trained on all 818 bugs with log lines in 10 % of the methods: `python -m benchmarks.defects4j.experiment model tables`.
+
 ## Run it
 
 Button "Run workflow" of `.github/workflows/defects4j.yml`, or a push that changes the file `RUN`. It takes about an hour. By hand:
@@ -25,10 +42,10 @@ python -m benchmarks.defects4j.experiment rank tables ranks text+logs10+graph   
 python -m benchmarks.defects4j.experiment report ranks
 ```
 
-The packs (sources, failing lines, fixed methods, methods that ran) are the artifacts `fixtures-d4j-*` of run 51759794931. GitHub deletes artifacts after 90 days.
+The packs (sources, failing lines, fixed methods, methods that ran) are the artifacts `fixtures-d4j-*` of run 51759794931. GitHub deletes them on 24 January 2027.
 
-`python -m benchmarks.defects4j.reference check packs/*.zip` compares the exact output of the graph on 20 bugs with `REFERENCE.json`. Run it after every change that should not
-change the result.
+`python -m benchmarks.defects4j.reference check packs/*.zip` compares the exact output of the graph on 20 bugs with `REFERENCE.json`. The workflow does it too. A change that
+should not change the result must give "same".
 
 ## Limits
 
