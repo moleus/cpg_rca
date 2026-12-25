@@ -193,3 +193,10 @@ proxy for the cause. Reports come from users, developers and test runs.
 36. Result of 35, 768 bugs, 16 settings: the list with the graph covers more bugs in every setting. 10 new methods: 104 to 126 against 79 to 96, p below 0.05 in 15 of 16
     (0.061 with 50 false candidates per bug), no graph needs x1.3 to x1.7 methods. 30 new methods: 192 to 236 against 161 to 192, p at most 0.019, x1.3 to x1.6. The frozen
     setting is among the best, so the range is the fair statement.
+37. Registered before any call: a stronger model (`claude-sonnet-5-6`) reads the same second lists of 21 and 31, same prompt, first answers still from the small model. When the
+    cause is not among the 40 methods the outcome is a miss for sure, so no call is made. Known from the small model: among 866 bugs with the cause in both lists the two
+    arms are equal in Top-10 (+29/-28); all of the difference comes from 125 bugs with the cause only in the list of the graph and 52 only in the other one. So no reader can
+    gain more than 73 bugs of 1,923, 3.8 points, from these lists. Stage A: all 177 bugs of the second kind, one call each. Stage B: a random sample of 150 of the 866 bugs,
+    both arms, seed 20261225. Primary: on the 177 bugs, the share of causes in Top-10, stronger against small model, exact paired test. Second: the gain of the graph for the
+    stronger model, stage A counted exactly plus stage B scaled to 866 bugs, 95% interval by bootstrap. Expected: the stronger model recognises more of the causes that the
+    graph brings than 55 of 125.
