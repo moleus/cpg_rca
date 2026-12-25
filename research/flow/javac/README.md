@@ -70,3 +70,22 @@ Effects of the comparison: an annotated enum constant has another line in `javac
 graph and no text to reach.
 
 The table for every bug is in `RESULT.txt`.
+
+## After the corrections (run 51863276240, commit 33d7729, 2026-12-26)
+
+Same 34 bugs and rules. Both columns are production + test. "Start" is the constructs branch before the corrections (075fb13), "now" is the merged graph.
+
+| | start | now |
+|---|---|---|
+| calls with a lost body | 1,677 | 174 |
+| lost bodies | 14,620 | 331 |
+| calls with an impossible target | 4,067 | 1,157 |
+| library calls taken as project calls | 4,568 | 2,254 |
+| field writes with a wrong owner | 0 | 0 |
+
+Lost calls that remain (174): 104 need a supertype that is only in a library jar (`JsonMappingException`, `ArgumentsAreDifferent`, `TreeTraversingParser`),
+58 are overloads that need the inference of generic methods (`Validate.notEmpty`, `TypeUtils.isAssignable`, matcher arguments), 12 are single cases
+(a member class inherited through an anonymous class in Math, `Format.format` with an unknown receiver, a comparator of an anonymous class, `toString` of an `Object`).
+
+Kafka 3.9.0 clients and streams (run 51863276244, 100 files with compiler errors): lost bodies in 57 of 43,368 calls with project text (start: 821),
+in lambdas 11 of 4,500 (start: 200), method references 2 of 775 (start: 11).
