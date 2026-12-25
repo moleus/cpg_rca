@@ -1,0 +1,107 @@
+name: RCA dataset
+
+on:
+  push:
+    branches:
+      - research/rca-dataset-2026-12-25
+    paths:
+      - research/dataset/RUN
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  JOERN_VERSION: v4.0.719
+  PROTOTYPE_COMMIT: a8b8ab1e203583dc11d686ac53a4e0bba29af1c9
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research
+      - run: python3 research/dataset/check_lines.py --work "$RUNNER_TEMP/repos" --out check-lines.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dataset-check-lines
+          path: check-lines.json
+          retention-days: 90
+
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      ids: ${{ steps.plan.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/dataset
+      - id: plan
+        run: python3 -c 'import json; print("ids=" + json.dumps([x["id"] for x in json.load(open("research/dataset/starter.json"))]))' | tee -a "$GITHUB_OUTPUT"
+
+  graph:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJson(needs.plan.outputs.ids) }}
+    env:
+      ID: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy networkx matplotlib pydot pandas graphviz
+      - name: Install Joern
+        run: |
+          curl -sSfL --retry 5 -o "$RUNNER_TEMP/joern.zip" "https://github.com/joernio/joern/releases/download/$JOERN_VERSION/joern-cli-linux-x86_64.zip"
+          unzip -q "$RUNNER_TEMP/joern.zip" -d "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/joern.zip"
+      - name: Sources of the buggy commit
+        run: |
+          python research/dataset/dataset.py checkout "$ID" "$RUNNER_TEMP/code"
+          python research/dataset/graph.py sources "$ID" "$RUNNER_TEMP/code" "$RUNNER_TEMP/src"
+      - name: Build and export the graph
+        run: |
+          export JAVA_OPTS=-Xmx12g
+          "$RUNNER_TEMP/joern-cli/joern-parse" "$RUNNER_TEMP/src" --language javasrc -o "$RUNNER_TEMP/cpg.bin" -J-Xmx12g
+          "$RUNNER_TEMP/joern-cli/joern-export" "$RUNNER_TEMP/cpg.bin" --repr all --format dot -o "$RUNNER_TEMP/export" -J-Xmx12g
+          mkdir -p "out/$ID"
+          mv "$RUNNER_TEMP/export/export.dot" "out/$ID/export.dot"
+          python research/dataset/graph.py stats "$ID" "out/$ID/export.dot" "out/$ID/graph.json"
+      - name: Run the prototype builder
+        run: |
+          git init -q prototype
+          git -C prototype fetch -q --depth 1 https://github.com/ch4t5ky/cpg_rca.git "$PROTOTYPE_COMMIT"
+          git -C prototype checkout -q FETCH_HEAD
+          mkdir -p "prototype/services/$ID"
+          cp "out/$ID/export.dot" "prototype/services/$ID/export.dot"
+          start=$SECONDS
+          code=0
+          (cd prototype && timeout 1500 /usr/bin/time -v python builder.py --services-dir services --output-dir output --service "$ID") > "out/$ID/builder.log" 2>&1 || code=$?
+          peak=$(sed -n 's/.*Maximum resident set size (kbytes): //p' "out/$ID/builder.log")
+          if [ -f "prototype/output/$ID/summary.json" ]; then summary=$(cat "prototype/output/$ID/summary.json"); else summary=null; fi
+          printf '{"exit_code": %d, "seconds": %d, "peak_kb": %d, "summary": %s}\n' "$code" "$((SECONDS - start))" "${peak:-0}" "$summary" > "out/$ID/builder.json"
+          cat "out/$ID/builder.json"
+          tail -c 20000 "out/$ID/builder.log" > "out/$ID/builder.tail"
+          mv "out/$ID/builder.tail" "out/$ID/builder.log"
+          tail -40 "out/$ID/builder.log"
+          if [ -d "prototype/output/$ID" ]; then tar -C prototype/output -czf "out/$ID/prototype-output.tar.gz" "$ID"; fi
+      - run: gzip -9 "out/$ID/export.dot"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graph-${{ matrix.id }}
+          path: out/${{ matrix.id }}
+          retention-days: 90
+          compression-level: 0

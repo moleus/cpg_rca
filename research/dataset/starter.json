@@ -1,0 +1,222 @@
+[
+ {
+  "id": "MCHECKSTYLE-347",
+  "project": "maven-checkstyle-plugin",
+  "methods_total": 236,
+  "hard": false,
+  "distance": 0,
+  "frames": 27,
+  "log_lines": 0,
+  "buggy_commit": "79cf845a7d4a775c99e3cd48adf6e14802172206",
+  "repo": "https://github.com/apache/maven-checkstyle-plugin.git"
+ },
+ {
+  "id": "MPIR-131",
+  "project": "maven-project-info-reports-plugin",
+  "methods_total": 243,
+  "hard": false,
+  "distance": 0,
+  "frames": 5,
+  "log_lines": 0,
+  "buggy_commit": "39567a1086b28ee70dbe32013871df18d96217ce",
+  "repo": "https://github.com/apache/maven-project-info-reports-plugin.git"
+ },
+ {
+  "id": "CHUKWA-154",
+  "project": "chukwa",
+  "methods_total": 980,
+  "hard": false,
+  "distance": 0,
+  "frames": 1,
+  "log_lines": 1,
+  "buggy_commit": "5547136c04ba595df98abc38b1c00b9ef39a87c0",
+  "repo": "https://github.com/apache/chukwa.git"
+ },
+ {
+  "id": "IVY-56",
+  "project": "ant-ivy",
+  "methods_total": 1167,
+  "hard": false,
+  "distance": 0,
+  "frames": 53,
+  "log_lines": 0,
+  "buggy_commit": "c08c2aa005f8b10ab31954dac3efdff88e07f0b5",
+  "repo": "https://github.com/apache/ant-ivy.git"
+ },
+ {
+  "id": "MSHADE-94",
+  "project": "maven-shade-plugin",
+  "methods_total": 205,
+  "hard": true,
+  "distance": 1,
+  "frames": 6,
+  "log_lines": 0,
+  "buggy_commit": "088fa83a9fc3dbedf4aa126bed01de79a73079f4",
+  "repo": "https://github.com/apache/maven-shade-plugin.git"
+ },
+ {
+  "id": "MASSEMBLY-964",
+  "project": "maven-assembly-plugin",
+  "methods_total": 547,
+  "hard": true,
+  "distance": 1,
+  "frames": 91,
+  "log_lines": 1,
+  "buggy_commit": "8fba93dd892e347b55b4e5efae0c59e82239d948",
+  "repo": "https://github.com/apache/maven-assembly-plugin.git"
+ },
+ {
+  "id": "FALCON-128",
+  "project": "falcon",
+  "methods_total": 1255,
+  "hard": true,
+  "distance": 1,
+  "frames": 25,
+  "log_lines": 3,
+  "buggy_commit": "518dc89528b73d5c65248db56a87518a255446b7",
+  "repo": "https://github.com/apache/falcon.git"
+ },
+ {
+  "id": "NUTCH-1968",
+  "project": "nutch",
+  "methods_total": 2133,
+  "hard": true,
+  "distance": 1,
+  "frames": 5,
+  "log_lines": 0,
+  "buggy_commit": "4732de9103a112e668e9ce2199c4e9ed2d57ed8e",
+  "repo": "https://github.com/apache/nutch.git"
+ },
+ {
+  "id": "SOLR-444",
+  "project": "solr",
+  "methods_total": 2696,
+  "hard": true,
+  "distance": 1,
+  "frames": 23,
+  "log_lines": 0,
+  "buggy_commit": "5bfe7bff4cd80cc9569f81e2f19243c1c106fa31",
+  "repo": "https://github.com/apache/solr.git"
+ },
+ {
+  "id": "ATLAS-33",
+  "project": "atlas",
+  "methods_total": 972,
+  "hard": true,
+  "distance": 2,
+  "frames": 60,
+  "log_lines": 2,
+  "buggy_commit": "155554e66600cf6d7598c30bf7051e4c5946f529",
+  "repo": "https://github.com/apache/atlas.git"
+ },
+ {
+  "id": "PIG-26",
+  "project": "pig",
+  "methods_total": 1022,
+  "hard": true,
+  "distance": 2,
+  "frames": 11,
+  "log_lines": 0,
+  "buggy_commit": "a1d6293708dd7d3e375e2642e96cd6bae0cc0172",
+  "repo": "https://github.com/apache/pig.git"
+ },
+ {
+  "id": "SUREFIRE-694",
+  "project": "maven-surefire",
+  "methods_total": 1081,
+  "hard": true,
+  "distance": 2,
+  "frames": 6,
+  "log_lines": 0,
+  "buggy_commit": "bcef96efb159d88f4d3896da60eaf94687a6e0f9",
+  "repo": "https://github.com/apache/maven-surefire.git"
+ },
+ {
+  "id": "HTTPCLIENT-1193",
+  "project": "httpcomponents-client",
+  "methods_total": 2240,
+  "hard": true,
+  "distance": 2,
+  "frames": 8,
+  "log_lines": 0,
+  "buggy_commit": "570aa9fa37c6f90fc142495df7419fd25ac2d397",
+  "repo": "https://github.com/apache/httpcomponents-client.git"
+ },
+ {
+  "id": "TEZ-274",
+  "project": "tez",
+  "methods_total": 2964,
+  "hard": true,
+  "distance": 2,
+  "frames": 10,
+  "log_lines": 0,
+  "buggy_commit": "a059ad48f4eb8d4fd112b6cfef8e4243e499d695",
+  "repo": "https://github.com/apache/tez.git"
+ },
+ {
+  "id": "GROOVY-60",
+  "project": "groovy",
+  "methods_total": 1447,
+  "hard": true,
+  "distance": 3,
+  "frames": 16,
+  "log_lines": 0,
+  "buggy_commit": "fb05612dbacbb9f73693dbe026c075876bdaf849",
+  "repo": "https://github.com/apache/groovy.git"
+ },
+ {
+  "id": "KNOX-297",
+  "project": "knox",
+  "methods_total": 2235,
+  "hard": true,
+  "distance": 3,
+  "frames": 220,
+  "log_lines": 0,
+  "buggy_commit": "99ba394a41db5c866c418760ee737720f358117c",
+  "repo": "https://github.com/apache/knox.git"
+ },
+ {
+  "id": "OWB-353",
+  "project": "openwebbeans",
+  "methods_total": 2369,
+  "hard": true,
+  "distance": 3,
+  "frames": 5,
+  "log_lines": 0,
+  "buggy_commit": "e57c6424b6d98ec8745367dd157d6956c784e09e",
+  "repo": "https://github.com/apache/openwebbeans.git"
+ },
+ {
+  "id": "SCM-597",
+  "project": "maven-scm",
+  "methods_total": 2588,
+  "hard": true,
+  "distance": 3,
+  "frames": 30,
+  "log_lines": 0,
+  "buggy_commit": "06c342ca00ac587cb5e2087aad7f070ddeaeeb3e",
+  "repo": "https://github.com/apache/maven-scm.git"
+ },
+ {
+  "id": "WHIRR-201",
+  "project": "whirr",
+  "methods_total": 246,
+  "hard": true,
+  "distance": 4,
+  "frames": 33,
+  "log_lines": 0,
+  "buggy_commit": "8119f725f052bc5be9579ac6ad060d1cf34f6f76",
+  "repo": "https://github.com/apache/whirr.git"
+ },
+ {
+  "id": "CONTINUUM-194",
+  "project": "continuum",
+  "methods_total": 415,
+  "hard": true,
+  "distance": 4,
+  "frames": 0,
+  "log_lines": 2,
+  "buggy_commit": "e037f4a883e192de9aa1a45b208ae2a0d091b106",
+  "repo": "https://github.com/apache/continuum.git"
+ }
+]
