@@ -67,3 +67,4 @@ A new error needs a minimal program that is proven by execution. An error of the
 4. Check: a store into an element of an array (`values[i] = x`) had no element, so its statement was reported as not used.
 5. Check: the content of an object that a constructor keeps is asked for without a node of the walk, so a statement like `out.write(x)` was reported as not used.
 6. Check: the condition of a loop was looked for by equal atoms, but the graph adds the conditions of `break` to it; now the smallest condition that has all atoms of the statement is taken.
+7. Check: mutants that keep the class of the test from loading are not judged, JUnit does not say where that failed.

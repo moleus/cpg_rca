@@ -399,6 +399,9 @@ class Bug:
             if time.time() > deadline:
                 y["verdict"] = "no time"
                 continue
+            if x.get("message", "").startswith("No tests found"):
+                y["verdict"] = "test class did not load"              # JUnit hides where that failed
+                continue
             if x["outcome"] == "PASS":
                 y["verdict"] = "changed nothing"
             calls = frozenset(map(tuple, x.get("calls", ()))) if x["outcome"] != "PASS" else frozenset()       # one walk for all that changed nothing
@@ -428,7 +431,7 @@ class Bug:
             y["statement"] = starts[0][:2] == (m, x["line"]) or lines[m, x["line"]] if m in cost else False
             y["line_share"] = round(sum(map(bool, lines.values())) / max(1, len(tried)), 3)
             if m not in cost and (key, "far") not in walks:
-                walks[key, "far"] = set(g.slice(starts, known, only=ran | seen, real=real, limit=1e9, budget=4 * 10 ** 6))
+                walks[key, "far"] = set(g.slice(starts, known, only=ran | seen, real=real, limit=1e9))
             y["verdict"] = "found" if m in cost else "far" if m in walks[key, "far"] else "lost"
             g.real = g.only = None
             if m not in cost or not y["statement"]:
