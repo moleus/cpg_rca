@@ -1,0 +1,33 @@
+name: Messages of the failing tests
+
+on:
+  push:
+    branches: [feature/java-source-graph]
+    paths: [.github/workflows/javagraph-messages.yml]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  messages:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          i=0
+          for run in 51654410774 51666407002 51674342629; do i=$((i+1)); gh run download $run -R "$GITHUB_REPOSITORY" -p 'records-*' -D records/$i; done
+          python3 - <<'PY'
+          import gzip, json
+          from pathlib import Path
+          files = {f.name.split(".")[0]: f for f in sorted(Path("records").rglob("*.json.gz"))}
+          out = {name: json.load(gzip.open(f, "rt")).get("messages", []) for name, f in files.items()}
+          Path("messages.json").write_text(json.dumps(out, indent=0, sort_keys=True, ensure_ascii=False))
+          print(len(out), sum(map(len, out.values())))
+          PY
+          ls -la messages.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: messages
+          path: messages.json
