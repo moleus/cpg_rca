@@ -144,3 +144,17 @@ the simplified FLUCCS (160 / 249 / 275), both inside the project, are at the lev
 * One hyperparameter set; no correction for multiple tests (`results2/pairs.csv` holds several hundred).
 * Reruns of the same ranker differ by up to 2 bugs in Top-10 with test-name features and by up to 14 without them
   (the order of text terms is not fixed, so floating point sums change). Differences below about 2 points are noise.
+
+## Control: permuted graph without test names (written before the run)
+
+Setting: no failing run, no test-name features, entry calls kept, same folds and candidates. Published numbers on hard
+bugs, Top-10: `flat_entry_notn` 192 of 621, `static_notn` 276. Variants: `static_notn`, `flat_entry_notn`,
+`static_perm_notn` (edge targets permuted over the project), `static_permfile_notn` (targets permuted among the edges
+whose target is in the same file). Two replicates: each with its own text term order (hash seed), three training seeds
+and, for the controls, its own permutation.
+
+Expectation: about half of the gain stays with permuted edges, as in the setting with names, so `static_perm_notn` near
+230 on hard bugs. Permutation inside the file keeps more, because the file of the target stays.
+
+Refutation of "the exact edges matter": `static_notn` is not better than `static_perm_notn` at Top-10 on hard bugs with
+exact McNemar p < 0.05, in either replicate.
