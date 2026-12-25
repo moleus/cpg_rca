@@ -183,3 +183,8 @@ proxy for the cause. Reports come from users, developers and test runs.
     reading, the same two second rankers as in 27 (fitted on the 2,675 sealed bugs, nothing is refitted). Primary: 10 new methods, `all` against `words`, exact paired
     test, two sided, threshold 0.05. Second: 30 new methods. Third: this check pooled with the 216 bugs of 30; neither set took part in the choice of the measure.
     Limit: the graph features of the first list were developed on these repositories, the second step was not. The result is reported whatever it is.
+34. Result of 33: 1,000 bugs, 552 without a cause in the first reading, 7 repositories. Primary, 10 new methods: 79 against 58, +40/-19, p = 0.0086, passed. 30 new methods:
+    151 against 123, +55/-27, p = 0.0026. Pooled with the 216 fresh bugs, 768 bugs of 38 repositories: 124 against 91, +63/-30, p = 8e-4, by project p = 0.004; 30 new
+    methods 229 against 188, +85/-44, p = 4e-4, by project 5e-4. Without the graph the list needs x1.7 [1.4; 2.2] and x1.5 [1.3; 1.7] methods for the same coverage.
+    The effect is smaller than in the test of 21 (x2.1 and x1.7), as usual after a choice; the pooled numbers of this item are the ones to quote.
+    Closeness to the answers against its permuted control alone: 79 and 71, p = 0.29, not proved here either.

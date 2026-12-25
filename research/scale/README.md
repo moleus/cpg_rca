@@ -96,8 +96,16 @@ new methods that the list without the graph must show to contain as many causes,
 | 30 | 152 / 213 | x1.7 [1.4; 1.9] | 17/2, 2e-4 | 129 / 167 | x1.6 [1.3; 1.8] |
 | 60 | 240 / 279 | x1.35 [1.2; 1.65] | 13/4, 9e-3 | 196 / 235 | x1.5 [1.3; 1.9] |
 
-Registered check of the row "10 new methods" on 43 repositories that no earlier step used (PROTOCOL 26 to 30): 216 bugs left after the first reading, 45 against 33,
-+23/-11, p = 0.058, x2.0 [1.2; 2.7]. The threshold 0.05 is not reached; the size is the same as in the table.
+The measure was defined after the test, so it was checked on two sets that took no part in its choice (PROTOCOL 26 to 34, rule fixed before the data):
+
+| bugs without a cause in the first reading | new methods | no graph / graph | won/lost | p | by project | no graph needs |
+|---|---:|---:|---:|---:|---:|---|
+| 216, fresh repositories (31) | 10 | 33 / 45 | +23/-11 | 0.058, not passed | 0.058 | x2.0 [1.2; 2.7] |
+| 552, development repositories (7) | 10 | 58 / 79 | +40/-19 | 0.0086, passed | 0.079 | x1.7 [1.4; 2.1] |
+| **768, both** | 10 | 91 / 124 | +63/-30 | **8e-4** | **0.004** | **x1.7 [1.4; 2.2]** |
+| **768, both** | 30 | 188 / 229 | +85/-44 | **4e-4** | **5e-4** | **x1.5 [1.3; 1.7]** |
+
+The rankers of the second list were fitted on other repositories only. The graph features of the first list were developed on the seven repositories.
 
 For the first list the saving is smaller: 1,540 against 1,456 of 3,824 bugs with 30 methods, x1.20 [1.13; 1.27].
 
