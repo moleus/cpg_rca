@@ -41,6 +41,8 @@ LITERAL = {"string_literal": "T:String", "true": "T:boolean", "false": "T:boolea
            "text_block": "T:String", "instanceof_expression": "T:boolean"}
 EFFECTS = {"method_invocation", "object_creation_expression", "assignment_expression", "update_expression"}
 SHIFTS = {"<<", ">>", ">>>"}
+STATEMENTS = {"block", "switch_block_statement_group", "constructor_body", "labeled_statement", "if_statement", "for_statement",
+              "enhanced_for_statement", "while_statement", "do_statement"}
 LOGIC = {"==", "!=", "<", ">", "<=", ">=", "&&", "||"}
 SKIP = {"class_body", "line_comment", "block_comment", "type_identifier", "generic_type", "modifiers", "annotation", "marker_annotation",
         "class_literal", "this", "super"} | set(TYPES)
@@ -111,6 +113,7 @@ class Method:
         self.functions, self.function_of = [], {}         # parameters of every lambda; node -> its number
         self.hints = {}                                   # variable without a written type -> shape of its value
         self.matched = EMPTY, set()                       # value that the patterns read now test: atoms, objects
+        self.values, self.yielded = {}, []                # switch -> atoms of its value; (atoms, ctrl, shape) of the values of arms
         self.aliases = {}                                 # variable -> roots of the objects it can be
         self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
         self.labels = []                                  # atoms of the labels and guards of the switches that are read now
@@ -139,8 +142,26 @@ class Method:
             for b in bodies:
                 _, more = self.visit(b, ctrl)
                 ctrl = merge(ctrl, more)
+        self.fill_values()
         self.facts = Facts(params, self.types, self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores,
                            self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints)
+
+    def fill_values(self):
+        """Replace every mark ('w', switch) by the value of that switch."""
+        if not self.values:
+            return
+
+        def full(atoms):
+            marks = [a for a in atoms if a[0] == "w"]
+            return atoms.difference(marks).union(*[full(self.values.get(a[1], EMPTY)) for a in marks]) if marks else atoms
+        self.defs.update({x: [d._replace(atoms=full(d.atoms)) for d in ds] for x, ds in self.defs.items()})
+        self.writes[:] = [w._replace(atoms=full(w.atoms)) for w in self.writes]
+        self.calls.update({i: c._replace(recv=full(c.recv), args=tuple(map(full, c.args))) for i, c in self.calls.items()})
+        self.returns[:] = [d._replace(atoms=full(d.atoms)) for d in self.returns]
+        self.throws[:] = [d._replace(atoms=full(d.atoms)) for d in self.throws]
+        self.spots[:] = [s._replace(atoms=full(s.atoms)) for s in self.spots]
+        self.stores[:] = [(r, full(atoms), ctrl) for r, atoms, ctrl in self.stores]
+        self.conds[:] = [full(c) for c in self.conds]
 
     def declare(self, name, ty, args=()):
         x, k = name, 2
@@ -225,6 +246,8 @@ class Method:
             return "!" if "!" in (a, b) else a if a == b else "%%%d:%s%s" % (len(a), a, b)
         if t == "lambda_expression":
             return self.yields.get(n.id, "\\!")
+        if t == "switch_expression":
+            return self.yields.get(n.id, "!")
         if t.endswith("integer_literal"):
             return "T:long" if text(n)[-1] in "lL" else "T:int"
         if t.endswith("floating_point_literal"):
@@ -278,6 +301,8 @@ class Method:
         if t == "identifier":
             x = text(n)
             return frozenset([("v", self.scope[x])]) if x in self.scope else frozenset([("f", "", x)])
+        if t == "switch_expression":
+            return frozenset([("w", n.id)])
         if t == "lambda_expression":
             outer = self.scope
             self.scope = dict(outer)
@@ -455,7 +480,7 @@ class Method:
             self.returns.append(Def(frozenset([("t",)]) if own else self.uses(n), ctrl, line))
         if t == "throw_statement" and not self.lambdas:
             self.throws.append(Def(self.uses(n), ctrl, line))
-        if t in ("return_statement", "throw_statement", "break_statement", "continue_statement", "yield_statement"):
+        if t in ("return_statement", "throw_statement", "break_statement", "continue_statement"):
             if not self.lambdas:
                 self.exits.append((t, label_of(n), ctrl))
             for c in n.named_children:
@@ -482,6 +507,20 @@ class Method:
             return False, ()
         if t in ("type_pattern", "record_pattern_component"):
             self.pattern(n, ctrl)
+        if t == "yield_statement":
+            value = inner(n)
+            self.visit(value, ctrl)
+            self.yielded.append((self.uses(value), ctrl, self.recv(value)))
+            if not self.lambdas:
+                self.exits.append((t, None, ctrl))
+            return not self.lambdas, ()
+        if t == "switch_rule":
+            result = self.generic(n, ctrl)
+            body = n.named_children[-1]
+            if body.type == "expression_statement":           # case x -> value;
+                value = inner(body)
+                self.yielded.append((self.uses(value), ctrl, self.recv(value)))
+            return result
         if t == "switch_label":
             for c in n.named_children:
                 self.visit(c, ctrl)
@@ -508,6 +547,9 @@ class Method:
         if t == "ternary_expression" or t == "binary_expression" and n.child_by_field_name("operator").type in ("&&", "||"):
             self.choice(n, ctrl)
             return False, ()
+        return self.generic(n, ctrl)
+
+    def generic(self, n, ctrl):
         leaves, more = False, ()
         for c in n.named_children:
             a, b = self.visit(c, ctrl)
@@ -549,6 +591,7 @@ class Method:
         if n.type not in LOOPS:
             self.matched = self.uses(head), self.objects(head)
         inner, k, exits, labels = ctrl, None, len(self.exits), len(self.labels)
+        arms = len(self.yielded)
         outer = dict(self.scope)
         for x in n.children_by_field_name("init"):
             self.visit(x, ctrl)
@@ -575,9 +618,19 @@ class Method:
         else:
             self.conds[k] = self.conds[k].union(*self.labels[labels:])      # what selects the arm
             del self.labels[labels:]
+            if n.parent.type not in STATEMENTS:                             # the switch has a value
+                self.end_switch(n, k, inner, arms)
             self.exits[exits:] = [x for x in self.exits[exits:] if x[:2] != ("break_statement", None)]
         self.scope = outer
         return leaves, merge(inner[len(ctrl):], more) if leaves else ()
+
+    def end_switch(self, n, k, inner, first):
+        """The value is one of the values of the arms; what selects the arm is a part of it."""
+        mine = self.yielded[first:]
+        del self.yielded[first:]
+        chosen = [self.conds[x] for _, ctrl, _ in mine for x in ctrl if x not in inner]
+        self.values[n.id] = self.conds[k].union(*[atoms for atoms, _, _ in mine], *chosen)
+        self.yields[n.id] = self.one_of([shape for _, _, shape in mine] or ["!"])
 
     def end_loop(self, n, k, inner, first):
         """A jump out of a loop decides whether the next pass runs, so it controls the whole body, also the part above the jump."""
