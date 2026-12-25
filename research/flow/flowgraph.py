@@ -662,6 +662,8 @@ class FlowGraph:
 
     def texts(self, mid, shape):
         """toString methods that run when the object becomes text."""
+        if shape[:1] == "|":                                   # ?: and switch: the text of the arm that was taken
+            return list(dict.fromkeys(m for x in self.facts(mid).choices[int(shape[1:])] for m in self.texts(mid, x)))
         name, args, at = self.typed(mid, shape)
         if not name or name.rstrip("[]") in WIDER or name in FINAL or name.endswith("[]"):
             return []
@@ -671,9 +673,12 @@ class FlowGraph:
         if name == "Object" or self.bound(name, at, mid):
             return self.on_objects("toString")
         out = list(self.foreign(self.library(name, at), "toString", 0))
-        for a in args:
+        left = list(args)
+        while left:                                            # a library object shows everything it holds, at any depth
+            a = left.pop()
             u = self.named(a[0], at, mid) if a[0] else -1
             out += self.on_objects("toString", u) if u >= 0 else []
+            left += a[1]
         return out
 
     def elements(self, mid, shape):
@@ -1013,6 +1018,8 @@ class FlowGraph:
 
     def touched(self, mid, call, shape, receiver):
         """Groups of the methods of one object that the library can run during the call."""
+        if shape[:1] == "|":
+            return list(dict.fromkeys(g for x in self.facts(mid).choices[int(shape[1:])] for g in self.touched(mid, call, x, receiver)))
         name, args, at = self.typed(mid, shape)
         if not name and receiver and call in ("equals", "hashCode", "compareTo", "toString"):
             return [self.object_group(call)]          # the type was not found out: an object of any class
