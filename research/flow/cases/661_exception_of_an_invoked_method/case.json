@@ -1,0 +1,1 @@
+{"feature": "exception of a method run by Method.invoke", "comment": "it reaches the catch as InvocationTargetException"}

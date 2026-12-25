@@ -1977,12 +1977,20 @@ class FlowGraph(JdkTyping):
                 if i not in calls:
                     for t in self.targets(mid, i):
                         entered[t].append(mid)
-        found = set(out)
+        found, groups = set(out), set()
         while out:
-            for m in entered[out.pop()]:
-                if m not in found:
-                    found.add(m)
-                    out.append(m)
+            m = out.pop()
+            through = entered[m]
+            for g in () if hidden else self.member_of.get(m, ()):     # a library that runs the method passes its exception on:
+                if g not in groups:                                   # Method.invoke, forEach
+                    groups.add(g)
+                    through = through + [c for c, i in self.group_callers[g] if i not in self.facts(c).swallowed[0]]
+            for c in through:
+                if c not in found:
+                    found.add(c)
+                    out.append(c)
+        if not hidden:
+            self.raising_groups = groups
         return found
 
     # ---------- the walk ----------
@@ -2156,17 +2164,27 @@ class FlowGraph(JdkTyping):
         for t in ts:                                       # the first use of a class: its initialization may have thrown
             if self.s.m_type[t] != self.s.m_type[mid]:
                 self.raising_initializers(self.s.m_type[t], cost + STEP["before"])
-        if any(self.raises(t) for t in ts):
+        if any(self.raises(t) for t in ts) or self.run_raising(mid, i):
             self.push(("Y", mid, i, up), cost + STEP["raise"])
         call = self.facts(mid).calls.get(i)
         if call and (not ts or (mid, i) in self.open):     # code without a source can always throw: what it is given decides
             self.push(("C", mid, i, up), cost + STEP["raise"])
             self.conditions(mid, call.ctrl, cost + STEP["raise"], up)
 
+    def run_raising(self, mid, i):
+        """Groups of methods that a library can run during the call and that can end with an exception."""
+        if self.raising is None:
+            self.raising = self.find_raising()
+        return [g for g in self.lib.get((mid, i), ()) if g in self.raising_groups]
+
     def go_Y(self, cost, mid, i, up):
         for t in self.targets(mid, i):
             if self.raises(t):
                 self.push(("X", t), cost)
+        for g in self.run_raising(mid, i):
+            for m in self.groups[g]:
+                if self.raises(m):
+                    self.push(("X", m), cost + self.steps[g])
         c = self.facts(mid).calls[i]
         self.atoms(mid, c.recv.union(*c.args), cost, up)
         self.conditions(mid, c.ctrl, cost, up)
