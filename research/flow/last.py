@@ -116,7 +116,7 @@ def tables(out, records, zips):
     def work(name):
         np.savez_compressed(out / f"{name}.npz", **table(bench.opened(store, name), json.load(gzip.open(files[name], "rt"))))
         print(name, flush=True)
-        return name
+        return [name]
     names = sorted(n for n in store.bugs if n in files)
     done = bench.split(names, int(os.environ.get("BENCH_JOBS", os.cpu_count())), work)
     print(len(done), "of", len(store.bugs))
