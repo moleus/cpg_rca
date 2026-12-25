@@ -19,7 +19,7 @@ Note, 16:10 MSK. The first attempt (run 51767519720) was stopped before any trai
 the same conditions again on every path. No ranks were computed or seen. Since then the graph was corrected further on test programs and on Defects4J (choice of overloads, blocks with
 equal names, library parents, callbacks through library objects) and the walk visits every condition once. The recount is started again with this graph and the same four expectations.
 
-Note, 16:45 MSK. Started a third time, again before any training and without seeing ranks (3 of 136 tables were ready). The strict check of data dependences on Defects4J found one more
+Note, 16:30 MSK. Started a third time, again before any training and without seeing ranks (3 of 136 tables were ready). The strict check of data dependences on Defects4J found one more
 defect: when a project has its own `Writer`, `List` or `Map`, the content of a library object of that type was lost. Two dev bugs (CASSANDRA-6413, ZOOKEEPER-1576) added the calls
 that follow a log line and the other methods with the name of a frame without a line.
 
