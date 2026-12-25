@@ -5,13 +5,13 @@ on:
     branches:
       - research/rca-fuzz-2026-12-25
     paths:
-      - research/flow/FUZZ
+      - research/flow/RANDOM
 
 permissions:
   contents: read
 
 jobs:
-  # research/flow/FUZZ: from=, minutes=, machines= (at most 6), off= (constructs that are switched off), task= (run, reduce, faults, coverage)
+  # research/flow/RANDOM: from=, minutes=, machines= (at most 6), off= (constructs that are switched off), task= (run, reduce, faults, coverage)
   plan:
     runs-on: ubuntu-24.04
     outputs:
@@ -20,11 +20,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: research/flow/FUZZ
+          sparse-checkout: research/flow/RANDOM
           sparse-checkout-cone-mode: false
       - id: plan
         run: |
-          . research/flow/FUZZ
+          . research/flow/RANDOM
           echo "matrix=[$(seq -s, 0 $((${machines:-6} > 6 ? 5 : ${machines:-6} - 1)))]" >> "$GITHUB_OUTPUT"
 
   fuzz:
@@ -50,7 +50,7 @@ jobs:
           java-version: '21'
       - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
       - run: |
-          . research/flow/FUZZ
+          . research/flow/RANDOM
           mkdir -p out classes
           export FUZZ_CLASSES=$PWD/classes
           javac -d classes research/flow/fuzz/Runner.java research/flow/fuzz/zz/P.java
