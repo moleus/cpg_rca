@@ -199,7 +199,7 @@ def test(name, library, project, method, allowed, jars):
     root = next(m for m in range(snap.n) if snap.m(m)[M_NAME] == "main")
     held += ["prune.possible"] if m in prune.possible(graph, [root], set()) else []
     error = (built.stderr + done.stderr).strip()[-300:]
-    print(f"{name}: ran {ran}, the rule allows it {allowed}{'  <- RULE REFUTED' if ran and not allowed else ''}{'  <- LOST' if ran and not held else ''}; the graph has it in {held}"
+    print(f"{name}: ran {ran}, the rule allows it {allowed}{'  <- RULE REFUTED' if ran and not allowed else ''}{'  <- LOST' if ran and 'prune.possible' not in held else ''}; the graph has it in {held}"
           + (f"; ERROR {error}" if error else ""))
 
 
