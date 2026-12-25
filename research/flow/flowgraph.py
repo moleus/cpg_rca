@@ -1221,6 +1221,10 @@ class FlowGraph:
             F = self.facts(mid)
             if F.types.get(rest):
                 return F.types[rest], F.args.get(rest, ()), tid
+            if rest in F.hints:
+                got = self.typed(mid, F.hints[rest], depth + 1)
+                if got[0]:
+                    return got
             for d in F.defs.get(rest, ()):
                 code = [a for a in d.atoms if a[0] == "i"]
                 got = self.typed(mid, code[0][1], depth + 1) if code else none

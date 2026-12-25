@@ -26,8 +26,8 @@ Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
 Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line")
 Spot = namedtuple("Spot", "start end atoms ctrl")
-Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions")
-EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [])
+Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints")
+EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {})
 EMPTY = frozenset()
 CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
 MEMBER_NAME = re.compile(r"[a-z_$][\w$]*")
@@ -91,6 +91,7 @@ class Method:
         self.loads = []                                   # (shape, ctrl) of every X in X.field: the class X may be loaded here
         self.choices = []                                 # shapes of a value that is one of several expressions, see the shape '|i'
         self.functions, self.function_of = [], {}         # parameters of every lambda; node -> its number
+        self.hints = {}                                   # variable without a written type -> shape of its value
         self.aliases = {}                                 # variable -> roots of the objects it can be
         self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
         self.labels = []                                  # atoms of the labels and guards of the switches that are read now
@@ -120,7 +121,7 @@ class Method:
                 _, more = self.visit(b, ctrl)
                 ctrl = merge(ctrl, more)
         self.facts = Facts(params, self.types, self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores,
-                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions)
+                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints)
 
     def declare(self, name, ty, args=()):
         x, k = name, 2
@@ -567,7 +568,10 @@ class Method:
                 name = p[0].child_by_field_name("name") if p else None
                 if name is not None:
                     ty = [x for x in p[0].named_children if x.type == "catch_type"]
-                    x = self.declared(name, ty[0].named_children[0] if ty and ty[0].named_children else None)
+                    kinds = [k for k in ty[0].named_children if not k.type.endswith("comment")] if ty else []
+                    x = self.declared(name, kinds[0] if len(kinds) == 1 else None)
+                    if len(kinds) > 1:                        # catch (A | B e): e has the common supertype
+                        self.hints[x] = self.one_of(["T:" + base_type(k) for k in kinds])
                     self.defs.setdefault(x, []).append(Def(source, merge(ctrl, guards), c.start_point[0] + 1))
                 k = self.cond(source)
                 a, b = self.visit(c.child_by_field_name("body"), merge(ctrl, (k,)))
