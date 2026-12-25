@@ -1912,7 +1912,8 @@ class FlowGraph:
                     self.push(("M", t, k), cost + STEP["out"])
                     c = self.facts(m).calls[i]
                     self.touch(m, cost + extra)
-                    self.atoms(m, frozenset().union(*c.args), cost + STEP["out"], up if place[0] == "L" else True)
+                    given = c.recv.union(*c.args) if len(self.targets(m, i)) > 1 else frozenset().union(*c.args)
+                    self.atoms(m, given, cost + STEP["out"], up if place[0] == "L" else True)
                     self.conditions(m, c.ctrl, cost + STEP["out"], up if place[0] == "L" else True)
 
     def constant_of_own_class(self, mid, owner, atoms, ctrl):
@@ -1955,6 +1956,8 @@ class FlowGraph:
             if call:
                 self.conditions(c, call.ctrl, step, True)
                 self.preceding(c, call.line, step, True)
+                if len(self.targets(c, i)) > 1:                        # the class of the receiver chooses the body
+                    self.atoms(c, call.recv, step, True)
             self.push(("E", c), step)
 
     def sites(self, mid):
