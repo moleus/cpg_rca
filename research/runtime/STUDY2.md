@@ -255,3 +255,11 @@ refuted by the rule. The graph on top of all run-time sources: +15 and +9, p = 0
 
 A source that is useless alone becomes useful next to another one: normal runs do not point to the cause, but they show which of the executed methods are ordinary.
 Limits: one test stands for the failed request, the developer tests stand for normal work, and the failing run must be recorded.
+
+## How many normal runs are needed (written before the run)
+
+The gain of TAS uses all developer tests as normal runs (median above a thousand). Here only k random ones are known, k = 3, 10, 30, 100, 1000, all. The records
+hold the number of tests per method, so the sample is drawn per method (hypergeometric); methods of one test are not kept together. Control `perm`: the facts of all
+normal runs, permuted between the methods that the failing run executed. Same 818 bugs, two seed sets. Compared with TA (378 / 376 hard bugs in Top-10).
+Expected: `perm` gives no gain over TA (below 10 bugs); 100 runs keep at least half of the gain of all runs; 3 runs give less than a third.
+Refuted if a stated bound is missed in both seed sets.

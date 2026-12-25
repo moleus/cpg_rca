@@ -48,7 +48,7 @@ jobs:
       max-parallel: 20
       matrix:
         replicate: [1, 2]
-        variant: [T, TG, TR, TGR, TA, TGA, TAD, TGAD, TAS, TGAS, TADS, TGADS]
+        variant: [N3, N10, N30, N100, N1000, Nall, Nperm]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

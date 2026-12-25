@@ -9,6 +9,7 @@ import collections
 import glob
 import gzip
 import json
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -22,6 +23,31 @@ import rank2
 LETTER = {"T": ("F", "E", "N"), "G": ("GS",), "R": ("R",), "A": ("E1",), "D": ("OR",), "S": ("R", "SP1", "FQ")}
 NAMES = ("T", "TG", "TR", "TGR", "TA", "TGA", "TAD", "TGAD", "TAS", "TGAS", "TADS", "TGADS")
 VARIANTS = {k: tuple(dict.fromkeys(g for c in k for g in LETTER[c])) for k in NAMES}
+# Number of recorded normal runs; perm: all of them, permuted between the methods of the failing run.
+SAMPLES = (3, 10, 30, 100, 1000)
+VARIANTS |= {f"N{k}": ("F", "E", "N", "E1", f"SN{k}") for k in (*SAMPLES, "all", "perm")}
+
+
+def normal(rec, q, e1, ep, passing, n, k, rng):
+    """What k random normal runs tell about the methods. Each method is thinned on its own, so runs share no methods beyond chance."""
+    if k != "all":
+        seen = rng.hypergeometric(ep.astype(int), (passing - ep).astype(int), min(k, passing)) if k != "perm" else ep
+        size = min(k, passing) if k != "perm" else passing
+    else:
+        seen, size = ep, passing
+    now, usual = np.zeros(n), np.zeros(n)
+    for m, v in q.items():
+        now[m] = v[0]
+    for m, (count, tests) in rec["counts"].items():
+        usual[int(m)] = count / max(1, tests)
+    usual = np.where(seen > 0, usual, 0)
+    ratio = np.where(now > 0, np.log1p(now) - np.log1p(usual), 0)
+    out = np.hstack([rank2.spectrum_features(e1, seen.astype(float), 1, max(1, size)),
+                     np.column_stack([seen > 0, np.log1p(now), np.log1p(usual), ratio, np.abs(ratio)])]).astype(np.float32)
+    if k == "perm":
+        ran = np.flatnonzero(e1 > 0)
+        out[ran] = out[rng.permutation(ran)]
+    return out
 
 
 def frequency(rec, q, n):
@@ -53,9 +79,11 @@ def build_one(job):
                                       np.zeros(n), ep, 1, passing, np.random.default_rng(0))
     q = {int(k): v for k, v in trace["runs"][0]["nodes"].items()}
     name = f"{rec['project']}-{rec['bug']}"
+    rng = np.random.default_rng(sum(map(ord, rec["project"])) * 1000 + rec["bug"] + int(os.environ.get("PYTHONHASHSEED", 0)))
+    runs = {f"SN{k}": normal(rec, q, extra["e1"], np.minimum(ep, passing), passing, n, k, rng) for k in (*SAMPLES, "all", "perm")}
     np.savez_compressed(Path(out) / f"{name}.npz", y=y, train=train, F=groups["F"], E=groups["E"], GS=groups["GS"], R=groups["R"],
                         N=control.near_features(rec["methods"], rec["entry"]), E1=more["E1"], OR=more["OR"],
-                        SP1=rank2.spectrum_features(extra["e1"], ep, 1, passing), FQ=frequency(rec, q, n))
+                        SP1=rank2.spectrum_features(extra["e1"], ep, 1, passing), FQ=frequency(rec, q, n), **runs)
     Path(out, f"{name}.json").write_text(json.dumps(info))
     return 1
 
