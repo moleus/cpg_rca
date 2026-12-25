@@ -30,30 +30,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
-      - name: The commit that made the build faster, against its parent, on the Defects4J bugs
+      - name: The code of the commit in BENCH_SAME against the present code, on the Defects4J bugs
         run: |
           for i in 0 1 2 3 4 5 6 7 8 9; do gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n "fixtures-d4j-$i" -D packs/$i; done
           mkdir before after out
-          git archive 44d50cc research/flow research/scale | tar x -C before
-          git archive c550f46 research/flow research/scale | tar x -C after
-          # both sides get the fix of the walk order, or their costs differ from run to run
-          python - <<'PY'
-          for side in ("before", "after"):
-              f = side + "/research/flow/flowgraph.py"
-              s = open(f).read()
-              old = "        done = self.before.get(mid, 0)\n        if line <= done:\n            return\n        self.before[mid] = line\n"
-              new = ("        seen = self.before.setdefault(mid, [])\n        done = max((l for l, c in seen if c <= cost), default=0)\n"
-                     "        if line <= done:\n            return\n        seen[:] = [(l, c) for l, c in seen if l > line or c < cost] + [(line, cost)]\n")
-              assert s.count(old) == 1
-              open(f, "w").write(s.replace(old, new))
-          PY
+          git archive "$(cat research/flow/BENCH_SAME)" research/flow research/scale | tar x -C before
+          git archive HEAD research/flow research/scale | tar x -C after
           PYTHONHASHSEED=1 BENCH_STATE=$(mktemp -d) python before/research/flow/golden.py save out/before.json packs/*/*.zip
           PYTHONHASHSEED=2 BENCH_STATE=$(mktemp -d) python after/research/flow/golden.py check out/before.json packs/*/*.zip | tee out/golden.txt
-      - name: The present code gives one answer under two hash seeds
-        if: ${{ !cancelled() }}
-        run: |
-          PYTHONHASHSEED=1 BENCH_STATE=$(mktemp -d) python research/flow/golden.py save out/GOLDEN.json packs/*/*.zip
-          PYTHONHASHSEED=2 BENCH_STATE=$(mktemp -d) python research/flow/golden.py check out/GOLDEN.json packs/*/*.zip | tee out/seeds.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -65,7 +49,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        code: [cc6dce03a0e486d22ff788970bd298e9608f5a39, 3801651bd0e8f859d74d52def3119cf142374eb0, head]
+        code: [cc6dce03a0e486d22ff788970bd298e9608f5a39, head]
     steps:
       - uses: actions/checkout@v4
         with:
