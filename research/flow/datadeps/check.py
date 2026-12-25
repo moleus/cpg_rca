@@ -33,7 +33,7 @@ class Walk(FlowGraph):
     """The graph with a walk that can be limited to data: no conditions, no reasons why a method runs, no exceptions."""
     data_only = False
     statements = property(lambda self: self.__dict__.setdefault("kept_statements", {}))
-    used = frozenset()                # calls that the walk used without a node of their own
+    used = frozenset()                # calls and places that the walk used without a node of their own
 
     def push(self, node, cost):
         if not (self.data_only and node[0] in "EKQXY"):
@@ -65,6 +65,7 @@ class Walk(FlowGraph):
         super().given(sites, k, cost)
 
     def changes(self, place, direct, cost, up):
+        self.used.add(place)                                        # the content of a kept object is asked for without a node
         self.used.update((m, i) for m, i, k in self.passed.get(place, ()) if any(self.fills(t, k) for t in self.targets(m, i)))
         super().changes(place, direct, cost, up)
 
@@ -75,7 +76,7 @@ class Walk(FlowGraph):
             self.statements[m, line] = self.statement(m, line)
             self.real = real
         nodes, calls = self.statements[m, line]
-        return None if not nodes and not calls else any(n in self.best for n in nodes) or any(c in self.used for c in calls)
+        return None if not nodes and not calls else any(n in self.best or n in self.used for n in nodes) or any(c in self.used for c in calls)
 
     def statement(self, m, line):
         """Nodes of the walk and calls that stand for the smallest statement with the line."""
@@ -110,11 +111,12 @@ class Walk(FlowGraph):
                 for r in (c.root,) + (c.roots if c.name in FILL else ()):
                     for p in self.holders(m, r) if r else ():
                         content(p)
-        for s in spots:
-            for k, atoms in enumerate(F.conds):
-                if atoms == s.atoms:
-                    either("Q", m, k)
         words = set(re.findall(r"\w+", " ".join(self.text[self.s.path(m)][a - 1:b])))
+        for s in spots if words & {"if", "while", "for", "switch", "case", "do"} else ():
+            wider = [(len(atoms), k) for k, atoms in enumerate(F.conds) if s.atoms and s.atoms <= atoms]        # the condition of a loop also has the conditions of its breaks
+            for n, k in wider:
+                if n == min(wider)[0]:
+                    either("Q", m, k)
         for root, atoms, ctrl in F.stores:                          # an element of an array; the facts do not keep its line
             if str(root[-1]).split("~")[0] in words and any(s.atoms <= atoms for s in spots):
                 for p in self.holders(m, root):
