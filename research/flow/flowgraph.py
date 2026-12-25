@@ -723,13 +723,13 @@ class FlowGraph:
                         for p in self.keepers(mid, a):
                             flows[p].add(place)
         self.flows = flows
-        self.spread(bits)
+        self.spread(bits, self.can_hold)
         sets = {}
         for b in set(bits.values()):
             sets[b] = [t for t in range(b.bit_length()) if b >> t & 1]
         self.held_by = {p: sets[b] for p, b in bits.items() if b}
 
-    def spread(self, bits):
+    def spread(self, bits, fits):
         """Carry sets (bits of a number) from place to place along the flows of objects."""
         front, fit = list(bits), {}
         while front:
@@ -737,7 +737,7 @@ class FlowGraph:
             for q in self.flows.get(p, ()):
                 if bits[p] & ~bits[q]:
                     if q not in fit:
-                        fit[q] = self.can_hold(q)
+                        fit[q] = fits(q)
                     if fit[q]:
                         bits[q] |= bits[p]
                         front.append(q)
@@ -768,6 +768,7 @@ class FlowGraph:
     def link_functions(self):
         """A call on an object that holds a function runs that function with the arguments of the call."""
         self.invocations = defaultdict(list)        # lambda (method, number) -> calls that run it
+        self.walked = defaultdict(list)             # lambda -> (method, what a library walks over to feed it)
         self.lambda_params = {(mid, name): (f, k) for mid in range(self.s.n) for f, names in enumerate(self.facts(mid).functions)
                               for k, name in enumerate(names)}
         number, bits = {}, defaultdict(int)
@@ -777,18 +778,28 @@ class FlowGraph:
         functions = list(number)
         if not functions:
             return
-        self.spread(bits)
+        self.spread(bits, lambda place: True)        # a function can also be kept as an interface of the project
         for mid in range(self.s.n):
             for i, c in self.facts(mid).calls.items():
-                if c.name in NOT_INVOKING or c.name[0] == "<" or not c.root or self.targets(mid, i) and (mid, i) not in self.open or self.container(
-                        self.typed(mid, c.where)[0]):
+                if c.name in NOT_INVOKING or c.name[0] == "<":
                     continue
-                held = 0
-                for p in self.keepers(mid, c.root):
-                    held |= bits.get(p, 0)
-                for k in range(held.bit_length()):
-                    if held >> k & 1:
-                        self.invoke(mid, i, functions[k])
+                library = not self.targets(mid, i) or (mid, i) in self.open
+                if c.root and (library or any(self.s.m(t)[M_FLAGS] & F_ABSTRACT for t in self.targets(mid, i))) and not self.container(
+                        self.typed(mid, c.where)[0]):
+                    for f in self.held_functions(mid, [c.root], bits, functions):
+                        self.invoke(mid, i, f)
+                if library:                                   # list.forEach(show): the library runs the lambda with what it walks over
+                    for f in self.held_functions(mid, [r for r in c.roots if r], bits, functions):
+                        if f[0] == "lambda":
+                            self.invocations[f[1:]].append((mid, i))
+                            self.walked[f[1:]].append((mid, c.recv))
+
+    def held_functions(self, mid, roots, bits, functions):
+        held = 0
+        for root in roots:
+            for p in self.keepers(mid, root):
+                held |= bits.get(p, 0)
+        return [functions[k] for k in range(held.bit_length()) if held >> k & 1]
 
     def container(self, name):
         """A library type that keeps objects: a call on it is not a call of a function that it keeps."""
@@ -1722,6 +1733,9 @@ class FlowGraph:
         if (mid, name) in self.lambda_params:
             f, k = self.lambda_params[mid, name]
             self.given(self.invocations.get((mid, f), ()), k, cost)
+            for m, atoms in self.walked.get((mid, f), ()):
+                self.touch(m, cost + STEP["library"])
+                self.atoms(m, atoms, cost + STEP["library"], True)
         if up and name in F.params:
             k = F.params.index(name)
             sites, groups = self.sites(mid)
