@@ -13,6 +13,9 @@ public class Main {
         }
     }
 
+    static final Object CHOSEN = new String(SQUARES.length > 3 ? "a" : "b");
+    final Object chosen = new StringBuilder(SQUARES.length > 3 ? "a" : "b");        // PAIR S <clinit> <init> SQUARES
+
     static int square() {
         return SQUARES[3];                      // PAIR A <clinit> square ; PAIR S <clinit> square SQUARES
     }

@@ -99,6 +99,13 @@ def study(name, limit, jobs):
             files += [(prefix + p.relative_to(root).as_posix(), p.read_bytes()) for p in sorted(root.rglob("*.java"))]
         cp = export(work, "cp.test")
         r["trigger"] = test = export(work, "tests.trigger").split("\n")[0].split("::")
+        file = test[0].replace(".", "/") + ".class"
+        if not (tests / file).exists():
+            sh([D4J / "framework/bin/defects4j", "test", "-w", work, "-t", "::".join(test)])
+            found = [p for p in work.rglob(Path(file).name) if p.as_posix().endswith(file)]
+            if not found:
+                raise RuntimeError(f"no class of the test; {tests} has {len(list(tests.rglob('*.class')))} classes")
+            tests = Path(found[0].as_posix()[:-len(file) - 1])
         tail = f"{TOOLS / 'driver'}:{cp}:{classes}:{tests}:{JUNIT}"
         plain, log = start(work, tail, test, scratch / "out", 300)
         if plain is None or plain["outcome"] != "PASS":
@@ -140,9 +147,9 @@ def mutants(r, rows, run, project, work, scratch, classes, tests, tail, test, li
         args.write_text("\n".join(str(p) for p in sorted(root.rglob("*.java")) if p.name not in ("module-info.java", "package-info.java")))
         shutil.rmtree(changed, ignore_errors=True)
         changed.mkdir()
-        more, code = sh([D4J / "major/bin/major", "-nowarn", "-g", "-source", "8", "-target", "8", "-encoding", "UTF-8", "-cp", tail, "-d", changed, f"@{args}"], timeout=600, cwd=work,
+        more, code = sh([D4J / "major/bin/major", "-nowarn", "-g", "-source", "8", "-target", "8", "-encoding", "UTF-8", "-cp", export(work, "cp.compile"), "-d", changed, f"@{args}"], timeout=600, cwd=work,
                         env=dict(os.environ, MML=f"mml:{work / '.mml/default.mml.bin'}"))
-        out += "\nMAJOR " + more[-1000:]
+        out += "\nMAJOR " + more[:1000]
     if code or not changed.exists():
         raise RuntimeError("mutate: " + out[-1200:])
     lap("mutate")
@@ -159,7 +166,7 @@ def mutants(r, rows, run, project, work, scratch, classes, tests, tail, test, li
     t = time.time()
     base, log = start(work, cp, test, scratch / "out", 300, 0)
     if base is None or base["outcome"] != "PASS":
-        raise RuntimeError("the mutated program does not pass: " + log + str(base and (base["outcome"], base["error"], base["message"], base["stack"][:1])))
+        raise RuntimeError("the mutated program does not pass: " + log + str(base and (base["outcome"], base["error"], base["message"], [x[:3] for x in base["stack"][:1]])))
     seconds = max(10, int(6 * (time.time() - t)))
     r["mcalls"], r["covered"] = base["calls"], len(base["covered"])
     same = {tuple(x) for x in base["calls"]}

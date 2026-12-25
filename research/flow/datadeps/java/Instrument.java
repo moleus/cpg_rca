@@ -183,8 +183,37 @@ public final class Instrument implements Opcodes {
         return cn.name + "\t" + m.name + "\t" + m.desc + "\t" + line;
     }
 
+    /** A frame names an object under construction by the label of its NEW: such a label gets no code between it and the NEW. */
+    static Set<LabelNode> pin(MethodNode m) {
+        Map<LabelNode, LabelNode> pinned = new HashMap<>();
+        for (AbstractInsnNode n : m.instructions.toArray())
+            if (n instanceof FrameNode)
+                for (List<Object> types : java.util.Arrays.asList(((FrameNode) n).local, ((FrameNode) n).stack))
+                    for (int i = 0; types != null && i < types.size(); i++)
+                        if (types.get(i) instanceof LabelNode) {
+                            LabelNode old = (LabelNode) types.get(i), fresh = pinned.get(old);
+                            if (fresh == null) {
+                                AbstractInsnNode at = old;
+                                while (at.getOpcode() < 0) at = at.getNext();
+                                pinned.put(old, fresh = new LabelNode());
+                                m.instructions.insertBefore(at, fresh);
+                            }
+                            List<Object> changed = new ArrayList<>(types);
+                            changed.set(i, fresh);
+                            types = types == ((FrameNode) n).local ? (((FrameNode) n).local = changed) : (((FrameNode) n).stack = changed);
+                        }
+        return new HashSet<>(pinned.values());
+    }
+
+    /** Puts code in front of the next instruction after n. */
+    static void insertAfter(MethodNode m, AbstractInsnNode n, InsnList code, Set<LabelNode> pinned) {
+        while (n.getNext() != null && n.getNext().getOpcode() < 0 && !pinned.contains(n.getNext())) n = n.getNext();
+        m.instructions.insert(n, code);
+    }
+
     // ---------- calls ----------
     static void calls(ClassNode cn, MethodNode m, Table t) {
+        Set<LabelNode> pinned = pin(m);
         Set<Integer> lines = new TreeSet<>();
         for (AbstractInsnNode n : m.instructions.toArray()) if (n instanceof LineNumberNode) lines.add(((LineNumberNode) n).line);
         boolean parts = m.name.equals("<init>") || m.name.equals("<clinit>");
@@ -196,17 +225,11 @@ public final class Instrument implements Opcodes {
                     l.add(number(id));
                     l.add(number(t.id("L\t" + place(cn, m, ((LineNumberNode) n).line))));
                     l.add(rt("move", "(II)V"));
-                    AbstractInsnNode at = n;                    // a frame belongs to the label before it
-                    while (at.getNext() != null && at.getNext().getOpcode() < 0) at = at.getNext();
-                    m.instructions.insert(at, l);
+                    insertAfter(m, n, l, pinned);
                 }
         Set<LabelNode> handlers = new HashSet<>();
         for (TryCatchBlockNode b : m.tryCatchBlocks) handlers.add(b.handler);
-        for (LabelNode h : handlers) {
-            AbstractInsnNode n = h;
-            while (n != null && n.getOpcode() < 0) n = n.getNext();
-            if (n != null) m.instructions.insertBefore(n, hook(id, "caught"));
-        }
+        for (LabelNode h : handlers) insertAfter(m, h, hook(id, "caught"), pinned);
         for (AbstractInsnNode n : m.instructions.toArray())
             if (n.getOpcode() >= IRETURN && n.getOpcode() <= RETURN) m.instructions.insertBefore(n, hook(id, "exit"));
         InsnList head = hook(id, "enter");
