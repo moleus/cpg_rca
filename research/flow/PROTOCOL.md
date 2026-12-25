@@ -129,3 +129,13 @@ handle; a class named by a string can be loaded, its static block runs; writing 
 counterparts and make objects without a constructor (this matters for the proof "nobody created an object"); `finalize`; `toString` of a value of unknown type.
 Left: a name from the arguments of the program (1) or put together from parts (2), a class written as bytes (1), subclasses that only a user of the library could write (3).
 The tables of the recount and the runs with one known line were computed with the graph before these corrections.
+
+## Result of the check with a stronger method without a graph (run 51816069582, 2026-12-25)
+
+711 bugs, one known line, cause in the first 5; full tables in `LINE_RESULT_STRONG.txt`.
+R1 confirmed. No other logs: 168 -> 216, +68 -20, McNemar p = 3e-7, by project p = 0.004.
+R2 confirmed. The same log lines in 10 % of the methods: 194 -> 260, +91 -25, p = 5e-10, by project p = 0.0005. With 30 %: 235 -> 292, p = 2e-7, by project p = 0.015.
+The text of the whole failing method alone gives 83 -> 168, so about half of the gain in L1 and L2 was this text. The numbers to quote are 194 -> 260 and not 123 -> 240.
+Not registered. Within 8,000 tokens 297 -> 346, p = 7e-6, but by project p = 0.09. Cause three or more steps away: 35 -> 54, p = 0.003, by project p = 0.04; the best method without a
+graph finds 43 there, so this proves nothing yet. Failing line in the code of the project: 18 -> 26, p = 0.1; with 30 % of log lines 22 -> 34, p = 0.02, by project p = 0.02.
+The kind of the way (`c`) adds nothing (260 -> 258). Normal runs add little to the graph (260 -> 265); without the graph they give 211.
