@@ -47,7 +47,7 @@ public class Lsa {
     static final Map<String, List<String>> subtypes = new HashMap<>();
     static final Map<String, List<M>> lambdas = new HashMap<>();
     static URLClassLoader lib;
-    static boolean callbacks, typed;
+    static boolean callbacks, typed, strict;
     static final List<String> types = new ArrayList<>(Collections.singletonList((String) null));   // 0 = any
     static final Map<String, Boolean> subtype = new HashMap<>();
 
@@ -458,7 +458,7 @@ public class Lsa {
 
         void leave(Trav t, M m, int kind, int mode, long from, M g, int cross, List<M> via, Set<String> done) {
             if (mode == DOWN) return;
-            if (m == e0) { t.end = true; t.add(END, new Edge(from, g, cross, via)); }
+            if (m == e0 && (kind == 1 || full == 1 || !strict)) { t.end = true; t.add(END, new Edge(from, g, cross, via)); }
             if (mode != UP) return;
             for (long[] c : callers.getOrDefault(m, List.of())) {
                 M caller = all.get((int) c[0]);
@@ -659,6 +659,7 @@ public class Lsa {
         lib = new URLClassLoader(urls.toArray(new URL[0]), ClassLoader.getSystemClassLoader());
         callbacks = Boolean.parseBoolean(a[5]);
         typed = a.length > 6 && Boolean.parseBoolean(a[6]);
+        strict = a.length > 7 && Boolean.parseBoolean(a[7]);
         long start = System.currentTimeMillis();
         load(a[0]);
         summaries();

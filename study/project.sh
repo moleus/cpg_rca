@@ -32,3 +32,9 @@ for variant in false-false true-false; do
   java -Xmx8g -cp "$bin:$jars" Lsa "$classes,$tests" "$jars:$deps" "$w/traces-main.tsv" "$w/lsa-main-$variant.tsv" "$w/stats-main-$variant.txt" $cb $typed
   python study/analyze.py "$name-request-thread-callbacks-$cb-typed-$typed" "$w/traces-main.tsv" "$w/lsa-main-$variant.tsv" "$w/stats-main-$variant.txt" "$src" "work/results/$name-main-$variant.json" tests
 done
+
+# added after the first results: the request must end by a normal return in the plain automaton
+for input in traces traces-main; do
+  java -Xmx8g -cp "$bin:$jars" Lsa "$classes,$tests" "$jars:$deps" "$w/$input.tsv" "$w/lsa-strict-$input.tsv" "$w/stats-strict-$input.txt" true true true
+  python study/analyze.py "$name-strict-$input" "$w/$input.tsv" "$w/lsa-strict-$input.tsv" "$w/stats-strict-$input.txt" "$src" "work/results/$name-strict-$input.json" tests
+done

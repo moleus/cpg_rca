@@ -15,4 +15,6 @@ for dir in study/programs/*/; do
     java -cp "$bin:$jars" Lsa "$w/classes" "$jars" "$w/traces.tsv" "$w/lsa-$typed.tsv" "$w/stats-$typed.txt" false $typed
     python study/analyze.py "$p-typed-$typed" "$w/traces.tsv" "$w/lsa-$typed.tsv" "$w/stats-$typed.txt" "$src" "work/results/$p-$typed.json" programs
   done
+  java -cp "$bin:$jars" Lsa "$w/classes" "$jars" "$w/traces.tsv" "$w/lsa-strict.tsv" "$w/stats-strict.txt" false true true
+  python study/analyze.py "$p-strict" "$w/traces.tsv" "$w/lsa-strict.tsv" "$w/stats-strict.txt" "$src" "work/results/$p-strict.json" programs
 done
