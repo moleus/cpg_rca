@@ -454,7 +454,7 @@ def members(body, f, index):
             values = [v for v in values if v is not None and v.type not in ("decimal_integer_literal", "string_literal",
                                                                             "true", "false", "null_literal")]
             if values:
-                st = flags_of(m) & F_STATIC
+                st = F_STATIC if t == "constant_declaration" else flags_of(m) & F_STATIC      # a field of an interface is static
                 emit(m, "<clinit>" if st else "<init>", [], "", F_CLINIT | F_FIELD | st, values, f, index)
         elif t in TYPES:
             declare_type(m, f, index)

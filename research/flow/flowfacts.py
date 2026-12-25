@@ -24,8 +24,8 @@ Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
 Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line")
 Spot = namedtuple("Spot", "start end atoms ctrl")
-Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes")
-EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {})
+Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads")
+EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [])
 EMPTY = frozenset()
 CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
 MEMBER_NAME = re.compile(r"[a-z_$][\w$]*")
@@ -85,6 +85,7 @@ class Method:
         self.body, self.f = body, f
         self.defs, self.writes, self.calls, self.returns, self.throws = {}, [], {}, [], []
         self.conds, self.spots, self.stores = [], [], []
+        self.loads = []                                   # (shape, ctrl) of every X in X.field: the class X may be loaded here
         self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
         self.labels = []                                  # atoms of the labels and guards of the switches that are read now
         self.lambdas, self.types, self.args, self.written = 0, {}, {}, []
@@ -113,7 +114,7 @@ class Method:
                 _, more = self.visit(b, ctrl)
                 ctrl = merge(ctrl, more)
         self.facts = Facts(params, self.types, self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores,
-                           self.written, self.scopes)
+                           self.written, self.scopes, self.loads)
 
     def declare(self, name, ty, args=()):
         x, k = name, 2
@@ -386,6 +387,8 @@ class Method:
             for c in n.named_children:
                 self.visit(c, ctrl)
             return not self.lambdas, ()
+        if t == "field_access":
+            self.loads.append((self.recv(n.child_by_field_name("object")), ctrl))
         if t == "switch_label":
             for c in n.named_children:
                 self.visit(c, ctrl)

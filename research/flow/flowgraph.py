@@ -197,8 +197,31 @@ class FlowGraph:
                 else:
                     for t in ts:
                         self.callers[t].append((mid, i))
+        self.loaders = defaultdict(list)       # static initializer -> (method, ctrl) of the places that load its class
         for mid in range(snap.n):
             self.index(mid)
+            self.note_loads(mid)
+
+    def note_loads(self, mid):
+        """The first use of a class runs its static initializers: a static field, a static method or a new object."""
+        F, mine = self.facts(mid), self.line(self.s.m_type[mid])
+        used = [(self.class_of_name(mid, shape), ctrl) for shape, ctrl in F.loads]
+        for i, c in F.calls.items():
+            if c.name == "<init>":
+                used.append((self.type_of(mid, c.where) if c.where not in ("", "^") else -1, c.ctrl))
+            else:
+                used += [(self.s.m_type[t], c.ctrl) for t in self.targets(mid, i) if self.s.m(t)[M_FLAGS] & F_STATIC]
+        for tid, ctrl in used:
+            for u in self.line(tid) if tid >= 0 else ():
+                if u not in mine:
+                    for m in self.s.type_methods[u].get("<clinit>", ()):
+                        self.loaders[m].append((mid, ctrl))
+
+    def class_of_name(self, mid, shape):
+        """The project class that X in X.field names, -1 when X is a value."""
+        if shape[:1] == "?" and self.place(mid, "", shape[1:]) is None or shape[:2] == "T:":
+            return self.type_of(mid, shape)
+        return -1
 
     def facts(self, mid):
         return self.parsed[self.s.m_file[mid]][0][self.s.m_local[mid]]
@@ -1631,6 +1654,16 @@ class FlowGraph:
         self.entered_from(sites, cost)
         for g in groups:
             self.push(("K", g), cost)
+        if self.real is None:
+            self.loaded_by(mid, cost)
+
+    def loaded_by(self, mid, cost):
+        places = [x for x in self.loaders.get(mid, ()) if x[0] not in self.barred]
+        for c, ctrl in places:
+            step = cost + STEP["run"] + 0.5 * math.log2(len(places))
+            self.touch(c, step)
+            self.conditions(c, ctrl, step, True)
+            self.push(("E", c), step)
 
     def entered_from(self, sites, cost):
         for c, i in sites:
