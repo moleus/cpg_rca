@@ -1184,7 +1184,7 @@ class FlowGraph:
 
     def inferred(self, mid, call, t, var, depth):
         """What a type variable of the called method stands for, by the arguments of the call."""
-        F = self.facts(t)
+        F, found = self.facts(t), []
         for x, shape in zip(F.params, call.shapes):
             k = -1
             if F.types.get(x) != var:
@@ -1195,8 +1195,17 @@ class FlowGraph:
             if k >= 0:
                 got = (got[1][k][0], got[1][k][1], got[2]) if k < len(got[1]) and got[0] != "λ" else ("", (), -1)
             if got[0] and got[0] != "λ" and not self.bound(got[0], got[2], mid):
-                return got
-        return "", (), -1
+                found.append(got)
+        return self.common(mid, found)
+
+    def common(self, mid, found):
+        """Type of a value that can come from several places: the nearest supertype of the project that all of them have, else the first known one."""
+        found = [x for x in found if x[0]]
+        classes = [self.named(x[0], x[2], mid) for x in found]
+        if len(set(classes)) > 1 and min(classes) >= 0:
+            shared = next((t for t in self.line(classes[0]) if all(t in self.line(u) for u in classes)), -1)
+            return ("&%d" % shared, (), found[0][2]) if shared >= 0 else ("", (), -1)
+        return found[0] if found else ("", (), -1)
 
     def result(self, mid, i, depth):
         """Type of the value that a call returns."""
