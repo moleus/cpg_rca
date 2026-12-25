@@ -143,3 +143,10 @@ proxy for the cause. Reports come from users, developers and test runs.
     3.2 points more coverage, so 2 to 3 points in Top-10. Secondary, in this order: (a) coverage of the 60 methods, `all` against `words`; (b) Top-10 of the
     chain with the graph against the first reading without the graph; (c) Top-1 and Top-5 of the primary pair; (d) the same on the bugs with the cause one call
     away and farther. Refuted if the primary p is above 0.05 or the sign is negative.
+22. Result of 21, 1,475 bugs: Top-10 after the second reading 548 for `words`, 577 for `all`, +63/-34, p = 0.0042, so the prediction holds (+2.0 points, 95% by
+    project [+0.1; +3.7]; flipping signs by project gives p = 0.066). Coverage of the 60 methods 709 and 769, +90/-30, p = 4e-8. Against the first reading
+    without the graph (481): 577, +129/-33, p = 1e-14; 4.5 of these 6.5 points come from reading twice, 2.0 from the graph. Top-1 292 and 299, no difference.
+    With graph columns permuted inside files, the coverage of `all` is 752 (p = 0.08) and that of `graph` 713 against 749 (p = 2e-4).
+23. Registered before any call: the graph in both steps against no graph in any step. First reading of `turn`, then `turn-all` for the 30 new methods; same model
+    and prompt, 1,475 bugs, one call per bug. Primary: Top-10 against `flat` then `words` (548), exact paired test, two sided. Expected: coverage is the same as
+    for `flat-all` (765 against 769), so Top-10 close to 577 and p below 0.05; Top-1 above 292, because the first reading of `turn` already had 287.

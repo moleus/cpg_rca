@@ -136,11 +136,12 @@ def main():
         lists = {}
         for key, v, _, m in tops:
             lists.setdefault((key, v), []).append(m)
-        answers = {key: [int(m) for m in t["method"][np.argsort(t["a_llm"], kind="stable")][:int((t["a_llm"] < 90).sum())]] for _, key, t in cases["test"]}
+        order = lambda t, c: [int(m) for m in t["method"][np.argsort(t[c], kind="stable")][:int((t[c] < 90).sum())]]
+        answers = {(key, kind): order(t, c) for _, key, t in cases["test"] for kind, c in (("flat", "a_llm"), ("turn", "b_llm"))}
         with (a.out / f"top-again-{a.fold}.jsonl").open("w") as h:
             for (key, v), ms in lists.items():
-                if v in ("flat-words", "flat-all"):
-                    h.write(json.dumps({"case": key, "variant": v, "top": answers[key][:10] + ms[:NEW]}) + "\n")
+                if v in ("flat-words", "flat-all", "turn-all"):
+                    h.write(json.dumps({"case": key, "variant": v, "top": answers[key, v.split("-")[0]][:10] + ms[:NEW]}) + "\n")
     pq.write_table(pa.table({n: list(c) for n, c in zip(("case", "variant", "place", "method"), zip(*tops))}), a.out / f"tops-{a.fold}.parquet", compression="zstd")
 
 

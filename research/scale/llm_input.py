@@ -46,7 +46,7 @@ def main():
     keys = a.cases.read_text().split()
     want = set(keys)
     truth, tops, code, walk = {}, {k: {} for k in want}, {}, {}
-    for f in a.labels.rglob("labels-*.jsonl"):
+    for f in a.labels.rglob("labels-*.jsonl*"):
         truth |= {r["key"]: r for r in lines(f) if r["key"] in want}
     for f in a.tops.rglob("top-*.jsonl"):
         for r in lines(f):
