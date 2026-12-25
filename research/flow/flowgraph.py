@@ -109,7 +109,7 @@ class FlowGraph(JdkTyping):
             first += len(facts)
         self.callers = defaultdict(list)
         self.writers, self.changed, self.passed = defaultdict(list), defaultdict(list), defaultdict(list)
-        self.getters, self.solving, self.filling, self.raising = {}, None, None, None
+        self.getters, self.solving, self.filling, self.raising, self.failing = {}, None, None, None, None
         self.out_memo, self.version_memo = {}, {}
         self.statics = [{} for _ in snap.files]               # name -> the classes that import static gives it from
         for names, f in zip(self.statics, snap.files):
@@ -1925,12 +1925,18 @@ class FlowGraph(JdkTyping):
             self.raising = self.find_raising()
         return t in self.raising
 
-    def find_raising(self):
+    def can_fail(self, t):
+        """Can anything inside end with an exception: a throw, an operator, a method without a source?"""
+        if self.failing is None:
+            self.failing = self.find_raising(hidden=True)
+        return t in self.failing
+
+    def find_raising(self, hidden=False):
         out, entered = [], defaultdict(list)       # entered: method -> methods that pass its exceptions on
         for mid in range(self.s.n):
             F = self.facts(mid)
             calls, throws = F.swallowed
-            if any(k not in throws for k in range(len(F.throws))):
+            if any(k not in throws for k in range(len(F.throws))) or hidden and (F.risky or any(i not in calls and not self.targets(mid, i) for i in F.calls)):
                 out.append(mid)
             for t in self.implicit.get(mid, ()):
                 entered[t].append(mid)
@@ -2054,6 +2060,9 @@ class FlowGraph(JdkTyping):
                     if call:                                 # an exception can start anywhere below: in an operator, in a library
                         self.atoms(mid, call.recv.union(*call.args), cost + STEP["raise"], up)
                         self.conditions(mid, call.ctrl, cost + STEP["raise"], up)
+                        for t in self.targets(mid, i):
+                            if self.can_fail(t):
+                                self.push(("Z", t), cost + STEP["raise"])
             elif k == "s":
                 self.record_fields(mid, a[1], cost)
                 g = self.implied(mid, a)
@@ -2251,6 +2260,16 @@ class FlowGraph(JdkTyping):
         for t in self.implicit.get(mid, ()):       # field initializers and the constructor of the superclass run inside
             if self.raises(t):
                 self.push(("X", t), cost)
+
+    def go_Z(self, cost, mid):
+        """Inside a try: a library or an operator anywhere below can throw what the catch takes (JLS 11.1.1)."""
+        self.go_X(cost, mid)
+        F = self.facts(mid)
+        for i in F.calls:
+            if i not in F.swallowed[0]:
+                for t in self.targets(mid, i):
+                    if self.can_fail(t):
+                        self.push(("Z", t), cost + STEP["call"])
 
     def go_L(self, cost, mid, name, up):
         F = self.facts(mid)
