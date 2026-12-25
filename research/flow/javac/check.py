@@ -4,6 +4,7 @@ python check.py dump OUT PART/PARTS FIXTURES.zip ...     checkout and compile th
 python check.py local OUT NAME FIXTURES.zip ...          Dump.java on the packed sources, without libraries
 python check.py compare OUT PART/PARTS FIXTURES.zip ...  compare the dumps in OUT with the graph
 python check.py table OUT                                table and causes from the results in OUT
+python check.py defects OUT                              the minimal programs of defects/
 """
 
 import collections
@@ -12,6 +13,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -58,12 +60,19 @@ def dump(out, spec, zips):
         print(name, flush=True)
         try:
             d4j.tool("checkout", "-p", project, "-v", bug + "b", "-w", str(work))
-            try:
-                d4j.tool("compile", "-w", str(work))
-            except subprocess.CalledProcessError:
-                print("   defects4j compile failed, libraries only")
-            export = lambda p: d4j.tool("export", "-p", p, "-w", str(work)).strip().split("\n")[-1]
-            entries = list(dict.fromkeys(export("cp.compile").split(":") + export("cp.test").split(":")))
+            r = subprocess.run([str(d4j.D4J / "framework/bin/defects4j"), "compile", "-w", str(work)], capture_output=True, text=True)
+            if r.returncode:
+                print("   defects4j compile failed:", r.stderr[-1500:])
+
+            def export(p):
+                return d4j.tool("export", "-p", p, "-w", str(work)).strip().split("\n")[-1]
+            entries = []
+            for p in ("cp.compile", "cp.test"):
+                try:
+                    entries += [e for e in export(p).split(":") if e not in entries]
+                except subprocess.CalledProcessError:
+                    print("   no", p, "- the jars of Defects4J for the project instead")
+                    entries += sorted(map(str, (d4j.D4J / "framework/projects" / project / "lib").rglob("*.jar")))
             print("   classpath entries", len(entries), "absent", [e for e in entries if not (work / e).exists()][:5])
             entries += sorted(map(str, (d4j.D4J / "framework/projects/lib").glob("junit-4*.jar")))[-1:]
             classpath = ":".join(str(work / e) for e in entries)
@@ -89,6 +98,26 @@ def local(out, name, zips):
         f.write_bytes(store.source(sha))
         files.append((f, path))
     java(folder, files, "", out / f"{name}.jsonl")
+
+
+def defects(out):
+    """The minimal programs of the defects of the graph in defects/: what the compiler finds different in each."""
+    pack = out / "defects.zip"
+    folders = sorted((HERE / "defects").iterdir())
+    with zipfile.ZipFile(pack, "w") as z:
+        for d in folders:
+            files = []
+            for f in sorted(d.rglob("*.java")):
+                data = f.read_bytes()
+                sha = hashlib.sha1(data).hexdigest()
+                z.writestr("blobs/" + sha, data)
+                files.append((f.relative_to(d).as_posix(), sha))
+            z.writestr(f"bugs/{d.name}-1.json", json.dumps({"stack": [], "trigger": ["p.Use", "run"], "methods": [], "truth": [], "ran": [], "edges": [], "files": files}))
+    for d in folders:
+        local(out, d.name + "-1", [str(pack)])
+        compare(out, d.name + "-1", [str(pack)])
+        for f in json.loads((out / f"{d.name}-1.result.json").read_text())["found"]:
+            print(f"   {f['category']}  line {f['line']}: {f['code']}")
 
 
 def atoms(o, found):
@@ -251,7 +280,7 @@ class Bug:
             if extra:
                 self.count[side + "d: library calls taken as project"] += 1
                 self.count[side + "d: project targets of library calls"] += len(extra)
-                guessed = {t for ts in graph.like.values() for t in ts}
+                guessed = {u for ts in graph.like.values() for t in ts for u in graph.line(t)}
                 under = r["below"]
                 inside = lambda m: under == "all" or [s.files[s.types[s.m_type[m]][0]][0], s.type_facts(s.m_type[m])[3]] in under
                 if r["name"] == "<init>":
@@ -335,7 +364,11 @@ class Bug:
                 else:
                     kind = "wrong owner"
                 self.count[side + f"c: field {how}s {kind}"] += 1
-                more = "case label" if r["label"] else "constant" if r["constant"] else "plain"
+                fi = self.snap.m_file[us[0]]
+                code = self.code(r["file"], r["line"])
+                more = ("case label" if r["label"] else "imported static" if r["name"] in graph.statics[fi] or r["owner"].replace("$", ".") in graph.static_all[fi]
+                        else "logger call, not read on purpose" if kind == "not found" and r["name"].lower().startswith(("log", "_log")) else
+                        "monitor of synchronized" if kind == "not found" and "synchronized" in code else "constant" if r["constant"] else "plain")
                 self.note(f"{side}field {how} {kind}: {more}", r, compiler=r["owner"] + "." + r["name"], caller=self.show(us[0]),
                           receivers=sorted(x for _, x in recvs)[:4],
                           got=[self.show_place(p) for p in list(places)[:4] if p])
@@ -425,4 +458,4 @@ if __name__ == "__main__":
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     {"dump": lambda: dump(out, a[0], a[1:]), "local": lambda: local(out, a[0], a[1:]), "compare": lambda: compare(out, a[0], a[1:]),
-     "table": lambda: table(out)}[command]()
+     "table": lambda: table(out), "defects": lambda: defects(out)}[command]()
