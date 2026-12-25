@@ -286,10 +286,10 @@ class FlowGraph:
         if t >= 0:
             ms = self.declared(t, name, argc)
             if ms and not (self.outside(t) and not self.suits(mid, c, ms)):
-                return self.choose(mid, i, c, t, ms, c.where != "^")
+                return self.choose(mid, i, c, t, ms, c.where[:1] != "^")          # super.m() runs no override
             if self.outside(t):
                 self.enter_library(mid, i, t)
-            ms = self.below(t, name, argc) if c.where != "^" else []
+            ms = self.below(t, name, argc) if c.where[:1] != "^" else []
             return self.fitting(mid, c, ms) if self.suits(mid, c, ms) else []
         if written and written not in ("Object", "λ") and not self.bound(written, at, mid):
             self.open.add((mid, i))
@@ -859,7 +859,7 @@ class FlowGraph:
                     self.revives.add(mid)
             for x in dict.fromkeys(c.shapes + (c.where,) if name != "<init>" else c.shapes):
                 found.update(dict.fromkeys(self.touched(mid, name, x, x is c.where)))
-            if c.where == "^" or c.where == "" and (mid, i) in self.open:       # the library parent calls what its child overrides
+            if c.where[:1] == "^" or c.where == "" and (mid, i) in self.open:       # the library parent calls what its child overrides
                 found[self.entry_group(self.s.m_type[mid])] = None
             found.update((self.entry_group(t), None) for t in self.held_by.get(("C", mid, i), ()))
             found.pop(-1, None)
@@ -1194,6 +1194,11 @@ class FlowGraph:
                 return none
             return next((x for x in ("double", "float", "long") if x in (a, b)), "int"), (), tid
         if c == "^":
+            if rest:                                                  # X.super
+                t = self.named(rest, tid, mid)
+                if t >= 0 and s.type_facts(t)[1] == "interface":
+                    return "&%d" % t, (), tid
+                tid = t if t >= 0 else tid
             up = s._supers(tid)
             if up:
                 return "@%d" % s.types[up[0]][1], (), up[0]

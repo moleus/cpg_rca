@@ -11,6 +11,7 @@ Two variables with one name in different blocks are two variables: the second is
 
 A shape says what is known about the type of an expression, on top of the forms of javafacts.receiver:
   '=x' local variable     '.x|shape' field of an object     '[shape' element of an array     '@k' object of the class k of the file
+  '^' the superclass    '^X' the parent named in X.super: the interface X, or the superclass of the outer class X
   '|i' one of the expressions Facts.choices[i]
   '$k' type written with its arguments, Facts.written[k]     'N:X|shape' class X of the class of an object     '0' null
   '%n:ab' arithmetic on a and b, n is the length of a     '\\shape' code whose value has this shape     '!' unknown
@@ -74,6 +75,17 @@ def label_of(n):
     if n.type not in ("labeled_statement", "break_statement", "continue_statement"):
         return None
     return next((text(c) for c in n.named_children if c.type == "identifier"), None)
+
+
+def qualified_super(n, o):
+    """X of X.super.m() and of X.super::m, None for other calls."""
+    if o is None:
+        return None
+    if n.type == "method_invocation" and any(c.type == "super" and c.id != o.id for c in n.children):
+        return text(o)
+    if n.type == "method_reference" and o.type == "scoped_type_identifier" and text(o.named_children[-1]) == "super":
+        return text(o.named_children[0])
+    return None
 
 
 def lambda_names(n):
@@ -643,6 +655,8 @@ class Method:
             where = "^" if n.child_by_field_name("constructor").type == "super" else ""
         elif n.type == "enum_constant":
             where = "T:" + self.f.types[self.owner(n)][0].split("$")[-1]
+        elif qualified_super(n, o):
+            where = "^" + qualified_super(n, o)
         else:
             where = self.recv(o) if o is not None else ""
         plain = n.type in ("method_invocation", "method_reference")
