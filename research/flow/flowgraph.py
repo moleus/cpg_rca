@@ -61,6 +61,7 @@ RECAST = {"map", "flatMap", "mapToObj", "reduce", "thenApply", "thenCompose", "t
 WIDER = {"byte": "short int long float double", "short": "int long float double", "char": "int long float double", "int": "long float double",
          "long": "float double", "float": "double", "double": "", "boolean": ""}
 BOXES = {"Byte": "byte", "Short": "short", "Character": "char", "Integer": "int", "Long": "long", "Float": "float", "Double": "double", "Boolean": "boolean"}
+BOXED = {v: k for k, v in BOXES.items()}
 CONSTANT = re.compile(r"[A-Z][A-Z0-9]*_[A-Z0-9_]*|[A-Z][A-Z0-9]{4,}")
 ANY_RESULT = {"toString": "String", "getClass": "Class", "hashCode": "int", "equals": "boolean", "compareTo": "int", "hasNext": "boolean", "isEmpty": "boolean",
               "intValue": "int", "longValue": "long", "doubleValue": "double", "floatValue": "float", "booleanValue": "boolean", "charValue": "char"}
@@ -298,12 +299,9 @@ class FlowGraph(JdkTyping):
                 t = s.type_id.get(cls, -1)
                 if t < 0:
                     t = s.type_id.get("$".join(cls.rsplit(".", 1)), -1)
-                if t >= 0 and self.declared(t, name, argc):
-                    found.append(t)
-            if len(found) == 1:
-                return self.choose(mid, i, c, found[0], self.declared(found[0], name, argc), True)
+                found += [m for m in self.declared(t, name, argc) if s.m(m)[M_FLAGS] & F_STATIC] if t >= 0 else []
             if found:
-                return self.fitting(mid, c, [m for t in found for m in self.declared(t, name, argc)])
+                return self.fitting(mid, c, found)
             scope = tid
             while scope >= 0:
                 if self.outside(scope):
@@ -459,6 +457,8 @@ class FlowGraph(JdkTyping):
             out = []
             for t in self.line(tid):
                 for m in self.s.type_methods[t].get(name, ()):
+                    if t != tid and self.s.m(m)[M_FLAGS] & F_STATIC and self.s.type_facts(t)[1] == "interface":
+                        continue
                     if (t == tid or not self.s.m(m)[M_FLAGS] & F_PRIVATE) and self.takes(m, argc) and not any(self.same_signature(m, x) for x in out):
                         out.append(m)
             self.found_memo[key] = out
@@ -1624,6 +1624,8 @@ class FlowGraph(JdkTyping):
                     got, t = self.library_args(t), -1
                 if got[1] and t < 0:
                     return got[1][-1][0], got[1][-1][1], got[2]
+                if not code and any(rest in names for names in F.functions):
+                    continue
                 if got[0]:
                     return got
             return none
@@ -1658,12 +1660,15 @@ class FlowGraph(JdkTyping):
             if k >= 0:
                 got = (got[1][k][0], got[1][k][1], got[2]) if k < len(got[1]) and got[0] != "λ" else ("", (), -1)
             if got[0] and got[0] != "λ" and not self.bound(got[0], got[2], mid):
-                found.append(got)
+                found.append((BOXED.get(got[0], got[0]),) + tuple(got[1:]))
         return self.common(mid, found)
 
     def common(self, mid, found):
         """Type of a value that can come from several places: the nearest supertype of the project that all of them have, else the first known one."""
         found = [x for x in found if x[0]]
+        plain = [BOXES.get(x[0], x[0]) for x in found]
+        if len(plain) > 1 and any(x[0] in WIDER for x in found) and all(x in WIDER for x in plain):
+            return next((x for x in ("double", "float", "long", "int") if x in plain), plain[0]), (), found[0][2]
         classes = [self.named(x[0], x[2], mid) for x in found]
         if len(set(classes)) > 1 and min(classes) >= 0:
             shared = next((t for t in self.line(classes[0]) if all(t in self.line(u) for u in classes)), -1)
@@ -1690,9 +1695,10 @@ class FlowGraph(JdkTyping):
                 got = self.inferred(mid, call, t, var, depth)
                 if got[0]:
                     return got[0] + name[len(var):], got[1], got[2]
-                return self.parsed[s.m_file[t]][4][None, s.m_local[t], var][0] + name[len(var):], (), at
-            elif self.bound(var, at, -1) and call.where not in ("", "^"):
-                r = self.typed(mid, call.where, depth + 1)
+                limit = self.parsed[s.m_file[t]][4][None, s.m_local[t], var][0]
+                return (limit + name[len(var):], (), at) if limit != "Object" else none
+            elif self.bound(var, at, -1) and (call.where not in ("", "^") or s.m_type[t] != tid):
+                r = self.typed(mid, "" if call.where == "^" else call.where, depth + 1)
                 limit = self.bound_arguments(r[0], r[2], mid) if r[0] else None
                 if limit:                                             # T extends Element<T>: the arguments of the bound
                     r = limit[0], limit[1], r[2]
