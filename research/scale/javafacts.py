@@ -419,12 +419,12 @@ def flags_of(node):
     out = 0
     for c in node.children:
         if c.type == "modifiers":
-            s = _text(c)
-            out |= F_STATIC if re.search(r"\bstatic\b", s) else 0
-            out |= F_ABSTRACT if re.search(r"\babstract\b", s) else 0
-            out |= F_PUBLIC if re.search(r"\bpublic\b", s) else 0
-            out |= F_TEST if "@Test" in s else 0
-            out |= F_SYNC if re.search(r"\bsynchronized\b", s) else 0
+            words = {x.type for x in c.children}              # the keywords only: the text of an annotation can hold the same words
+            out |= F_STATIC if "static" in words else 0
+            out |= F_ABSTRACT if "abstract" in words else 0
+            out |= F_PUBLIC if "public" in words else 0
+            out |= F_TEST if "@Test" in _text(c) else 0
+            out |= F_SYNC if "synchronized" in words else 0
     return out
 
 
