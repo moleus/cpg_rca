@@ -36,6 +36,8 @@ from snapshot import Snapshot
 MARK = re.compile(r"zz\.P\.(?:[ijzscdo]|on)\((\d+)")
 ENTER = re.compile(r"zz\.P\.(?:enter|init)\((\d+)")
 CLAIMED = ("value", "throw")
+HOOKS = {"readObject", "writeObject", "readResolve", "writeReplace", "readExternal", "writeExternal"}
+CONTRACT = {"compareTo", "compare", "equals", "hashCode", "toString", "hasNext", "next", "iterator", "run", "close", "apply", "accept", "get", "test"}
 
 
 def b64(s):
@@ -96,6 +98,13 @@ class Program:
     def name(self, m):
         return self.snap.type_facts(self.snap.m_type[m])[0] + "." + self.snap.m(m)[M_NAME] if not isinstance(m, tuple) else "%s:%d" % m
 
+    def group(self, m):
+        """What kind of method pruning keeps or removes: for the precision."""
+        name, first = self.snap.m(m)[M_NAME], self.plain[self.snap.path(m)].split("\n")[self.snap.m(m)[M_START] - 1:][:2]
+        head = first[1] if first[0].strip() == "@Override" and len(first) > 1 else first[0]
+        return ("serialization" if name in HOOKS else "initializer" if name == "<clinit>" else "constructor" if name == "<init>" else "contract" if name in CONTRACT
+                else "private" if re.search(r"\bprivate\b", head) else "public" if re.search(r"\bpublic\b", head) else "package")
+
     def field_held(self, place):
         """A mark in the initializer of a field that has no method in the graph."""
         line = self.plain[place[0]].split("\n")[place[1] - 1]
@@ -145,6 +154,7 @@ def judge(q, plan, answer, seed):
             x["far"] = q.owner.get((p, int(i)), (p, int(i))) in far
     main = next(m for m in range(q.snap.n) if q.snap.m(m)[M_NAME] == "main" and q.snap.path(m)[:-5].replace("/", ".") == q.main)
     q.dead, checks, kept = [], 0, []
+    groups_kept, groups_idle, groups_never = Counter(), Counter(), Counter()
     for who, live in sets:
         rest = [m for m in range(q.snap.n) if m not in live]
         logged = set(r.sample(range(q.snap.n), max(1, q.snap.n // 10)))
@@ -155,7 +165,12 @@ def judge(q, plan, answer, seed):
                         "id": next(k for k, x in q.enters.items() if x == m)} for m in live - set(left)]
             if who == "-1:0":
                 kept.append(len(left))
-    out.update(kinds=dict(kinds), lost=lost, extra=dict(extra), dead=q.dead[:40], prune_checks=checks, prune_runs=len(sets), ran=len(sets[0][1]), ran_somewhere=len(alive), kept=kept,
+                if how == "none":
+                    for m in left:
+                        groups_kept[q.group(m)] += 1
+                        groups_idle[q.group(m)] += m not in live
+                        groups_never[q.group(m)] += m not in alive
+    out.update(kinds=dict(kinds), lost=lost, extra=dict(extra), dead=q.dead[:40], prune_checks=checks, prune_runs=len(sets), kept_groups=dict(groups_kept), idle_groups=dict(groups_idle), never_groups=dict(groups_never), ran=len(sets[0][1]), ran_somewhere=len(alive), kept=kept,
                slice=len({g for g in got if not isinstance(g, tuple)}))
     return out
 
@@ -222,6 +237,9 @@ def run(first, last, opts):
         total["prune checks"] += row.get("prune_checks", 0)
         for k, v in row.get("extra", {}).items():
             total["no influence, " + k] += v
+        for word in ("kept", "idle", "never"):
+            for k, v in row.get(word + "_groups", {}).items():
+                total["%s: %s" % (word, k)] += v
         out.write(json.dumps(row) + "\n")
         out.flush()
     print(json.dumps(total, indent=1), file=sys.stderr, flush=True)

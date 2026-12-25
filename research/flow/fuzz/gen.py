@@ -27,7 +27,8 @@ LinkedList EnumMap Objects  PriorityQueue ListIterator Collection NoSuchElementE
        "java.util.function": """Function Supplier Consumer BiFunction Predicate UnaryOperator BinaryOperator IntUnaryOperator IntBinaryOperator IntSupplier BiConsumer
 ToIntFunction IntFunction BooleanSupplier IntPredicate ObjIntConsumer""".split(),
        "java.util.stream": ["Stream", "IntStream", "Collectors"], "java.util.concurrent": ["CompletableFuture", "Callable"],
-       "java.util.concurrent.atomic": ["AtomicInteger", "AtomicReference"]}
+       "java.util.concurrent.atomic": ["AtomicInteger", "AtomicReference"],
+       "java.io": """Serializable Externalizable ObjectInput ObjectOutput ObjectInputStream ObjectOutputStream ByteArrayInputStream ByteArrayOutputStream IOException""".split()}
 WHERE = {n: p for p, ns in JDK.items() for n in ns}
 PRODUCTIONS, WRAPPERS = [], []
 
@@ -134,6 +135,9 @@ class Gen:
         swarm = r.choice([0.35, 0.6, 1.0])                                 # part of the constructs that this program uses
         self.productions = [p for p in PRODUCTIONS if p[5] not in self.off and p[0] not in self.off and (r.random() < swarm or p[0] in ("arith", "call_static"))]
         self.productions = [p[:2] + (p[2] * r.choice([0.3, 1, 1, 3]),) + p[3:] for p in self.productions]
+        for x in self.off:                                                 # "+name": the program uses this construct often
+            if x[0] == "+":
+                self.productions = [q for q in self.productions if q[0] != x[1:]] + [q[:2] + (q[2] * 12,) + q[3:] for q in PRODUCTIONS if q[0] == x[1:]]
         self.wrappers = [w for w in WRAPPERS if w[4] not in self.off and w[0] not in self.off and (r.random() < swarm or w[0] in ("w_plain", "w_if"))]
         self.wrappers = [w[:2] + (w[2] * r.choice([0.3, 1, 1, 3]),) + w[3:] for w in self.wrappers]
         self.nested = r.choice([0, 0, 0.2])
@@ -533,6 +537,19 @@ class Gen:
             t.names.add("asArray")
             t.members.append("@SafeVarargs\npublic static <X> X[] asArray(X... items) { zz.P.enter(%d);\nreturn zz.P.o(%d, items);\n}" % (self.number(), self.number()))
         return self.array_class.path
+
+    def copier(self):
+        """static Object copy(Object from): writes the object to a stream and reads it back."""
+        if not hasattr(self, "copy_class"):
+            t = self.copy_class = self.new_class()
+            self.count += 1
+            t.done = True
+            t.names.add("copy")
+            t.members.append("public static Object copy(Object from) { zz.P.enter(%d);\ntry {\nByteArrayOutputStream bytes = new ByteArrayOutputStream();\n"
+                             "ObjectOutputStream out = new ObjectOutputStream(bytes);\nout.writeObject(from);\nout.close();\n"
+                             "return new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray())).readObject();\n"
+                             "} catch (IOException | ClassNotFoundException e) {\nthrow new IllegalStateException(e);\n}\n}" % self.number())
+        return self.copy_class.path
 
     def lambda_of(self, c, params, R, d):
         """x -> value"""
@@ -2356,6 +2373,67 @@ def nested_types(g, c, T, d):
     return "%s.get(%s)" % (x, g.gen(c, F, d))
 
 
+@production(1.2)
+def contracts(g, c, T, d):
+    """A class with contracts of the library: Serializable with its private hooks, Comparable, Iterator. The object is made, but often nobody serializes, compares or
+    iterates it, so the methods of the contract do not run."""
+    if g.full() or not scalar(T):
+        return None
+    r, B, W = g.r, g.tn(T, True), g.tn(T)
+    t = g.new_class()
+    K = t.path
+    has = [x for x in ("Serializable", "Comparable", "Iterator") if g.chance(0.6)] or ["Serializable"]
+    enter = lambda: "zz.P.enter(%d);" % g.number()
+    k = lambda *vs: Context(t, True, [("part", T, True)] + list(vs), None, ["part"] + [v[0] for v in vs], False)
+    g.count += 4
+    outer = g.chance(0.4)
+    if outer:                                                 # its constructor runs again when the object is read
+        up = g.new_class()
+        up.members += ["protected %s base;" % W, "public %s() { %s\nbase = %s;\n}" % (up.name, enter(), g.gen(Context(up, True, [], None, [], False), T, d))]
+        t.sup, t.up = up.path, up
+    whole = "Externalizable" if "Serializable" in has and g.chance(0.25) else "Serializable"
+    t.impls += [{"Serializable": whole, "Comparable": "Comparable<%s>" % K, "Iterator": "Iterator<%s>" % B}[x] for x in has]
+    t.members += ["public %s part;" % W, "private int at;", "public %s(%s part) { %s\nthis.part = %s;\n}" % (t.name, W, enter(), g.mark("part", T))]
+    if whole == "Externalizable":
+        write = {"int": "Int", "long": "Long", "boolean": "Boolean", "char": "Char", "double": "Double", "String": "UTF"}[T]
+        t.members += ["public %s() { %s\n}" % (t.name, enter()),
+                      "@Override\npublic void writeExternal(ObjectOutput out) throws IOException { %s\nout.write%s(%s);\n}" % (enter(), write, g.gen(k(), T, d)),
+                      "@Override\npublic void readExternal(ObjectInput in) throws IOException { %s\npart = %s;\n}" % (enter(), g.mark("in.read%s()" % write, T))]
+    elif "Serializable" in has:
+        hooks = ["private void writeObject(ObjectOutputStream out) throws IOException { %s\nout.defaultWriteObject();\nout.writeInt(%s);\n}" % (enter(), g.gen(k(), "int", d)),
+                 "private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException { %s\nin.defaultReadObject();\nint more = in.readInt();\npart = %s;\n}" % (
+                     enter(), g.combine(T, "part", g.convert(k(), "more", "int", T) or g.leaf(k(), T)))]
+        t.members += hooks if g.chance(0.6) else []
+        if g.chance(0.4):
+            t.members.append("%sObject readResolve() { %s\npart = %s;\nreturn this;\n}" % (r.choice(["private ", "protected ", ""]), enter(), g.gen(k(), T, d)))
+        if g.chance(0.25):
+            t.members.append("%sObject writeReplace() { %s\nif (zz.P.on(%d)) part = %s;\nreturn this;\n}" % (r.choice(["private ", ""]), enter(), g.number(), g.gen(k(), T, 0)))
+    if "Comparable" in has:
+        order = {"boolean": "Boolean", "int": "Integer", "long": "Long", "double": "Double", "char": "Character"}.get(T)
+        order = "%s.compare(part, other.part)" % order if order else "part.compareTo(other.part)"
+        t.members.append("@Override\npublic int compareTo(%s other) { %s\nreturn %s;\n}" % (K, enter(), g.mark("rank(%s)" % order if g.chance(0.5) else order, "int")))
+        t.members.append("private int rank(int found) { %s\nreturn %s;\n}" % (enter(), g.mark("found", "int")))
+    if "Iterator" in has:
+        t.members += ["@Override\npublic boolean hasNext() { %s\nreturn at < %s;\n}" % (enter(), g.mark("2", "int")),
+                      "@Override\npublic %s next() { %s\nat++;\nreturn step();\n}" % (B, enter()),
+                      "%s%s step() { %s\nreturn %s;\n}" % (r.choice(["private ", ""]), W, enter(), g.mark("at > 1 ? %s : part" % g.leaf(k(), T), T))]
+    x = g.name(c)
+    c.out.append("%s %s = new %s(%s);" % (r.choice([K, K, "var"]), x, K, g.gen(c, T, d)))
+    if g.chance(0.3):                                          # one more object that only stands in a collection
+        y = g.name(c)
+        c.out.append("List<%s> %s = new ArrayList<>(List.of(%s, new %s(%s)));" % (r.choice([K, "Object"]), y, x, K, g.leaf(c, T)))
+    if "Serializable" in has and g.chance(0.35):
+        x = g.local(c, ("o", t), "(%s) %s.copy(%s)" % (K, g.copier(), x))
+    if "Comparable" in has and g.chance(0.35):
+        y = "new %s(%s)" % (K, g.gen(c, T, d))
+        return r.choice(["Collections.max(List.of(%s, %s)).part", "new java.util.TreeSet<>(List.of(%s, %s)).first().part", "Stream.of(%s, %s).sorted().findFirst().get().part"]) % (x, y)
+    if "Iterator" in has and g.chance(0.4):
+        out = g.local(c, T, g.leaf(c, T), final=False)
+        c.out.append("while (%s.hasNext()) {\nzz.P.step();\n%s = %s;\n}" % (x, out, g.combine(T, out, "%s.next()" % x)))
+        return out
+    return r.choice(["%s.part", "%s.base"] if outer else ["%s.part"]) % x
+
+
 # ================= wrappers =================
 @wrapper(2, local=True)
 def w_plain(g, c, h, S, body, d):
@@ -2680,6 +2758,7 @@ def program(seed, off=()):
             need = sorted(n for n in seen if n in tops and tops[n].package == q and q != t.package)
             if need:
                 lines += ["import %s.*;" % q] if g.style["java.util"] else ["import %s.%s;" % (q, n) for n in need]
+        body = narrow(g, t, body, [u.text() for u in tops.values() if u is not t], [u.text() for u in tops.values() if u is not t and u.package == t.package])
         if g.chance(0.15):                                  # some static methods come through import static
             for q, m in sorted(set(re.findall(r"\b([A-Z]\w*)\.([a-z]\w*)\(", body))):
                 if q in tops and q != t.name and " static " in tops[q].text() and not re.search(r"[\w>\]] %s\(" % m, body) and re.search(
@@ -2689,6 +2768,29 @@ def program(seed, off=()):
         text = "package %s;\n\n%s%s\n" % (t.package, "".join(x + "\n" for x in lines), body)
         files["%s/%s.java" % (t.package.replace(".", "/"), t.name)] = indent(text)
     return files, g.used
+
+
+LIBRARY = {"main", "run", "get", "apply", "accept", "test", "compare", "compareTo", "iterator", "hasNext", "next", "close", "add", "size", "call"}
+
+
+def narrow(g, t, body, others, near):
+    """Make some public methods private or package-private when nobody needs more."""
+    if t.kind != "class" or not g.chance(0.6):
+        return body
+    for m in list(re.finditer(r"\n(@Override\n)?public ((?:static )?[^\n(=]* (\w+)\([^\n]*\) \{)", body))[::-1]:
+        name, word = m.group(3), r"\b%s\b" % m.group(3)
+        declared = sum(w not in ("return", "else", "throw", "new", "yield") for x in [body] + others for w in re.findall(r"([\w>\]]+) %s\(" % re.escape(name), x))
+        if m.group(1) or name in LIBRARY or declared != 1 or name[:1].isupper() or not g.chance(0.5):
+            continue
+        out = [s for s in others if re.search(word, s)]
+        if not out and (" static" in " " + m.group(2) or not re.search(r"extends|implements", body)):
+            new = g.r.choice(["private ", "private ", ""])
+        elif all(s in near for s in out):
+            new = ""
+        else:
+            continue
+        body = body[:m.start()] + "\n" + new + m.group(2) + body[m.end():]
+    return body
 
 
 def indent(text):

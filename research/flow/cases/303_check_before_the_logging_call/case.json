@@ -1,0 +1,1 @@
+{"feature": "a call that throws before the call that logs", "comment": "the check is one level above the log line: when it throws, the line is not printed"}

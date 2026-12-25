@@ -1,7 +1,7 @@
-from=300000
-minutes=3
-shrink=9
+from=400000
+minutes=4
+shrink=8
 machines=6
 probe=1
-off=B1,B4,B5
+off=+contracts
 task=run

@@ -59,6 +59,11 @@ jobs:
             export FUZZ_FLOW=$PWD/probe/research/flow
           fi
           javac -d classes research/flow/fuzz/Runner.java research/flow/fuzz/zz/P.java
+          if [ ${{ matrix.machine }} = 0 ]; then       # the marks of the programs are proved by execution, then the graph is checked on them
+            python research/flow/cases/run_cases.py 30 31 32 > out/run_cases.txt 2>&1 || true
+            python research/flow/check_cases.py > out/check_cases.txt 2>&1 || true
+            [ -z "$FUZZ_FLOW" ] || python $FUZZ_FLOW/check_cases.py > out/check_cases_probe.txt 2>&1 || true
+          fi
           for i in 0 1 2 3; do
             first=$((${from:-0} + (${{ matrix.machine }} * 4 + i) * 1000000))
             python research/flow/fuzz/fuzz.py ${task:-run} $first $((first + ${count:-1000000})) seconds=$((${minutes:-5} * 60)) off=$off shrink=$((${shrink:-0} * 60)) keep=keep/${{ matrix.machine }}-$i.gz out=out/${{ matrix.machine }}-$i.jsonl 2> out/${{ matrix.machine }}-$i.txt &
@@ -66,7 +71,14 @@ jobs:
           wait
           if [ ${{ matrix.machine }} = 0 ]; then
             cp keep/0-0.gz out/
-            timeout 1500 python research/flow/fuzz/coverage.py keep/0-0.gz 3000 out/coverage.json > out/coverage.txt 2>&1
+            timeout 900 python research/flow/fuzz/coverage.py keep/0-0.gz 1000 out/coverage.json > out/coverage.txt 2>&1 || true
+          fi
+          if [ "${faults:-0}" != 0 ]; then             # minutes to put errors into the graph code and look whether the programs find them
+            for i in 0 1 2 3; do
+              python research/flow/fuzz/faults.py keep/${{ matrix.machine }}-$i.gz $((${{ matrix.machine }} * 4 + i)) $((${machines:-6} * 4)) out/faults-${{ matrix.machine }}-$i.jsonl \
+                seconds=$((faults * 60)) 2> out/faults-${{ matrix.machine }}-$i.txt &
+            done
+            wait
           fi
           tail -n 40 out/*.txt
       - uses: actions/upload-artifact@v4
