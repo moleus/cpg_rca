@@ -2,7 +2,8 @@
 
 (a) not a private method without an annotation, except a setter with one parameter, a method whose name is a string of the project, and the hooks of serialization
 (b) a package-private method without an annotation only when an unresolved superclass is outside java.* and javax.*, or can be in the package of the class
-Rule (c), the hooks of serialization, is tested by the programs 407 and 408 of cases/.
+(c) the hooks of serialization run only behind a stream, a name with "serializ", a listed class of the JDK, or a library outside the JDK that gets a serializable
+object (writing only)
 
 usage: check_library_rules.py [FOLDER WITH JACKSON JARS]
 """
@@ -111,6 +112,46 @@ public class Child implements java.io.Serializable {
 }
 """
 
+CACHE = """package lib;
+
+import java.io.*;
+
+public class Cache {
+    public Object held;
+
+    public static Cache main() {
+        return new Cache();
+    }
+
+    public void put(Object o) throws IOException {
+        new ObjectOutputStream(OutputStream.nullOutputStream()).writeObject(o);
+    }
+
+    public void flush() throws IOException {
+        put(held);
+    }
+}
+"""
+
+
+def item(call):
+    return f"""package p;
+
+import java.io.*;
+import java.util.*;
+
+public class Child implements Serializable {{
+    private void writeObject(ObjectOutputStream out) {{
+        System.out.println("Child.hook");
+    }}
+
+    public static void main(String[] args) throws Exception {{
+        {call}
+    }}
+}}
+"""
+
+
 # name, library sources, project source, the tested method, what the rule of the proposal says: can the library call it
 TESTS = [
     ("a: private method with the name of a library method, other package", {"p/Base.java": BASE}, child("r", "extends p.Base", "private ", "p.Base.go(new Child())"), "hook", False),
@@ -120,6 +161,15 @@ TESTS = [
     ("a: private constructor with one argument, called by Jackson", None, SCALAR, "<init>", True),
     ("a: private constructor without arguments, called by Jackson", None, DEFAULT, "<init>", True),
     ("a: private getter, Jackson takes only public ones", None, GETTER, "getName", False),
+    ("a: private setter with a small letter, called by Jackson", None, JACKSON.replace("setName", "setname"), "setname", True),
+    ("a: public setter of a class without a library parent, called by Jackson", None, JACKSON.replace(" implements java.io.Serializable", "").replace("private void", "public void"),
+     "setName", True),
+    ("b: library parent of the same package named like a class of java.lang", {"p/Record.java": BASE.replace("Base", "Record")},
+     child("p", "extends Record", "", "p.Record.go(new Child())"), "hook", True),
+    ("c: the library gets the object", {"lib/Cache.java": CACHE}, item("lib.Cache c = lib.Cache.main(); c.put(new Child());"), "writeObject", True),
+    ("c: the receiver is the result of a library call", {"lib/Cache.java": CACHE}, item("lib.Cache.main().put(new Child());"), "writeObject", True),
+    ("c: the library gets a list of objects", {"lib/Cache.java": CACHE}, item("lib.Cache c = lib.Cache.main(); c.put(new ArrayList<Child>(List.of(new Child())));"), "writeObject", True),
+    ("c: the object is put into a field of the library object", {"lib/Cache.java": CACHE}, item("lib.Cache c = lib.Cache.main(); c.held = new Child(); c.flush();"), "writeObject", True),
     ("b: supertype in the same package", {"p/Base.java": BASE}, child("p", "extends Base", "", "Base.go(new Child())"), "hook", True),
     ("b: supertype in another package", {"p/Base.java": BASE}, child("r", "extends p.Base", "", "p.Base.go(new Child())"), "hook", False),
     ("b: supertype in another package, its own parent in the same one", {"p/Base.java": BASE, "q/Middle.java": MIDDLE}, child("p", "extends q.Middle", "", "Base.go(new Child())"), "hook", True),
