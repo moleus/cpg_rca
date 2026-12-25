@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  # research/flow/RANDOM: from=, minutes=, machines= (at most 6), probe= (1: with fuzz/probe.patch), off= (constructs that are switched off), task= (run, reduce, faults, coverage)
+  # research/flow/RANDOM: from=, minutes=, machines= (at most 6), probe= (1: with fuzz/probe.patch, half: on the machines with an even number), faults= (minutes), off= (constructs that are switched off), task= (run, reduce, faults, coverage)
   plan:
     runs-on: ubuntu-24.04
     outputs:
@@ -53,7 +53,7 @@ jobs:
           . research/flow/RANDOM
           mkdir -p out classes keep
           export FUZZ_CLASSES=$PWD/classes
-          if [ "${probe:-0}" = 1 ]; then       # a copy of the graph with trial corrections of the causes that are already known
+          if [ "${probe:-0}" = 1 ] || [ "${probe:-0}" = half -a $((${{ matrix.machine }} % 2)) = 0 ]; then       # a copy of the graph with trial corrections of the causes that are already known
             mkdir -p probe && cp -r research probe/
             patch -d probe -p1 < research/flow/fuzz/probe.patch
             export FUZZ_FLOW=$PWD/probe/research/flow

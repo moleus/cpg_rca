@@ -1,6 +1,6 @@
 diff -ru a/research/flow/flowfacts.py b/research/flow/flowfacts.py
---- a/research/flow/flowfacts.py	2026-12-25 22:56:06
-+++ b/research/flow/flowfacts.py	2026-12-25 22:56:06
+--- a/research/flow/flowfacts.py	2026-12-25 23:06:20
++++ b/research/flow/flowfacts.py	2026-12-25 23:06:20
 @@ -117,6 +117,7 @@
          self.aliases = {}                                 # variable -> roots of the objects it can be
          self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
@@ -9,7 +9,7 @@ diff -ru a/research/flow/flowfacts.py b/research/flow/flowfacts.py
          self.lambdas, self.types, self.args, self.written = 0, {}, {}, []
          self.home, self.block = {}, None                   # variable -> block of its declaration; the block that is read now
          self.scope, self.scopes, self.yields = {}, {}, {}   # name in this place -> its variable; the same at the place of an inner class; lambda -> shape
-@@ -331,7 +332,7 @@
+@@ -332,7 +333,7 @@
                      stack.extend(x.named_children)
              out = self.uses(n.child_by_field_name("body"))
              self.scope = outer
@@ -18,7 +18,7 @@ diff -ru a/research/flow/flowfacts.py b/research/flow/flowfacts.py
          if t == "field_access":
              o = n.child_by_field_name("object")
              out = {("f", self.recv(o), text(n.child_by_field_name("field")))}
-@@ -467,6 +468,7 @@
+@@ -468,6 +469,7 @@
              if text(n.child_by_field_name("operator")) != "=":
                  atoms = atoms | self.uses(left)
              self.visit(right, ctrl)
@@ -26,7 +26,7 @@ diff -ru a/research/flow/flowfacts.py b/research/flow/flowfacts.py
              self.visit(left, ctrl)
              self.assign(left, atoms, ctrl, line, right if n.child_by_field_name("operator").type == "=" else None)
              return False, ()
-@@ -491,6 +493,12 @@
+@@ -492,6 +494,12 @@
              return self.loop(n, ctrl)
          if t in ("try_statement", "try_with_resources_statement"):
              return self.attempt(n, ctrl)
@@ -39,7 +39,7 @@ diff -ru a/research/flow/flowfacts.py b/research/flow/flowfacts.py
          if t == "return_statement" and not self.lambdas:
              own = n.named_children and n.named_children[0].type == "this"
              self.returns.append(Def(frozenset([("t",)]) if own else self.uses(n), ctrl, line))
-@@ -500,7 +508,8 @@
+@@ -501,7 +509,8 @@
              if not self.lambdas:
                  self.exits.append((t, label_of(n), ctrl))
              for c in n.named_children:
@@ -49,7 +49,7 @@ diff -ru a/research/flow/flowfacts.py b/research/flow/flowfacts.py
              return not self.lambdas, ()
          if t == "field_access":
              self.loads.append((self.recv(n.child_by_field_name("object")), ctrl))
-@@ -560,7 +569,7 @@
+@@ -561,7 +570,7 @@
              f = self.function(n, [self.declared(x, ty) for x, ty in lambda_names(n)])
              b = n.child_by_field_name("body")
              if b is not None:
@@ -58,12 +58,12 @@ diff -ru a/research/flow/flowfacts.py b/research/flow/flowfacts.py
                  self.yields[n.id] = "\\" + ("!" if b.type == "block" else self.recv(b))
              self.scope = outer
              self.lambdas -= 1
-@@ -746,12 +755,13 @@
-                 b = x.child_by_field_name("body")
+@@ -749,12 +758,13 @@
                  self.lambdas += 1
                  if b is not None:
--                    self.visit(b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),)) if i is not None else ctrl)
-+                    self.body_of(x, b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),)) if i is not None else ctrl)
+                     called = (self.cond(frozenset([("d", lambdas[x.id])])),)
+-                    self.visit(b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),) + called) if i is not None else merge(ctrl, called))
++                    self.body_of(x, b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),) + called) if i is not None else merge(ctrl, called))
                      self.yields[x.id] = "\\" + ("!" if b.type == "block" else self.recv(b))
                  self.lambdas -= 1
                  self.scope = outer
@@ -73,7 +73,7 @@ diff -ru a/research/flow/flowfacts.py b/research/flow/flowfacts.py
          for j, x in enumerate(args):
              k = self.f.anon.get(x.id) if x.type == "method_reference" else None
              source = base.union(*[v for other, v in enumerate(values) if other != j])
-@@ -780,6 +790,13 @@
+@@ -783,6 +793,13 @@
          self.calls[i] = Call(text(name) if name is not None and n.type == "method_invocation" else "<ref>" if n.type == "method_reference" else "<init>",
                               where, base, tuple(values), ctrl, self.root(o) if o is not None and plain else None, tuple(self.root(x) for x in args),
                               tuple(self.recv(x) for x in args), bare, (name or n).start_point[0] + 1, explicit_type_arguments(n))
@@ -88,8 +88,8 @@ diff -ru a/research/flow/flowfacts.py b/research/flow/flowfacts.py
      def owner(self, n):
          n = n.parent
 diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
---- a/research/flow/flowgraph.py	2026-12-25 22:56:06
-+++ b/research/flow/flowgraph.py	2026-12-25 22:56:06
+--- a/research/flow/flowgraph.py	2026-12-25 23:06:20
++++ b/research/flow/flowgraph.py	2026-12-25 23:06:20
 @@ -65,7 +65,7 @@
  KEYED = {"get", "containsKey", "contains", "remove", "put", "indexOf", "equals", "add", "computeIfAbsent", "computeIfPresent", "compute", "merge", "putIfAbsent",
           "getOrDefault", "hash", "assertEquals", "removeAll", "retainAll"}
@@ -107,7 +107,7 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
  CONSTANT = re.compile(r"[A-Z][A-Z0-9]*_[A-Z0-9_]*|[A-Z][A-Z0-9]{4,}")
  ANY_RESULT = {"toString": "String", "getClass": "Class", "hashCode": "int", "equals": "boolean", "compareTo": "int", "hasNext": "boolean", "isEmpty": "boolean",
                "intValue": "int", "longValue": "long", "doubleValue": "double", "floatValue": "float", "booleanValue": "boolean", "charValue": "char"}
-@@ -139,6 +140,7 @@
+@@ -149,6 +150,7 @@
          self.created = [m for t in self.reflected for m in snap.type_methods[t].get("<init>", ()) if not snap.m(m)[M_FLAGS] & F_CLINIT]
          self.invocable = [m for t in self.reflected for n, ms in snap.type_methods[t].items() if n[0] != "<" for m in ms if snap.m(m)[M_FLAGS] & F_PUBLIC]
          self.invocable += [m for ms in snap.type_methods for n in looked_up & ms.keys() for m in ms[n]]
@@ -115,7 +115,7 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
          self.open = set()                      # calls whose receiver has a library type: the library method can run as well
          self.lib_memo, self.tree_memo, self.found_memo, self.foreign_memo, self.up_memo, self.object_memo, self.class_memo, self.like = {}, {}, {}, {}, {}, {}, {}, {}
          self.by_lib = defaultdict(list)        # simple name of a library type -> project classes that have it as a supertype
-@@ -213,7 +215,7 @@
+@@ -223,7 +225,7 @@
              if c.name == "<init>":
                  used.append((self.type_of(mid, c.where) if c.where not in ("", "^") else -1, c.ctrl))
              else:
@@ -124,7 +124,7 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
          for tid, ctrl in used:
              for u in self.line(tid) if tid >= 0 else ():
                  if u not in mine:
-@@ -302,6 +304,7 @@
+@@ -312,6 +314,7 @@
              self.library_calls.append((mid, i, lib))
              return self.fitting(mid, c, self.foreign(lib, name, argc))
          if argc >= 0 and (name, argc) not in OBJECT and name not in ("toString", "getClass", "clone", "notify", "notifyAll", "wait"):
@@ -132,7 +132,7 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
              return self.fitting(mid, c, self.heirs(name, argc, 60 if written else 6))   # the type was not found out: every method with this name
          return []
  
-@@ -665,6 +668,9 @@
+@@ -675,6 +678,9 @@
              return []
          t = self.named(name, at, mid)
          out = self.iteration(t) if t >= 0 else [x for m in self.foreign(self.library(name, at), "iterator", 0) for x in [m] + self.iteration(self.s.m_type[m])]
@@ -142,7 +142,7 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
          for u in self.held(mid, shape):
              out = out + self.entries(u)
          return list(dict.fromkeys(out))
-@@ -973,6 +979,8 @@
+@@ -1009,6 +1015,8 @@
          for u in self.classes(lib):
              if lib not in COMMON:
                  out.append(self.entry_group(u))
@@ -151,7 +151,7 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
              elif not receiver:
                  out.append(self.group([m for x in ("iterator", "size", "toArray", "entrySet", "get", "contains", "isEmpty", "keySet") for m in self.declared(u, x, -1)] + self.iteration(u)))
          listed = {lib} | set(JDK.get(lib, "").split())
-@@ -1273,6 +1281,15 @@
+@@ -1342,6 +1350,15 @@
              return self.result(mid, int(rest), depth)
          return none
  
@@ -167,7 +167,7 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
      def is_variable(self, t, name):
          """Is the name a type variable of the method itself?"""
          return (None, self.s.m_local[t], name) in self.parsed[self.s.m_file[t]][4]
-@@ -1300,12 +1317,15 @@
+@@ -1369,12 +1386,15 @@
              if k >= 0:
                  got = (got[1][k][0], got[1][k][1], got[2]) if k < len(got[1]) and got[0] != "λ" else ("", (), -1)
              if got[0] and got[0] != "λ" and not self.bound(got[0], got[2], mid):
@@ -184,7 +184,7 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
          classes = [self.named(x[0], x[2], mid) for x in found]
          if len(set(classes)) > 1 and min(classes) >= 0:
              shared = next((t for t in self.line(classes[0]) if all(t in self.line(u) for u in classes)), -1)
-@@ -1319,7 +1339,7 @@
+@@ -1388,7 +1408,7 @@
          if call is None:
              return none
          ts = self.targets(mid, i)
@@ -193,7 +193,7 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
              t = ts[0]
              d = s.m(t)
              if d[M_NAME] == "<init>":
-@@ -1342,6 +1362,9 @@
+@@ -1411,6 +1431,9 @@
              return name, args, at
          if call.name == "<init>":
              return call.where if call.where[:1] == "@" else call.where[2:].split("|")[0], (), tid
@@ -203,7 +203,7 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
          if call.name in ANY_RESULT:
              return ANY_RESULT[call.name], (), tid
          name, args, at = self.typed(mid, call.where, depth + 1)
-@@ -1350,10 +1373,15 @@
+@@ -1419,10 +1442,15 @@
          t = self.named(name, at, mid) if name and at >= 0 else -1
          if t >= 0:
              name, args, at = self.library_args(t)
@@ -220,7 +220,7 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
          if args:
              if call.name in KEEP and (call.name != "peek" or name.endswith("Stream")):
                  return RENAMED.get(call.name, name), args, at
-@@ -1389,6 +1417,8 @@
+@@ -1458,6 +1486,8 @@
                  if (mid, i) not in self.open:
                      continue                           # otherwise the object may be a library one: writer.write() on a StringWriter
              content = frozenset().union(*c.args)
@@ -229,7 +229,7 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
              if self.on_this(mid, i, c) and c.name.startswith(MUTATORS):
                  self.note(("F", (self.s.m_type[mid], THIS)), (mid, content, c.ctrl, True))
              if c.root and (c.bare or c.name.startswith(MUTATORS)):
-@@ -1472,7 +1502,8 @@
+@@ -1541,7 +1571,8 @@
          for w in self.facts(t).writes:
              if w.atoms == {("v", name)}:
                  p = self.place(t, w.recv, w.name)
@@ -239,7 +239,7 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
                      out.append(p[1])
          return out
  
-@@ -1605,6 +1636,16 @@
+@@ -1674,6 +1705,16 @@
          if any(self.raises(t) for t in self.targets(mid, i)):
              self.push(("Y", mid, i, up), cost + STEP["raise"])
  
@@ -256,7 +256,7 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
      def go_Y(self, cost, mid, i, up):
          for t in self.targets(mid, i):
              if self.raises(t):
-@@ -1714,6 +1755,7 @@
+@@ -1783,6 +1824,7 @@
                  self.touch(mid, cost)
              self.atoms(mid, d.atoms, cost, False)
              self.conditions(mid, d.ctrl, cost, False)
@@ -264,7 +264,7 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
  
      def go_X(self, cost, mid):
          F = self.facts(mid)
-@@ -1730,6 +1772,7 @@
+@@ -1799,6 +1841,7 @@
              self.touch(mid, cost)
              self.atoms(mid, d.atoms, cost, up)
              self.conditions(mid, d.ctrl, cost, up)
@@ -272,7 +272,7 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
          self.changes(("L", mid, name), self.changed.get((mid, name), ()), cost, up)
          if (mid, name) in self.lambda_params:
              f, k = self.lambda_params[mid, name]
-@@ -1817,6 +1860,7 @@
+@@ -1888,6 +1931,7 @@
              call = self.facts(c).calls.get(i)
              if call:
                  self.conditions(c, call.ctrl, step, True)
@@ -281,8 +281,8 @@ diff -ru a/research/flow/flowgraph.py b/research/flow/flowgraph.py
  
      def sites(self, mid):
 diff -ru a/research/flow/prune.py b/research/flow/prune.py
---- a/research/flow/prune.py	2026-12-25 22:56:06
-+++ b/research/flow/prune.py	2026-12-25 22:56:06
+--- a/research/flow/prune.py	2026-12-25 23:06:20
++++ b/research/flow/prune.py	2026-12-25 23:06:20
 @@ -86,6 +86,7 @@
          if s.m(m)[M_NAME] == "<init>":
              create(home)
@@ -292,8 +292,8 @@ diff -ru a/research/flow/prune.py b/research/flow/prune.py
              create(t)
              front += graph.entries(t)                 # the library can call what a new object overrides
 diff -ru a/research/scale/javafacts.py b/research/scale/javafacts.py
---- a/research/scale/javafacts.py	2026-12-25 22:56:06
-+++ b/research/scale/javafacts.py	2026-12-25 22:56:06
+--- a/research/scale/javafacts.py	2026-12-25 23:06:20
++++ b/research/scale/javafacts.py	2026-12-25 23:06:20
 @@ -319,6 +319,8 @@
      if t == "method_reference":
          kids = node.named_children

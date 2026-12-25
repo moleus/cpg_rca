@@ -1,7 +1,7 @@
-from=400000
-minutes=4
+from=500000
+minutes=5
 shrink=8
 machines=6
-probe=1
+probe=half
 off=+contracts
 task=run
