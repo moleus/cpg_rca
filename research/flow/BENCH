@@ -1,9 +1,1 @@
-run=3
-Fri Dec 25 13:40:49 MSK 2026
-Fri Dec 25 14:17:03 MSK 2026
-Fri Dec 25 14:34:33 MSK 2026
-Fri Dec 25 14:47:15 MSK 2026
-Fri Dec 25 14:52:41 MSK 2026
-Fri Dec 25 15:15:30 MSK 2026
-Fri Dec 25 15:57:14 MSK 2026
-Fri Dec 25 16:30:18 MSK 2026
+packs=apache-flink:4

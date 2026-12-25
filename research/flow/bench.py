@@ -450,7 +450,8 @@ def batch(out, paths):
     sys.setrecursionlimit(20000)
     store = Store(paths, 10 ** 6)
     store.fresh()
-    names = sorted(store.bugs)
+    part, parts = map(int, os.environ.get("BENCH_PART", "0/1").split("/"))
+    names = sorted(store.bugs, key=lambda n: store.bugs[n][1])[part::parts]      # by size, so that every part has large bugs and small ones
 
     def work(n):
         r = study(store, n)[0]

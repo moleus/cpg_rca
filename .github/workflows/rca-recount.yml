@@ -12,10 +12,14 @@ permissions:
   actions: read
 
 jobs:
+  # research/flow/RECOUNT: "redo=NAME:SHARD:SHARDS:PROCESSES:MACHINES ..." computes only these tables again, without training;
+  # "runs=ID ..." trains on the tables of these runs; neither of them: all tables, then training.
   plan:
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      runs: ${{ steps.plan.outputs.runs }}
+      train: ${{ steps.plan.outputs.train }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,14 +31,29 @@ jobs:
           python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
           import json
           p = json.load(open("research/scale/projects.json"))
+          conf = dict(x.strip().split("=", 1) for x in open("research/flow/RECOUNT") if "=" in x)
+          part = {n: k for k in ("dev", "sealed", "fresh") for n in p[k]}
+          flags = lambda n: "" if part[n] == "dev" else "--cases research/flow/HELDOUT.txt"
           shards = {"hive": 12, "hadoop": 10, "flink": 12, "hbase": 6, "kafka": 4, "cassandra": 6, "camel": 4, "ignite": 4, "geode": 3, "iotdb": 3, "ofbiz": 2, "jackrabbit": 2}
           large = ("hive", "hadoop", "flink", "camel", "ignite", "geode", "iotdb")
-          print("matrix=" + json.dumps([{"part": k, "name": n, "shard": i, "shards": shards.get(n, 1), "jobs": 2 if n in large else 4, "flags": "" if k == "dev" else "--cases research/flow/HELDOUT.txt"}
-                                        for k in ("dev", "sealed", "fresh") for n in p[k] for i in range(shards.get(n, 1))]))
+          jobs = []
+          if conf.get("redo"):
+              for x in conf["redo"].split():
+                  n, i, of, processes, machines = x.split(":")
+                  for m in range(int(machines)):
+                      only = ",".join(str(j) for j in range(int(processes)) if j % int(machines) == m)
+                      jobs.append({"part": part[n], "name": n, "shard": int(i), "shards": int(of), "jobs": int(processes), "only": only, "flags": flags(n), "piece": f"-{m}"})
+          elif not conf.get("runs"):
+              jobs = [{"part": part[n], "name": n, "shard": i, "shards": shards.get(n, 1), "jobs": 2 if n in large else 4, "only": "", "flags": flags(n), "piece": ""}
+                      for n in part for i in range(shards.get(n, 1))]
+          print("matrix=" + json.dumps(jobs))
+          print("runs=" + conf.get("runs", ""))
+          print("train=" + ("no" if conf.get("redo") else "yes"))
           PY
 
   tables:
     needs: plan
+    if: needs.plan.outputs.matrix != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
@@ -56,15 +75,19 @@ jobs:
         with:
           path: work/jira
           key: jira-v1-${{ matrix.name }}
+      - name: More swap, so that a peak of memory does not stop the machine
+        run: |
+          sudo fallocate -l 12G /mnt/more-swap && sudo chmod 600 /mnt/more-swap && sudo mkswap /mnt/more-swap && sudo swapon /mnt/more-swap || true
+          free -m
       - env:
           PYTHONHASHSEED: '0'
           OMP_NUM_THREADS: '1'
           OPENBLAS_NUM_THREADS: '1'
-        run: python research/scale/project.py --name '${{ matrix.name }}' --shard ${{ matrix.shard }} --shards ${{ matrix.shards }} --work work --out out --jobs ${{ matrix.jobs }} --flow ${{ matrix.flags }}
+        run: python research/scale/project.py --name '${{ matrix.name }}' --shard ${{ matrix.shard }} --shards ${{ matrix.shards }} --work work --out out --jobs ${{ matrix.jobs }} --only '${{ matrix.only }}' --flow ${{ matrix.flags }}
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: tables-${{ matrix.part }}-${{ matrix.name }}-${{ matrix.shard }}
+          name: tables-${{ matrix.part }}-${{ matrix.name }}-${{ matrix.shard }}${{ matrix.piece }}
           path: |
             out/*.parquet
             out/labels-*.jsonl
@@ -73,8 +96,8 @@ jobs:
           compression-level: 0
 
   train:
-    needs: tables
-    if: ${{ !cancelled() }}
+    needs: [plan, tables]
+    if: ${{ !cancelled() && needs.plan.outputs.train == 'yes' && needs.tables.result != 'failure' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
@@ -93,10 +116,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q -r research/scale/requirements.txt
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: tables-*
-          path: data
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for r in ${{ needs.plan.outputs.runs || github.run_id }}; do gh run download $r -R "$GITHUB_REPOSITORY" -p 'tables-*' -D data/$r; done
+          python research/scale/complete.py data research/flow/HELDOUT.txt
       - run: python research/scale/train.py --data data --test heldout --variants simple flat full flow flatflow --out out --beyond --save-top 60 ${{ matrix.extra }}
       - uses: actions/upload-artifact@v4
         with:

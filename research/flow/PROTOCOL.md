@@ -23,6 +23,10 @@ Note, 16:30 MSK. Started a third time, again before any training and without see
 defect: when a project has its own `Writer`, `List` or `Map`, the content of a library object of that type was lost. Two dev bugs (CASSANDRA-6413, ZOOKEEPER-1576) added the calls
 that follow a log line and the other methods with the name of a frame without a line.
 
+Note, 18:10 MSK. In run 51792636498 nine tables (parts of Hive and Flink, both development services) were lost: two processes of the latest versions need more than the 16 GB of a
+machine. These tables are computed again with the same graph, one or two processes on a machine; the finished ones are kept. The training starts only when `complete.py` finds every
+development service and the test bugs. No ranks were computed or seen.
+
 # Rules written before the last-stage run (2026-12-25, 15:21 MSK)
 
 Question: does the repaired graph find the cause when it is used as intended, first to remove what did not run, then to order the rest. `last.py`, 818 bugs of Defects4J.

@@ -1,3 +1,1 @@
-run=1
-Fri Dec 25 15:57:14 MSK 2026
-Fri Dec 25 16:30:18 MSK 2026
+redo=hive:4:12:8:4 hive:5:12:8:4 hive:7:12:8:4 hive:8:12:6:6 hive:9:12:6:6 hive:10:12:6:6 hive:11:12:6:6 flink:8:12:4:4 flink:9:12:4:4 flink:10:12:4:4 flink:11:12:4:4

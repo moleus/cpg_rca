@@ -12,13 +12,34 @@ permissions:
   actions: read
 
 jobs:
-  bench:
+  # research/flow/BENCH: "packs=NAME:MACHINES ..." limits the run to these packs and divides each among several machines
+  plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/flow
+      - id: plan
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
+          import json
+          conf = dict(x.strip().split("=", 1) for x in open("research/flow/BENCH") if "=" in x)
+          names = [f"d4j-{i}" for i in range(10)] + ["apache-" + n for n in ("hive", "hadoop", "flink", "hbase", "kafka", "cassandra", "zookeeper")]
+          packs = [x.split(":") for x in conf.get("packs", "").split()] or [(n, 4 if n in ("apache-hive", "apache-flink") else 1) for n in names]
+          print("matrix=" + json.dumps([{"pack": n, "part": f"{i}/{k}", "piece": f"-{i}" if int(k) > 1 else "", "jobs": 1 if int(k) > 1 else 2 if n == "apache-hadoop" else 4}
+                                        for n, k in packs for i in range(int(k))]))
+          PY
+
+  bench:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
-        pack: [d4j-0, d4j-1, d4j-2, d4j-3, d4j-4, d4j-5, d4j-6, d4j-7, d4j-8, d4j-9, apache-hive, apache-hadoop, apache-flink, apache-hbase, apache-kafka, apache-cassandra, apache-zookeeper]
+        include: ${{ fromJson(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,13 +52,14 @@ jobs:
       - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
       - env:
           GH_TOKEN: ${{ github.token }}
-          BENCH_JOBS: ${{ contains(fromJSON('["apache-hive", "apache-hadoop", "apache-flink"]'), matrix.pack) && '2' || '4' }}
+          BENCH_JOBS: ${{ matrix.jobs }}
+          BENCH_PART: ${{ matrix.part }}
         run: |
           gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n 'fixtures-${{ matrix.pack }}' -D packs
           mkdir -p out state
           BENCH_STATE=state python research/flow/bench.py batch 'out/${{ matrix.pack }}.json' packs/*.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: bench-${{ matrix.pack }}
+          name: bench-${{ matrix.pack }}${{ matrix.piece }}
           path: out
           retention-days: 30

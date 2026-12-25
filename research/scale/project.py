@@ -6,9 +6,11 @@ python project.py --name zookeeper --shard 0 --shards 1 --work /tmp/work --out o
 import argparse
 import bisect
 import calendar
+import gc
 import json
 import math
 import re
+import resource
 import shutil
 import subprocess
 import sys
@@ -301,10 +303,10 @@ def save_graph(path, case, truth):
 
 def value_flow(snap, case, flows, bits):
     """Columns v_*: distance of every method along the dependences of the observed lines. The nearest 300 methods join the pool as bit 16."""
-    graph = flowgraph.FlowGraph(snap, flows)
     starts, known = flowgraph.starts_of(*case.seen)
     near, forgotten, place = (np.full(case.n, 99, np.float32) for _ in range(3))
     if starts:
+        graph = flowgraph.FlowGraph(snap, flows)
         cost = graph.slice(starts, known, limit=14.0, budget=60000)
         for m, c in cost.items():
             near[m] = c
@@ -325,6 +327,8 @@ def run(name, worker, cases, repo, history, past, evolved, changes, out, graphs,
     failures = 0
     for number, c in enumerate(cases):
         t0 = time.time()
+        snap = case = None      # two snapshots of a large project do not fit into the memory
+        gc.collect()
         try:
             listing = git(repo, "ls-tree", "-r", c["parent"]).decode("utf8", "replace").splitlines()
             files, others = [], defaultdict(list)
@@ -396,7 +400,7 @@ def run(name, worker, cases, repo, history, past, evolved, changes, out, graphs,
             print("FAILED", c["key"], file=sys.stderr)
             traceback.print_exc()
         if number % 20 == 0:
-            print(name, worker, number, len(cases), c["key"], round(time.time() - t0, 1), "s", flush=True)
+            print(name, worker, number, len(cases), c["key"], round(time.time() - t0, 1), "s", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss >> 10, "MB", flush=True)
     if writer:
         writer.close()
     print("worker", worker, "done", tables, "failures", failures, flush=True)
@@ -410,6 +414,7 @@ def main():
     p.add_argument("--work", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument("--only", help="run only these of the --jobs processes, for example 0,1: the others run on other machines")
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--graphs", action="store_true", help="also store the graph of every bug whose true methods were not observed")
     p.add_argument("--cases", type=Path, help="only the bugs of this list")
@@ -460,7 +465,8 @@ def main():
     if evolved:
         print("history of", evolved.n, "methods in", len(evolved.time), "commits,", len(evolved.past), "earlier bugs with a stack,", round(time.time() - t0), "s", flush=True)
     step = math.ceil(len(mine) / a.jobs) or 1
-    ps = [Process(target=run, args=(a.name, f"{a.shard}-{j}", mine[j * step:(j + 1) * step], repo, history, past, evolved, changes, a.out, a.graphs, a.flow)) for j in range(a.jobs)]
+    ps = [Process(target=run, args=(a.name, f"{a.shard}-{j}", mine[j * step:(j + 1) * step], repo, history, past, evolved, changes, a.out, a.graphs, a.flow))
+          for j in (map(int, a.only.split(",")) if a.only else range(a.jobs))]
     for x in ps:
         x.start()
     for x in ps:
