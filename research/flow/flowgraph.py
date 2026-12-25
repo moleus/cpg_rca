@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[1] / "scale"))
 
 import flowfacts
-from javafacts import F_ABSTRACT, F_CLINIT, F_PUBLIC, F_STATIC, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
+from javafacts import F_ABSTRACT, F_ANNOTATED, F_CLINIT, F_PACKAGE, F_PRIVATE, F_PUBLIC, F_STATIC, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
 
 MUTATORS = ("add", "put", "set", "remove", "append", "push", "offer", "poll", "pop", "clear", "insert", "write", "incr", "decr", "compareAnd",
             "getAnd", "accumulate", "update", "delete", "compute", "merge", "complete", "replace", "retain", "mark", "reset", "increment", "submit",
@@ -102,6 +102,7 @@ STEP = {"call": 1.0, "caller": 1.0, "field": 1.0, "ctrl": 0.5, "raise": 1.5, "ru
 
 
 SERIAL = {"read": (("readObject", 1), ("readExternal", 1), ("readResolve", 0), ("readObjectNoData", 0), ("validateObject", 0)), "write": (("writeObject", 1), ("writeExternal", 1), ("writeReplace", 0))}
+HOOKS = frozenset(hook for hooks in SERIAL.values() for hook in hooks)      # (name, parameters) that only an object stream calls
 STREAMS = {"readObject": "read", "readUnshared": "read", "defaultReadObject": "read", "writeObject": "write", "writeUnshared": "write", "defaultWriteObject": "write"}
 
 
@@ -160,6 +161,8 @@ class FlowGraph:
         for mid in range(snap.n):
             self.resolve(mid)
         self.guess_supertypes()
+        self.serial = [t for t in range(len(snap.types)) if self.lib_ups(t) & {"Serializable", "Externalizable"}]
+        self.serial_set = set(self.serial)
         self.settled = True                    # every call has its targets: what is found out from now on can be kept
         self.keep_callbacks()
         self.link_functions()
@@ -184,8 +187,6 @@ class FlowGraph:
         self.inside = defaultdict(set)         # method -> classes declared inside it
         for t, m in self.encl.items():
             self.inside[m].add(t)
-        self.serial = [t for t in range(len(snap.types)) if self.lib_ups(t) & {"Serializable", "Externalizable"}]
-        self.serial_set = set(self.serial)
         self.revives = set()                   # methods that read objects from a stream
         self.streams = {way: self.group(self.stream_methods(way)) for way in ("read", "write")}
         for mid in range(snap.n):
@@ -871,6 +872,11 @@ class FlowGraph:
                 found[self.streams[STREAMS[name]]] = None
                 if STREAMS[name] == "read":
                     self.revives.add(mid)
+            ways = () if self.targets(mid, i) else self.serializes(mid, c, name)
+            for way in ways:
+                found[self.streams[way]] = None
+            if ways and ("deserializ" in name.lower() or name in ("clone", "get")):
+                self.revives.add(mid)
             for x in dict.fromkeys(c.shapes + (c.where,) if name != "<init>" else c.shapes):
                 found.update(dict.fromkeys(self.touched(mid, name, x, x is c.where)))
             if c.where[:1] == "^" or c.where == "" and (mid, i) in self.open:       # the library parent calls what its child overrides
@@ -881,6 +887,13 @@ class FlowGraph:
                 self.lib[mid, i] = tuple(found)
                 for g in found:
                     self.group_callers[g].append((mid, i))
+
+    def serializes(self, mid, c, name):
+        """Ways in which a library call writes and reads objects without a stream of the program: SerializationUtils.clone, MarshalledObject.get."""
+        owner = self.typed(mid, c.where)[0].split(".")[-1] if c.where else ""
+        if "serializ" not in f"{name} {owner}".lower() and owner != "MarshalledObject":
+            return ()
+        return "read", "write"
 
     def stream_methods(self, way):
         """Methods that the library runs when it reads or writes objects: by name, and the constructor without arguments of a parent that is not serializable."""
@@ -1011,9 +1024,36 @@ class FlowGraph:
                         for name, ids in self.s.type_methods[t].items():
                             if name[0] != "<":
                                 out.update(dict.fromkeys(m for m in ids if not self.s.m(m)[M_FLAGS] & F_STATIC and (
-                                    self.s.m_local[m] in self.parsed[self.s.m_file[m]][5] or not self.is_new(m))))
+                                    self.s.m_local[m] in self.parsed[self.s.m_file[m]][5] or not self.is_new(m)) and self.can_override(m)))
             self.entry_memo[tid] = list(out)
         return self.entry_memo[tid]
+
+    def can_override(self, m):
+        """Can the method that a library calls on an object be this one? A library does not see every method."""
+        f, tid = self.s.m(m), self.s.m_type[m]
+        if (f[M_NAME], len(f[M_PARAMS])) in HOOKS and tid in self.serial_set:
+            return False                                       # only reading or writing a stream runs it: self.streams
+        if f[M_FLAGS] & F_ANNOTATED:
+            return True                                        # a framework can call it by reflection
+        if f[M_FLAGS] & F_PRIVATE:
+            return False                                       # JLS 8.4.8: not inherited, so it overrides nothing
+        if f[M_FLAGS] & F_PACKAGE and self.s.type_facts(tid)[1] != "interface":
+            return self.beside_library_parent(tid)
+        return True
+
+    def beside_library_parent(self, tid):
+        """Can a supertype without a source be in the package of the class? Only then a method without an access modifier overrides its method."""
+        package = self.s.packages[self.s.types[tid][0]]
+        return any(self.s.resolve_type(up, t) < 0 and self.may_be_in(up, t, package) for t in self.line(tid) for up in self.s.type_facts(t)[2])
+
+    def may_be_in(self, name, tid, package):
+        head = name.split(".")[0]
+        full = name if head[:1].islower() else self.s.imports[self.s.types[tid][0]][0].get(head)
+        if full is None:                                       # the same package, a wildcard import or java.lang
+            return head not in JDK and head not in COMMON or package.startswith("java")
+        parts = full.split(".")
+        cut = next((i for i, part in enumerate(parts) if part[:1].isupper()), len(parts) - 1)
+        return ".".join(parts[:cut]) == package
 
     def is_new(self, m):
         """The method has no @Override although the class marks its other overrides, and nothing else says that the library knows it."""
