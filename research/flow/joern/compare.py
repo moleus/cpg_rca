@@ -18,14 +18,22 @@ CASES = HERE.parent / "cases"
 
 
 def write_cases(out):
+    """Sources, and every mark with the lines of its method: program, kind, file, line, first and last line."""
+    import check_cases
+    import javafacts
+    from javafacts import M_END, M_START
+    from snapshot import Snapshot
     rows = []
     for folder in sorted(p for p in CASES.iterdir() if p.is_dir()):
         for p in sorted(folder.rglob("*.java")):
             f = out / "src" / folder.name / p.relative_to(folder)
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_bytes(p.read_bytes())
-            rows += [f"{folder.name}\t{p.relative_to(folder)}\t{i}" for i, line in enumerate(p.read_text().split("\n"), 1) if re.search(r"//\s*LOG\b(?!\w)", line)]
-    (out / "marks.tsv").write_text("\n".join(rows) + "\n")
+        snap = Snapshot([(str(p.relative_to(folder)), javafacts.parse(p.read_bytes())) for p in sorted(folder.rglob("*.java"))])
+        for kind, marks in check_cases.check(folder)[0].items():
+            for path, line, m in marks:
+                rows.append([folder.name, kind, path, line, *((line, line) if m is None else (snap.m(m)[M_START], snap.m(m)[M_END]))])
+    (out / "marks.tsv").write_text("".join("\t".join(map(str, r)) + "\n" for r in rows))
 
 
 def chosen(store, count):
@@ -49,42 +57,26 @@ def write_bugs(out, count, zips):
 
 def flows(reached):
     import check_cases
-    rows, state = collections.defaultdict(list), {}
+    total, lost, state = collections.Counter(), {"joern data": [], "joern data and conditions": []}, {}
     for line in open(reached):
         r = line.rstrip("\n").split("\t")
-        if r[0] == "R":
-            rows[r[1]].append((int(r[2]), r[3], int(r[4])))
-        else:
+        if r[0] != "MARK":
             state[r[1]] = r[0] + (" " + r[2] if len(r) > 2 else "")
-    total, lost = collections.Counter(), []
+            continue
+        total[r[2]] += 1
+        for who, hit in zip(lost, r[5:7]):
+            total[r[2], who] += hit == "true"
+            if r[2] == "CAUSE" and hit != "true":
+                lost[who].append(r[1])
     for folder in sorted(p for p in CASES.iterdir() if p.is_dir()):
-        marks, ours_lost, ours_extra, _ = check_cases.check(folder)
-        import javafacts
-        from snapshot import Snapshot
-        snap = Snapshot([(str(p.relative_to(folder)), javafacts.parse(p.read_bytes())) for p in sorted(folder.rglob("*.java"))])
-        places = {}
-        for step, path, line in rows[folder.name]:
-            path = path.split(f"/{folder.name}/")[-1]
-            for key in ((path, line), check_cases.owner(snap, path, line)):
-                if key is not None:
-                    places[key] = min(step, places.get(key, 99))
-        found = lambda path, line, m: places.get((path, line) if m is None else m, 99)
-        total["programs"] += 1
-        total["broken"] += not state.get(folder.name, "").startswith("DONE")
-        for kind in ("CAUSE", "NOT"):
-            for mark in marks[kind]:
-                step = found(*mark)
-                total[kind] += 1
-                total[kind, "joern data"] += step == 0
-                total[kind, "joern data and conditions"] += step < 99
-                if kind == "CAUSE" and step == 99:
-                    lost.append(folder.name)
-        total["CAUSE", "this graph"] += len(marks["CAUSE"]) - len(ours_lost)
-        total["NOT", "this graph"] += len(ours_extra)
-    print("programs", total["programs"], "broken", total["broken"], [k + ": " + v for k, v in state.items() if v != "DONE"][:5])
-    for who in ("joern data", "joern data and conditions", "this graph"):
+        marks, missed, extra, _ = check_cases.check(folder)
+        total["CAUSE", "this graph"] += len(marks["CAUSE"]) - len(missed)
+        total["NOT", "this graph"] += len(extra)
+    print("programs", len(state), "broken", sum(v != "DONE" for v in state.values()), [k + ": " + v for k, v in state.items() if v != "DONE"][:5])
+    for who in (*lost, "this graph"):
         print(f"{who:28s} causes found {total['CAUSE', who]} of {total['CAUSE']}, unrelated methods taken {total['NOT', who]} of {total['NOT']}")
-    print("programs whose cause Joern does not reach:", " ".join(dict.fromkeys(lost)))
+    for who, names in lost.items():
+        print("not reached,", who + ":", " ".join(dict.fromkeys(names)))
 
 
 def calls(graph, zips):

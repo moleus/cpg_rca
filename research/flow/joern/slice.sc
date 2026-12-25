@@ -1,5 +1,5 @@
-// Backward walk of the conformance programs with the data-flow engine of Joern. Round 0: data only. Later rounds: also the conditions that decide whether the
-// reached code runs, in its own method and at the calls of this method.
+// Conformance programs and the data-flow engine of Joern: does a value from the marked method reach the arguments of the log line. "data": the engine alone.
+// "conditions": it may also reach a condition that decides whether code on the way runs, in its own method or at a call of this method.
 import io.shiftleft.codepropertygraph.generated.nodes.*
 import java.io.PrintWriter
 import scala.collection.mutable
@@ -7,27 +7,39 @@ import scala.collection.mutable
 @main def exec(cpgs: String, marks: String, out: String, depth: Int = 8) = {
   val w = new PrintWriter(out)
   context.config.maxCallDepth = depth
-  val logs = scala.io.Source.fromFile(marks).getLines().map(_.split("\t")).toList.groupBy(_(0))
-  for ((name, rows) <- logs.toList.sortBy(_._1)) {
+  val programs = scala.io.Source.fromFile(marks).getLines().map(_.split("\t")).toList.groupBy(_(0))
+  for ((name, rows) <- programs.toList.sortBy(_._1)) {
     try {
       importCpg(s"$cpgs/$name.cpg")
       val every = cpg.all.collect { case n: CfgNode => n }.toList
-      // The engine does not enter a method when the call itself is one of the sources, so calls of methods with a text are not sources.
-      val sources = every.filter { case c: Call => !Iterator(c).callee(NoResolve).exists(m => !m.isExternal); case _ => true }
+      def in(n: CfgNode, r: Array[String]) =
+        n.file.name.headOption.exists(f => f == r(2) || f.endsWith("/" + r(2))) && n.lineNumber.exists(l => l >= r(4).toInt && l <= r(5).toInt)
+      def arguments(c: Call) = c.argument.collect { case n: CfgNode => n }.toList
+      val logs = rows.filter(_(1) == "LOG")
+      val first = every.collect { case c: Call if logs.exists(r => in(c, Array(r(0), r(1), r(2), r(3), r(3), r(3)))) => c }.flatMap(arguments).distinct
+      // The engine does not go on from a node that is a source into the called method, so nodes on the border of a method are not sources here.
+      val inner = every.filter {
+        case c: Call => !Iterator(c).callee(NoResolve).exists(m => !m.isExternal)
+        case _: MethodReturn | _: Return | _: Method => false
+        case _ => true
+      }
       val seen = mutable.Set[Long]()
-      def file(n: CfgNode) = n.file.name.headOption.getOrElse("?")
-      var sinks: List[CfgNode] = every.collect { case c: Call if rows.exists(r => file(c).endsWith(r(1)) && c.lineNumber.contains(r(2).toInt)) => c }
-        .flatMap(c => c.argument.collect { case n: CfgNode => n }.toList)
+      var sinks = first
+      var all = first
       var round = 0
       while (sinks.nonEmpty && round < 10) {
-        val reached = sinks ++ sinks.iterator.reachableBy(sources.iterator).toList
-        val fresh = reached.filter(n => seen.add(n.id))
-        fresh.foreach(n => w.println(List("R", name, round, file(n), n.lineNumber.getOrElse(-1), n.method.name, n.method.lineNumber.getOrElse(-1), n.label).mkString("\t")))
+        val fresh = (sinks ++ sinks.iterator.reachableBy(inner.iterator).toList).filter(n => seen.add(n.id))
         val calls = fresh.map(_.method).distinct.flatMap(m => Iterator(m).callIn(NoResolve).toList)
-        calls.filter(c => !seen(c.id)).foreach(c => w.println(List("R", name, round + 1, file(c), c.lineNumber.getOrElse(-1), c.method.name, c.method.lineNumber.getOrElse(-1), "CALLER").mkString("\t")))
         val conditions = (fresh ++ calls).iterator.controlledBy.collect { case n: CfgNode => n }.toList
-        sinks = (conditions ++ conditions.collect { case c: Call => c }.flatMap(_.argument.collect { case n: CfgNode => n }.toList)).distinct.filter(n => !seen(n.id))
+        sinks = (conditions ++ conditions.collect { case c: Call => c }.flatMap(arguments)).distinct.filter(n => !seen(n.id))
+        all = (all ++ sinks).distinct
         round += 1
+      }
+      for (r <- rows if r(1) != "LOG") {
+        val sources = every.filter(n => in(n, r))
+        val data = sources.exists(first.contains) || first.iterator.reachableBy(sources.iterator).nonEmpty
+        val more = data || sources.exists(all.contains) || all.iterator.reachableBy(sources.iterator).nonEmpty
+        w.println(List("MARK", name, r(1), r(2), r(3), data, more).mkString("\t"))
       }
       w.println(List("DONE", name).mkString("\t"))
     } catch { case e: Throwable => w.println(List("BROKEN", name, e.toString.take(200).replace("\n", " ")).mkString("\t")) }
