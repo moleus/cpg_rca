@@ -1213,7 +1213,8 @@ class FlowGraph:
                     if r:
                         for p in self.holders(mid, r):
                             self.passed[p].append((mid, i, k))
-                continue
+                if (mid, i) not in self.open:
+                    continue                           # otherwise the object may be a library one: writer.write() on a StringWriter
             content = frozenset().union(*c.args)
             if c.root and (c.bare or c.name.startswith(MUTATORS)):
                 for p in self.holders(mid, c.root):
@@ -1257,7 +1258,7 @@ class FlowGraph:
         ts = self.targets(mid, root[1])
         for t in ts[:8]:
             out |= self.getter(t)
-        if not ts and c is not None and c.root and (c.name in KEEP or c.name.startswith(PART)):
+        if (not ts or (mid, root[1]) in self.open) and c is not None and c.root and (c.name in KEEP or c.name.startswith(PART)):
             out |= self.holders(mid, c.root, depth + 1)
         return out
 
@@ -1316,6 +1317,11 @@ class FlowGraph:
         self.at, self.starts = None, starts
         for mid, line, whole, cost in starts:
             self.start(mid, line, whole, cost)
+            if not line:                               # the line is unknown: it may be another method with this name
+                m = self.s.m(mid)
+                for other in self.s.type_methods[self.s.m_type[mid]].get(m[M_NAME], ()):
+                    if other != mid and not self.s.m(other)[M_FLAGS] & F_CLINIT:
+                        self.start(other, 0, whole, cost + 1)
         while self.heap and budget:
             cost, _, node = heapq.heappop(self.heap)
             if cost > self.best.get(node, 1e9):
@@ -1330,11 +1336,12 @@ class FlowGraph:
 
     def silent(self):
         """The only trace of forgotten code: methods that could have changed a field on the path but do not, and methods that ran before the observed
-        line and did not fail. {method: cost}"""
+        line and did not fail. After a log line also the calls that follow it: "deleting old files" comes before the deletion. {method: cost}"""
         out, front = {}, []
-        for mid, line, _, cost in self.starts:
+        for place in self.starts:
+            mid, line, _, cost = place
             for i, c in self.facts(mid).calls.items():
-                if not line or c.line <= line:
+                if not line or c.line <= line or getattr(place, "log", False):
                     front += [(cost + STEP["silent"], t) for t in self.targets(mid, i)]
         heapq.heapify(front)
         while front:
@@ -1399,7 +1406,7 @@ class FlowGraph:
             elif k == "x":
                 for i in a[1]:
                     self.failure(mid, i, cost, up)
-                    if not self.targets(mid, i) and i in self.facts(mid).calls:
+                    if i in self.facts(mid).calls and (not self.targets(mid, i) or (mid, i) in self.open):
                         self.push(("C", mid, i, up), cost + STEP["raise"])
             elif k == "s":
                 g = self.implied(mid, a)
@@ -1454,7 +1461,7 @@ class FlowGraph:
                         self.push(("U", t, j), cost + STEP["call"])
         kept = {self.place(mid, w.recv, w.name) for w in F.writes if p in w.atoms}
         for i, c in F.calls.items():
-            if p in c.roots and c.root and not self.targets(mid, i):
+            if p in c.roots and c.root and (not self.targets(mid, i) or (mid, i) in self.open):
                 kept |= self.holders(mid, c.root)
         for f in kept:
             if f and f[0] == "F":
@@ -1627,6 +1634,10 @@ class FlowGraph:
         return out[::-1]
 
 
+class LogLine(tuple):
+    log = True
+
+
 def starts_of(frames, emitters):
     """Observed places as starts of the walk, and the known callers from the stacks. frames, emitters: as in features.Case."""
     starts, known, last = [], {}, {}
@@ -1636,5 +1647,5 @@ def starts_of(frames, emitters):
             known.setdefault(last[b][1], (mid, at, callee))
         last[b] = (k, mid)
     for mid, (score, level, j, line) in sorted(emitters.items(), key=lambda x: (-x[1][1], -x[1][0]))[:20]:
-        starts.append((mid, line, True, 0.5 if frames else 0.0))
+        starts.append(LogLine((mid, line, True, 0.5 if frames else 0.0)))
     return starts, known

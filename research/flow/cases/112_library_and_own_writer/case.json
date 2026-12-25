@@ -1,0 +1,1 @@
+{"feature": "a library object behind a type that the project extends too", "comment": "found on Lang-42: the text kept in a StringWriter was lost when the project has its own Writer"}
