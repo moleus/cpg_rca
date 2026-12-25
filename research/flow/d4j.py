@@ -122,7 +122,7 @@ def study(job):
                 front += [t for ts in snap.targets_of.get(m, ()) for t in ts] + graph.implicit.get(m, [])
         x = {"key": name, "edges": len(real), "edges_lost": len(lost), "edges_library": len(library), "lost": [label(u) + " -> " + label(v) for u, v in lost[:12]], "unreachable": len(ran - reach),
              "hard": hard, "n": len(readable), "truth": [label(t) for t in truth], "starts": [label(s[0]) + f":{s[1]}" for s in starts][:6],
-             "ran": len(ran), "ran_truth": bool(truth & ran), "flow": places(cost, truth, set(), 0), "flow_size": len(cost), "full": graph.exhausted,
+             "ran": len(ran), "ran_truth": bool(truth & ran), "flow": places(cost, truth, set(), 0), "flow_size": len(cost), "full": graph.exhausted, "beyond_limit": graph.cut,
              "both": places(both, truth, set(), 0), "both_size": len(both),
              "wide": places(wide, truth, set(), 0), "wide_size": len(wide), "run_wide": places(run_wide, truth, set(), 0), "run_wide_size": len(run_wide), "seconds": round(time.time() - t0, 1)}
         Path(out, name + ".json").write_text(json.dumps(x))

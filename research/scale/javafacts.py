@@ -20,7 +20,7 @@ F_CTOR, F_STATIC, F_ABSTRACT, F_PUBLIC, F_CLINIT, F_NULLRET, F_TEST, F_CATCH, F_
 VOCAB = 1 << 20
 LEVELS = {"trace", "debug", "info", "warn", "warning", "error", "fatal", "severe", "fine", "finer", "finest", "log", "logp",
           "exception", "audit", "logInfo", "logWarn", "logError", "logDebug", "logTrace"}
-LOGGER = re.compile(r"(?i)^(_|s_|m_)?(static)?(perf|audit|state|event|my|class|request|console)?_?(log|logger|LOG)\w*$")
+LOGGER = re.compile(r"^(?i:(_|s_|m_)?(static)?(perf|audit|state|event|my|class|request|console)?_?)(LOG(GER|GING|S)?(?![A-Za-z])|[Ll]og(ger|ging|s)?(?![a-z]))\w*$")   # the word ends: login and Login are not loggers
 WORD = re.compile(r"[A-Za-z][A-Za-z0-9]*")
 CAMEL = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
 TYPES = {"class_declaration": "class", "interface_declaration": "interface", "enum_declaration": "enum",

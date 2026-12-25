@@ -28,8 +28,8 @@ Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
 Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line witness", defaults=((),))   # witness: m() written as <T>m()
 Spot = namedtuple("Spot", "start end atoms ctrl")
-Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints")
-EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {})
+Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints loops swallowed risky kept")
+EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {}, [], (set(), set()), [], [])
 EMPTY = frozenset()
 CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
 MEMBER_NAME = re.compile(r"[a-z_$][\w$]*")
@@ -73,6 +73,32 @@ def acts(n):
     return n.type in EFFECTS or any(map(acts, n.named_children))
 
 
+def can_throw(n):
+    """Operands that decide whether an operator ends with an exception: a divisor, an array and its index, the value of a cast."""
+    if n.type == "binary_expression" and n.child_by_field_name("operator").type in ("/", "%"):
+        divisor = n.child_by_field_name("right")
+        return [] if divisor.type.endswith("literal") else [divisor]
+    if n.type == "array_access":
+        return [n.child_by_field_name("array"), n.child_by_field_name("index")]
+    if n.type == "cast_expression" and not n.child_by_field_name("type").type.endswith(("integral_type", "floating_point_type", "boolean_type")):
+        return [n.child_by_field_name("value")]
+    return []
+
+
+def swallows(clause):
+    """A catch clause that takes every exception of the program and throws nothing itself."""
+    if clause.type != "catch_clause":
+        return False
+    kinds = [c for p in clause.named_children if p.type == "catch_formal_parameter" for c in p.named_children if c.type == "catch_type"]
+    stack = [clause.child_by_field_name("body")]
+    while stack:
+        x = stack.pop()
+        if x.type == "throw_statement":
+            return False
+        stack.extend(x.named_children)
+    return any(base_type(k).split(".")[-1] in ("Throwable", "Exception", "RuntimeException") for c in kinds for k in c.named_children)
+
+
 def label_of(n):
     """The label of a labeled statement, of a break or of a continue."""
     if n.type not in ("labeled_statement", "break_statement", "continue_statement"):
@@ -114,6 +140,10 @@ class Method:
         self.hints = {}                                   # variable without a written type -> shape of its value
         self.matched = EMPTY, set()                       # value that the patterns read now test: atoms, objects
         self.values, self.yielded = {}, []                # switch -> atoms of its value; (atoms, ctrl, shape) of the values of arms
+        self.swallowed = set(), set()                     # calls and throws (their numbers) whose exceptions a catch of everything takes
+        self.kept = []                                    # (receiver, field, roots of the objects that are written into it)
+        self.risky = []                                   # Def of the operands of every operator that can throw
+        self.loops = []                                   # (first line, last line) of every loop
         self.aliases = {}                                 # variable -> roots of the objects it can be
         self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
         self.labels = []                                  # atoms of the labels and guards of the switches that are read now
@@ -140,6 +170,7 @@ class Method:
                 if v is not None:
                     self.visit(v, ())
                     self.writes.append(Write("", text(d.child_by_field_name("name")), self.uses(v), (), d.start_point[0] + 1))
+                    self.kept.append(("", text(d.child_by_field_name("name")), tuple(self.objects(v))))
                     self.spot(node, self.writes[-1].atoms, ())
         elif node.type in ("formal_parameters", "formal_parameter", "spread_parameter"):
             pass
@@ -155,7 +186,7 @@ class Method:
             self.assign_components(params, node)          # after its body the parameters become the fields
         self.fill_values()
         self.facts = Facts(params, self.types, self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores,
-                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints)
+                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints, self.loops, self.swallowed, self.risky, self.kept)
 
     def fill_values(self):
         """Replace every mark ('w', switch) by the value of that switch."""
@@ -171,7 +202,8 @@ class Method:
         self.returns[:] = [d._replace(atoms=full(d.atoms)) for d in self.returns]
         self.throws[:] = [d._replace(atoms=full(d.atoms)) for d in self.throws]
         self.spots[:] = [s._replace(atoms=full(s.atoms)) for s in self.spots]
-        self.stores[:] = [(r, full(atoms), ctrl) for r, atoms, ctrl in self.stores]
+        self.risky[:] = [d._replace(atoms=full(d.atoms)) for d in self.risky]
+        self.stores[:] = [(r, full(atoms), ctrl, line) for r, atoms, ctrl, line in self.stores]
         self.conds[:] = [full(c) for c in self.conds]
 
     def assign_components(self, params, node):
@@ -347,7 +379,9 @@ class Method:
             return (self.shown(a) if a is not None else EMPTY) | (frozenset([("c", i)]) if i is not None else EMPTY)
         if t == "assignment_expression":
             out = self.uses(n.child_by_field_name("right"))
-            return out if text(n.child_by_field_name("operator")) == "=" else out | self.uses(n.child_by_field_name("left"))
+            if text(n.child_by_field_name("operator")) == "=":
+                return out
+            return out | self.uses(n.child_by_field_name("left")) | self.converted(n)
         if t == "cast_expression":
             return self.uses(n.child_by_field_name("value"))
         if t == "instanceof_expression":
@@ -368,6 +402,13 @@ class Method:
             if r not in ("!", "0", "T:String", "T:int", "T:boolean", "T:char"):
                 out |= {("s", r)}
         return out
+
+    def converted(self, n):
+        """text += object calls toString of the object (JLS 15.26.2)."""
+        r = self.recv(n.child_by_field_name("right"))
+        if text(n.child_by_field_name("operator")) != "+=" or r in ("!", "0", "T:String", "T:int", "T:boolean", "T:char"):
+            return EMPTY
+        return frozenset([("s", r)])
 
     def root(self, n):
         """The variable or field that holds the object, if the expression names one."""
@@ -419,7 +460,7 @@ class Method:
         if r is None:
             return
         if inside:
-            self.stores.append((r, atoms, ctrl))
+            self.stores.append((r, atoms, ctrl, line))
         if r[0] == "v":
             x = self.renewed(whole, r[1]) if whole is not None else r[1]
             self.defs.setdefault(x, []).append(Def(atoms, ctrl, line))
@@ -427,6 +468,8 @@ class Method:
                 self.alias(x, value)
         elif r[0] == "f":
             self.writes.append(Write(r[1], r[2], atoms, ctrl, line))
+            if value is not None and not inside:
+                self.kept.append((r[1], r[2], tuple(self.objects(value))))
 
     # ---------- statements ----------
     def visit(self, n, ctrl):
@@ -468,7 +511,7 @@ class Method:
             left, right = n.child_by_field_name("left"), n.child_by_field_name("right")
             atoms = self.uses(right)
             if text(n.child_by_field_name("operator")) != "=":
-                atoms = atoms | self.uses(left)
+                atoms = atoms | self.uses(left) | self.converted(n)
             self.visit(right, ctrl)
             self.visit(left, ctrl)
             self.assign(left, atoms, ctrl, line, right if n.child_by_field_name("operator").type == "=" else None)
@@ -497,7 +540,7 @@ class Method:
         if t == "return_statement" and not self.lambdas:
             own = n.named_children and n.named_children[0].type == "this"
             self.returns.append(Def(frozenset([("t",)]) if own else self.uses(n), ctrl, line))
-        if t == "throw_statement" and not self.lambdas:
+        if t == "throw_statement":
             self.throws.append(Def(self.uses(n), ctrl, line))
         if t in ("return_statement", "throw_statement", "break_statement", "continue_statement"):
             if not self.lambdas:
@@ -507,12 +550,16 @@ class Method:
             return not self.lambdas, ()
         if t == "field_access":
             self.loads.append((self.recv(n.child_by_field_name("object")), ctrl))
+        if t == "method_invocation" and text(n.child_by_field_name("name")) == "forName":      # it initializes the class it names (JLS 12.4.1)
+            a = [x for x in n.child_by_field_name("arguments").named_children if not x.type.endswith("comment")]
+            s = joined(a[0]) if a else None
+            if s:
+                self.loads.append(("T:" + s.replace("$", "."), ctrl))
         if t == "assert_statement":                       # a throw that happens when the condition is false
             for c in n.named_children:
                 self.visit(c, ctrl)
             k = self.cond(self.uses(n))
-            if not self.lambdas:
-                self.throws.append(Def(self.conds[k], merge(ctrl, (k,)), line))
+            self.throws.append(Def(self.conds[k], merge(ctrl, (k,)), line))
             return False, (k,)
         if t == "instanceof_expression":
             tested = n.child_by_field_name("left")
@@ -548,6 +595,9 @@ class Method:
                 value = inner(body)
                 self.yielded.append((self.uses(value), ctrl, self.recv(value)))
             return result
+        operands = can_throw(n)
+        if operands:
+            self.risky.append(Def(EMPTY.union(*map(self.uses, operands)), ctrl, line))
         if t == "switch_label":
             for c in n.named_children:
                 self.visit(c, ctrl)
@@ -618,6 +668,8 @@ class Method:
         if n.type not in LOOPS:
             self.matched = self.uses(head), self.objects(head)
         inner, k, exits, labels = ctrl, None, len(self.exits), len(self.labels)
+        if n.type in LOOPS:
+            self.loops.append((n.start_point[0] + 1, n.end_point[0] + 1))
         arms = len(self.yielded)
         outer = dict(self.scope)
         for x in n.children_by_field_name("init"):
@@ -670,7 +722,7 @@ class Method:
 
     def attempt(self, n, ctrl):
         before = set(self.calls)
-        thrown = len(self.throws)
+        thrown, risked = len(self.throws), len(self.risky)
         r = n.child_by_field_name("resources")
         outer = dict(self.scope)
         for x in r.named_children if r is not None else ():
@@ -691,7 +743,10 @@ class Method:
                 self.close(x, self.recv(held), self.root(held), ctrl)
         leaves, more = self.visit(n.child_by_field_name("body"), ctrl)
         self.scope = outer
-        source = frozenset([("x", tuple(sorted(set(self.calls) - before)))]).union(*[d.atoms for d in self.throws[thrown:]])
+        if any(map(swallows, n.named_children)):
+            self.swallowed[0].update(set(self.calls) - before)
+            self.swallowed[1].update(range(thrown, len(self.throws)))
+        source = frozenset([("x", tuple(sorted(set(self.calls) - before)))]).union(*[d.atoms for d in self.throws[thrown:] + self.risky[risked:]])
         guards = ()
         for d in self.throws[thrown:]:
             guards = merge(guards, d.ctrl)
@@ -707,7 +762,7 @@ class Method:
                         self.hints[x] = self.one_of(["T:" + base_type(k) for k in kinds])
                     self.defs.setdefault(x, []).append(Def(source, merge(ctrl, guards), c.start_point[0] + 1))
                 k = self.cond(source)
-                a, b = self.visit(c.child_by_field_name("body"), merge(ctrl, (k,)))
+                a, b = self.visit(c.child_by_field_name("body"), merge(merge(ctrl, guards), (k,)))      # the clause runs when the throw does
                 self.scope = dict(outer)
                 leaves |= a
                 more = merge(more, merge((k,), b) if a else b)
@@ -786,7 +841,8 @@ class Method:
             where = self.recv(o) if o is not None else ""
         plain = n.type in ("method_invocation", "method_reference")
         self.calls[i] = Call(text(name) if name is not None and n.type == "method_invocation" else "<ref>" if n.type == "method_reference" else "<init>",
-                             where, base, tuple(values), ctrl, self.root(o) if o is not None and plain else None, tuple(self.root(x) for x in args),
+                             where, base, tuple(values), ctrl, self.root(o) if o is not None and plain else None,
+                             tuple(("t",) if x.type == "this" else self.root(x) for x in args),
                              tuple(self.recv(x) for x in args), bare, (name or n).start_point[0] + 1, explicit_type_arguments(n))
 
     def owner(self, n):

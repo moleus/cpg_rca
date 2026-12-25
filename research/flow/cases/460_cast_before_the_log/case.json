@@ -1,0 +1,1 @@
+{"feature": "a cast that fails", "comment": "JLS 15.16: the cast throws ClassCastException, no call is involved"}
