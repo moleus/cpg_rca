@@ -452,6 +452,8 @@ class Method:
                     if text(ty) == "var" and v.type == "object_creation_expression" and v.id not in self.f.class_of:
                         ty = v.child_by_field_name("type")
                     x = self.declared(d.child_by_field_name("name"), ty, javafacts.dims(d))
+                    if text(ty) == "var" and self.recv(v)[:1] == "|":      # var x = c ? a : b, var x = switch (..)
+                        self.hints[x] = self.recv(v)
                     self.defs.setdefault(x, []).append(Def(atoms, ctrl, line))
                     self.alias(x, v)
                     if class_name(v):
