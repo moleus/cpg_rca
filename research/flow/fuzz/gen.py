@@ -1643,10 +1643,10 @@ def pattern(g, c, T, d):
     way = g.r.random()
     get = "%s.%s" % (y, f[2] + "()" if f[2] else f[0])
     if way < 0.5 or "B3" in g.off:
-        return "%s instanceof %s %s ? %s : %s" % (x, u.path, y, g.convert(c, get, f[1], T), g.leaf(c, T))
+        return "%s instanceof %s %s ? %s : %s" % (x, u.path, y, (g.convert(c, get, f[1], T) or g.leaf(c, T)), g.leaf(c, T))
     if u.kind == "record" and g.chance(0.6):
-        return "switch (%s) {\ncase %s(%s %s) -> %s;\ndefault -> %s;\n}" % (x, u.path, g.r.choice(["var", g.tn(f[1])]), y, g.convert(c, y, f[1], T), g.leaf(c.code(False), T))
-    return "switch (%s) {\ncase %s %s -> %s;\ndefault -> %s;\n}" % (x, u.path, y, g.convert(c, get, f[1], T), g.leaf(c.code(False), T))
+        return "switch (%s) {\ncase %s(%s %s) -> %s;\ndefault -> %s;\n}" % (x, u.path, g.r.choice(["var", g.tn(f[1])]), y, (g.convert(c, y, f[1], T) or g.leaf(c, T)), g.leaf(c.code(False), T))
+    return "switch (%s) {\ncase %s %s -> %s;\ndefault -> %s;\n}" % (x, u.path, y, (g.convert(c, get, f[1], T) or g.leaf(c, T)), g.leaf(c.code(False), T))
 
 
 @production(0.6)
@@ -2845,7 +2845,7 @@ def program(seed, off=()):
                     body = re.sub(r"\b(?<!\.)%s\.%s\(" % (q, m), m + "(", body)
                     lines.append("import static %s.%s.%s;" % (tops[q].package, q, "*" if g.chance(0.3) else m))
         for y in sorted(set(re.findall(r"(?<![.\w])(?:Leaf|Pair|Other)\d+\b", body)) & set(g.places)):
-            if "record %s(" % y not in body:
+            if t.name != g.places[y][1]:
                 lines.append("import %s.%s.%s;" % (g.places[y] + (y,)))
         text = "package %s;\n\n%s%s\n" % (t.package, "".join(x + "\n" for x in lines), body)
         files["%s/%s.java" % (t.package.replace(".", "/"), t.name)] = indent(text)
@@ -2883,7 +2883,7 @@ def narrow(g, t, body, others, near):
     for m in list(re.finditer(r"\n(@Override\n)?public ((?:static )?[^\n(=]* (\w+)\([^\n]*\) \{)", body))[::-1]:
         name, word = m.group(3), r"\b%s\b" % m.group(3)
         declared = sum(w not in ("return", "else", "throw", "new", "yield") for x in [body] + others for w in re.findall(r"([\w>\]]+) %s\(" % re.escape(name), x))
-        if m.group(1) or name in LIBRARY or declared != 1 or name[:1].isupper() or not g.chance(0.5):
+        if m.group(1) or "default " in m.group(2) or name in LIBRARY or declared != 1 or name[:1].isupper() or not g.chance(0.5):
             continue
         out = [s for s in others if re.search(word, s)]
         if not out and (" static" in " " + m.group(2) or not re.search(r"extends|implements", body)):
