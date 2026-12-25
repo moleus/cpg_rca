@@ -377,7 +377,9 @@ class Method:
             return (self.shown(a) if a is not None else EMPTY) | (frozenset([("c", i)]) if i is not None else EMPTY)
         if t == "assignment_expression":
             out = self.uses(n.child_by_field_name("right"))
-            return out if text(n.child_by_field_name("operator")) == "=" else out | self.uses(n.child_by_field_name("left"))
+            if text(n.child_by_field_name("operator")) == "=":
+                return out
+            return out | self.uses(n.child_by_field_name("left")) | self.converted(n)
         if t == "cast_expression":
             return self.uses(n.child_by_field_name("value"))
         if t == "instanceof_expression":
@@ -398,6 +400,13 @@ class Method:
             if r not in ("!", "0", "T:String", "T:int", "T:boolean", "T:char"):
                 out |= {("s", r)}
         return out
+
+    def converted(self, n):
+        """text += object calls toString of the object (JLS 15.26.2)."""
+        r = self.recv(n.child_by_field_name("right"))
+        if text(n.child_by_field_name("operator")) != "+=" or r in ("!", "0", "T:String", "T:int", "T:boolean", "T:char"):
+            return EMPTY
+        return frozenset([("s", r)])
 
     def root(self, n):
         """The variable or field that holds the object, if the expression names one."""
@@ -500,7 +509,7 @@ class Method:
             left, right = n.child_by_field_name("left"), n.child_by_field_name("right")
             atoms = self.uses(right)
             if text(n.child_by_field_name("operator")) != "=":
-                atoms = atoms | self.uses(left)
+                atoms = atoms | self.uses(left) | self.converted(n)
             self.visit(right, ctrl)
             self.visit(left, ctrl)
             self.assign(left, atoms, ctrl, line, right if n.child_by_field_name("operator").type == "=" else None)
