@@ -330,3 +330,18 @@ exchanged inside one file). The decision uses the new sets only. For every hard 
 Primary: `graph` against `mixed` at 10 % and at 30 %, Holm for two tests. The exact edges matter if at least one level has p < 0.05 after Holm and both mean differences are above zero.
 Otherwise the claim is "structure at the level of files", not "calls". Also a replication of the main result: `graph` against `flat`, p < 0.05 by project at both levels.
 Expected: replication passes; `mixed` keeps about half of the gain; edges matter at 30 %.
+
+### Result (run 51753051263)
+
+Hard bugs with the cause in Top-10 (of 620), sets 3 / 4 / 5; net difference is the mean of the three sets; p: exact sign flips by project (17 projects).
+
+| recorded | flat | mixed | graph | graph − flat | graph − mixed | mixed − flat |
+|---|---|---|---|---|---|---|
+| 10 % | 303 / 310 / 310 | 311 / 316 / 316 | 333 / 350 / 344 | +34.7, p = 0.0006 | +28.0, p = 0.0009 | +6.7, p = 0.35 |
+| 30 % | 353 / 348 / 331 | 372 / 368 / 362 | 391 / 383 / 392 | +44.7, p = 0.0004 | +21.3, p = 0.0017 | +23.3, p = 0.052 |
+
+Verdicts. Primary: the exact edges matter at both levels (Holm 0.0018 and 0.0018). The main result repeats on three new choices of recorded methods at both levels.
+"`mixed` keeps about half of the gain": held at 30 % (52 %), failed at 10 % (19 %). The split answer of set 1 above was the noise of one draw.
+Over all five sets: 10 % 301 -> 339 (48.5 -> 54.6 %), 30 % 344 -> 386 (55.4 -> 62.2 %).
+Top-1, secondary and not registered, new sets: graph against flat 10 % +20.0 (p = 0.012), 30 % +16.7 (p = 0.046); against mixed +10.0 (0.032) and +15.0 (0.004).
+Limit: the sets share the bugs, they differ in the recorded methods and the seeds; at 30 % Closure gives a third of the gain.
