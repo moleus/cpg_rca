@@ -1,8 +1,8 @@
 """Run the published methods on the packed bugs of Defects4J, with one known line of the failure, and write the places in the format of last.py.
 
-python run.py rank OUT.json RECORDS TRACES FIXTURES.zip ...      everything except PRFL
-python run.py prfl OUT.json RECORDS TESTS FIXTURES.zip ...       PRFL and SBEST, and Ochiai and DStar again from the same table of tests
-python run.py merge RANKS OUT.json ...                           one csv per method, for last.py report and table.py
+python run.py rank OUT RECORDS TRACES FIXTURES.zip ...           everything except PRFL
+python run.py prfl OUT RECORDS TESTS FIXTURES.zip ...            PRFL and SBEST, and Ochiai and DStar again from the same table of tests
+python run.py merge RANKS OUT ...                                one csv per method, for last.py report and table.py
 python run.py corrected NORMAL TABLES OUT                        the tables of last.py with the share of normal runs counted again, see corrected()
 python run.py distance RANKS TABLES                              our graph without any training: the methods in the order of their distance, from the tables of last.py
 
@@ -222,25 +222,27 @@ def work(command, out, records, extra, zips):
         x = bench.opened(store, name)
         bug = bugs.Bug(x, read(records[name]), read(extra[name]) if command == "rank" and name in extra else None)
         got, notes = rank(bug) if command == "rank" else by_tests(bug, np.load(extra[name]))
-        print(name, round(time.time() - t0, 1), "s", notes, flush=True)
+        print(name, "took", round(time.time() - t0, 1), "s", notes, flush=True)
         if command == "prfl":
             Path("normal").mkdir(exist_ok=True)
             _, ep, _, np_ = bug.spectrum
             np.savez_compressed(f"normal/{name}.npz", share=ep / np.maximum(1, ep + np_), y=bug.truth)
-        return {"name": name, "hard": int(x.hard), "kind": bug.kind, "places": got, "notes": notes}
-    done = bench.split(names, int(os.environ.get("BENCH_JOBS", os.cpu_count())), one)
-    Path(out).write_text(json.dumps(done))
-    print(len(done), "of", len(store.bugs), "bugs")
+        Path(out, name + ".json").write_text(json.dumps({"name": name, "hard": int(x.hard), "kind": bug.kind, "places": got, "notes": notes}))
+        return name
+    Path(out).mkdir(parents=True, exist_ok=True)
+    bench.split(names, int(os.environ.get("BENCH_JOBS", os.cpu_count())), one)
+    done = {f.stem for f in Path(out).glob("*.json")}
+    print(len(done), "of", len(store.bugs), "bugs; without a result:", *sorted(set(store.bugs) - done))
     if len(done) < 0.97 * len(store.bugs):
         sys.exit("too many bugs without a result")
 
 
-def merge(folder, files):
+def merge(folder, sources):
     rows = collections.defaultdict(list)
-    for f in files:
-        for r in json.loads(Path(f).read_text()):
-            for name, (n, place, read) in r["places"].items():
-                rows[name].append([r["name"], r["hard"], n, place, read, *r["kind"]])
+    for f in [f for s in sources for f in sorted(Path(s).rglob("*.json"))]:
+        r = json.loads(f.read_text())
+        for name, (n, place, read) in r["places"].items():
+            rows[name].append([r["name"], r["hard"], n, place, read, *r["kind"]])
     Path(folder).mkdir(parents=True, exist_ok=True)
     for name, r in rows.items():
         with open(Path(folder) / f"{name}.csv", "w") as h:
@@ -249,7 +251,7 @@ def merge(folder, files):
 
 
 def distance(folder, tables):
-    done = []
+    Path("distance").mkdir(exist_ok=True)
     for f in sorted(Path(tables).rglob("*.npz")):
         z, places = np.load(f), {}
         for pool in ("all", "logs10", "logs30", "ran"):
@@ -259,9 +261,9 @@ def distance(folder, tables):
             best = cost[z["y"]].min(initial=np.inf)
             before = cost <= best
             places[pool + ".distance"] = [int(inside.sum()), int(before.sum()), int(z["size"][before].sum())] if best < np.inf else [int(inside.sum()), 0, 0]
-        done.append({"name": f.stem, "hard": int(z["hard"]), "kind": [int(z[k]) for k in ("far", "field", "production", "other")], "places": places})
-    Path("distance.json").write_text(json.dumps(done))
-    merge(folder, ["distance.json"])
+        Path("distance", f.stem + ".json").write_text(json.dumps(
+            {"name": f.stem, "hard": int(z["hard"]), "kind": [int(z[k]) for k in ("far", "field", "production", "other")], "places": places}))
+    merge(folder, ["distance"])
 
 
 def corrected(normal, tables, out):

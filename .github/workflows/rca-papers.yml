@@ -65,12 +65,12 @@ jobs:
           for run in 51654410774 51666407002 51674342629; do i=$((i+1)); gh run download $run -R "$GITHUB_REPOSITORY" -p 'records-*' -D records/$i; done
           gh run download $TRACES -R "$GITHUB_REPOSITORY" -p 'traces-*' -D traces
           mkdir -p state
-          BENCH_STATE=state python research/flow/papers/run.py rank papers-${{ matrix.pack }}.json records traces packs/*.zip
+          BENCH_STATE=state python research/flow/papers/run.py rank papers records traces packs/*.zip
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: papers-${{ matrix.pack }}
-          path: papers-${{ matrix.pack }}.json
+          path: papers
 
   prfl:
     needs: test
@@ -98,13 +98,13 @@ jobs:
           for run in 51654410774 51666407002 51674342629; do i=$((i+1)); gh run download $run -R "$GITHUB_REPOSITORY" -p 'records-*' -D records/$i; done
           for run in ${{ needs.test.outputs.tests }}; do gh run download $run -R "$GITHUB_REPOSITORY" -p 'tests-*' -D tests/$run; done
           mkdir -p state
-          BENCH_STATE=state python research/flow/papers/run.py prfl prfl-${{ matrix.pack }}.json records tests packs/*.zip
+          BENCH_STATE=state python research/flow/papers/run.py prfl prfl records tests packs/*.zip
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: prfl-${{ matrix.pack }}
           path: |
-            prfl-${{ matrix.pack }}.json
+            prfl
             normal
 
   ours:
@@ -175,12 +175,12 @@ jobs:
       - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
       - run: |
           for run in ${{ needs.test.outputs.ranks }} $GITHUB_RUN_ID; do
-            for p in 'papers-*' 'prfl-*'; do gh run download $run -R "$GITHUB_REPOSITORY" -p "$p" -D json || true; done
+            for p in 'papers-*' 'prfl-*'; do gh run download $run -R "$GITHUB_REPOSITORY" -p "$p" -D json/$run || true; done
             gh run download $run -R "$GITHUB_REPOSITORY" -n ours -D ranks || true
             gh run download $run -R "$GITHUB_REPOSITORY" -n corrected -D ranks || true
           done
           gh run download $RANKED -R "$GITHUB_REPOSITORY" -p 'last-*' -D ranks
-          python research/flow/papers/run.py merge ranks $(find json -name '*.json')
+          python research/flow/papers/run.py merge ranks json
           python research/flow/papers/table.py ranks | tee papers.txt
           python research/flow/last.py report ranks > last.txt
       - uses: actions/upload-artifact@v4

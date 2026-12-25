@@ -53,7 +53,7 @@ class Slice:
         self.g, self.thin, self.only, self.barred = graph, kind != "full", only, barred
         self.other = {"full": 1, "thin": None, "wider": LEVEL + 1}[kind]
         self.best, self.heap, self.cost, self.order, self.left = {}, [], {}, {}, {}
-        self.number = itertools.count()
+        self.number, self.done, self.callers = itertools.count(), {}, {}
 
     def run(self, starts):
         """starts: [(method, line, ...)]. Returns {method: distance}."""
@@ -87,6 +87,19 @@ class Slice:
             self.best[node] = d
             heapq.heappush(self.heap, (d, next(self.number), node))
 
+    def again(self, *what):
+        """The same part of a statement was already read at this distance or nearer. The last item is the distance."""
+        if self.done.get(what[:-1], float("inf")) <= what[-1]:
+            return True
+        self.done[what[:-1]] = what[-1]
+        return False
+
+    def group_sites(self, g):
+        """Calls that can run a method of the group."""
+        if g not in self.callers:
+            self.callers[g] = [x for x in self.g.group_callers[g] if x[0] not in self.barred and (self.only is None or x[0] in self.only)]
+        return self.callers[g]
+
     def touch(self, mid, d):
         if (self.only is None or mid in self.only) and d < self.cost.get(mid, float("inf")):
             self.cost[mid], self.order[mid] = d, len(self.order)
@@ -112,6 +125,8 @@ class Slice:
     # ---------- one statement ----------
     def use(self, mid, atoms, d, up, left=()):
         """The statement at distance d is made of these atoms."""
+        if self.only is not None and mid not in self.only:
+            return
         g = self.g
         bases = set(left).union(*[base(a[1]) for a in atoms if a[0] == "f"]) if self.thin else ()
         for a in atoms:
@@ -146,6 +161,8 @@ class Slice:
 
     def call(self, mid, i, d, up):
         """The statement at distance d uses the result of call i."""
+        if self.again("call", mid, i, up, d):
+            return
         g = self.g
         c = g.facts(mid).calls.get(i)
         if c is None:
@@ -173,6 +190,8 @@ class Slice:
 
     def raised(self, mid, i, d, up):
         """The call may have ended with an exception."""
+        if self.again("raised", mid, i, up, d):
+            return
         g = self.g
         ts = [t for t in g.targets(mid, i) if g.raises(t)]
         for t in ts:
@@ -200,6 +219,8 @@ class Slice:
     def given(self, sites, k, last, d):
         """What these calls pass as parameter k. The last parameter can take several arguments."""
         for m, i in sites:
+            if self.again("argument", m, i, k, last, d):
+                continue
             c = self.g.facts(m).calls.get(i)
             if c and c.args:
                 self.touch(m, d)
@@ -207,7 +228,7 @@ class Slice:
                     self.use(m, a, d, True)
 
     def go_P(self, d, g, k, last):
-        self.given([x for x in self.g.group_callers[g] if x[0] not in self.barred], k, last, d)
+        self.given(self.group_sites(g), k, last, d)
 
     def go_F(self, d, field):
         """Statements that write a field, or change the object in it."""
@@ -223,6 +244,8 @@ class Slice:
             if heap and self.other:
                 self.push(("E", m), d)
         for m, i, k in g.passed.get(place, ()):
+            if self.only is not None and m not in self.only:
+                continue
             for t in g.targets(m, i):
                 if g.fills(t, k):
                     if self.thin:
@@ -300,10 +323,12 @@ class Slice:
             self.push(("K", k), d)
 
     def go_K(self, d, g):
-        self.entered_from([x for x in self.g.group_callers[g] if x[0] not in self.barred], d)
+        self.entered_from(self.group_sites(g), d)
 
     def entered_from(self, sites, d):
         for m, i in sites:
+            if self.again("site", m, i, d):
+                continue
             c = self.g.facts(m).calls.get(i)
             self.touch(m, d + self.other)
             if c:
