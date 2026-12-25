@@ -162,7 +162,7 @@ class Method:
             return ("v", x) if x in self.locals else ("f", "", x)
         if n.type == "field_access":
             return ("f", self.recv(n.child_by_field_name("object")), text(n.child_by_field_name("field")))
-        if n.type == "method_invocation" and self.f.anon.get(n.id) is not None:
+        if n.type in ("method_invocation", "object_creation_expression") and self.f.anon.get(n.id) is not None:
             return ("c", self.f.anon[n.id])
         return None
 
@@ -368,15 +368,31 @@ def merge(a, b):
     return a + tuple(x for x in b if x not in a) if b else a
 
 
+def bounds(node):
+    """Bounds of the type variables a class or method declares: <T extends Foo<T>> gives {'T': 'Foo'}."""
+    out = {}
+    for c in node.children:
+        if c.type == "type_parameters":
+            for p in c.named_children:
+                names = [x for x in p.named_children if x.type in ("type_identifier", "identifier")]
+                limit = [x for x in p.named_children if x.type == "type_bound"]
+                if names:
+                    out[text(names[0])] = base_type(limit[0].named_children[0]) if limit and limit[0].named_children else "Object"
+    return out
+
+
 def members(f, root):
-    """Type arguments of fields {(class index, field): args} and of method results {method index: args}."""
+    """Type arguments of fields {(class index, field): args} and of method results {method index: args}; bounds of type variables
+    {(class index, name): bound} and {(None, method index, name): bound}."""
     fields, results = {}, {}
+    limits = {}
     starts = {(t[3], t[4], t[0].split("$")[-1]): i for i, t in enumerate(f.types)}
     stack = [(root, -1)]
     while stack:
         n, ti = stack.pop()
         if n.type in TYPES:
             ti = starts.get((n.start_point[0] + 1, n.end_point[0] + 1, text(n.child_by_field_name("name"))), -1)
+            limits.update({(ti, k): v for k, v in bounds(n).items()})
         elif n.type == "field_declaration":
             a = type_args(n.child_by_field_name("type"))
             for d in n.children_by_field_name("declarator") if a else ():
@@ -386,7 +402,18 @@ def members(f, root):
         a = type_args(node.child_by_field_name("type")) if node.type == "method_declaration" else ()
         if a:
             results[slot] = a
-    return fields, results
+        limits.update({(None, slot, k): v for k, v in bounds(node).items()})
+    return fields, results, limits
+
+
+def safe(data, n):
+    """parse, or empty facts for the n methods of a file that cannot be read."""
+    if not n:
+        return [], {}, {}, {}, {}
+    try:
+        return parse(data)
+    except (RecursionError, AttributeError, IndexError, TypeError):
+        return [Facts((), {}, {}, {}, [], {}, [], [], [], [], [])] * n, {}, {}, {}, {}
 
 
 def parse(data):

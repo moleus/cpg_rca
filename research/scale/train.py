@@ -155,6 +155,7 @@ def columns(variant, available):
         moved = tuple(x.lower() + "_" for x in parts if x.isupper())
         return [c for c in available if c.startswith(keep) and c not in GROUPS.get(extra, ())], moved or None
     f = [c for c in available if c.startswith(("f_", "c_"))]
+    v = [c for c in available if c.startswith("v_")]
     g = [c for c in available if c.startswith("g_")]
     t = [c for c in available if c.startswith("t_")]
     base, _, extra = variant.partition("-")
@@ -163,6 +164,10 @@ def columns(variant, available):
         cols = list(f)
     elif base in ("full", "fulltext"):
         cols = f + g
+    elif base == "flow":
+        cols = f + g + v
+    elif base == "flatflow":
+        cols = f + v
     elif base in ("shuffled", "shufflefile"):
         cols, shuffle = f + g, "all" if base == "shuffled" else "file"
     elif base == "degree":
@@ -237,7 +242,7 @@ def main():
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     dev = projects("dev")
-    test = projects(a.test) if a.test in ("sealed", "atlas") else [a.test]
+    test = projects(a.test) if a.test in ("sealed", "atlas") else projects("sealed") + projects("fresh") if a.test == "heldout" else [a.test]
     if a.test.startswith("fold"):
         dev = sorted(set(dev) | set(projects("sealed")))
         test = dev[int(a.test[4:])::6]
@@ -247,7 +252,7 @@ def main():
     group = np.array([len(y) for _, _, _, y in fit])
     y = np.concatenate([y for _, _, _, y in fit]).astype(np.int8)
     weight = None if a.loss == "lambda" else np.concatenate([c["weight"] for _, _, c, _ in fit])
-    available = [c for c in fit[0][2] if c[:2] in ("f_", "g_", "t_", "c_", "m_", "e_")]
+    available = [c for c in fit[0][2] if c[:2] in ("f_", "g_", "t_", "c_", "m_", "e_", "v_")]
     missing = [k for k, r in truth.items() if r["project"] in train and eligible(r) and k not in {x[1] for x in fit}]
     print("train cases", len(fit), "rows", len(y), "reports without a candidate:", len(missing), flush=True)
     models = {}
@@ -287,9 +292,12 @@ def main():
                 if tops:
                     best = np.argsort(-s)[:a.save_top]
                     tops.write(json.dumps({"case": key, "variant": v, "top": [int(c["method"][j]) for j in best], "hit": [bool(yy[j]) for j in best]}) + "\n")
+            place = lambda v: np.argsort(np.argsort(-scores[v].to_numpy(), kind="stable"), kind="stable")
             if "flat" in scores and "full" in scores and len(yy):
-                place = lambda v: np.argsort(np.argsort(-scores[v].to_numpy(), kind="stable"), kind="stable")
                 w.writerow([project, key, "turn", rank_of(-np.minimum(2 * place("full"), 2 * place("flat") + 1), yy)])
+            if "flat" in scores and "flow" in scores and len(yy):
+                w.writerow([project, key, "turnflow", rank_of(-np.minimum(2 * place("flow"), 2 * place("flat") + 1), yy)])
+                w.writerow([project, key, "near", rank_of(-c["v_any"], yy)])
             if a.save_scores and len(yy):
                 kept.append(pa.table({"case": pa.array([key] * len(yy)).dictionary_encode(), "method": c["method"], "file": c["file"], "hit": yy, "calls": c["g_any"]} | scores))
         if kept:

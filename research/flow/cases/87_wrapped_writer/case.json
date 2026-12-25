@@ -1,0 +1,1 @@
+{"feature": "stream wrapped by another stream", "comment": "the helper writes to the wrapper, the caller reads the inner buffer"}

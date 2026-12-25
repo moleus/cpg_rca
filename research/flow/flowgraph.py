@@ -43,7 +43,7 @@ class FlowGraph:
         self.s, self.parsed = snap, parsed
         self.encl = {}
         first = 0
-        for fi, (facts, enclosing, _, _) in enumerate(parsed):
+        for fi, (facts, enclosing, *_) in enumerate(parsed):
             for ti, slot in enclosing.items():
                 self.encl[snap.first_type[fi] + ti] = first + slot
             first += len(facts)
@@ -111,7 +111,7 @@ class FlowGraph:
                         ts[i] = self.s.targets(t, c.name, len(c.args))
             else:
                 name, _, at = self.typed(mid, c.where)
-                t = self.s.resolve_type(name, at) if name and at >= 0 else -1
+                t = self.named(name, at, mid) if name and at >= 0 else -1
                 if t >= 0:
                     ts[i] = self.s.targets(t, c.name, len(c.args)) or self.below(t, c.name, len(c.args))
                 elif name:
@@ -181,7 +181,33 @@ class FlowGraph:
     def type_of(self, mid, recv):
         """Project type of the object described by recv, -1 when it is not a project type."""
         name, _, tid = self.typed(mid, recv)
-        return self.s.resolve_type(name, tid) if name and tid >= 0 else -1
+        return self.named(name, tid, mid) if name and tid >= 0 else -1
+
+    def named(self, name, tid, mid=-1):
+        """Project type of a written name; a type variable stands for its bound."""
+        t = self.s.resolve_type(name, tid)
+        for _ in range(3):
+            if t >= 0 or "." in name:
+                break
+            up = self.bound(name, tid, mid)
+            if up is None or up == name:
+                break
+            name, t = up, self.s.resolve_type(up, tid)
+        return t
+
+    def bound(self, name, tid, mid):
+        name = name.rstrip("[]")
+        if mid >= 0:
+            b = self.parsed[self.s.m_file[mid]][4].get((None, self.s.m_local[mid], name))
+            if b:
+                return b
+        while tid >= 0:
+            fi, ti = self.s.types[tid]
+            b = self.parsed[fi][4].get((ti, name))
+            if b:
+                return b
+            tid = self.s.outer(tid)
+        return None
 
     def typed(self, mid, recv, depth=0):
         """(type name as written, its type arguments, class where the name is written)."""
@@ -264,7 +290,7 @@ class FlowGraph:
         for root, atoms, ctrl in F.stores:
             for p in self.holders(mid, root):
                 if p != ("L", mid, root[1]) or root[1] in F.params:
-                    self.note(p, (mid, atoms, ctrl))
+                    self.note(p, (mid, atoms, ctrl, True))
         for i, c in F.calls.items():
             if c.root:
                 for p in self.holders(mid, c.root):
@@ -280,12 +306,12 @@ class FlowGraph:
             content = frozenset().union(*c.args)
             if c.root and (c.bare or c.name.startswith(MUTATORS)):
                 for p in self.holders(mid, c.root):
-                    self.note(p, (mid, content, c.ctrl))
+                    self.note(p, (mid, content, c.ctrl, True))
             if c.name in FILL:
                 for k, r in enumerate(c.roots):
                     if r:
                         for p in self.holders(mid, r):
-                            self.note(p, (mid, content | c.recv, c.ctrl))
+                            self.note(p, (mid, content | c.recv, c.ctrl, True))
 
     def note(self, place, change):
         if place[0] == "F":
@@ -302,6 +328,12 @@ class FlowGraph:
             p = self.place(mid, root[1], root[2])
             return {p} if p else out
         F = self.facts(mid)
+        if root[0] == "c" and F.calls.get(root[1]) and F.calls[root[1]].name == "<init>":
+            if not self.targets(mid, root[1]):
+                for r in F.calls[root[1]].roots:
+                    if r:
+                        out |= self.holders(mid, r, depth + 1)
+            return out
         if root[0] == "v":
             out.add(("L", mid, root[1]))
             for d in F.defs.get(root[1], ()):
@@ -341,9 +373,19 @@ class FlowGraph:
             ps = self.facts(t).params
             if ps:
                 p = (t, ps[min(k, len(ps) - 1)])
-                self.change_memo[key] = p in self.changed or any(
+                self.change_memo[key] = p in self.changed or bool(self.kept(*p)) or any(
                     self.fills(u, j) for m, i, j in self.passed.get(("L",) + p, ()) for u in self.targets(m, i))
         return self.change_memo[key]
+
+    def kept(self, t, name):
+        """Fields that keep the object of a parameter and whose content is changed through the field."""
+        out = []
+        for w in self.facts(t).writes:
+            if w.atoms == {("v", name)}:
+                p = self.place(t, w.recv, w.name)
+                if p and p[0] == "F" and any(len(c) > 3 for c in self.writers.get(p[1], ())):
+                    out.append(p[1])
+        return out
 
     def raises(self, t):
         """Can the method throw an exception of its own, directly or through its calls?"""
@@ -554,7 +596,7 @@ class FlowGraph:
 
     def changes(self, place, direct, cost, up):
         extra = 0.25 * math.log2(1 + len(direct))
-        for m, atoms, ctrl in direct:
+        for m, atoms, ctrl, *_ in direct:
             self.touch(m, cost + extra)
             self.atoms(m, atoms, cost + extra, up if place[0] == "L" else True)
             self.conditions(m, ctrl, cost + extra, up if place[0] == "L" else True)
@@ -575,6 +617,8 @@ class FlowGraph:
         if ps:
             p = ps[min(k, len(ps) - 1)]
             self.changes(("L", mid, p), self.changed.get((mid, p), ()), cost, False)
+            for f in self.kept(mid, p):
+                self.changes(("F", f), [w for w in self.writers[f] if len(w) > 3], cost + STEP["field"], True)
 
     def go_E(self, cost, mid):
         sites = self.sites(mid)
@@ -606,3 +650,16 @@ class FlowGraph:
             out.append(node)
             node = self.link.get(node)
         return out[::-1]
+
+
+def starts_of(frames, emitters):
+    """Observed places as starts of the walk, and the known callers from the stacks. frames, emitters: as in features.Case."""
+    starts, known, last = [], {}, {}
+    for b, i, k, mid, at, callee in frames:
+        starts.append((mid, at, k == 0, min(0.2 * k, 3)))
+        if b in last and last[b][0] == k - 1:
+            known.setdefault(last[b][1], (mid, at, callee))
+        last[b] = (k, mid)
+    for mid, (score, level, j, line) in sorted(emitters.items(), key=lambda x: (-x[1][1], -x[1][0]))[:20]:
+        starts.append((mid, line, True, 0.5 if frames else 0.0))
+    return starts, known

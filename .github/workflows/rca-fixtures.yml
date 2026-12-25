@@ -1,0 +1,90 @@
+name: RCA fixtures of real bugs
+
+on:
+  push:
+    branches:
+      - research/rca-dataflow-2026-12-25
+    paths:
+      - research/flow/FIXTURES
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  TZ: America/Los_Angeles
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  defects4j:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Defects4J
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq subversion libdbd-csv-perl libdbi-perl libjson-perl libjson-parse-perl libstring-interpolate-perl liburi-perl >/dev/null
+          git clone -q --depth 1 --branch v3.0.1 https://github.com/rjust/defects4j "$RUNNER_TEMP/defects4j"
+          cd "$RUNNER_TEMP/defects4j"
+          ./init.sh > init.log 2>&1 || { tail -50 init.log; exit 1; }
+          pip install -q -r "$GITHUB_WORKSPACE/research/scale/requirements.txt"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          i=0
+          for run in 51654410774 51666407002 51674342629; do i=$((i+1)); gh run download $run -R "$GITHUB_REPOSITORY" -p 'records-*' -D records/$i; done
+          gh run download 51681079050 -R "$GITHUB_REPOSITORY" -p 'traces-*' -D traces
+          D4J_HOME="$RUNNER_TEMP/defects4j" python research/flow/fixtures.py d4j --shard ${{ matrix.shard }} --shards 10 --records records --traces traces --out out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fixtures-d4j-${{ matrix.shard }}
+          path: out
+          retention-days: 30
+          compression-level: 0
+
+  apache:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [hive, hadoop, flink, hbase, kafka, cassandra, zookeeper]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for r in 51655044881 51660076640; do gh run download $r -R "$GITHUB_REPOSITORY" -p "dev-labels-${{ matrix.name }}-*" -D labels/$r || true; done
+          python research/flow/fixtures.py apache --name '${{ matrix.name }}' --labels labels --work work --out out --limit 24
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fixtures-apache-${{ matrix.name }}
+          path: out
+          retention-days: 30
+          compression-level: 0

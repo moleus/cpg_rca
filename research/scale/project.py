@@ -19,6 +19,8 @@ from collections import defaultdict
 from multiprocessing import Process
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parents[1] / "flow"))
+
 import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -26,6 +28,8 @@ import scipy.sparse as sp
 
 import evolution
 import features
+import flowfacts
+import flowgraph
 import javafacts
 import observe
 from javafacts import F_ABSTRACT, F_FIELD, M_END, M_FLAGS, M_NAME, M_START, VOCAB, tokens
@@ -294,8 +298,27 @@ def save_graph(path, case, truth):
                         truth=np.array(sorted(truth), np.int32))
 
 
-def run(name, worker, cases, repo, history, past, evolved, changes, out, graphs):
-    blobs, cache, store = Blobs(repo), features.FileCache(), {}
+def value_flow(snap, case, flows, bits):
+    """Columns v_*: distance of every method along the dependences of the observed lines. The nearest 300 methods join the pool as bit 16."""
+    graph = flowgraph.FlowGraph(snap, flows)
+    starts, known = flowgraph.starts_of(*case.seen)
+    near, forgotten, place = (np.full(case.n, 99, np.float32) for _ in range(3))
+    if starts:
+        cost = graph.slice(starts, known)
+        for m, c in cost.items():
+            near[m] = c
+        for m, c in graph.silent().items():
+            forgotten[m] = c
+        order = sorted((c, m) for m, c in cost.items() if case.body[m])
+        for i, (c, m) in enumerate(order):
+            place[m] = math.log1p(i)
+        for c, m in order[:300]:
+            bits[m] |= 16
+    return {"v_near": near, "v_forgotten": forgotten, "v_place": place, "v_any": np.minimum(near, forgotten)}
+
+
+def run(name, worker, cases, repo, history, past, evolved, changes, out, graphs, flow):
+    blobs, cache, store, flows = Blobs(repo), features.FileCache(), {}, {}
     writer, tables = None, 0
     report = (out / f"labels-{name}-{worker}.jsonl").open("w")
     failures = 0
@@ -338,6 +361,12 @@ def run(name, worker, cases, repo, history, past, evolved, changes, out, graphs)
             case = features.Case(snap, [sha for _, sha in files], cache, c["obs"], c["summary"], blobs)
             names, F, bits, info, observed = features.compute(case, history.at(c["time"]), past.at(c["time"], c["key"]),
                                                              evolved.at(c["time"], c["key"]) if evolved else None)
+            if flow:
+                for sha in [s for s in flows if s not in keep]:
+                    del flows[sha]
+                for sha in keep - flows.keys():
+                    flows[sha] = flowfacts.safe(blobs(sha), len(store[sha][3]))
+                F |= value_flow(snap, case, [flows[sha] for _, sha in files], bits)
             truth, outside, edited_files = truth_of(snap, changes.get(c["fix"], {}))
             rows = np.flatnonzero(bits)
             meta = {"case": pa.array([c["key"]] * len(rows)).dictionary_encode(), "method": pa.array(rows.astype(np.int32)),
@@ -382,6 +411,7 @@ def main():
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--graphs", action="store_true", help="also store the graph of every bug whose true methods were not observed")
+    p.add_argument("--flow", action="store_true", help="also compute the distances along data and control dependences")
     p.add_argument("--evolution", action="store_true", help="also compute features from the history of single methods")
     a = p.parse_args()
     sys.setrecursionlimit(20000)
@@ -421,7 +451,7 @@ def main():
     if evolved:
         print("history of", evolved.n, "methods in", len(evolved.time), "commits,", len(evolved.past), "earlier bugs with a stack,", round(time.time() - t0), "s", flush=True)
     step = math.ceil(len(mine) / a.jobs) or 1
-    ps = [Process(target=run, args=(a.name, f"{a.shard}-{j}", mine[j * step:(j + 1) * step], repo, history, past, evolved, changes, a.out, a.graphs)) for j in range(a.jobs)]
+    ps = [Process(target=run, args=(a.name, f"{a.shard}-{j}", mine[j * step:(j + 1) * step], repo, history, past, evolved, changes, a.out, a.graphs, a.flow)) for j in range(a.jobs)]
     for x in ps:
         x.start()
     for x in ps:

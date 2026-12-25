@@ -1,0 +1,1 @@
+{"feature": "method called on a type variable", "comment": "T extends Point stands for the interface"}

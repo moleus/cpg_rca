@@ -25,7 +25,7 @@ import javafacts
 import llm_input
 import observe
 import project
-from flowgraph import FlowGraph
+from flowgraph import FlowGraph, starts_of
 from javafacts import M_FLAGS, M_NAME, M_PARAMS, F_ABSTRACT, F_FIELD
 from snapshot import Snapshot, production
 
@@ -48,12 +48,7 @@ class Loader:
 
     def flow(self, sha):
         if sha not in self.flows:
-            try:
-                self.flows[sha] = flowfacts.parse(self.blobs(sha)) if self.file(sha)[3] else ([], {}, {}, {})
-            except (RecursionError, AttributeError, IndexError, TypeError) as e:
-                print("flow facts failed", sha, repr(e)[:200], file=sys.stderr)
-                empty = flowfacts.Facts((), {}, {}, {}, [], {}, [], [], [], [], [])
-                self.flows[sha] = ([empty] * len(self.file(sha)[3]), {}, {}, {})
+            self.flows[sha] = flowfacts.safe(self.blobs(sha), len(self.file(sha)[3]))
         return self.flows[sha]
 
     def commit(self, commit, observed):
@@ -77,20 +72,6 @@ class Loader:
         return snap, case, FlowGraph(snap, [self.flow(s) for _, s in files])
 
 
-def starts_of(case):
-    """Observed places as starts of the walk, and the known callers from the stacks."""
-    frames, emitters = case.frames(), case.emitters()
-    starts, known, last = [], {}, {}
-    for b, i, k, mid, at, callee in frames:
-        starts.append((mid, at, k == 0, min(0.2 * k, 3)))
-        if b in last and last[b][0] == k - 1:
-            known.setdefault(last[b][1], (mid, at, callee))
-        last[b] = (k, mid)
-    for mid, (score, level, j, line) in sorted(emitters.items(), key=lambda x: (-x[1][1], -x[1][0]))[:20]:
-        starts.append((mid, line, True, 0.5 if frames else 0.0))
-    return starts, known
-
-
 def places(cost, truth, skip, n):
     """Number of methods to read until the first true one: best and worst order of equal costs."""
     got = [cost[t] for t in truth if t in cost]
@@ -111,7 +92,7 @@ def study(loader, r, fixed):
     observed = observe.parse(r["text"])
     snap, case, graph = loader.commit(r["parent"], observed)
     case.matrices()
-    starts, known = starts_of(case)
+    starts, known = starts_of(case.frames(), case.emitters())
     if not starts:
         return None
     truth = {t["method"] for t in r["truth"]}
@@ -140,7 +121,7 @@ def study(loader, r, fixed):
     if fixed and not out["flow"]:
         names = {label(snap, t) for t in truth}
         snap, case, graph = loader.commit(r["fix"], observed)
-        starts, known = starts_of(case)
+        starts, known = starts_of(case.frames(), case.emitters())
         truth = {m for m in range(snap.n) if label(snap, m) in names}
         out["fixed"] = places(graph.slice(starts, known), truth, {s[0] for s in starts}, 0) if truth and starts else None
     return out
