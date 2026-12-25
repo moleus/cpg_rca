@@ -414,7 +414,7 @@ class Bug:
             atoms(tuple(F), reads)
             for w in F.writes:
                 writes[w.name].append((w.recv, w.line))
-            for root, _, _ in F.stores:
+            for root, *_ in F.stores:
                 if root[0] == "f":
                     stores[root[2]].add(root[1])
             memo[u] = reads, writes, stores

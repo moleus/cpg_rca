@@ -94,7 +94,6 @@ def possible(graph, roots, absent, seen=()):
             files.add(fi)
             new |= graph.reflected_in[fi]
             for t in graph.reflected_in[fi]:
-                front += s.type_methods[t].get("<init>", ())
                 for u in graph.tree(t):
                     create(u)
         if m in graph.revives:                        # objects read from a stream are made without a constructor
