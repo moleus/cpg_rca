@@ -4,6 +4,7 @@ Nodes: ('L', method, variable, up)  value of a local variable or parameter      
        ('R', method)  returned value     ('C', method, call, up)  result of a call     ('M', method, k)  what the method puts into parameter k
        ('X', method)  exceptions that leave the method                              ('E', method)  why the method runs at all
        ('G', group)   one of many methods that a library or the language can call    ('H', library)  the same, for objects the library was given earlier
+       ('Y', method, call, up)  the call ended with an exception                     ('Q', method, k, up)  a condition that decides whether code runs
        ('K', group)   why a method of the group runs      ('P', group, k)  what the group gets as parameter k
 `up` is False inside a method entered through its result: its parameters then lead back only to the call it was entered from.
 """
@@ -1369,13 +1370,16 @@ class FlowGraph:
 
     def failure(self, mid, i, cost, up):
         """The call may have ended with an exception."""
-        ts = [t for t in self.targets(mid, i) if self.raises(t)]
-        for t in ts:
-            self.push(("X", t), cost + STEP["raise"])
-        if ts:
-            c = self.facts(mid).calls[i]
-            self.atoms(mid, c.recv.union(*c.args), cost + STEP["raise"], up)
-            self.conditions(mid, c.ctrl, cost + STEP["raise"], up)
+        if any(self.raises(t) for t in self.targets(mid, i)):
+            self.push(("Y", mid, i, up), cost + STEP["raise"])
+
+    def go_Y(self, cost, mid, i, up):
+        for t in self.targets(mid, i):
+            if self.raises(t):
+                self.push(("X", t), cost)
+        c = self.facts(mid).calls[i]
+        self.atoms(mid, c.recv.union(*c.args), cost, up)
+        self.conditions(mid, c.ctrl, cost, up)
 
     def made_in(self, mid):
         """Project classes whose objects the method creates, anonymous ones included."""
@@ -1417,9 +1421,11 @@ class FlowGraph:
                     self.push(("E", m), step)
 
     def conditions(self, mid, ctrl, cost, up):
-        F = self.facts(mid)
         for k in ctrl:
-            self.atoms(mid, F.conds[k], cost + STEP["ctrl"], up)
+            self.push(("Q", mid, k, up), cost + STEP["ctrl"])
+
+    def go_Q(self, cost, mid, k, up):
+        self.atoms(mid, self.facts(mid).conds[k], cost, up)
 
     def go_C(self, cost, mid, i, up):
         c = self.facts(mid).calls.get(i)

@@ -47,10 +47,11 @@ def parse_file(data):
     import flowfacts
     import javafacts
     try:
-        a = javafacts.parse(data)
+        f = javafacts.parse_file(data)
+        a = f.package, f.imports, f.types, f.methods
     except (RecursionError, AttributeError, IndexError, TypeError):
-        a = ("", [], [], [])
-    return a, flowfacts.safe(data, len(a[3]))
+        f, a = None, ("", [], [], [])
+    return a, flowfacts.safe(data, len(a[3]), f)
 
 
 class Store:

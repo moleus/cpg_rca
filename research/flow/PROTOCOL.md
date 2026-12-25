@@ -15,7 +15,7 @@ Expected.
 3. `turnflow` is better than `turn`, McNemar p < 0.05.
 4. The gain is not limited to causes one call away: among bugs whose cause is two or more calls away `flow` is better than `flat` with p < 0.05 (`full` was not).
 
-# Rules written before the last-stage run (2026-12-25, 15:40 MSK)
+# Rules written before the last-stage run (2026-12-25, 15:21 MSK)
 
 Question: does the repaired graph find the cause when it is used as intended, first to remove what did not run, then to order the rest. `last.py`, 818 bugs of Defects4J.
 The graph itself was corrected on real calls of the same bugs (does the graph have a call that happened), not on the place of the cause; no weight of the walk was tuned on the place.

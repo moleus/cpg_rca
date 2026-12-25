@@ -604,18 +604,18 @@ def inside_annotation(n):
     return False
 
 
-def safe(data, n):
-    """parse, or empty facts for the n methods of a file that cannot be read."""
+def safe(data, n, f=None):
+    """parse, or empty facts for the n methods of a file that cannot be read. f: the file as javafacts.parse_file read it."""
     if not n:
         return [], {}, {}, {}, {}, set(), set(), {}, {}
     try:
-        return parse(data)
+        return parse(data, f)
     except (RecursionError, AttributeError, IndexError, TypeError):
         return [EMPTY_FACTS] * n, {}, {}, {}, {}, set(), set(), {}, {}
 
 
-def parse(data):
+def parse(data, f=None):
     """(facts of every method in the order of javafacts.parse, {class index: enclosing method index}, type arguments of fields, of results)."""
-    f = javafacts.parse_file(data)
+    f = f or javafacts.parse_file(data)
     root = f.root
     return ([Method(node, bodies, body, f).facts for node, bodies, body in f.nodes], dict(f.enclosing)) + members(f, root)
