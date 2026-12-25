@@ -113,7 +113,7 @@ class Walk(FlowGraph):
                         content(p)
         words = set(re.findall(r"\w+", " ".join(self.text[self.s.path(m)][a - 1:b])))
         for s in spots if words & {"if", "while", "for", "switch", "case", "do"} else ():
-            wider = [(len(atoms), k) for k, atoms in enumerate(F.conds) if s.atoms and s.atoms <= atoms]        # the condition of a loop also has the conditions of its breaks
+            wider = [(len(atoms), k) for k, atoms in enumerate(F.conds) if (s.atoms <= atoms if s.atoms else not atoms)]        # the condition of a loop also has the conditions of its breaks
             for n, k in wider:
                 if n == min(wider)[0]:
                     either("Q", m, k)
