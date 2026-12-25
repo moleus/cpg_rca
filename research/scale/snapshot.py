@@ -6,7 +6,7 @@ from collections import defaultdict
 import numpy as np
 
 from javafacts import (simple_name, F_ABSTRACT, F_CLINIT, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_READS, M_RET, M_START, M_END, M_TYPE,
-                       M_WRITES)
+                       M_WRITES, F_VARARGS)
 
 TEST = re.compile(r"(^|/)(test|tests|testing|it|itest|itests|jmh|testFixtures|test-\w+|\w+-tests?|src/test\w*|testutils?)(/|$)|"
                   r"(^|/)(Test\w*|\w*(Test|Tests|TestCase|TestBase|IT|ITCase|Benchmark))\.java$|(package|module)-info\.java$")
@@ -222,7 +222,7 @@ class Snapshot:
         fit = [m for m in ms if len(self.m(m)[M_PARAMS]) == argc]
         if fit:
             return fit
-        return [m for m in ms if self.m(m)[M_PARAMS] and self.m(m)[M_PARAMS][-1].endswith("[]") and len(self.m(m)[M_PARAMS]) - 1 <= argc]
+        return [m for m in ms if self.m(m)[M_FLAGS] & F_VARARGS and len(self.m(m)[M_PARAMS]) - 1 <= argc]
 
     def lookup(self, tid, name, argc):
         """Declarations of name visible in tid, nearest supertype first."""

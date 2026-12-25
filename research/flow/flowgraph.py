@@ -22,7 +22,7 @@ import flowfacts
 import javafacts
 import jdk
 from jdktyping import JdkTyping, Ups, written as jdk_written
-from javafacts import F_ABSTRACT, F_ANNOTATED, F_CLINIT, F_PACKAGE, F_PRIVATE, F_PUBLIC, F_STATIC, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
+from javafacts import F_ABSTRACT, F_ANNOTATED, F_CLINIT, F_PACKAGE, F_PRIVATE, F_PUBLIC, F_STATIC, F_VARARGS, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
 
 MUTATORS = ("add", "put", "set", "remove", "append", "push", "offer", "poll", "pop", "clear", "insert", "write", "incr", "decr", "compareAnd",
             "getAnd", "accumulate", "update", "delete", "compute", "merge", "complete", "replace", "retain", "mark", "reset", "increment", "submit",
@@ -404,7 +404,7 @@ class FlowGraph(JdkTyping):
     def takes(self, m, argc):
         """Can the method be called with this number of arguments?"""
         ps = self.s.m(m)[M_PARAMS]
-        return argc < 0 or len(ps) == argc or bool(ps) and ps[-1].endswith("[]") and len(ps) - 1 <= argc
+        return argc < 0 or len(ps) == argc or bool(self.s.m(m)[M_FLAGS] & F_VARARGS) and len(ps) - 1 <= argc
 
     def same_signature(self, upper, lower):
         """Does the lower method override the upper one?"""
@@ -576,9 +576,9 @@ class FlowGraph(JdkTyping):
         ps, n = self.s.m(m)[M_PARAMS], len(c.shapes)
         if len(ps) == n:
             r = min((self.accepts(mid, x, g, p, m) for x, g, p in zip(c.shapes, given, ps)), default=3)
-            if r or not ps or not ps[-1].endswith("[]"):
+            if r or not self.s.m(m)[M_FLAGS] & F_VARARGS:
                 return r
-        if not ps or not ps[-1].endswith("[]") or n < len(ps) - 1:
+        if not self.s.m(m)[M_FLAGS] & F_VARARGS or n < len(ps) - 1:
             return 0
         k = len(ps) - 1
         return min([1] + [self.accepts(mid, x, g, p, m) for x, g, p in zip(c.shapes, given, ps[:k] + (ps[-1][:-2],) * (n - k))])
@@ -635,6 +635,10 @@ class FlowGraph(JdkTyping):
         mine = name.split(".")[-1]
         if p >= 0:
             return 0 if mine in JDK or mine == "Object" else 2
+        a = self.jdk_full(name, at) if at >= 0 else None
+        b = self.jdk_full(param, at_m) if a else None
+        if b:                                                 # both are types of the JDK: the table knows all their supertypes
+            return 3 if a == b or b in jdk.table().supers(a) else 0
         if mine == last or last in JDK.get(mine, "").split():
             return 3
         return 0 if param in FINAL or mine == "Object" or mine in JDK and last in JDK else 2

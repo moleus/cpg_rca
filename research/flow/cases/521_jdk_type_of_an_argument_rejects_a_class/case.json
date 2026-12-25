@@ -1,0 +1,1 @@
+{"feature": "an argument of an interface of the JDK does not go to a parameter of a class that does not implement it", "comment": "GenericArrayType is not a Class."}
