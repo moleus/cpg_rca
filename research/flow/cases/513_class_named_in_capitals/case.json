@@ -1,0 +1,1 @@
+{"feature": "a class whose name looks like a constant", "comment": "PERMISSION.find is a static call"}

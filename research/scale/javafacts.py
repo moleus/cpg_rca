@@ -153,7 +153,7 @@ def receiver(node, body, f):
             return "?" + x
         if o is not None and o.type in ("identifier", "field_access"):
             s = _text(node)
-            if re.fullmatch(r"[\w.]+", s) and x[:1].isupper():
+            if re.fullmatch(r"[\w.$]+", s) and (x[:1].isupper() or x[:1] == "$"):
                 return "T:" + s
         return "!"
     if t == "method_invocation":
@@ -203,7 +203,7 @@ def walk(node, body, f, type_index):
         return
     if t in TYPES:
         f.enclosing[len(f.types)] = body.slot
-        declare_type(node, f, type_index)
+        declare_type(node, f, type_index, local=True)
         return
     if t == "local_variable_declaration":
         for d in node.children_by_field_name("declarator"):
@@ -306,7 +306,7 @@ def walk(node, body, f, type_index):
         for a in args.named_children if args is not None else ():
             walk(a, body, f, type_index)
         f.anon[node.id] = len(body.calls)
-        body.calls.append(("<init>", arity(args) if args is not None else 0, node.start_point[0] + 1, "T:" + f.types[type_index][0].split("$")[-1]))
+        body.calls.append(("<init>", arity(args) if args is not None else 0, node.start_point[0] + 1, "T:" + simple_name(f.types[type_index][0])))
         return
     if t == "explicit_constructor_invocation":
         args = node.child_by_field_name("arguments")
@@ -392,7 +392,10 @@ def _read(node, body, f):
 def _write(node, body, f, type_index):
     if node.type == "array_access":
         walk(node.child_by_field_name("index"), body, f, type_index)
-        return _write(node.child_by_field_name("array"), body, f, type_index)
+        array = node.child_by_field_name("array")
+        if array.type not in ("identifier", "field_access", "array_access"):
+            walk(array, body, f, type_index)                  # a()[0] = x calls a
+        return _write(array, body, f, type_index)
     if node.type == "field_access" and node.child_by_field_name("object").type not in ("this", "super", "identifier"):
         walk(node.child_by_field_name("object"), body, f, type_index)
     k = _field(node, body, f)
@@ -495,13 +498,13 @@ def members(body, f, index):
         elif t == "enum_body_declarations":
             members(m, f, index)
         elif t == "enum_constant":
-            f.types[index][5][_text(m.child_by_field_name("name"))] = f.types[index][0].split("$")[-1]
+            f.types[index][5][_text(m.child_by_field_name("name"))] = simple_name(f.types[index][0])
             b = m.child_by_field_name("body")
             if m.child_by_field_name("arguments") is not None or b"(" in body.text and has_constructor(body):
                 emit(m, "<clinit>", [], "", F_CLINIT | F_FIELD | F_STATIC, [m], f, index)
             if b is not None:
                 f.class_of[m.id] = len(f.types)
-                anonymous(b, f.types[index][0].split("$")[-1], f, index)
+                anonymous(b, simple_name(f.types[index][0]), f, index)
 
 
 def supers_of(node):
@@ -518,9 +521,18 @@ def supers_of(node):
     return out
 
 
-def declare_type(node, f, outer):
+def simple_name(binary):
+    """The name in the text of a class of this binary name: Outer$1Step is Step."""
+    return binary.rsplit("$", 1)[-1].lstrip("0123456789")
+
+
+def declare_type(node, f, outer, local=False):
     name = _text(node.child_by_field_name("name"))
     binary = f.types[outer][0] + "$" + name if outer >= 0 else name
+    if local:                                                  # as javac names it: two methods can have a class of one name
+        prefix = f.types[outer][0] + "$"
+        n = 1 + sum(1 for t in f.types if t[1] != "anonymous" and t[0].startswith(prefix) and t[0][len(prefix):].lstrip("0123456789") == name != t[0][len(prefix):])
+        binary = f"{prefix}{n}{name}"
     index = f.class_of[node.id] = len(f.types)
     f.types.append((binary, TYPES[node.type], supers_of(node), node.start_point[0] + 1, node.end_point[0] + 1, {}, outer))
     if node.type == "record_declaration":
@@ -566,7 +578,7 @@ def parse_file(data):
             f.package = _text(c.named_children[-1])
         elif c.type == "import_declaration":
             s = re.sub(r"\s+", " ", _text(c))
-            m = re.match(r"import (static )?([\w.]+?)( ?\. ?\*)? ?;", s)
+            m = re.match(r"import (static )?([\w.$]+?)( ?\. ?\*)? ?;", s)
             if m:
                 f.imports.append((m.group(2), bool(m.group(1)), bool(m.group(3))))
         elif c.type in TYPES:

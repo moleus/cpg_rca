@@ -5,7 +5,7 @@ from collections import defaultdict
 
 import numpy as np
 
-from javafacts import (F_ABSTRACT, F_CLINIT, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_READS, M_RET, M_START, M_END, M_TYPE,
+from javafacts import (simple_name, F_ABSTRACT, F_CLINIT, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_READS, M_RET, M_START, M_END, M_TYPE,
                        M_WRITES)
 
 TEST = re.compile(r"(^|/)(test|tests|testing|it|itest|itests|jmh|testFixtures|test-\w+|\w+-tests?|src/test\w*|testutils?)(/|$)|"
@@ -44,7 +44,14 @@ class Snapshot:
                 self.m_type.append(tid)
                 self.type_methods[tid].setdefault(m[M_NAME], []).append(mid)
         self.first_type = first_type
-        self.small = {x for x in (t[0].rsplit("$", 1)[-1] for _, f in files for t in f[2]) if x[:1].islower()}   # classes named against the custom
+        self.small = {x for x in (simple_name(t[0]) for _, f in files for t in f[2]) if x[:1].islower()}   # classes named against the custom
+        self.local, self.locals = {}, []       # (outer class, name) -> a local class; visible by name only inside its method
+        for tid, (fi, ti) in enumerate(self.types):
+            binary = self.files[fi][1][2][ti][0]
+            head, _, last = binary.rpartition("$")
+            if head and last[:1].isdigit() and not last.isdigit():
+                self.local.setdefault((self.packages_of(fi) + head, simple_name(binary)), tid)
+                self.locals.append(tid)
         self.n = len(self.m_file)
         self.names = [{} for _ in files]       # per-file memo: simple name -> tid
         self.packages = [f[1][0] for f in files]
@@ -70,6 +77,10 @@ class Snapshot:
             for name, ids in ms.items():
                 if name[0] != "<":
                     self.by_name[name].extend(ids)
+
+    def packages_of(self, fi):
+        package = self.files[fi][1][0]
+        return package + "." if package else ""
 
     def m(self, mid):
         return self.files[self.m_file[mid]][1][3][self.m_local[mid]]
@@ -97,7 +108,7 @@ class Snapshot:
             return -1
         fi = self.types[tid][0]
         memo = self.names[fi]
-        key = (name, tid) if self.type_facts(tid)[6] >= 0 else name
+        key = (name, tid) if self.type_facts(tid)[6] >= 0 or self.type_facts(tid)[2] else name
         if key in memo:
             return memo[key]
         memo[key] = -1
@@ -111,20 +122,26 @@ class Snapshot:
         prefix = package + "." if package else ""
         if head[:1].islower() and head not in self.small:
             parts = name.split(".")
-            for i, p in enumerate(parts):
-                if p[:1].isupper():
-                    return get(".".join(parts[:i + 1]) + "".join("$" + q for q in parts[i + 1:]), -1)
+            for i, p in enumerate(parts):                      # a package can have a capital letter too: every cut is tried
+                found = get(".".join(parts[:i + 1]) + "".join("$" + q for q in parts[i + 1:]), -1)
+                if found >= 0:
+                    return found
             return -1
         found = -1
         binary = self.files[fi][1][2][self.types[tid][1]][0]
         scope = binary
         while found < 0:
             found = get(prefix + scope + "$" + head, -1)
-            if scope.split("$")[-1] == head:
+            if simple_name(scope) == head:
                 found = get(prefix + scope, found)
             if "$" not in scope:
                 break
             scope = scope.rsplit("$", 1)[0]
+        if found < 0:                                          # a member class that an enclosing class inherits hides imports and the package
+            scope = tid
+            while scope >= 0 and found < 0:
+                found = self.member(scope, head)
+                scope = self.outer(scope)
         exact, wild = self.imports[fi]
         if found < 0 and head in exact:
             q = exact[head]
@@ -141,23 +158,29 @@ class Snapshot:
                 found = get(w + "." + head, get(w + "$" + head, -1))
                 if found >= 0:
                     break
-        if found < 0:
-            queue, scope = [], tid
-            while scope >= 0:
-                queue.append(scope)
-                scope = self.outer(scope)
-            seen = set(queue)
-            while queue and len(seen) < 40:
-                for s in self._supers(queue.pop(0)):
-                    if s not in seen:
-                        seen.add(s)
-                        queue.append(s)
-                        x = get(self.binary(s) + "$" + head, -1)
-                        if x >= 0:
-                            return x if not tail else get(self.binary(x) + "$" + tail.replace(".", "$"), -1)
-        if found >= 0 and tail:
-            return get(self.binary(found) + "$" + tail.replace(".", "$"), -1)
+        if found < 0:                                          # a local class that another local class names
+            scope = binary
+            while found < 0 and scope:
+                found = self.local.get((prefix + scope, head), -1)
+                scope = scope.rpartition("$")[0]
+        for part in tail.split(".") if tail else ():
+            if found < 0:
+                break
+            found = get(self.binary(found) + "$" + part, self.member(found, part))
         return found
+
+    def member(self, tid, name):
+        """A member class that the type inherits, -1 when there is none."""
+        seen, queue = {tid}, [tid]
+        while queue and len(seen) < 40:
+            for s in self._supers(queue.pop(0)):
+                if s not in seen:
+                    seen.add(s)
+                    queue.append(s)
+                    x = self.type_id.get(self.binary(s) + "$" + name, -1)
+                    if x >= 0:
+                        return x
+        return -1
 
     def _supers(self, tid):
         if self.supers[tid] is None:

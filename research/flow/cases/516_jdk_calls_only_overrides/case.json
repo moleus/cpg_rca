@@ -1,0 +1,1 @@
+{"feature": "a library of the JDK calls only what overrides a method of the JDK", "comment": "Collections.sort knows compareTo, not purge"}

@@ -1,0 +1,1 @@
+{"feature": "a call on the result of a generic method", "comment": "multiply returns T, add is called on it"}

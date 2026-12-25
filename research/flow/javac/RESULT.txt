@@ -1,0 +1,188 @@
+bugs 34
+
+production code
+| bug | errors of javac | calls | to project | paired | calls with lost body | lost bodies | impossible | library as project | field reads | field writes | fields wrong |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Chart-14 | 0 | 29108 | 16239 | 29108 | 3 | 6 | 31 | 97 | 12856 | 3391 | 89 |
+| Closure-115 | 0 | 39719 | 30083 | 39304 | 1 | 1 | 34 | 45 | 17311 | 3429 | 2694 |
+| Collections-23 | 0 | 7293 | 5637 | 7285 | 71 | 115 | 0 | 9 | 3460 | 1168 | 104 |
+| Csv-10 | 0 | 403 | 186 | 394 | 0 | 0 | 3 | 5 | 465 | 63 | 83 |
+| JacksonCore-20 | 0 | 4867 | 4046 | 4856 | 2 | 2 | 7 | 15 | 6050 | 1836 | 133 |
+| JacksonXml-1 | 0 | 1283 | 562 | 1283 | 0 | 0 | 12 | 52 | 750 | 260 | 11 |
+| JxPath-4 | 0 | 5071 | 3424 | 5071 | 0 | 0 | 4 | 6 | 4325 | 945 | 585 |
+| Math-25 | 0 | 17312 | 14640 | 17247 | 16 | 72 | 164 | 16 | 12667 | 3257 | 85 |
+| Time-22 | 0 | 11531 | 9683 | 11531 | 0 | 0 | 8 | 8 | 3640 | 1061 | 146 |
+| Chart-18 | 0 | 29216 | 16392 | 29216 | 3 | 6 | 31 | 96 | 12767 | 3370 | 89 |
+| Closure-53 | 0 | 35904 | 27211 | 35523 | 0 | 0 | 28 | 71 | 18883 | 3265 | 2886 |
+| Collections-8 | 0 | 8819 | 6939 | 8819 | 75 | 2685 | 7 | 27 | 4696 | 1455 | 80 |
+| Csv-2 | 0 | 335 | 163 | 326 | 0 | 0 | 3 | 5 | 307 | 75 | 72 |
+| JacksonCore-24 | 0 | 5855 | 4921 | 5821 | 2 | 2 | 7 | 15 | 7530 | 2332 | 223 |
+| JacksonXml-4 | 0 | 1285 | 561 | 1285 | 0 | 0 | 12 | 51 | 753 | 268 | 11 |
+| JxPath-8 | 0 | 5140 | 3460 | 5140 | 0 | 0 | 4 | 6 | 4319 | 947 | 585 |
+| Math-78 | 0 | 10537 | 7803 | 10524 | 13 | 58 | 163 | 11 | 7390 | 2266 | 9 |
+| Time-26 | 0 | 11487 | 9632 | 11487 | 0 | 0 | 8 | 8 | 3621 | 1061 | 146 |
+| Cli-16 | 0 | 1289 | 499 | 1289 | 0 | 0 | 5 | 0 | 605 | 194 | 0 |
+| Codec-13 | 0 | 2068 | 1022 | 2068 | 0 | 0 | 5 | 0 | 975 | 204 | 6 |
+| Compress-30 | 0 | 5324 | 3052 | 5318 | 30 | 132 | 23 | 185 | 4171 | 1043 | 262 |
+| Gson-13 | 0 | 2583 | 1495 | 2573 | 24 | 52 | 52 | 15 | 1436 | 481 | 75 |
+| JacksonDatabind-74 | 0 | 16495 | 12277 | 16462 | 49 | 100 | 106 | 373 | 8468 | 2308 | 61 |
+| Jsoup-15 | 0 | 4344 | 3291 | 4243 | 0 | 0 | 12 | 4 | 1593 | 266 | 81 |
+| Lang-17 | 0 | 5678 | 2686 | 5674 | 10 | 11 | 42 | 20 | 1844 | 465 | 18 |
+| Mockito-31 | 0 | 2558 | 1591 | 2554 | 0 | 0 | 5 | 16 | 714 | 183 | 5 |
+| Cli-2 | 0 | 583 | 217 | 583 | 0 | 0 | 0 | 2 | 236 | 60 | 1 |
+| Codec-17 | 0 | 2480 | 1242 | 2480 | 0 | 0 | 6 | 49 | 1174 | 232 | 6 |
+| Compress-34 | 0 | 5370 | 3090 | 5361 | 30 | 132 | 23 | 185 | 4185 | 1042 | 262 |
+| Gson-17 | 0 | 2595 | 1501 | 2585 | 24 | 52 | 53 | 15 | 1440 | 482 | 75 |
+| JacksonDatabind-93 | 0 | 16666 | 12364 | 16633 | 49 | 100 | 106 | 359 | 8503 | 2319 | 61 |
+| Jsoup-48 | 0 | 5108 | 3523 | 5004 | 0 | 0 | 17 | 9 | 1982 | 325 | 95 |
+| Lang-52 | 0 | 4912 | 2268 | 4912 | 9 | 9 | 24 | 8 | 1847 | 531 | 9 |
+| Mockito-35 | 0 | 2072 | 1315 | 2069 | 1 | 1 | 2 | 15 | 615 | 151 | 1 |
+| all | 0 | 305290 | 213015 | 304028 | 412 | 3536 | 1007 | 1798 | 161578 | 40735 | 9049 |
+
+      227  a: all implementations lost
+      412  a: calls with a lost body
+       45  a: declared method lost
+     3536  a: lost bodies
+     2917  a: lost bodies not even reachable by the caller
+      140  a: some overrides lost
+      532  abstract declarations among the targets
+     7450  b2: targets outside the receiver type
+     1007  b: calls with an impossible target
+     2437  b: impossible targets
+     7703  c: field reads not found
+     1194  c: field reads owner not resolved
+      152  c: field reads wrong owner
+   305290  calls
+   213015  calls to project text
+    41149  calls with library group
+     1798  d: library calls taken as project
+    12427  d: project targets of library calls
+   565852  expected bodies
+     7505  field read not found: case label
+       87  field read not found: logger call, not read on purpose
+      111  field read not found: monitor of synchronized
+       53  field read owner not resolved: case label
+     1124  field read owner not resolved: imported static
+       17  field read owner not resolved: plain
+      140  field read wrong owner: case label
+        6  field read wrong owner: imported static
+        6  field read wrong owner: plain
+       17  field read: caller not in graph
+   161578  field reads
+   152512  field reads right
+    40735  field writes
+    40735  field writes right
+   571075  graph targets
+      426  implicit super
+      383  impossible: another class
+      624  impossible: another overload of the same class
+   100153  library calls
+    16263  library field accesses
+        4  library field taken as project
+      292  library taken as project: another method of a subclass of the receiver
+       24  library taken as project: class that is not below the receiver
+     1245  library taken as project: class with a supertype that the graph guessed
+      237  library taken as project: receiver type not found, any method with this name
+       97  logger call, not a call of the graph
+        2  lost: all implementations lost, no target
+       18  lost: all implementations lost, other methods taken
+      117  lost: all implementations lost, override of a library method, class not known to be below the receiver
+       90  lost: all implementations lost, override of a library method, receiver type not found
+       10  lost: declared method lost, another overload of the same class
+        9  lost: declared method lost, no target
+       26  lost: declared method lost, other methods taken
+      140  lost: some overrides lost, override of a library method, class not known to be below the receiver
+   304028  paired
+     1143  unpaired outside project, caller not in graph
+       22  unpaired, call not in graph
+
+test code
+| bug | errors of javac | calls | to project | paired | calls with lost body | lost bodies | impossible | library as project | field reads | field writes | fields wrong |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Chart-14 | 0 | 33522 | 17065 | 33522 | 18 | 18 | 43 | 19 | 2064 | 133 | 0 |
+| Closure-115 | 0 | 40753 | 31483 | 40747 | 2 | 2 | 45 | 87 | 12883 | 1277 | 939 |
+| Collections-23 | 0 | 23155 | 14298 | 23155 | 541 | 2992 | 12 | 66 | 2847 | 180 | 3 |
+| Csv-10 | 0 | 2257 | 1221 | 2224 | 0 | 0 | 3 | 10 | 493 | 17 | 158 |
+| JacksonCore-20 | 0 | 8609 | 5826 | 8603 | 0 | 0 | 45 | 52 | 1840 | 92 | 18 |
+| JacksonXml-1 | 0 | 2031 | 684 | 2018 | 0 | 0 | 60 | 16 | 549 | 183 | 0 |
+| JxPath-4 | 0 | 2103 | 1384 | 2101 | 0 | 0 | 6 | 0 | 745 | 66 | 0 |
+| Math-25 | 0 | 39877 | 28711 | 39872 | 48 | 57 | 139 | 3 | 8733 | 506 | 32 |
+| Time-22 | 0 | 61826 | 41450 | 61826 | 8 | 16 | 37 | 11 | 8595 | 543 | 0 |
+| Chart-18 | 0 | 33064 | 16800 | 33064 | 18 | 18 | 43 | 19 | 2062 | 128 | 0 |
+| Closure-53 | 0 | 35775 | 27356 | 35769 | 2 | 2 | 7 | 88 | 11650 | 748 | 1018 |
+| Collections-8 | 0 | 25415 | 15432 | 25415 | 189 | 7354 | 14 | 37 | 4011 | 216 | 3 |
+| Csv-2 | 0 | 2073 | 1168 | 2059 | 0 | 0 | 3 | 10 | 601 | 79 | 240 |
+| JacksonCore-24 | 0 | 13972 | 9774 | 13966 | 0 | 0 | 50 | 91 | 3131 | 123 | 18 |
+| JacksonXml-4 | 0 | 2139 | 716 | 2126 | 0 | 0 | 64 | 18 | 580 | 187 | 0 |
+| JxPath-8 | 0 | 2175 | 1447 | 2173 | 0 | 0 | 6 | 0 | 788 | 66 | 0 |
+| Math-78 | 0 | 27182 | 18771 | 27182 | 44 | 180 | 119 | 11 | 4938 | 396 | 0 |
+| Time-26 | 0 | 61591 | 41294 | 61591 | 8 | 16 | 37 | 11 | 8565 | 543 | 0 |
+| Cli-16 | 0 | 5501 | 3431 | 5501 | 0 | 0 | 4 | 2 | 739 | 58 | 0 |
+| Codec-13 | 0 | 5682 | 2738 | 5682 | 0 | 0 | 116 | 8 | 2193 | 15 | 0 |
+| Compress-30 | 0 | 8058 | 4614 | 8058 | 86 | 86 | 10 | 281 | 1201 | 88 | 6 |
+| Gson-13 | 0 | 9297 | 5629 | 9282 | 14 | 22 | 159 | 50 | 1715 | 274 | 121 |
+| JacksonDatabind-74 | 0 | 22193 | 11476 | 22051 | 14 | 26 | 393 | 604 | 5153 | 1462 | 12 |
+| Jsoup-15 | 0 | 2943 | 2058 | 2943 | 0 | 0 | 3 | 1 | 22 | 0 | 0 |
+| Lang-17 | 0 | 32637 | 16511 | 32629 | 80 | 80 | 536 | 145 | 4201 | 220 | 33 |
+| Mockito-31 | 0 | 9775 | 6633 | 9774 | 4 | 4 | 70 | 14 | 3055 | 238 | 20 |
+| Cli-2 | 0 | 1654 | 876 | 1654 | 0 | 0 | 0 | 0 | 164 | 11 | 0 |
+| Codec-17 | 0 | 6456 | 3104 | 6456 | 0 | 0 | 155 | 29 | 2479 | 31 | 0 |
+| Compress-34 | 0 | 8147 | 4663 | 8147 | 88 | 88 | 10 | 283 | 1203 | 88 | 6 |
+| Gson-17 | 0 | 9360 | 5667 | 9345 | 8 | 16 | 159 | 50 | 1715 | 274 | 121 |
+| JacksonDatabind-93 | 0 | 23019 | 11966 | 22869 | 16 | 30 | 400 | 606 | 5346 | 1516 | 12 |
+| Jsoup-48 | 0 | 5487 | 3316 | 5487 | 0 | 0 | 3 | 1 | 147 | 2 | 14 |
+| Lang-52 | 0 | 29971 | 15768 | 29971 | 49 | 49 | 246 | 142 | 3836 | 248 | 0 |
+| Mockito-35 | 0 | 8413 | 5899 | 8413 | 4 | 4 | 60 | 6 | 2613 | 211 | 8 |
+| all | 0 | 606112 | 379229 | 605675 | 1241 | 11060 | 3057 | 2771 | 110857 | 10219 | 2782 |
+
+      293  test a: all implementations lost
+     1241  test a: calls with a lost body
+      231  test a: declared method lost
+    11060  test a: lost bodies
+     8808  test a: lost bodies not even reachable by the caller
+      717  test a: some overrides lost
+      442  test abstract declarations among the targets
+    14004  test b2: targets outside the receiver type
+     3057  test b: calls with an impossible target
+     8533  test b: impossible targets
+      141  test c: field reads not found
+     2639  test c: field reads owner not resolved
+        2  test c: field reads wrong owner
+   606112  test calls
+   379229  test calls to project text
+   167716  test calls with library group
+     2771  test d: library calls taken as project
+    15615  test d: project targets of library calls
+   862955  test expected bodies
+      141  test field read not found: case label
+     2609  test field read owner not resolved: imported static
+       30  test field read owner not resolved: plain
+        2  test field read wrong owner: plain
+   110857  test field reads
+   108075  test field reads right
+    10219  test field writes
+    10219  test field writes right
+   910514  test graph targets
+      102  test implicit super
+      428  test impossible: another class
+     2629  test impossible: another overload of the same class
+   238143  test library calls
+    19394  test library field accesses
+      578  test library taken as project: another method of a subclass of the receiver
+        9  test library taken as project: class that is not below the receiver
+     1778  test library taken as project: class with a supertype that the graph guessed
+      406  test library taken as project: receiver type not found, any method with this name
+        1  test logger call, not a call of the graph
+        8  test lost: all implementations lost, another overload of the same class
+        2  test lost: all implementations lost, other methods taken
+       91  test lost: all implementations lost, override of a library method, class not known to be below the receiver
+      192  test lost: all implementations lost, override of a library method, receiver type not found
+      124  test lost: declared method lost, another overload of the same class
+       19  test lost: declared method lost, no target
+       88  test lost: declared method lost, other methods taken
+      708  test lost: some overrides lost, override of a library method, class not known to be below the receiver
+        9  test lost: some overrides lost, override of a library method, receiver type not found
+   605675  test paired
+      429  test unpaired outside project, caller not in graph
+        7  test unpaired, call not in graph
+

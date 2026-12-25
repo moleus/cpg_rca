@@ -1,0 +1,99 @@
+name: RCA graph checked against the compiler
+
+on:
+  push:
+    branches:
+      - research/rca-compiler-2026-12-25
+    paths:
+      - research/flow/javac/RUN
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  TZ: America/Los_Angeles
+  PYTHONUNBUFFERED: '1'
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  compare:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Defects4J
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq subversion libdbd-csv-perl libdbi-perl libjson-perl libjson-parse-perl libstring-interpolate-perl liburi-perl >/dev/null
+          git clone -q --depth 1 --branch v3.0.1 https://github.com/rjust/defects4j "$RUNNER_TEMP/defects4j"
+          cd "$RUNNER_TEMP/defects4j"
+          ./init.sh > init.log 2>&1 || { tail -50 init.log; exit 1; }
+          pip install -q -r "$GITHUB_WORKSPACE/research/scale/requirements.txt"
+      - name: Packed sources
+        run: for i in 0 1 2 3 4 5 6 7 8 9; do gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n "fixtures-d4j-$i" -D packs/$i; done
+      - name: Targets by javac
+        run: D4J_HOME="$RUNNER_TEMP/defects4j" python research/flow/javac/check.py dump out ${{ matrix.part }}/4 packs/*/*.zip
+      - name: Compare
+        run: BENCH_STATE=state python research/flow/javac/check.py compare out ${{ matrix.part }}/4 packs/*/*.zip
+      - name: Compare the graph of the merged branch, the same targets of javac
+        run: |
+          BASE=$(sed -n 's/^base=//p' research/flow/javac/GATE)
+          mkdir -p base out/before && git archive "$BASE" research/flow research/scale | tar x -C base
+          rm -rf base/research/flow/javac && cp -R research/flow/javac base/research/flow/javac
+          cp out/*.jsonl out/before/
+          BENCH_STATE=state-before python base/research/flow/javac/check.py compare out/before ${{ matrix.part }}/4 packs/*/*.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: javac-${{ matrix.part }}
+          path: out
+          retention-days: 30
+
+  table:
+    needs: compare
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: javac-*
+          path: out
+      - name: Tables before and after
+        run: |
+          mkdir before && for d in out/javac-*; do mv "$d/before" "before/$(basename $d)"; done
+          python research/flow/javac/check.py table before > /dev/null
+          python research/flow/javac/check.py table out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: javac-table
+          path: |
+            out/summary.txt
+            out/found.jsonl.gz
+            before/summary.txt
+            before/found.jsonl.gz
+          retention-days: 30
