@@ -1690,8 +1690,10 @@ class FlowGraph:
             elif k == "x":
                 for i in a[1]:
                     self.failure(mid, i, cost, up)
-                    if i in self.facts(mid).calls and (not self.targets(mid, i) or (mid, i) in self.open):
-                        self.push(("C", mid, i, up), cost + STEP["raise"])
+                    call = self.facts(mid).calls.get(i)
+                    if call:                                 # an exception can start anywhere below: in an operator, in a library
+                        self.atoms(mid, call.recv.union(*call.args), cost + STEP["raise"], up)
+                        self.conditions(mid, call.ctrl, cost + STEP["raise"], up)
             elif k == "s":
                 g = self.implied(mid, a)
                 if g >= 0:
@@ -1717,11 +1719,20 @@ class FlowGraph:
         for i, c in F.calls.items():
             if done <= c.line < line:
                 self.failure(mid, i, cost + STEP["before"] - STEP["raise"], up)
+        for d in F.risky:
+            if done <= d.line < line:
+                self.atoms(mid, d.atoms, cost + STEP["before"], up)
+                self.conditions(mid, d.ctrl, cost + STEP["before"], up)
 
     def failure(self, mid, i, cost, up):
         """The call may have ended with an exception."""
-        if any(self.raises(t) for t in self.targets(mid, i)):
+        ts = self.targets(mid, i)
+        if any(self.raises(t) for t in ts):
             self.push(("Y", mid, i, up), cost + STEP["raise"])
+        call = self.facts(mid).calls.get(i)
+        if call and (not ts or (mid, i) in self.open):     # code without a source can always throw: what it is given decides
+            self.push(("C", mid, i, up), cost + STEP["raise"])
+            self.conditions(mid, call.ctrl, cost + STEP["raise"], up)
 
     def go_Y(self, cost, mid, i, up):
         for t in self.targets(mid, i):

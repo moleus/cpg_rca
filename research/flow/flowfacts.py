@@ -28,8 +28,8 @@ Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
 Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line witness", defaults=((),))   # witness: m() written as <T>m()
 Spot = namedtuple("Spot", "start end atoms ctrl")
-Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints loops swallowed")
-EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {}, [], (set(), set()))
+Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints loops swallowed risky")
+EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {}, [], (set(), set()), [])
 EMPTY = frozenset()
 CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
 MEMBER_NAME = re.compile(r"[a-z_$][\w$]*")
@@ -71,6 +71,18 @@ def type_args(node):
 def acts(n):
     """Can the evaluation of the expression change something?"""
     return n.type in EFFECTS or any(map(acts, n.named_children))
+
+
+def can_throw(n):
+    """Operands that decide whether an operator ends with an exception: a divisor, an array and its index, the value of a cast."""
+    if n.type == "binary_expression" and n.child_by_field_name("operator").type in ("/", "%"):
+        divisor = n.child_by_field_name("right")
+        return [] if divisor.type.endswith("literal") else [divisor]
+    if n.type == "array_access":
+        return [n.child_by_field_name("array"), n.child_by_field_name("index")]
+    if n.type == "cast_expression" and not n.child_by_field_name("type").type.endswith(("integral_type", "floating_point_type", "boolean_type")):
+        return [n.child_by_field_name("value")]
+    return []
 
 
 def swallows(clause):
@@ -129,6 +141,7 @@ class Method:
         self.matched = EMPTY, set()                       # value that the patterns read now test: atoms, objects
         self.values, self.yielded = {}, []                # switch -> atoms of its value; (atoms, ctrl, shape) of the values of arms
         self.swallowed = set(), set()                     # calls and throws (their numbers) whose exceptions a catch of everything takes
+        self.risky = []                                   # Def of the operands of every operator that can throw
         self.loops = []                                   # (first line, last line) of every loop
         self.aliases = {}                                 # variable -> roots of the objects it can be
         self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
@@ -171,7 +184,7 @@ class Method:
             self.assign_components(params, node)          # after its body the parameters become the fields
         self.fill_values()
         self.facts = Facts(params, self.types, self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores,
-                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints, self.loops, self.swallowed)
+                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints, self.loops, self.swallowed, self.risky)
 
     def fill_values(self):
         """Replace every mark ('w', switch) by the value of that switch."""
@@ -187,6 +200,7 @@ class Method:
         self.returns[:] = [d._replace(atoms=full(d.atoms)) for d in self.returns]
         self.throws[:] = [d._replace(atoms=full(d.atoms)) for d in self.throws]
         self.spots[:] = [s._replace(atoms=full(s.atoms)) for s in self.spots]
+        self.risky[:] = [d._replace(atoms=full(d.atoms)) for d in self.risky]
         self.stores[:] = [(r, full(atoms), ctrl, line) for r, atoms, ctrl, line in self.stores]
         self.conds[:] = [full(c) for c in self.conds]
 
@@ -561,6 +575,9 @@ class Method:
                 value = inner(body)
                 self.yielded.append((self.uses(value), ctrl, self.recv(value)))
             return result
+        operands = can_throw(n)
+        if operands:
+            self.risky.append(Def(EMPTY.union(*map(self.uses, operands)), ctrl, line))
         if t == "switch_label":
             for c in n.named_children:
                 self.visit(c, ctrl)
@@ -685,7 +702,7 @@ class Method:
 
     def attempt(self, n, ctrl):
         before = set(self.calls)
-        thrown = len(self.throws)
+        thrown, risked = len(self.throws), len(self.risky)
         r = n.child_by_field_name("resources")
         outer = dict(self.scope)
         for x in r.named_children if r is not None else ():
@@ -709,7 +726,7 @@ class Method:
         if any(map(swallows, n.named_children)):
             self.swallowed[0].update(set(self.calls) - before)
             self.swallowed[1].update(range(thrown, len(self.throws)))
-        source = frozenset([("x", tuple(sorted(set(self.calls) - before)))]).union(*[d.atoms for d in self.throws[thrown:]])
+        source = frozenset([("x", tuple(sorted(set(self.calls) - before)))]).union(*[d.atoms for d in self.throws[thrown:] + self.risky[risked:]])
         guards = ()
         for d in self.throws[thrown:]:
             guards = merge(guards, d.ctrl)
