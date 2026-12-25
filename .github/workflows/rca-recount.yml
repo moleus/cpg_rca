@@ -1,0 +1,104 @@
+name: RCA recount on Apache
+
+on:
+  push:
+    branches:
+      - research/rca-dataflow-2026-12-25
+    paths:
+      - research/flow/RECOUNT
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - id: plan
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
+          import json
+          p = json.load(open("research/scale/projects.json"))
+          shards = {"hive": 4, "hadoop": 4, "flink": 6, "hbase": 4, "kafka": 2, "cassandra": 2, "camel": 2, "ignite": 2, "geode": 2}
+          print("matrix=" + json.dumps([{"part": k, "name": n, "shard": i, "shards": shards.get(n, 1), "flags": "" if k == "dev" else "--cases research/flow/HELDOUT.txt"}
+                                        for k in ("dev", "sealed", "fresh") for n in p[k] for i in range(shards.get(n, 1))]))
+          PY
+
+  tables:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: work/jira
+          key: jira-v1-${{ matrix.name }}
+      - env:
+          PYTHONHASHSEED: '0'
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: python research/scale/project.py --name '${{ matrix.name }}' --shard ${{ matrix.shard }} --shards ${{ matrix.shards }} --work work --out out --jobs 4 --flow ${{ matrix.flags }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tables-${{ matrix.part }}-${{ matrix.name }}-${{ matrix.shard }}
+          path: |
+            out/*.parquet
+            out/labels-*.jsonl
+            out/counts-*.json
+          retention-days: 60
+          compression-level: 0
+
+  train:
+    needs: tables
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: same-pool, extra: '--pool 3'}
+          - {name: wide-pool, extra: '--pool 19'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tables-*
+          path: data
+      - run: python research/scale/train.py --data data --test heldout --variants simple flat full flow flatflow --out out --beyond --save-top 60 ${{ matrix.extra }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ranks-${{ matrix.name }}
+          path: out
+          retention-days: 60

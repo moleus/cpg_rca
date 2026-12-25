@@ -173,6 +173,8 @@ class Method:
 
     def assign(self, left, atoms, ctrl, line):
         inside = left.type == "array_access"
+        if left.type == "field_access":
+            atoms = atoms | self.uses(left.child_by_field_name("object"))
         while left.type in ("array_access", "parenthesized_expression"):
             if left.type == "array_access":
                 atoms = atoms | self.uses(left.child_by_field_name("index"))

@@ -1,0 +1,1 @@
+{"feature": "call on a constant object", "comment": "Codec.FAST is a field, not a class"}

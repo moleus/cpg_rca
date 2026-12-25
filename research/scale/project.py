@@ -304,7 +304,7 @@ def value_flow(snap, case, flows, bits):
     starts, known = flowgraph.starts_of(*case.seen)
     near, forgotten, place = (np.full(case.n, 99, np.float32) for _ in range(3))
     if starts:
-        cost = graph.slice(starts, known)
+        cost = graph.slice(starts, known, limit=14.0, budget=60000)
         for m, c in cost.items():
             near[m] = c
         for m, c in graph.silent().items():
@@ -411,6 +411,7 @@ def main():
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--graphs", action="store_true", help="also store the graph of every bug whose true methods were not observed")
+    p.add_argument("--cases", type=Path, help="only the bugs of this list")
     p.add_argument("--flow", action="store_true", help="also compute the distances along data and control dependences")
     p.add_argument("--evolution", action="store_true", help="also compute features from the history of single methods")
     a = p.parse_args()
@@ -440,7 +441,10 @@ def main():
     print(json.dumps({"project": a.name, "issues": len(issues), "linked": len(links), "observed": len(cases), "eligible": len(eligible)}), flush=True)
     (a.out / f"counts-{a.name}.json").write_text(json.dumps({"project": a.name, "issues": len(issues), "linked": len(links), "observed": len(cases),
                                                              "eligible": len(eligible), "head": git(repo, "rev-parse", "HEAD").decode().strip()}))
-    size = math.ceil(len(eligible) / a.shards)
+    if a.cases:
+        wanted = set(a.cases.read_text().split())
+        eligible = [c for c in eligible if c["key"] in wanted]
+    size = math.ceil(len(eligible) / a.shards) or 1
     mine = eligible[a.shard * size:(a.shard + 1) * size]
     if a.limit:
         mine = mine[:: max(1, len(mine) // a.limit)][:a.limit]

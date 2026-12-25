@@ -94,8 +94,19 @@ class FlowGraph:
                 if t >= 0:
                     self.reflected.add(t)
         self.created = [m for t in self.reflected for m in snap._own(t, "<init>", 0) if not snap.m(m)[M_FLAGS] & F_CLINIT]
+        self.open = set()                      # calls whose receiver has a library type: the library method can run as well
+        self.common = [m for name in ("equals", "hashCode", "compareTo") for m in snap.by_name.get(name, ()) if len(snap.m(m)[M_PARAMS]) == (name != "hashCode")]
         for mid in range(snap.n):
             self.resolve(mid)
+        self.made_with = defaultdict(set)      # variable or field -> project types handed to the library constructor of its object
+        for mid in range(snap.n):
+            F = self.facts(mid)
+            for place, atoms in [(self.place(mid, w.recv, w.name), w.atoms) for w in F.writes] + [(("L", mid, v), d.atoms) for v, ds in F.defs.items() for d in ds]:
+                if place and len(atoms) == 1:
+                    (a,) = atoms
+                    c = F.calls.get(a[1]) if a[0] == "c" else None
+                    if c and c.name == "<init>" and not self.targets(mid, a[1]):
+                        self.made_with[place] |= {t for t in (self.type_of(mid, x) for x in c.shapes if x[:1] in "T?.#=") if t >= 0 and self.outside(t)}
         self.implicit = defaultdict(list)      # constructor -> field initializers of its class and the constructor of the superclass
         for tid, ms in enumerate(snap.type_methods):
             inits = ms.get("<init>", ())
@@ -158,6 +169,7 @@ class FlowGraph:
                 if t >= 0:
                     ts[i] = self.s.targets(t, c.name, len(c.args)) or self.below(t, c.name, len(c.args))
                 elif name:
+                    self.open.add((mid, i))
                     ts[i] = self.foreign.get((name.split(".")[-1], c.name, len(c.args)), [])[:MAX_VIRTUAL] or self.heirs(name, c.name, len(c.args))
                 elif c.where[:1] != "T":
                     ts[i] = self.heirs("", c.name, len(c.args))
@@ -172,22 +184,31 @@ class FlowGraph:
                     t = self.type_of(mid, a[1])
                     if t >= 0:
                         hidden.update(self.s.targets(t, "toString", 0) if a[0] == "s" else self.iteration(t))
+                    elif a[0] == "i":
+                        for m in self.foreign.get((self.typed(mid, a[1])[0].split(".")[-1], "iterator", 0), ()):
+                            hidden.update(self.iteration(self.s.m_type[m]))
         for m in hidden:
             self.callers[m].append((mid, -1))
         self.hidden[mid] = hidden
         for i, c in self.facts(mid).calls.items():
-            if self.targets(mid, i):
+            if self.targets(mid, i) and (mid, i) not in self.open:
                 continue
             found = list(self.created) if c.name == "newInstance" else []
+            if c.root:
+                p = self.place(mid, c.root[1], c.root[2]) if c.root[0] == "f" else ("L", mid, c.root[1]) if c.root[0] == "v" else None
+                for t in self.made_with.get(p, ()):
+                    found += self.entries(t)
             for x in c.shapes + ((c.where,) if c.where else ()):
                 t = self.type_of(mid, x) if x not in ("!", "0", "", "T:String", "T:int", "T:boolean") else -1
                 if t < 0:
-                    if c.name in KEYED or c.name in ("<init>", "addAll", "containsAll", "putAll", "sort"):
+                    if c.name in KEYED or c.name in ("<init>", "addAll", "containsAll", "putAll", "sort", "hashCode", "toString"):
                         name, args, at = self.typed(mid, x)
+                        if c.name in KEYED and x is not c.where and at >= 0 and (name == "Object" or self.bound(name, at, mid)):
+                            found += self.common
                         for a in args[:1]:
                             u = self.named(a[0], at, mid) if a[0] and at >= 0 else -1
                             if u >= 0:
-                                found += [m for name, n in OBJECT for m in self.s.targets(u, name, n)]
+                                found += [m for name, n in (OBJECT if c.name != "toString" else (("toString", 0),)) for m in self.s.targets(u, name, n)]
                     continue
                 if c.name in KEYED or c.name == "sort":
                     found += [m for name, n in OBJECT for m in self.s.targets(t, name, n)]
@@ -310,6 +331,8 @@ class FlowGraph:
     def named(self, name, tid, mid=-1):
         """Project type of a written name; a type variable stands for its bound."""
         t = self.s.resolve_type(name, tid)
+        if t < 0 and "." in name:
+            t = self.s.constant(name, tid)
         if t < 0 and "." not in name:
             for up in self.bound(name, tid, mid) or ():
                 t = self.s.resolve_type(up, tid)
@@ -520,12 +543,12 @@ class FlowGraph:
         return self.raise_memo[t]
 
     # ---------- the walk ----------
-    def slice(self, starts, known=None, limit=40.0, budget=400000, barred=()):
+    def slice(self, starts, known=None, limit=40.0, budget=400000, barred=(), only=None):
         """starts: [(method, line, whole line or only its conditions, cost)]. known: {method: (caller, line, callee name)} from a stack.
-        The walk never climbs to callers in barred. Returns {method: cost}, cost 0 is the observed place itself."""
+        The walk never climbs to callers in barred; with only it stays inside these methods. Returns {method: cost}, cost 0 is the observed place itself."""
         self.cost, self.best, self.heap, self.known = {}, {}, [], known or {}
-        self.link, self.fields, self.barred = {}, {}, barred
-        self.at = None
+        self.link, self.fields, self.barred, self.only = {}, {}, barred, only
+        self.at, self.starts = None, starts
         for mid, line, whole, cost in starts:
             self.start(mid, line, whole, cost)
         while self.heap and budget:
@@ -541,8 +564,22 @@ class FlowGraph:
         return self.cost
 
     def silent(self):
-        """Methods that could have changed a field on the path but do not: {method: cost}. The only trace of a forgotten update in the faulty code."""
-        out = {}
+        """The only trace of forgotten code: methods that could have changed a field on the path but do not, and methods that ran before the observed
+        line and did not fail. {method: cost}"""
+        out, front = {}, []
+        for mid, line, _, cost in self.starts:
+            for i, c in self.facts(mid).calls.items():
+                if not line or c.line <= line:
+                    front += [(cost + STEP["silent"], t) for t in self.targets(mid, i)]
+        heapq.heapify(front)
+        while front:
+            c, m = heapq.heappop(front)
+            if c < out.get(m, 1e9) and c < 25:
+                out[m] = c
+                for i in self.facts(m).calls:
+                    ts = self.targets(m, i)
+                    for t in ts:
+                        heapq.heappush(front, (c + 1 + 0.5 * math.log2(len(ts)), t))
         for (tid, _), c in self.fields.items():
             ms = [m for ids in self.s.type_methods[tid].values() for m in ids]
             step = c + STEP["silent"] + 0.25 * math.log2(1 + len(ms))
@@ -552,12 +589,16 @@ class FlowGraph:
         return {m: c for m, c in out.items() if c < self.cost.get(m, 1e9)}
 
     def push(self, node, cost):
+        if self.only is not None and node[0] != "F" and node[1] not in self.only:
+            return
         if cost < self.best.get(node, 1e9):
             self.best[node] = cost
             self.link[node] = self.at
             heapq.heappush(self.heap, (cost, len(self.best), node))
 
     def touch(self, mid, cost):
+        if self.only is not None and mid not in self.only:
+            return
         if cost < self.cost.get(mid, 1e9):
             self.cost[mid] = cost
 

@@ -139,8 +139,12 @@ class Snapshot:
                 if found >= 0:
                     break
         if found < 0:
-            seen, queue = {tid}, [tid]
-            while queue and len(seen) < 12:
+            queue, scope = [], tid
+            while scope >= 0:
+                queue.append(scope)
+                scope = self.outer(scope)
+            seen = set(queue)
+            while queue and len(seen) < 40:
                 for s in self._supers(queue.pop(0)):
                     if s not in seen:
                         seen.add(s)
@@ -236,13 +240,23 @@ class Snapshot:
         self.target_memo[key] = out
         return out
 
+    def constant(self, name, tid):
+        """Type of a constant written like a class: Color.BLUE, Foo.INSTANCE."""
+        owner, _, last = name.rpartition(".")
+        t = self.resolve_type(owner, tid)
+        if t < 0:
+            t = self.constant(owner, tid) if "." in owner else -1
+        f = self.field(t, last) if t >= 0 else None
+        return self.resolve_type(f[1], f[0]) if f else -1
+
     def receiver(self, tid, recv, results):
         """Type id of a receiver description produced by javafacts.receiver, -1 when unknown."""
         if recv == "":
             return tid
         c = recv[0]
         if c == "T":
-            return self.resolve_type(recv[2:], tid)
+            t = self.resolve_type(recv[2:], tid)
+            return t if t >= 0 or "." not in recv else self.constant(recv[2:], tid)
         if c == "?":
             f = self.field(tid, recv[1:])
             if f:

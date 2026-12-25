@@ -350,6 +350,8 @@ def _write(node, body, f, type_index):
     if node.type == "array_access":
         walk(node.child_by_field_name("index"), body, f, type_index)
         return _write(node.child_by_field_name("array"), body, f, type_index)
+    if node.type == "field_access" and node.child_by_field_name("object").type not in ("this", "super", "identifier"):
+        walk(node.child_by_field_name("object"), body, f, type_index)
     k = _field(node, body, f)
     if k:
         body.writes.append((k[0], k[1], node.start_point[0] + 1))

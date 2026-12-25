@@ -1,7 +1,7 @@
 """Quick loop for work on the graph. A small server keeps the libraries loaded; every request is answered by a fork that imports the graph code
 again, so an edit is tested without a restart. Parsed files are kept on disk, one per source file and version of the parser.
 
-python bench.py serve FIXTURES.zip ... [--max-files 900]     start the server
+python bench.py serve FIXTURES.zip ... [--max-size BYTES]     start the server
 python bench.py cases [prefix ...]      conformance programs
 python bench.py bug NAME ...            one bug in detail: place of the cause, the path to it, lost calls
 python bench.py misses                  only the bugs whose cause was not reached in the last full run
@@ -51,15 +51,19 @@ class Store:
     """Index of the packed bugs; sources and parsed files are read when a bug needs them."""
 
     def __init__(self, paths, limit):
-        self.bugs = {}
+        self.bugs, self.limit = {}, limit
         self.where, self.open = {}, {}
         for p in paths:
             z = zipfile.ZipFile(p)
             for n in z.namelist():
                 if n.startswith("blobs/"):
                     self.where[n[6:]] = p
-                elif len(json.loads(z.read(n))["files"]) <= limit:
-                    self.bugs[n[5:-5]] = json.loads(z.read(n))
+                else:
+                    self.bugs[n[5:-5]] = p, z.getinfo(n).file_size
+
+    def bug(self, name):
+        with zipfile.ZipFile(self.bugs[name][0]) as z:
+            return json.loads(z.read(f"bugs/{name}.json"))
 
     def source(self, sha):
         """Every process opens the archives itself: a fork shares the file position."""
@@ -89,7 +93,7 @@ def study(store, name, detail=False):
     from javafacts import F_ABSTRACT, F_FIELD, M_END, M_FLAGS, M_NAME, M_START
     from snapshot import Snapshot
     t0 = time.time()
-    b = store.bugs[name]
+    b = store.bug(name)
     facts = [store.facts(s) for _, s in b["files"]]
     snap = Snapshot([(p, f[0]) for (p, _), f in zip(b["files"], facts)])
     snap.build()
@@ -140,9 +144,15 @@ def study(store, name, detail=False):
         skip = {s[0] for s in starts}
     good = {m for m in range(snap.n) if not snap.path(m).startswith("T/") and not snap.m(m)[M_FLAGS] & (F_ABSTRACT | F_FIELD)} - skip
     silent = graph.silent()
+    inner = {}
+    if ran:
+        inner = {m: c for m, c in graph.slice(starts, known, barred=barred, only=ran | seen).items() if m in good and m in ran}
+    inner_order = sorted((c, m) for m, c in inner.items())
     order = sorted((c, m) for m, c in cost.items() if m in good)
     place = lambda allowed: next((i + 1 for i, (c, m) in enumerate(x for x in order if x[1] in allowed) if m in truth), 0)
     r = {"name": name, "place": place(good), "size": len(order), "ran": len(ran & good), "ran_place": place(ran), "ran_size": sum(1 for _, m in order if m in ran),
+         "in_place": next((i + 1 for i, (c, m) in enumerate(inner_order) if m in truth), 0), "in_size": len(inner), "cost": round(min([cost[t] for t in truth if t in cost], default=0), 1),
+         "sizes": [sum(1 for c, _ in order if c <= q) for q in (3, 6, 9, 12)],
          "silent": round(min([silent[t] for t in truth if t in silent], default=0), 1), "ran_truth": bool(truth & ran), "edges": len(real), "lost": [label(u) + " -> " + label(v) for u, v in lost],
          "starts": len(starts), "seconds": round(time.time() - t0, 2)}
     if detail:
@@ -165,11 +175,13 @@ def summary(rs, before):
     n = len(rs)
     hits = lambda k: "/".join(str(sum(0 < r[k] <= q for r in rs)) for q in (1, 5, 10, 30, 100))
     med = lambda k: sorted(r[k] for r in rs)[n // 2]
-    lines = [f"{n} bugs; reached {sum(r['place'] > 0 for r in rs)}, as a forgotten update {sum(r['place'] == 0 and r['silent'] > 0 for r in rs)}; "
+    near = "/".join(f"{sum(0 < r['place'] and r['cost'] <= q for r in rs)} in {sorted(r['sizes'][i] for r in rs)[n // 2]}" for i, q in enumerate((3, 6, 9, 12)))
+    lines = [f"distance up to 3/6/9/12 holds the cause of: {near} methods", f"{n} bugs; reached {sum(r['place'] > 0 for r in rs)}, as a forgotten update {sum(r['place'] == 0 and r['silent'] > 0 for r in rs)}; "
              f"cause in the first 1/5/10/30/100: {hits('place')}; median slice {med('size')}"]
     if any(r["ran"] for r in rs):
         e, l = sum(r["edges"] for r in rs), sum(len(r["lost"]) for r in rs)
         lines.append(f"executed only: reached {sum(r['ran_place'] > 0 for r in rs)}, first 1/5/10/30/100: {hits('ran_place')}, median {med('ran_size')} of {med('ran')} executed; "
+                     f"walk inside the executed methods: reached {sum(r['in_place'] > 0 for r in rs)}, first 1/5/10/30/100: {hits('in_place')}, median {med('in_size')}; "
                      f"executed holds the cause {sum(r['ran_truth'] for r in rs)}; real calls {e}, lost {l} ({l / max(e, 1):.1%})")
         for k, v in collections.Counter(x for r in rs for x in set(r["lost"])).most_common(12):
             lines.append(f"   {v:4d} {k}")
@@ -227,7 +239,7 @@ def answer(store, words):
         for n in args:
             print(study(store, n, True)[1])
         return
-    names = [n for n in store.bugs if command == "all" and (not args or n.split("-")[0] in args or store.bugs[n].get("project") in args)
+    names = [n for n, (_, size) in store.bugs.items() if command == "all" and size <= store.limit and (not args or n.split("-")[0] in args)
              or command == "misses" and before.get(n, 1) == 0]
     jobs = min(int(os.environ.get("BENCH_JOBS", "3")), len(names)) or 1
     rs = split(names, jobs, lambda n: study(store, n)[0])
@@ -283,7 +295,7 @@ def main():
     if sys.argv[1] == "batch":
         return batch(sys.argv[2], sys.argv[3:])
     if sys.argv[1] == "serve":
-        limit = int(sys.argv[sys.argv.index("--max-files") + 1]) if "--max-files" in sys.argv else 10 ** 6
+        limit = int(sys.argv[sys.argv.index("--max-size") + 1]) if "--max-size" in sys.argv else 10 ** 6
         serve([p for a in sys.argv[2:] if a.endswith(".zip") for p in glob.glob(a)], limit)
     s = socket.socket(socket.AF_UNIX)
     s.connect(SOCK)
