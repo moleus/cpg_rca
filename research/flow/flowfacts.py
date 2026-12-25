@@ -25,7 +25,7 @@ from javafacts import TYPES, base_type, inner
 
 Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
-Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line")
+Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line witness", defaults=((),))   # witness: m() written as <T>m()
 Spot = namedtuple("Spot", "start end atoms ctrl")
 Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints")
 EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {})
@@ -86,6 +86,11 @@ def qualified_super(n, o):
     if n.type == "method_reference" and o.type == "scoped_type_identifier" and text(o.named_children[-1]) == "super":
         return text(o.named_children[0])
     return None
+
+
+def explicit_type_arguments(n):
+    a = n.child_by_field_name("type_arguments") if n.type == "method_invocation" else None
+    return tuple((base_type(x), type_args(x)) for x in a.named_children if not x.type.endswith("comment")) if a is not None else ()
 
 
 def lambda_names(n):
@@ -662,7 +667,7 @@ class Method:
         plain = n.type in ("method_invocation", "method_reference")
         self.calls[i] = Call(text(name) if name is not None and n.type == "method_invocation" else "<ref>" if n.type == "method_reference" else "<init>",
                              where, base, tuple(values), ctrl, self.root(o) if o is not None and plain else None, tuple(self.root(x) for x in args),
-                             tuple(self.recv(x) for x in args), bare, (name or n).start_point[0] + 1)
+                             tuple(self.recv(x) for x in args), bare, (name or n).start_point[0] + 1, explicit_type_arguments(n))
 
     def owner(self, n):
         n = n.parent

@@ -1262,6 +1262,11 @@ class FlowGraph:
 
     def inferred(self, mid, call, t, var, depth):
         """What a type variable of the called method stands for, by the arguments of the call."""
+        if call.witness:                              # <Item>first(...): the call says what the variables are
+            declared = [key[2] for key in self.parsed[self.s.m_file[t]][4] if len(key) == 3 and key[1] == self.s.m_local[t]]
+            if var in declared and declared.index(var) < len(call.witness):
+                name, args = call.witness[declared.index(var)]
+                return name, args, self.s.m_type[mid]
         F, found = self.facts(t), []
         for x, shape in zip(F.params, call.shapes):
             k = -1
