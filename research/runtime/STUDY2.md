@@ -202,3 +202,21 @@ Tables: `results3/`. Hard bugs, Top-10, two seed sets.
 * "The graph itself helps" is not refuted (`static_near_notn` vs `flat_entry_near_notn`: p = 5e-6 and 6e-4).
 * Most of the earlier gain needs no edges beyond the entry calls: 192 to 255 comes from the neighbourhood features,
   and the graph adds 33 to 42 bugs on top of them. At Top-1 the graph adds nothing significant (p = .50 and .11).
+
+### Result: neighbourhood baseline with the executed set, without test names
+
+Run 3 of `rca-control.yml`, 818 bugs (620 hard; one hard bug has no executed set), tables in `results3/`.
+Both sides use E1 (executed before the failure in the first triggering test). Hard bugs, seed sets 1 / 2:
+
+| ranker | Top-1 | Top-5 | Top-10 |
+|---|---|---|---|
+| flat_entry_near + E1 | 128 / 132 | 296 / 289 | 378 / 376 |
+| static_near + E1 | 124 / 118 | 293 / 292 | 378 / 378 |
+| static_near, permuted targets, + E1 | 132 / 130 | 295 / 286 | 377 / 370 |
+| static_near, permuted within file, + E1 | 124 / 127 | 281 / 304 | 384 / 384 |
+
+`static_near` against `flat_entry_near` at Top-10: p = 1.0 (28 bugs each way) and p = 0.90 (34 / 32).
+The refutation criterion is met: with the failing run known and no test names, the call graph adds
+nothing measurable at Top-10 over features that need no edges. The expectation (gain shrinks, may vanish) held.
+The only nominal Top-1 difference favours the baseline, in seed set 2 only.
+`static_near` with test names was not computed.
