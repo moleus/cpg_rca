@@ -66,6 +66,13 @@ def acts(n):
     return n.type in EFFECTS or any(map(acts, n.named_children))
 
 
+def label_of(n):
+    """The label of a labeled statement, of a break or of a continue."""
+    if n.type not in ("labeled_statement", "break_statement", "continue_statement"):
+        return None
+    return next((text(c) for c in n.named_children if c.type == "identifier"), None)
+
+
 def lambda_names(n):
     p = n.child_by_field_name("parameters")
     if p is None:
@@ -78,6 +85,7 @@ class Method:
         self.body, self.f = body, f
         self.defs, self.writes, self.calls, self.returns, self.throws = {}, [], {}, [], []
         self.conds, self.spots, self.stores = [], [], []
+        self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
         self.lambdas, self.types, self.args, self.written = 0, {}, {}, []
         self.home, self.block = {}, None                   # variable -> block of its declaration; the block that is read now
         self.scope, self.scopes, self.yields = {}, {}, {}   # name in this place -> its variable; the same at the place of an inner class; lambda -> shape
@@ -372,9 +380,15 @@ class Method:
         if t == "throw_statement" and not self.lambdas:
             self.throws.append(Def(self.uses(n), ctrl, line))
         if t in ("return_statement", "throw_statement", "break_statement", "continue_statement", "yield_statement"):
+            if not self.lambdas:
+                self.exits.append((t, label_of(n), ctrl))
             for c in n.named_children:
                 self.visit(c, ctrl)
             return not self.lambdas, ()
+        if t == "labeled_statement":
+            result = self.visit(n.named_children[-1], ctrl)
+            self.exits = [x for x in self.exits if x[1] != label_of(n)]
+            return result
         if t == "lambda_expression":
             self.lambdas += 1
             outer = dict(self.scope)
@@ -431,7 +445,7 @@ class Method:
 
     def loop(self, n, ctrl):
         head = n.child_by_field_name("condition") or n.child_by_field_name("value")
-        inner = ctrl
+        inner, k, exits = ctrl, None, len(self.exits)
         outer = dict(self.scope)
         for x in n.children_by_field_name("init"):
             self.visit(x, ctrl)
@@ -446,12 +460,27 @@ class Method:
             if n.type == "enhanced_for_statement":
                 x = self.declared(n.child_by_field_name("name"), n.child_by_field_name("type"))
                 self.defs.setdefault(x, []).append(Def(self.conds[k], ctrl, n.start_point[0] + 1))
+        elif n.type == "for_statement":
+            k = self.cond(EMPTY)                              # for (;;): only the jumps decide
+            inner = merge(ctrl, (k,))
         for x in n.children_by_field_name("update"):
             self.visit(x, inner)
         b = n.child_by_field_name("body")
         leaves, more = self.visit(b, inner) if b is not None else (False, ())
+        if n.type in LOOPS:
+            self.end_loop(n, k, inner, exits)
+        else:
+            self.exits[exits:] = [x for x in self.exits[exits:] if x[:2] != ("break_statement", None)]
         self.scope = outer
         return leaves, merge(inner[len(ctrl):], more) if leaves else ()
+
+    def end_loop(self, n, k, inner, first):
+        """A jump out of a loop decides whether the next pass runs, so it controls the whole body, also the part above the jump."""
+        own = label_of(n.parent) if n.parent.type == "labeled_statement" else None
+        for statement, label, ctrl in self.exits[first:]:
+            if not (statement == "continue_statement" and label in (None, own)):
+                self.conds[k] = self.conds[k].union(*[self.conds[x] for x in ctrl if x not in inner])
+        self.exits[first:] = [x for x in self.exits[first:] if x[1] is not None or x[0] not in ("break_statement", "continue_statement")]
 
     def attempt(self, n, ctrl):
         before = set(self.calls)
