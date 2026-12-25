@@ -175,3 +175,6 @@ proxy for the cause. Reports come from users, developers and test runs.
 31. Registered before any call: second reading of the 448 fresh bugs, arms `words` and `all`, as in 20. One bug set is too small for a difference of 2 points, so the
     primary is the pooled Top-10 on the 1,475 bugs of 21 and these 448, exact paired test, and the same with signs flipped by project. The fresh part is reported alone
     next to it whatever its sign is.
+32. Result of 31, `again_pool.py`: fresh bugs alone 228 for `words`, 237 for `all`, +21/-12, p = 0.16, +2.0 points as in the test of 21. Pooled 1,923 bugs of 63
+    repositories: 776 against 814, +84/-46, p = 0.0011, signs flipped by project p = 0.028, +2.0 points [+0.4; +3.4]. The pooled test contains the test of 21, so it is not
+    independent of it. Two readings with the graph against one reading without it: 689 against 814, +6.5 points, the same on both sets.

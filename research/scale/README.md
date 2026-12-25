@@ -96,6 +96,9 @@ new methods that the list without the graph must show to contain as many causes,
 | 30 | 152 / 213 | x1.7 [1.4; 1.9] | 17/2, 2e-4 | 129 / 167 | x1.6 [1.3; 1.8] |
 | 60 | 240 / 279 | x1.35 [1.2; 1.65] | 13/4, 9e-3 | 196 / 235 | x1.5 [1.3; 1.9] |
 
+Registered check of the row "10 new methods" on 43 repositories that no earlier step used (PROTOCOL 26 to 30): 216 bugs left after the first reading, 45 against 33,
++23/-11, p = 0.058, x2.0 [1.2; 2.7]. The threshold 0.05 is not reached; the size is the same as in the table.
+
 For the first list the saving is smaller: 1,540 against 1,456 of 3,824 bugs with 30 methods, x1.20 [1.13; 1.27].
 
 The gain sits in Top-10; Top-1 to Top-5 do not differ between the two chains of two readings. Two readings show 70 methods instead of 30, so compare them
@@ -103,6 +106,15 @@ with each other. When the new methods contain the cause, the model finds it in 5
 With graph columns permuted inside files, the coverage falls from 749 to 713 (p = 2e-4) for closeness to the answers alone; when the first list that knows
 the graph is also used, the permuted control has 752 against 769 (p = 0.08), so there most of the gain already comes from the graph around the failure.
 `again_eval.py` prints all numbers from `llm/again`.
+
+### The same on 43 fresh repositories
+
+| | bugs | no graph | graph | won/lost | p | by project |
+|---|---:|---:|---:|---:|---:|---:|
+| first list, Top-10, all hard bugs, no model | 711 | 253 | 278 | +54/-29 | 0.008 | 0.034 |
+| both lists in turn | 711 | 253 | 279 | +41/-15 | 7e-4 | 0.013 |
+| two readings, Top-10 | 448 | 228 | 237 | +21/-12 | 0.16 | 0.3 |
+| two readings, pooled with the 1,475 bugs (registered, 31) | 1923 | 776 | 814 | +84/-46 | 0.0011 | 0.028 |
 
 ## Development: 7 repositories, 2,454 hard bugs, leave one repository out
 
