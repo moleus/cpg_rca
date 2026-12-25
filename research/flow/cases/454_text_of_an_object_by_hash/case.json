@@ -1,0 +1,1 @@
+{"feature": "the text of an object without toString", "comment": "Object.toString shows hashCode"}

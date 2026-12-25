@@ -1,0 +1,1 @@
+{"feature": "an exception of the constructor of the parent", "comment": "JLS 12.5: the constructor of the child ends with it"}

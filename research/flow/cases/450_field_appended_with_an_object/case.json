@@ -1,0 +1,1 @@
+{"feature": "+= of a field with an array element", "comment": "JLS 15.26.2: the element becomes text"}

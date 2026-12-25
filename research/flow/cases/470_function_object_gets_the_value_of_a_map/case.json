@@ -1,0 +1,1 @@
+{"feature": "what a callback object of a library method is given", "comment": "computeIfPresent passes the key and the old value to apply"}
