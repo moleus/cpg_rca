@@ -2,6 +2,7 @@
 """One small program for every argument of every public method of common JDK classes: does the graph know what the library does with it?
 
 calls.py OUT.jsonl [part=I/N]
+called: the library runs equals, hashCode, compareTo or toString of a project object: pruning has to keep the method, and the slice has to have it if it changes the result.
 kept: the argument changes what the receiver holds.   given: the argument changes the result.   read: the content of the receiver changes the result.
 The truth is a run, as for the random programs. The marked value comes from the method Main.mark, so the question is whether the slice has this method."""
 
@@ -43,6 +44,8 @@ RESULT = {"Integer": "M", "Object": "M", "String": '"k" + M', "CompletionStage":
 
 def value(ty, mark, key=False):
     """key: a key of a map. An expression of the type with the text of `mark` inside, None when no expression is known."""
+    if not re.fullmatch(r"[\w\[\]]+(<.*>)?", ty):
+        return None
     head, args = re.match(r"([\w\[\]]+)(?:<(.*)>)?$", ty).groups()
     args = re.findall(r"\w+(?:<[^<>]*>)?", args or "")
     if key and ty in ("String", "Object"):
@@ -94,6 +97,80 @@ public class Main {
 """ % body}
 
 
+ITEM = """    static class Item implements Comparable<Item> {
+        final int n;
+        Item(int n) { zz.P.enter(10);
+            this.n = zz.P.i(11, n);
+        }
+        public boolean equals(Object other) { zz.P.enter(12);
+            return zz.P.z(13, other instanceof Item one && one.n == n);
+        }
+        public int hashCode() { zz.P.enter(14);
+            return zz.P.i(15, n);
+        }
+        public int compareTo(Item other) { zz.P.enter(16);
+            return zz.P.i(17, Integer.compare(n, other.n));
+        }
+        public String toString() { zz.P.enter(18);
+            return zz.P.s(19, "i" + n);
+        }
+    }
+"""
+OF_ITEMS = """java.util.ArrayList java.util.LinkedList java.util.Vector java.util.ArrayDeque java.util.HashSet java.util.LinkedHashSet java.util.TreeSet java.util.PriorityQueue java.util.HashMap java.util.LinkedHashMap
+java.util.TreeMap java.util.Hashtable java.util.concurrent.ConcurrentHashMap java.util.concurrent.CopyOnWriteArrayList java.util.concurrent.LinkedBlockingDeque java.util.concurrent.ConcurrentSkipListMap
+java.util.concurrent.atomic.AtomicReference java.lang.StringBuilder java.lang.StringBuffer java.util.List java.util.Map java.util.Deque java.util.stream.Stream java.util.Optional java.io.PrintStream
+java.util.concurrent.CompletableFuture static:java.util.Collections static:java.util.Arrays static:java.util.Objects static:java.lang.String static:java.text.MessageFormat static:java.lang.System static:java.util.List
+static:java.util.Set static:java.util.Map""".split()
+
+
+def called():
+    """The same calls with objects of a project class instead of numbers and texts."""
+    items = {"Item": "new Item(M)", "Object": "new Item(M)", "Item[]": "new Item[] {new Item(M), new Item(2), new Item(3)}", "Object[]": "new Item[] {new Item(M), new Item(2), new Item(3)}",
+             "IntFunction<Item[]>": "Item[]::new"}
+    made = {**{c: ("%s<Item>" % c, "new %s<>(List.of(new Item(1), new Item(2), new Item(3)))" % c) for c, v in MADE.items() if v[1] == LIST % c}, "List": ("List<Item>", "new ArrayList<>(List.of(new Item(1), new Item(2)))"),
+            "Deque": ("Deque<Item>", "new ArrayDeque<>(List.of(new Item(1), new Item(2)))"), **{c: ("%s<Item, Item>" % c, "new %s<>(Map.of(new Item(1), new Item(5)))" % c) for c, v in MADE.items() if v[1] == MAP % c},
+            "Map": ("Map<Item, Item>", "new HashMap<>(Map.of(new Item(1), new Item(5)))"), "AtomicReference": ("AtomicReference<Item>", "new AtomicReference<>(new Item(1))"),
+            "StringBuilder": ("StringBuilder", 'new StringBuilder("abcd")'), "StringBuffer": ("StringBuffer", 'new StringBuffer("abcd")'), "Stream": ("Stream<Item>", "Stream.of(new Item(3), new Item(2), new Item(2))"),
+            "Optional": ("Optional<Item>", "Optional.of(new Item(1))"), "PrintStream": ("PrintStream", "new PrintStream(new ByteArrayOutputStream())"),
+            "CompletableFuture": ("CompletableFuture<Item>", "CompletableFuture.completedFuture(new Item(1))")}
+
+    def give(p):
+        if p in items:
+            return items[p].replace("M", "1")
+        if re.match(r"((Bi)?Function|(Unary|Binary)Operator|Supplier)<", p) and re.search(r"[<,]Item>+$", p):
+            return re.sub(r"-> .*", "-> new Item(4)" if not p.endswith(">>") else "-> CompletableFuture.completedFuture(new Item(4))" if "CompletionStage" in p else "-> null", value(p, "1") or "") or None
+        if p.startswith("Map<"):
+            return "Map.of(new Item(1), new Item(6))"
+        if re.match(r"(Collection|List|Set|Iterable)<", p) or re.match(r"(Sorted|Navigable)Set<", p):
+            return ("new TreeSet<>(%s)" if p[0] in "SN" and p[:3] != "Set" else "new HashSet<>(%s)" if p[:3] == "Set" else "new ArrayList<>(%s)") % "List.of(new Item(1), new Item(7))"
+        return value(p, "1")
+    rows = subprocess.run(["java", "-DK=Item", "-DV=Item", str(HERE / "Methods.java")] + OF_ITEMS, capture_output=True, text=True, check=True).stdout.rstrip("\n").split("\n")
+    for row in sorted(set(rows)):
+        cls, name, params, result = row.split("\t")
+        static, cls = cls.startswith("static:"), cls.replace("static:", "")
+        params = [p for p in re.findall(r"(?:[^;<]|<(?:[^<>]|<[^<>]*>)*>)+", params)]
+        given = [give(p) for p in params]
+        if None in given or name in SKIP:
+            continue
+        lines = [] if static else ["%s x = %s;" % made[cls]]
+        call = "%s.%s(%s)" % (cls if static else "x", name, ", ".join(given))
+        text = 'System.out.println("r=" + %s); // LOG'
+        if result in ("int", "long", "boolean", "String"):
+            lines.append(text % call)
+        elif result == "Item":
+            lines.append(text % (call + ".n"))
+        else:
+            if result == "Stream":
+                call += ".count()" if name != "sorted" else ".toList()"
+            lines += [call + ";", 'System.out.println("r=" + %s); // LOG' % ("x.size()" if not static and re.search(r"(List|Map|Set|Deque|Queue|Vector)$", cls) else "5")]
+        files = program(lines)
+        files["app/Main.java"] = files["app/Main.java"].replace("    static int mark()", ITEM + "    static int mark()").replace("import java.util.function.*;", "import java.util.function.*;\nimport java.util.stream.*;\nimport java.text.*;")
+        yield "called", "%s.%s(%s)" % (cls, name, ", ".join(params)), -1, -1, files
+
+
+SKIP = ("wait", "exit", "halt", "runFinalization", "gc", "load", "loadLibrary", "setOut", "setErr", "setIn", "console", "nanoTime", "currentTimeMillis", "getAsync", "obtrudeException", "completeExceptionally")
+
+
 def shown(ty, e):
     if ty.endswith("[]"):
         return "Arrays.toString(%s)" % e
@@ -109,7 +186,7 @@ def programs():
         params = [p for p in re.findall(r"(?:[^;<]|<(?:[^<>]|<[^<>]*>)*>)+", params)]
         keyed = lambda k: k == 0 and "Map<" in MADE.get(cls, ("",))[0]
         plain = [value(p, "1", keyed(k)) for k, p in enumerate(params)]
-        if None in plain or name in ("wait", "exit", "halt", "runFinalization", "gc", "load", "loadLibrary", "setOut", "setErr", "setIn", "console", "nanoTime", "currentTimeMillis"):
+        if None in plain or name in SKIP:
             continue
         label = "%s.%s(%s)" % (cls, name, ", ".join(params))
         if static:
@@ -151,15 +228,18 @@ def main():
     part, parts = map(int, opts.get("part", "0/1").split("/"))
     server, total = fuzz.Server(), Counter()
     with open(sys.argv[1], "w") as out:
-        for kind, label, target, arg, files in itertools.islice(programs(), part, None, parts):
+        for kind, label, target, arg, files in itertools.islice(itertools.chain(called(), programs()), part, None, parts):
             q = fuzz.Program(files)
             row = fuzz.check(q, server)
             status = row["status"]
             if status == "OK":
                 bad = [x["kind"] for x in row["lost"]]
                 status = "lost" if any(k in fuzz.CLAIMED for k in bad) else "lost " + bad[0] if bad else "found" if sum(row["kinds"].values()) else "in the slice without influence" if row["extra"].get("ran in slice") else "no influence"
-            total[kind, status] += 1
-            out.write(json.dumps({"kind": kind, "call": label, "target": target, "argument": arg, "status": status, "why": row.get("why", "")[:200],
+                gone = sorted({x["method"] for x in row["dead"]})
+                lost = sorted({x["method"] for x in row["lost"] if x["kind"] in fuzz.CLAIMED})
+                status = "pruned " + " ".join(gone) if gone else status
+            total[kind, status.split(" ")[0] if status.startswith("pruned") else status] += 1
+            out.write(json.dumps({"kind": kind, "call": label, "target": target, "argument": arg, "status": status, "lost": lost if row["status"] == "OK" else [], "why": row.get("why", "")[:200],
                                   "text": files["app/Main.java"].split("{ zz.P.enter(1);\n")[1].split("\n    }")[0]}) + "\n")
     for (kind, status), n in sorted(total.items()):
         print("%-6s %-32s %d" % (kind, status, n))
