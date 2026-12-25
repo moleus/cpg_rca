@@ -1,0 +1,77 @@
+name: RCA graph compared with Joern
+
+on:
+  push:
+    branches:
+      - research/rca-dataflow-2026-12-25
+    paths:
+      - research/flow/joern/RUN
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [cases, 0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
+      - name: Joern, the version of the graphs of the prototype
+        run: |
+          curl -fsSL -o /tmp/joern.zip https://github.com/joernio/joern/releases/download/v4.0.478/joern-cli.zip
+          unzip -q /tmp/joern.zip -d "$HOME/joern" && rm /tmp/joern.zip
+          echo "$HOME/joern/joern-cli" >> "$GITHUB_PATH"
+      - name: Sources
+        run: |
+          mkdir -p work/cpg out state
+          if [ '${{ matrix.part }}' = cases ]; then
+            python research/flow/joern/compare.py cases work
+          else
+            for i in 0 1 2 3 4 5 6 7 8 9; do gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n "fixtures-d4j-$i" -D packs/$i; done
+            BENCH_STATE=state python research/flow/joern/compare.py bugs work 2 packs/*/*.zip | tee names.txt
+            ls work/src | awk 'NR % 4 != ${{ matrix.part == 'cases' && 9 || matrix.part }}' | while read n; do rm -r "work/src/$n"; done
+          fi
+          ls work/src | wc -l
+      - name: Graphs of Joern
+        run: |
+          for d in work/src/*; do
+            n=$(basename "$d"); t=$(date +%s.%N)
+            joern-parse -J-Xmx13g "$PWD/$d" --language JAVASRC --output "work/cpg/$n.cpg" > "out/parse-$n.log" 2>&1 && s=ok || s=FAILED
+            echo "$n $s $(echo "$(date +%s.%N) - $t" | bc) s" | tee -a out/seconds.txt
+          done
+          rm -f $(grep -L -i 'error\|exception' out/parse-*.log) || true
+      - name: Calls or flows
+        run: |
+          if [ '${{ matrix.part }}' = cases ]; then
+            joern --script research/flow/joern/slice.sc --param cpgs=$PWD/work/cpg --param marks=$PWD/work/marks.tsv --param out=$PWD/out/reached.tsv 2>&1 | tail -60
+            python research/flow/joern/compare.py flows out/reached.tsv | tee out/result.txt
+          else
+            joern -J-Xmx13g --script research/flow/joern/graph.sc --param cpgs=$PWD/work/cpg --param out=$PWD/out/graph.tsv 2>&1 | tail -60
+            BENCH_STATE=state python research/flow/joern/compare.py calls out/graph.tsv packs/*/*.zip | tee out/result.txt
+            cp calls.json out/ && gzip out/graph.tsv
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: joern-${{ matrix.part }}
+          path: out

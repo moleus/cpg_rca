@@ -73,3 +73,11 @@ Everything else is a description. Limits: in 567 bugs the failing line is a chec
 
 Addition for the recount on Apache, written before any of its ranks were seen. Of the 4,535 test bugs 345 have no stack trace in the report and a log line that was found in the code.
 On them `flow` is expected to be better than `flat` (Top-10, McNemar p < 0.05). The number of bugs is small, so a gain without significance decides nothing.
+
+# Comparison of the graph with Joern (written before the run, 2026-12-25, 18:50 MSK)
+
+Joern 4.0.478, the version of the graphs in the prototype, sources without compiled libraries for both. Two questions.
+Calls: 34 bugs, two per Defects4J project, chosen by a hash of the name before anything was built. Of the calls that happened in the failing test, how many does each graph have.
+Calls that the recorder wrote without the method in between are left out for both. Calls written in the text of the caller and calls made by a library or the language are counted apart.
+Flows: the 112 conformance programs, walk back from the argument of the log line: data only, and data with the conditions that decide whether the code runs.
+This is a description, not a test: our graph was corrected on these programs and on the calls of these bugs, Joern was not. An independent comparison needs other programs.
