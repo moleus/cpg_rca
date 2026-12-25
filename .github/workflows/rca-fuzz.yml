@@ -1,0 +1,67 @@
+name: RCA graph checked with random programs
+
+on:
+  push:
+    branches:
+      - research/rca-fuzz-2026-12-25
+    paths:
+      - research/flow/FUZZ
+
+permissions:
+  contents: read
+
+jobs:
+  # research/flow/FUZZ: from=, minutes=, machines= (at most 6), off= (constructs that are switched off), task= (run, reduce, faults, coverage)
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      task: ${{ steps.plan.outputs.task }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/flow/FUZZ
+          sparse-checkout-cone-mode: false
+      - id: plan
+        run: |
+          . research/flow/FUZZ
+          echo "matrix=[$(seq -s, 0 $((${machines:-6} > 6 ? 5 : ${machines:-6} - 1)))]" >> "$GITHUB_OUTPUT"
+
+  fuzz:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: '21'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
+      - run: |
+          . research/flow/FUZZ
+          mkdir -p out classes
+          export FUZZ_CLASSES=$PWD/classes
+          javac -d classes research/flow/fuzz/Runner.java research/flow/fuzz/zz/P.java
+          for i in 0 1 2 3; do
+            first=$((${from:-0} + (${{ matrix.machine }} * 4 + i) * 1000000))
+            python research/flow/fuzz/fuzz.py ${task:-run} $first $((first + ${count:-1000000})) seconds=$((${minutes:-5} * 60)) off=$off out=out/${{ matrix.machine }}-$i.jsonl 2> out/${{ matrix.machine }}-$i.txt &
+          done
+          wait
+          tail -n 40 out/*.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-${{ matrix.machine }}
+          path: out
+          retention-days: 30

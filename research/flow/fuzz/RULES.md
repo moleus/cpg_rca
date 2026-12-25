@@ -1,0 +1,20 @@
+# Rules of the check with random programs
+
+Written before the first result.
+
+1. A program is defined by its seed and by the set of switched off constructs. It has two forms with the same lines: the plain one, which the graph reads, and the
+   probed one, in which every mark `zz.P.i(k, E)` can return another value. Both forms must print the same text; otherwise the program is not counted.
+2. A dependence is a pair (program, method): some mark in the method, when its value changes, changes the text of the LOG line. The changed values are fixed in
+   `Runner.java`. A mark in a field initializer that has no method in the graph counts for the field.
+3. Kinds of change. `value`: the LOG line is printed with another text. `throw`: it is not printed because of an exception that the program throws itself.
+   `implicit`: not printed because of an exception of the machine or the library (index, null, division). `hang`: not printed because of the limit of steps.
+4. An error of the graph (rule for `value` and `throw`): the method is not in `FlowGraph.slice` of the LOG line. `implicit` and `hang` are counted apart: the graph
+   does not claim them. The kind of a dependence is the first of value, throw, implicit, hang that was seen.
+5. An error of pruning: a method that ran is not in `prune.possible`. Three sets of absent lines: none; a random tenth of the methods has a log line; every method has one.
+   Only a method that did not run has an absent line.
+6. Precision is not an error: the share of methods in the slice among the methods whose marks were all tried and never changed anything, separately for methods that ran
+   and that did not run.
+7. An error counts as new when its reduced program fails for a reason that is not in B1-B29 of `CONSTRUCTS.md`. The reason is a line of the code of the graph, and it is
+   proved by the reduced program with a real change of its text (`cases/run_cases.py`).
+8. Residual rate: with no errors on N dependences the 95 % upper bound is 3/N; with k errors the exact Poisson bound. Dependences of one program are not independent, so
+   the bound is also given for programs.

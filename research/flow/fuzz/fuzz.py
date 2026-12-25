@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""Check the graph with random programs whose right answer comes from a run. The rules are in RULES.md.
+
+fuzz.py run FROM TO [off=B1,B2] [out=FILE] [seconds=N]   check the programs with these seeds, one line of JSON for each
+fuzz.py show SEED [off=...] [probed]                     print one program
+"""
+
+import base64
+import json
+import os
+import random
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import traceback
+from collections import Counter, defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+FLOW = Path(os.environ.get("FUZZ_FLOW", HERE.parent))                 # another copy of the graph code, for the check of the fuzzer itself
+sys.path[:0] = [str(HERE), str(FLOW), str(FLOW.parent / "scale")]
+
+import flowfacts
+import gen
+import javafacts
+import prune
+from flowgraph import FlowGraph
+from javafacts import M_END, M_NAME, M_START
+from snapshot import Snapshot
+
+MARK = re.compile(r"zz\.P\.(?:[ijzscdo]|on)\((\d+)")
+ENTER = re.compile(r"zz\.P\.(?:enter|init)\((\d+)")
+CLAIMED = ("value", "throw")
+
+
+def b64(s):
+    return base64.b64encode(s.encode()).decode() or "="
+
+
+class Server:
+    """The Java process that compiles and runs programs."""
+
+    def __init__(self):
+        self.folder = os.environ.get("FUZZ_CLASSES") or tempfile.mkdtemp()
+        if not (Path(self.folder) / "Runner.class").exists():
+            subprocess.run(["javac", "-d", self.folder, str(HERE / "Runner.java"), str(HERE / "zz/P.java")], check=True)
+        self.p = None
+
+    def ask(self, main, plain, probed, plan, bases=8):
+        if self.p is None or self.p.poll() is not None:
+            self.p = subprocess.Popen(["java", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1", "-Xmx700m", "-Xshare:auto", "-cp", self.folder, "Runner"],
+                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, encoding="ascii")
+        blob = lambda files: b64("\1".join(p + "\0" + s for p, s in files.items()))
+        self.p.stdin.write(" ".join((b64(main), blob(plain), blob(probed), b64(";".join(",".join(map(str, g)) for g in plan)), str(bases))) + "\n")
+        self.p.stdin.flush()
+        line = self.p.stdout.readline().split()
+        if not line:
+            self.p.kill()
+            self.p = None
+            return "DEAD", []
+        return line[0], [base64.b64decode(x).decode() if x != "=" else "" for x in line[1:]]
+
+
+class Program:
+    """A program in its two forms, with the graph of the plain one."""
+
+    def __init__(self, probed):
+        self.probed = probed
+        self.plain = {p: gen.plain(s) for p, s in probed.items()}
+        self.snap = Snapshot([(p, javafacts.parse(s.encode())) for p, s in self.plain.items()])
+        self.snap.build(False)
+        self.graph = FlowGraph(self.snap, [flowfacts.parse(s.encode()) for s in self.plain.values()])
+        self.main = next(p for p, s in self.plain.items() if "void main(String[] args)" in s)[:-5].replace("/", ".")
+        self.owner, self.log = {}, None
+        for m in sorted(range(self.snap.n), key=lambda m: (self.snap.m(m)[M_START], -self.snap.m(m)[M_END])):
+            for line in range(self.snap.m(m)[M_START], self.snap.m(m)[M_END] + 1):
+                self.owner[self.snap.path(m), line] = m
+        self.marks, self.enters, self.at = defaultdict(list), {}, {}
+        for p, s in probed.items():
+            for i, line in enumerate(s.split("\n"), 1):
+                m = self.owner.get((p, i))
+                for k in MARK.findall(line):
+                    self.at[int(k)] = p, i
+                    self.marks[m if m is not None else (p, i)].append(int(k))
+                for k in ENTER.findall(line):
+                    if m is not None:
+                        self.enters[int(k)] = m
+                if "// LOG" in line:
+                    self.log = m, i
+
+    def name(self, m):
+        return self.snap.type_facts(self.snap.m_type[m])[0] + "." + self.snap.m(m)[M_NAME] if not isinstance(m, tuple) else "%s:%d" % m
+
+    def field_held(self, place):
+        """A mark in the initializer of a field that has no method in the graph."""
+        line = self.plain[place[0]].split("\n")[place[1] - 1]
+        return any(re.search(r"\b%s\b" % re.escape(x), line) and self.snap.files[self.snap.types[t][0]][0] == place[0] for t, x in self.graph.fields)
+
+    def slice(self, **more):
+        cost = self.graph.slice([(self.log[0], self.log[1], True, 0.0)], **more)
+        return {g for g in self.marks if (self.field_held(g) if isinstance(g, tuple) else g in cost)} | set(cost)
+
+
+def check(program, server, seed=0):
+    """What the run says about the program, and where the graph disagrees."""
+    q, r = program, random.Random(seed)
+    groups = list(q.marks)
+    status, answer = server.ask(q.main, q.plain, q.probed, [q.marks[g] for g in groups])
+    out = {"status": status, "methods": q.snap.n, "files": len(q.plain)}
+    if status != "OK":
+        out["why"] = answer[0][:600] if answer else ""
+        return out
+    base, found, ran = answer
+    got = q.slice()
+    out["text"], kinds, lost, extra = base, Counter(), [], Counter()
+    sets = [(who, {q.enters[int(k)] for k in ks.split(",") if k and int(k) in q.enters}) for who, ks in (x.split("=") for x in ran.split(";") if x)]
+    alive = set().union(*[x for _, x in sets])
+    for g, x in zip(groups, found.split(";")):
+        if x == "-":
+            where = "ran" if g in alive or isinstance(g, tuple) else "other"
+            extra[where] += 1
+            extra[where + " in slice"] += g in got
+            continue
+        mark, way, kind, from_, from_way, text = x.split(":")
+        kinds[kind] += 1
+        if g not in got:
+            lost.append({"mark": int(mark), "way": int(way), "from": [int(from_), int(from_way)], "kind": kind, "at": "%s:%d" % q.at[int(mark)], "method": q.name(g),
+                         "text": base64.b64decode(text).decode(errors="replace")[:200]})
+    if any(x["kind"] in CLAIMED for x in lost):
+        far = q.slice(limit=1e9, budget=10 ** 9)
+        for x in lost:
+            p, i = x["at"].rsplit(":", 1)
+            x["far"] = q.owner.get((p, int(i)), (p, int(i))) in far
+    main = next(m for m in range(q.snap.n) if q.snap.m(m)[M_NAME] == "main" and q.snap.path(m)[:-5].replace("/", ".") == q.main)
+    q.dead, checks, kept = [], 0, []
+    for who, live in sets:
+        rest = [m for m in range(q.snap.n) if m not in live]
+        logged = set(r.sample(range(q.snap.n), max(1, q.snap.n // 10)))
+        for how, absent in (("none", ()), ("tenth", [m for m in rest if m in logged]), ("all", rest)):
+            left = prune.possible(q.graph, [main], absent)
+            checks += len(live)
+            q.dead += [{"run": who, "absent": how, "method": q.name(m), "at": "%s:%d" % (q.snap.path(m), q.snap.m(m)[M_START])} for m in live - set(left)]
+            if who == "-1:0":
+                kept.append(len(left))
+    out.update(kinds=dict(kinds), lost=lost, extra=dict(extra), dead=q.dead[:40], prune_checks=checks, prune_runs=len(sets), ran=len(sets[0][1]), ran_somewhere=len(alive), kept=kept,
+               slice=len({g for g in got if not isinstance(g, tuple)}))
+    return out
+
+
+def options(args):
+    return dict(x.split("=", 1) for x in args if "=" in x), [x for x in args if "=" not in x]
+
+
+def run(first, last, opts):
+    off = tuple(x for x in opts.get("off", "").split(",") if x)
+    server, total, until = Server(), Counter(), time.time() + float(opts.get("seconds", 1e9))
+    out = open(opts["out"], "a") if "out" in opts else sys.stdout
+    for seed in range(first, last):
+        if time.time() > until:
+            break
+        row = {"seed": seed, "off": off}
+        try:
+            files, used = gen.program(seed, off)
+        except RecursionError:
+            total["generator"] += 1
+            continue
+        try:
+            row.update(check(Program(files), server, seed), used=sorted(used))
+        except Exception:
+            row.update(status="CRASH", why=traceback.format_exc()[-1500:])
+        total[row["status"]] += 1
+        for k, v in row.get("kinds", {}).items():
+            total["dependences " + k] += v
+        for x in row.get("lost", ()):
+            total["lost " + x["kind"]] += 1
+        total["programs with errors"] += any(x["kind"] in CLAIMED for x in row.get("lost", ()))
+        total["pruned by mistake"] += bool(row.get("dead"))
+        total["prune checks"] += row.get("prune_checks", 0)
+        for k, v in row.get("extra", {}).items():
+            total["no influence, " + k] += v
+        out.write(json.dumps(row) + "\n")
+        out.flush()
+    print(json.dumps(total, indent=1), file=sys.stderr)
+
+
+def main():
+    opts, args = options(sys.argv[2:])
+    sys.setrecursionlimit(5000)
+    if sys.argv[1] == "run":
+        run(int(args[0]), int(args[1]), opts)
+    elif sys.argv[1] == "show":
+        files, used = gen.program(int(args[0]), tuple(x for x in opts.get("off", "").split(",") if x))
+        for p, s in files.items():
+            print("// ====", p)
+            print("\n".join("%4d  %s" % (i, x) for i, x in enumerate((s if "probed" in args else gen.plain(s)).split("\n"), 1)))
+        print("//", sorted(used))
+
+
+if __name__ == "__main__":
+    main()
