@@ -31,6 +31,7 @@ when the walk reaches the writer. For the strength of this check the report give
 Not judged, but counted: fields that nobody wrote (default value, or written by reflection); an object that two methods put into the same collection; elements that a library put there;
 fields with no text in the source (`this$0`, `$assertionsDisabled`, `$VALUES`). Constants of the compiler (`static final int X = 1`) are not read at run time and give no pair.
 A field initializer with a bare literal (`int x = 5;`) and an enum constant without arguments have no node in the graph by design; such writers are counted apart.
+A logger that a log call uses is not an atom by design (it does not change the text); such readers are counted apart.
 Pairs inside one method are reported apart: the main figure is about pairs of two different methods.
 
 A lost pair gets one of: reader lost, writer lost, both lost, wrong class (the name was found, but as a field of another class).

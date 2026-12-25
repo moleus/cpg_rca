@@ -1,0 +1,92 @@
+name: RCA data dependences, graph against records
+
+on:
+  push:
+    branches:
+      - research/rca-datadeps-2026-12-25
+    paths:
+      - research/flow/datadeps/CHECK
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  # research/flow/datadeps/CHECK: runs=numbers of recording runs, parts=artifacts of each, graphs=refs whose graph is checked, "own" is this commit
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/flow/datadeps
+      - id: p
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
+          import json
+          c = dict(x.strip().split("=", 1) for x in open("research/flow/datadeps/CHECK") if "=" in x)
+          print("matrix=" + json.dumps([{"run": r, "part": p, "graph": g, "name": g[:9].replace("/", "-")} for g in c["graphs"].split() for r in c["runs"].split() for p in range(int(c["parts"]))]))
+          PY
+
+  check:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/checkout@v4
+        if: matrix.graph != 'own'
+        with:
+          ref: ${{ matrix.graph }}
+          path: other
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download ${{ matrix.run }} -R "$GITHUB_REPOSITORY" -n 'datadeps-${{ matrix.part }}' -D packs
+          mkdir -p out
+          [ '${{ matrix.graph }}' = own ] || export FLOW_DIR="$PWD/other/research/flow"
+          JOBS=4 python research/flow/datadeps/check.py 'out/${{ matrix.name }}-${{ matrix.run }}-${{ matrix.part }}.json' packs/*.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: check-${{ matrix.name }}-${{ matrix.run }}-${{ matrix.part }}
+          path: out
+          retention-days: 30
+
+  report:
+    needs: check
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/flow/datadeps
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -p 'check-*' -D results
+          python3 research/flow/datadeps/report.py $(find results -name '*.json') | tee report.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: report.txt

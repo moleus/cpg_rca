@@ -304,6 +304,11 @@ class Bug:
                 seen, written = self.reads(reader)[name], self.writes(writer)[name]
                 read_ok = any(self.is_field(p, path, owner, name) for p in seen)
                 write_ok = any(self.is_field(p, path, owner, name) for p in written)
+                kept = [t for t in range(len(snap.types)) if self.is_type(t, owner) and snap.files[snap.types[t][0]][0] == path and name in snap.type_facts(t)[5]] if not read_ok else ()
+                if kept and re.search(r"(^|\.)(Log|Logger)$", snap.type_facts(kept[0])[5][name]):
+                    counts[what, "logger"] += 1
+                    counts[what, inner] -= 1
+                    continue
                 if not read_ok or not write_ok:
                     side = "both" if not read_ok and not write_ok else "reader" if not read_ok else "writer"
                     other = [p for p in (seen if not read_ok else written)]

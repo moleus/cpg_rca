@@ -127,13 +127,13 @@ public final class Instrument implements Opcodes {
         }
     }
 
-    static byte[] transform(byte[] bytes, Info info, int level) {
+    static byte[] transform(byte[] bytes, Info info, int level) throws IllegalAccessException {
         ClassNode cn = new ClassNode();
         ClassReader reader = new ClassReader(bytes);
         reader.accept(cn, ClassReader.EXPAND_FRAMES);
         Table t = new Table();
         t.rows.add("K\t" + cn.name + "\t" + cn.sourceFile + "\t" + (info.test ? "T" : "P"));
-        if (data && (cn.access & (ACC_INTERFACE | ACC_ENUM)) == 0 && serializable(cn.name)) keepVersion(cn, reader);
+        if (data && (cn.access & (ACC_INTERFACE | ACC_ENUM)) == 0 && serializable(cn.name)) keepVersion(cn);
         if (data)
             for (FieldNode f : new ArrayList<>(cn.fields))
                 if (followed(f.access, f.name))
@@ -153,10 +153,17 @@ public final class Instrument implements Opcodes {
     }
 
     /** The added fields would change the computed version of a serializable class. */
-    static void keepVersion(ClassNode cn, ClassReader reader) {
+    static void keepVersion(ClassNode cn) throws IllegalAccessException {
         if (cn.fields.stream().anyMatch(f -> f.name.equals("serialVersionUID"))) return;
         ClassNode copy = new ClassNode();
-        reader.accept(new SerialVersionUIDAdder(ASM6, copy) { }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG);
+        Map<java.lang.reflect.Field, Object> hidden = new HashMap<>();      // attributes of later versions of Java, which this visitor does not take
+        for (java.lang.reflect.Field f : ClassNode.class.getFields())
+            if (f.getName().matches("(nest|permitted|record).*")) {
+                hidden.put(f, f.get(cn));
+                f.set(cn, null);
+            }
+        cn.accept(new SerialVersionUIDAdder(ASM6, copy) { });
+        for (Map.Entry<java.lang.reflect.Field, Object> e : hidden.entrySet()) e.getKey().set(cn, e.getValue());
         for (FieldNode f : copy.fields) if (f.name.equals("serialVersionUID")) cn.fields.add(f);
     }
 
