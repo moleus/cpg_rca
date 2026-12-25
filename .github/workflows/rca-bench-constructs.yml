@@ -19,22 +19,21 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        code: [after]
+        code: [before, after]
         pack: [d4j-0, d4j-1, d4j-2, d4j-3, d4j-4, d4j-5, d4j-6, d4j-7, d4j-8, d4j-9, apache-kafka, apache-zookeeper]
-        include:
-          - {code: before, pack: apache-kafka}
-          - {code: before, pack: apache-zookeeper}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ matrix.code == 'before' && 'cc6dce03a0e486d22ff788970bd298e9608f5a39' || github.sha }}
-          sparse-checkout: |
-            research/scale
-            research/flow
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
+      - name: The graph before or after the fixes, the measuring script of this commit for both
+        run: |
+          mkdir code
+          git archive "${{ matrix.code == 'before' && 'cc6dce03a0e486d22ff788970bd298e9608f5a39' || github.sha }}" research/flow research/scale | tar x -C code
+          cp research/flow/bench.py code/research/flow/bench.py
       - env:
           GH_TOKEN: ${{ github.token }}
           BENCH_JOBS: 4
@@ -42,7 +41,7 @@ jobs:
         run: |
           gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n 'fixtures-${{ matrix.pack }}' -D packs
           mkdir -p out state
-          BENCH_STATE=state python research/flow/bench.py batch 'out/${{ matrix.pack }}.json' packs/*.zip
+          BENCH_STATE=state python code/research/flow/bench.py batch 'out/${{ matrix.pack }}.json' packs/*.zip
       - uses: actions/upload-artifact@v4
         with:
           name: bench-${{ matrix.code }}-${{ matrix.pack }}
