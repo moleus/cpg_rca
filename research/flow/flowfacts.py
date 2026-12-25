@@ -28,8 +28,8 @@ Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
 Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line witness", defaults=((),))   # witness: m() written as <T>m()
 Spot = namedtuple("Spot", "start end atoms ctrl")
-Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints loops swallowed risky kept")
-EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {}, [], (set(), set()), [], [])
+Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints loops swallowed risky kept returned")
+EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {}, [], (set(), set()), [], [], set())
 EMPTY = frozenset()
 CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
 MEMBER_NAME = re.compile(r"[a-z_$][\w$]*")
@@ -142,6 +142,7 @@ class Method:
         self.values, self.yielded = {}, []                # switch -> atoms of its value; (atoms, ctrl, shape) of the values of arms
         self.swallowed = set(), set()                     # calls and throws (their numbers) whose exceptions a catch of everything takes
         self.kept = []                                    # (receiver, field, roots of the objects that are written into it)
+        self.returned = set()                             # variables, fields and calls whose object a return statement gives back
         self.risky = []                                   # Def of the operands of every operator that can throw
         self.loops = []                                   # (first line, last line) of every loop
         self.aliases = {}                                 # variable -> roots of the objects it can be
@@ -186,7 +187,7 @@ class Method:
             self.assign_components(params, node)          # after its body the parameters become the fields
         self.fill_values()
         self.facts = Facts(params, self.types, self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores,
-                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints, self.loops, self.swallowed, self.risky, self.kept)
+                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints, self.loops, self.swallowed, self.risky, self.kept, self.returned)
 
     def fill_values(self):
         """Replace every mark ('w', switch) by the value of that switch."""
@@ -538,6 +539,8 @@ class Method:
         if t in ("try_statement", "try_with_resources_statement"):
             return self.attempt(n, ctrl)
         if t == "return_statement" and not self.lambdas:
+            for c in n.named_children:
+                self.returned |= self.objects(c)
             own = n.named_children and n.named_children[0].type == "this"
             self.returns.append(Def(frozenset([("t",)]) if own else self.uses(n), ctrl, line))
         if t == "throw_statement":
