@@ -2,7 +2,7 @@
 # Download the libraries and compile the analyser, the instrumenter and the harness.
 set -euo pipefail
 mkdir -p work/lib work/bin
-get() { curl -fsSL -o "work/lib/$(basename "$1")" "https://repo1.maven.org/maven2/$1"; }
+get() { curl -fsSL --retry 6 --retry-all-errors --retry-delay 10 -o "work/lib/$(basename "$1")" "https://repo1.maven.org/maven2/$1"; }
 get org/ow2/asm/asm/9.7.1/asm-9.7.1.jar
 get org/ow2/asm/asm-tree/9.7.1/asm-tree-9.7.1.jar
 get org/ow2/asm/asm-analysis/9.7.1/asm-analysis-9.7.1.jar

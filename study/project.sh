@@ -7,7 +7,7 @@ jars=$(echo "$PWD"/work/lib/*.jar | tr ' ' ':')
 bin=$PWD/work/bin
 w=$PWD/work/$name
 mkdir -p "$w" work/results
-get() { curl -fsSL -o "$w/deps/$(basename "$1")" "https://repo1.maven.org/maven2/$1"; }
+get() { curl -fsSL --retry 6 --retry-all-errors --retry-delay 10 -o "$w/deps/$(basename "$1")" "https://repo1.maven.org/maven2/$1"; }
 mkdir -p "$w/deps" "$w/classes" "$w/test-classes"
 get org/apache/commons/commons-lang3/3.17.0/commons-lang3-3.17.0.jar
 get commons-io/commons-io/2.18.0/commons-io-2.18.0.jar

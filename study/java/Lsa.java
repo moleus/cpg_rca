@@ -125,11 +125,16 @@ public class Lsa {
                     SourceValue v = frames[i].getStack(frames[i].getStackSize() - args.length + a);
                     if (v.insns.size() == 1) {
                         AbstractInsnNode src = v.insns.iterator().next();
-                        if (src instanceof LdcInsnNode && ((LdcInsnNode) src).cst instanceof String) {
-                            String t = (String) ((LdcInsnNode) src).cst;
+                        String t = null;
+                        if (src instanceof LdcInsnNode && ((LdcInsnNode) src).cst instanceof String)
+                            t = (String) ((LdcInsnNode) src).cst;
+                        else if (src instanceof InvokeDynamicInsnNode
+                                && ((InvokeDynamicInsnNode) src).name.equals("makeConcatWithConstants"))
+                            t = ((String) ((InvokeDynamicInsnNode) src).bsmArgs[0]).replace("\u0001", "{}").replace("\u0002", "{}");
+                        // a template without a single constant character would match anything: leave it unresolved
+                        if (t != null && !t.replace("{}", "").isBlank())
                             s.template = Pattern.compile(Arrays.stream(t.split("\\{\\}", -1)).map(Pattern::quote)
                                     .collect(Collectors.joining(".*?")), Pattern.DOTALL);
-                        }
                     }
                     break;
                 }

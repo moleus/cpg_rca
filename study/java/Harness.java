@@ -100,16 +100,17 @@ public class Harness {
         String entry = "Driver#request";
         for (int s = 0; s < runs; s++) {
             int seed = 1_000_000 + s;
+            
             Fault.record();
-            request(call(m, new Random(seed)));
+            request(call(m, random(seed)));
             row(entry, "train", "-");
         }
         for (int s = 0; s < runs; s++) {
             Fault.record();
-            request(call(m, new Random(s)));
+            request(call(m, random(s)));
             row(entry, "healthy", "-");
             if (!Fault.arm(new Random(31L * s + 7))) continue;
-            request(call(m, new Random(s)));
+            request(call(m, random(s)));
             if (Fault.fired >= 0) row(entry, "faulty", points.get(Fault.fired));
         }
         try {
@@ -117,13 +118,18 @@ public class Harness {
             String truth = (String) driver.getField("NATURAL_METHOD").get(null);
             for (int s = 0; s < 100; s++) {
                 Fault.record();
-                request(call(natural, new Random(s)));
+                request(call(natural, random(s)));
                 row(entry, "natural", truth);
             }
         } catch (NoSuchMethodException none) {
             // this program has no data-driven fault
         }
         return 0;
+    }
+
+    /** consecutive small seeds give java.util.Random nearly equal first values, so spread them */
+    static Random random(long seed) {
+        return new Random(seed * 0x9E3779B97F4A7C15L);
     }
 
     static Runnable call(Method m, Random r) {
