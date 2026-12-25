@@ -1946,8 +1946,8 @@ def comparing(g, c, T, d):
     if g.full() or not scalar(T):
         return None
     t = g.data_class(T)
-    f = next(f for u in t.line() for f in u.fields if f[1] == T)
-    if not f[2]:
+    f = next((f for u in t.line() for f in u.fields if f[1] == T), None)
+    if f is None or not f[2]:
         return None
     r = g.r
     a, b = g.object(c, t, 1 if d > 0 else 0), g.object(c, t, 0)
@@ -2434,6 +2434,78 @@ def contracts(g, c, T, d):
     return r.choice(["%s.part", "%s.base"] if outer else ["%s.part"]) % x
 
 
+@production(0.8)
+def asserted(g, c, T, d):
+    """assert condition : message, with assertions switched on."""
+    if not scalar(T):
+        return None
+    x = g.local(c, T, g.leaf(c, T), final=False)
+    c.out.append("try {")
+    k = c.block()
+    c.out.append("assert %s : %s;" % (g.atom(g.cond(k, d)), g.gen(k, "String", d)))
+    c.out.append("%s = %s;" % (x, g.gen(k, T, d)))
+    e = g.name(c, ["e", "failure", "wrong"])
+    c.out.append("} catch (AssertionError %s) {" % e)
+    k = c.block()
+    c.out.append("%s = %s;\n}" % (x, g.combine(T, x, g.convert(k, e + ".getMessage()", "String", T) or g.leaf(k, T))))
+    return x
+
+
+@production(1)
+def sealed_shape(g, c, T, d):
+    """A sealed interface with records, taken apart by patterns inside patterns with guards."""
+    if g.full() or not scalar(T):
+        return None
+    r, F, H = g.r, g.T(), g.T()
+    t = g.new_class(kind="interface")
+    n = g.number()
+    A, B, C = "Leaf%d" % n, "Pair%d" % n, "Other%d" % n
+    t.permits = [1]
+    P = t.path
+    compact = "public %s { zz.P.enter(%d);\npart = %s;\n}\n" % (A, g.number(), g.mark(g.combine(F, "part", g.literal(F)), F)) if g.chance(0.4) else ""
+    own = "public %s part() { zz.P.enter(%d);\nreturn %s;\n}\n" % (g.tn(F), g.number(), g.mark("part", F)) if g.chance(0.4) else ""
+    g.count += bool(compact) + bool(own)
+    t.members += ["record %s(%s part) implements %s {\n%s%s}" % (A, g.tn(F), P, compact, own), "record %s(%s one, %s two) implements %s {\n}" % (B, P, g.tn(H), P),
+                  "record %s(%s part) implements %s {\n}" % (C, g.tn(H), P)]
+    leaf = "new %s.%s(%s)" % (P, A, g.gen(c, F, d))
+    inner = leaf if g.chance(0.6) else "new %s.%s(%s)" % (P, C, g.gen(c, H, 0))
+    x = g.name(c)
+    c.out.append("%s %s = %s;" % (P, x, r.choice([leaf, "new %s.%s(%s, %s)" % (P, B, inner, g.gen(c, H, d)), "%s ? %s : new %s.%s(%s)" % (g.atom(g.cond(c, d)), leaf, P, C, g.gen(c, H, 0))])))
+    u, v, w, z = ["q%d" % g.number() for _ in range(4)]
+    k = Context(c.cls, c.static, [y for y in c.vars if y[2]], None, c.taken, c.this, 0, True)
+    ka, kb, kc = k.block(), k.block(), k.block()
+    ka.vars.append((u, F, True))
+    kb.vars += [(v, F, True), (w, H, True)]
+    kc.vars.append((z + ".part()", H, True))
+    word = r.choice(["var", g.tn(F)])
+    arms = ["case %s.%s(%s %s) when %s -> %s;" % (P, A, word, u, g.gen(ka, "boolean", d), g.gen(ka, T, d)) if g.chance(0.5) else "",
+            "case %s.%s(%s.%s(var %s), %s %s) -> %s;" % (P, B, P, A, v, g.tn(H), w, g.gen(kb, T, d)),
+            "case %s.%s %s -> %s;" % (P, C, z, g.gen(kc, T, d))]
+    if g.chance(0.5):
+        arms.append("case %s.%s %sx -> %s;" % (P, A, z, g.convert(k, z + "x.part()", F, T) or g.leaf(k, T)))
+    if g.chance(0.4):
+        return "%s instanceof %s.%s(%s %s) && %s ? %s : %s" % (x, P, A, word, u, g.atom(g.gen(ka, "boolean", d)), g.gen(ka, T, d), g.leaf(c, T))
+    return "switch (%s) {\n%s\ndefault -> %s;\n}" % (x, "\n".join(y for y in arms if y), g.leaf(k, T))
+
+
+@production(0.8, ("int", "String", "long"), expr=True)
+def bounded(g, c, T, d):
+    """static <X extends Comparable<X>> X larger(X a, X b), and a parameter with a wildcard."""
+    if g.full():
+        return None
+    t = g.host(c)
+    x = g.mname(t)
+    g.count += 1
+    if g.chance(0.5):
+        t.members.append("public static <X extends Comparable<X>> X %s(X a, X b) { zz.P.enter(%d);\nreturn %s > 0 ? a : b;\n}" % (x, g.number(), g.mark("a.compareTo(b)", "int")))
+        return "%s.%s(%s, %s)" % (t.path, x, g.gen(c, T, d), g.gen(c, T, d))
+    B = g.tn(T, True)
+    first = g.gen(Context(t, True, [("one", T, True)], None, ["one"], False), T, d)
+    t.members.append("public static %s %s(List<? extends %s> from, List<? super %s> to) { zz.P.enter(%d);\n%s one = from.get(0);\nto.add(%s);\nreturn %s;\n}" % (
+        g.tn(T), x, B, B, g.number(), g.tn(T), first, g.mark("from.get(%s)" % g.mark("1", "int"), T)))
+    return "%s.%s(List.of(%s, %s), new ArrayList<Object>())" % (t.path, x, g.gen(c, T, d), g.gen(c, T, d))
+
+
 # ================= wrappers =================
 @wrapper(2, local=True)
 def w_plain(g, c, h, S, body, d):
@@ -2758,6 +2830,7 @@ def program(seed, off=()):
             need = sorted(n for n in seen if n in tops and tops[n].package == q and q != t.package)
             if need:
                 lines += ["import %s.*;" % q] if g.style["java.util"] else ["import %s.%s;" % (q, n) for n in need]
+        body = dress(g, body)
         body = narrow(g, t, body, [u.text() for u in tops.values() if u is not t], [u.text() for u in tops.values() if u is not t and u.package == t.package])
         if g.chance(0.15):                                  # some static methods come through import static
             for q, m in sorted(set(re.findall(r"\b([A-Z]\w*)\.([a-z]\w*)\(", body))):
@@ -2771,6 +2844,27 @@ def program(seed, off=()):
 
 
 LIBRARY = {"main", "run", "get", "apply", "accept", "test", "compare", "compareTo", "iterator", "hasNext", "next", "close", "add", "size", "call"}
+
+
+def dress(g, body):
+    """Other spellings of the same program: numbers, text blocks, comments, annotations."""
+    r = g.r
+    if not g.chance(0.4):
+        return body
+    out = []
+    for line in body.split("\n"):
+        if "// LOG" not in line and "case " not in line:
+            if g.chance(0.15):
+                line = re.sub(r"(zz\.P\.i\(\d+, )(\d+)\)", lambda m: m.group(1) + r.choice(["0x%x", "0b{0:b}", "0%o", "%d"]).replace("{0:b}", bin(int(m.group(2)))[2:]).replace("%x", "%x" % int(m.group(2))).replace(
+                    "%o", "%o" % int(m.group(2))).replace("%d", m.group(2)) + ")", line)
+            if g.chance(0.06):
+                line = re.sub(r'(zz\.P\.s\(\d+, )"(\w+)"\)', lambda m: '%s"""\n%s""")' % (m.group(1), m.group(2)), line, count=1)
+            elif g.chance(0.05):
+                line = re.sub(r"(\w\()(?=[\w\"])(?!\d)", lambda m: m.group(1) + "/* note */ " if "zz.P" not in line[:m.end()][-20:] else m.group(1), line, count=1)
+            if g.chance(0.05) and re.match(r"public (static )?[\w<>\[\], ?]+ \w+\(.*\{", line):
+                line = '@SuppressWarnings("unchecked") ' + line
+        out.append(line)
+    return "\n".join(out)
 
 
 def narrow(g, t, body, others, near):

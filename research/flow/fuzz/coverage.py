@@ -58,6 +58,8 @@ def everything():
         while stack:
             c = stack.pop()
             stack += [x for x in c.co_consts if isinstance(x, types.CodeType)]
+            if not c.co_flags & 1:                         # the body of a class runs at import
+                continue
             lines |= {(m.__name__, n) for _, _, n in c.co_lines() if n and n != c.co_firstlineno}
             for i in dis.get_instructions(c):
                 if i.opname.startswith(("POP_JUMP", "FOR_ITER")):

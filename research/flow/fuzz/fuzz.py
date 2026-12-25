@@ -214,8 +214,8 @@ def run(first, last, opts):
         row = {"seed": seed, "off": off}
         try:
             files, used = gen.program(seed, off)
-        except RecursionError:
-            total["generator"] += 1
+        except Exception as e:                             # a defect of the generator, not of the graph
+            total["generator " + type(e).__name__] += 1
             continue
         try:
             q = Program(files)
@@ -242,6 +242,8 @@ def run(first, last, opts):
                 total["%s: %s" % (word, k)] += v
         out.write(json.dumps(row) + "\n")
         out.flush()
+    if kept:
+        kept.close()
     print(json.dumps(total, indent=1), file=sys.stderr, flush=True)
     if "shrink" in opts:
         shrink_all(failed, server, float(opts["shrink"]), out)
