@@ -68,6 +68,7 @@ def possible(graph, roots, absent, seen=()):
     dead, kept, classes, made, files, called = set(absent) - set(seen), set(), set(), set(), set(), set()
     waiting = defaultdict(list)                       # class -> its methods that somebody calls, while no object of the class exists
     front = list(roots) + list(seen)
+    halted = set()
     sure = set(front)
 
     def create(t):
@@ -81,7 +82,13 @@ def possible(graph, roots, absent, seen=()):
         create(s.m_type[m])
     while front:
         m = front.pop()
-        if m in kept or m in dead:
+        if m in kept:
+            continue
+        if m in dead:
+            if s.m(m)[M_NAME] == "<init>" and m not in halted:      # super(..) and this(..) run before anything that a constructor logs
+                halted.add(m)
+                front += graph.implicit.get(m, [])
+                front += [t for i, (name, *_) in enumerate(s.m(m)[M_CALLS]) if name == "<init>" and graph.facts(m).calls[i].where in ("", "^") for t in graph.targets(m, i)]
             continue
         home = s.m_type[m]
         if not load.free[m] and home not in made:
