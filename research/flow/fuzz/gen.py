@@ -376,7 +376,7 @@ class Gen:
                 elif free or e == "this" and mine:
                     near.append((x if e == "this" and x not in c.taken and self.chance(0.6) else e + "." + x, F))
             for op, params, R, done in [o for t in S[1].line() for o in t.ops]:
-                if done and R is not None and (R == T or not scalar(R)) and all(map(scalar, params)):
+                if done and (e != "this" or S[1].done) and R is not None and (R == T or not scalar(R)) and all(map(scalar, params)):
                     near.append((e + "." + op + "(" + ", ".join(self.mark(self.literal(p), p) for p in params) + ")", R))
         out = []
         for x, R in near:
@@ -2902,6 +2902,68 @@ def reflected(g, c, T, d):
     c.out.append("%s %s;\ntry {\n%s = (%s) %s.getMethod(\"%s\", %s.class).invoke(null, %s);\n} catch (ReflectiveOperationException %s) {\nthrow new IllegalStateException(%s);\n}" % (
         g.tn(T), v, v, g.tn(T, True), found, x, g.tn(F), g.gen(c.code(False), F, 0), e, e))
     return v
+
+
+CHAINS = """{l}.remove(0)|{l}.getFirst()|{l}.removeLast()|{l}.iterator().next()|{l}.listIterator().next()|{l}.subList(0, 1).get(0)|new ArrayDeque<>({l}).poll()
+new ArrayDeque<>({l}).pop()|new ArrayDeque<>({l}).peekLast()|new LinkedList<>({l}).pollLast()|new LinkedList<>({l}).element()|{l}.stream().skip(1).findFirst().get()
+{l}.stream().limit(1).toList().get(0)|{l}.stream().collect(Collectors.toList()).get(0)|{l}.stream().reduce((p, q) -> q).get()|{l}.stream().reduce({a}, (p, q) -> q)
+Collections.unmodifiableList({l}).get(0)|Arrays.asList({a}, {b}).get(1)|{l}.toArray(new {E}[0])[0]|{l}.stream().toArray({E}[]::new)[1]|Optional.of({l}.get(0)).orElseThrow()
+Optional.of({a}).orElseGet(() -> {b})|Optional.of({a}).or(() -> Optional.of({b})).get()|Optional.ofNullable({a}).filter(p -> true).orElse({b})|Map.of("a", {l}.get(0)).get("a")
+new TreeMap<>(Map.of("a", {a})).firstEntry().getValue()|new TreeMap<>(Map.of("a", {a})).lastEntry().getValue()|new HashMap<>(Map.of("a", {a})).getOrDefault("b", {b})
+new HashMap<>(Map.of("a", {a})).computeIfAbsent("c", key -> {b})|new HashMap<>(Map.of("a", {a})).merge("a", {b}, (p, q) -> q)|new HashMap<>(Map.of("a", {a})).remove("a")
+new HashMap<>(Map.of("a", {a})).entrySet().iterator().next().getValue()|new HashMap<>(Map.of("a", {a})).values().iterator().next()|Map.of("a", {a}).values().stream().findAny().get()
+{l}.stream().collect(Collectors.groupingBy(p -> "k")).get("k").get(0)|{l}.stream().collect(Collectors.partitioningBy(p -> true)).get(true).get(1)
+{l}.stream().collect(Collectors.toMap(p -> "k", p -> p, (p, q) -> p)).get("k")|{l}.stream().collect(Collectors.collectingAndThen(Collectors.toList(), all -> all.get(0)))
+{l}.stream().collect(Collectors.reducing((p, q) -> q)).get()|CompletableFuture.completedFuture({a}).join()|CompletableFuture.supplyAsync(() -> {a}, Runnable::run).join()
+new AtomicReference<>({a}).get()|new AtomicReference<>({a}).getAndSet({b})|new AtomicReference<>({a}).updateAndGet(p -> {b})|Objects.requireNonNull({a})|Objects.requireNonNullElse({a}, {b})
+List.copyOf({l}).get(0)|Stream.concat({l}.stream(), Stream.of({b})).findFirst().get()|Stream.iterate({a}, p -> {b}).limit(2).findFirst().get()|Stream.generate(() -> {a}).findFirst().get()
+{l}.stream().flatMap(p -> Stream.of(p, {b})).findFirst().get()|{l}.stream().map(Function.identity()).findFirst().get()|ThreadLocal.withInitial(() -> {a}).get()|Collections.nCopies(2, {a}).get(0)
+Collections.singletonList({a}).get(0)|{l}.reversed().get(0)|{l}.stream().map(p -> new Object[] {p}).map(p -> ({E}) p[0]).findFirst().get()|{l}.stream().peek(p -> { }).sorted((p, q) -> 0).findFirst().get()
+Stream.of({l}, {l}).map(p -> p.get(0)).findFirst().get()|Stream.of({l}).flatMap(List::stream).findFirst().get()|{l}.stream().map(Optional::of).findFirst().get().get()
+{l}.stream().map(List::of).findFirst().get().get(0)|Map.entry("a", {a}).getValue()|Map.entry({a}, "a").getKey()|new {E}[] {{{a}, {b}}}[1]|(true ? {a} : {b})|({a})
+((Supplier<{E}>) () -> {a}).get()|((Function<String, {E}>) p -> {a}).apply("a")|{l}.stream().max((p, q) -> 1).get()|Collections.max({l}, (p, q) -> 1)|{l}.stream().dropWhile(p -> false).findFirst().get()
+{l}.stream().mapMulti((p, sink) -> sink.accept(p)).map(p -> ({E}) p).findFirst().get()|new ArrayList<>(new LinkedHashSet<>({l})).get(0)|Stream.<{E}>builder().add({a}).build().findFirst().get()"""
+
+
+@production(1.6)
+def library_chain(g, c, T, d):
+    """An object goes through the library, and its method is called on the result without a declared type: the graph has to know what the library returns."""
+    if g.full():
+        return None
+    r = g.r
+    t = g.family(T)
+    if t.local:
+        return None
+    op = next(o for o in t.ops if o[2] == T)
+    u = g.implement(t, 0)
+    E, l, k = r.choice([u.path, t.path]), g.name(c), c.code(False)
+    a, b = (g.local(c, ("o", t if E == t.path else u), g.object(c, u, x)) for x in (d, 0))
+    chain = r.choice([x for line in CHAINS.split("\n") for x in line.split("|") if "||" not in x])
+    if "{l}" in chain:
+        c.out.append("List<%s> %s = new ArrayList<>(List.of(%s, %s));" % (E, l, a, b))
+    chain = chain.format(l=l, a=a, b=b, E=E)
+    if g.chance(0.12):                                         # through a method with a type variable
+        w = g.host(c)
+        x = g.mname(w)
+        w.members.append("public static <Z> Z %s(Z some) { zz.P.enter(%d);\nreturn some;\n}" % (x, g.number()))
+        g.count += 1
+        chain = "%s.%s(%s)" % (w.path, x, chain)
+    args = ", ".join(g.leaf(k, p) if scalar(p) else g.gen(c, p, 0) for p in op[1])
+    way = r.random()
+    if way < 0.55:
+        return "%s.%s(%s)" % (chain, op[0], args)
+    x = g.name(c)
+    if way < 0.8:
+        c.out.append("var %s = %s;" % (x, chain))
+        return "%s.%s(%s)" % (x, op[0], args)
+    w = g.host(c)                                              # the type of the argument chooses between two methods
+    y = g.mname(w)
+    e = "one.%s(%s)" % (op[0], ", ".join(g.mark(g.literal(p), p) if scalar(p) else "null" for p in op[1]))
+    if not all(map(scalar, op[1])):
+        return "%s.%s(%s)" % (chain, op[0], args)
+    g.define(w, y, [("one", ("o", t if E == t.path else u))], T, True, lambda k: e)
+    g.define(w, y, [("one", "String")], T, True, lambda k: g.leaf(k, T))
+    return "%s.%s(%s)" % (w.path, y, chain)
 
 
 def gate(g, c):

@@ -203,6 +203,15 @@ CONSTANT = re.compile('''),
             return "Class", (), tid
         if call.name in ANY_RESULT:
             return ANY_RESULT[call.name], (), tid'''),
+    # the table of results against the JDK; remove(int) of a list is program 360
+    (540, G, '''"toLowerCase toUpperCase toChars:char isDigit''', '''"toLowerCase toUpperCase:char toChars:char[] isDigit'''),
+    (540, G, '''        if (name, call.name) in RESULT:
+            return RESULT[name, call.name], (), tid
+        t = ''', '''        if (name, call.name) == ("System", "getenv") and not call.args:
+            return "Map", (("String", ()), ("String", ())), tid
+        if (name, call.name) in RESULT and not (call.name == "remove" and name == "List" and call.shapes and self.typed(mid, call.shapes[0], depth + 1)[0] in ("int", "short", "char", "byte")):
+            return RESULT[name, call.name], (), tid
+        t = '''),
     # a kept method reference does not replace the library method that is called
     (526, G, '''                            out = self.s.targets_of[mid]
 ''', '''                            out = self.s.targets_of[mid]
