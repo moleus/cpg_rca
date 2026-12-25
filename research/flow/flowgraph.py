@@ -134,6 +134,7 @@ class FlowGraph:
         self.settled, self.field_memo, self.place_memo, self.type_memo = False, {}, {}, {}
         self.maybe, self.library_methods, self.made_memo, self.entry_memo, self.reach_memo = [], None, {}, {}, {}
         self.imported = {name for exact, _ in snap.imports for name in exact.values()}
+        self.library_calls = []                # (method, call, library type)
         self.asked, self.pending = defaultdict(set), []   # library type -> (method, arity) that the project calls on it
         for mid in range(snap.n):
             self.resolve(mid)
@@ -203,7 +204,10 @@ class FlowGraph:
             scope = tid
             while scope >= 0:
                 if self.declared(scope, name, -1):
-                    return self.choose(mid, c, scope, self.declared(scope, name, argc), True)
+                    ms = self.declared(scope, name, argc)
+                    if self.outside(scope) and not self.suits(mid, c, ms):
+                        break                                 # the library parent has one more method with this name
+                    return self.choose(mid, c, scope, ms, True)
                 scope = s.outer(scope)
             fi = s.m_file[mid]
             for cls in [self.statics[fi][name]] if name in self.statics[fi] else self.static_all[fi]:
@@ -215,28 +219,35 @@ class FlowGraph:
             scope = tid
             while scope >= 0:
                 if self.outside(scope):
-                    self.open.add((mid, i))
-                    return self.fitting(mid, c, self.below(scope, name, argc))
+                    self.enter_library(mid, i, scope)
+                    ms = self.below(scope, name, argc)
+                    return self.fitting(mid, c, ms) if self.suits(mid, c, ms) else []
                 scope = s.outer(scope)
             return []
         written, _, at = self.typed(mid, c.where)
         t = self.named(written, at, mid) if written and at >= 0 else -1
         if name == "<init>":
-            return self.fitting(mid, c, self.construct(t, argc)) if t >= 0 else []
+            if t >= 0:
+                return self.fitting(mid, c, self.construct(t, argc))
+            if written:
+                self.library_calls.append((mid, i, self.library(written, at)))
+            return []
         if written.endswith("[]"):
             return []
         if t >= 0:
             ms = self.declared(t, name, argc)
-            if ms:
+            if ms and not (self.outside(t) and not self.suits(mid, c, ms)):
                 return self.choose(mid, c, t, ms, c.where != "^")
             if self.outside(t):
-                self.open.add((mid, i))
-            return self.fitting(mid, c, self.below(t, name, argc)) if c.where != "^" else []
+                self.enter_library(mid, i, t)
+            ms = self.below(t, name, argc) if c.where != "^" else []
+            return self.fitting(mid, c, ms) if self.suits(mid, c, ms) else []
         if written and written not in ("Object", "λ") and not self.bound(written, at, mid):
             self.open.add((mid, i))
             lib = self.library(written, at)
             self.asked[lib].add((name, argc))
             self.pending.append((mid, i, lib, c, name, argc))
+            self.library_calls.append((mid, i, lib))
             return self.fitting(mid, c, self.foreign(lib, name, argc))
         if argc >= 0 and (name, argc) not in OBJECT and name not in ("toString", "getClass", "clone", "notify", "notifyAll", "wait"):
             return self.fitting(mid, c, self.heirs(name, argc, 60 if written else 6))   # the type was not found out: every method with this name
@@ -262,6 +273,19 @@ class FlowGraph:
         for mid, i, lib, c, name, argc in self.pending:
             if self.like.get(lib):
                 self.s.targets_of[mid][i] = self.fitting(mid, c, self.foreign(lib, name, argc))
+
+    def enter_library(self, mid, i, tid):
+        """The call runs a method that the project class inherited from a library class."""
+        self.open.add((mid, i))
+        for t in self.line(tid):
+            self.library_calls += [(mid, i, self.library(up, t)) for up in self.s.type_facts(t)[2] if self.s.resolve_type(up, t) < 0]
+
+    def suits(self, mid, c, ms):
+        """Can at least one of the methods take the arguments?"""
+        if c.name == "<ref>":
+            return True
+        given = [self.typed(mid, x) for x in c.shapes]
+        return any(self.rank(mid, c, given, m) for m in ms)
 
     def construct(self, tid, argc):
         """What a constructor call runs. A class without a constructor runs its field initializers and the constructor of its superclass."""
@@ -374,16 +398,9 @@ class FlowGraph:
         given = [self.typed(mid, x) for x in c.shapes]
         ranks = {}
         for m in ms:
-            ps = self.s.m(m)[M_PARAMS]
-            r = [self.accepts(mid, x, g, p, m) for x, g, p in zip(c.shapes, given, ps)] if len(ps) == n else [0]
-            if ps and ps[-1].endswith("[]") and (len(ps) != n or 0 in r):
-                k = len(ps) - 1
-                if n < k:
-                    continue
-                r = [self.accepts(mid, x, g, p, m) for x, g, p in zip(c.shapes, given, ps[:k] + (ps[-1][:-2],) * (n - k))]
-                r = [min(x, 1) for x in r] + [1]
-            if 0 not in r:
-                ranks[m] = min(r, default=3)
+            r = self.rank(mid, c, given, m)
+            if r:
+                ranks[m] = r
         if not ranks:
             return ms
         if all(g[0] or x == "0" for g, x in zip(given, c.shapes)):
@@ -392,6 +409,18 @@ class FlowGraph:
             sharp = [m for m in fit if not any(self.sharper(x, m) for x in fit if x != m)]
             return sharp or fit
         return list(ranks)
+
+    def rank(self, mid, c, given, m):
+        """0 when the method cannot take the arguments, 3 when it surely can."""
+        ps, n = self.s.m(m)[M_PARAMS], len(c.shapes)
+        if len(ps) == n:
+            r = min((self.accepts(mid, x, g, p, m) for x, g, p in zip(c.shapes, given, ps)), default=3)
+            if r or not ps or not ps[-1].endswith("[]"):
+                return r
+        if not ps or not ps[-1].endswith("[]") or n < len(ps) - 1:
+            return 0
+        k = len(ps) - 1
+        return min([1] + [self.accepts(mid, x, g, p, m) for x, g, p in zip(c.shapes, given, ps[:k] + (ps[-1][:-2],) * (n - k))])
 
     def sharper(self, a, b):
         """Is every parameter of a a proper subtype of the parameter of b, or the same?"""
@@ -453,6 +482,8 @@ class FlowGraph:
         if tid >= 0:
             exact, wild = self.s.imports[self.s.types[tid][0]]
             full = exact.get(head) or next((w + "." + head for w in wild if w + "." + head in self.imported), "")
+            if not full and head not in JDK and head not in COMMON:
+                full = next((w + "." + head for w in wild if not w.startswith(("java.", "javax."))), "")
         last = name.split(".")[-1]
         return last if not full or full.startswith(("java.", "javax.")) else full + name[len(head):]
 
@@ -477,7 +508,7 @@ class FlowGraph:
             for m in ms:
                 self.entered.setdefault(m, h)
         homes = {}
-        for mid, i, lib, *_ in self.pending:
+        for mid, i, lib in self.library_calls:
             if lib.count(".") > 1:
                 h = ".".join(lib.split(".")[:-1][:3])
                 if h in self.inner:
@@ -675,6 +706,8 @@ class FlowGraph:
                 found[self.group(self.invocable)] = None
             for x in dict.fromkeys(c.shapes + (c.where,) if name != "<init>" else c.shapes):
                 found.update(dict.fromkeys(self.touched(mid, name, x, x is c.where)))
+            if c.where == "^" or c.where == "" and (mid, i) in self.open:       # the library parent calls what its child overrides
+                found[self.entry_group(self.s.m_type[mid])] = None
             found.update((self.entry_group(t), None) for t in self.held_by.get(("C", mid, i), ()))
             found.pop(-1, None)
             if found:
