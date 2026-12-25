@@ -123,9 +123,8 @@ class Method:
             return ""
         t = n.type
         if t == "string_literal" or t == "binary_expression":
-            s = joined(n)
-            if s and CLASS_NAME.fullmatch(s):
-                self.written.append(("String", ((s, ()),)))
+            if class_name(n):
+                self.written.append(("String", ((class_name(n), ()),)))
                 return "$%d" % (len(self.written) - 1)
         if t in LITERAL:
             return LITERAL[t]
@@ -311,7 +310,10 @@ class Method:
                     ty = n.child_by_field_name("type")
                     if text(ty) == "var" and v.type == "object_creation_expression":
                         ty = v.child_by_field_name("type")
-                    self.defs.setdefault(self.declared(d.child_by_field_name("name"), ty, javafacts.dims(d)), []).append(Def(atoms, ctrl, line))
+                    x = self.declared(d.child_by_field_name("name"), ty, javafacts.dims(d))
+                    self.defs.setdefault(x, []).append(Def(atoms, ctrl, line))
+                    if class_name(v):
+                        self.args[x] = ((class_name(v), ()),)
                 else:
                     self.declared(d.child_by_field_name("name"), n.child_by_field_name("type"), javafacts.dims(d))
             return False, ()
@@ -549,8 +551,10 @@ def members(f, root):
             parents[f.class_of[n.id]] = [type_args(n.child_by_field_name("type"))]
         elif n.type == "field_declaration":
             a = type_args(n.child_by_field_name("type"))
-            for d in n.children_by_field_name("declarator") if a else ():
-                fields[ti, text(d.child_by_field_name("name"))] = a
+            for d in n.children_by_field_name("declarator"):
+                v = d.child_by_field_name("value")
+                if a or v is not None and class_name(v):
+                    fields[ti, text(d.child_by_field_name("name"))] = a or ((class_name(v), ()),)
         if n.type == "class_body" and n.parent.id in f.class_of:
             ti = f.class_of[n.parent.id]
         if n.type == "class_literal" and n.named_children and inside_annotation(n):
@@ -599,6 +603,11 @@ def joined(n):
         a, b = joined(n.child_by_field_name("left")), joined(n.child_by_field_name("right"))
         return a + b if a is not None and b is not None else None
     return None
+
+
+def class_name(n):
+    s = joined(n)
+    return s if s and CLASS_NAME.fullmatch(s) else None
 
 
 def inside_annotation(n):

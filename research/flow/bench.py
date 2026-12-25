@@ -252,18 +252,24 @@ def calls(store, name):
 
 def through_test(x, u, v):
     """Reasons why the record has a call that nobody wrote. The record skips the methods of the test, so u -> test code -> v is written as u -> v. A constructor
-    that throws stays on top of the recorded stack, and the next calls of the test are written as its calls. Classes that the recorder left out are skipped as the test is."""
-    from javafacts import M_NAME
+    that throws stays on top of the recorded stack, and the next calls of the test are written as its calls. Classes that the recorder left out are skipped as the test is, and so is
+    a body that is not among the sources."""
+    from javafacts import F_ABSTRACT, M_CALLS, M_FLAGS, M_NAME
     import prune
     graph, snap = x.graph, x.snap
     if "shown" not in vars(x):
         x.shown = {snap.m_type[m] for m in x.ran}
+    if any(ts and all(snap.m(t)[M_FLAGS] & F_ABSTRACT for t in ts) for ts in snap.targets_of.get(u, ())):
+        return True                                                  # the body is in a class whose source is not in the pack
     if snap.m(u)[M_NAME] == "<init>" and any(graph.can_call(t, v) for t in x.tests if snap.path(t) in x.homes):
         return True
 
+    # the text of the caller has no call with this name, so there was a method in between that the recorder missed
+    unwritten = snap.m(v)[M_NAME] not in {c[0] for m in [u] + graph.implicit.get(u, []) for c in snap.m(m)[M_CALLS]}
+
     def skipped(m):
         direct, groups = prune.callees(graph, m)
-        return [y for y in direct | {y for g in groups for y in graph.groups[g]} if y in x.tests or snap.m_type[y] not in x.shown]
+        return [y for y in direct | {y for g in groups for y in graph.groups[g]} if y in x.tests or snap.m_type[y] not in x.shown or y not in x.ran and unwritten]
     front, seen = [(y, 1) for y in skipped(u)], set()
     while front:
         m, step = front.pop()
