@@ -17,12 +17,13 @@ INVOKERS = ("invoke", "invokeExact", "invokeWithArguments")
 
 
 class Groups:
-    """Lists of methods that are called together."""
+    """Lists of methods that are called together, and who can call them. Many calls run the same groups, so such calls are kept in one list, a bundle."""
 
     def __init__(self):
-        self.methods, self.callers = [], []         # group -> its methods; group -> [(method, call)] that can run it, call is -1 for the language
+        self.methods = []                           # group -> its methods
         self.of_method = defaultdict(list)          # method -> groups that hold it
-        self._ids = {}
+        self.bundles, self.bundles_of = [], []      # bundle -> [(method, call)], call is -1 for the language; group -> its bundles
+        self._ids, self._bundle_ids = {}, {}
 
     def id_of(self, methods):
         """Number of the group, -1 for no methods."""
@@ -32,10 +33,25 @@ class Groups:
         if key not in self._ids:
             self._ids[key] = len(self.methods)
             self.methods.append(key)
-            self.callers.append([])
+            self.bundles_of.append([])
             for m in dict.fromkeys(key):
                 self.of_method[m].append(self._ids[key])
         return self._ids[key]
+
+    def add_call(self, call, groups):
+        """The call can run these groups. Returns them without repetitions and empty ones."""
+        groups = tuple(g for g in dict.fromkeys(groups) if g >= 0)
+        if groups:
+            if groups not in self._bundle_ids:
+                self._bundle_ids[groups] = len(self.bundles)
+                self.bundles.append([])
+                for g in groups:
+                    self.bundles_of[g].append(self._bundle_ids[groups])
+            self.bundles[self._bundle_ids[groups]].append(call)
+        return groups
+
+    def callers(self, g):
+        return [call for b in self.bundles_of[g] for call in self.bundles[b]]
 
 
 class Library:
@@ -50,6 +66,7 @@ class Library:
         self._on_objects, self._entries, self._elements, self._implied, self._single = {}, {}, {}, {}, {}
         self._object_group, self._entry_groups = {}, {}
         self._known_methods = None
+        self._marks_overrides = [any(project.methods[m].is_override for m in project.methods_of(t)) for t in range(len(project.types))]
         self.held = Callbacks(self).classes         # place or call -> project classes whose objects the library object there got and can call
         self._open_libraries()
         self.serializable = [t for t, names in enumerate(project.library_supers) if names & {"Serializable", "Externalizable"}]
@@ -129,9 +146,7 @@ class Library:
         methods = self.project.methods
         if self._known_methods is None:
             self._known_methods = {x for asked in self.calls.asked.values() for x in asked} | {(d.name, len(d.params)) for d in methods if d.is_override}
-        if (methods[m].name, len(methods[m].params)) in self._known_methods:
-            return False
-        return any(methods[x].is_override for x in self.project.methods_of(self.project.method_type[m]))
+        return self._marks_overrides[self.project.method_type[m]] and (methods[m].name, len(methods[m].params)) not in self._known_methods
 
     def on_objects(self, name, t=-1):
         """equals, hashCode, compareTo, toString or iterator of an object of class t; of any object when the class is not known."""
@@ -217,22 +232,16 @@ class Library:
 
     # ---------- what a library method runs ----------
     def _read_method(self, m):
-        values, found = self.project.values[m], {}
+        values, found = self.project.values[m], []
         for sources in [s.sources for s in values.statements] + values.conditions + [x for c in values.calls.values() for x in (*c.args, c.receiver_sources)]:
             for source in sources:
                 if source[0] in ("text", "elements"):
-                    found[self.implied(m, source)] = None
-        self.run_by_language[m] = self._called_from((m, -1), found)
+                    found.append(self.implied(m, source))
+        self.run_by_language[m] = self.groups.add_call((m, -1), found)
         for i, call in values.calls.items():
-            groups = self._called_from((m, i), dict.fromkeys(self._run_during(m, i, call)))
+            groups = self.groups.add_call((m, i), self._run_during(m, i, call))
             if groups:
                 self.run_by_call[m, i] = groups
-
-    def _called_from(self, call, found):
-        groups = tuple(g for g in found if g >= 0)
-        for g in groups:
-            self.groups.callers[g].append(call)
-        return groups
 
     def _run_during(self, m, i, call):
         """Groups that the library can run during the call."""

@@ -237,23 +237,6 @@ def has_constructor(enum_body):
     return any(m.type == "constructor_declaration" for b in enum_body.named_children if b.type == "enum_body_declarations" for m in b.named_children)
 
 
-def constant_text(node):
-    """Text of a string constant, written in one piece or as a sum; None for other expressions."""
-    if node.type == "string_literal":
-        return text_of(node)[1:-1]
-    if node.type == "binary_expression" and node.child_by_field_name("operator").type == "+":
-        right = constant_text(node.child_by_field_name("right"))
-        left = constant_text(node.child_by_field_name("left")) if right is not None else None
-        return left + right if left is not None else None
-    return None
-
-
-def class_name(node):
-    """Full name of a class in a string constant, None for other expressions."""
-    text = constant_text(node)
-    return text if text and CLASS_NAME.fullmatch(text) else None
-
-
 # ---------- log statements ----------
 def is_log_call(name, receiver):
     if name not in LEVELS:
@@ -357,6 +340,7 @@ class SyntaxTree:
         self.call_index = {}        # node id of a call -> its index in MethodDecl.calls
         self.logger_calls = set()   # node ids of calls like log(x): a log statement or a method of the class
         self.class_index = {}       # node id of a class declaration, or of a `new` or an enum constant with a body -> index of the class
+        self._constants = {}        # node id -> text of a string constant
         self.root = Parser(JAVA).parse(data).root_node
         for node in self.root.named_children:
             if node.type == "package_declaration":
@@ -421,7 +405,7 @@ class SyntaxTree:
         args = type_args(kind) if node.type == "field_declaration" else ()
         for d in node.children_by_field_name("declarator"):
             value = d.child_by_field_name("value")
-            named = class_name(value) if value is not None and node.type == "field_declaration" and not args else None
+            named = self.class_name(value) if value is not None and node.type == "field_declaration" and not args else None
             self.types[index].fields[text_of(d.child_by_field_name("name"))] = TypeRef(base_type(kind) + array_suffix(d), (TypeRef(named),) if named else args)
 
     def declare_field_values(self, node, index):
@@ -463,11 +447,28 @@ class SyntaxTree:
             is_static, is_abstract, is_public, is_override, is_constructor, is_initializer, is_field, read.returns_null,
             tuple(read.calls), tuple(read.reads), tuple(read.writes), tuple(read.logs), read.throws, tuple(sorted(read.words)))
 
+    def constant_text(self, node):
+        """Text of a string constant, written in one piece or as a sum; None for other expressions."""
+        if node.type == "string_literal":
+            return text_of(node)[1:-1]
+        if node.type != "binary_expression" or node.child_by_field_name("operator").type != "+":
+            return None
+        if node.id not in self._constants:          # a long sum is asked for at every one of its parts
+            right = self.constant_text(node.child_by_field_name("right"))
+            left = self.constant_text(node.child_by_field_name("left")) if right is not None else None
+            self._constants[node.id] = left + right if left is not None else None
+        return self._constants[node.id]
+
+    def class_name(self, node):
+        """Full name of a class in a string constant, None for other expressions."""
+        text = self.constant_text(node)
+        return text if text and CLASS_NAME.fullmatch(text) else None
+
     def named_by_constants(self):
         """(classes named by a literal, names of methods in texts, {class: classes named in annotations inside it})."""
         found = QueryCursor(CONSTANTS).captures(self.root)
         literals = [(n, base_type(n.named_children[0])) for n in found.get("class", ()) if n.named_children]
-        texts = {constant_text(n) for n in found.get("text", ())} - {None, ""}
+        texts = {self.constant_text(n) for n in found.get("text", ())} - {None, ""}
         looks_up = any(n.text in METHOD_LOOKUPS for n in found.get("call", ()))
         in_annotations = {}
         for n, name in literals:

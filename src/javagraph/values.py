@@ -20,8 +20,7 @@ A source is one thing a value is made of. The first three descriptions are sourc
 import re
 from typing import NamedTuple
 
-from .syntax import (COMMENTS, CONSTRUCTOR, FIELD_NODES, TYPE_KINDS, TypeRef, array_suffix, arguments, base_type, class_name, line_of, parameters,
-                     text_of, type_args)
+from .syntax import (COMMENTS, CONSTRUCTOR, FIELD_NODES, TYPE_KINDS, TypeRef, array_suffix, arguments, base_type, line_of, parameters, text_of, type_args)
 
 THIS, SUPER, NULL, UNKNOWN = ("this",), ("super",), ("null",), ("unknown",)
 STRING, BOOLEAN, INT = ("type", "String", ()), ("type", "boolean", ()), ("type", "int", ())
@@ -218,7 +217,7 @@ class MethodReader:
         return LITERALS.get(kind, UNKNOWN)
 
     def describe_string(self, node):
-        named = class_name(node)
+        named = self.tree.class_name(node)
         return ("type", "String", (TypeRef(named),)) if named else STRING
 
     def describe_field(self, node):
@@ -255,7 +254,7 @@ class MethodReader:
         return BOOLEAN if node.child_by_field_name("operator").type == "!" else self.describe(node.child_by_field_name("operand"))
 
     def describe_binary(self, node):
-        if class_name(node):
+        if self.tree.class_name(node):
             return self.describe_string(node)
         if node.child_by_field_name("operator").type in COMPARISONS:
             return BOOLEAN
@@ -418,8 +417,8 @@ class MethodReader:
                 kind = value.child_by_field_name("type")
             variable = self.declare_node(name, kind, array_suffix(d))
             self.assign(variable, sources, conditions, line_of(node))
-            if class_name(value):
-                self.locals[variable] = TypeRef(self.locals[variable].name, (TypeRef(class_name(value)),))
+            if self.tree.class_name(value):
+                self.locals[variable] = TypeRef(self.locals[variable].name, (TypeRef(self.tree.class_name(value)),))
         return False, ()
 
     def on_assignment(self, node, conditions):

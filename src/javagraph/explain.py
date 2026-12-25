@@ -1,10 +1,10 @@
 """Tells in words how the walk came from the observed line to a method."""
 
-from .dependence import (ARGUMENT, CALL, CONDITION, EXCEPTION, FAILED, FIELD, FILLED, GROUP_ARGUMENT, GROUP_RESULT, GROUP_RUN, LIBRARY, RESULT, RUN, RUNNER, SITE,
+from .dependence import (ARGUMENT, ARGUMENTS, CALL, CONDITION, EXCEPTION, FAILED, FIELD, FILLED, GROUP_ARGUMENT, GROUP_RESULT, GROUP_RUN, LIBRARY, RESULT, RUN, RUNNER, SITE, SITES,
                          START, VARIABLE)
 from .syntax import CONSTRUCTOR, STATIC_BLOCK
 
-NO_METHOD = (FIELD, GROUP_RESULT, GROUP_RUN, GROUP_ARGUMENT, LIBRARY)
+NO_METHOD = (FIELD, GROUP_RESULT, GROUP_RUN, GROUP_ARGUMENT, SITES, ARGUMENTS, LIBRARY)
 
 
 class Explainer:
@@ -79,5 +79,5 @@ class Explainer:
         RUN: lambda self, m: None, FILLED: lambda self, m, k: f"argument {k + 1} is changed in {self.name(m)} ({self.at(m)})",
         RUNNER: lambda self, m, k: f"{self.name(m)} gets the code as argument {k + 1} ({self.at(m)})",
         GROUP_RESULT: lambda self, g: "called by a library or by the language", GROUP_RUN: lambda self, g: "run by a library or by the language",
-        GROUP_ARGUMENT: lambda self, g, k: "argument given by a library", LIBRARY: lambda self, name: f"library {name}",
+        GROUP_ARGUMENT: lambda self, g, k: None, SITES: lambda self, b: None, ARGUMENTS: lambda self, b, k: None, LIBRARY: lambda self, name: f"library {name}",
     }

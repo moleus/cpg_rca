@@ -8,6 +8,7 @@
   SITE method i            the call that enters a method                 ARGUMENT method i k    argument k of that call
   GROUP_RESULT g           methods of a group, run by a library          LIBRARY name           the same for objects the library got earlier
   GROUP_RUN g              why a method of the group runs                GROUP_ARGUMENT g k     what it gets as parameter k
+  SITES b                  the calls of a bundle, see library.Groups     ARGUMENTS b k          argument k of these calls
   START method line whole  the observed line; not whole: only the conditions of the line, for a caller in a stack trace
 
 `up` is False inside a method entered through its result: its parameters then do not lead to all callers, the call itself has the arguments.
@@ -22,8 +23,8 @@ from .values import NOTHING, THIS
 
 VARIABLE, FIELD, CALL, FAILED, RESULT, EXCEPTION, RUN, CONDITION = "variable", "field", "call", "failed", "result", "exception", "run", "condition"
 FILLED, RUNNER, SITE, ARGUMENT, START = "filled", "runner", "site", "argument", "start"
-GROUP_RESULT, GROUP_RUN, GROUP_ARGUMENT, LIBRARY = "group result", "group run", "group argument", "library"
-WITHOUT_METHOD = {FIELD, SITE, ARGUMENT, START, GROUP_RESULT, GROUP_RUN, GROUP_ARGUMENT, LIBRARY}
+GROUP_RESULT, GROUP_RUN, GROUP_ARGUMENT, SITES, ARGUMENTS, LIBRARY = "group result", "group run", "group argument", "sites", "arguments", "library"
+WITHOUT_METHOD = {FIELD, SITE, ARGUMENT, START, GROUP_RESULT, GROUP_RUN, GROUP_ARGUMENT, SITES, ARGUMENTS, LIBRARY}
 
 # Cost of one step back. The larger the cost, the weaker the connection.
 TO_CALL = TO_CALLER = TO_FIELD = TO_RUN = TO_TEXT = TO_FILLED = 1.0
@@ -61,6 +62,7 @@ class Dependences:
         self.nodes = []             # number -> node
         self.method_of = []         # number -> method of the node, -1 when the node stays although its method is excluded from a walk
         self._ids, self._edges = {}, {}
+        self._bundles = {}          # bundle -> its calls without the ignored callers
 
     def id_of(self, node):
         n = self._ids.get(node)
@@ -152,22 +154,26 @@ class Dependences:
         if up and name in values.params:
             k = values.params.index(name)
             sites, groups = self._sites(m)
-            self._add_arguments(out, sites, k)
+            self._add_arguments(out, sites, k, TO_CALLER + spread(len(sites) or 1))
             for g in groups:
                 out.add(0, GROUP_ARGUMENT, g, k)
 
-    def _add_arguments(self, out, sites, k):
+    def _add_arguments(self, out, sites, k, step):
         for m, i in sites:
             call = self.project.values[m].calls.get(i)
             if call and call.args:
-                out.add(TO_CALLER + spread(len(sites)), ARGUMENT, m, i, min(k, len(call.args) - 1))
+                out.add(step, ARGUMENT, m, i, min(k, len(call.args) - 1))
 
     def _of_argument(self, out, m, i, k):
         out.reach(0, m)
         self._add_sources(out, m, self.project.values[m].calls[i].args[k], 0, True)
 
     def _of_group_argument(self, out, g, k):
-        self._add_arguments(out, self._group_sites(g), k)
+        for b in self.graph.groups.bundles_of[g]:
+            out.add(TO_CALLER + self._spread_of_group(g), ARGUMENTS, b, k)
+
+    def _of_arguments(self, out, b, k):
+        self._add_arguments(out, self._bundle(b), k, 0)
 
     def _of_field(self, out, place):
         self._add_changes(out, place, self.graph.changes.get(place, ()), 0, True)
@@ -254,16 +260,18 @@ class Dependences:
         library = self.graph.library.library_of.get(m)
         if not sites and not groups and library:
             sites = [x for x in self.graph.library.calls_into[library] if x[0] not in self.ignored_callers]
-        self._add_sites(out, sites)
+        for site in sites:
+            out.add(TO_RUN + spread(len(sites)), SITE, *site)
         for g in groups:
             out.add(0, GROUP_RUN, g)
 
     def _of_group_run(self, out, g):
-        self._add_sites(out, self._group_sites(g))
+        for b in self.graph.groups.bundles_of[g]:
+            out.add(TO_RUN + self._spread_of_group(g), SITES, b)
 
-    def _add_sites(self, out, sites):
-        for site in sites:
-            out.add(TO_RUN + spread(len(sites)), SITE, *site)
+    def _of_sites(self, out, b):
+        for site in self._bundle(b):
+            out.add(0, SITE, *site)
 
     def _of_site(self, out, m, i):
         out.reach(0, m)
@@ -272,8 +280,13 @@ class Dependences:
             self._add_conditions(out, m, call.conditions, 0, True)
         out.add(0, RUN, m)
 
-    def _group_sites(self, g):
-        return [x for x in self.graph.groups.callers[g] if x[0] not in self.ignored_callers]
+    def _bundle(self, b):
+        if b not in self._bundles:
+            self._bundles[b] = [x for x in self.graph.groups.bundles[b] if x[0] not in self.ignored_callers]
+        return self._bundles[b]
+
+    def _spread_of_group(self, g):
+        return spread(sum(len(self._bundle(b)) for b in self.graph.groups.bundles_of[g]) or 1)
 
     def _sites(self, m):
         """(calls that can enter the method, groups it is called as a part of); only the call in the stack trace when there is one."""
@@ -286,7 +299,7 @@ class Dependences:
     def _sites_in_stack(self, m):
         caller, line, name = self.stack_callers[m]
         calls = self.project.values[caller].calls
-        every = self.graph.callers.get(m, []) + [x for g in self.graph.groups.of_method.get(m, ()) for x in self.graph.groups.callers[g]]
+        every = self.graph.callers.get(m, []) + [x for g in self.graph.groups.of_method.get(m, ()) for x in self.graph.groups.callers(g)]
         sites = [x for x in every if x[0] == caller] or [(caller, i) for i, call in calls.items() if call.name == name]
         away = {i: abs(calls[i].line - line) for _, i in sites if i in calls}
         nearest = min(away.values(), default=0)
@@ -344,4 +357,5 @@ class Dependences:
 
     _BY_KIND = {VARIABLE: _of_variable, FIELD: _of_field, CALL: _of_call, FAILED: _of_failed, RESULT: _of_result, EXCEPTION: _of_exception, RUN: _of_run,
                 CONDITION: _of_condition, FILLED: _of_filled, RUNNER: _of_runner, SITE: _of_site, ARGUMENT: _of_argument, START: _of_start,
-                GROUP_RESULT: _of_group, GROUP_RUN: _of_group_run, GROUP_ARGUMENT: _of_group_argument, LIBRARY: _of_library}
+                GROUP_RESULT: _of_group, GROUP_RUN: _of_group_run, GROUP_ARGUMENT: _of_group_argument, SITES: _of_sites, ARGUMENTS: _of_arguments,
+                LIBRARY: _of_library}
