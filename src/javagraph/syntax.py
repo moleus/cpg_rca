@@ -23,6 +23,8 @@ LITERAL_VALUES = ("decimal_integer_literal", "string_literal", "true", "false", 
 LEVELS = {"trace", "debug", "info", "warn", "warning", "error", "fatal", "severe", "fine", "finer", "finest", "log", "logp",
           "exception", "audit", "logInfo", "logWarn", "logError", "logDebug", "logTrace"}
 LOGGER = re.compile(r"(?i)^(_|s_|m_)?(static)?(perf|audit|state|event|my|class|request|console)?_?(log|logger)\w*$")
+LEAVES_METHOD = {"return_statement", "throw_statement", "assert_statement", "object_creation_expression", "explicit_constructor_invocation", "array_access",
+                 "cast_expression"}
 LOGGER_CALLS = ("getLog", "getLogger", "atInfo", "atWarn", "atError")
 
 WORD = re.compile(r"[A-Za-z][A-Za-z0-9]*")
@@ -76,6 +78,7 @@ class LogStatement(NamedTuple):
     level: str
     message: tuple          # pieces of literal text, None for every value between them
     line: int
+    is_certain: bool        # every run of the method writes it: nothing before it can leave the method or fail
 
 
 class MethodDecl(NamedTuple):
@@ -315,6 +318,35 @@ def built_message(node, out):
         out.append(None)
 
 
+def is_certain(node):
+    """Does the log call run on every call of the method? Only when it is a statement of the body itself and everything before it is harmless."""
+    statement = node.parent
+    block = statement.parent
+    if statement.type != "expression_statement" or block.parent.type not in ("method_declaration", "constructor_declaration"):
+        return False
+    for before in block.named_children:
+        if can_fail(before):
+            return False
+        if before == statement:
+            return True
+    return False
+
+
+def can_fail(node):
+    """Can the code leave the method or throw an exception? A call always can."""
+    kind = node.type
+    if kind in ("lambda_expression", "class_body"):
+        return False                            # does not run here
+    if kind in LEAVES_METHOD or kind == "binary_expression" and node.child_by_field_name("operator").type in "/%":
+        return True
+    if kind == "field_access":                  # Type.NAME and this.name cannot fail, the object of another one can be null
+        owner = node.child_by_field_name("object")
+        return owner.type not in ("this", "super") and not text_of(owner)[:1].isupper()
+    if kind == "method_invocation":
+        return not is_log_call(text_of(node.child_by_field_name("name")), node.child_by_field_name("object")) or any(map(can_fail, arguments(node)))
+    return any(map(can_fail, node.named_children))
+
+
 # ---------- the file ----------
 class SyntaxTree:
     """A parsed file: its declarations and the syntax nodes they come from."""
@@ -549,7 +581,7 @@ class BodyReader:
         self.visit_all(args)
         if is_log_call(name, receiver):
             message = message_of(args)
-            self.logs.append(LogStatement(log_level(name, args), message, line))
+            self.logs.append(LogStatement(log_level(name, args), message, line, receiver is not None and is_certain(node)))
             self.words.update(tokens(" ".join(p for p in message if p)))
             if receiver is None:            # log(x) may be a method of the class: a logger helper or a logarithm
                 self.tree.logger_calls.add(node.id)

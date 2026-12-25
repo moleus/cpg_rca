@@ -9,8 +9,9 @@ import zipfile
 from pathlib import Path
 
 from src.javagraph import syntax, values
-from src.javagraph.graph import Graph, parse
+from src.javagraph.graph import Graph
 from src.javagraph.project import Project
+from src.javagraph.reading import parse
 from src.javagraph.walk import Start
 
 CACHE = Path(os.environ.get("JAVAGRAPH_CACHE", "/tmp/javagraph"))

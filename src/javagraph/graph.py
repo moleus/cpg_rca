@@ -2,29 +2,14 @@
 
 from collections import defaultdict
 
-
 from .calls import Calls
 from .java import CHANGES_RECEIVER, FILLS_ARGUMENT, PART_OF_OBJECT, SAME_ELEMENTS
 from .library import Library
-
-from .syntax import CONSTRUCTOR, EMPTY_FILE, SyntaxTree
+from .syntax import CONSTRUCTOR
 from .types import FieldPlace, Targets, Types, VariablePlace
-from .values import EMPTY_VALUES, NOTHING, read_values
+from .values import NOTHING
 
 MAX_LISTED_TARGETS = 4          # a call with more targets is kept as a group
-
-
-def parse(data):
-    """(SourceFile, [MethodValues]) of one file; empty for a file that cannot be read."""
-    try:
-        tree = SyntaxTree(data)
-        source = tree.source_file()
-    except (RecursionError, AttributeError, IndexError, TypeError):         # the parser leaves holes in the tree of a broken file
-        return EMPTY_FILE, []
-    try:
-        return source, read_values(tree)
-    except (RecursionError, AttributeError, IndexError, TypeError):
-        return source, [EMPTY_VALUES] * len(source.methods)
 
 
 class Change:

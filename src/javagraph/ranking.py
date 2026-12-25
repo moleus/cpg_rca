@@ -4,6 +4,7 @@ import math
 import re
 import zlib
 from collections import Counter, defaultdict
+from pathlib import Path
 
 import numpy as np
 
@@ -16,6 +17,7 @@ FAR_FROM_LOG = 9
 NOT_OBSERVED = 99           # position in the list of observed places
 SEEDS = (1, 2, 3)
 ROUNDS = 200
+TRAINED = Path(__file__).with_name("model.txt")     # written by benchmarks/defects4j
 MODEL = dict(objective="lambdarank", learning_rate=0.05, num_leaves=31, min_data_in_leaf=50, feature_fraction=0.6, bagging_fraction=0.8, bagging_freq=1,
              lambda_l2=5.0, lambdarank_truncation_level=20, label_gain=[0, 1], verbose=-1, deterministic=True, force_row_wise=True)
 
@@ -127,6 +129,12 @@ class Candidates:
         return out.astype(np.float32)
 
 
+    def table(self, message, starts, failing, source, present, pruning, kept, walk):
+        """All features in the order that the trained model expects."""
+        return np.hstack([self.text(message, starts), self.form(starts, failing), self.named_in_failing_method(starts[0].method, source), self.near_logs(present),
+                          self.distances(walk), self.calls_to_logs(pruning, kept, present)])
+
+
 def steps_from(starts, links):
     """{node: number of calls}; a group of methods is not a step of its own."""
     found, front = dict.fromkeys(starts, 0), list(starts)
@@ -158,6 +166,11 @@ def train(bugs):
     import lightgbm
     features, labels, sizes = np.vstack([x for x, _ in bugs]), np.concatenate([y for _, y in bugs]).astype(int), [len(y) for _, y in bugs]
     return [lightgbm.train(dict(MODEL, seed=seed), lightgbm.Dataset(features, labels, group=sizes), ROUNDS) for seed in SEEDS]
+
+
+def load_model():
+    import lightgbm
+    return [lightgbm.Booster(model_file=TRAINED)]
 
 
 def scores(models, features):
