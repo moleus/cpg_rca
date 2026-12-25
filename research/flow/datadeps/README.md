@@ -1,0 +1,56 @@
+# Data dependences of real runs against the graph
+
+The calls of the graph are already compared with real calls. This directory compares the data: who wrote what was read, and which method can change the result of a test.
+
+## Rules, written before the first result (2026-12-25, 22:40 MSK)
+
+Program. The fixed version (`Nf`) of a Defects4J bug and its first triggering test, the test passes there. The run is one JVM with one test method. Classes of the project and of its tests are
+instrumented on disk, before the run (ASM of the JDK), libraries are not. A bug is left out, and counted, when the test does not pass without the instrumentation or with it.
+
+Choice of bugs. First Csv, every bug, to correct the check itself. Then 17 projects, 12 bugs of each, evenly spread over the list of the bugs of `D4J.json` (all when a project has fewer).
+Neighbouring bugs of a project have nearly the same code, so a table gives distinct pairs (by file, method, field), not only the sum over bugs.
+
+From bytecode to source. A place is a method and a line. A method of the bytecode is the method of the source with this name in this class that has the line; the body of a lambda belongs to the
+method around it; code of `<init>` and `<clinit>` belongs to the constructor, field initializer or initializer block that has the line. Methods without source (default constructors, bridges,
+accessors of nested classes) are looked through. What cannot be placed is counted as "not placed" and is not judged.
+
+### Part 1. Pairs "writer, reader"
+
+| Kind | Writer | Reader | Judged by |
+|---|---|---|---|
+| field | method that wrote the last value of this field of this object | method that reads it | the reader has an atom whose `place` is this field of the class that declares it; the writer is in `writers` of the field |
+| static | the same for a static field | the same | the same |
+| captured | - | method of an inner class that reads a local variable of the method around it | `place` of the name is a local variable of the enclosing method |
+| array | method that wrote this element of this array | method that reads this element | walk |
+| collection | method that put this object into this library collection | method that got it out | walk |
+| text | method that appended to this `StringBuilder` | method that calls `toString` on it | walk |
+
+The walk starts at the line that reads and follows only data (no conditions, no reasons why a method runs, no exceptions), only executed methods and only calls that happened. The pair is found
+when the walk reaches the writer. For the strength of this check the report gives the share of the executed methods that such a walk reaches.
+
+Not judged, but counted: fields that nobody wrote (default value, or written by reflection); an object that two methods put into the same collection; elements that a library put there;
+fields with no text in the source (`this$0`, `$assertionsDisabled`, `$VALUES`). Constants of the compiler (`static final int X = 1`) are not read at run time and give no pair.
+A field initializer with a bare literal (`int x = 5;`) has no node in the graph by design; such writers are counted apart.
+Pairs inside one method are reported apart: the main figure is about pairs of two different methods.
+
+A lost pair gets one of: reader lost, writer lost, both lost, wrong class (the name was found, but as a field of another class).
+
+### Part 2. Mutants
+
+Major (the version that Defects4J installs) changes all classes that the test executed. For every executed method with covered mutants, in the order of a hash of its name, mutants are tried in
+the order of a hash of their number until one makes the test fail; at most 5 per method; one fixed time limit per bug. A mutant that makes the test fail proves that its method influences the result.
+
+Judged by the strict walk of `bench.study` (`track`): it starts from the stack trace of the failure of this mutant (cause first, known callers from the stack; without a frame of the project:
+from the whole test method), stays inside methods that ran and follows only calls that happened. "Ran" and "happened" are the union of the run without a mutant and the run with it, because the
+difference of two runs can come from code that only one of them executed. Calls from and to the code of the tests are recorded too, so nothing is excused.
+The mutant is found when the walk touches the method that holds the changed line.
+
+The main figure: methods that are not in the stack trace itself ("hard"). Reported apart: methods in the stack trace (found by definition); tests that did not end, ran out of memory or stack
+(started from the stack at that moment). For the strength of the check: the share of executed methods that the walk reaches, and the same share for methods all of whose tried mutants changed nothing.
+
+### Losses
+
+Every lost pair and every lost mutant is put into a group by its cause: an error B1-B29 of `CONSTRUCTS.md`, a new error, a limit named in `README.md` of the graph, or an error of this check.
+A new error needs a minimal program that is proven by execution. An error of the check is corrected and everything is counted again; such corrections are listed below.
+
+## Corrections of the check
