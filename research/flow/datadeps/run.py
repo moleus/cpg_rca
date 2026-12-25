@@ -149,7 +149,8 @@ def mutants(r, rows, run, project, work, scratch, classes, tests, tail, test, li
         args.write_text("\n".join(str(p) for p in sorted(root.rglob("*.java")) if p.name not in ("module-info.java", "package-info.java")))
         shutil.rmtree(changed, ignore_errors=True)
         changed.mkdir()
-        more, code = sh([D4J / "major/bin/major", "-nowarn", "-g", "-source", "8", "-target", "8", "-encoding", "UTF-8", "-cp", export(work, "cp.compile") + ":" + tail, "-d", changed, f"@{args}"], timeout=600, cwd=work,
+        old = sorted(D4J.glob("framework/projects/Mockito/lib/**/hamcrest*1.1*.jar"))[:1] if project == "Mockito" else []    # its Matcher has fewer methods than the one of JUnit
+        more, code = sh([D4J / "major/bin/major", "-nowarn", "-g", "-source", "8", "-target", "8", "-encoding", "UTF-8", "-cp", ":".join(map(str, old + [export(work, "cp.compile"), tail])), "-d", changed, f"@{args}"], timeout=600, cwd=work,
                         env=dict(os.environ, MML=f"mml:{work / '.mml/default.mml.bin'}"))
         out += "\nMAJOR " + more[:1000]
     if code or not changed.exists():
