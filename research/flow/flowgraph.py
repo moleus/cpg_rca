@@ -26,6 +26,28 @@ COMMON = {"String", "StringBuilder", "StringBuffer", "Integer", "Long", "Double"
           "Collection", "Collections", "Arrays", "Math", "System", "Thread", "Pattern", "Matcher", "BigDecimal", "BigInteger", "Calendar", "Date", "File",
           "int", "long", "double", "float", "short", "byte", "boolean", "char", "Assert", "Exception", "Throwable", "IOException", "RuntimeException",
           "AtomicInteger", "AtomicLong", "AtomicBoolean", "AtomicReference", "Optional", "Objects", "Method", "Field", "Constructor", "Entry", "Map.Entry"}
+JDK = {"List": "Collection Iterable", "Set": "Collection Iterable", "SortedSet": "Set Collection Iterable", "NavigableSet": "SortedSet Set Collection Iterable",
+       "Queue": "Collection Iterable", "Deque": "Queue Collection Iterable", "BlockingQueue": "Queue Collection Iterable", "Collection": "Iterable",
+       "AbstractCollection": "Collection Iterable", "AbstractList": "List Collection Iterable", "ArrayList": "AbstractList List Collection Iterable",
+       "LinkedList": "List Deque Queue Collection Iterable", "Vector": "List Collection Iterable", "Stack": "Vector List Collection Iterable",
+       "AbstractSet": "Set Collection Iterable", "HashSet": "Set Collection Iterable", "LinkedHashSet": "HashSet Set Collection Iterable",
+       "TreeSet": "NavigableSet SortedSet Set Collection Iterable", "AbstractQueue": "Queue Collection Iterable", "PriorityQueue": "Queue Collection Iterable",
+       "LinkedBlockingQueue": "BlockingQueue Queue Collection Iterable", "ArrayBlockingQueue": "BlockingQueue Queue Collection Iterable",
+       "AbstractMap": "Map", "HashMap": "Map", "LinkedHashMap": "HashMap Map", "TreeMap": "NavigableMap SortedMap Map", "SortedMap": "Map",
+       "NavigableMap": "SortedMap Map", "ConcurrentMap": "Map", "ConcurrentHashMap": "ConcurrentMap Map", "ConcurrentSkipListMap": "NavigableMap SortedMap Map",
+       "Properties": "Hashtable Map", "Hashtable": "Map", "WeakHashMap": "Map", "IdentityHashMap": "Map", "ListIterator": "Iterator",
+       "InputStream": "Closeable AutoCloseable", "FilterInputStream": "InputStream Closeable AutoCloseable", "BufferedInputStream": "FilterInputStream InputStream Closeable",
+       "DataInputStream": "FilterInputStream InputStream DataInput Closeable", "ByteArrayInputStream": "InputStream Closeable", "FileInputStream": "InputStream Closeable",
+       "ObjectInputStream": "InputStream ObjectInput DataInput Closeable", "OutputStream": "Closeable AutoCloseable Flushable",
+       "FilterOutputStream": "OutputStream Closeable Flushable", "BufferedOutputStream": "FilterOutputStream OutputStream Closeable Flushable",
+       "DataOutputStream": "FilterOutputStream OutputStream DataOutput Closeable Flushable", "ByteArrayOutputStream": "OutputStream Closeable Flushable",
+       "PrintStream": "FilterOutputStream OutputStream Appendable Closeable", "ObjectOutputStream": "OutputStream ObjectOutput DataOutput Closeable",
+       "Reader": "Closeable AutoCloseable Readable", "BufferedReader": "Reader Closeable", "FilterReader": "Reader Closeable", "InputStreamReader": "Reader Closeable",
+       "Writer": "Closeable AutoCloseable Appendable Flushable", "FilterWriter": "Writer Closeable", "PrintWriter": "Writer Closeable Appendable",
+       "StringWriter": "Writer Closeable Appendable", "BufferedWriter": "Writer Closeable", "Closeable": "AutoCloseable", "Thread": "Runnable", "TimerTask": "Runnable",
+       "FutureTask": "Runnable Future", "ThreadPoolExecutor": "ExecutorService Executor", "ExecutorService": "Executor",
+       "ScheduledExecutorService": "ExecutorService Executor", "AbstractExecutorService": "ExecutorService Executor", "Number": "", "ClassLoader": "",
+       "URLClassLoader": "ClassLoader", "Exception": "Throwable", "RuntimeException": "Exception Throwable", "IOException": "Exception Throwable", "Error": "Throwable"}
 KEEP = {"iterator", "stream", "entrySet", "filter", "sorted", "entry", "subList", "listIterator", "descendingMap", "tailMap", "headMap", "parallelStream",
         "firstEntry", "lastEntry", "floorEntry", "distinct", "limit", "skip", "peek", "descendingIterator"}
 KEYED = {"get", "containsKey", "contains", "remove", "put", "indexOf", "equals", "add", "computeIfAbsent", "computeIfPresent", "compute", "merge", "putIfAbsent",
@@ -33,6 +55,7 @@ KEYED = {"get", "containsKey", "contains", "remove", "put", "indexOf", "equals",
 PART = ("get", "compute", "peek", "first", "last", "values", "key", "next", "element", "put", "poll", "as")
 FILL = {"arraycopy", "read", "readFully", "addAll", "sort", "fill", "shuffle", "reverse", "copy", "drainTo", "getChars", "readFields", "mergeFrom",
         "putAll", "copyInto", "decode", "populate"}
+OBJECT = (("equals", 1), ("hashCode", 0), ("compareTo", 1))
 OWN = frozenset([("t",)])
 STEP = {"call": 1.0, "caller": 1.0, "field": 1.0, "ctrl": 0.5, "raise": 1.5, "run": 1.0, "before": 2.0, "text": 1.0, "out": 1.0, "silent": 2.5, "library": 2.0}
 
@@ -60,7 +83,17 @@ class FlowGraph:
                 if snap.resolve_type(up, tid) < 0:
                     for name, ids in ms.items():
                         for m in ids if name[0] != "<" else ():
-                            self.foreign[up.split(".")[-1], name, len(snap.m(m)[M_PARAMS])].append(m)
+                            for lib in [up.split(".")[-1]] + JDK.get(up.split(".")[-1], "").split():
+                                self.foreign[lib, name, len(snap.m(m)[M_PARAMS])].append(m)
+        self.reflected = set()                 # classes that the code names by a literal: reflection can create them
+        for fi, p in enumerate(parsed):
+            for x in p[6]:
+                t = snap.type_id.get(x, -1) if "." in x else -1
+                if t < 0 and len(snap.files[fi][1][2]):
+                    t = snap.resolve_type(x, snap.first_type[fi])
+                if t >= 0:
+                    self.reflected.add(t)
+        self.created = [m for t in self.reflected for m in snap._own(t, "<init>", 0) if not snap.m(m)[M_FLAGS] & F_CLINIT]
         for mid in range(snap.n):
             self.resolve(mid)
         self.implicit = defaultdict(list)      # constructor -> field initializers of its class and the constructor of the superclass
@@ -145,13 +178,19 @@ class FlowGraph:
         for i, c in self.facts(mid).calls.items():
             if self.targets(mid, i):
                 continue
-            found = []
+            found = list(self.created) if c.name == "newInstance" else []
             for x in c.shapes + ((c.where,) if c.where else ()):
                 t = self.type_of(mid, x) if x not in ("!", "0", "", "T:String", "T:int", "T:boolean") else -1
                 if t < 0:
+                    if c.name in KEYED or c.name in ("<init>", "addAll", "containsAll", "putAll", "sort"):
+                        name, args, at = self.typed(mid, x)
+                        for a in args[:1]:
+                            u = self.named(a[0], at, mid) if a[0] and at >= 0 else -1
+                            if u >= 0:
+                                found += [m for name, n in OBJECT for m in self.s.targets(u, name, n)]
                     continue
-                if c.name in KEYED:
-                    found += [m for name, n in (("equals", 1), ("hashCode", 0), ("compareTo", 1)) for m in self.s.targets(t, name, n)]
+                if c.name in KEYED or c.name == "sort":
+                    found += [m for name, n in OBJECT for m in self.s.targets(t, name, n)]
                 found += self.entries(t)
             if found:
                 self.lib[mid, i] = tuple(dict.fromkeys(found))
@@ -481,7 +520,7 @@ class FlowGraph:
         return self.raise_memo[t]
 
     # ---------- the walk ----------
-    def slice(self, starts, known=None, limit=12.0, budget=150000, barred=()):
+    def slice(self, starts, known=None, limit=40.0, budget=400000, barred=()):
         """starts: [(method, line, whole line or only its conditions, cost)]. known: {method: (caller, line, callee name)} from a stack.
         The walk never climbs to callers in barred. Returns {method: cost}, cost 0 is the observed place itself."""
         self.cost, self.best, self.heap, self.known = {}, {}, [], known or {}
@@ -631,7 +670,7 @@ class FlowGraph:
             self.push(("R", t), cost + STEP["call"] + 0.5 * math.log2(len(ts)))
         for m in self.lib.get((mid, i), ()):
             keyed = self.s.m(m)[M_NAME] in ("equals", "hashCode", "compareTo", "compare")
-            self.push(("R", m), cost + (STEP["call"] if keyed else STEP["library"]))
+            self.push(("R", m), cost + (STEP["call"] if keyed else STEP["library"] + 0.25 * math.log2(len(self.lib[mid, i]))))
             self.push(("X", m), cost + STEP["library"] + STEP["raise"])
 
     def go_R(self, cost, mid):

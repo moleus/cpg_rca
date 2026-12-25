@@ -9,6 +9,7 @@ An atom is one source of a value:
 A receiver may also be '.name|receiver' (field of an object) and '=name' (local variable without a declared type).
 """
 
+import re
 from collections import namedtuple
 
 import javafacts
@@ -20,6 +21,7 @@ Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line
 Spot = namedtuple("Spot", "start end atoms ctrl")
 Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores")
 EMPTY = frozenset()
+CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
 SIMPLE = {"expression_statement", "local_variable_declaration", "return_statement", "throw_statement", "assert_statement",
           "explicit_constructor_invocation", "yield_statement", "field_declaration"}
 LOOPS = {"while_statement", "do_statement", "for_statement", "enhanced_for_statement"}
@@ -287,7 +289,7 @@ class Method:
         if head is not None:
             self.visit(head, ctrl)
             uses = self.uses(head)
-            if n.type == "enhanced_for_statement" and head.type in ("identifier", "field_access", "method_invocation", "object_creation_expression"):
+            if n.type == "enhanced_for_statement" and head.type in SHAPED:
                 uses |= {("i", self.recv(head))}
             k = self.cond(uses)
             self.spot(head, self.conds[k], ctrl)
@@ -386,7 +388,8 @@ def bounds(node):
 
 def members(f, root):
     """Type arguments of fields {(class index, field): args} and of method results {method index: args}; bounds of type variables
-    {(class index, name): bound} and {(None, method index, name): bound}; methods marked @Override."""
+    {(class index, name): bound} and {(None, method index, name): bound}; methods marked @Override;
+    classes named by a literal, X.class or "a.b.X"."""
     fields, results = {}, {}
     limits = {}
     starts = {(t[3], t[4], t[0].split("$")[-1]): i for i, t in enumerate(f.types)}
@@ -406,18 +409,29 @@ def members(f, root):
         if a:
             results[slot] = a
         limits.update({(None, slot, k): v for k, v in bounds(node).items()})
+    named = set()
+    stack = [root]
+    while stack:
+        n = stack.pop()
+        if n.type == "class_literal" and n.named_children:
+            named.add(base_type(n.named_children[0]))
+        elif n.type == "string_literal":
+            s = text(n)[1:-1]
+            if CLASS_NAME.fullmatch(s):
+                named.add(s)
+        stack.extend(n.named_children)
     return fields, results, limits, {slot for slot, (node, _, _) in enumerate(f.nodes) if node.type == "method_declaration" and any(
-        c.type == "modifiers" and b"@Override" in c.text for c in node.children)}
+        c.type == "modifiers" and b"@Override" in c.text for c in node.children)}, named
 
 
 def safe(data, n):
     """parse, or empty facts for the n methods of a file that cannot be read."""
     if not n:
-        return [], {}, {}, {}, {}, set()
+        return [], {}, {}, {}, {}, set(), set()
     try:
         return parse(data)
     except (RecursionError, AttributeError, IndexError, TypeError):
-        return [Facts((), {}, {}, {}, [], {}, [], [], [], [], [])] * n, {}, {}, {}, {}, set()
+        return [Facts((), {}, {}, {}, [], {}, [], [], [], [], [])] * n, {}, {}, {}, {}, set(), set()
 
 
 def parse(data):
