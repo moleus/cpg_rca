@@ -669,7 +669,10 @@ class FlowGraph:
             return []
         t = self.named(name, at, mid)
         if t >= 0:
-            return self.on_objects("toString", t)
+            out = self.on_objects("toString", t)
+            if not self.declared(t, "toString", 0):              # an inherited text: of the library parent, or of Object with hashCode
+                out = out + (self.entries(t) if self.extends_library(t) else self.on_objects("hashCode", t))
+            return out
         if name == "Object" or self.bound(name, at, mid):
             return self.on_objects("toString")
         out = list(self.foreign(self.library(name, at), "toString", 0))
@@ -687,6 +690,8 @@ class FlowGraph:
         if not name or name.endswith("[]"):
             return []
         t = self.named(name, at, mid)
+        if t >= 0 and not self.declared(t, "iterator", 0) and self.extends_library(t):   # the iterator of the parent calls what is overridden
+            return list(dict.fromkeys(self.iteration(t) + self.entries(t)))
         out = self.iteration(t) if t >= 0 else [x for m in self.foreign(self.library(name, at), "iterator", 0) for x in [m] + self.iteration(self.s.m_type[m])]
         for u in self.held(mid, shape):
             out = out + self.entries(u)
@@ -1108,6 +1113,14 @@ class FlowGraph:
                 up = self.s.type_facts(t)[2][0]
                 if self.s.resolve_type(up, t) < 0 and not self.standard(up, t):
                     return True
+        return False
+
+    def extends_library(self, tid):
+        """Is one of its superclasses without a source?"""
+        for t in self.line(tid):
+            fi, ti = self.s.types[t]
+            if ti in self.parsed[fi][9] and self.s.resolve_type(self.s.type_facts(t)[2][0], t) < 0:
+                return True
         return False
 
     def standard(self, name, tid):
