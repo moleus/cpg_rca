@@ -1310,11 +1310,9 @@ class FlowGraph:
             return out
         if root[0] == "v":
             out.add(("L", mid, root[1]))
-            for d in F.defs.get(root[1], ()):
-                if len(d.atoms) == 1:
-                    (a,) = d.atoms
-                    if a[0] in "vfc" and a != root:
-                        out |= self.holders(mid, a, depth + 1)
+            for a in sorted(F.aliases.get(root[1], ()), key=repr):
+                if a != root:
+                    out |= self.holders(mid, a, depth + 1)
             return out
         c = F.calls.get(root[1])
         ts = self.targets(mid, root[1])

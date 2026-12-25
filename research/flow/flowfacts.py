@@ -24,8 +24,8 @@ Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
 Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line")
 Spot = namedtuple("Spot", "start end atoms ctrl")
-Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads")
-EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [])
+Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases")
+EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {})
 EMPTY = frozenset()
 CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
 MEMBER_NAME = re.compile(r"[a-z_$][\w$]*")
@@ -86,6 +86,7 @@ class Method:
         self.defs, self.writes, self.calls, self.returns, self.throws = {}, [], {}, [], []
         self.conds, self.spots, self.stores = [], [], []
         self.loads = []                                   # (shape, ctrl) of every X in X.field: the class X may be loaded here
+        self.aliases = {}                                 # variable -> roots of the objects it can be
         self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
         self.labels = []                                  # atoms of the labels and guards of the switches that are read now
         self.lambdas, self.types, self.args, self.written = 0, {}, {}, []
@@ -114,7 +115,7 @@ class Method:
                 _, more = self.visit(b, ctrl)
                 ctrl = merge(ctrl, more)
         self.facts = Facts(params, self.types, self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores,
-                           self.written, self.scopes, self.loads)
+                           self.written, self.scopes, self.loads, self.aliases)
 
     def declare(self, name, ty, args=()):
         x, k = name, 2
@@ -283,6 +284,18 @@ class Method:
             return ("c", self.f.anon[n.id])
         return None
 
+    def objects(self, n):
+        """Variables, fields and calls whose object the value of the expression can be. An index does not matter: a[i] is an object of a."""
+        if n.type == "ternary_expression":
+            return self.objects(n.child_by_field_name("consequence")) | self.objects(n.child_by_field_name("alternative"))
+        if n.type == "assignment_expression":
+            return self.objects(n.child_by_field_name("right"))
+        r = self.root(n)
+        return {r} if r else set()
+
+    def alias(self, x, value):
+        self.aliases.setdefault(x, set()).update(self.objects(value))
+
     def renewed(self, n, x):
         """The assignment stands directly in the block of the declaration: every later use reads the new value, so it is a new variable."""
         s = n.parent
@@ -291,7 +304,7 @@ class Method:
         name = x.split("~")[0]
         return self.declare(name, self.types[x], self.args.get(x, ()))
 
-    def assign(self, left, atoms, ctrl, line):
+    def assign(self, left, atoms, ctrl, line, value=None):
         whole = left.parent if left.type == "identifier" and left.parent.type == "assignment_expression" else None
         inside = left.type == "array_access"
         if left.type == "field_access":
@@ -310,6 +323,8 @@ class Method:
         if r[0] == "v":
             x = self.renewed(whole, r[1]) if whole is not None else r[1]
             self.defs.setdefault(x, []).append(Def(atoms, ctrl, line))
+            if value is not None:
+                self.alias(x, value)
         elif r[0] == "f":
             self.writes.append(Write(r[1], r[2], atoms, ctrl, line))
 
@@ -341,6 +356,7 @@ class Method:
                         ty = v.child_by_field_name("type")
                     x = self.declared(d.child_by_field_name("name"), ty, javafacts.dims(d))
                     self.defs.setdefault(x, []).append(Def(atoms, ctrl, line))
+                    self.alias(x, v)
                     if class_name(v):
                         self.args[x] = ((class_name(v), ()),)
                 else:
@@ -353,7 +369,7 @@ class Method:
                 atoms = atoms | self.uses(left)
             self.visit(right, ctrl)
             self.visit(left, ctrl)
-            self.assign(left, atoms, ctrl, line)
+            self.assign(left, atoms, ctrl, line, right if n.child_by_field_name("operator").type == "=" else None)
             return False, ()
         if t == "update_expression":
             self.assign(n.named_children[0], self.uses(n.named_children[0]), ctrl, line)
@@ -469,6 +485,7 @@ class Method:
             if n.type == "enhanced_for_statement":
                 x = self.declared(n.child_by_field_name("name"), n.child_by_field_name("type"))
                 self.defs.setdefault(x, []).append(Def(self.conds[k], ctrl, n.start_point[0] + 1))
+                self.alias(x, head)
         elif n.type == "for_statement":
             k = self.cond(EMPTY)                              # for (;;): only the jumps decide
             inner = merge(ctrl, (k,))
@@ -503,7 +520,9 @@ class Method:
             if v is not None:
                 self.visit(v, ctrl)
                 atoms = self.uses(v)
-                self.defs.setdefault(self.declared(x.child_by_field_name("name"), x.child_by_field_name("type")), []).append(Def(atoms, ctrl, x.start_point[0] + 1))
+                name = self.declared(x.child_by_field_name("name"), x.child_by_field_name("type"))
+                self.defs.setdefault(name, []).append(Def(atoms, ctrl, x.start_point[0] + 1))
+                self.alias(name, v)
                 self.spot(x, atoms, ctrl)
             else:
                 self.visit(x, ctrl)
