@@ -1,0 +1,51 @@
+name: RCA parameters of the second list
+
+on:
+  push:
+    branches:
+      - research/rca-feedback-2026-12-25
+    paths:
+      - research/scale/PARAMS.json
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/scale
+      - id: plan
+        run: python3 -c 'import json; print("matrix=" + json.dumps([{"n":x["n"],"a":x["a"],"fit":x.get("fit","1 2 3")} for x in json.load(open("research/scale/PARAMS.json"))]))' | tee -a "$GITHUB_OUTPUT"
+
+  second:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/scale
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for r in 51717945760 51731155908 51735410989; do gh run download $r -R "$GITHUB_REPOSITORY" -p 'feedback-*' -D data; done
+          python research/scale/second.py --data data --out out --fold 0 --fit ${{ matrix.fit }} --test 4 5 --unread --fresh fresh,dev ${{ matrix.a }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: params-${{ matrix.n }}
+          path: out/second-0.csv
+          retention-days: 60

@@ -82,10 +82,14 @@ def main():
     p.add_argument("--test", type=int, nargs="+", default=[1, 2])
     p.add_argument("--save-top", type=int, default=60)
     p.add_argument("--unread", action="store_true")
-    p.add_argument("--fresh", nargs="?", const="fresh", help="test on this set of repositories, fit on all others")
+    p.add_argument("--fresh", nargs="?", const="fresh", help="test on this set of repositories (names joined by commas), fit on all others")
+    p.add_argument("--params", default="{}", help="JSON, changes to the parameters of LightGBM")
+    p.add_argument("--rounds", type=int, default=ROUNDS)
+    p.add_argument("--sample", type=int, default=SAMPLE)
+    p.add_argument("--first-seed", type=int, default=0)
     a = p.parse_args()
     files = {f.stem.split("-", 1)[1]: f for f in sorted(a.data.rglob("feedback-*.parquet"))}
-    out_of = sorted(set(files) & set(train.projects(a.fresh))) if a.fresh else sorted(files)[a.fold::FOLDS]
+    out_of = sorted(set(files) & {x for s in a.fresh.split(',') for x in train.projects(s)}) if a.fresh else sorted(files)[a.fold::FOLDS]
     cases = {"fit": [], "test": []}
     for name, f in files.items():
         t = pq.read_table(f)
@@ -108,14 +112,14 @@ def main():
                 # answers of the model always stay: they are the hard negatives
                 sure = neg[t[("a_" if kind == "flat" else "b_") + "llm"][neg] < 90]
                 rest = np.setdiff1d(neg, sure)
-                fit.append((t, np.sort(np.concatenate([np.flatnonzero(t["hit"]), sure, rng.choice(rest, min(SAMPLE, len(rest)), replace=False)]))))
+                fit.append((t, np.sort(np.concatenate([np.flatnonzero(t["hit"]), sure, rng.choice(rest, min(a.sample, len(rest)), replace=False)]))))
         y = np.concatenate([t["hit"][k] for t, k in fit]).astype(np.int8)
-        params = PARAMS | ({"lambdarank_truncation_level": NEW} if a.unread else {})
+        params = PARAMS | ({"lambdarank_truncation_level": NEW} if a.unread else {}) | json.loads(a.params)
         print(kind, "bugs with a cause to learn from", len(fit), flush=True)
         for arm in UNREAD if a.unread else ARMS:
             x = np.concatenate([matrix(t, arm, kind, i)[k] for i, (t, k) in enumerate(fit)])
             ds = lgb.Dataset(x, y, group=[len(k) for _, k in fit], params=params).construct()
-            models[f"{kind}-{arm}"] = [lgb.train(params | {"seed": s, "bagging_seed": s, "feature_fraction_seed": s, "num_threads": 4}, ds, ROUNDS) for s in range(SEEDS)]
+            models[f"{kind}-{arm}"] = [lgb.train(params | {"seed": s, "bagging_seed": s, "feature_fraction_seed": s, "num_threads": 4}, ds, a.rounds) for s in range(a.first_seed, a.first_seed + SEEDS)]
     a.out.mkdir(parents=True, exist_ok=True)
     tops = []
     with (a.out / f"second-{a.fold}.csv").open("w", newline="") as h:

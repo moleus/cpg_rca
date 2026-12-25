@@ -188,3 +188,5 @@ proxy for the cause. Reports come from users, developers and test runs.
     methods 229 against 188, +85/-44, p = 4e-4, by project 5e-4. Without the graph the list needs x1.7 [1.4; 2.2] and x1.5 [1.3; 1.7] methods for the same coverage.
     The effect is smaller than in the test of 21 (x2.1 and x1.7), as usual after a choice; the pooled numbers of this item are the ones to quote.
     Closeness to the answers against its permuted control alone: 79 and 71, p = 0.29, not proved here either.
+35. Sensitivity, descriptive, no new calls of the model: the second lists of 30 and 34 again with other parameters of the ranker, other seeds, another loss and fewer
+    bugs to learn from (`PARAMS.json`), one change at a time. All rows are reported. The frozen parameters stay the result.
