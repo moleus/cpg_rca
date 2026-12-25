@@ -321,7 +321,7 @@ public class Lsa {
         else if (o == Opcodes.ATHROW) excMoves(m, i, thrown(m, i, full), 0, null, out);
         else if (c != null) {
             for (M g : c.targets) {
-                out.add(new Move(3, 0, g, 0));
+                out.add(new Move(-1, 0, g, 0));
                 if (any ? g.ax[full] : g.x[full]) {
                     if (c.repeat) out.add(new Move(0, i, g, 1));
                     out.add(new Move(0, i + 1, g, 1));
@@ -417,7 +417,7 @@ public class Lsa {
                     int i = q.poll();
                     for (Move v : moves(m, i, full, true)) {
                         if (v.kind == 0 && !seen.get(v.target)) { seen.set(v.target); q.add(v.target); }
-                        if (v.kind == 3) {
+                        if (v.kind == -1) {
                             callers.computeIfAbsent(v.g, k -> new ArrayList<>()).add(new long[]{m.id, i});
                             if (reachable.add(v.g)) todo.add(v.g);
                         }
@@ -442,7 +442,7 @@ public class Lsa {
                 Site s = m.sites.get(i);
                 if (s != null) { t.next.add(s); continue; }
                 for (Move v : moves(m, i, full)) {
-                    if (v.kind == 3) t.add(node(v.g, 0, DOWN), new Edge(n, null, 0, List.of()));
+                    if (v.kind == -1) t.add(node(v.g, 0, DOWN), new Edge(n, null, 0, List.of()));
                     else if (v.kind == 0) t.add(node(m, v.target, mode), new Edge(n, v.g, v.cross, List.of()));
                     else leave(t, m, v.kind, mode, n, v.g, v.cross, List.of(m), new HashSet<>());
                 }
