@@ -25,6 +25,8 @@ jobs:
       packs: ${{ steps.plan.outputs.packs }}
       folds: ${{ steps.plan.outputs.folds }}
       fitrun: ${{ steps.plan.outputs.fitrun }}
+      models: ${{ steps.plan.outputs.models }}
+      without: ${{ steps.plan.outputs.without }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,6 +39,8 @@ jobs:
           print("projects=" + json.dumps(list(json.load(open("research/scale/projects.json"))[c.get("part", "sealed")])))
           for k in ("tables", "ranks", "ready", "fit", "test", "extra", "packs", "fitrun"):
               print(f"{k}={c.get(k, '')}")
+          print("models=" + c.get("models", "sealed"))
+          print("without=" + c.get("without", ""))
           print("folds=" + json.dumps(c.get("folds", list(range(7)))))
           PY
 
@@ -61,9 +65,9 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh run download ${{ needs.plan.outputs.tables }} -R "$GITHUB_REPOSITORY" -p "*-${{ matrix.name }}-*" -D data
-          gh run download ${{ needs.plan.outputs.ranks }} -R "$GITHUB_REPOSITORY" -n ranks-sealed-beyond -D models
-          python research/scale/feedback.py --name '${{ matrix.name }}' --data data --models models --work work --out out
+          for r in ${{ needs.plan.outputs.tables }}; do gh run download "$r" -R "$GITHUB_REPOSITORY" -p "*-features-${{ matrix.name }}-*" -p "*-labels-${{ matrix.name }}-*" -D "data/$r" || true; done
+          gh run download ${{ needs.plan.outputs.ranks }} -R "$GITHUB_REPOSITORY" -p "ranks-${{ needs.plan.outputs.models }}-beyond" -D models
+          python research/scale/feedback.py --name '${{ matrix.name }}' --data data --models models --work work --out out ${{ needs.plan.outputs.without }}
           ls -la out
       - uses: actions/upload-artifact@v4
         with:

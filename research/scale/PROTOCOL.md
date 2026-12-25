@@ -178,3 +178,8 @@ proxy for the cause. Reports come from users, developers and test runs.
 32. Result of 31, `again_pool.py`: fresh bugs alone 228 for `words`, 237 for `all`, +21/-12, p = 0.16, +2.0 points as in the test of 21. Pooled 1,923 bugs of 63
     repositories: 776 against 814, +84/-46, p = 0.0011, signs flipped by project p = 0.028, +2.0 points [+0.4; +3.4]. The pooled test contains the test of 21, so it is not
     independent of it. Two readings with the graph against one reading without it: 689 against 814, +6.5 points, the same on both sets.
+33. Registered before any table, call or list of this check: the rule of 28 on 1,000 hard bugs with something observed of the seven development repositories
+    (`LLM_CASES_DEV.txt`, even over projects, seed 20261224). First lists by the models trained without the tested repository (run 51664844557), the same first
+    reading, the same two second rankers as in 27 (fitted on the 2,675 sealed bugs, nothing is refitted). Primary: 10 new methods, `all` against `words`, exact paired
+    test, two sided, threshold 0.05. Second: 30 new methods. Third: this check pooled with the 216 bugs of 30; neither set took part in the choice of the measure.
+    Limit: the graph features of the first list were developed on these repositories, the second step was not. The result is reported whatever it is.

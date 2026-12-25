@@ -1,0 +1,53 @@
+name: RCA source text of first lists
+
+on:
+  push:
+    branches:
+      - research/rca-feedback-2026-12-25
+    paths:
+      - research/scale/DEVPACKS
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  packs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [hive, hadoop, flink, hbase, kafka, cassandra, zookeeper]
+        part: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/scale
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for r in 51655044881 51660076640; do gh run download $r -R "$GITHUB_REPOSITORY" -p "dev-labels-${{ matrix.name }}-*" -D labels/$r || true; done
+          gh run download 51664844557 -R "$GITHUB_REPOSITORY" -n ranks-${{ matrix.name }}-beyond -D lists
+          mkdir tops
+          python3 - <<'PY'
+          import json
+          want = set(open("research/scale/LLM_CASES_DEV.txt").read().split()[${{ matrix.part }}::2])
+          rows = [json.loads(x) for x in open("lists/top-${{ matrix.name }}.jsonl")]
+          rows = [r | {"top": r["top"][:30]} for r in rows if r["variant"] == "flat" and r["case"] in want]
+          open("tops/top-${{ matrix.name }}-${{ matrix.part }}.jsonl", "w").writelines(json.dumps({k: r[k] for k in ("case", "variant", "top")}) + "\n" for r in rows)
+          open("cases.txt", "w").writelines(r["case"] + "\n" for r in rows)
+          print(len(rows), "bugs")
+          PY
+          python research/scale/packs.py --name '${{ matrix.name }}' --tops tops --labels labels --work work --out out --cases cases.txt
+          mv out/packs-${{ matrix.name }}.jsonl out/packs-${{ matrix.name }}-${{ matrix.part }}.jsonl
+          gzip -9 out/*.jsonl; cp tops/* out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: devpacks-${{ matrix.name }}-${{ matrix.part }}
+          path: out
+          retention-days: 30

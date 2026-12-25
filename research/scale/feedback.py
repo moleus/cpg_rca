@@ -28,7 +28,7 @@ KEEP, NONE = 300, 99.0
 
 def answers():
     out = {}
-    for part, folder in enumerate(("", "part2", "part3", "fresh"), 1):
+    for part, folder in enumerate(("", "part2", "part3", "fresh", "dev"), 1):
         for arm in ("flat", "turn"):
             f = HERE / "llm" / folder / f"{arm}.jsonl"
             for x in map(json.loads, f.open()) if f.exists() else ():
@@ -39,7 +39,10 @@ def answers():
 def observed_methods(data, name):
     out = {}
     for f in sorted(data.rglob(f"features-{name}-*.parquet")):
-        pf = pq.ParquetFile(f)
+        try:
+            pf = pq.ParquetFile(f)
+        except pa.ArrowInvalid:
+            continue
         for g in range(pf.num_row_groups):
             t = pf.read_row_group(g, columns=["case", "method", "observed"])
             out[t.column("case")[0].as_py()] = t.column("method").to_numpy()[t.column("observed").to_numpy()]
@@ -88,12 +91,13 @@ def main():
     p.add_argument("--work", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--without", action="store_true", help="use the rankers trained without this repository")
     a = p.parse_args()
     sys.setrecursionlimit(20000)
     conf = {k: v for part in json.loads((HERE / "projects.json").read_text()).values() for k, v in part.items()}[a.name]
     said = answers()
     truth = {k: r for k, r in train.labels(a.data, {a.name}).items() if k in said}
-    models = {v: [lgb.Booster(model_file=str(f)) for f in sorted(a.models.rglob(f"model-sealed-{v}-*.txt"))] for v in ("flat", "full")}
+    models = {v: [lgb.Booster(model_file=str(f)) for f in sorted(a.models.rglob(f"model-{a.name if a.without else 'sealed'}-{v}-*.txt"))] for v in ("flat", "full")}
     a.out.mkdir(parents=True, exist_ok=True)
     if not truth:
         return
