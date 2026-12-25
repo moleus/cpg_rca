@@ -67,11 +67,13 @@ class _File:
         self.imports = []
         self.types = []
         self.methods = []
-        self.anon = {}
+        self.anon = {}         # node id of a call -> its index in the calls of its method
+        self.nodes = []        # per method: (declaration, body nodes, _Body)
+        self.enclosing = {}    # index of a class declared inside a method -> index of that method
 
 
 class _Body:
-    __slots__ = ("calls", "reads", "writes", "logs", "throws", "words", "locals", "flags", "seen")
+    __slots__ = ("calls", "reads", "writes", "logs", "throws", "words", "locals", "flags", "slot")
 
     def __init__(self):
         self.calls, self.reads, self.writes, self.logs, self.throws = [], [], [], [], []
@@ -183,6 +185,7 @@ def walk(node, body, f, type_index):
     if t in ("line_comment", "block_comment"):
         return
     if t in TYPES:
+        f.enclosing[len(f.types)] = body.slot
         declare_type(node, f, type_index)
         return
     if t == "local_variable_declaration":
@@ -253,11 +256,13 @@ def walk(node, body, f, type_index):
         args = node.child_by_field_name("arguments")
         for a in args.named_children:
             walk(a, body, f, type_index)
+        f.anon[node.id] = len(body.calls)
         body.calls.append(("<init>", len(args.named_children), node.start_point[0] + 1, "T:" + ty))
         body.words.update(words(ty))
         for c in node.named_children:
             if c.type == "class_body":
                 body.calls.append(("<anonymous>", -1, node.start_point[0] + 1, "@%d" % len(f.types)))
+                f.enclosing[len(f.types)] = body.slot
                 anonymous(c, ty, f, type_index)
         return
     if t == "explicit_constructor_invocation":
@@ -265,6 +270,7 @@ def walk(node, body, f, type_index):
         for a in args.named_children:
             walk(a, body, f, type_index)
         c = node.child_by_field_name("constructor")
+        f.anon[node.id] = len(body.calls)
         body.calls.append(("<init>", len(args.named_children), node.start_point[0] + 1, "^" if c.type == "super" else ""))
         return
     if t == "method_reference":
@@ -274,6 +280,7 @@ def walk(node, body, f, type_index):
             name = _text(kids[-1]) if len(kids) > 1 else "<init>"
             if r.startswith("?") and r[1:2].isupper():
                 r = "T:" + r[1:]
+            f.anon[node.id] = len(body.calls)
             body.calls.append((name, -1, node.start_point[0] + 1, r))
             body.words.update(words(name))
         return
@@ -367,8 +374,9 @@ def emit(node, name, params, ret, flags, bodies, f, type_index, init=()):
     body.flags = flags
     for n, ty in params:
         body.locals[n] = ty
-    slot = len(f.methods)
+    slot = body.slot = len(f.methods)
     f.methods.append(None)
+    f.nodes.append((node, bodies, body))
     for b in bodies:
         walk(b, body, f, type_index)
     doc = sorted({token(w) for w in body.words if len(w) > 1 and w not in STOP})
@@ -467,7 +475,7 @@ def anonymous(body, base, f, outer):
     members(body, f, index)
 
 
-def parse(data):
+def parse_file(data):
     f = _File()
     root = Parser(LANG).parse(data).root_node
     for c in root.named_children:
@@ -480,4 +488,9 @@ def parse(data):
                 f.imports.append((m.group(2).rstrip("."), bool(m.group(1)), bool(m.group(3))))
         elif c.type in TYPES:
             declare_type(c, f, -1)
+    return f
+
+
+def parse(data):
+    f = parse_file(data)
     return (f.package, f.imports, f.types, f.methods)

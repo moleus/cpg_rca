@@ -1,0 +1,46 @@
+name: RCA data flow graph
+
+on:
+  push:
+    branches:
+      - research/rca-dataflow-2026-12-25
+    paths:
+      - research/flow/RUN
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  dev:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        name: [hive, hadoop, flink, hbase, kafka, cassandra, zookeeper]
+        part: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          for r in 51655044881 51660076640; do gh run download $r -R "$GITHUB_REPOSITORY" -p "dev-labels-${{ matrix.name }}-*" -D labels/$r || true; done
+          python research/flow/apache.py --name '${{ matrix.name }}' --labels labels --work work --out out --limit 48 --part ${{ matrix.part }}/2 --jobs 3 --fixed
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flow-${{ matrix.name }}-${{ matrix.part }}
+          path: out
+          retention-days: 60

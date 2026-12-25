@@ -299,11 +299,14 @@ class Snapshot:
         """Arrays of call edges and field accesses."""
         src, dst, w = [], [], []
         field_ids, fr, fw = {}, [], []
+        self.targets_of = {}
         for mid in range(self.n):
             m, tid = self.m(mid), self.m_type[mid]
             seen = {}
             if m[M_CALLS]:
-                for call, ts in self.calls_of(mid):
+                resolved = self.calls_of(mid)
+                self.targets_of[mid] = [ts for _, ts in resolved]
+                for call, ts in resolved:
                     if ts:
                         x = 1.0 / len(ts)
                         for t in ts:
