@@ -859,17 +859,55 @@ class FlowGraph(JdkTyping):
         self.held_by = {p: sets[b] for p, b in bits.items() if b}
 
     def spread(self, bits, fits):
-        """Carry sets (bits of a number) from place to place along the flows of objects."""
-        front, fit = list(bits), {}
-        while front:
-            p = front.pop()
+        """Carry sets (bits of a number) from place to place along the flows of objects. Places that reach one another have one set, and every
+        flow is followed once: repeating until nothing changes took most of the building time of a large project."""
+        fit, order, low, open_, stack, groups = {}, {}, {}, set(), [], []
+
+        def following(p):
             for q in self.flows.get(p, ()):
-                if bits[p] & ~bits[q]:
-                    if q not in fit:
-                        fit[q] = fits(q)
-                    if fit[q]:
-                        bits[q] |= bits[p]
-                        front.append(q)
+                if q not in fit:
+                    fit[q] = fits(q)
+                if fit[q]:
+                    yield q
+
+        for start in list(bits):
+            if start in order:
+                continue
+            order[start] = low[start] = len(order)
+            stack.append(start)
+            open_.add(start)
+            path = [(start, following(start))]
+            while path:
+                p, rest = path[-1]
+                q = next(rest, None)
+                if q is None:
+                    path.pop()
+                    if path:
+                        up = path[-1][0]
+                        low[up] = min(low[up], low[p])
+                    if low[p] == order[p]:                      # p is the first place of its group
+                        group = []
+                        while not group or group[-1] != p:
+                            group.append(stack.pop())
+                            open_.discard(group[-1])
+                        groups.append(group)
+                elif q not in order:
+                    order[q] = low[q] = len(order)
+                    stack.append(q)
+                    open_.add(q)
+                    path.append((q, following(q)))
+                elif q in open_:
+                    low[p] = min(low[p], order[q])
+        for group in reversed(groups):                          # a group comes before the groups that it flows into
+            total = 0
+            for p in group:
+                total |= bits.get(p, 0)
+            if total:
+                for p in group:
+                    bits[p] = total
+                    for q in following(p):
+                        if total & ~bits[q]:
+                            bits[q] |= total
 
     # ---------- functions kept in variables and fields ----------
     def functions_in(self, mid):
@@ -913,6 +951,13 @@ class FlowGraph(JdkTyping):
         if not functions:
             return
         self.spread(bits, lambda place: True)        # a function can also be kept as an interface of the project
+        sets = {}                                    # set of functions as bits -> (calls of each lambda, lambdas, methods); many calls share one
+        def decoded(held):
+            if held not in sets:
+                fs = [functions[k] for k, bit in enumerate(reversed(bin(held)[2:])) if bit == "1"]
+                lambdas = [f[1:] for f in fs if f[0] == "lambda"]
+                sets[held] = [self.invocations[f] for f in lambdas], lambdas, [t for f in fs if f[0] != "lambda" for t in f[1]]
+            return sets[held]
         for mid in range(self.s.n):
             for i, c in self.facts(mid).calls.items():
                 if c.name in NOT_INVOKING or c.name[0] == "<":
@@ -920,32 +965,36 @@ class FlowGraph(JdkTyping):
                 library = not self.targets(mid, i) or (mid, i) in self.open
                 if c.root and (library or any(self.s.m(t)[M_FLAGS] & F_ABSTRACT for t in self.targets(mid, i))) and not self.container(
                         self.typed(mid, c.where)[0]):
-                    for f in self.held_functions(mid, [c.root], bits, functions):
-                        self.invoke(mid, i, f)
+                    held = self.held_bits(mid, [c.root], bits)
+                    if held:
+                        calls, _, methods = decoded(held)
+                        site = (mid, i)
+                        for sites in calls:
+                            sites.append(site)
+                        if methods:
+                            out = self.s.targets_of[mid]
+                            out[i] = list(dict.fromkeys([*out[i], *methods]))
                 if library:                                   # list.forEach(show): the library runs the lambda with what it walks over
-                    for f in self.held_functions(mid, [r for r in c.roots if r], bits, functions):
-                        if f[0] == "lambda":
-                            self.invocations[f[1:]].append((mid, i))
-                            self.walked[f[1:]].append((mid, c.recv))
+                    held = self.held_bits(mid, [r for r in c.roots if r], bits)
+                    if held:
+                        calls, lambdas, _ = decoded(held)
+                        site, over = (mid, i), (mid, c.recv)
+                        for sites in calls:
+                            sites.append(site)
+                        for f in lambdas:
+                            self.walked[f].append(over)
 
-    def held_functions(self, mid, roots, bits, functions):
+    def held_bits(self, mid, roots, bits):
         held = 0
         for root in roots:
             for p in self.keepers(mid, root):
                 held |= bits.get(p, 0)
-        return [functions[k] for k in range(held.bit_length()) if held >> k & 1]
+        return held
 
     def container(self, name):
         """A library type that keeps objects: a call on it is not a call of a function that it keeps."""
         name = name.rsplit(".", 1)[-1]
         return name.endswith("[]") or bool({name, *JDK.get(name, "").split()} & {"Collection", "Map", "Iterable", "Iterator", "Optional", "Stream"})
-
-    def invoke(self, mid, i, function):
-        if function[0] == "lambda":
-            self.invocations[function[1:]].append((mid, i))
-        else:
-            out = self.s.targets_of[mid]
-            out[i] = list(dict.fromkeys([*out[i], *function[1]]))
 
     def can_hold(self, p):
         """Is it a place for a library object?"""
