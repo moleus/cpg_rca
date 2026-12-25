@@ -126,8 +126,11 @@ class FlowGraph:
         self.reflected = set()                 # classes that the code names by a literal: reflection can create them
         self.reflected_in = [set() for _ in parsed]
         looked_up = set()                      # names of methods in strings, in files that look methods up by name
+        lookup = any("?lookup" in p[6] for p in parsed)
         for fi, p in enumerate(parsed):
             for x in p[6]:
+                if x == "?lookup":
+                    continue
                 if x[0] == "#":
                     looked_up.add(x[1:])
                     continue
@@ -137,6 +140,7 @@ class FlowGraph:
                 if t >= 0:
                     self.reflected.add(t)
                     self.reflected_in[fi].add(t)
+        looked_up = looked_up if lookup else set()
         self.created = [m for t in self.reflected for m in snap.type_methods[t].get("<init>", ()) if not snap.m(m)[M_FLAGS] & F_CLINIT]
         self.invocable = [m for t in self.reflected for n, ms in snap.type_methods[t].items() if n[0] != "<" for m in ms if snap.m(m)[M_FLAGS] & F_PUBLIC]
         self.invocable += [m for ms in snap.type_methods for n in looked_up & ms.keys() for m in ms[n]]

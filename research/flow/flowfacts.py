@@ -854,8 +854,9 @@ def members(f, root):
             elif s and MEMBER_NAME.fullmatch(s):
                 members.add("#" + s)
         stack.extend(n.named_children)
+    named |= members                                  # names of methods: the file that looks them up can be another one
     if lookup:
-        named |= members
+        named.add("?lookup")
     return fields, results, limits, {slot for slot, (node, _, _) in enumerate(f.nodes) if node.type == "method_declaration" and any(
         c.type == "modifiers" and b"@Override" in c.text for c in node.children)}, named, parents, marks
 
