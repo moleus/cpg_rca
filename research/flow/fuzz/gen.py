@@ -56,6 +56,7 @@ class Class:
     def __init__(self, name, kind="class", outer=None, package=""):
         self.name, self.kind, self.outer, self.package = name, kind, outer, package
         self.members, self.heads, self.sup, self.impls, self.permits = [], "", None, [], []
+        self.private = set()        # fields that a subclass does not see
         self.fields = []            # (name, T, getter or None, setter or None, writable from outside)
         self.ctor, self.ops, self.impl, self.up = [], [], [], None
         self.abstract, self.done, self.local, self.names, self.params, self.constants = False, False, False, set(), "", []
@@ -106,10 +107,11 @@ class Context:
 
     def __init__(self, cls, static, variables, out, taken, this=True, loops=0, shared=False):
         self.cls, self.static, self.vars, self.out, self.this, self.loops = cls, static, list(variables), out, this, loops
+        self.shared = shared
         self.taken = taken if shared else set(taken)           # a lambda stands inside an expression: its names cannot be used again around it
 
     def block(self):
-        return Context(self.cls, self.static, self.vars, self.out, self.taken, self.this, self.loops)
+        return Context(self.cls, self.static, self.vars, self.out, self.taken, self.this, self.loops, self.shared)
 
     def code(self, statements=True):
         """The body of a lambda: only variables that never change are visible."""
@@ -179,15 +181,16 @@ class Gen:
             return "Function<" + self.tn(T[1], True) + ", " + self.tn(T[2], True) + ">"
         return {"list": "List", "deque": "Deque", "opt": "Optional", "ref": "AtomicReference", "sup": "Supplier", "set": "Set"}[k] + "<" + self.tn(T[1], True) + ">"
 
-    def name(self, c, pool=LOCALS):
+    def name(self, c, pool=LOCALS, avoid=""):
+        seen = c.taken | set(re.findall(r"\w+", avoid))
         x = self.r.choice(pool)
-        while x in c.taken:
+        while x in seen:
             x = self.r.choice(pool) + str(self.r.randint(2, 99))
         c.taken.add(x)
         return x
 
     def local(self, c, T, e, final=True, word=None):
-        x = self.name(c)
+        x = self.name(c, avoid=e)
         c.out.append("%s %s = %s;" % (word or self.tn(T), x, e))
         c.vars.append((x, T, final))
         return x
@@ -360,8 +363,8 @@ class Gen:
         elif k == "box":
             near = [(e + self.r.choice([".get()", ".value"]), S[2])]
         elif k == "o":
-            mine = c.cls in S[1].line() or c.cls is S[1]
-            for x, F, get, put, free in [f for t in S[1].line() for f in t.fields]:
+            for t, (x, F, get, put, free) in [(t, f) for t in S[1].line() for f in t.fields]:
+                mine = c.cls is t or x not in t.private and t in c.cls.line()
                 if get and (e != "this" or self.chance(0.5)):
                     near.append((("" if e == "this" and self.chance(0.6) and get not in ("",) else e + ".") + get + "()", F))
                 elif free or e == "this" and mine:
@@ -392,7 +395,7 @@ class Gen:
             if T == "char":
                 return '(%s + "k").charAt(0)' % a
         if S == "boolean" and T in ("int", "long", "double"):
-            return "(%s ? %s : %s)" % (e, self.mark(self.literal("int"), "int"), self.literal("int"))
+            return "(%s ? %s : %s)" % (a, self.mark(self.literal(T), T), self.literal(T))
         if S in ("int", "long", "char", "double"):
             if T in ("int", "char"):
                 return "(%s) %s" % (T, a)
@@ -464,12 +467,17 @@ class Gen:
             t.done = True
         return self.generic
 
+    def generic_array(self, T):
+        """Java cannot create an array of these."""
+        return not scalar(T) and (T[0] not in ("arr", "o", "sb") or T[0] == "arr" and self.generic_array(T[1]))
+
     def make(self, c, T, d):
         """A new object of a container type."""
         k, r = T[0], self.r
+        words = lambda: "<" + ("String, " if k == "map" else "") + self.tn(T[-1], True) + ">" if not scalar(T[-1]) or self.chance(0.2) else "<>"
         value = lambda S: self.gen(c, S, d - 1) if d > 0 else self.leaf(c, S)
         if k == "arr":
-            if c.out is not None and self.chance(0.25) and not (T[1][0] in ("list", "map", "box", "opt", "sup", "fun", "deque", "ref") and not scalar(T[1])):
+            if c.out is not None and self.chance(0.25) and not self.generic_array(T[1]):
                 x = self.name(c)
                 c.out.append("%s %s = new %s[%s]%s;" % (self.tn(T), x, self.tn(T[1]).split("[")[0], r.choice(["2", "3"]), "[]" * self.tn(T[1]).count("[]")))
                 i = self.name(c)
@@ -479,7 +487,7 @@ class Gen:
                 c.out += ["%s[%s] = %s;" % (x, i, self.gen(k, T[1], d - 1) if d > 0 else self.leaf(k, T[1])), "}"]
                 c.vars.append((x, T, True))
                 return x
-            if not scalar(T[1]) and T[1][0] in ("list", "map", "box", "opt", "sup", "fun", "deque", "ref"):
+            if self.generic_array(T[1]):
                 self.used.add("generic array")
                 return "%s.asArray(%s, %s)" % (self.arrays(), value(T[1]), value(T[1]))
             return "new %s {%s, %s}" % (self.tn(T), value(T[1]), value(T[1]))
@@ -491,7 +499,8 @@ class Gen:
                     self.stmt(c, "%s.add(%s)" % (x, value(T[1])))
                 c.vars.append((x, T, True))
                 return x
-            return r.choice(["new ArrayList<>(List.of(%s, %s))", "new ArrayList<>(Arrays.asList(%s, %s))", "Stream.of(%s, %s).collect(Collectors.toList())"][:3 if scalar(T[1]) else 2]) % (value(T[1]), value(T[1]))
+            return r.choice(["new ArrayList<>(List.of(%s, %s))", "new ArrayList<>(Arrays.asList(%s, %s))", "Stream.of(%s, %s).collect(Collectors.toList())"][:3 if scalar(T[1]) else 2]).replace(
+                "<>", words()) % (value(T[1]), value(T[1]))
         if k == "map":
             if c.out is not None and self.chance(0.4):
                 x = self.name(c)
@@ -500,17 +509,17 @@ class Gen:
                     self.stmt(c, '%s.put("%s", %s)' % (x, y, value(T[1])))
                 c.vars.append((x, T, True))
                 return x
-            return 'new HashMap<>(Map.of("a", %s, "b", %s))' % (value(T[1]), value(T[1]))
+            return 'new HashMap%s(Map.of("a", %s, "b", %s))' % (words(), value(T[1]), value(T[1]))
         if k == "deque":
-            return "new ArrayDeque<>(List.of(%s, %s))" % (value(T[1]), value(T[1]))
+            return "new ArrayDeque%s(List.of(%s, %s))" % (words(), value(T[1]), value(T[1]))
         if k == "opt":
             return "Optional.of(%s)" % value(T[1])
         if k == "ref":
-            return "new AtomicReference<>(%s)" % value(T[1])
+            return "new AtomicReference%s(%s)" % (words(), value(T[1]))
         if k == "sb":
             return "new StringBuilder(%s)" % value("String")
         if k == "box":
-            return "new %s<>(%s)" % (T[1].path, value(T[2]))
+            return "new %s%s(%s)" % (T[1].path, words(), value(T[2]))
         if k in ("sup", "fun"):
             return self.lambda_of(c, [T[1]] if k == "fun" else [], T[-1], d)
         return self.object(c, T[1], d)
@@ -597,6 +606,8 @@ class Gen:
         k = Context(t, True, [], None, [], False)
         for (x, F, get, put, free), way in zip(t.fields, ways):
             word = ("public " if free else r.choice(["private ", "private ", "protected "])) + self.tn(F) + " " + x
+            if word.startswith("private"):
+                t.private.add(x)
             if way == "init":
                 word += " = zz.P.init(%d, %s)" % (self.number(), self.gen(k, F, 1 if self.chance(0.3) else 0))
             t.members.append(word + ";")
@@ -620,7 +631,7 @@ class Gen:
                 m.first = "super(%s);" % ", ".join(self.mark(x, F) if scalar(F) and self.chance(0.3) else x for x, F in params[:len(up.ctor)])
             for (x, F, *_), (y, _) in zip(passed, params[len(up.ctor) if up else 0:]):
                 e = self.mark(y, F) if scalar(F) and self.chance(0.6) else y
-                self.stmt_line(m.lines, "this.%s = %s" % (x, e) if x == y or self.chance(0.5) else "%s = %s" % (x, e))
+                self.stmt_line(m.lines, "this.%s = %s" % (x, e) if x in seen or self.chance(0.5) else "%s = %s" % (x, e))
             if len(t.ctor) > 1 and self.chance(0.25) and not up and scalar(t.ctor[-1]):
                 self.count += 1
                 short = Method("public %s(%s)" % (t.name, ", ".join(self.tn(F) + " " + x for x, F in params[:-1])), self.number())
@@ -735,6 +746,7 @@ class Gen:
             u.fields.append(("own", F, None, None, False))
             u.ctor = [F]
             self.count += 1
+            u.private.add("own")
             u.members += ["private %s own;" % self.tn(F), "%s(%s own) { zz.P.enter(%d);\nthis.own = %s;\n}" % ("public " + u.name, self.tn(F), self.number(), self.mark("own", F))]
         for op in t.ops[:1] + [o for o in t.ops[1:] if self.chance(0.2)]:
             self.override(u, t, op, d)
@@ -762,7 +774,7 @@ class Gen:
         """One more method of a finished class, it reads the fields."""
         R = self.T()
         x = self.mname(t)
-        params = [("p", self.T())] if self.chance(0.5) else []
+        params = [("with", self.T())] if self.chance(0.5) else []
         self.define(t, x, params, R, False, lambda c: self.gen(c, R, d))
         t.ops.append([x, [p for _, p in params], R, True])
         return x, params, R
@@ -839,7 +851,7 @@ class Gen:
             y = r.choice("aabc")
             e = value(S[1])
             if S[1] in ("int", "String") and self.chance(0.3):
-                self.stmt(c, '%s.merge("%s", %s, %s)' % (h, y, e, r.choice(["(p, q) -> p + q", "(p, q) -> q"])))
+                self.stmt(c, '%s.merge("%s", %s, %s)' % (h, y, e, r.choice(["(one, two) -> one + two", "(one, two) -> two"])))
             elif self.chance(0.25):
                 k = c.code(False)
                 x = self.name(k)
@@ -904,7 +916,7 @@ class Gen:
             return self.stream(c, h + ".stream()", S[1], T, d)
         if k == "opt" and self.chance(0.6):
             e = self.lambda_of(c, [S[1]], T, max(d, 0))
-            return r.choice(["%s.map(%s).orElse(%s)", "%s.map(%s).orElseGet(() -> %s)"]) % (h, e, self.leaf(c.code(False), T))
+            return r.choice(["%s.%smap(%s).orElse(%s)", "%s.%smap(%s).orElseGet(() -> %s)"]) % (h, "" if scalar(T) else "<%s>" % self.tn(T), e, self.leaf(c.code(False), T))
         if k == "fun":
             e = "%s.apply(%s)" % (h, self.gen(c, S[1], d))
             return e if S[2] == T else self.convert(c, e, S[2], T)
@@ -1000,7 +1012,7 @@ class Gen:
             return '%s.map(%s -> %s).collect(Collectors.joining("%s"))' % (s, x, e, r.choice(["", ",", "-"]))
         s = "%s.map(%s -> %s)" % (s, x, e)
         if scalar(T) and end < 0.8:
-            return "%s.reduce(%s, (p, q) -> %s)" % (s, self.mark(self.literal(T), T), "(%s) (%s)" % (T, self.combine(T, "p", "q")) if T in ("char",) else self.combine(T, "p", "q"))
+            return "%s.reduce(%s, (one, two) -> %s)" % (s, self.mark(self.literal(T), T), "(%s) (%s)" % (T, self.combine(T, "one", "two")) if T in ("char",) else self.combine(T, "one", "two"))
         return "%s.findFirst().orElse(%s)" % (s, self.leaf(c, T))
 
     # ---------- what surrounds a change ----------
@@ -1584,15 +1596,15 @@ def enum_value(g, c, T, d):
         if g.chance(0.5):
             g.instance_method(t, 1)
     A, B = r.sample(t.constants_names, 2)
-    way = r.random()
+    way = r.random() * (1 if "N1" not in g.off else 0.3) if g.chance(0.7) else 0.9
     if way < 0.3:
         return "%s.%s.own" % (t.path, A)
     if way < 0.5:
-        return '%s.valueOf(%s ? "%s" : "%s").own' % (t.path, g.cond(c, d), A, B)
+        return '%s.valueOf(%s ? "%s" : "%s").own' % (t.path, g.atom(g.cond(c, d)), A, B)
     if way < 0.7:
         return "%s.values()[(%s) & 1].own" % (t.path, g.gen(c, "int", d))
     return "switch (%s ? %s.%s : %s.%s) {\ncase %s -> %s;\ncase %s -> %s;\ndefault -> %s;\n}" % (
-        g.cond(c, d), t.path, A, t.path, B, A, g.gen(c.code(False), T, d), B, g.gen(c.code(False), T, 0), g.leaf(c.code(False), T))
+        g.atom(g.cond(c, d)), t.path, A, t.path, B, A, g.gen(c.code(False), T, d), B, g.gen(c.code(False), T, 0), g.leaf(c.code(False), T))
 
 
 @production(0.8, tag="B1")
@@ -1643,8 +1655,10 @@ def resource(g, c, T, d, tag=""):
 
 @production(0.7, expr=True)
 def thread(g, c, T, d):
+    if not scalar(T) and (T[0] in ("sup", "fun") or T[0] == "o" and T[1].lam):
+        return None
     k = c.code(False)
-    return "CompletableFuture.supplyAsync(() -> %s, Runnable::run).%s" % (g.gen(k, T, d), g.r.choice(["join()", "thenApply(v -> v).join()", "getNow(null)"]))
+    return "CompletableFuture.%ssupplyAsync(() -> %s, Runnable::run).%s" % ("<%s>" % g.tn(T, True) if not scalar(T) or g.chance(0.5) else "", g.gen(k, T, d), g.r.choice(["join()", "thenApply(v -> v).join()", "getNow(null)"]))
 
 
 @production(1, expr=True)
@@ -1757,8 +1771,9 @@ def w_catch(g, c, h, S, body, d):
 def w_labeled(g, c, h, S, body, d):
     label = "part%d" % g.number()
     c.out.append("%s: {" % label)
-    c.out.append("if (%s) {\nbreak %s;\n}" % (g.cond(c, d), label))
-    body(c.block(), h)
+    b = c.block()
+    c.out.append("if (%s) {\nbreak %s;\n}" % (g.cond(b, d), label))
+    body(b, h)
     c.out.append("}")
 
 
@@ -1856,7 +1871,7 @@ def w_and(g, c, h, S, body, d):
     if way < 0.6:
         g.local(c, "boolean", "%s %s %s" % (g.atom(g.cond(c, d)), g.r.choice(["&&", "||"]), call))
     else:
-        g.local(c, "int", "%s ? %s : %s" % (g.cond(c, d), "(%s ? 1 : 2)" % call, "3"))
+        g.local(c, "int", "%s ? %s : %s" % (g.atom(g.cond(c, d)), "(%s ? 1 : 2)" % call, "3"))
 
 
 @wrapper(1)

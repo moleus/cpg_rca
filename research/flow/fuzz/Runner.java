@@ -117,7 +117,7 @@ public class Runner {
     }
 
     static String b64(String s) {
-        return Base64.getEncoder().encodeToString(s.getBytes(StandardCharsets.UTF_8));
+        return s.isEmpty() ? "=" : Base64.getEncoder().encodeToString(s.getBytes(StandardCharsets.UTF_8));
     }
 
     static String un64(String s) {
