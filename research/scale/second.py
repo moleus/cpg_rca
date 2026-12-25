@@ -14,6 +14,7 @@ Prefix flat-: neither the first list nor the text model knows the graph. Prefix 
 
 import argparse
 import csv
+import json
 from pathlib import Path
 
 import lightgbm as lgb
@@ -131,6 +132,15 @@ def main():
                 t = unread(whole, v.split("-")[0]) if a.unread and not v.endswith("-read") else whole
                 w.writerow([project, key, int(t["part"][0]), float(t["distance"][0]), v, train.rank_of(s, t["hit"]), int((t["hit"] & ~np.isnan(t["s_flat"])).any())])
                 tops += [(key, v, k + 1, int(t["method"][j])) for k, j in enumerate(np.argsort(-s, kind="stable")[:a.save_top])]
+    if a.unread:
+        lists = {}
+        for key, v, _, m in tops:
+            lists.setdefault((key, v), []).append(m)
+        answers = {key: [int(m) for m in t["method"][np.argsort(t["a_llm"], kind="stable")][:int((t["a_llm"] < 90).sum())]] for _, key, t in cases["test"]}
+        with (a.out / f"top-again-{a.fold}.jsonl").open("w") as h:
+            for (key, v), ms in lists.items():
+                if v in ("flat-words", "flat-all"):
+                    h.write(json.dumps({"case": key, "variant": v, "top": answers[key][:10] + ms[:NEW]}) + "\n")
     pq.write_table(pa.table({n: list(c) for n, c in zip(("case", "variant", "place", "method"), zip(*tops))}), a.out / f"tops-{a.fold}.parquet", compression="zstd")
 
 

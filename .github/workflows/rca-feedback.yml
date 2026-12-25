@@ -22,6 +22,7 @@ jobs:
       fit: ${{ steps.plan.outputs.fit }}
       test: ${{ steps.plan.outputs.test }}
       extra: ${{ steps.plan.outputs.extra }}
+      packs: ${{ steps.plan.outputs.packs }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,7 +33,7 @@ jobs:
           import json
           c = json.load(open("research/scale/FEEDBACK.json"))
           print("projects=" + json.dumps(list(json.load(open("research/scale/projects.json"))["sealed"])))
-          for k in ("tables", "ranks", "ready", "fit", "test", "extra"):
+          for k in ("tables", "ranks", "ready", "fit", "test", "extra", "packs"):
               print(f"{k}={c[k]}")
           PY
 
@@ -93,5 +94,37 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: second-${{ matrix.fold }}
+          path: out
+          retention-days: 60
+
+  packs:
+    needs: [plan, second]
+    if: always() && needs.second.result == 'success' && needs.plan.outputs.packs == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 19
+      matrix:
+        name: ${{ fromJson(needs.plan.outputs.projects) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/scale
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download ${{ needs.plan.outputs.tables }} -R "$GITHUB_REPOSITORY" -p "*-${{ matrix.name }}-*" -D data
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -p 'second-*' -D tops
+          cat research/scale/LLM_CASES*.txt > cases.txt
+          python research/scale/packs.py --name '${{ matrix.name }}' --tops tops --labels data --work work --out out --cases cases.txt
+          gzip -9 out/*.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packs-${{ matrix.name }}
           path: out
           retention-days: 60

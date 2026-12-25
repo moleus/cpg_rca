@@ -132,3 +132,14 @@ proxy for the cause. Reports come from users, developers and test runs.
     projects. The stored answers for them were read in study 14, but no quantity of this study was computed on them.
 18. Controls: `words` (closeness without the graph) is the reference, not `base`, because methods of the class of a good answer are good candidates for
     any reader. `mixed` permutes the graph columns between methods of one file.
+19. Exploration on the 1,200 bugs. Ranking again for the final order does not help: the order of the model itself is better in Top-10 (408 against 383 to 405).
+    Closeness in the graph helps to choose what to read next. Bugs with the cause among the 30 methods already read plus 30 new ones: next of the first
+    list 602, new ones chosen by `words` 625, by `all` (words, both first lists, closeness in the graph) 663; `all` against `words` +69/-31, p = 2e-4;
+    with graph columns permuted inside files 645.
+20. Frozen: `second.py --unread`, parameters of this commit, arms `flat-words` and `flat-all`, fitted on the 1,200 bugs without the project of the test bug.
+    Second reading: the same model and prompt as in study 14 gets 40 methods, its own ten answers first, then 30 new ones, and orders the ten most likely.
+    One call per bug and arm. An empty or failed answer is asked again and never stored.
+21. Primary test on the 1,475 bugs: Top-10 after the second reading, `all` against `words`, exact paired test, two sided. Expected from the exploration:
+    3.2 points more coverage, so 2 to 3 points in Top-10. Secondary, in this order: (a) coverage of the 60 methods, `all` against `words`; (b) Top-10 of the
+    chain with the graph against the first reading without the graph; (c) Top-1 and Top-5 of the primary pair; (d) the same on the bugs with the cause one call
+    away and farther. Refuted if the primary p is above 0.05 or the sign is negative.
