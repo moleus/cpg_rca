@@ -14,9 +14,9 @@ import scala.collection.mutable
       val every = cpg.all.collect { case n: CfgNode => n }.toList
       def in(n: CfgNode, r: Array[String]) =
         n.file.name.headOption.exists(f => f == r(2) || f.endsWith("/" + r(2))) && n.lineNumber.exists(l => l >= r(4).toInt && l <= r(5).toInt)
-      def arguments(c: Call) = c.argument.collect { case n: CfgNode => n }.toList
+      def arguments(c: Call): List[CfgNode] = c.argument.collect { case n: CfgNode => n }.toList
       val logs = rows.filter(_(1) == "LOG")
-      val first = every.collect { case c: Call if logs.exists(r => in(c, Array(r(0), r(1), r(2), r(3), r(3), r(3)))) => c }.flatMap(arguments).distinct
+      val first: List[CfgNode] = every.collect { case c: Call if logs.exists(r => in(c, Array(r(0), r(1), r(2), r(3), r(3), r(3)))) => c }.flatMap(arguments).distinct
       // The engine does not go on from a node that is a source into the called method, so nodes on the border of a method are not sources here.
       val inner = every.filter {
         case c: Call => !Iterator(c).callee(NoResolve).exists(m => !m.isExternal)
@@ -24,13 +24,14 @@ import scala.collection.mutable
         case _ => true
       }
       val seen = mutable.Set[Long]()
-      var sinks = first
-      var all = first
+      var sinks: List[CfgNode] = first
+      var all: List[CfgNode] = first
       var round = 0
       while (sinks.nonEmpty && round < 10) {
-        val fresh = (sinks ++ sinks.iterator.reachableBy(inner.iterator).toList).filter(n => seen.add(n.id))
-        val calls = fresh.map(_.method).distinct.flatMap(m => Iterator(m).callIn(NoResolve).toList)
-        val conditions = (fresh ++ calls).iterator.controlledBy.collect { case n: CfgNode => n }.toList
+        val fresh: List[CfgNode] = (sinks ++ sinks.iterator.reachableBy(inner.iterator).toList).filter(n => seen.add(n.id))
+        val calls: List[Call] = fresh.map(_.method).distinct.flatMap(m => Iterator(m).callIn(NoResolve).toList)
+        val run: List[CfgNode] = fresh ++ calls
+        val conditions: List[CfgNode] = run.iterator.controlledBy.collect { case n: CfgNode => n }.toList
         sinks = (conditions ++ conditions.collect { case c: Call => c }.flatMap(arguments)).distinct.filter(n => !seen(n.id))
         all = (all ++ sinks).distinct
         round += 1
