@@ -1684,6 +1684,7 @@ class FlowGraph:
         self.before = {}                               # method -> line up to which preceding() has looked
         self.link, self.fields, self.barred, self.only, self.real = {}, {}, barred, only, real
         self.at, self.starts = None, starts
+        self.cut = 0                                   # places left unwalked because they are farther than the limit
         self.site_memo = {}                            # method -> sites(); it does not depend on the cost, only on what this walk was given
         for mid, line, whole, cost in starts:
             self.start(mid, line, whole, cost)
@@ -1696,7 +1697,8 @@ class FlowGraph:
             cost, _, node = heapq.heappop(self.heap)
             if cost > self.best.get(node, 1e9):
                 continue
-            if cost > limit:
+            if cost > limit:                            # say so: what lies farther is not in the answer
+                self.cut = 1 + len(self.heap)
                 break
             budget -= 1
             self.at = node
