@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  # research/flow/RANDOM: from=, minutes=, machines= (at most 6), probe= (1: with fuzz/trial.py, half: on the machines with an even number), faults= (minutes), coverage= (1), shrink= (minutes), off= (constructs that are switched off), task= (run, reduce, faults, coverage)
+  # research/flow/RANDOM: from=, minutes=, machines= (at most 6), probe= (1: with fuzz/trial.py, half: on the machines with an even number), faults= (minutes), coverage= (1), calls= (1), shrink= (minutes), off= (constructs that are switched off), task= (run, reduce, faults, coverage)
   plan:
     runs-on: ubuntu-24.04
     outputs:
@@ -59,7 +59,7 @@ jobs:
           fi
           javac -d classes research/flow/fuzz/Runner.java research/flow/fuzz/zz/P.java
           if [ ${{ matrix.machine }} = 0 ]; then       # the marks of the programs are proved by execution, then the graph is checked on them
-            python research/flow/cases/run_cases.py 50 51 52 53 > out/run_cases.txt 2>&1 || true
+            python research/flow/cases/run_cases.py 50 51 52 53 54 > out/run_cases.txt 2>&1 || true
             python research/flow/check_cases.py > out/check_cases.txt 2>&1 || true
             [ -z "$FUZZ_FLOW" ] || python $FUZZ_FLOW/check_cases.py > out/check_cases_probe.txt 2>&1 || true
           fi
@@ -78,6 +78,10 @@ jobs:
                 seconds=$((faults * 60)) 2> out/faults-${{ matrix.machine }}-$i.txt &
             done
             wait
+          fi
+          if [ "${calls:-0}" = 1 ]; then               # every argument of every method of common JDK classes, and the table of results
+            env -u FUZZ_FLOW python research/flow/fuzz/calls.py out/calls-${{ matrix.machine }}.data part=${{ matrix.machine }}/${machines:-6} > out/calls-${{ matrix.machine }}.txt 2>&1 || true
+            [ ${{ matrix.machine }} != 0 ] || env -u FUZZ_FLOW python research/flow/fuzz/library.py all > out/library.txt 2>&1 || true
           fi
           env -u FUZZ_FLOW timeout 900 python research/flow/fuzz/attribute.py out out/attribution.json || true
           tail -n 40 out/*.txt
