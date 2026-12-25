@@ -1,0 +1,1 @@
+{"feature": "stream.map(List::of).findFirst().get().get(0)", "comment": "The only method of the project with the name get(int) says nothing about the result of get on a value of unknown type."}
