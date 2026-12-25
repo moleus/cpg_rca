@@ -11,6 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
+from scipy import stats
 
 MISS = 10 ** 6
 
@@ -60,7 +61,8 @@ def main():
         print(f"  read {k:3d}: covers {(y <= k).sum():4d} against {(x <= k).sum():4d}; the same without the graph needs {n:.0f} methods, x{n / k:.2f} "
               f"[{np.quantile(ratio, 0.025):.2f}; {np.quantile(ratio, 0.975):.2f}]", end="")
         by = np.bincount(where, (y <= k).astype(float) - (x <= k), len(names))
-        print(f"; projects better {(by > 0).sum()}, worse {(by < 0).sum()}, p by project {(np.abs(flips @ by) >= abs(by.sum()) - 1e-9).mean():.2g}")
+        win, loss = int(((y <= k) & (x > k)).sum()), int(((x <= k) & (y > k)).sum())
+        print(f"; +{win}/-{loss} p={stats.binomtest(win, win + loss).pvalue if win + loss else 1:.2g}; projects better {(by > 0).sum()}, worse {(by < 0).sum()}, p by project {(np.abs(flips @ by) >= abs(by.sum()) - 1e-9).mean():.2g}")
 
 
 if __name__ == "__main__":

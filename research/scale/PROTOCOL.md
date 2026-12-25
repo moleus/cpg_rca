@@ -166,3 +166,12 @@ proxy for the cause. Reports come from users, developers and test runs.
     sided. Second: the same with 30 new ones. Expected from the 919 bugs: 12% against 7%, and 23% against 17%. Refuted if p of the primary is above 0.05 or the sign is
     negative. The number of bugs is not known at this moment; with fewer than 150 bugs left after the first reading the result is reported as undecided.
 29. Also, without a model: Top-10 of `full` and of `turn` against `flat` on all hard fresh bugs, exact paired test. Descriptive.
+30. Result of 28: 448 bugs with something observed, 216 without a cause in the first reading, 31 repositories. 10 new methods: 45 against 33, +23/-11, p = 0.058.
+    30 new methods: 78 against 65, +30/-17, p = 0.079. By the rule of 28 the check is not passed. The sign and the size agree with the test of 21 (5.6 points against
+    5.3; the list without the graph needs x2.0 [1.2; 2.7] methods), and the sample is small. With 20 and 40 new methods p is 0.003 and 0.002; these lengths were not
+    registered and prove nothing. Closeness in the graph against the permuted control: 45 and 40, not significant.
+    Result of 29: 711 hard bugs of 43 repositories, Top-10 253 for `flat`, 278 for `full` (+54/-29, p = 0.008), 279 for `turn` (+41/-15, p = 7e-4). The main result
+    of the sealed test repeats on repositories that no step of the work has used.
+31. Registered before any call: second reading of the 448 fresh bugs, arms `words` and `all`, as in 20. One bug set is too small for a difference of 2 points, so the
+    primary is the pooled Top-10 on the 1,475 bugs of 21 and these 448, exact paired test, and the same with signs flipped by project. The fresh part is reported alone
+    next to it whatever its sign is.
