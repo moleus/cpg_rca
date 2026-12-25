@@ -113,7 +113,7 @@ def study(loader, r, fixed):
         out[name], out[name + "_size"] = places(near, truth, seen, len(readable)), len(near)
     if out["flow"]:
         best = min((cost[t], t) for t in truth if t in cost)[1]
-        nodes = [x for x in graph.best if x[0] != "F" and x[1] == best]
+        nodes = [x for x in graph.best if x[0] not in "FHGKP" and x[1] == best]
         if nodes:
             short = lambda x: x[0] + ":" + (snap.type_facts(x[1][0])[0] + "." + x[1][1] if x[0] == "F" else snap.type_facts(snap.m_type[x[1]])[0] + "."
                                             + snap.m(x[1])[M_NAME] + "".join("/" + str(y) for y in x[2:]))

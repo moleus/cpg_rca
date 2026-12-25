@@ -157,7 +157,7 @@ class FlowGraph:
                         self.implicit[c] += self.construct(up, 0)
         # Many calls can run the same long list of methods (every equals of the project), so a list is stored once, as a group.
         self.groups, self.group_ids, self.steps, self.member_of, self.group_callers = [], {}, [], defaultdict(list), defaultdict(list)
-        self.object_groups, self.entry_groups = {}, {}
+        self.object_groups, self.entry_groups, self.implied_memo, self.element_memo = {}, {}, {}, {}
         self.lib, self.hidden = {}, {}         # call -> groups that the library can run; method -> groups that the language runs
         self.inside = defaultdict(set)         # method -> classes declared inside it
         for t, m in self.encl.items():
@@ -689,9 +689,8 @@ class FlowGraph:
             for a in atoms:
                 if (a[0] == "s" or a[0] == "i") and a not in seen:
                     seen.add(a)
-                    ms = self.texts(mid, a[1]) if a[0] == "s" else self.elements(mid, a[1])
-                    if ms:
-                        hidden[self.group(ms)] = None
+                    hidden[self.implied(mid, a)] = None
+        hidden.pop(-1, None)
         for g in hidden:
             self.group_callers[g].append((mid, -1))
         self.hidden[mid] = tuple(hidden)
@@ -727,6 +726,20 @@ class FlowGraph:
             for m in dict.fromkeys(key):
                 self.member_of[m].append(g)
         return g
+
+    def implied(self, mid, atom):
+        """Group of the methods that turn an object into text or give its elements, -1 when there are none."""
+        key = (mid, atom)
+        if key not in self.implied_memo:
+            if atom[0] == "s":
+                ms = self.texts(mid, atom[1])
+            else:
+                kind = self.typed(mid, atom[1])[0:3:2] + (tuple(self.held(mid, atom[1])),)     # many loops go over the same type
+                ms = self.element_memo.get(kind)
+                if ms is None:
+                    ms = self.element_memo[kind] = self.elements(mid, atom[1])
+            self.implied_memo[key] = self.group(ms)
+        return self.implied_memo[key]
 
     def object_group(self, name, tid=-1):
         if (name, tid) not in self.object_groups:
@@ -1340,13 +1353,13 @@ class FlowGraph:
                     if not self.targets(mid, i) and i in self.facts(mid).calls:
                         self.push(("C", mid, i, up), cost + STEP["raise"])
             elif k == "s":
-                ms = self.texts(mid, a[1])
-                if ms:
-                    self.push(("G", self.group(ms)), cost + STEP["text"] + 0.5 * math.log2(len(ms)))
+                g = self.implied(mid, a)
+                if g >= 0:
+                    self.push(("G", g), cost + STEP["text"] + 0.5 * math.log2(len(self.groups[g])))
             elif k == "i":
-                ms = self.elements(mid, a[1])
-                if ms:
-                    self.push(("G", self.group(ms)), cost + STEP["call"] + 0.5 * math.log2(len(ms)))
+                g = self.implied(mid, a)
+                if g >= 0:
+                    self.push(("G", g), cost + STEP["call"] + 0.5 * math.log2(len(self.groups[g])))
             elif k == "l":
                 for t in self.targets(mid, a[1]):
                     self.push(("U", t, a[2]), cost + STEP["call"])

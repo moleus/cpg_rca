@@ -109,7 +109,7 @@ def study(job):
         label = lambda m: snap.type_facts(snap.m_type[m])[0] + "." + snap.m(m)[M_NAME]
         real = {(here[u], here[v]) for u, v, _ in run["edges"]} if run["edges"] else set()
         real = {(u, v) for u, v in real if u >= 0 and v >= 0 and u != v}
-        ours = {(c, m) for m, cs in graph.callers.items() for c, _ in cs}
+        ours = {(u, v) for u, v in real if graph.can_call(u, v)}
         lost = sorted(real - ours)
         library = [(u, v) for u, v in lost if snap.m(v)[M_NAME] in ("hashCode", "equals", "compare", "compareTo", "toString", "iterator", "next", "hasNext", "close", "run",
                                                                     "call", "apply", "accept", "test", "get") or graph.outside(snap.m_type[v])]
