@@ -301,3 +301,24 @@ methods, a walk from suspicious methods. `mixed`: as `graph` with the edge targe
 Primary: `graph_p10` against `flat_p10`, exact McNemar p < 0.05 in both seed sets and sign flips by project p < 0.05 in at least one.
 Expected: gain at 10 % at least 20 bugs net; gain at `pkg` at least 15; the gain at 30 % is smaller than at 3 %; `mixed_p10` keeps less than half of the gain at 10 %.
 Each expectation is refuted if it fails in both seed sets; the primary one if it fails in either.
+
+### Result (run 51750817796)
+
+Hard bugs with the cause in Top-10 (of 620), seed set 1 / 2. The set also changes which methods are recorded. p: exact McNemar, then sign flips by project.
+
+| recorded methods | flat | graph | won / lost | p | by project |
+|---|---|---|---|---|---|
+| none (T, TG) | 252 / 250 | 288 / 284 | | | |
+| 3 % | 262 / 262 | 298 / 303 | 62/26, 68/27 | 2e-4 / 3e-5 | 0.007 / 0.002 |
+| 10 % (primary) | 298 / 283 | 326 / 340 | 61/33, 87/30 | 0.005 / 1e-7 | 0.020 / 0.001 |
+| 30 % | 351 / 335 | 380 / 382 | 58/29, 71/24 | 0.003 / 2e-6 | 0.020 / 0.0002 |
+| called from another package, 21 % | 306 / 305 | 340 / 350 | 75/41, 79/34 | 0.002 / 3e-5 | 0.027 / 0.007 |
+| all (TAS, TGAS) | 437 / 440 | 437 / 434 | | | |
+
+Verdicts. Primary: passed in both sets. Gain at 10 % at least 20 (28 / 57) and at `pkg` at least 15 (34 / 45): held. Gain at 30 % smaller than at 3 %: held in set 1 (29 against
+36), failed in set 2 (47 against 41); not refuted by the rule, not supported either. `mixed_p10` below half of the gain: 22 of 28 in set 1 (failed), 18 of 57 in set 2 (held); `graph_p10`
+against `mixed_p10` +6 (p = 0.56) and +39 (p = 2e-4). So at 10 % it stays open how much comes from the exact edges and how much from the file-level structure of the graph.
+The gain holds when the cause itself is not recorded: 10 % +24 / +49, 30 % +26 / +31, `pkg` +31 / +45, all p < 0.01.
+Top-1: a gain only at 30 % (+19, p = 0.04; +26, p = 0.004; by project 0.14 / 0.03).
+With 30 % of the methods recorded in the failing and the normal runs, the ranker with the graph reaches the level of the complete record of the failing run alone (378 / 376).
+Recording everything is still much better: `graph_pkg` loses 97 / 90 bugs net to TAS. Limits: random choice of methods, not a tuned one; a normal run is a developer test.
