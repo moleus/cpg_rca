@@ -1,0 +1,95 @@
+name: RCA cause on the pruned graph
+
+on:
+  push:
+    branches:
+      - research/rca-dataflow-2026-12-25
+    paths:
+      - research/flow/LAST
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  table:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        pack: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
+      - run: |
+          gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n 'fixtures-d4j-${{ matrix.pack }}' -D packs
+          i=0
+          for run in 51654410774 51666407002 51674342629; do i=$((i+1)); gh run download $run -R "$GITHUB_REPOSITORY" -p 'records-*' -D records/$i; done
+          mkdir -p state
+          BENCH_STATE=state python research/flow/last.py table tables records packs/*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: table-${{ matrix.pack }}
+          path: tables
+
+  rank:
+    needs: table
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        pool: [all, logs10, logs30, ran]
+        variant: [ts, tsg, tsn, tsgn, gn]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy lightgbm==4.6.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: table-*
+          path: tables
+      - run: python research/flow/last.py rank tables ranks ${{ matrix.pool }} ${{ matrix.variant }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: last-${{ matrix.pool }}-${{ matrix.variant }}
+          path: ranks
+
+  report:
+    needs: rank
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: last-*
+          path: ranks
+      - run: python research/flow/last.py report ranks | tee last.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: last-report
+          path: last.txt

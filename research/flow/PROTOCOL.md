@@ -14,3 +14,19 @@ Expected.
 2. Primary: `flow` is better than `full`, McNemar and by project p < 0.05.
 3. `turnflow` is better than `turn`, McNemar p < 0.05.
 4. The gain is not limited to causes one call away: among bugs whose cause is two or more calls away `flow` is better than `flat` with p < 0.05 (`full` was not).
+
+# Rules written before the last-stage run (2026-12-25, 15:40 MSK)
+
+Question: does the repaired graph find the cause when it is used as intended, first to remove what did not run, then to order the rest. `last.py`, 818 bugs of Defects4J.
+The graph itself was corrected on real calls of the same bugs (does the graph have a call that happened), not on the place of the cause; no weight of the walk was tuned on the place.
+Every project is judged by models trained on the other 16. No names of the failing test are used, only its message and the observed line.
+
+Methods to choose from: all; what stays after pruning when 10 or 30 % of the methods write a log line (which methods, is decided by a hash of the name; whether the line is there,
+by the real run); the executed methods. Features: text (t), form and stack (s), distances (g), share of normal runs that execute the method (n).
+A cause that pruning removed counts as not found. Place: worst among equal scores.
+
+Primary, on the hard bugs, cause in the first 5, exact McNemar and sign flips by project, both p < 0.05:
+H1. After pruning at 10 % the graph adds to the text: `logs10.tsg` better than `logs10.ts`.
+H2. Pruning helps: `logs10.tsg` better than `all.tsg`.
+H3. The graph adds to the text and the normal runs: `logs10.tsgn` better than `logs10.tsn`.
+Everything else in the report is a description.

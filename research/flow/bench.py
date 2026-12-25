@@ -26,6 +26,7 @@ import sys
 import threading
 import time
 import traceback
+import types
 import zipfile
 from pathlib import Path
 
@@ -108,63 +109,80 @@ class Happened:
         return pair in self.links or self.snap.path(pair[0]).startswith("T/")
 
 
-def study(store, name, detail=False, quick=False):
-    """The walk of one bug. Returns a small record; with detail also a text. quick leaves out the walks inside the executed methods."""
+def opened(store, name):
+    """One bug with its graph: methods as numbers, the observed places, the truth, what ran."""
     from flowgraph import FlowGraph, starts_of
-    from javafacts import F_ABSTRACT, F_CLINIT, F_FIELD, M_END, M_FLAGS, M_NAME, M_START
+    from javafacts import F_ABSTRACT, F_FIELD, M_FLAGS, M_NAME, M_START
     from snapshot import Snapshot
-    t0 = time.time()
-    b = store.bug(name)
+    x = types.SimpleNamespace(b=store.bug(name), t0=time.time())
+    b = x.b
     facts = [store.facts(s) for _, s in b["files"]]
-    snap = Snapshot([(p, f[0]) for (p, _), f in zip(b["files"], facts)])
+    x.snap = snap = Snapshot([(p, f[0]) for (p, _), f in zip(b["files"], facts)])
     snap.build(False)
-    graph = FlowGraph(snap, [f[1] for f in facts])
-    label = lambda m: snap.type_facts(snap.m_type[m])[0] + "." + snap.m(m)[M_NAME]
-    cuts, ranks, gone = {}, {}, set()
+    x.graph = graph = FlowGraph(snap, [f[1] for f in facts])
+    x.label = lambda m: snap.type_facts(snap.m_type[m])[0] + "." + snap.m(m)[M_NAME]
     ids = {(snap.path(m), snap.m(m)[M_START], snap.m(m)[M_NAME]): m for m in range(snap.n)}
-    out = io.StringIO()
+    x.tests = {m for m in range(snap.n) if snap.path(m).startswith("T/")}
+    x.parts = {p for ps in graph.implicit.values() for p in ps}
+    x.barred, x.homes, x.seen, x.ran, x.real, skip = set(), set(), set(), set(), set(), set()
     if "stack" in b:
         here = [ids.get(tuple(k), -1) for k in b["methods"]]
-        truth, ran = {here[t] for t in b["truth"]} - {-1}, {here[k] for k in b["ran"]} - {-1}
-        real = {(here[u], here[v]) for u, v in b["edges"]}
-        real = {(u, v) for u, v in real if u >= 0 and v >= 0 and u != v}
-        starts, known, seen, top = [], {}, set(), True
+        x.truth, x.ran = {here[t] for t in b["truth"]} - {-1}, {here[k] for k in b["ran"]} - {-1}
+        x.real = {(here[u], here[v]) for u, v in b["edges"] if here[u] >= 0 and here[v] >= 0 and here[u] != here[v]}
+        x.starts, x.known, top = [], {}, True
         for block in b["stack"]:
             before = None
             for cls, method, line in block:
                 mid = snap.find_frame(cls, method, line)
                 if mid < 0:
                     continue
-                starts.append((mid, line, top, 0.0 if top else min(0.2 * len(starts), 3)))
+                x.starts.append((mid, line, top, 0.0 if top else min(0.2 * len(x.starts), 3)))
                 top = False
                 if before is not None:
-                    known.setdefault(before[0], (mid, line, before[1]))
+                    x.known.setdefault(before[0], (mid, line, before[1]))
                 before = (mid, snap.m(mid)[M_NAME])
-                seen.add(mid)
-        if not starts:
+                x.seen.add(mid)
+        if not x.starts:
             cls, method = b["trigger"]
             for m in range(snap.n):
                 if snap.m(m)[M_NAME] == method and snap.path(m) == "T/" + cls.replace(".", "/") + ".java":
-                    starts.append((m, 0, True, 0.0))
-                    seen.add(m)
-        homes = {snap.path(m) for m in seen}
+                    x.starts.append((m, 0, True, 0.0))
+                    x.seen.add(m)
+        x.homes = {snap.path(m) for m in x.seen}
         test = snap.type_id.get(b["trigger"][0], -1)
-        homes |= {snap.files[snap.types[t][0]][0] for t in (graph.line(test) if test >= 0 else ())}
-        barred = {m for m in range(snap.n) if snap.path(m).startswith("T/") and snap.path(m) not in homes}
-        cost = graph.slice(starts, known, barred=barred)
-        skip = set()
-        lost = sorted((u, v) for u, v in real if not graph.can_call(u, v) and not through_test(graph, u, v))
+        x.homes |= {snap.files[snap.types[t][0]][0] for t in (graph.line(test) if test >= 0 else ())}
+        x.barred = {m for m in x.tests if snap.path(m) not in x.homes}
     else:
         import features
         case = features.Case(snap, [s for _, s in b["files"]], features.FileCache(), b["observed"], "", None)
-        starts, known = starts_of(case.frames(), case.emitters())
-        truth = {ids.get(tuple(k), -1) for k in b["truth"]} - {-1}
-        ran, real, lost = set(), set(), []
-        cost = graph.slice(starts, known)
-        skip = {s[0] for s in starts}
-    tests = {m for m in range(snap.n) if snap.path(m).startswith("T/")}
-    parts = {p for ps in graph.implicit.values() for p in ps}
-    good = {m for m in range(snap.n) if not snap.path(m).startswith("T/") and not snap.m(m)[M_FLAGS] & (F_ABSTRACT | F_FIELD)} - skip
+        x.starts, x.known = starts_of(case.frames(), case.emitters())
+        x.truth = {ids.get(tuple(k), -1) for k in b["truth"]} - {-1}
+        skip = {s[0] for s in x.starts}
+    x.roots = [m for m in range(snap.n) if snap.path(m) in x.homes]
+    x.good = {m for m in range(snap.n) if m not in x.tests and not snap.m(m)[M_FLAGS] & (F_ABSTRACT | F_FIELD)} - skip
+    return x
+
+
+def pruned(x, share):
+    """Methods that stay when `share` % of the methods write a log line and the lines of the failing run are known. The real run gives the lines."""
+    import prune
+    import zlib
+    from javafacts import F_CLINIT, M_FLAGS
+    logged = {m for m in x.good if not x.snap.m(m)[M_FLAGS] & F_CLINIT       # the record has no static blocks
+              and zlib.crc32(f"{x.label(m)}/{len(x.snap.m(m)[2])}".encode()) % 100 < share}
+    return prune.possible(x.graph, x.roots, logged - x.ran, logged & x.ran) & x.good
+
+
+def study(store, name, detail=False, quick=False):
+    """The walk of one bug. Returns a small record; with detail also a text. quick leaves out the walks inside the executed methods."""
+    from javafacts import M_START
+    x = opened(store, name)
+    b, snap, graph, label, truth, ran, real, seen = x.b, x.snap, x.graph, x.label, x.truth, x.ran, x.real, x.seen
+    starts, known, barred, tests, parts, good, t0 = x.starts, x.known, x.barred, x.tests, x.parts, x.good, x.t0
+    cuts, ranks, gone = {}, {}, set()
+    out = io.StringIO()
+    cost = graph.slice(starts, known, barred=barred)
+    lost = sorted((u, v) for u, v in real if not graph.can_call(u, v) and not through_test(graph, u, v))
     silent = graph.silent()
     inner = {}
     if ran and not quick:
@@ -176,12 +194,8 @@ def study(store, name, detail=False, quick=False):
         track = {m: c for m, c in graph.slice(starts, known, barred=barred, only=ran | seen | tests | parts, real=Happened(links, snap)).items() if m in good and m in ran}
     if ran:
         graph.real = None
-        import prune
-        import zlib
-        roots = [m for m in range(snap.n) if snap.path(m) in homes]
         for share in (10, 30) if quick else (0, 3, 10, 30, 100):
-            logged = {m for m in good if not snap.m(m)[M_FLAGS] & F_CLINIT and zlib.crc32(f"{label(m)}/{len(snap.m(m)[2])}".encode()) % 100 < share}
-            kept = prune.possible(graph, roots, logged - ran, logged & ran) & good
+            kept = pruned(x, share)
             cuts[str(share)] = (len(kept), bool(truth & kept), len(ran & good - kept))
             gone |= ran & good - kept
             if share in (10, 30):
@@ -215,19 +229,9 @@ def study(store, name, detail=False, quick=False):
 
 def calls(store, name):
     """Stage one: which real calls are missing in the graph, and what the graph knows about the place. Returns [(caller -> callee, explanation)] and counts."""
-    from flowgraph import FlowGraph
     from javafacts import M_NAME, M_START
-    from snapshot import Snapshot
-    b = store.bug(name)
-    facts = [store.facts(s) for _, s in b["files"]]
-    snap = Snapshot([(p, f[0]) for (p, _), f in zip(b["files"], facts)])
-    snap.build(False)
-    graph = FlowGraph(snap, [f[1] for f in facts])
-    label = lambda m: snap.type_facts(snap.m_type[m])[0] + "." + snap.m(m)[M_NAME]
-    ids = {(snap.path(m), snap.m(m)[M_START], snap.m(m)[M_NAME]): m for m in range(snap.n)}
-    here = [ids.get(tuple(k), -1) for k in b["methods"]]
-    real = {(here[u], here[v]) for u, v in b["edges"]}
-    real = {(u, v) for u, v in real if u >= 0 and v >= 0 and u != v}
+    x = opened(store, name)
+    b, snap, graph, label, real = x.b, x.snap, x.graph, x.label, x.real
     sha = dict(b["files"])
     out = []
     for u, v in sorted(real):
