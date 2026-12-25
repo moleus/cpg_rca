@@ -283,3 +283,10 @@ All three expectations held in both seed sets: the permuted control changes noth
 20 % and 18 %. Ten runs keep about half. By project (sign flips over 17 projects): 10 runs p = 0.012 / 0.044, 100 runs 0.001 / 0.003, all 0.004 / 0.007.
 Limits: the gain is concentrated, Closure and JxPath give 29 of the 61 won bugs net in seed set 1; methods are sampled independently, so real runs, whose methods come in
 groups, carry less information per run and the needed number may be larger; tests of one project are more alike in purpose than production requests are.
+
+### Against the known method alone (computed after the results, no rule written before)
+
+Comparing a failing run with normal runs is an old idea (spectrum-based fault localization). Plain Ochiai on the same 620 hard bugs, worst rank for ties: Top-1 87,
+Top-10 328. TAS: 176 / 173 and 437 / 440, Top-10 won / lost 136/27 and 139/27, p below 1e-17, by project 0.0001. The gain over the known formula comes from joining it
+with the stack, the message and the entry point in one trained ranker. TA, which needs no normal runs, is also above Ochiai: 378 / 376, p = 0.001, by project 0.005. T, without any
+recorded run, is below it: 252 / 250. Part of the gain is the breaking of ties, which Ochiai leaves to the reader.
