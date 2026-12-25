@@ -1,0 +1,57 @@
+name: A faster build gives the same output
+
+on:
+  push:
+    branches:
+      - research/rca-constructs-2026-12-25
+    paths:
+      - research/flow/BENCH_SAME
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  same:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [d4j, apache]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
+      - name: Golden output of the code before the change, checked with the code after it
+        run: |
+          if [ ${{ matrix.set }} = d4j ]; then
+            for i in 0 1 2 3 4 5 6 7 8 9; do gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n "fixtures-d4j-$i" -D packs/$i; done
+          else
+            for p in kafka zookeeper; do gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n "fixtures-apache-$p" -D packs/$p; done
+          fi
+          mkdir base out && git archive "$(cat research/flow/BENCH_SAME)" research/flow research/scale | tar x -C base
+          files=$([ ${{ matrix.set }} = d4j ] && ls packs/*/*.zip || (ls packs/kafka/*.zip | head -6; ls packs/zookeeper/*.zip | head -6))
+          BENCH_STATE=$(mktemp -d) python base/research/flow/golden.py save out/before.json $files
+          BENCH_STATE=$(mktemp -d) python research/flow/golden.py check out/before.json $files | tee out/golden.txt
+      - name: Building time per Apache bug, before the construct fixes and now
+        if: matrix.set == 'apache' && !cancelled()
+        run: |
+          mkdir old && git archive cc6dce03a0e486d22ff788970bd298e9608f5a39 research/flow research/scale | tar x -C old
+          cp research/flow/bench.py old/research/flow/bench.py
+          for code in old/research research; do
+            echo "== $code"; BENCH_STATE=$(mktemp -d) python research/flow/build_time.py $PWD/$code/flow $PWD/'packs/*/*.zip' 8 2>/dev/null | tee out/time-${code%%/*}.txt
+          done 2>&1
+          true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: same-${{ matrix.set }}
+          path: out
