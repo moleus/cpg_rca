@@ -891,6 +891,8 @@ class FlowGraph:
                 found[self.streams[way]] = None
             if "read" in ways and ("deserializ" in name.lower() or name in ("clone", "get", "getObject")):
                 self.revives.add(mid)
+            if not self.targets(mid, i) and self.may_write(mid, c):
+                found[self.streams["write"]] = None
             for x in dict.fromkeys(c.shapes + (c.where,) if name != "<init>" else c.shapes):
                 found.update(dict.fromkeys(self.touched(mid, name, x, x is c.where)))
             if c.where[:1] == "^" or c.where == "" and (mid, i) in self.open:       # the library parent calls what its child overrides
@@ -908,6 +910,22 @@ class FlowGraph:
         t = self.named(written, at, mid) if written and at >= 0 else -1
         names = self.lib_ups(t) if t >= 0 else {written.split(".")[-1]}
         return not written or bool(names & OBJECT_STREAMS)
+
+    def may_write(self, mid, c):
+        """A call of a library outside java.* and javax.* that gets a serializable object of the project, or a value of unknown type."""
+        owner, _, at = self.typed(mid, c.where) if c.where else ("", (), -1)
+        if not owner or at < 0 or owner in WIDER or owner in FINAL or self.named(owner, at, mid) >= 0 or self.standard(owner, at):
+            return False
+        return any(self.writable(mid, x) for x in c.shapes)
+
+    def writable(self, mid, shape):
+        name, _, at = self.typed(mid, shape)
+        if shape == "0":
+            return False
+        if not name or name == "Object":
+            return True
+        t = self.named(name, at, mid) if at >= 0 else -1
+        return t >= 0 and any(u in self.serial_set for u in self.tree(t))
 
     def serializes(self, mid, c, name):
         """Ways in which a library call writes and reads objects without a stream of the program: SerializationUtils.clone, MarshalledObject.get."""

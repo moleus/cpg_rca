@@ -39,7 +39,7 @@ jobs:
           git clone -q https://github.com/opalj/JCG /tmp/jcg-suite && git -C /tmp/jcg-suite checkout -q 4737aac8c2
           python research/flow/joern/jcg.py sources /tmp/jcg-suite /tmp/jcgset/src
       - name: Programs are proven by execution
-        run: python research/flow/cases/run_cases.py | tail -5
+        run: python research/flow/cases/run_cases.py | grep -v " PASS$"
       - name: Programs in the graph
         run: python research/flow/check_cases.py || true
       - name: Public call graph suite
@@ -57,44 +57,14 @@ jobs:
           for code in base/research/flow research/flow; do
             echo "== $code"; BENCH_STATE=$(mktemp -d) BENCH_JOBS=3 BENCH_VIEW= python -I /tmp/quick.py $PWD/$code
           done
-      - name: Twenty bugs in detail, before and after
-        run: |
-          cat > /tmp/places.py <<'PY'
-          import glob, json, os, sys, time
-          os.environ["BENCH_VIEW"] = "line"
-          sys.setrecursionlimit(20000)
-          code, out = sys.argv[1:]
-          sys.path[:0] = [code, code + "/../scale"]
-          import bench
-          store = bench.Store(glob.glob("packs/*/*.zip"), 10 ** 9)
-          store.fresh()
-
-          def record(n):
-              x = bench.opened(store, n)
-              targets = sum(len(ts) for all_ts in x.snap.targets_of.values() for ts in all_ts)
-              t = time.process_time()
-              r = bench.study(store, n, quick=True)[0]
-              return n, {"targets": targets, "reached": r["size"], "place": r["place"], "ran_place": r["ran_place"], "lost": len(r["lost"]),
-                         "gone": sum(v[2] for v in r["cuts"].values()), "cpu": round(time.process_time() - t, 2)}
-          rows = dict(bench.split(open("research/flow/QUICK.txt").read().split(), 3, record))
-          json.dump(rows, open(out, "w"), indent=1)
-          PY
-          mkdir out
-          for code in base research; do BENCH_STATE=$(mktemp -d) python -I /tmp/places.py $PWD/$([ $code = base ] && echo base/)research/flow out/$code.json; done
-          python3 - <<'PY'
-          import json
-          a, b = json.load(open("out/base.json")), json.load(open("out/research.json"))
-          print("bug | targets | reached | place | executed place | cpu s")
-          for n in a:
-              print(n, *[f"{a[n][k]} -> {b[n][k]}" for k in ("targets", "reached", "place", "ran_place", "cpu")], "lost", b[n]["lost"], "gone", b[n]["gone"], sep=" | ")
-          print("cpu total", round(sum(r["cpu"] for r in a.values()), 1), "->", round(sum(r["cpu"] for r in b.values()), 1))
-          PY
       - name: Golden output, then save the new one
         run: |
+          mkdir -p out
           BENCH_STATE=$(mktemp -d) python research/flow/golden.py check research/flow/GOLDEN.json packs/*/*.zip || true
           BENCH_STATE=$(mktemp -d) python research/flow/golden.py save out/GOLDEN.json packs/*/*.zip
       - uses: actions/upload-artifact@v4
         with:
           name: gate
           path: out
+
 

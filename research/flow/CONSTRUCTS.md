@@ -2,13 +2,15 @@
 
 Every named node kind of tree-sitter-java 0.23.5 (142 kinds): what it means for data flow, conditions or calls, which program in `cases/` checks it, and whether the graph passes.
 
-A program passes when every `CAUSE` method is in the slice of the `LOG` line and no `NOT` method is. `cases/run_cases.py` proves the marks by execution (all 257 programs, Java 21 with preview features). `check_cases.py` checks the graph: causes 312, lost 8, of them reached as a forgotten update 3; unrelated 286, taken by mistake 10.
+A program passes when every `CAUSE` method is in the slice of the `LOG` line and no `NOT` method is. `cases/run_cases.py` proves the marks by execution (all 266 programs, Java 21 with preview features). `check_cases.py` checks the graph: causes 321, lost 8, of them reached as a forgotten update 3; unrelated 295, taken by mistake 10.
 
-The first check of the programs 118-249 (commit `a9cd958` of the graph) found 29 errors. 26 are corrected, 3 are left as limitations. Of the 140 programs from 118 on, 134 pass now. The older programs that still fail are unchanged: 59 and 73 (an update that nobody wrote) and the extra methods of 29, 46-49, 51, 68, 76, 81, 109.
+The first check of the programs 118-249 (commit `a9cd958` of the graph) found 29 errors. 26 are corrected, 3 are left as limitations. Of the 149 programs from 118 on, 143 pass now. The older programs that still fail are unchanged: 59 and 73 (an update that nobody wrote) and the extra methods of 29, 46-49, 51, 68, 76, 81, 109.
 
 A pass means this one program passes.
 
-What a library may call on a project object (programs 250-257): a lambda or a method that it can see. A private method without an annotation, a serialization hook (only an object stream or a library that serializes by itself calls it) and a method without an access modifier under a library parent of another package are left out. `lib/` in a program is compiled but not given to the graph.
+What a library may call on a project object (programs 250-257 and 406-408): a lambda or a method that it can see. A private method without an annotation, a serialization hook (only an object stream or a library that serializes by itself calls it) and a method without an access modifier whose library superclasses are all of java.* or javax.* are left out; a private setter stays, Jackson calls it. A subclass of an object stream is a stream; `SealedObject`, `SignedObject` and `MarshalledObject` of the JDK serialize by themselves; a library outside the JDK that gets a serializable object can write it (it is not assumed to read it). `lib/` in a program is compiled but not given to the graph.
+
+The programs 400-408 come from the proof work: each showed a cause that the graph lost.
 
 ## Node kinds
 
@@ -159,7 +161,7 @@ What a library may call on a project object (programs 250-257): a lambda or a me
 
 ## Known limitations
 
-Besides the three below: a lambda kept in a variable is followed to calls on a variable, a field or an interface of the project that hold it, and to library methods that get it. A switch has one condition for all its arms: every label and guard belongs to it.
+Besides the three below: a lambda kept in a variable is followed to calls on a variable, a field or an interface of the project that hold it, and to library methods that get it. A switch has one condition for all its arms: every label and guard belongs to it. A call can end with an exception only when the project code under it has a `throw` or `assert`; an exception of a library or of the machine is not modelled, so a `catch` does not depend on such a call (Gson-8 of Defects4J is reached only as a forgotten update for this reason; before, a path went through a private test helper that no library can call).
 
 ### B20. `(x) = v` is a parse error of tree-sitter-java 0.23.5
 
