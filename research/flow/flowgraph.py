@@ -212,6 +212,12 @@ class FlowGraph:
                     for t in ts:
                         self.callers[t].append((mid, i))
         self.loaders = defaultdict(list)       # static initializer -> (method, ctrl) of the places that load its class
+        self.field_values = defaultdict(list)  # field -> (method, roots of the objects that it writes there)
+        for mid in range(snap.n):
+            for recv, field, roots in self.facts(mid).kept:
+                p = self.place(mid, recv, field) if roots else None
+                if p and p[0] == "F":
+                    self.field_values[p[1]].append((mid, roots))
         for mid in range(snap.n):
             self.index(mid)
             self.note_loads(mid)
@@ -1498,33 +1504,43 @@ class FlowGraph:
         else:
             self.changed[place[1:]].append(change)
 
-    def holders(self, mid, root, depth=0):
-        """Variables and fields that hold the object named by root, followed through local aliases, getters and containers."""
-        if depth > 4:
+    def holders(self, mid, root, seen=None):
+        """Variables and fields that hold the object named by root, followed through local aliases, fields, getters and containers."""
+        seen = set() if seen is None else seen
+        if (mid, root) in seen:
             return set()
+        seen.add((mid, root))
         out = set()
         if root[0] == "f":
             p = self.place(mid, root[1], root[2])
-            return {p} if p else out
+            if not p:
+                return out
+            out.add(p)
+            for m, roots in self.field_values.get(p[1], ()) if p[0] == "F" else ():      # two fields can hold one object
+                for r in roots:
+                    out |= self.holders(m, r, seen)
+            return out
         F = self.facts(mid)
         if root[0] == "c" and F.calls.get(root[1]) and F.calls[root[1]].name == "<init>":
             if not self.targets(mid, root[1]):
                 for r in F.calls[root[1]].roots:
                     if r:
-                        out |= self.holders(mid, r, depth + 1)
+                        out |= self.holders(mid, r, seen)
             return out
         if root[0] == "v":
             out.add(("L", mid, root[1]))
             for a in sorted(F.aliases.get(root[1], ()), key=repr):
                 if a != root:
-                    out |= self.holders(mid, a, depth + 1)
+                    out |= self.holders(mid, a, seen)
             return out
         c = F.calls.get(root[1])
         ts = self.targets(mid, root[1])
-        for t in ts[:8]:
+        for t in ts:
             out |= self.getter(t)
-        if (not ts or (mid, root[1]) in self.open) and c is not None and c.root and (c.name in KEEP or c.name.startswith(PART)):
-            out |= self.holders(mid, c.root, depth + 1)
+        if (not ts or (mid, root[1]) in self.open) and c is not None:       # a library call can return a part of its receiver or an argument
+            for r in (c.root,) + c.roots:
+                if r:
+                    out |= self.holders(mid, r, seen)
         return out
 
     def getter(self, t):
@@ -1533,12 +1549,12 @@ class FlowGraph:
             out = set()
             for d in self.facts(t).returns:
                 for a in d.atoms:
-                    if len(d.atoms) <= 2 and a[0] == "f":
+                    if a[0] == "f":
                         p = self.place(t, a[1], a[2])
                         if p and p[0] == "F":
                             out.add(p)
                     elif len(d.atoms) == 1 and a[0] in "vc":
-                        out |= {p for p in self.holders(t, a, 2) if p[0] == "F"}
+                        out |= {p for p in self.holders(t, a) if p[0] == "F"}
             self.getters[t] = out
         return self.getters[t]
 
@@ -1557,9 +1573,10 @@ class FlowGraph:
     def kept(self, t, name):
         """Fields that keep the object of a parameter and whose content is changed through the field."""
         out = []
-        for w in self.facts(t).writes:
-            if w.atoms == {("v", name)}:
-                p = self.place(t, w.recv, w.name)
+        F = self.facts(t)
+        for recv, field, roots in F.kept:
+            if any(r == ("v", name) or r[0] == "c" and ("v", name) in F.calls[r[1]].roots and not self.targets(t, r[1]) for r in roots if r[0] != "c" or r[1] in F.calls):
+                p = self.place(t, recv, field)
                 if p and p[0] == "F" and any(c[3] for c in self.writers.get(p[1], ())):
                     out.append(p[1])
         return out

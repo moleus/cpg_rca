@@ -28,8 +28,8 @@ Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
 Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line witness", defaults=((),))   # witness: m() written as <T>m()
 Spot = namedtuple("Spot", "start end atoms ctrl")
-Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints loops swallowed risky")
-EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {}, [], (set(), set()), [])
+Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints loops swallowed risky kept")
+EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {}, [], (set(), set()), [], [])
 EMPTY = frozenset()
 CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
 MEMBER_NAME = re.compile(r"[a-z_$][\w$]*")
@@ -141,6 +141,7 @@ class Method:
         self.matched = EMPTY, set()                       # value that the patterns read now test: atoms, objects
         self.values, self.yielded = {}, []                # switch -> atoms of its value; (atoms, ctrl, shape) of the values of arms
         self.swallowed = set(), set()                     # calls and throws (their numbers) whose exceptions a catch of everything takes
+        self.kept = []                                    # (receiver, field, roots of the objects that are written into it)
         self.risky = []                                   # Def of the operands of every operator that can throw
         self.loops = []                                   # (first line, last line) of every loop
         self.aliases = {}                                 # variable -> roots of the objects it can be
@@ -169,6 +170,7 @@ class Method:
                 if v is not None:
                     self.visit(v, ())
                     self.writes.append(Write("", text(d.child_by_field_name("name")), self.uses(v), (), d.start_point[0] + 1))
+                    self.kept.append(("", text(d.child_by_field_name("name")), tuple(self.objects(v))))
                     self.spot(node, self.writes[-1].atoms, ())
         elif node.type in ("formal_parameters", "formal_parameter", "spread_parameter"):
             pass
@@ -184,7 +186,7 @@ class Method:
             self.assign_components(params, node)          # after its body the parameters become the fields
         self.fill_values()
         self.facts = Facts(params, self.types, self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores,
-                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints, self.loops, self.swallowed, self.risky)
+                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints, self.loops, self.swallowed, self.risky, self.kept)
 
     def fill_values(self):
         """Replace every mark ('w', switch) by the value of that switch."""
@@ -455,6 +457,8 @@ class Method:
                 self.alias(x, value)
         elif r[0] == "f":
             self.writes.append(Write(r[1], r[2], atoms, ctrl, line))
+            if value is not None and not inside:
+                self.kept.append((r[1], r[2], tuple(self.objects(value))))
 
     # ---------- statements ----------
     def visit(self, n, ctrl):
