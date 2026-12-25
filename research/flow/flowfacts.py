@@ -846,7 +846,7 @@ def members(f, root):
         elif n.type == "object_creation_expression" and n.id in f.class_of:
             parents[f.class_of[n.id]] = [type_args(n.child_by_field_name("type"))]
             extending.add(f.class_of[n.id])                       # or an interface: then it keeps more, not less
-        elif n.type == "field_declaration":
+        elif n.type in ("field_declaration", "constant_declaration"):      # the second is a field of an interface
             hidden = any(x.type == "private" for c in n.children if c.type == "modifiers" for x in c.children)
             private.update((ti, text(d.child_by_field_name("name"))) for d in n.children_by_field_name("declarator") if hidden)
             a = type_args(n.child_by_field_name("type"))
