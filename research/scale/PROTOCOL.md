@@ -152,3 +152,6 @@ proxy for the cause. Reports come from users, developers and test runs.
     for `flat-all` (765 against 769), so Top-10 close to 577 and p below 0.05; Top-1 above 292, because the first reading of `turn` already had 287.
 24. Result of 23, 1,475 bugs: the graph in both steps 578, no graph in any step 548, +86/-56, p = 0.015, the prediction holds. Top-1 307 against 292, not
     significant (p = 0.26). The chain with the graph only in the second step has 577, so one use of the graph is enough.
+25. Descriptive, defined after the tests 21 and 23 were read (only the coverage with 30 new methods was registered, 21a): reading saved at equal coverage,
+    `budget.py`. Bugs without a cause among the first 30 methods. The same comparison on the 1,200 exploration bugs is shown next to it; the arms were chosen
+    there by coverage with 30 new methods, so it is not an independent replication.

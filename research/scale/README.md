@@ -86,6 +86,18 @@ results: PROTOCOL 16 to 24. Design chosen on 1,200 bugs, tested once on 1,475 ot
 | cause among the 60 methods read, 769 against 709 | +90/-30 | 4e-8 | +4.1 |
 | two readings with the graph against one reading without it | +129/-33 | 1e-14 | +6.5 [+4.4; +8.3] |
 
+How much reading the graph saves (`budget.py`, descriptive). Only bugs without a cause among the 30 methods of the first reading; "needs" is the number of
+new methods that the list without the graph must show to contain as many causes, with a 95% interval by project.
+
+| new methods | 919 test bugs, cause shown: no graph / graph | needs | projects better/worse, p | 704 exploration bugs | needs |
+|---:|---:|---|---|---:|---|
+| 10 | 62 / 111 | x2.1 [1.7; 2.6] | 15/1, 2e-4 | 55 / 76 | x1.6 [1.2; 1.9] |
+| 20 | 110 / 162 | x1.65 [1.4; 1.9] | 15/1, < 1e-4 | 95 / 129 | x1.5 [1.3; 1.8] |
+| 30 | 152 / 213 | x1.7 [1.4; 1.9] | 17/2, 2e-4 | 129 / 167 | x1.6 [1.3; 1.8] |
+| 60 | 240 / 279 | x1.35 [1.2; 1.65] | 13/4, 9e-3 | 196 / 235 | x1.5 [1.3; 1.9] |
+
+For the first list the saving is smaller: 1,540 against 1,456 of 3,824 bugs with 30 methods, x1.20 [1.13; 1.27].
+
 The gain sits in Top-10; Top-1 to Top-5 do not differ between the two chains of two readings. Two readings show 70 methods instead of 30, so compare them
 with each other. When the new methods contain the cause, the model finds it in 58 to 65% of the cases. Flipping signs by project gives p = 0.066 and 0.059.
 With graph columns permuted inside files, the coverage falls from 749 to 713 (p = 2e-4) for closeness to the answers alone; when the first list that knows
