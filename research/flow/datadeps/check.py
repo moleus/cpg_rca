@@ -128,11 +128,13 @@ class Walk(FlowGraph):
 
 
 class Happened:
-    def __init__(self, links, roots):
-        self.links, self.roots = links, roots
+    """unseen: methods of the stack that the record does not have, their class is not among the instrumented ones; their calls are not known."""
+
+    def __init__(self, links, roots, unseen=()):
+        self.links, self.roots, self.unseen = links, roots, unseen
 
     def __contains__(self, pair):
-        return pair in self.links or pair[1] in self.roots
+        return pair in self.links or pair[1] in self.roots or bool(self.unseen) and (pair[0] in self.unseen or pair[1] in self.unseen)
 
 
 class Bug:
@@ -418,7 +420,7 @@ class Bug:
             if not starts:
                 y["verdict"] = "no start"
                 continue
-            real, key = Happened(links, roots), (calls, tuple(starts), tuple(sorted(known.items())))
+            real, key = Happened(links, roots, seen - ran), (calls, tuple(starts), tuple(sorted(known.items())))
             if key not in walks:
                 cost = g.slice(starts, known, only=ran | seen, real=real)
                 g.real = real

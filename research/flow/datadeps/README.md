@@ -70,3 +70,4 @@ A new error needs a minimal program that is proven by execution. An error of the
 7. Check: mutants that keep the class of the test from loading are not judged, JUnit does not say where that failed.
 8. Check: the result was lost when a process pool of Python hung; every bug is a process of its own now.
 9. Check: `super.put(x)` and a condition on a line of its own had no element.
+10. Check: a class of the tests of Closure is loaded from another place and is not recorded; when such a method is in the stack trace, its calls count as possible.
