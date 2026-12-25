@@ -3,6 +3,7 @@
 stack: the walk follows only the callers of the stack trace, although an earlier run of the same method wrote the value
 roots: pruning starts at the method where the request enters, although the object was created before the request
 exit:  System.exit ends the program before the log line
+frame: the number in the name of an anonymous class, Main$2, is not the number that the compiler gives
 """
 
 import subprocess
@@ -19,7 +20,7 @@ import prune
 from check_cases import owner
 from check_prune import executed, record
 from flowgraph import FlowGraph
-from javafacts import M_NAME
+from javafacts import M_END, M_NAME, M_START
 from snapshot import Snapshot
 
 SERVICE = """public class Main {
@@ -60,6 +61,32 @@ EXIT = """public class Main {
 
     static boolean closed() {
         return false;
+    }
+}
+"""
+
+ANONYMOUS = """public class Main {
+    static class Inner {
+        Runnable a = new Runnable() {
+            public void run() {
+            }
+        };
+    }
+
+    static Runnable b = new Runnable() {
+        public void run() {
+        }
+    };
+
+    static Runnable c = new Runnable() {
+        public void run() {
+            StackTraceElement here = new Throwable().getStackTrace()[0];
+            System.out.println(here.getClassName() + " " + here.getMethodName() + " " + here.getLineNumber());
+        }
+    };
+
+    public static void main(String[] args) {
+        c.run();
     }
 }
 """
@@ -116,6 +143,19 @@ def leave(tmp):
     return out[0] != out[1], reached
 
 
+def frame(tmp):
+    folder = Path(tmp) / "anonymous"
+    folder.mkdir()
+    (folder / "Main.java").write_text(ANONYMOUS)
+    text = subprocess.run(["java", "-XX:TieredStopAtLevel=1", str(folder / "Main.java")], capture_output=True, text=True, timeout=110).stdout.split()
+    name, method, line = text[0], text[1], int(text[2])
+    snap, _, _ = built({"Main.java": ANONYMOUS.encode()})
+    m = snap.find_frame(name, method, line)
+    first, last = snap.m(m)[M_START], snap.m(m)[M_END]
+    print(f"frame: {name}.{method}:{line} is taken for the method in lines {first}-{last}, right {first <= line <= last}")
+    return first <= line <= last
+
+
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
-        stack(), roots(tmp), leave(tmp)
+        stack(), roots(tmp), leave(tmp), frame(tmp)

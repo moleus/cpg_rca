@@ -1,0 +1,1 @@
+{"feature": "a condition inside try decides whether catch runs", "comment": "the exception comes from a library call that stands under the condition"}
