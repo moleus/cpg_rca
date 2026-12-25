@@ -16,13 +16,14 @@ env:
   PYTHONUNBUFFERED: '1'
 
 jobs:
-  # research/flow/datadeps/RUN: parts=N, args=arguments of run.py
+  # research/flow/datadeps/RUN: parts=N, args=arguments of run.py, graph=commit whose graph is checked right after the recording
   plan:
     runs-on: ubuntu-24.04
     outputs:
       parts: ${{ steps.p.outputs.parts }}
       count: ${{ steps.p.outputs.count }}
       args: ${{ steps.p.outputs.args }}
+      graph: ${{ steps.p.outputs.graph }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,6 +33,7 @@ jobs:
           n=$(sed -n 's/^parts=//p' research/flow/datadeps/RUN)
           echo "count=$n" >> "$GITHUB_OUTPUT"
           echo "parts=[$(seq -s, 0 $((n-1)))]" >> "$GITHUB_OUTPUT"
+          echo "graph=$(sed -n 's/^graph=//p' research/flow/datadeps/RUN)" >> "$GITHUB_OUTPUT"
           echo "args=$(sed -n 's/^args=//p' research/flow/datadeps/RUN)" >> "$GITHUB_OUTPUT"
 
   record:
@@ -78,3 +80,42 @@ jobs:
           path: out
           retention-days: 30
           compression-level: 0
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.graph }}
+          path: other
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - name: Check
+        env:
+          FLOW_DIR: ${{ github.workspace }}/other/research/flow
+          JOBS: '4'
+        run: |
+          mkdir -p results
+          g=${{ needs.plan.outputs.graph }}
+          python research/flow/datadeps/check.py "results/${g:0:9}-${{ github.run_id }}-${{ matrix.part }}.json" out/*.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: check-${{ matrix.part }}
+          path: results
+          retention-days: 30
+
+  report:
+    needs: [plan, record]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/flow/datadeps
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -p 'check-*' -D results
+          python3 research/flow/datadeps/report.py $(find results -name '*.json') | tee report.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: report.txt

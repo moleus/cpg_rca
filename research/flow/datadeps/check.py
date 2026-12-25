@@ -32,6 +32,7 @@ EXCUSED = ("TIME", "java.lang.OutOfMemoryError", "java.lang.StackOverflowError")
 class Walk(FlowGraph):
     """The graph with a walk that can be limited to data: no conditions, no reasons why a method runs, no exceptions."""
     data_only = False
+    statements = property(lambda self: self.__dict__.setdefault("kept_statements", {}))
     used = frozenset()                # calls that the walk used without a node of their own
 
     def push(self, node, cost):
@@ -69,52 +70,55 @@ class Walk(FlowGraph):
 
     def uses_line(self, m, line):
         """Did the last walk use the statement that holds the line? None when the graph has no element there."""
-        F, best = self.facts(m), self.best
+        if (m, line) not in self.statements:
+            real, self.real = self.real, None
+            self.statements[m, line] = self.statement(m, line)
+            self.real = real
+        nodes, calls = self.statements[m, line]
+        return None if not nodes and not calls else any(n in self.best for n in nodes) or any(c in self.used for c in calls)
+
+    def statement(self, m, line):
+        """Nodes of the walk and calls that stand for the smallest statement with the line."""
+        F, nodes, calls = self.facts(m), set(), set()
         spots = [s for s in F.spots if s.start <= line <= s.end]
         size = min((s.end - s.start for s in spots), default=0)
         spots = [s for s in spots if s.end - s.start == size]
         a, b = min((s.start for s in spots), default=line), max((s.end for s in spots), default=line)
-        some, either = False, lambda *node: (*node, True) in best or (*node, False) in best
 
-        def held(root):
-            for p in self.holders(m, root):
-                if (p[0] == "F" and p in best) or p[0] == "L" and (either("L", p[1], p[2]) or p[2] in self.facts(p[1]).params and ("M", p[1], self.facts(p[1]).params.index(p[2])) in best):
-                    return True
-            return False
+        def either(*node):
+            nodes.update(((*node, True), (*node, False)))
+
+        def content(p):
+            if p and p[0] == "F":
+                nodes.add(p)
+            elif p:
+                either("L", p[1], p[2])
+                if p[2] in self.facts(p[1]).params:
+                    nodes.add(("M", p[1], self.facts(p[1]).params.index(p[2])))
         for v, ds in F.defs.items():
-            for d in ds:
-                if a <= d.line <= b:
-                    some = True
-                    if either("L", m, v):
-                        return True
+            if any(a <= d.line <= b for d in ds):
+                either("L", m, v)
         for w in F.writes:
             if a <= w.line <= b:
-                some, p = True, self.place(m, w.recv, w.name)
-                if p and (p in best if p[0] == "F" else either("L", p[1], p[2])):
-                    return True
-        for node, ds in (("R", F.returns), ("X", F.throws)):
-            for d in ds:
-                if a <= d.line <= b:
-                    some = True
-                    if (node, m) in best:
-                        return True
+                content(self.place(m, w.recv, w.name))
+        nodes.update((k, m) for k, ds in (("R", F.returns), ("X", F.throws)) if any(a <= d.line <= b for d in ds))
         for i, c in F.calls.items():
             if a <= c.line <= b:
-                some = True
-                if either("C", m, i) or either("Y", m, i) or (m, i) in self.used:
-                    return True
-                if any(r and held(r) for r in (c.root,) + (c.roots if c.name in FILL else ())):
-                    return True
+                either("C", m, i)
+                either("Y", m, i)
+                calls.add((m, i))
+                for r in (c.root,) + (c.roots if c.name in FILL else ()):
+                    for p in self.holders(m, r) if r else ():
+                        content(p)
         for s in spots:
             for k, atoms in enumerate(F.conds):
                 if atoms == s.atoms:
-                    some = True
-                    if either("Q", m, k):
-                        return True
+                    either("Q", m, k)
         for root, atoms, ctrl in F.stores:
-            if any(atoms <= s.atoms or not atoms for s in spots) and held(root):
-                return True
-        return False if some else None
+            if any(atoms <= s.atoms or not atoms for s in spots):
+                for p in self.holders(m, root):
+                    content(p)
+        return nodes, calls
 
 
 class Happened:
@@ -482,7 +486,7 @@ def work(job):
         out = {"name": name, "status": "ok", "data": data, "mutants": b.mutants(), "tried": r.get("tried"), "seconds": [round(x, 1) for x in laps + [time.time() - t0]], "record_seconds": r.get("seconds"),
                "mutation": r.get("mutation", "")[-300:], "weak": r.get("weak")}
         print(name, len(out["data"]["distinct"]), "pairs", len(out["data"]["lost"]), "lost;", len(out["mutants"]), "mutants", collections.Counter(m.get("verdict") for m in out["mutants"]),
-              out["seconds"], "s", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss >> 10, "MB", flush=True)
+              "graph, pairs, mutants", out["seconds"], "s", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss >> 10, "MB", flush=True)
         return out
     except Exception:
         traceback.print_exc()

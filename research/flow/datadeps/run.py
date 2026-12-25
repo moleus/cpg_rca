@@ -121,6 +121,8 @@ def study(name, limit, jobs):
         r["rows"] = record.used(rows, run)
         r.update({k: run[k] for k in ("calls", "data", "via")})
         lap("data")
+        tests = Path(shutil.copytree(tests, scratch / "tests"))                      # the build with mutants of Mockito deletes them
+        tail = tail.replace(f":{classes}:", f":{classes}:{tests}:")
         r["mutants"], r["mrows"], r["mcalls"] = [], {}, []
         r["status"] = "ok"
         try:
@@ -147,7 +149,7 @@ def mutants(r, rows, run, project, work, scratch, classes, tests, tail, test, li
         args.write_text("\n".join(str(p) for p in sorted(root.rglob("*.java")) if p.name not in ("module-info.java", "package-info.java")))
         shutil.rmtree(changed, ignore_errors=True)
         changed.mkdir()
-        more, code = sh([D4J / "major/bin/major", "-nowarn", "-g", "-source", "8", "-target", "8", "-encoding", "UTF-8", "-cp", export(work, "cp.compile"), "-d", changed, f"@{args}"], timeout=600, cwd=work,
+        more, code = sh([D4J / "major/bin/major", "-nowarn", "-g", "-source", "8", "-target", "8", "-encoding", "UTF-8", "-cp", export(work, "cp.compile") + ":" + tail, "-d", changed, f"@{args}"], timeout=600, cwd=work,
                         env=dict(os.environ, MML=f"mml:{work / '.mml/default.mml.bin'}"))
         out += "\nMAJOR " + more[:1000]
     if code or not changed.exists():
