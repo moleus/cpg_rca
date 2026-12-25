@@ -521,6 +521,14 @@ class Method:
             return False, ()
         if t in ("type_pattern", "record_pattern_component"):
             self.pattern(n, ctrl)
+        if t == "record_pattern":
+            i, tested = self.f.anon[n.id], self.matched
+            line = n.start_point[0] + 1
+            self.calls[i] = Call("<components>", "T:" + base_type(inner(n)), tested[0], (), ctrl, None, (), (), False, line)
+            self.matched = tested[0] | {("c", i)}, tested[1]          # a binding inside is what an accessor returns
+            result = self.generic(n, ctrl)
+            self.matched = tested
+            return result
         if t == "yield_statement":
             value = inner(n)
             self.visit(value, ctrl)

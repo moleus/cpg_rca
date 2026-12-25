@@ -249,6 +249,9 @@ class FlowGraph:
 
     def find(self, mid, i, c, name, argc):
         s, tid = self.s, self.s.m_type[mid]
+        if name == "<components>":
+            t = self.type_of(mid, c.where)
+            return [m for x in (s.type_facts(t)[5] if t >= 0 else ()) for m in self.declared(t, x, 0) if not s.m(m)[M_FLAGS] & F_STATIC]
         if c.where == "" and name != "<init>":
             scope = tid
             while scope >= 0:

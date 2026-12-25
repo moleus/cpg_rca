@@ -283,6 +283,9 @@ def walk(node, body, f, type_index):
         body.calls.append((name, len(real), line, receiver(obj, body, f)))
         body.words.update(words(name))
         return
+    if t == "record_pattern":                             # it takes the record apart with the accessors, nobody writes these calls
+        f.anon[node.id] = len(body.calls)
+        body.calls.append(("<components>", 0, node.start_point[0] + 1, "T:" + base_type(inner(node))))
     if t == "object_creation_expression":
         ty = base_type(node.child_by_field_name("type"))
         args = node.child_by_field_name("arguments")
