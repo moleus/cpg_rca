@@ -22,12 +22,14 @@ public class Lsa {
     static final class M {
         int id; ClassNode owner; MethodNode node; AbstractInsnNode[] in;
         int[][] handlers; boolean[] catchAll; int[] line;
-        boolean[] x = new boolean[2], y = new boolean[2];
+        boolean[] x = new boolean[2], ax = new boolean[2];
+        BitSet[] y = {new BitSet(), new BitSet()}, ay = {new BitSet(), new BitSet()};
+        String[][] handlerTypes;
         Map<Integer, Call> calls = new HashMap<>();
         Map<Integer, Site> sites = new HashMap<>();
         String shortName() { return owner.name + "." + node.name; }
     }
-    static final class Call { List<M> targets = new ArrayList<>(); boolean external, declares, repeat; }
+    static final class Call { List<M> targets = new ArrayList<>(); boolean external, repeat; List<String> declares = List.of(); }
     static final class Site {
         int id; M m; int i; String level; Pattern template;
         String key() { return m.owner.name + ":" + m.line[i] + ":" + level; }
@@ -45,7 +47,9 @@ public class Lsa {
     static final Map<String, List<String>> subtypes = new HashMap<>();
     static final Map<String, List<M>> lambdas = new HashMap<>();
     static URLClassLoader lib;
-    static boolean callbacks;
+    static boolean callbacks, typed;
+    static final List<String> types = new ArrayList<>(Collections.singletonList((String) null));   // 0 = any
+    static final Map<String, Boolean> subtype = new HashMap<>();
 
     static String key(String c, String n, String d) { return c + "|" + n + "|" + d; }
 
@@ -86,7 +90,7 @@ public class Lsa {
 
     static void prepare(M m) {
         int n = m.in.length;
-        m.handlers = new int[n][]; m.catchAll = new boolean[n]; m.line = new int[n];
+        m.handlers = new int[n][]; m.handlerTypes = new String[n][]; m.catchAll = new boolean[n]; m.line = new int[n];
         int line = 0;
         for (int i = 0; i < n; i++) {
             if (m.in[i] instanceof LineNumberNode) line = ((LineNumberNode) m.in[i]).line;
@@ -95,13 +99,16 @@ public class Lsa {
         InsnList il = m.node.instructions;
         for (int i = 0; i < n; i++) {
             List<Integer> h = new ArrayList<>();
+            List<String> ht = new ArrayList<>();
             for (TryCatchBlockNode t : m.node.tryCatchBlocks) {
                 if (il.indexOf(t.start) <= i && i < il.indexOf(t.end)) {
                     h.add(il.indexOf(t.handler));
+                    ht.add(t.type);
                     if (t.type == null || t.type.equals("java/lang/Throwable")) { m.catchAll[i] = true; break; }
                 }
             }
             m.handlers[i] = h.stream().mapToInt(Integer::intValue).toArray();
+            m.handlerTypes[i] = ht.toArray(new String[0]);
         }
         Frame<SourceValue>[] frames = null;
         for (int i = 0; i < n; i++) {
@@ -147,13 +154,13 @@ public class Lsa {
         return null;
     }
 
-    static final Map<String, Boolean> declared = new HashMap<>();
+    static final Map<String, List<String>> declared = new HashMap<>();
 
-    static boolean declaresExceptions(String owner, String name, String desc) {
+    static List<String> declaredExceptions(String owner, String name, String desc) {
         String k = key(owner, name, desc);
-        Boolean cached = declared.get(k);
+        List<String> cached = declared.get(k);
         if (cached != null) return cached;
-        boolean result = false;
+        List<String> result = List.of();
         Deque<String> todo = new ArrayDeque<>();
         todo.add(owner.startsWith("[") ? "java/lang/Object" : owner);
         Set<String> seen = new HashSet<>();
@@ -171,7 +178,7 @@ public class Lsa {
                 }
             }
             MethodNode found = node.methods.stream().filter(x -> x.name.equals(name) && x.desc.equals(desc)).findFirst().orElse(null);
-            if (found != null) { result = found.exceptions != null && !found.exceptions.isEmpty(); break; }
+            if (found != null) { if (found.exceptions != null) result = found.exceptions; break; }
             if (node.superName != null) todo.add(node.superName);
             todo.addAll(node.interfaces);
         }
@@ -216,7 +223,7 @@ public class Lsa {
             }
             c.targets.addAll(targets);
             c.external = targets.isEmpty() || (!app.containsKey(n.owner) && virtual);
-            if (c.external) c.declares = declaresExceptions(n.owner, n.name, n.desc);
+            if (c.external) c.declares = declaredExceptions(n.owner, n.name, n.desc);
             m.calls.put(i, c);
         }
         for (Map.Entry<Integer, Call> e : m.calls.entrySet()) {
@@ -238,30 +245,93 @@ public class Lsa {
                 || o == Opcodes.ANEWARRAY || o == Opcodes.MULTIANEWARRAY || o == Opcodes.MONITORENTER;
     }
 
-    static void excMoves(M m, int i, int cross, M g, List<Move> out) {
-        for (int h : m.handlers[i]) out.add(new Move(0, h, g, cross));
-        if (!m.catchAll[i]) out.add(new Move(2, -1, g, cross));
+    static ClassNode anyClass(String name) {
+        ClassNode node = app.get(name);
+        if (node != null) return node;
+        try (InputStream is = lib.getResourceAsStream(name + ".class")) {
+            if (is == null) return null;
+            node = new ClassNode();
+            new ClassReader(is).accept(node, ClassReader.SKIP_CODE);
+            return node;
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
-    static List<Move> moves(M m, int i, int full) {
+    static boolean isSubtype(String type, String of) {
+        Boolean cached = subtype.get(type + " " + of);
+        if (cached != null) return cached;
+        boolean result = false;
+        for (String c = type; c != null && !result; ) {
+            result = c.equals(of);
+            ClassNode node = result ? null : anyClass(c);
+            c = node == null ? null : node.superName;
+        }
+        subtype.put(type + " " + of, result);
+        return result;
+    }
+
+    static int typeId(String name) {
+        int id = types.indexOf(name);
+        if (id < 0) { id = types.size(); types.add(name); }
+        return id;
+    }
+
+    /** which handlers of instruction i an exception of type t reaches; true if it can also leave the method */
+    static boolean dispatch(M m, int i, int t, List<Integer> reached) {
+        String type = types.get(t);
+        for (int k = 0; k < m.handlers[i].length; k++) {
+            String h = m.handlerTypes[i][k];
+            if (h == null || h.equals("java/lang/Throwable") || type != null && isSubtype(type, h)) {
+                reached.add(m.handlers[i][k]);
+                return false;
+            }
+            if (type == null || isSubtype(h, type)) reached.add(m.handlers[i][k]);
+        }
+        return true;
+    }
+
+    static void excMoves(M m, int i, int t, int cross, M g, List<Move> out) {
+        List<Integer> reached = new ArrayList<>();
+        boolean leaves = dispatch(m, i, t, reached);
+        for (int h : reached) out.add(new Move(0, h, g, cross));
+        if (leaves) out.add(new Move(2 + t, -1, g, cross));
+    }
+
+    /** the class of the thrown object, known only for "throw new T(...)" */
+    static int thrown(M m, int i, int full) {
+        if (!typed || full == 1) return 0;
+        int k = i - 1;
+        while (k >= 0 && m.in[k].getOpcode() < 0) k--;
+        if (k >= 0 && m.in[k] instanceof MethodInsnNode && ((MethodInsnNode) m.in[k]).name.equals("<init>"))
+            return typeId(((MethodInsnNode) m.in[k]).owner);
+        return 0;
+    }
+
+    static List<Move> moves(M m, int i, int full) { return moves(m, i, full, false); }
+
+    /** any=true ignores logger calls inside callees: it asks only whether they can return at all */
+    static List<Move> moves(M m, int i, int full, boolean any) {
         List<Move> out = new ArrayList<>();
         AbstractInsnNode a = m.in[i];
         int o = a.getOpcode();
         InsnList il = m.node.instructions;
         Call c = m.calls.get(i);
         if (o >= Opcodes.IRETURN && o <= Opcodes.RETURN) out.add(new Move(1, -1, null, 0));
-        else if (o == Opcodes.ATHROW) excMoves(m, i, 0, null, out);
+        else if (o == Opcodes.ATHROW) excMoves(m, i, thrown(m, i, full), 0, null, out);
         else if (c != null) {
             for (M g : c.targets) {
                 out.add(new Move(3, 0, g, 0));
-                if (g.x[full]) {
+                if (any ? g.ax[full] : g.x[full]) {
                     if (c.repeat) out.add(new Move(0, i, g, 1));
                     out.add(new Move(0, i + 1, g, 1));
                 }
-                if (g.y[full]) excMoves(m, i, 2, g, out);
+                BitSet raised = any ? g.ay[full] : g.y[full];
+                for (int t = raised.nextSetBit(0); t >= 0; t = raised.nextSetBit(t + 1)) excMoves(m, i, t, 2 + t, g, out);
             }
             if (c.external || c.targets.isEmpty()) out.add(new Move(0, i + 1, null, 0));
-            if (full == 1 || c.declares) excMoves(m, i, 0, null, out);
+            if (full == 1 || !typed && !c.declares.isEmpty()) excMoves(m, i, 0, 0, null, out);
+            else if (typed) for (String d : c.declares) excMoves(m, i, typeId(d), 0, null, out);
         } else {
             if (a instanceof JumpInsnNode) {
                 out.add(new Move(0, il.indexOf(((JumpInsnNode) a).label), null, 0));
@@ -275,28 +345,31 @@ public class Lsa {
                 Set<LabelNode> ls = new LinkedHashSet<>(s.labels); ls.add(s.dflt);
                 for (LabelNode l : ls) out.add(new Move(0, il.indexOf(l), null, 0));
             } else if (i + 1 < m.in.length) out.add(new Move(0, i + 1, null, 0));
-            if (full == 1 && mayThrow(a) && !m.sites.containsKey(i)) excMoves(m, i, 0, null, out);
+            if (full == 1 && mayThrow(a) && !m.sites.containsKey(i)) excMoves(m, i, 0, 0, null, out);
         }
         return out;
     }
 
     static void summaries() {
         for (int full = 0; full < 2; full++) {
-            boolean changed = true;
-            while (changed) {
-                changed = false;
-                for (M m : all) {
-                    if (m.x[full] && m.y[full]) continue;
-                    BitSet seen = new BitSet();
-                    Deque<Integer> todo = new ArrayDeque<>(List.of(0));
-                    seen.set(0);
-                    while (!todo.isEmpty()) {
-                        int i = todo.poll();
-                        if (m.sites.containsKey(i)) continue;
-                        for (Move v : moves(m, i, full)) {
-                            if (v.kind == 1 && !m.x[full]) { m.x[full] = true; changed = true; }
-                            if (v.kind == 2 && !m.y[full]) { m.y[full] = true; changed = true; }
-                            if (v.kind == 0 && !seen.get(v.target)) { seen.set(v.target); todo.add(v.target); }
+            for (boolean any : new boolean[]{true, false}) {
+                boolean changed = true;
+                while (changed) {
+                    changed = false;
+                    for (M m : all) {
+                        BitSet seen = new BitSet();
+                        Deque<Integer> todo = new ArrayDeque<>(List.of(0));
+                        seen.set(0);
+                        boolean[] x = any ? m.ax : m.x;
+                        BitSet y = any ? m.ay[full] : m.y[full];
+                        while (!todo.isEmpty()) {
+                            int i = todo.poll();
+                            if (!any && m.sites.containsKey(i)) continue;
+                            for (Move v : moves(m, i, full, any)) {
+                                if (v.kind == 1 && !x[full]) { x[full] = true; changed = true; }
+                                if (v.kind >= 2 && !y.get(v.kind - 2)) { y.set(v.kind - 2); changed = true; }
+                                if (v.kind == 0 && !seen.get(v.target)) { seen.set(v.target); todo.add(v.target); }
+                            }
                         }
                     }
                 }
@@ -342,7 +415,7 @@ public class Lsa {
                 seen.set(0);
                 while (!q.isEmpty()) {
                     int i = q.poll();
-                    for (Move v : moves(m, i, full)) {
+                    for (Move v : moves(m, i, full, true)) {
                         if (v.kind == 0 && !seen.get(v.target)) { seen.set(v.target); q.add(v.target); }
                         if (v.kind == 3) {
                             callers.computeIfAbsent(v.g, k -> new ArrayList<>()).add(new long[]{m.id, i});
@@ -391,8 +464,10 @@ public class Lsa {
                     if (caller.calls.get(i).repeat) t.add(node(caller, i, UP), new Edge(from, g, cross, through));
                     t.add(node(caller, i + 1, UP), new Edge(from, g, cross, through));
                 } else {
-                    for (int h : caller.handlers[i]) t.add(node(caller, h, UP), new Edge(from, g, cross, through));
-                    if (!caller.catchAll[i] && done.add(caller.id + "")) leave(t, caller, 2, UP, from, g, cross, through, done);
+                    List<Integer> reached = new ArrayList<>();
+                    boolean leaves = dispatch(caller, i, kind - 2, reached);
+                    for (int h : reached) t.add(node(caller, h, UP), new Edge(from, g, cross, through));
+                    if (leaves && done.add(caller.id + "")) leave(t, caller, kind, UP, from, g, cross, through, done);
                 }
             }
         }
@@ -578,6 +653,7 @@ public class Lsa {
         for (String p : a[1].split(File.pathSeparator)) if (!p.isEmpty()) urls.add(new File(p).toURI().toURL());
         lib = new URLClassLoader(urls.toArray(new URL[0]), ClassLoader.getSystemClassLoader());
         callbacks = Boolean.parseBoolean(a[5]);
+        typed = a.length > 6 && Boolean.parseBoolean(a[6]);
         long start = System.currentTimeMillis();
         load(a[0]);
         summaries();

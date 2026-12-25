@@ -11,6 +11,8 @@ for dir in study/programs/*/; do
   javac -g -d "$w/classes" -cp "$jars" "$dir"*.java
   java -cp "$bin:$jars" Instrument "$w/classes" "$w/inst" "$w/points.tsv" skip-constructors
   java -cp "$w/inst:$bin:$jars" Harness programs "$w/points.tsv" "$w/traces.tsv" 1000
-  java -cp "$bin:$jars" Lsa "$w/classes" "$jars" "$w/traces.tsv" "$w/lsa.tsv" "$w/stats.txt" false
-  python study/analyze.py "$p" "$w/traces.tsv" "$w/lsa.tsv" "$w/stats.txt" "$src" "work/results/$p.json" programs
+  for typed in false true; do
+    java -cp "$bin:$jars" Lsa "$w/classes" "$jars" "$w/traces.tsv" "$w/lsa-$typed.tsv" "$w/stats-$typed.txt" false $typed
+    python study/analyze.py "$p-typed-$typed" "$w/traces.tsv" "$w/lsa-$typed.tsv" "$w/stats-$typed.txt" "$src" "work/results/$p-$typed.json" programs
+  done
 done

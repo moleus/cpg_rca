@@ -20,7 +20,8 @@ javac -nowarn -g -encoding utf-8 -d "$tests" -cp "$classes:$jars:$deps" $(find "
 [ -d "$proj/src/test/resources" ] && cp -r "$proj/src/test/resources/." "$tests/"
 java -cp "$bin:$jars" Instrument "$classes" "$w/inst" "$w/points.tsv"
 (cd "$proj" && timeout 1300 java -cp "$w/inst:$tests:$jars:$bin:$deps" Harness tests "$w/points.tsv" "$w/traces.tsv" "$tests" 15) | tee "$w/harness.txt"
-for cb in false true; do
-  java -Xmx8g -cp "$bin:$jars" Lsa "$classes,$tests" "$jars:$deps" "$w/traces.tsv" "$w/lsa-$cb.tsv" "$w/stats-$cb.txt" $cb
-  python study/analyze.py "$name-callbacks-$cb" "$w/traces.tsv" "$w/lsa-$cb.tsv" "$w/stats-$cb.txt" "$src" "work/results/$name-$cb.json" tests
+for variant in false-false true-false true-true; do
+  cb=${variant%-*}; typed=${variant#*-}
+  java -Xmx8g -cp "$bin:$jars" Lsa "$classes,$tests" "$jars:$deps" "$w/traces.tsv" "$w/lsa-$variant.tsv" "$w/stats-$variant.txt" $cb $typed
+  python study/analyze.py "$name-callbacks-$cb-typed-$typed" "$w/traces.tsv" "$w/lsa-$variant.tsv" "$w/stats-$variant.txt" "$src" "work/results/$name-$variant.json" tests
 done

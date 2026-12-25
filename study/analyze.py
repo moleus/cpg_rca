@@ -16,7 +16,7 @@ name, traces_path, lsa_path, stats_path, source, out_path, mode = sys.argv[1:8]
 
 # Learned baselines: the builders and acceptance adapters of the prototype's evaluation, verbatim.
 tree = ast.parse((Path(source) / "eval/comparison/run.py").read_text())
-wanted = {"AalpyDfaModel", "AalpyMcModel", "build_aalpy"}
+wanted = {"AalpyDfaModel", "AalpyMcModel", "build_aalpy", "train_sequences"}
 scope = {"canon": lambda s: s, "json": json, "time": __import__("time"), "Path": Path, "AALPY_END": "#end"}
 for node in tree.body:
     if getattr(node, "name", None) in wanted:
