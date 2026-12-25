@@ -6,7 +6,7 @@ Code: commit `43e5f87`. `file.function NNN` means the line of the function in th
 
 | Check | What it does | Result |
 |---|---|---|
-| `cases/run_cases.py` | compiles and runs every program and its changed copies | 368 of 369 programs prove their marks |
+| `cases/run_cases.py` | compiles and runs every program and its changed copies | 369 of 369 programs prove their marks |
 | `check_cases.py` | claim 1 on every program | 96 of 424 causes are lost: 88 in the programs 300 to 411 written against the graph, 8 in the others (59, 73, 212, 227, 228, 229, 239, 240) |
 | `check_prune.py` | claim 2: records every executed line and calls every other method absent | 49 of 1963 executed methods are removed, in 44 programs |
 | `check_core.py` | claim 1 on random programs of the core language | 1600 programs, 26346 changes of a log line, 0 missed; a slice has 17 % of the methods |
