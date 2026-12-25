@@ -117,3 +117,8 @@ github.com/opalj/JCG at 4737aac8c2, small Java programs with the expected calls 
 (commit a420a29), before any correction: `joern/JCG_FIRST.txt`. Expected calls found 90 of 111, prohibited calls taken 2 of 13, programs passed 78 of 101.
 Expected targets in the Java library are left out (no text). Lost: calls by name through `Method.invoke` (10) and method handles (7), a callback of a class loader (1), subclasses that a
 user of a library might write (3). Every number after a correction for these is no longer independent. Joern 4.0.478 gets the same programs.
+
+After the first measurement (19:46 MSK): a method whose name stands as a string in a file that looks methods up by name can be run by `Method.invoke` and by a method handle, and
+`toString` of a value of unknown type can run any `toString` (programs 113 to 115, proven by execution). Expected calls found 107 of 111, prohibited taken 4 of 13, programs passed 93 of
+101. This number is not independent. Left: a class written as bytes and three subclasses that only a user of the library could write. The tables of the recount and the runs with one
+known line were computed with the graph before this correction.

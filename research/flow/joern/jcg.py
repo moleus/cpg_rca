@@ -54,7 +54,7 @@ def check(folder, dump=None):
     from javafacts import M_END, M_NAME, M_START
     from snapshot import Snapshot
     joern = load(dump) if dump else None
-    total, rows, lost = collections.Counter(), collections.defaultdict(list), collections.defaultdict(list)
+    total, rows, lost, taken = collections.Counter(), *(collections.defaultdict(list) for _ in range(3))
     for d in sorted(p for p in Path(folder).iterdir() if p.is_dir()):
         files = {str(p.relative_to(d)): p.read_bytes() for p in sorted(d.rglob("*.java"))}
         snap = Snapshot([(p, javafacts.parse(s)) for p, s in files.items()])
@@ -92,6 +92,7 @@ def check(folder, dump=None):
                         if (cls, name) in has:
                             good = False
                             total[who, "taken"] += 1
+                            taken[who].append(f"{d.name}: {name} of {t}")
             if judged:
                 rows[d.name.split(".")[0], who].append(good)
     for who in ("this graph", "joern"):
@@ -100,6 +101,7 @@ def check(folder, dump=None):
             print(f"{who}: expected calls found {total[who, 'found']} of {total[who, 'expected']}, prohibited calls taken {total[who, 'taken']} of {total[who, 'prohibited']}, programs passed {sum(n)} of {len(n)}")
             print("   by group:", ", ".join(f"{g} {sum(xs)}/{len(xs)}" for (g, w), xs in rows.items() if w == who))
             print("   lost:", "; ".join(lost[who]))
+            print("   taken:", "; ".join(taken[who]))
 
 
 def closure(calls, u):

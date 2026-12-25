@@ -86,7 +86,7 @@ RESULT = {(t, m): r for t, ms in {
     "Integer": "parseInt compare bitCount signum:int toHexString toBinaryString toOctalString:String valueOf:Integer", "Long": "parseLong:long toHexString:String valueOf:Long compare:int",
     "Double": "parseDouble longBitsToDouble:double valueOf:Double doubleToLongBits doubleToRawLongBits:long isNaN isInfinite:boolean compare:int",
     "Float": "parseFloat intBitsToFloat:float floatToIntBits floatToRawIntBits:int isNaN isInfinite:boolean", "Boolean": "parseBoolean:boolean valueOf:Boolean",
-    "Class": "getName getSimpleName getCanonicalName:String isArray isInterface isPrimitive isAssignableFrom isInstance isEnum:boolean getSuperclass getComponentType:Class",
+    "Class": "getName getSimpleName getCanonicalName:String isArray isInterface isPrimitive isAssignableFrom isInstance isEnum:boolean getSuperclass getComponentType:Class getMethod getDeclaredMethod:Method", "MethodHandles": "lookup publicLookup privateLookupIn:Lookup", "Lookup": "findStatic findVirtual findSpecial findConstructor bind unreflect:MethodHandle",
     "StringBuilder": "length indexOf:int charAt:char substring:String append insert reverse delete deleteCharAt:StringBuilder",
     "StringBuffer": "length indexOf:int charAt:char substring:String append insert reverse delete:StringBuffer",
     "System": "currentTimeMillis nanoTime:long getProperty getenv lineSeparator:String identityHashCode:int", "Thread": "currentThread:Thread getName:String getId:long",
@@ -118,8 +118,12 @@ class FlowGraph:
         self.invoked = defaultdict(list)       # field -> (method, call) where the object in the field is called
         self.reflected = set()                 # classes that the code names by a literal: reflection can create them
         self.reflected_in = [set() for _ in parsed]
+        looked_up = set()                      # names of methods in strings, in files that look methods up by name
         for fi, p in enumerate(parsed):
             for x in p[6]:
+                if x[0] == "#":
+                    looked_up.add(x[1:])
+                    continue
                 t = snap.type_id.get(x, -1) if "." in x else -1
                 if t < 0 and len(snap.files[fi][1][2]):
                     t = snap.resolve_type(x, snap.first_type[fi])
@@ -128,6 +132,7 @@ class FlowGraph:
                     self.reflected_in[fi].add(t)
         self.created = [m for t in self.reflected for m in snap.type_methods[t].get("<init>", ()) if not snap.m(m)[M_FLAGS] & F_CLINIT]
         self.invocable = [m for t in self.reflected for n, ms in snap.type_methods[t].items() if n[0] != "<" for m in ms if snap.m(m)[M_FLAGS] & F_PUBLIC]
+        self.invocable += [m for ms in snap.type_methods for n in looked_up & ms.keys() for m in ms[n]]
         self.open = set()                      # calls whose receiver has a library type: the library method can run as well
         self.lib_memo, self.tree_memo, self.found_memo, self.foreign_memo, self.up_memo, self.object_memo, self.class_memo, self.like = {}, {}, {}, {}, {}, {}, {}, {}
         self.by_lib = defaultdict(list)        # simple name of a library type -> project classes that have it as a supertype
@@ -746,8 +751,8 @@ class FlowGraph:
             name = self.s.m(mid)[M_CALLS][i][0]
             if name == "newInstance":
                 found[self.group([m for m in self.created if c.args or not self.s.m(m)[M_PARAMS]])] = None
-            elif name == "invoke" and self.typed(mid, c.where)[0].split(".")[-1] == "Method":
-                found[self.group(self.invocable)] = None
+            elif name in ("invoke", "invokeExact", "invokeWithArguments") and self.typed(mid, c.where)[0].split(".")[-1] in ("Method", "MethodHandle"):
+                found[self.group(list(dict.fromkeys(self.invocable)))] = None
             for x in dict.fromkeys(c.shapes + (c.where,) if name != "<init>" else c.shapes):
                 found.update(dict.fromkeys(self.touched(mid, name, x, x is c.where)))
             if c.where == "^" or c.where == "" and (mid, i) in self.open:       # the library parent calls what its child overrides
@@ -815,6 +820,8 @@ class FlowGraph:
     def touched(self, mid, call, shape, receiver):
         """Groups of the methods of one object that the library can run during the call."""
         name, args, at = self.typed(mid, shape)
+        if not name and receiver and call in ("equals", "hashCode", "compareTo", "toString"):
+            return [self.object_group(call)]          # the type was not found out: an object of any class
         if not name or name in WIDER or name in FINAL:
             return []
         out = []

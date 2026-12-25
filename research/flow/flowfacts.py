@@ -28,6 +28,8 @@ Facts = namedtuple("Facts", "params types args defs writes calls returns throws 
 EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {})
 EMPTY = frozenset()
 CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
+MEMBER_NAME = re.compile(r"[a-z_$][\w$]*")
+LOOKUP = {"getMethod", "getDeclaredMethod", "getMethods", "getDeclaredMethods", "findStatic", "findVirtual", "findSpecial", "bind"}   # find a method by its name
 SIMPLE = {"expression_statement", "local_variable_declaration", "return_statement", "throw_statement", "assert_statement",
           "explicit_constructor_invocation", "yield_statement", "field_declaration"}
 LOOPS = {"while_statement", "do_statement", "for_statement", "enhanced_for_statement"}
@@ -549,7 +551,7 @@ def bounds(node):
 def members(f, root):
     """Type arguments of fields {(class index, field): args} and of method results {method index: args}; bounds of type variables
     {(class index, name): bound} and {(None, method index, name): bound}; methods marked @Override;
-    classes named by a literal, X.class or "a.b.X"; type arguments of the supertypes; classes named in annotations inside a class."""
+    classes named by a literal, X.class or "a.b.X", and #name for a string that can name a method when the file looks methods up by name; type arguments of the supertypes; classes named in annotations inside a class."""
     fields, results = {}, {}
     limits, parents, marks = {}, {}, {}
     starts = {(t[3], t[4], t[0].split("$")[-1]): i for i, t in enumerate(f.types)}
@@ -578,17 +580,22 @@ def members(f, root):
         if a:
             results[slot] = a
         limits.update({(None, slot, k): v for k, v in bounds(node).items()})
-    named = set()
+    named, members, lookup = set(), set(), False
     stack = [root]
     while stack:
         n = stack.pop()
+        lookup |= n.type == "method_invocation" and text(n.child_by_field_name("name")) in LOOKUP
         if n.type == "class_literal" and n.named_children:
             named.add(base_type(n.named_children[0]))
         elif n.type in ("string_literal", "binary_expression"):
             s = joined(n)
             if s and CLASS_NAME.fullmatch(s):
                 named.add(s)
+            elif s and MEMBER_NAME.fullmatch(s):
+                members.add("#" + s)
         stack.extend(n.named_children)
+    if lookup:
+        named |= members
     return fields, results, limits, {slot for slot, (node, _, _) in enumerate(f.nodes) if node.type == "method_declaration" and any(
         c.type == "modifiers" and b"@Override" in c.text for c in node.children)}, named, parents, marks
 
