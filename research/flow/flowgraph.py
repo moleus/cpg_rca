@@ -1842,6 +1842,9 @@ class FlowGraph:
             self.conditions(mid, d.ctrl, cost, False)
         for i in F.calls:
             self.failure(mid, i, cost, False)
+        for t in self.implicit.get(mid, ()):       # field initializers and the constructor of the superclass run inside
+            if self.raises(t):
+                self.push(("X", t), cost)
 
     def go_L(self, cost, mid, name, up):
         F = self.facts(mid)
