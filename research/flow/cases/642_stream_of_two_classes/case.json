@@ -1,0 +1,1 @@
+{"feature": "Stream.of(new Red(), new Blue()).map(x -> x.name())", "comment": "the element type is the common supertype, the graph takes the class of the first argument, so Blue.name has no caller. prune.possible also removes Blue.name, although it ran"}

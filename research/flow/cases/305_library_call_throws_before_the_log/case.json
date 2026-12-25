@@ -1,0 +1,1 @@
+{"feature": "exceptions: a library call before the log line throws", "comment": "JLS 11.1.1: a run-time exception of parseInt ends the method"}

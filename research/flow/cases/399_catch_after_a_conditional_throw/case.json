@@ -1,0 +1,1 @@
+{"feature": "a condition inside try decides whether catch runs", "comment": "only the call in the catch clause leads to the log line, the exception is not used"}

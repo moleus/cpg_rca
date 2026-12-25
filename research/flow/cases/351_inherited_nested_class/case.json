@@ -1,0 +1,1 @@
+{"feature": "scope of a type name", "comment": "JLS 6.4.1: a member class inherited from Base hides the class Node of the package"}

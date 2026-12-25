@@ -1,0 +1,1 @@
+{"feature": "chain of calls", "comment": "each call of the chain works on the result of the previous one"}

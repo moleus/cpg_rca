@@ -1,0 +1,41 @@
+name: Where the time of building a large graph goes
+
+on:
+  push:
+    branches:
+      - research/rca-constructs-2026-12-25
+    paths:
+      - research/flow/BENCH_PROFILE
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        commit: [head]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n fixtures-apache-kafka -D packs
+          mkdir code state out
+          git archive "${{ matrix.commit == 'head' && github.sha || matrix.commit }}" research/flow research/scale | tar x -C code
+          cp research/flow/bench.py code/research/flow/bench.py
+          BENCH_STATE=$PWD/state python research/flow/profile_build.py "$PWD/code/research/flow" "$PWD/packs/*.zip" "$(cat research/flow/BENCH_PROFILE)" | tee out/profile.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: profile-${{ matrix.commit }}
+          path: out

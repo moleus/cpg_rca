@@ -1,0 +1,1 @@
+{"feature": "Class.forName(\"Main\").getMethod(\"size\").invoke(null)", "comment": "the same call with Main.class is found. prune.possible also removes Main.size, although it ran"}

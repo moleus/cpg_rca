@@ -1,0 +1,1 @@
+{"feature": "exceptions thrown inside a lambda body", "comment": "throws of a lambda are not kept as throws of the method"}

@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""Trial corrections of the causes that the random programs found: they prove a cause and let the check look behind it. They are not proposed as final code.
+639 and 642 alone add losses, because the type is then unknown and takes the wrong way of 608, 643 and 645: use these five together.
+
+trial.py DEST [cause ...]      a copy of the graph code (flow, scale) in DEST with all corrections or only with those of the named causes
+The key is the number of the program in ../cases that shows the cause."""
+
+import shutil
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+G, F, P, T, J, S = "flow/flowgraph.py", "flow/flowfacts.py", "flow/prune.py", "flow/jdktyping.py", "scale/javafacts.py", "scale/snapshot.py"
+EDITS = [
+    # X of the parent Box<X> is String in class Name extends Box<String>, for get() and super.get()
+    (648, G, '''            elif self.bound(var, at, -1) and call.where not in ("", "^"):
+                r = self.typed(mid, call.where, depth + 1)
+''', '''            elif self.bound(var, at, -1) and (call.where not in ("", "^") or s.m_type[t] != tid):
+                r = self.typed(mid, "" if call.where == "^" else call.where, depth + 1)
+'''),
+    # the pattern on the right side of an assignment declares its variable before the value is read
+    (646, F, '''            left, right = n.child_by_field_name("left"), n.child_by_field_name("right")
+            atoms = self.uses(right)
+''', '''            left, right = n.child_by_field_name("left"), n.child_by_field_name("right")
+            self.visit(right, ctrl)
+            atoms = self.uses(right)
+'''),
+    # the result of a collector that is not known is not a Collector
+    (645, G, '''        if call.name in RECAST:
+''', '''        if call.name in RECAST and call.name != "collect":
+'''),
+    # several methods found by the name only, with different results: seed 138, seen only after 643
+    (608, G, '''        if ts and (mid, i) not in self.open:
+            t = ts[0]
+''', '''        if ts and (mid, i) not in self.open and not ((mid, i) in self.unknown_calls and len({s.m(t)[M_RET] for t in ts}) > 1):
+            t = ts[0]
+'''),
+    # two arguments of different classes for one type variable: the element is of one of them
+    (642, T, '''            env.setdefault(base, (PRIMITIVE.get(name, name), args))
+''', '''            got = PRIMITIVE.get(name, name), args
+            env[base] = got if env.get(base, got)[0] == got[0] else ("", ())
+'''),
+    # _0, _1 stand for type arguments of the receiver that nobody knows
+    (643, T, '''            out = []
+            for a in args:
+                try:
+                    out.append(convert(a, seen))''', '''            if base[:1] == "_" and base[1:].isdigit():
+                return "", ()
+            out = []
+            for a in args:
+                try:
+                    out.append(convert(a, seen))'''),
+    # the expression before :: is code
+    (602, J, '''        kids = node.named_children
+        if kids:
+''', '''        kids = node.named_children
+        if kids:
+            if kids[0].type != "super":
+                walk(kids[0], body, f, type_index)
+'''),
+    # a type variable never stands for a primitive type
+    (605, G, '''CONSTANT = re.compile(''', '''BOXED = {v: k for k, v in BOXES.items()}
+CONSTANT = re.compile('''),
+    (605, G, '''                found.append(got)
+        return self.common(mid, found)''', '''                found.append((BOXED.get(got[0], got[0]),) + tuple(got[1:]))
+        return self.common(mid, found)'''),
+    # c ? Integer : int is an int
+    (606, G, '''        found = [x for x in found if x[0]]
+        classes''', '''        found = [x for x in found if x[0]]
+        plain = [BOXES.get(x[0], x[0]) for x in found]
+        if len(plain) > 1 and any(x[0] in WIDER for x in found) and all(x in WIDER for x in plain):
+            return next((x for x in ("double", "float", "long", "int") if x in plain), plain[0]), (), found[0][2]
+        classes'''),
+    # the value of a lambda with a block: what its return statements give, with the variables of the lambda
+    (609, F, '''        self.lambdas, self.types, self.args, self.written = 0, {}, {}, []''', '''        self.results, self.gathered = {}, []
+        self.lambdas, self.types, self.args, self.written = 0, {}, {}, []'''),
+    (609, F, '''    def owner(self, n):''', '''    def body_of(self, n, b, ctrl):
+        self.gathered.append((set(), ctrl))
+        self.visit(b, ctrl)
+        got, _ = self.gathered.pop()
+        self.results[n.id] = frozenset(got) if b.type == "block" else self.uses(b)
+
+    def owner(self, n):'''),
+    (609, F, '''            if b is not None:
+                self.visit(b, merge(ctrl, (self.cond(frozenset([("d", f)])),)))''', '''            if b is not None:
+                self.body_of(n, b, merge(ctrl, (self.cond(frozenset([("d", f)])),)))'''),
+    (609, F, '''                    self.visit(b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),) + called) if i is not None else merge(ctrl, called))''',
+     '''                    self.body_of(x, b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),) + called) if i is not None else merge(ctrl, called))'''),
+    (609, F, '''            out = self.uses(n.child_by_field_name("body"))
+            self.scope = outer
+            return out''', '''            out = self.uses(n.child_by_field_name("body"))
+            self.scope = outer
+            return out | self.results.get(n.id, EMPTY)'''),
+    (609, F, '''            self.visit(right, ctrl)
+            self.visit(left, ctrl)
+''', '''            self.visit(right, ctrl)
+            atoms |= self.results.get(right.id, EMPTY)
+            self.visit(left, ctrl)
+'''),
+    (609, F, '''        if t == "return_statement" and not self.lambdas:
+''', '''        if t in ("return_statement", "throw_statement"):      # the visit gives the value of a lambda and declares the variables of patterns
+            for c in n.named_children:
+                self.visit(c, ctrl)
+        if t == "return_statement" and self.gathered:
+            got, first = self.gathered[-1]
+            got |= self.uses(n).union(*[self.conds[k] for k in ctrl if k not in first])
+        if t == "return_statement" and not self.lambdas:
+'''),
+    (609, F, '''                self.exits.append((t, label_of(n), ctrl))
+            for c in n.named_children:
+                self.visit(c, ctrl)
+            return not self.lambdas, ()''', '''                self.exits.append((t, label_of(n), ctrl))
+            return not self.lambdas, ()'''),
+    # an iterator, or another method, that a project class inherits from a library collection calls what the class overrides
+    (614, G, '''        for u in self.held(mid, shape):
+            out = out + self.entries(u)
+        return list(dict.fromkeys(out))''', '''        for u in [t] if t >= 0 else self.classes(self.library(name, at)):
+            if not self.declared(u, "iterator", 0):
+                out = out + self.entries(u)
+        for u in self.held(mid, shape):
+            out = out + self.entries(u)
+        return list(dict.fromkeys(out))'''),
+    (614, G, '''            elif not receiver:
+                out.append(self.group([m for x in ("iterator",''', '''            elif receiver and not self.declared(u, call, -1):
+                out.append(self.entry_group(u))
+            elif not receiver:
+                out.append(self.group([m for x in ("iterator",'''),
+    # the text of a record is made of its components
+    (616, G, '''            elif k == "s":
+                g = self.implied(mid, a)''', '''            elif k == "s":
+                self.record_text(mid, a[1], cost)
+                g = self.implied(mid, a)'''),
+    (616, G, '''    def failure(self, mid, i, cost, up):''', '''    def record_text(self, mid, shape, cost):
+        name, args, at = self.typed(mid, shape)
+        for n, w in [(name, at)] + [(a[0], at) for a in args]:
+            t = self.named(n, w, mid) if n and w >= 0 else -1
+            for u in self.tree(t) if t >= 0 else ():
+                if self.s.type_facts(u)[1] == "record" and not self.declared(u, "toString", 0):
+                    for x in self.s.type_facts(u)[5]:
+                        self.push(("F", (u, x)), cost + STEP["text"] + STEP["field"])
+
+    def failure(self, mid, i, cost, up):'''),
+    (616, G, '''        self.inherited_content(mid, i, c, cost)
+''', '''        self.inherited_content(mid, i, c, cost)
+        if c.name in TEXT and (not self.targets(mid, i) or (mid, i) in self.open):
+            for x in c.shapes + (c.where,):
+                self.record_text(mid, x, cost)
+'''),
+    # the variables of a pattern inside an argument
+    (647, F, '''            self.visit(x, ctrl)
+        for j, x in enumerate(args):
+            k = self.f.anon''', '''            self.visit(x, ctrl)
+        values = [v | (EMPTY if x.type == "lambda_expression" else self.uses(x)) | getattr(self, "results", {}).get(x.id, EMPTY) for v, x in zip(values, args)]
+        for j, x in enumerate(args):
+            k = self.f.anon'''),
+    # a static initializer that throws
+    (618, G, '''    def go_E(self, cost, mid):
+''', '''    def go_E(self, cost, mid):
+        for m in self.s.type_methods[self.s.m_type[mid]].get("<clinit>", ()):
+            if m != mid and self.raises(m):
+                self.push(("X", m), cost + STEP["before"])
+'''),
+    # a type variable that was not found out is unknown, not Object
+    (620, G, '''                return self.parsed[s.m_file[t]][4][None, s.m_local[t], var][0] + name[len(var):], (), at''', '''                limit = self.parsed[s.m_file[t]][4][None, s.m_local[t], var][0]
+                return (limit + name[len(var):], (), at) if limit != "Object" else none'''),
+    # import a.b.Outer.Middle.Inner
+    (624, S, '''                outer, _, inner = q.rpartition(".")
+                found = get(outer + "$" + inner, -1)''', '''                outer, inner = q, ""
+                while found < 0 and "." in outer:
+                    outer, _, last = outer.rpartition(".")
+                    inner = "$" + last + inner
+                    found = get(outer + inner, -1)'''),
+    # import static imports static methods only
+    (636, G, '''                if t >= 0 and self.declared(t, name, argc):
+                    found.append(t)
+            if len(found) == 1:
+                return self.choose(mid, i, c, found[0], self.declared(found[0], name, argc), True)
+            if found:
+                return self.fitting(mid, c, [m for t in found for m in self.declared(t, name, argc)])''', '''                found += [m for m in self.declared(t, name, argc) if s.m(m)[M_FLAGS] & F_STATIC] if t >= 0 else []
+            if found:
+                return self.fitting(mid, c, found)'''),
+    # the class of x.new Inner() is inside the class of x
+    (637, F, '''                return "@%d" % self.f.class_of[n.id]
+            return self.noted(n.child_by_field_name("type"))
+''', '''                return "@%d" % self.f.class_of[n.id]
+            if n.children[1].type == ".":
+                return "N:%s|%s" % (base_type(n.child_by_field_name("type")), self.recv(n.named_children[0]))
+            return self.noted(n.child_by_field_name("type"))
+'''),
+    # var x = call: x has the type of the result (639, 644)
+    (639, F, '''                    if text(ty) == "var" and v.type == "object_creation_expression" and v.id not in self.f.class_of:
+                        ty = v.child_by_field_name("type")
+                    x = self.declared(d.child_by_field_name("name"), ty, javafacts.dims(d))
+                    if text(ty) == "var" and self.recv(v)[:1] == "|":''', '''                    if text(ty) == "var" and v.type == "object_creation_expression" and v.id not in self.f.class_of and v.children[1].type != ".":
+                        ty = v.child_by_field_name("type")
+                    x = self.declared(d.child_by_field_name("name"), ty, javafacts.dims(d))
+                    if text(ty) == "var":'''),
+    # a parameter of a lambda is not the object whose method takes the lambda
+    (627, G, '''                if got[1] and t < 0:
+                    return got[1][-1][0], got[1][-1][1], got[2]
+                if got[0]:
+                    return got''', '''                if got[1] and t < 0:
+                    return got[1][-1][0], got[1][-1][1], got[2]
+                if not code and any(rest in names for names in F.functions):
+                    continue
+                if got[0]:
+                    return got'''),
+    # Long << int is a long
+    (630, F, '''                return self.recv(n.child_by_field_name("left"))       # the distance does not widen the result''', '''                a = self.recv(n.child_by_field_name("left"))
+                return "!" if a == "!" else "%%%d:%s%s" % (len(a), a, a)'''),
+    # nobody inherits a static method of an interface
+    (631, G, '''                    if (t == tid or not self.s.m(m)[M_FLAGS] & F_PRIVATE) and self.takes(m, argc)''', '''                    if t != tid and self.s.m(m)[M_FLAGS] & F_STATIC and self.s.type_facts(t)[1] == "interface":
+                        continue
+                    if (t == tid or not self.s.m(m)[M_FLAGS] & F_PRIVATE) and self.takes(m, argc)'''),
+    # javac puts the tables of all switches over enums of one outer class into one class: the first such switch loads all these enums
+    (635, F, '''        if t in LOOPS or t in ("switch_expression", "switch_statement"):
+''', '''        if t == "switch_expression":
+            self.loads.append(("S:" + self.recv(n.child_by_field_name("condition")), ctrl))
+        if t in LOOPS or t in ("switch_expression", "switch_statement"):
+'''),
+    (635, P, '''        owner = {i: f[0] for f, i in s.field_ids.items()}
+''', '''        self.tables, self.top = defaultdict(set), {}
+        for m in range(s.n):
+            for shape, _ in graph.facts(m).loads:
+                t = graph.type_of(m, shape[2:]) if shape[:2] == "S:" else -1
+                if t >= 0 and s.type_facts(t)[1] == "enum":
+                    top = s.m_type[m]
+                    while s.outer(top) >= 0:
+                        top = s.outer(top)
+                    self.tables[top].add(t)
+                    self.top[m] = top
+        owner = {i: f[0] for f, i in s.field_ids.items()}
+'''),
+    (635, P, '''        for t in graph.made_in(m):
+            create(t)''', '''        if m in load.top:
+            new |= load.tables[load.top[m]]
+        for t in graph.made_in(m):
+            create(t)'''),
+]
+
+
+def main():
+    dest, only = Path(sys.argv[1]), {int(x) for x in sys.argv[2:]}
+    shutil.rmtree(dest, ignore_errors=True)
+    shutil.copytree(HERE.parent, dest / "flow")
+    shutil.copytree(HERE.parents[1] / "scale", dest / "scale")
+    stale = []
+    for cause, file, old, new in EDITS:
+        if only and cause not in only:
+            continue
+        s = (dest / file).read_text()
+        if s.count(old) != 1:
+            stale.append("%d %s: found %d times: %s" % (cause, file, s.count(old), old.strip().split("\n")[0][:100]))
+            continue
+        (dest / file).write_text(s.replace(old, new))
+    print("\n".join(["corrections that do not fit this version of the code: %d" % len(stale)] + stale))
+
+
+if __name__ == "__main__":
+    main()

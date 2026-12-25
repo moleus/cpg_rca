@@ -1,0 +1,1 @@
+{"feature": "a()[0] = x calls a", "comment": "the call that gives the array also fills its argument"}

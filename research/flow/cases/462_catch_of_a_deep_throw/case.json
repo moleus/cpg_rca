@@ -1,0 +1,1 @@
+{"feature": "when a catch clause runs", "comment": "the throw two calls down decides the catch clause"}

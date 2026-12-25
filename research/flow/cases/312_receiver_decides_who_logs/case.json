@@ -1,0 +1,1 @@
+{"feature": "dynamic dispatch as a condition", "comment": "JLS 15.12.4.4: the class of the object decides whether the method with the log line runs"}

@@ -1,0 +1,1 @@
+{"feature": "exceptions of a field initializer", "comment": "JLS 12.5: the initializer runs inside the constructor and throws"}

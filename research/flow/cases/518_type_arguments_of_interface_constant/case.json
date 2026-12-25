@@ -1,0 +1,1 @@
+{"feature": "List<Handler> as a constant of an interface", "comment": "The element type of the constant tells which method of this name is called."}

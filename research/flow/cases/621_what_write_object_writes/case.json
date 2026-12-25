@@ -1,0 +1,1 @@
+{"feature": "value that writeObject puts into the stream", "comment": "readObject reads it back into a field"}

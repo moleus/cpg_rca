@@ -1,0 +1,1 @@
+{"feature": "inherited library method called on this in a constructor", "comment": "a subclass of ArrayList fills itself"}

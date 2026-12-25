@@ -1,0 +1,1 @@
+{"feature": "show(value instanceof Size(int wide) ? wide : 0)", "comment": "the arguments are read before the record pattern declares wide; the type pattern of 617 works, because its variable is taken for a field of an unknown object"}

@@ -1,0 +1,1 @@
+{"feature": "Character.toChars(int), System.getenv()", "comment": "the table RESULT says char and String, the JDK gives char[] and Map; found by a comparison of the table with the JDK"}

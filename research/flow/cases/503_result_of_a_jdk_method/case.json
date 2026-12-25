@@ -1,0 +1,1 @@
+{"feature": "the element of a list that a JDK method returns", "comment": "unmodifiableList(List<T>) is a List<T>"}

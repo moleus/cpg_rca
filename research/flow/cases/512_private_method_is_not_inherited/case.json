@@ -1,0 +1,1 @@
+{"feature": "a private method of the parent is not an overload of the child", "comment": "JLS 8.4.8"}

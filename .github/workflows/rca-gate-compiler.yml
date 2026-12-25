@@ -1,0 +1,114 @@
+name: RCA checks of the graph after the type rules
+
+on:
+  push:
+    branches:
+      - research/rca-compiler-2026-12-25
+    paths:
+      - research/flow/javac/GATE
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  table:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/flow
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            21
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Types of the JDK 8 and 21
+        run: |
+          mkdir -p out
+          python research/flow/jdkgen.py out/jdk.zip "$JAVA_HOME_21_X64"/jmods/*.jmod "$JAVA_HOME_8_X64"/jre/lib/rt.jar
+          ls -l out/jdk.zip
+          cd research/flow && time python -c "import jdk; t = jdk.Table('../../out/jdk.zip'); [t.get(p + '.' + n) for p, ns in t.names.items() for n in ns]"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jdk-table
+          path: out
+
+  gate:
+    needs: table
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/download-artifact@v4
+        with:
+          name: jdk-table
+          path: table
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
+      - name: Fixtures, the code of the merged branch, the public call graph suite
+        run: |
+          cp table/jdk.zip research/flow/jdk.zip
+          for i in 0 1 2 3 4 5 6 7 8 9; do gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n "fixtures-d4j-$i" -D packs/$i; done
+          BASE=$(sed -n 's/^base=//p' research/flow/javac/GATE)
+          mkdir base && git archive "$BASE" research/flow research/scale | tar x -C base
+          git clone -q https://github.com/opalj/JCG /tmp/jcg-suite && git -C /tmp/jcg-suite checkout -q 4737aac8c2
+          python research/flow/joern/jcg.py sources /tmp/jcg-suite /tmp/jcgset/src
+      - name: Programs are proven by execution
+        run: python research/flow/cases/run_cases.py | grep -v " PASS$"
+      - name: Pruning on the programs
+        run: python research/flow/check_prune.py || true
+      - name: Programs in the graph, before and after
+        run: |
+          cp -R research/flow/cases/. base/research/flow/cases/
+          for code in base research; do echo "== $code"; python $([ $code = base ] && echo base/research || echo research)/flow/check_cases.py > $code.txt || true; done
+          cat research.txt; echo; diff base.txt research.txt || true
+      - name: Public call graph suite, before and after
+        run: |
+          python base/research/flow/joern/jcg.py check /tmp/jcgset/src | head -3
+          python research/flow/joern/jcg.py check /tmp/jcgset/src | head -3
+      - name: Quick bugs, before and after
+        run: |
+          cat > /tmp/quick.py <<'PY'
+          import glob, sys
+          sys.setrecursionlimit(20000)
+          code = sys.argv[1]
+          sys.path[:0] = [code, code + "/../scale"]
+          import bench
+          bench.answer(bench.Store(glob.glob("packs/*/*.zip"), 10 ** 6), ["quick"])
+          PY
+          for code in base/research/flow research/flow; do
+            echo "== $code"; BENCH_STATE=$(mktemp -d) BENCH_JOBS=3 BENCH_VIEW= python -I /tmp/quick.py $PWD/$code
+          done
+      - name: Calls and building time, before and after
+        run: |
+          mkdir -p out
+          python research/flow/javac/diffcalls.py dump $PWD/base/research/flow out/before.json packs/*/*.zip
+          python research/flow/javac/diffcalls.py dump $PWD/research/flow out/after.json packs/*/*.zip
+          python research/flow/javac/diffcalls.py show out/before.json out/after.json | tee out/calls.txt
+      - name: Golden output of the merged branch against this one, then save the new one
+        run: |
+          BENCH_STATE=$(mktemp -d) python base/research/flow/golden.py save out/GOLDEN.base.json packs/*/*.zip
+          BENCH_STATE=$(mktemp -d) python research/flow/golden.py check out/GOLDEN.base.json packs/*/*.zip | tee out/golden.txt || true
+          BENCH_STATE=$(mktemp -d) python research/flow/golden.py save out/GOLDEN.json packs/*/*.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate
+          path: out

@@ -1,0 +1,1 @@
+{"feature": "second append of a chain", "comment": "append gives the same builder back, so the second call changes it too"}

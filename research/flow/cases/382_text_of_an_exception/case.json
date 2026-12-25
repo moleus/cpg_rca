@@ -1,0 +1,1 @@
+{"feature": "implicit text of an object with a library parent", "comment": "Throwable.toString calls the overridden getMessage"}

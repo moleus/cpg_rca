@@ -1,0 +1,1 @@
+{"feature": "a JDK class cannot be a parent that the project does not name", "comment": "StringTokenizer is not a supertype of Fake"}

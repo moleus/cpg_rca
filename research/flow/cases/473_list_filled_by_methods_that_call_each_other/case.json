@@ -1,0 +1,1 @@
+{"feature": "a parameter filled through methods that call each other", "comment": "the answer of one method is needed for the other"}

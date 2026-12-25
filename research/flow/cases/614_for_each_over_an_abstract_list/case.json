@@ -1,0 +1,1 @@
+{"feature": "for-each over a project class that extends AbstractList", "comment": "the inherited iterator calls get and size of the class"}

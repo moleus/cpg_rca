@@ -1,0 +1,1 @@
+{"feature": "a generic method makes an array of the type of this", "comment": "The call on the array element goes to the own class."}

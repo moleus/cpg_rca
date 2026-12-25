@@ -1,0 +1,4 @@
+{
+  "feature": "two methods that call each other, both can throw",
+  "comment": "Whether first() can throw must not depend on which of the two methods is asked first."
+}

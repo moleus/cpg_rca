@@ -1,0 +1,1 @@
+{"feature": "Objects.hashCode(Object)", "comment": "the library calls hashCode of an argument of type Object"}

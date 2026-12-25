@@ -1,0 +1,1 @@
+{"feature": "the type of a library result is not known and more than six classes have a method of this name", "comment": "heirs(name, argc, 6) gives nothing then, so the call has no target. prune.possible also removes Item.label, although it ran. The table of results has no takeWhile, dropWhile, toList, Optional.or, reversed, lowerEntry, pollFirstEntry and others"}

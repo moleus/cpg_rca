@@ -1,0 +1,1 @@
+{"feature": "an exception two methods above the log line", "comment": "a check in a caller of the caller decides whether the line runs"}

@@ -22,7 +22,7 @@ def owner(snap, path, line):
 
 
 def check(folder):
-    sources = {str(p.relative_to(folder)): p.read_bytes() for p in sorted(folder.rglob("*.java"))}
+    sources = {str(p.relative_to(folder)): p.read_bytes() for p in sorted(folder.rglob("*.java")) if p.relative_to(folder).parts[0] != "lib"}     # lib/ is compiled only: the graph has no text of a library
     snap = Snapshot([(p, javafacts.parse(s)) for p, s in sources.items()])
     snap.build(False)
     graph = FlowGraph(snap, [flowfacts.parse(s) for s in sources.values()])

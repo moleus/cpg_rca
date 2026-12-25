@@ -1,0 +1,1 @@
+{"feature": "enum declared inside a method", "comment": "a constant of the local enum calls its method"}
