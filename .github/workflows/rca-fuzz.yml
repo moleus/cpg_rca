@@ -79,6 +79,7 @@ jobs:
             done
             wait
           fi
+          env -u FUZZ_FLOW timeout 900 python research/flow/fuzz/attribute.py out out/attribution.json || true
           tail -n 40 out/*.txt
       - uses: actions/upload-artifact@v4
         with:
