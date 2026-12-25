@@ -258,6 +258,55 @@ public class Dump {
         @Override public Void visitImport(ImportTree t, Void v) { return null; }
         @Override public Void visitAnnotation(AnnotationTree t, Void v) { return null; }
 
+        /** A call that nobody writes: of the method `name` without parameters on a value of the type of `value`. */
+        void added(String how, ExpressionTree value, String name) {
+            TreePath path = new TreePath(getCurrentPath(), value);
+            TypeMirror t = trees.getTypeMirror(path);
+            Element r = t == null || t.getKind() == TypeKind.ERROR || t.getKind() == TypeKind.ARRAY ? null : types.asElement(types.erasure(t));
+            if (!(r instanceof TypeElement)) return;
+            CompilationUnitTree u = getCurrentPath().getCompilationUnit();
+            List<Object> in = caller();
+            if (in == null) return;
+            for (ExecutableElement m : ElementFilter.methodsIn(elements.getAllMembers((TypeElement) r))) {
+                if (!m.getSimpleName().contentEquals(name) || !m.getParameters().isEmpty()) continue;
+                List<Object> expected = declarations(runs(m, (TypeElement) r));
+                if (!expected.isEmpty())
+                    record("k", "added", "how", how, "file", names.get(u), "line", line(u, positions.getStartPosition(u, value)), "in", in,
+                            "name", name, "receiver", elements.getBinaryName((TypeElement) r).toString(), "expected", expected);
+                return;
+            }
+        }
+
+        @Override public Void visitEnhancedForLoop(EnhancedForLoopTree t, Void v) {
+            added("for", t.getExpression(), "iterator");
+            return super.visitEnhancedForLoop(t, v);
+        }
+
+        @Override public Void visitTry(TryTree t, Void v) {
+            for (Tree r : t.getResources()) {
+                if (r instanceof VariableTree && ((VariableTree) r).getInitializer() != null) added("try", ((VariableTree) r).getInitializer(), "close");
+                else if (r instanceof ExpressionTree) added("try", (ExpressionTree) r, "close");
+            }
+            return super.visitTry(t, v);
+        }
+
+        @Override public Void visitBinary(BinaryTree t, Void v) {
+            if (t.getKind() == Tree.Kind.PLUS) {
+                TypeMirror sum = trees.getTypeMirror(getCurrentPath());
+                if (sum != null && sum.toString().equals("java.lang.String"))
+                    for (ExpressionTree x : Arrays.asList(t.getLeftOperand(), t.getRightOperand())) added("text", x, "toString");
+            }
+            return super.visitBinary(t, v);
+        }
+
+        boolean inLambda() {
+            for (TreePath p = getCurrentPath(); p != null; p = p.getParentPath()) {
+                if (p.getLeaf() instanceof LambdaExpressionTree) return true;
+                if (p.getLeaf() instanceof MethodTree) return false;
+            }
+            return false;
+        }
+
         /** [first line, name] of the member of a class in which the current node stands, the way the graph names methods. */
         List<Object> caller() {
             CompilationUnitTree u = getCurrentPath().getCompilationUnit();
@@ -320,7 +369,7 @@ public class Dump {
                     "owner", flat, "mine", project.contains(owner), "params", parameters(m), "abstract", m.getModifiers().contains(Modifier.ABSTRACT),
                     "text", writtenMethod(m), "virtual", virtual, "receiver", elements.getBinaryName(receiver).toString(),
                     "target", declaration(m), "expected", declarations(expected), "allowed", declarations(allowed),
-                    "below", project.contains(owner) ? null : subclasses(receiver));
+                    "below", project.contains(owner) ? null : subclasses(receiver), "lambda", inLambda());
         }
 
         @Override public Void visitMethodInvocation(MethodInvocationTree t, Void v) {

@@ -1,0 +1,68 @@
+name: RCA graph checked against the compiler on modern Java
+
+on:
+  push:
+    branches:
+      - research/rca-compiler-2026-12-25
+    paths:
+      - research/flow/javac/MODERN
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  kafka:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
+      - name: Kafka 3.9.0, clients and streams, with the released jars for what the build generates
+        run: |
+          git clone -q --depth 1 --branch 3.9.0 https://github.com/apache/kafka
+          mkdir jars && cd jars
+          for a in org/apache/kafka/kafka-clients/3.9.0 org/apache/kafka/kafka-streams/3.9.0 org/slf4j/slf4j-api/1.7.36 com/github/luben/zstd-jni/1.5.6-4 \
+              org/lz4/lz4-java/1.8.0 org/xerial/snappy/snappy-java/1.1.10.5 org/rocksdb/rocksdbjni/7.9.2 com/fasterxml/jackson/core/jackson-core/2.16.2 \
+              com/fasterxml/jackson/core/jackson-databind/2.16.2 com/fasterxml/jackson/core/jackson-annotations/2.16.2 \
+              io/opentelemetry/proto/opentelemetry-proto/1.0.0-alpha com/google/protobuf/protobuf-java/3.25.5; do
+            v=${a##*/}; p=${a%/*}; n=${p##*/}
+            curl -fsSLO "https://repo1.maven.org/maven2/$a/$n-$v.jar"
+          done
+          cd .. && python research/flow/javac/pack.py kafka.zip kafka-1 kafka/clients/src/main/java kafka/streams/src/main/java
+      - name: Targets by javac
+        run: JAVAC_CLASSPATH=$(ls $PWD/jars/*.jar | tr '\n' ':') python research/flow/javac/check.py local out kafka-1 kafka.zip
+      - name: Compare, this graph and the graph of the merged branch
+        run: |
+          BENCH_STATE=state python research/flow/javac/check.py compare out kafka-1 kafka.zip
+          BASE=$(sed -n 's/^base=//p' research/flow/javac/GATE)
+          mkdir -p base before && git archive "$BASE" research/flow research/scale | tar x -C base
+          rm -rf base/research/flow/javac && cp -R research/flow/javac base/research/flow/javac
+          cp out/kafka-1.jsonl before/
+          BENCH_STATE=state-before python base/research/flow/javac/check.py compare before kafka-1 kafka.zip
+          echo "=== before"; python research/flow/javac/check.py table before | sed -n '1,/^causes/p'
+          echo "=== after"; python research/flow/javac/check.py table out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modern
+          path: |
+            out/summary.txt
+            out/found.jsonl.gz
+            before/summary.txt
+            before/found.jsonl.gz

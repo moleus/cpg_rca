@@ -1,7 +1,7 @@
 """The graph against the compiler. The rules are in README.md.
 
 python check.py dump OUT PART/PARTS FIXTURES.zip ...     checkout and compile the chosen bugs, run Dump.java on each (needs D4J_HOME)
-python check.py local OUT NAME FIXTURES.zip ...          Dump.java on the packed sources, without libraries
+python check.py local OUT NAME FIXTURES.zip ...          Dump.java on the packed sources, with the libraries of JAVAC_CLASSPATH
 python check.py compare OUT PART/PARTS FIXTURES.zip ...  compare the dumps in OUT with the graph
 python check.py table OUT                                table and causes from the results in OUT
 python check.py defects OUT                              the minimal programs of defects/
@@ -10,6 +10,7 @@ python check.py defects OUT                              the minimal programs of
 import collections
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -97,7 +98,7 @@ def local(out, name, zips):
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(store.source(sha))
         files.append((f, path))
-    java(folder, files, "", out / f"{name}.jsonl")
+    java(folder, files, os.environ.get("JAVAC_CLASSPATH", ""), out / f"{name}.jsonl")
 
 
 def defects(out):
@@ -189,6 +190,8 @@ class Bug:
                 here += [(u, i) for i in mine[u].get((line, name), ())]
             for k, r in enumerate(rs):
                 self.count[side + "calls"] += 1
+                self.count[side + "calls in a lambda"] += bool(r.get("lambda"))
+                self.count[side + "method references"] += r["kind"] == "reference"
                 project = bool(r.get("expected")) or bool(r.get("target"))
                 self.count[side + "calls to project text"] += project
                 if r.get("unknown"):
@@ -228,6 +231,8 @@ class Bug:
                             typed=graph.typed(u, where)[0] if where else "", got=[self.show(m) for m in sorted(direct)[:4]], targets=len(direct))
         self.count[side + "expected bodies"] += len(expected)
         lost = expected - direct - grouped
+        self.count[side + "a: calls in a lambda with a lost body"] += bool(lost and r.get("lambda"))
+        self.count[side + "a: method references with a lost body"] += bool(lost and r["kind"] == "reference")
         if lost:
             self.count[side + "a: calls with a lost body"] += 1
             self.count[side + "a: lost bodies"] += len(lost)
@@ -302,6 +307,21 @@ class Bug:
             self.count[side + "calls on a receiver of unknown type"] += n > 0
             self.count[side + "calls on a receiver of unknown type: targets"] += n
             self.count[side + "calls on a receiver of unknown type: more methods than the old limit"] += n > old_limit
+
+    def added(self):
+        """iterator(), close() and toString() that the language calls."""
+        self.count["lambdas"] += sum(r["k"] == "lambda" for r in self.records)
+        for r in self.records:
+            if r["k"] != "added":
+                continue
+            side = "test " if r["file"].startswith("T/") else ""
+            us = self.at.get((r["file"], r["in"][0], r["in"][1]), [])
+            self.count[side + "added calls of " + r["how"]] += 1
+            expected = {v for d in r["expected"] for v in self.ids(d)}
+            lost = [v for v in expected if us and not any(self.graph.can_call(u, v) for u in us)]
+            if lost or not us:
+                self.note(f"{side}added call of {r['how']} lost", r, receiver=r["receiver"], lost=[self.show(v) for v in lost[:3]],
+                          caller=self.show(us[0]) if us else "caller not in graph")
 
     def implicit(self):
         for r in self.records:
@@ -416,6 +436,7 @@ def compare(out, spec, zips):
             bug.implicit()
             bug.fields()
             bug.unknown()
+            bug.added()
         except Exception as e:
             import traceback
             traceback.print_exc()
