@@ -60,3 +60,8 @@ Every lost pair and every lost mutant is put into a group by its cause: an error
 A new error needs a minimal program that is proven by execution. An error of the check is corrected and everything is counted again; such corrections are listed below.
 
 ## Corrections of the check
+
+1. Recorder: code was put between a label and its frame, so constructors and static blocks with loops did not load; the same for objects under construction. The bugs with it did not pass and were recorded again.
+2. Recorder: the class path of Mockito lacks its tests, the one of JxPath hides the parser of the JDK, the language of Major has no names like `$Gson$Types`. These bugs were recorded again.
+3. Check: whether a method raises an exception or fills a parameter is remembered by the graph; it was computed inside a walk that is limited to some calls. Now it does not depend on the walk.
+4. Check: a store into an element of an array (`values[i] = x`) had no element, so its statement was reported as not used.

@@ -114,8 +114,9 @@ class Walk(FlowGraph):
             for k, atoms in enumerate(F.conds):
                 if atoms == s.atoms:
                     either("Q", m, k)
-        for root, atoms, ctrl in F.stores:
-            if any(atoms <= s.atoms or not atoms for s in spots):
+        words = set(re.findall(r"\w+", " ".join(self.text[self.s.path(m)][a - 1:b])))
+        for root, atoms, ctrl in F.stores:                          # an element of an array; the facts do not keep its line
+            if str(root[-1]).split("~")[0] in words and any(s.atoms <= atoms for s in spots):
                 for p in self.holders(m, root):
                     content(p)
         return nodes, calls
@@ -144,6 +145,7 @@ class Bug:
         self.snap = snap = Snapshot([(p, f[0]) for (p, _), f in zip(files, facts)])
         snap.build(False)
         self.graph = Walk(snap, [f[1] for f in facts])
+        self.graph.text = self.text
         self.r = record
         self.in_file = collections.defaultdict(list)
         for m in range(snap.n):
