@@ -852,6 +852,8 @@ class FlowGraph:
     def keepers(self, mid, root):
         if root[0] == "c":
             return [("C", mid, root[1])]
+        if root[0] == "t":                                  # `this` is no variable or field that a library flow goes through
+            return []
         p = self.place(mid, root[1], root[2]) if root[0] == "f" else ("L", mid, root[1])
         return [p] if p else []
 
