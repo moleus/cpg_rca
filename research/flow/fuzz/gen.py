@@ -141,7 +141,7 @@ class Gen:
         self.wrappers = [w for w in WRAPPERS if w[4] not in self.off and w[0] not in self.off and (r.random() < swarm or w[0] in ("w_plain", "w_if"))]
         self.wrappers = [w[:2] + (w[2] * r.choice([0.3, 1, 1, 3]),) + w[3:] for w in self.wrappers]
         self.nested = r.choice([0, 0, 0.2])
-        self.used = set()
+        self.used, self.extra, self.places = set(), [], {}
 
     # ---------- small helpers ----------
     def chance(self, p):
@@ -2284,6 +2284,7 @@ def rethrow(g, c, T, d):
     r, t = g.r, g.new_class()
     t.sup, t.thrown = "RuntimeException", True
     g.classes.remove(t)
+    g.extra.append(t)
     k = Context(t, True, [], None, [], False)
     g.count += 1
     t.members += ["@Override\npublic String getMessage() { zz.P.enter(%d);\nreturn %s;\n}" % (g.number(), g.gen(k, "String", d))]
@@ -2380,15 +2381,15 @@ def contracts(g, c, T, d):
     if g.full() or not scalar(T):
         return None
     r, B, W = g.r, g.tn(T, True), g.tn(T)
+    outer = g.chance(0.4)
+    up = g.new_class() if outer else None                     # its constructor runs again when the object is read; made first: a parent cannot stand inside its child
     t = g.new_class()
     K = t.path
     has = [x for x in ("Serializable", "Comparable", "Iterator") if g.chance(0.6)] or ["Serializable"]
     enter = lambda: "zz.P.enter(%d);" % g.number()
     k = lambda *vs: Context(t, True, [("part", T, True)] + list(vs), None, ["part"] + [v[0] for v in vs], False)
     g.count += 4
-    outer = g.chance(0.4)
-    if outer:                                                 # its constructor runs again when the object is read
-        up = g.new_class()
+    if outer:
         up.members += ["protected %s base;" % W, "public %s() { %s\nbase = %s;\n}" % (up.name, enter(), g.gen(Context(up, True, [], None, [], False), T, d))]
         t.sup, t.up = up.path, up
     whole = "Externalizable" if "Serializable" in has and g.chance(0.25) else "Serializable"
@@ -2478,13 +2479,18 @@ def sealed_shape(g, c, T, d):
     kb.vars += [(v, F, True), (w, H, True)]
     kc.vars.append((z + ".part()", H, True))
     word = r.choice(["var", g.tn(F)])
-    arms = ["case %s.%s(%s %s) when %s -> %s;" % (P, A, word, u, g.gen(ka, "boolean", d), g.gen(ka, T, d)) if g.chance(0.5) else "",
-            "case %s.%s(%s.%s(var %s), %s %s) -> %s;" % (P, B, P, A, v, g.tn(H), w, g.gen(kb, T, d)),
+    for y in (A, B, C):
+        g.places[y] = (t.top.package, P)
+    Q = P + "." if g.chance(0.1) and "G1" not in g.off else ""
+    guard = g.gen(ka, "boolean", d)
+    guard = "" if plain(guard) in ("true", "false", "!true", "!false") or not re.search(r"\bq\d|[a-z]\w*\.", plain(guard)) else guard
+    arms = ["case %s%s(%s %s) when %s -> %s;" % (Q, A, word, u, guard, g.gen(ka, T, d)) if guard else "",
+            "case %s%s(%s%s(var %s), %s %s) -> %s;" % (Q, B, Q, A, v, g.tn(H), w, g.gen(kb, T, d)),
             "case %s.%s %s -> %s;" % (P, C, z, g.gen(kc, T, d))]
     if g.chance(0.5):
         arms.append("case %s.%s %sx -> %s;" % (P, A, z, g.convert(k, z + "x.part()", F, T) or g.leaf(k, T)))
     if g.chance(0.4):
-        return "%s instanceof %s.%s(%s %s) && %s ? %s : %s" % (x, P, A, word, u, g.atom(g.gen(ka, "boolean", d)), g.gen(ka, T, d), g.leaf(c, T))
+        return "%s instanceof %s%s(%s %s) && %s ? %s : %s" % (x, Q, A, word, u, g.atom(guard or g.leaf(c, "boolean")), g.gen(ka, T, d), g.leaf(c, T))
     return "switch (%s) {\n%s\ndefault -> %s;\n}" % (x, "\n".join(y for y in arms if y), g.leaf(k, T))
 
 
@@ -2817,7 +2823,7 @@ def program(seed, off=()):
     """({path: probed text}, names of the constructs that were used)"""
     g = build(seed, off)
     files = {}
-    tops = {t.name: t for t in g.classes + [k[0] for k in getattr(g, "errors", [])] if t.outer is None}
+    tops = {t.name: t for t in g.classes + [k[0] for k in getattr(g, "errors", [])] + g.extra if t.outer is None}
     for t in tops.values():
         body = t.text()
         seen = set(re.findall(r"\b[A-Z]\w*", re.sub(r'"(?:\\.|[^"\\\n])*"', '""', body)))
@@ -2838,6 +2844,9 @@ def program(seed, off=()):
                         r"\n    public static [^\n(]* %s\(" % m, indent(tops[q].text())) and g.chance(0.5):
                     body = re.sub(r"\b(?<!\.)%s\.%s\(" % (q, m), m + "(", body)
                     lines.append("import static %s.%s.%s;" % (tops[q].package, q, "*" if g.chance(0.3) else m))
+        for y in sorted(set(re.findall(r"(?<![.\w])(?:Leaf|Pair|Other)\d+\b", body)) & set(g.places)):
+            if "record %s(" % y not in body:
+                lines.append("import %s.%s.%s;" % (g.places[y] + (y,)))
         text = "package %s;\n\n%s%s\n" % (t.package, "".join(x + "\n" for x in lines), body)
         files["%s/%s.java" % (t.package.replace(".", "/"), t.name)] = indent(text)
     return files, g.used
@@ -2853,7 +2862,7 @@ def dress(g, body):
         return body
     out = []
     for line in body.split("\n"):
-        if "// LOG" not in line and "case " not in line:
+        if "// LOG" not in line and "case " not in line and " main(" not in line and "record " not in line:
             if g.chance(0.15):
                 line = re.sub(r"(zz\.P\.i\(\d+, )(\d+)\)", lambda m: m.group(1) + r.choice(["0x%x", "0b{0:b}", "0%o", "%d"]).replace("{0:b}", bin(int(m.group(2)))[2:]).replace("%x", "%x" % int(m.group(2))).replace(
                     "%o", "%o" % int(m.group(2))).replace("%d", m.group(2)) + ")", line)

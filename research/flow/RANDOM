@@ -1,7 +1,7 @@
-from=500000
-minutes=5
+from=600000
+minutes=6
 shrink=8
 machines=6
 probe=half
-off=+contracts
+off=G1
 task=run
