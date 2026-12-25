@@ -173,3 +173,21 @@ Expectation: a part of the 192 to 276 gain disappears.
 
 Refutation of "the graph itself helps": `static_near_notn` is not better than `flat_entry_near_notn` at Top-10 on the
 621 hard bugs with exact McNemar p < 0.05.
+
+## Controls without test names: results
+
+Tables: `results3/`. Hard bugs, Top-10, two seed sets.
+
+| Ranker | seed set 1 / 2 |
+|---|---|
+| flat_entry_notn | 192 / 190 |
+| static_perm_notn / static_permfile_notn | 196 / 198, 218 / 213 |
+| static_notn | 276 / 280 |
+| flat_entry_near_notn | 255 / 255 |
+| static_near_perm_notn / static_near_permfile_notn | 264 / 251, 264 / 260 |
+| static_near_notn | 297 / 288 |
+
+* "The exact edges matter" is not refuted. The expectation was missed: with permuted edges almost no gain stays.
+* "The graph itself helps" is not refuted (`static_near_notn` vs `flat_entry_near_notn`: p = 5e-6 and 6e-4).
+* Most of the earlier gain needs no edges beyond the entry calls: 192 to 255 comes from the neighbourhood features,
+  and the graph adds 33 to 42 bugs on top of them. At Top-1 the graph adds nothing significant (p = .50 and .11).
