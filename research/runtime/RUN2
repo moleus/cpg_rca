@@ -1,3 +1,5 @@
 mode=rank
 bugs=
 trace_runs=51681079050
+variants="flat static flat_notn static_notn"
+rank_runs="51678626840 51689894127"
