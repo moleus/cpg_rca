@@ -747,7 +747,8 @@ class Method:
                 b = x.child_by_field_name("body")
                 self.lambdas += 1
                 if b is not None:
-                    self.visit(b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),)) if i is not None else ctrl)
+                    called = (self.cond(frozenset([("d", lambdas[x.id])])),)
+                    self.visit(b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),) + called) if i is not None else merge(ctrl, called))
                     self.yields[x.id] = "\\" + ("!" if b.type == "block" else self.recv(b))
                 self.lambdas -= 1
                 self.scope = outer

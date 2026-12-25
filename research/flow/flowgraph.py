@@ -761,6 +761,11 @@ class FlowGraph:
             for k, (atoms, shape) in enumerate(zip(c.args, c.shapes)):
                 given = held(atoms) + [refs[j] for j in [int(shape[1:]) if shape[:1] == "#" else -1] if j in refs]
                 for f in given:
+                    if not self.targets(mid, i) or (mid, i) in self.open:
+                        yield ("C", mid, i), f
+                        if c.root and c.name.startswith(MUTATORS):
+                            for place in self.keepers(mid, c.root):
+                                yield place, f
                     for t in self.targets(mid, i):
                         ps = self.facts(t).params
                         if ps:
