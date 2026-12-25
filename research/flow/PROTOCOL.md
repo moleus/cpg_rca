@@ -118,7 +118,7 @@ github.com/opalj/JCG at 4737aac8c2, small Java programs with the expected calls 
 Expected targets in the Java library are left out (no text). Lost: calls by name through `Method.invoke` (10) and method handles (7), a callback of a class loader (1), subclasses that a
 user of a library might write (3). Every number after a correction for these is no longer independent. Joern 4.0.478 gets the same programs.
 
-Correction, 20:20 MSK. The first version of `joern/jcg.py` counted a call also when nothing reached the method that makes it. The matcher of the authors asks for a way from the entry of
+Correction, 20:07 MSK. The first version of `joern/jcg.py` counted a call also when nothing reached the method that makes it. The matcher of the authors asks for a way from the entry of
 the program. Counted as they do, all with the same script:
                                      expected calls found   prohibited taken   programs passed
   this graph, first measurement         70 of 111               2 of 13            60 of 101
