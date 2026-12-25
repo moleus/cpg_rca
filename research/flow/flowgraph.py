@@ -69,6 +69,7 @@ FILL = {"arraycopy", "read", "readFully", "addAll", "sort", "fill", "shuffle", "
         "putAll", "copyInto", "decode", "populate"}
 OBJECT = (("equals", 1), ("hashCode", 0), ("compareTo", 1))
 OWN = frozenset([("t",)])
+IMMUTABLE = {"BigDecimal", "BigInteger", "Class", "Locale", "Pattern"}      # of the JDK, besides String and the boxes
 ENDLESS = 10 ** 9      # a line after every line
 NOT_INVOKING = {"equals", "hashCode", "toString", "getClass", "andThen", "compose", "negate", "and", "or", "reversed", "thenComparing", "identity"}
 THIS = "this"      # no field can have this name: stands for the content that a project object keeps in its library parent
@@ -1495,6 +1496,23 @@ class FlowGraph:
                     if r:
                         for p in self.holders(mid, r):
                             self.note(p, (mid, content | c.recv, c.ctrl, True, c.line))
+            self.may_change(mid, i, c)
+
+    def may_change(self, mid, i, c):
+        """Code without a source can change what it is given, whatever its name is. The names above only make the step cheaper."""
+        if c.name in QUIET:
+            return
+        weak = (mid, frozenset([("c", i)]), c.ctrl, True, c.line, True)
+        given = [(c.root, c.where)] if c.root and not (c.bare or c.name.startswith(MUTATORS)) else []
+        given += [] if c.name in FILL else list(zip(c.roots, c.shapes))
+        for root, shape in given:
+            if root and self.can_be_changed(mid, shape):
+                for p in self.holders(mid, root):
+                    self.note(p, weak)
+
+    def can_be_changed(self, mid, shape):
+        name = self.typed(mid, shape)[0].split(".")[-1]
+        return not (name in WIDER or name in FINAL or name in IMMUTABLE)
 
     def on_this(self, mid, i, c):
         """A call of an inherited library method on the object itself."""
@@ -1932,13 +1950,14 @@ class FlowGraph:
 
     def changes(self, place, direct, cost, up):
         extra = 0.25 * math.log2(1 + len(direct))
-        for m, atoms, ctrl, _, line in direct:
-            self.touch(m, cost + extra)
-            self.atoms(m, atoms, cost + extra, up if place[0] == "L" else True)
-            self.conditions(m, ctrl, cost + extra, up if place[0] == "L" else True)
-            self.preceding(m, line, cost + extra, up if place[0] == "L" else True)
+        for m, atoms, ctrl, _, line, *weak in direct:
+            step = cost + extra + (STEP["library"] if weak else 0)         # a change that only may happen is farther
+            self.touch(m, step)
+            self.atoms(m, atoms, step, up if place[0] == "L" else True)
+            self.conditions(m, ctrl, step, up if place[0] == "L" else True)
+            self.preceding(m, line, step, up if place[0] == "L" else True)
             if place[0] == "F" and not self.constant_of_own_class(m, place[1][0], atoms, ctrl):
-                self.push(("E", m), cost + extra + STEP["run"])
+                self.push(("E", m), step + STEP["run"])
         for m, i, k in self.passed.get(place, ()):
             for t in self.targets(m, i):
                 if self.fills(t, k):
