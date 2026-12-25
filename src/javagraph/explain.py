@@ -4,6 +4,8 @@ from .dependence import (ARGUMENT, CALL, CONDITION, EXCEPTION, FAILED, FIELD, FI
                          START, VARIABLE)
 from .syntax import CONSTRUCTOR, STATIC_BLOCK
 
+NO_METHOD = (FIELD, GROUP_RESULT, GROUP_RUN, GROUP_ARGUMENT, LIBRARY)
+
 
 class Explainer:
     def __init__(self, walk):
@@ -20,11 +22,11 @@ class Explainer:
     def steps(self, m):
         """Phrases from the observed line to method m, [] when no way was found."""
         path, out = self.walk.path({m}), []
-        for before, node in zip([None, *path], path):
-            method = node[1].method if node[0] == VARIABLE else -1 if node[0] in (FIELD, GROUP_RESULT, GROUP_RUN, GROUP_ARGUMENT, LIBRARY) else node[1]
+        for before, node, after in zip([None, *path], path, [*path[1:], None]):
+            method = -1 if node[0] in NO_METHOD else node[1].method if node[0] == VARIABLE else node[1]
             if before and before[0] == FIELD and method >= 0:
                 out.append(self._change(before[1], method))
-            elif not (before and before[0] == CALL and node[0] == CONDITION):
+            elif not (node[0] == CALL and after and after[0] == RESULT):        # "result of" says the same
                 phrase = self._PHRASES[node[0]](self, *node[1:])
                 if phrase and phrase not in out:
                     out.append(phrase)
