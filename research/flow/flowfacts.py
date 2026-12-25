@@ -86,6 +86,7 @@ class Method:
         self.defs, self.writes, self.calls, self.returns, self.throws = {}, [], {}, [], []
         self.conds, self.spots, self.stores = [], [], []
         self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
+        self.labels = []                                  # atoms of the labels and guards of the switches that are read now
         self.lambdas, self.types, self.args, self.written = 0, {}, {}, []
         self.home, self.block = {}, None                   # variable -> block of its declaration; the block that is read now
         self.scope, self.scopes, self.yields = {}, {}, {}   # name in this place -> its variable; the same at the place of an inner class; lambda -> shape
@@ -385,6 +386,11 @@ class Method:
             for c in n.named_children:
                 self.visit(c, ctrl)
             return not self.lambdas, ()
+        if t == "switch_label":
+            for c in n.named_children:
+                self.visit(c, ctrl)
+            self.labels += [self.uses(c) for c in n.named_children if c.type != "pattern"]
+            return False, ()
         if t == "labeled_statement":
             result = self.visit(n.named_children[-1], ctrl)
             self.exits = [x for x in self.exits if x[1] != label_of(n)]
@@ -445,7 +451,7 @@ class Method:
 
     def loop(self, n, ctrl):
         head = n.child_by_field_name("condition") or n.child_by_field_name("value")
-        inner, k, exits = ctrl, None, len(self.exits)
+        inner, k, exits, labels = ctrl, None, len(self.exits), len(self.labels)
         outer = dict(self.scope)
         for x in n.children_by_field_name("init"):
             self.visit(x, ctrl)
@@ -470,6 +476,8 @@ class Method:
         if n.type in LOOPS:
             self.end_loop(n, k, inner, exits)
         else:
+            self.conds[k] = self.conds[k].union(*self.labels[labels:])      # what selects the arm
+            del self.labels[labels:]
             self.exits[exits:] = [x for x in self.exits[exits:] if x[:2] != ("break_statement", None)]
         self.scope = outer
         return leaves, merge(inner[len(ctrl):], more) if leaves else ()
