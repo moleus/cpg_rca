@@ -65,3 +65,82 @@ number stays leave one project out.
 
 Already seen before this plan: a sanity check showed that 768 of 777 records have a true method in the coverage of the
 triggering tests, so J1 is not a blind prediction.
+
+## Results
+
+819 bugs (818 with a trace). Top-10 as number of bugs and share; MRR. `hard`: 621 bugs. Tables: `results2/`.
+
+| Ranker | all | MRR | hard |
+|---|---|---|---|
+| flat / static | 552 (.674) / 591 (.722) | .453 / .472 | 369 (.594) / 412 (.663) |
+| Ochiai (= Tarantula = Jaccard = DStar = Op in Top-k with one test) | 454 (.554) | .281 | 328 (.528) |
+| flat / static, executed set, whole failing tests | 650 (.794) / 655 (.800) | .532 / .529 | 466 (.750) / 470 (.757) |
+| flat / static, executed set before the failure, one test | 644 (.787) / 640 (.782) | .524 / .518 | 460 (.742) / 456 (.735) |
+| flat / static, set and order, one test | 664 (.812) / 664 (.812) | .546 / .537 | 478 (.771) / 477 (.769) |
+| graph of the calls of the failing test | 663 (.811) | .534 | 477 (.769) |
+| flat / static, set and passing test spectrum | 662 (.808) / 667 (.814) | .555 / .557 | 478 (.770) / 477 (.768) |
+| flat / static, spectrum over tests through the top frame | 672 (.822) / 674 (.824) | .562 / .557 | 484 (.781) / 486 (.784) |
+| formula h x l on flat / static (spectrum, no training on execution data) | 641 (.783) / 640 (.781) | .540 / .528 | 457 / 456 |
+| hard filter on flat / static | 663 (.810) / 653 (.797) | .545 / .534 | 471 / 463 |
+| flat / static, executed set permuted between methods | 549 (.670) / 593 (.724) | .457 / .473 | 366 / 412 |
+| no test-name features: flat / static | 295 (.360) / 456 (.557) | .238 / .363 | 111 / 276 |
+| no test-name features, executed set: flat / static | 508 (.620) / 553 (.675) | .374 / .405 | 329 / 372 |
+| no test-name features, set and spectrum: flat / static | 615 (.751) / 635 (.775) | .470 / .489 | 433 / 449 |
+| 10 folds inside each project: flat / static / static with set and spectrum | 536 / 587 / 664 | .404 / .471 / .548 | 376 / 410 / 480 |
+
+Main comparisons at Top-10 (discordant bugs, exact McNemar, difference, 95% bootstrap over projects).
+
+| Comparison | all | hard |
+|---|---|---|
+| static_E vs flat_E | 20/15, p=.50, +.006 [-.009, .023] | 17/13, p=.59, +.006 [-.014, .028] |
+| static_S vs flat_S | 20/15, p=.50, +.006 [-.013, .019] | 14/15, p=1, -.002 [-.025, .013] |
+| static_E vs static | 77/12, p=9e-13, +.079 [.044, .120] | 70/10, p=3e-12, +.097 [.061, .138] |
+| flat_E vs flat | 105/9, p=7e-22, +.117 [.095, .142] | 101/7, p=2e-22, +.151 [.117, .192] |
+
+Exploratory: static vs flat with one test before the failure, -.005 (p=.65); without test-name features, static_E
+beats flat_E (+.055, p=1e-5) and static_S beats flat_S (+.024, p=.02).
+
+## Predictions, checked
+
+* J1 holds: a true method runs before the failure in the first triggering test in 810 of 818 bugs.
+* J2 not refuted, the expectation is missed: executed share in the first 100 of `flat` is 0.195, in the project 0.091,
+  ratio 2.1 (expected 3, refuted below 1.5).
+* J3 holds on `flat` and `static` (predicted .803 / .802, measured .810 / .797). Refuted on the flat list without
+  test-name features: predicted .521, measured .630.
+* J4 holds: no difference between the five formulas in any of 542 bugs with one test and an executed true method.
+* J5a: not tested cleanly. It follows from the formula for the true method with `ep = P`; the check took the best of
+  all true methods, so 1 or 2 bugs with several true methods show a gain (86 bugs, one failing test).
+* J5b refuted: of 21 graph wins only 2 have `ep/P >= 0.5` (6 with frames: 1). Without a production frame the control
+  group is all passing tests; a control group exists for 262 bugs.
+* J6 not refuted on all bugs, the expected band is missed: order features add +2.4 points (flat) and +2.9 (static).
+  On `hard` with the static graph +3.4, above the +3 limit. The features also hold call counts, no branches.
+* J9 holds on the main lists: Top-5 on the 395 bugs (misses counted) is 266 (.673, on `flat`) and 275 (.696, on
+  `static`), +9 and +5 points above the list alone and +21 above Ochiai. Without test-name features it is 225 (.570)
+  on flat, refuted (58% or less), and 246 (.623) on static, below the expected 63%.
+
+## The 395 bugs of Defects4J v1.2
+
+377 are usable, 18 count as misses. Numbers of bugs, Top-1 / 3 / 5. Full list: `results2/old395.csv`.
+
+| Ranker | leave one project out | inside the project, 10 folds |
+|---|---|---|
+| flat, no execution data | 133 / 205 / 232 (study 1) | 124 / 190 / 224 |
+| static graph | 141 / 216 / 254 | 147 / 223 / 253 |
+| static, executed set before the failure | 160 / 244 / 272 | 145 / 236 / 266 |
+| flat, set and spectrum | 164 / 247 / 286 | 169 / 252 / 278 |
+| static, set and spectrum | 172 / 250 / 287 | 176 / 256 / 277 |
+| static, set and spectrum, no test-name features | 150 / 226 / 262 | - |
+| Ochiai, own coverage | 73 / 151 / 182 | - |
+
+Published numbers and their conditions: `LITERATURE.md`. On the same bugs GRACE (195 / 263 / 298, inside the project)
+and DeepFL with mutation (207 / 285 / 308, cross project) are above. DeepFL without mutation (166 / 248 / 279) and
+the simplified FLUCCS (160 / 249 / 275), both inside the project, are at the level of the rankers here.
+
+## Limits
+
+* The failing run is a unit test. Its executed set is small and names are informative. This is not a production request.
+* Control group: tests through the top frame method, not through the failing line.
+* No versions of the phase 2 rankers without test-name features.
+* One hyperparameter set; no correction for multiple tests (`results2/pairs.csv` holds several hundred).
+* Reruns of the same ranker differ by up to 2 bugs in Top-10 with test-name features and by up to 14 without them
+  (the order of text terms is not fixed, so floating point sums change). Differences below about 2 points are noise.

@@ -1,0 +1,138 @@
+{
+ "J1_true_method_executed": [
+  811,
+  819
+ ],
+ "J1_one_test": [
+  542,
+  547
+ ],
+ "J1_before_failure_first_test": [
+  810,
+  818
+ ],
+ "J2_flat_notn": {
+  "top100_executed": 0.1405109420494036,
+  "project_executed": 0.0910247870684082
+ },
+ "J3_flat_notn": {
+  "predicted_top10": 0.5211505694907708,
+  "actual_top10": 0.63003663003663,
+  "bugs": 819
+ },
+ "J5_flat_notn_all": {
+  "true_in_every_control_test": 123,
+  "of_them_gained_a_place": 10,
+  "bugs": 818,
+  "graph_wins": 21,
+  "graph_wins_with_share_at_least_half": 2
+ },
+ "J5_flat_notn_with_frames": {
+  "true_in_every_control_test": 123,
+  "of_them_gained_a_place": 10,
+  "bugs": 276,
+  "graph_wins": 6,
+  "graph_wins_with_share_at_least_half": 1
+ },
+ "J2_static_notn": {
+  "top100_executed": 0.23628627782473935,
+  "project_executed": 0.0910247870684082
+ },
+ "J3_static_notn": {
+  "predicted_top10": 0.6663299747221413,
+  "actual_top10": 0.6715506715506715,
+  "bugs": 819
+ },
+ "J5_static_notn_all": {
+  "true_in_every_control_test": 123,
+  "of_them_gained_a_place": 4,
+  "bugs": 818,
+  "graph_wins": 21,
+  "graph_wins_with_share_at_least_half": 2
+ },
+ "J5_static_notn_with_frames": {
+  "true_in_every_control_test": 123,
+  "of_them_gained_a_place": 4,
+  "bugs": 276,
+  "graph_wins": 6,
+  "graph_wins_with_share_at_least_half": 1
+ },
+ "J2_flat": {
+  "top100_executed": 0.19529726683572837,
+  "project_executed": 0.0910247870684082
+ },
+ "J3_flat": {
+  "predicted_top10": 0.8033194506998232,
+  "actual_top10": 0.8095238095238095,
+  "bugs": 819
+ },
+ "J5_flat_all": {
+  "true_in_every_control_test": 123,
+  "of_them_gained_a_place": 7,
+  "bugs": 818,
+  "graph_wins": 21,
+  "graph_wins_with_share_at_least_half": 2
+ },
+ "J5_flat_with_frames": {
+  "true_in_every_control_test": 123,
+  "of_them_gained_a_place": 7,
+  "bugs": 276,
+  "graph_wins": 6,
+  "graph_wins_with_share_at_least_half": 1
+ },
+ "J2_static": {
+  "top100_executed": 0.25941204095050246,
+  "project_executed": 0.0910247870684082
+ },
+ "J3_static": {
+  "predicted_top10": 0.80162382696056,
+  "actual_top10": 0.7973137973137974,
+  "bugs": 819
+ },
+ "J5_static_all": {
+  "true_in_every_control_test": 123,
+  "of_them_gained_a_place": 6,
+  "bugs": 818,
+  "graph_wins": 21,
+  "graph_wins_with_share_at_least_half": 2
+ },
+ "J5_static_with_frames": {
+  "true_in_every_control_test": 123,
+  "of_them_gained_a_place": 6,
+  "bugs": 276,
+  "graph_wins": 6,
+  "graph_wins_with_share_at_least_half": 1
+ },
+ "J4_one_test": {
+  "top1": {
+   "ochiai": 90,
+   "tarantula": 90,
+   "jaccard": 90,
+   "dstar": 90,
+   "op": 90
+  },
+  "top3": {
+   "ochiai": 182,
+   "tarantula": 182,
+   "jaccard": 182,
+   "dstar": 182,
+   "op": 182
+  },
+  "top5": {
+   "ochiai": 229,
+   "tarantula": 229,
+   "jaccard": 229,
+   "dstar": 229,
+   "op": 229
+  },
+  "top10": {
+   "ochiai": 301,
+   "tarantula": 301,
+   "jaccard": 301,
+   "dstar": 301,
+   "op": 301
+  }
+ },
+ "J4_differences_when_true_executed": 0,
+ "J4_bugs_true_executed": 542
+}
