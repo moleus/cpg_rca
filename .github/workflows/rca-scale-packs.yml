@@ -19,6 +19,7 @@ jobs:
       tables: ${{ steps.plan.outputs.tables }}
       ranks: ${{ steps.plan.outputs.ranks }}
       pattern: ${{ steps.plan.outputs.pattern }}
+      cases: ${{ steps.plan.outputs.cases }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,7 +30,7 @@ jobs:
           import json
           c = json.load(open("research/scale/PACKS.json"))
           print("projects=" + json.dumps(list(json.load(open("research/scale/projects.json"))[c["part"]])))
-          print(f"tables={c['tables']}\nranks={c['ranks']}\npattern={c['pattern']}")
+          print(f"tables={c['tables']}\nranks={c['ranks']}\npattern={c['pattern']}\ncases={c['cases']}")
           PY
 
   packs:
@@ -54,8 +55,8 @@ jobs:
         run: |
           gh run download ${{ needs.plan.outputs.tables }} -R "$GITHUB_REPOSITORY" -p "*-${{ matrix.name }}-*" -D data
           gh run download ${{ needs.plan.outputs.ranks }} -R "$GITHUB_REPOSITORY" -p "${{ needs.plan.outputs.pattern }}" -D tops
-          python research/scale/packs.py --name '${{ matrix.name }}' --tops tops --labels data --work work --out out --cases research/scale/LLM_CASES.txt
-          python research/scale/explore.py --name '${{ matrix.name }}' --cases research/scale/LLM_CASES.txt --tops tops --labels data --work work --out out
+          python research/scale/packs.py --name '${{ matrix.name }}' --tops tops --labels data --work work --out out --cases research/scale/${{ needs.plan.outputs.cases }}
+          [ '${{ needs.plan.outputs.cases }}' != LLM_CASES.txt ] || python research/scale/explore.py --name '${{ matrix.name }}' --cases research/scale/${{ needs.plan.outputs.cases }} --tops tops --labels data --work work --out out
           gzip -9 out/*.jsonl
           ls -la out
       - uses: actions/upload-artifact@v4

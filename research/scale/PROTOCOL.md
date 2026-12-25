@@ -105,3 +105,7 @@ proxy for the cause. Reports come from users, developers and test runs.
     One model, one call per bug and arm. Expected from theory and development data: the model reads all 30 candidates, so the order hardly
     matters, and the graph can help only by coverage (the difference of hits at 30 between the lists). Primary: `full` with the graph line
     against `flat`, Top-5 and Top-10. With 600 bugs a difference below about 4 points cannot be detected; a null result is reported as such.
+
+12. Replication, registered on 2026-12-25 after the first 600 bugs were evaluated and before any call on the new ones. The next 600 bugs of the same
+    random order (`LLM_CASES_2.txt`), two arms: 30 candidates of `flat` and 30 of `full` without the graph line. Same model, one call per bug and arm.
+    Primary: Top-10, exact paired test, two sided. The result of this half is reported alone and pooled with the first half.
