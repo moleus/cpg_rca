@@ -742,7 +742,7 @@ class Method:
                         self.hints[x] = self.one_of(["T:" + base_type(k) for k in kinds])
                     self.defs.setdefault(x, []).append(Def(source, merge(ctrl, guards), c.start_point[0] + 1))
                 k = self.cond(source)
-                a, b = self.visit(c.child_by_field_name("body"), merge(ctrl, (k,)))
+                a, b = self.visit(c.child_by_field_name("body"), merge(merge(ctrl, guards), (k,)))      # the clause runs when the throw does
                 self.scope = dict(outer)
                 leaves |= a
                 more = merge(more, merge((k,), b) if a else b)
