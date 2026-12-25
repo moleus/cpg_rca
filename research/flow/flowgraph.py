@@ -34,7 +34,7 @@ PART = ("get", "compute", "peek", "first", "last", "values", "key", "next", "ele
 FILL = {"arraycopy", "read", "readFully", "addAll", "sort", "fill", "shuffle", "reverse", "copy", "drainTo", "getChars", "readFields", "mergeFrom",
         "putAll", "copyInto", "decode", "populate"}
 OWN = frozenset([("t",)])
-STEP = {"call": 1.0, "caller": 1.0, "field": 1.0, "ctrl": 0.5, "raise": 1.5, "run": 1.0, "before": 2.0, "text": 1.0, "out": 1.0, "silent": 2.5}
+STEP = {"call": 1.0, "caller": 1.0, "field": 1.0, "ctrl": 0.5, "raise": 1.5, "run": 1.0, "before": 2.0, "text": 1.0, "out": 1.0, "silent": 2.5, "library": 2.0}
 
 
 class FlowGraph:
@@ -50,7 +50,7 @@ class FlowGraph:
         self.callers = defaultdict(list)
         self.writers, self.changed, self.passed = defaultdict(list), defaultdict(list), defaultdict(list)
         self.getters, self.change_memo, self.raise_memo = {}, {}, {}
-        self.out_memo = {}
+        self.out_memo, self.version_memo = {}, {}
         self.statics = [{n.rsplit(".", 1)[-1]: n.rsplit(".", 1)[0] for n, static, wild in f[1][1] if static and not wild} for f in snap.files]
         self.static_all = [[n for n, static, wild in f[1][1] if static and wild] for f in snap.files]
         self.foreign = defaultdict(list)       # (simple name of a library type, method name, arity) -> project methods that implement it
@@ -76,6 +76,12 @@ class FlowGraph:
                 if not first:
                     for up in snap._supers(tid)[:1]:
                         self.implicit[c] += snap._own(up, "<init>", 0)
+        self.lib, self.entry_memo, self.hidden = {}, {}, {}
+        self.inside = defaultdict(set)         # method -> classes declared inside it
+        for t, m in self.encl.items():
+            self.inside[m].add(t)
+        for mid in range(snap.n):
+            self.through_library(mid)
         for c, ts in self.implicit.items():
             for t in ts:
                 self.callers[t].append((c, -1))
@@ -101,6 +107,10 @@ class FlowGraph:
         tid = self.s.m_type[mid]
         F = self.facts(mid)
         for i, c in F.calls.items():
+            if i < len(ts) and len(ts[i]) >= MAX_VIRTUAL:
+                ts[i] = self.all_versions(ts[i])
+            if i < len(ts) and len(ts[i]) > 1:
+                ts[i] = self.overload(mid, c, ts[i])
             if i >= len(ts) or ts[i] or c.name[0] == "<":
                 continue
             if c.where == "":
@@ -119,16 +129,91 @@ class FlowGraph:
                 elif c.where[:1] != "T":
                     ts[i] = self.heirs("", c.name, len(c.args))
 
-    def below(self, tid, name, n):
+    def through_library(self, mid):
+        """Project methods that a library method or the language itself can run on the objects it is given."""
+        F = self.facts(mid)
+        hidden = set()
+        for atoms in [s.atoms for s in F.spots] + F.conds:
+            for a in atoms:
+                if a[0] == "s" or a[0] == "i":
+                    t = self.type_of(mid, a[1])
+                    if t >= 0:
+                        hidden.update(self.s.targets(t, "toString", 0) if a[0] == "s" else self.iteration(t))
+        for m in hidden:
+            self.callers[m].append((mid, -1))
+        self.hidden[mid] = hidden
+        for i, c in self.facts(mid).calls.items():
+            if self.targets(mid, i):
+                continue
+            found = []
+            for x in c.shapes + ((c.where,) if c.where else ()):
+                t = self.type_of(mid, x) if x not in ("!", "0", "", "T:String", "T:int", "T:boolean") else -1
+                if t < 0:
+                    continue
+                if c.name in KEYED:
+                    found += [m for name, n in (("equals", 1), ("hashCode", 0), ("compareTo", 1)) for m in self.s.targets(t, name, n)]
+                found += self.entries(t)
+            if found:
+                self.lib[mid, i] = tuple(dict.fromkeys(found))
+                for m in self.lib[mid, i]:
+                    self.callers[m].append((mid, i))
+
+    def iteration(self, t):
+        """Methods that a for-each loop over the type runs."""
+        out = list(self.s.targets(t, "iterator", 0))
+        for m in list(out):
+            for x in self.made_in(m):
+                out += [u for name in ("hasNext", "next") for u in self.s.targets(x, name, 0)]
+        return out
+
+    def entries(self, tid):
+        """Methods of a class that override something declared outside the project."""
+        if tid not in self.entry_memo:
+            out, seen, queue = [], {tid}, [tid]
+            while queue and self.outside(tid):
+                t = queue.pop(0)
+                if len(self.s._supers(t)) < len(self.s.type_facts(t)[2]):
+                    ms = [m for name, ids in self.s.type_methods[t].items() if name[0] != "<" for m in ids]
+                    marked = [m for m in ms if self.s.m_local[m] in self.parsed[self.s.m_file[m]][5]]
+                    out += marked or ms
+                for u in self.s._supers(t) + self.s.subs.get(t, []):
+                    if u not in seen and len(seen) < 60:
+                        seen.add(u)
+                        queue.append(u)
+            self.entry_memo[tid] = out[:120]
+        return self.entry_memo[tid]
+
+    def overload(self, mid, call, ts):
+        """Of several methods with one name and arity keep those whose parameter types are exactly the argument types, if there are such."""
+        if len({tuple(self.s.m(t)[M_PARAMS]) for t in ts}) < 2 or not call.shapes:
+            return ts
+        given = []
+        for x in call.shapes:
+            name = self.typed(mid, x)[0] if x not in ("!", "0", "") else self.s.type_facts(self.s.m_type[mid])[0].split("$")[-1] if x == "" else ""
+            given.append(name.split(".")[-1])
+        if not all(given):
+            return ts
+        same = [t for t in ts if [p.split(".")[-1] for p in self.s.m(t)[M_PARAMS]] == given]
+        return same or ts
+
+    def all_versions(self, ts):
+        """The snapshot keeps the first 25 implementations of a method; here all of them are needed."""
+        top = ts[0]
+        if top not in self.version_memo:
+            m = self.s.m(top)
+            self.version_memo[top] = [top] + self.below(self.s.m_type[top], m[M_NAME], len(m[M_PARAMS]), 1000)
+        return list(dict.fromkeys(ts + self.version_memo[top]))
+
+    def below(self, tid, name, n, most=MAX_VIRTUAL):
         """The method is inherited from a library class; the implementations are in the project subclasses."""
         out, seen, queue = [], {tid}, [tid]
-        while queue and len(out) < MAX_VIRTUAL and len(seen) < 400:
+        while queue and len(out) < most and len(seen) < 4000:
             for s in self.s.subs.get(queue.pop(0), ()):
                 if s not in seen:
                     seen.add(s)
                     queue.append(s)
                     out += self.s._own(s, name, n)
-        return out[:MAX_VIRTUAL]
+        return out[:most]
 
     def heirs(self, owner, name, n):
         """Receiver of a library or unknown type: the few project methods with this name and arity whose class extends a library class."""
@@ -186,13 +271,13 @@ class FlowGraph:
     def named(self, name, tid, mid=-1):
         """Project type of a written name; a type variable stands for its bound."""
         t = self.s.resolve_type(name, tid)
-        for _ in range(3):
-            if t >= 0 or "." in name:
-                break
-            up = self.bound(name, tid, mid)
-            if up is None or up == name:
-                break
-            name, t = up, self.s.resolve_type(up, tid)
+        if t < 0 and "." not in name:
+            for up in self.bound(name, tid, mid) or ():
+                t = self.s.resolve_type(up, tid)
+                if t < 0 and up != name:
+                    t = next((x for x in (self.s.resolve_type(u, tid) for u in self.bound(up, tid, mid) or ()) if x >= 0), -1)
+                if t >= 0:
+                    break
         return t
 
     def bound(self, name, tid, mid):
@@ -479,12 +564,8 @@ class FlowGraph:
 
             elif k == "i":
                 t = self.type_of(mid, a[1])
-                for m in self.s.targets(t, "iterator", 0) if t >= 0 else ():
+                for m in self.iteration(t) if t >= 0 else ():
                     self.push(("R", m), cost + STEP["call"])
-                    for x in self.made_in(m):
-                        for name in ("hasNext", "next"):
-                            for u in self.s.type_methods[x].get(name, ()):
-                                self.push(("R", u), cost + STEP["call"])
             elif k == "l":
                 for t in self.targets(mid, a[1]):
                     self.push(("U", t, a[2]), cost + STEP["call"])
@@ -501,7 +582,7 @@ class FlowGraph:
 
     def made_in(self, mid):
         """Project classes whose objects the method creates, anonymous ones included."""
-        out = {t for t, m in self.encl.items() if m == mid}
+        out = set(self.inside.get(mid, ()))
         for c in self.facts(mid).calls.values():
             if c.name == "<init>" and c.where[:2] == "T:":
                 out.add(self.type_of(mid, c.where))
@@ -548,15 +629,20 @@ class FlowGraph:
         ts = self.targets(mid, i)
         for t in ts:
             self.push(("R", t), cost + STEP["call"] + 0.5 * math.log2(len(ts)))
-        if not ts and c.name in KEYED:
-            for shape in c.shapes[:1] + ((c.where,) if c.name == "equals" else ()):
-                t = self.type_of(mid, shape)
-                for name, n in (("equals", 1), ("hashCode", 0)) if t >= 0 else ():
-                    for m in self.s.targets(t, name, n):
-                        self.push(("R", m), cost + STEP["call"])
+        for m in self.lib.get((mid, i), ()):
+            keyed = self.s.m(m)[M_NAME] in ("equals", "hashCode", "compareTo", "compare")
+            self.push(("R", m), cost + (STEP["call"] if keyed else STEP["library"]))
+            self.push(("X", m), cost + STEP["library"] + STEP["raise"])
 
     def go_R(self, cost, mid):
         F = self.facts(mid)
+        if self.outside(self.s.m_type[mid]):
+            for d in F.returns:
+                for a in d.atoms:
+                    t = self.type_of(mid, "#%d" % a[1] if a[0] == "c" else "?" + a[2] if a[0] == "f" and a[1] == "" else "T:" + F.types.get(a[1], "") if a[0] == "v" else "!")
+                    for m in self.entries(t) if t >= 0 else ():
+                        self.push(("R", m), cost + STEP["library"])
+                        self.push(("X", m), cost + STEP["library"] + STEP["raise"])
         for d in F.returns:
             if d.atoms != OWN or d.ctrl:
                 self.touch(mid, cost)
@@ -565,8 +651,7 @@ class FlowGraph:
 
     def go_X(self, cost, mid):
         F = self.facts(mid)
-        if F.throws:
-            self.touch(mid, cost)
+        self.touch(mid, cost)
         for d in F.throws:
             self.atoms(mid, d.atoms, cost, False)
             self.conditions(mid, d.ctrl, cost, False)

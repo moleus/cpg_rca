@@ -23,6 +23,9 @@ EMPTY = frozenset()
 SIMPLE = {"expression_statement", "local_variable_declaration", "return_statement", "throw_statement", "assert_statement",
           "explicit_constructor_invocation", "yield_statement", "field_declaration"}
 LOOPS = {"while_statement", "do_statement", "for_statement", "enhanced_for_statement"}
+LITERAL = {"string_literal": "T:String", "decimal_integer_literal": "T:int", "true": "T:boolean", "false": "T:boolean", "character_literal": "T:char",
+           "decimal_floating_point_literal": "T:double", "null_literal": "0"}
+SHAPED = {"identifier", "field_access", "method_invocation", "object_creation_expression", "cast_expression", "this"}
 SKIP = {"class_body", "line_comment", "block_comment", "type_identifier", "generic_type", "modifiers", "annotation", "marker_annotation",
         "class_literal", "this", "super"} | set(TYPES)
 
@@ -360,7 +363,7 @@ class Method:
         self.calls[i] = Call(text(name) if name is not None and n.type == "method_invocation" else "<init>" if n.type != "method_reference" else "<ref>",
                              self.recv(o) if o is not None else "T:" + base_type(n.child_by_field_name("type")) if n.type == "object_creation_expression" else "",
                              base, tuple(values), ctrl, self.root(o) if o is not None else None, tuple(self.root(x) for x in args),
-                             tuple(self.recv(x) if x.type in ("identifier", "field_access", "method_invocation", "object_creation_expression") else "!" for x in args), bare,
+                             tuple(LITERAL.get(x.type) or (self.recv(x) if x.type in SHAPED else "!") for x in args), bare,
                              (name or n).start_point[0] + 1)
 
 
@@ -369,7 +372,7 @@ def merge(a, b):
 
 
 def bounds(node):
-    """Bounds of the type variables a class or method declares: <T extends Foo<T>> gives {'T': 'Foo'}."""
+    """Bounds of the type variables a class or method declares: <T extends Foo<T> & Bar> gives {'T': ('Foo', 'Bar')}."""
     out = {}
     for c in node.children:
         if c.type == "type_parameters":
@@ -377,13 +380,13 @@ def bounds(node):
                 names = [x for x in p.named_children if x.type in ("type_identifier", "identifier")]
                 limit = [x for x in p.named_children if x.type == "type_bound"]
                 if names:
-                    out[text(names[0])] = base_type(limit[0].named_children[0]) if limit and limit[0].named_children else "Object"
+                    out[text(names[0])] = tuple(base_type(x) for x in limit[0].named_children) if limit and limit[0].named_children else ("Object",)
     return out
 
 
 def members(f, root):
     """Type arguments of fields {(class index, field): args} and of method results {method index: args}; bounds of type variables
-    {(class index, name): bound} and {(None, method index, name): bound}."""
+    {(class index, name): bound} and {(None, method index, name): bound}; methods marked @Override."""
     fields, results = {}, {}
     limits = {}
     starts = {(t[3], t[4], t[0].split("$")[-1]): i for i, t in enumerate(f.types)}
@@ -403,17 +406,18 @@ def members(f, root):
         if a:
             results[slot] = a
         limits.update({(None, slot, k): v for k, v in bounds(node).items()})
-    return fields, results, limits
+    return fields, results, limits, {slot for slot, (node, _, _) in enumerate(f.nodes) if node.type == "method_declaration" and any(
+        c.type == "modifiers" and b"@Override" in c.text for c in node.children)}
 
 
 def safe(data, n):
     """parse, or empty facts for the n methods of a file that cannot be read."""
     if not n:
-        return [], {}, {}, {}, {}
+        return [], {}, {}, {}, {}, set()
     try:
         return parse(data)
     except (RecursionError, AttributeError, IndexError, TypeError):
-        return [Facts((), {}, {}, {}, [], {}, [], [], [], [], [])] * n, {}, {}, {}, {}
+        return [Facts((), {}, {}, {}, [], {}, [], [], [], [], [])] * n, {}, {}, {}, {}, set()
 
 
 def parse(data):

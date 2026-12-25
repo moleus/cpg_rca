@@ -1,0 +1,297 @@
+"""Quick loop for work on the graph. A small server keeps the libraries loaded; every request is answered by a fork that imports the graph code
+again, so an edit is tested without a restart. Parsed files are kept on disk, one per source file and version of the parser.
+
+python bench.py serve FIXTURES.zip ... [--max-files 900]     start the server
+python bench.py cases [prefix ...]      conformance programs
+python bench.py bug NAME ...            one bug in detail: place of the cause, the path to it, lost calls
+python bench.py misses                  only the bugs whose cause was not reached in the last full run
+python bench.py all [PROJECT ...]       every loaded bug: summary and what changed since the last full run
+python bench.py batch OUT.json FIXTURES.zip ...     without a server: study every bug and store the records
+"""
+
+import collections
+import gc
+import glob
+import hashlib
+import io
+import json
+import os
+import pickle
+import socket
+import sys
+import time
+import traceback
+import zipfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "scale")]
+STATE = Path(os.environ.get("BENCH_STATE", "/tmp/flowbench"))
+SOCK = str(STATE / "sock")
+PARSERS = [HERE / "flowfacts.py", HERE.parent / "scale/javafacts.py"]
+CODE = ("check_cases", "flowgraph", "snapshot", "flowfacts", "javafacts")
+FAR = 99
+
+
+def parser_version():
+    return hashlib.sha1(b"".join(p.read_bytes() for p in PARSERS)).hexdigest()[:12]
+
+
+def parse_file(data):
+    import flowfacts
+    import javafacts
+    try:
+        a = javafacts.parse(data)
+    except (RecursionError, AttributeError, IndexError, TypeError):
+        a = ("", [], [], [])
+    return a, flowfacts.safe(data, len(a[3]))
+
+
+class Store:
+    """Index of the packed bugs; sources and parsed files are read when a bug needs them."""
+
+    def __init__(self, paths, limit):
+        self.bugs = {}
+        self.where, self.open = {}, {}
+        for p in paths:
+            z = zipfile.ZipFile(p)
+            for n in z.namelist():
+                if n.startswith("blobs/"):
+                    self.where[n[6:]] = p
+                elif len(json.loads(z.read(n))["files"]) <= limit:
+                    self.bugs[n[5:-5]] = json.loads(z.read(n))
+
+    def source(self, sha):
+        """Every process opens the archives itself: a fork shares the file position."""
+        key = os.getpid(), self.where[sha]
+        if key not in self.open:
+            self.open[key] = zipfile.ZipFile(key[1])
+        return self.open[key].read("blobs/" + sha)
+
+    def facts(self, sha):
+        file = STATE / "parsed" / self.version / sha
+        if file.exists():
+            return pickle.loads(file.read_bytes())
+        got = parse_file(self.source(sha))
+        temporary = file.with_name(f"{sha}.{os.getpid()}")
+        temporary.write_bytes(pickle.dumps(got, 5))
+        temporary.replace(file)
+        return got
+
+    def fresh(self):
+        self.version = parser_version()
+        (STATE / "parsed" / self.version).mkdir(parents=True, exist_ok=True)
+
+
+def study(store, name, detail=False):
+    """The walk of one bug. Returns a small record; with detail also a text."""
+    from flowgraph import FlowGraph, starts_of
+    from javafacts import F_ABSTRACT, F_FIELD, M_END, M_FLAGS, M_NAME, M_START
+    from snapshot import Snapshot
+    t0 = time.time()
+    b = store.bugs[name]
+    facts = [store.facts(s) for _, s in b["files"]]
+    snap = Snapshot([(p, f[0]) for (p, _), f in zip(b["files"], facts)])
+    snap.build()
+    graph = FlowGraph(snap, [f[1] for f in facts])
+    label = lambda m: snap.type_facts(snap.m_type[m])[0] + "." + snap.m(m)[M_NAME]
+    ids = {(snap.path(m), snap.m(m)[M_START], snap.m(m)[M_NAME]): m for m in range(snap.n)}
+    out = io.StringIO()
+    if "stack" in b:
+        here = [ids.get(tuple(k), -1) for k in b["methods"]]
+        truth, ran = {here[t] for t in b["truth"]} - {-1}, {here[k] for k in b["ran"]} - {-1}
+        real = {(here[u], here[v]) for u, v in b["edges"]}
+        real = {(u, v) for u, v in real if u >= 0 and v >= 0 and u != v}
+        starts, known, seen, top = [], {}, set(), True
+        for block in b["stack"]:
+            before = None
+            for cls, method, line in block:
+                mid = snap.find_frame(cls, method, line)
+                if mid < 0:
+                    continue
+                starts.append((mid, line, top, 0.0 if top else min(0.2 * len(starts), 3)))
+                top = False
+                if before is not None:
+                    known.setdefault(before[0], (mid, line, before[1]))
+                before = (mid, snap.m(mid)[M_NAME])
+                seen.add(mid)
+        if not starts:
+            cls, method = b["trigger"]
+            for m in range(snap.n):
+                if snap.m(m)[M_NAME] == method and snap.path(m) == "T/" + cls.replace(".", "/") + ".java":
+                    starts.append((m, 0, True, 0.0))
+                    seen.add(m)
+        homes = {snap.path(m) for m in seen}
+        barred = {m for m in range(snap.n) if snap.path(m).startswith("T/") and snap.path(m) not in homes}
+        cost = graph.slice(starts, known, barred=barred)
+        skip = set()
+        ours = {(c, m) for m, cs in graph.callers.items() for c, _ in cs}
+        for c, parts in graph.implicit.items():
+            ours |= {(c, t) for p in parts for ts in snap.targets_of.get(p, ()) for t in ts}
+            ours |= {(c, t) for p in parts for t in graph.hidden.get(p, ())} | {(c, t) for p in parts for t in graph.implicit.get(p, ())}
+        lost = sorted(real - ours)
+    else:
+        import features
+        case = features.Case(snap, [s for _, s in b["files"]], features.FileCache(), b["observed"], "", None)
+        starts, known = starts_of(case.frames(), case.emitters())
+        truth = {ids.get(tuple(k), -1) for k in b["truth"]} - {-1}
+        ran, real, lost = set(), set(), []
+        cost = graph.slice(starts, known)
+        skip = {s[0] for s in starts}
+    good = {m for m in range(snap.n) if not snap.path(m).startswith("T/") and not snap.m(m)[M_FLAGS] & (F_ABSTRACT | F_FIELD)} - skip
+    silent = graph.silent()
+    order = sorted((c, m) for m, c in cost.items() if m in good)
+    place = lambda allowed: next((i + 1 for i, (c, m) in enumerate(x for x in order if x[1] in allowed) if m in truth), 0)
+    r = {"name": name, "place": place(good), "size": len(order), "ran": len(ran & good), "ran_place": place(ran), "ran_size": sum(1 for _, m in order if m in ran),
+         "silent": round(min([silent[t] for t in truth if t in silent], default=0), 1), "ran_truth": bool(truth & ran), "edges": len(real), "lost": [label(u) + " -> " + label(v) for u, v in lost],
+         "starts": len(starts), "seconds": round(time.time() - t0, 2)}
+    if detail:
+        print(json.dumps(r | {"lost": len(lost)}), file=out)
+        print("starts", [f"{label(m)}:{line}" for m, line, *_ in starts[:8]], file=out)
+        print("cause ", [f"{label(t)} {snap.path(t)}:{snap.m(t)[M_START]} cost {cost.get(t, FAR):.1f}{'' if t in ran or not ran else ' NOT EXECUTED'}" for t in truth], file=out)
+        show = lambda x: x[0] + ":" + (snap.type_facts(x[1][0])[0] + "." + x[1][1] if x[0] == "F" else label(x[1]) + "".join("/" + str(y) for y in x[2:]))
+        for t in truth:
+            nodes = [x for x in graph.best if x[0] != "F" and x[1] == t]
+            if nodes:
+                print("path  ", " < ".join(show(x) for x in graph.why(min(nodes, key=lambda x: graph.best[x]))), file=out)
+            elif ran:
+                print("called by", [label(u) + ("" if (u, v) in ours else " LOST") + ("" if u in cost else " (not in the slice)") for u, v in real if v == t][:8], file=out)
+        print("first ", [f"{label(m)} {c:.1f}" for c, m in order[:14]], file=out)
+        print("lost calls", collections.Counter(r["lost"]).most_common(12), file=out)
+    return r, out.getvalue()
+
+
+def summary(rs, before):
+    n = len(rs)
+    hits = lambda k: "/".join(str(sum(0 < r[k] <= q for r in rs)) for q in (1, 5, 10, 30, 100))
+    med = lambda k: sorted(r[k] for r in rs)[n // 2]
+    lines = [f"{n} bugs; reached {sum(r['place'] > 0 for r in rs)}, as a forgotten update {sum(r['place'] == 0 and r['silent'] > 0 for r in rs)}; "
+             f"cause in the first 1/5/10/30/100: {hits('place')}; median slice {med('size')}"]
+    if any(r["ran"] for r in rs):
+        e, l = sum(r["edges"] for r in rs), sum(len(r["lost"]) for r in rs)
+        lines.append(f"executed only: reached {sum(r['ran_place'] > 0 for r in rs)}, first 1/5/10/30/100: {hits('ran_place')}, median {med('ran_size')} of {med('ran')} executed; "
+                     f"executed holds the cause {sum(r['ran_truth'] for r in rs)}; real calls {e}, lost {l} ({l / max(e, 1):.1%})")
+        for k, v in collections.Counter(x for r in rs for x in set(r["lost"])).most_common(12):
+            lines.append(f"   {v:4d} {k}")
+    miss = [r["name"] for r in rs if not r["place"]]
+    lines.append("not reached: " + " ".join(miss))
+    if before:
+        lines.append("found now: " + " ".join(r["name"] for r in rs if r["place"] and before.get(r["name"], 1) == 0))
+        lines.append("LOST NOW: " + " ".join(r["name"] for r in rs if not r["place"] and before.get(r["name"], 0)))
+        up = sum(r["place"] and (not before[r["name"]] or r["place"] < before[r["name"]]) for r in rs if r["name"] in before)
+        down = sum(bool(before[r["name"]]) and (not r["place"] or r["place"] > before[r["name"]]) for r in rs if r["name"] in before)
+        lines.append(f"cause placed higher in {up}, lower in {down}")
+    return "\n".join(lines)
+
+
+def split(items, jobs, work):
+    """work(item) for all items in several forks."""
+    pipes = []
+    for j in range(jobs):
+        r, w = os.pipe()
+        if not os.fork():
+            os.close(r)
+            got = []
+            for n in items[j::jobs]:
+                try:
+                    got.append(work(n))
+                except Exception:
+                    traceback.print_exc()
+            with os.fdopen(w, "wb") as h:
+                pickle.dump(got, h)
+            os._exit(0)
+        os.close(w)
+        pipes.append(r)
+    out = []
+    for r in pipes:
+        with os.fdopen(r, "rb") as h:
+            out += pickle.load(h)
+    return out
+
+
+def answer(store, words):
+    """Runs in the fork: fresh code, parsed files inherited from the server."""
+    for m in CODE:
+        sys.modules.pop(m, None)
+    store.fresh()
+    gc.disable()
+    command, args = words[0], words[1:]
+    if command == "cases":
+        import check_cases
+        sys.argv = ["check_cases.py", *args]
+        check_cases.main()
+        return
+    last = STATE / "last.json"
+    before = json.loads(last.read_text()) if last.exists() else {}
+    if command == "bug":
+        for n in args:
+            print(study(store, n, True)[1])
+        return
+    names = [n for n in store.bugs if command == "all" and (not args or n.split("-")[0] in args or store.bugs[n].get("project") in args)
+             or command == "misses" and before.get(n, 1) == 0]
+    jobs = min(int(os.environ.get("BENCH_JOBS", "3")), len(names)) or 1
+    rs = split(names, jobs, lambda n: study(store, n)[0])
+    print(summary(rs, before) if rs else "no bugs")
+    if command == "all":
+        last.write_text(json.dumps(before | {r["name"]: r["place"] for r in rs}))
+
+
+def serve(paths, limit):
+    import numpy, scipy.sparse, tree_sitter, tree_sitter_java  # noqa: loaded once for every fork
+    sys.setrecursionlimit(20000)
+    STATE.mkdir(exist_ok=True)
+    store = Store(paths, limit)
+    print(len(store.bugs), "bugs", flush=True)
+    if os.path.exists(SOCK):
+        os.unlink(SOCK)
+    s = socket.socket(socket.AF_UNIX)
+    s.bind(SOCK)
+    s.listen(8)
+    print("ready", flush=True)
+    while True:
+        c, _ = s.accept()
+        words = json.loads(c.recv(65536))
+        if not os.fork():
+            if not os.fork():
+                t0 = time.time()
+                os.dup2(c.fileno(), 1)
+                os.dup2(c.fileno(), 2)
+                try:
+                    answer(store, words)
+                except SystemExit:
+                    pass
+                except BaseException:
+                    traceback.print_exc()
+                print(f"[{time.time() - t0:.2f} s]", flush=True)
+            os._exit(0)
+        os.wait()
+        c.close()
+
+
+def batch(out, paths):
+    """All bugs of the archives with one process per core."""
+    sys.setrecursionlimit(20000)
+    store = Store(paths, 10 ** 6)
+    store.fresh()
+    names = sorted(store.bugs)
+    rs = split(names, os.cpu_count(), lambda n: study(store, n)[0])
+    Path(out).write_text(json.dumps(rs))
+    print(summary(rs, {}))
+
+
+def main():
+    if sys.argv[1] == "batch":
+        return batch(sys.argv[2], sys.argv[3:])
+    if sys.argv[1] == "serve":
+        limit = int(sys.argv[sys.argv.index("--max-files") + 1]) if "--max-files" in sys.argv else 10 ** 6
+        serve([p for a in sys.argv[2:] if a.endswith(".zip") for p in glob.glob(a)], limit)
+    s = socket.socket(socket.AF_UNIX)
+    s.connect(SOCK)
+    s.sendall(json.dumps(sys.argv[1:]).encode())
+    while data := s.recv(65536):
+        sys.stdout.write(data.decode("utf8", "replace"))
+    sys.stdout.flush()
+
+
+if __name__ == "__main__":
+    main()
