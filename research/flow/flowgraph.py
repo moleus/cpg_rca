@@ -1964,6 +1964,10 @@ class FlowGraph(JdkTyping):
             self.failing = self.find_raising(hidden=True)
         return t in self.failing
 
+    def can_fail_in(self, g):
+        """A method that a library runs (Method.invoke) is inside the try as well."""
+        return any(map(self.can_fail, self.groups[g]))
+
     def find_raising(self, hidden=False):
         out, entered = [], defaultdict(list)       # entered: method -> methods that pass its exceptions on
         for mid in range(self.s.n):
@@ -2101,7 +2105,8 @@ class FlowGraph(JdkTyping):
                     if call:                                 # an exception can start anywhere below: in an operator, in a library
                         self.atoms(mid, call.recv.union(*call.args), cost + STEP["raise"], up)
                         self.conditions(mid, call.ctrl, cost + STEP["raise"], up)
-                        for t in self.targets(mid, i):
+                        run = [m for g in self.lib.get((mid, i), ()) if self.can_fail_in(g) for m in self.groups[g]]
+                        for t in self.targets(mid, i) + run:
                             if self.can_fail(t):
                                 self.push(("Z", t), cost + STEP["raise"])
             elif k == "s":
