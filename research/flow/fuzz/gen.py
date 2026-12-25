@@ -321,6 +321,8 @@ class Gen:
             return "'%s'" % r.choice("abkz")
         if T == "double":
             return r.choice(["0.5", "2.0", "7.25"])
+        if r.random() < 0.03:
+            return r.choice(['"a\\\\b"', '"x\\\"y"', '"\\u0041"', '"a\\tb"'])
         return '"%s"' % r.choice(WORDS)
 
     def leaf(self, c, T):
@@ -1428,7 +1430,7 @@ def generic_method(g, c, T, d):
             "List<X> both = new ArrayList<>();\nboth.add(first);\nboth.add(second);\nreturn both.get(%s ? 0 : 1);" % g.mark("which", "boolean")])))
         g.generic_methods = (t, x)
     t, x = g.generic_methods
-    e = "%s.%s(%s, %s, %s)" % (t.path, x, g.gen(c, T, d), g.gen(c, T, d), g.leaf(c, "boolean"))
+    e = "%s.%s%s(%s, %s, %s)" % (t.path, "<%s>" % g.tn(T, True) if g.chance(0.15) else "", x, g.gen(c, T, d), g.gen(c, T, d), g.leaf(c, "boolean"))
     return "(int) " + e if T == "int" and g.chance(0.2) else e
 
 
@@ -2769,6 +2771,139 @@ def w_reference(g, c, h, S, body, d):
     c.out.append("Consumer<%s> %s = %s::%s;\n%s.accept(%s);" % (g.tn(S, True), y, t.path, x, y, h))
 
 
+@production(1)
+def interface_chain(g, c, T, d):
+    """interface A { T x(); }   interface B extends A { default R y() }   class C implements B"""
+    if g.full() or not scalar(T):
+        return None
+    r, F = g.r, g.T()
+    a, b = g.new_class(kind="interface"), g.new_class(kind="interface")
+    u = g.new_class()
+    x = g.mname(a)
+    b.names.add(x)
+    y = g.mname(b)
+    a.members.append("%s %s();" % (g.tn(F), x))
+    b.impls.append(a.path)
+    u.impls.append(b.path)
+    u.names |= {x, y, "own"}
+    base = lambda k: g.convert(k, x + "()", F, T) or g.leaf(k, T)
+    g.define(b, y, [], T, False, lambda k: g.combine(T, base(k), g.leaf(k, T)) if g.chance(0.5) else base(k), mods="public default " if g.chance(0.5) else "default ")
+    g.count += 1
+    u.members += ["private final %s own;" % g.tn(F), "public %s(%s own) { zz.P.enter(%d);\nthis.own = %s;\n}" % (u.name, g.tn(F), g.number(), g.mark("own", F))]
+    g.define(u, x, [], F, False, lambda k: "own" if g.chance(0.6) else g.combine(F, "own", g.leaf(k, F)), mods="@Override\npublic ")
+    if g.chance(0.3):
+        g.define(u, y, [], T, False, lambda k: b.path + ".super." + y + "()", mods="@Override\npublic ")
+    v = g.name(c)
+    c.out.append("%s %s = new %s(%s);" % (r.choice([b.path, b.path, u.path, "var"]), v, u.path, g.gen(c, F, d)))
+    if g.chance(0.4):
+        w = g.name(c)
+        c.out.append("%s %s = %s;" % (a.path, w, v))
+        return g.convert(c, "%s.%s()" % (w, x), F, T) or "%s.%s()" % (v, y)
+    return "%s.%s()" % (v, y)
+
+
+@production(1.2)
+def common_type(g, c, T, d):
+    """The receiver is one of two classes with one supertype, and nothing names the supertype."""
+    if g.full():
+        return None
+    r = g.r
+    t = g.family(T)
+    if t.local:
+        return None
+    op = next(o for o in t.ops if o[2] == T)
+    u, w = g.implement(t, 0), g.implement(t, 0)
+    a, b = g.object(c, u, d), g.object(c, w, 0)
+    call = "%s(%s)" % (op[0], ", ".join(g.gen(c, p, 0) for p in op[1]))
+    way = r.random()
+    if way < 0.35:
+        return "(%s ? %s : %s).%s" % (g.atom(g.cond(c, d)), a, b, call)
+    x = g.name(c)
+    if way < 0.6:
+        c.out.append("var %s = %s ? %s : %s;" % (x, g.atom(g.cond(c, d)), a, b))
+        return "%s.%s" % (x, call)
+    if way < 0.8:
+        c.out.append("var %s = List.of(%s, %s);" % (x, a, b))
+        return "%s.get(%s).%s" % (x, g.mark(r.choice("01"), "int"), call)
+    return "Stream.of(%s, %s).map(%s -> %s.%s).reduce((first, last) -> %s).get()" % (a, b, x, x, "%s(%s)" % (op[0], ", ".join(g.mark(g.literal(p), p) if scalar(p) else g.make(c.code(False), p, 0) for p in op[1])), r.choice(["first", "last"]))
+
+
+@production(0.7)
+def endless_loop(g, c, T, d):
+    if not scalar(T):
+        return None
+    x, i = g.local(c, T, g.gen(c, T, d), final=False), g.name(c)
+    c.out.append("int %s = 0;\nfor (;;) {\nzz.P.step();" % i)
+    b = c.block()
+    b.vars.append((i, "int", False))
+    stop = "if (%s++ >= %s) {\nbreak;\n}" % (i, g.mark(g.r.choice("123"), "int"))
+    step = "%s = %s;" % (x, g.combine(T, x, g.gen(b, T, d)))
+    c.out += [stop, step] if g.chance(0.5) else [step, stop]
+    c.out.append("}")
+    return x
+
+
+@production(0.7)
+def closed_variable(g, c, T, d):
+    """try (x) with a variable or a field that exists already; close() changes what is read later."""
+    if g.full() or not scalar(T):
+        return None
+    t = g.new_class()
+    t.impls.append("AutoCloseable")
+    t.names |= {"close", "kept"}
+    g.count += 2
+    t.members += ["public %s[] kept;" % g.tn(T), "public %s(%s[] kept) { zz.P.enter(%d);\nthis.kept = kept;\n}" % (t.name, g.tn(T), g.number()),
+                  "@Override\npublic void close() { zz.P.enter(%d);\nkept[0] = %s;\n}" % (g.number(), g.combine(T, "kept[0]", g.leaf(Context(t, True, [], None, [], False), T)))]
+    cells, x = g.local(c, ("arr", T), "new %s[] {%s, %s}" % (g.tn(T), g.gen(c, T, d), g.leaf(c, T))), g.name(c)
+    c.out.append("%s %s = new %s(%s);\ntry (%s) {" % (g.r.choice([t.path, "var"]), x, t.path, cells, x))
+    c.out.append("%s[0] = %s;\n}" % (cells, g.gen(c.block(), T, d)) if g.chance(0.6) else "zz.P.step();\n}")
+    return "%s[0]" % cells if g.chance(0.6) else "%s.kept[0]" % x
+
+
+@production(0.7)
+def inner_of_an_object(g, c, T, d):
+    """outer.new Inner()"""
+    if g.full() or not scalar(T):
+        return None
+    t = g.new_class()
+    t.names |= {"own", "Inner", "read"}
+    if t.outer is not None:
+        t.top.names.add("Inner")
+    g.count += 3
+    t.members += ["private %s own;" % g.tn(T), "public %s(%s own) { zz.P.enter(%d);\nthis.own = %s;\n}" % (t.name, g.tn(T), g.number(), g.mark("own", T)),
+                  "public class Inner {\nprivate final %s more;\npublic Inner(%s more) { zz.P.enter(%d);\nthis.more = more;\n}\npublic %s read() { zz.P.enter(%d);\nreturn %s;\n}\n}" % (
+                      g.tn(T), g.tn(T), g.number(), g.tn(T), g.number(), g.combine(T, g.r.choice(["own", t.name + ".this.own"]), "more"))]
+    x = g.name(c)
+    c.out.append("%s %s = new %s(%s);" % (t.path, x, t.path, g.gen(c, T, d)))
+    e = "%s.new Inner(%s)" % (x, g.gen(c, T, 0))
+    if g.chance(0.5):
+        y = g.name(c)
+        c.out.append("%s %s = %s;" % (g.r.choice(["var", t.path + ".Inner"]), y, e))
+        return y + ".read()"
+    return e + ".read()"
+
+
+@production(0.6, tag="reflection")
+def reflected(g, c, T, d):
+    """A method or a class is found by its name."""
+    if g.full() or not scalar(T):
+        return None
+    t = g.host(c)
+    top = t
+    while top is not None:                                   # reflection sees public classes only
+        if top.local or top.kind not in ("class", "interface"):
+            return None
+        top = top.outer
+    F = g.T()
+    x = g.mname(t)
+    g.define(t, x, [("with", F)], T, True, lambda k: g.gen(k, T, d))
+    v, e = g.name(c), g.name(c, ["e", "failure"])
+    found = "%s.class" % t.path if g.chance(0.6) else 'Class.forName("%s.%s")' % (t.top.package, t.path.replace(".", "$"))
+    c.out.append("%s %s;\ntry {\n%s = (%s) %s.getMethod(\"%s\", %s.class).invoke(null, %s);\n} catch (ReflectiveOperationException %s) {\nthrow new IllegalStateException(%s);\n}" % (
+        g.tn(T), v, v, g.tn(T, True), found, x, g.tn(F), g.gen(c.code(False), F, 0), e, e))
+    return v
+
+
 def gate(g, c):
     """Something before the log line can prevent it: a return, a throw here or in a called method."""
     r = g.r
@@ -2777,16 +2912,16 @@ def gate(g, c):
     if way < 0.35:
         c.out.append("if (%s) {\nreturn;\n}" % never(c))
         return
-    fault = "throw new %s(%s);" % (r.choice(["IllegalStateException", "IllegalArgumentException", "UnsupportedOperationException"]), g.leaf(c.code(False), "String"))
+    fault = lambda k: "throw new %s(%s);" % (r.choice(["IllegalStateException", "IllegalArgumentException", "UnsupportedOperationException"]), g.leaf(k.code(False), "String"))
     if way < 0.55 or g.full():
-        c.out.append("if (%s) {\n%s\n}" % (never(c), fault))
+        c.out.append("if (%s) {\n%s\n}" % (never(c), fault(c)))
         return
     t = g.host(c)
     x = g.mname(t, ["check", "verify", "ensure", "validate"])
     params, args = g.params_for(c, 1, 2)
 
     def body(k):
-        k.out.append("if (%s) {\n%s\n}" % (never(k), fault))
+        k.out.append("if (%s) {\n%s\n}" % (never(k), fault(k)))
         return None
     g.define(t, x, params, None, True, body)
     c.out.append("%s.%s(%s);" % (t.path, x, ", ".join(args)))
@@ -2822,6 +2957,8 @@ def build(seed, off=()):
             c.out.append("if (%s) {" % g.cond(c, 1))
             b = c.block()
             c.out.append("%s idle%d = %s;\n}" % (g.tn(T), g.number(), g.gen(b, T, 2)))
+    if g.chance(0.06):
+        main.members += ['@interface Note {\nString value() default "x";\nint[] level() default {1, 2};\n}', '@Note(value = "a", level = {3, 4})\nstatic int noted = 7;']
     for t in [x for x in g.classes if x.abstract and x.kind in ("class", "interface") and x.done and g.chance(0.3)]:
         g.implement(t, 1)
     text = ' + "," + '.join(g.atom(e) for e, _ in parts)
@@ -2932,6 +3069,8 @@ def narrow(g, t, body, others, near):
         name, word = m.group(3), r"\b%s\b" % m.group(3)
         declared = sum(w not in ("return", "else", "throw", "new", "yield") for x in [body] + others for w in re.findall(r"([\w>\]]+) %s\(" % re.escape(name), x))
         if m.group(1) or "default " in m.group(2) or name in LIBRARY or declared != 1 or name[:1].isupper() or not g.chance(0.5):
+            continue
+        if any('"%s"' % name in s for s in [body] + others):       # getMethod("name") sees public methods only
             continue
         out = [s for s in others if re.search(word, s)]
         if not out and (" static" in " " + m.group(2) or not re.search(r"extends|implements", body)):

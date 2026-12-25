@@ -175,6 +175,34 @@ CONSTANT = re.compile('''),
                 return self.fitting(mid, c, [m for t in types if t >= 0 for m in self.declared(t, name, argc)])
             for cls in [self.statics[fi][name]] if name in self.statics[fi] else self.static_all[fi]:
                 t = s.type_id.get(cls, -1)'''),
+    # import static imports static methods only
+    (536, G, '''                if t >= 0 and self.declared(t, name, argc):
+                    return self.choose(mid, i, c, t, self.declared(t, name, argc), True)
+''', '''                ms = [m for m in self.declared(t, name, argc) if s.m(m)[M_FLAGS] & F_STATIC] if t >= 0 else []
+                if ms:
+                    return self.choose(mid, i, c, t, ms, True)
+'''),
+    # the class of x.new Inner() is inside the class of x
+    (537, F, '''                return "@%d" % self.f.class_of[n.id]
+            return self.noted(n.child_by_field_name("type"))
+''', '''                return "@%d" % self.f.class_of[n.id]
+            if n.children[1].type == ".":
+                return "N:%s|%s" % (base_type(n.child_by_field_name("type")), self.recv(n.named_children[0]))
+            return self.noted(n.child_by_field_name("type"))
+'''),
+    (539, F, '''                    if text(ty) == "var" and v.type == "object_creation_expression" and v.id not in self.f.class_of:
+                        ty = v.child_by_field_name("type")
+                    x = self.declared(d.child_by_field_name("name"), ty, javafacts.dims(d))
+                    if text(ty) == "var" and self.recv(v)[:1] == "|":''', '''                    if text(ty) == "var" and v.type == "object_creation_expression" and v.id not in self.f.class_of and v.children[1].type != ".":
+                        ty = v.child_by_field_name("type")
+                    x = self.declared(d.child_by_field_name("name"), ty, javafacts.dims(d))
+                    if text(ty) == "var" and self.recv(v)[:1] in ("|", "N"):'''),
+    # Class.forName(..) is a class
+    (538, G, '''        if call.name in ANY_RESULT:
+            return ANY_RESULT[call.name], (), tid''', '''        if call.name == "forName" and call.where in ("?Class", "T:Class"):
+            return "Class", (), tid
+        if call.name in ANY_RESULT:
+            return ANY_RESULT[call.name], (), tid'''),
     # a kept method reference does not replace the library method that is called
     (526, G, '''                            out = self.s.targets_of[mid]
 ''', '''                            out = self.s.targets_of[mid]
