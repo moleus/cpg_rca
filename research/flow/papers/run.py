@@ -2,7 +2,7 @@
 
 python run.py rank OUT RECORDS TRACES FIXTURES.zip ...           everything except PRFL
 python run.py prfl OUT RECORDS TESTS FIXTURES.zip ...            PRFL and SBEST, and Ochiai and DStar again from the same table of tests
-python run.py merge RANKS OUT ...                                one csv per method, for last.py report and table.py
+python run.py merge RANKS OUT ...                                one csv per method, for last.py report and compare.py
 python run.py corrected NORMAL TABLES OUT                        the tables of last.py with the share of normal runs counted again, see corrected()
 python run.py distance RANKS TABLES                              our graph without any training: the methods in the order of their distance, from the tables of last.py
 

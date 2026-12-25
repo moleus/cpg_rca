@@ -209,7 +209,7 @@ jobs:
           done
           gh run download ${{ needs.test.outputs.ranked }} -R "$GITHUB_REPOSITORY" -p 'last-*' -D ranks
           python research/flow/papers/run.py merge ranks json
-          python research/flow/papers/table.py ranks | tee papers.txt
+          python research/flow/papers/compare.py ranks | tee papers.txt
           python research/flow/last.py report ranks > last.txt
       - uses: actions/upload-artifact@v4
         with:

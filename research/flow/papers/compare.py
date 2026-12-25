@@ -1,4 +1,4 @@
-"""python table.py RANKS [TITLE PART of last.py]: every published method against our graph with the same information, 711 bugs. The rules are in RULES.md."""
+"""python compare.py RANKS [TITLE PART of last.py]: every published method against our graph with the same information, 711 bugs. The rules are in RULES.md."""
 
 import csv
 import re

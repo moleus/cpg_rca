@@ -21,7 +21,7 @@ import pathidea
 import prfl
 import sbest
 import spectrum
-import table
+import compare
 import words
 from bugs import Bug
 from corpus import Corpus, normalized
@@ -315,7 +315,7 @@ def test_place():
     assert place({5: 1, 6: 4})[:3] == [4, 2, 30] and place({5: 1}) == [4, 0, 0, 0, 0, 0]
     assert place(np.array([3, 2, 2, 1.0]), {6})[:3] == [3, 3, 80] and place(np.array([3, 2, 2, 1.0]), {6, 8})[:3] == [2, 0, 0]
     # one better method, four equal ones with one cause: in the first 1/3/5 with chance 0, 2/4, 1; with two causes 1 - (2 * 1) / (4 * 3)
-    chance = lambda causes, q: table.chance({"place": 5, "above": 1, "equal": 4, "causes": causes}, q)
+    chance = lambda causes, q: compare.chance({"place": 5, "above": 1, "equal": 4, "causes": causes}, q)
     close([chance(1, 1), chance(1, 3), chance(1, 5), chance(2, 3), chance(2, 2)], [0, 0.5, 1, 5 / 6, 0.5])
 
 
