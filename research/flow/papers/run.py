@@ -1,7 +1,7 @@
 """Run the published methods on the packed bugs of Defects4J, with one known line of the failure, and write the places in the format of last.py.
 
 python run.py rank OUT.json RECORDS TRACES FIXTURES.zip ...      everything except PRFL
-python run.py prfl OUT.json RECORDS TESTS FIXTURES.zip ...       PRFL, and Ochiai and DStar again from the same table of tests
+python run.py prfl OUT.json RECORDS TESTS FIXTURES.zip ...       PRFL and SBEST, and Ochiai and DStar again from the same table of tests
 python run.py merge RANKS OUT.json ...                           one csv per method, for last.py report and table.py
 python run.py distance RANKS TABLES                              our graph without any training: the methods in the order of their distance, from the tables of last.py
 
@@ -27,11 +27,14 @@ import bench
 import bluir
 import bm25
 import buglocator
+import inquest
 import pathidea
 import prfl
+import sbest
 import spectrum
 import words
 from corpus import Corpus, normalized
+from javafacts import M_END, M_START
 from slicing import Slice
 
 
@@ -77,6 +80,20 @@ def pathidea_scores(bug, share, own, by_file):
     return out, on_path
 
 
+def inquest_scores(bug, share, files, texts, paths, words_of_report, mentioned_words):
+    snap = bug.x.snap
+    place = {f: i for i, f in enumerate(files)}
+    seen = [snap.m_file[m] for m in ([bug.reporter] if bug.reporter is not None else []) + bug.lines(share)[0]]
+    mentioned = [place[f] for f in dict.fromkeys(seen) if f in place]
+    if not mentioned:
+        stems = {}
+        for i, f in enumerate(files):
+            stems.setdefault(snap.files[f][0].rsplit("/", 1)[-1][:-5], []).append(i)
+        mentioned = [i for w in dict.fromkeys(mentioned_words) for i in stems.get(w, ())]
+    ranked = inquest.rank_files(mentioned, paths, texts, words_of_report)
+    return inquest.score(ranked, [place[snap.m_file[m]] for m in bug.methods], bug.documents, words_of_report)
+
+
 def named_files(bug, m):
     """Files of the project classes that the code of the method names."""
     memo = bug.__dict__.setdefault("named", {})
@@ -104,7 +121,10 @@ def rank(bug):
     lap("text")
     own = pathidea.similarity(bug.documents, summary + description)
     files = sorted({x.snap.m_file[m] for m in bug.methods})
-    by_file = files, pathidea.similarity([words.of_code(x.text(f).decode("utf8", "replace")) for f in files], summary + description)
+    contents = [words.of_code(x.text(f).decode("utf8", "replace")) for f in files]
+    paths = [words.of_text(x.snap.files[f][0]) for f in files]
+    names = words.NAME.findall(" ".join((bug.message, bug.failing_line, bug.failing_method)))
+    by_file = files, pathidea.similarity(contents, summary + description)
     lap("files")
     notes = {}
     for share, (present, absent) in lines.items():
@@ -117,6 +137,7 @@ def rank(bug):
         scores, notes[pool] = pathidea_scores(bug, share, own, by_file)
         for name, score in scores.items():
             out[f"{pool}.{name}"] = bug.place(score, absent)
+        out[f"{pool}.inquest"] = bug.place(inquest_scores(bug, share, files, contents, paths, summary + description, names), absent)
         lap("pathidea")
         slices(bug, pool, out, everything - absent, absent)
         lap("slices")
@@ -172,6 +193,11 @@ def by_tests(bug, tests):
         out[f"tests.prfl-{name}"] = bug.place(better)
         for label, score in ((name, plain), ("prfl-" + name, better)):
             out[f"middle.{label}"] = middle(bug, score)
+    observed = [bug.at[bug.reporter]] if bug.reporter in bug.at else []
+    length = [bug.x.snap.m(m)[M_END] - bug.x.snap.m(m)[M_START] + 1 for m in bug.methods]
+    for share in (0, 10, 30):
+        present, absent = bug.lines(share)
+        out[f"lines{share}.sbest" if share else "all.sbest"] = bug.place(sbest.score(passing, set(observed) | {bug.at[m] for m in present}, length, observed), absent)
     old = bug.spectrum
     return out, dict(failing=failing.shape[0], passing=passing.shape[0], differ=int((np.abs(old[1] - ep) > 0).sum()), covered=int((ep > 0).sum()), recorded=int((old[1] > 0).sum()),
                      passing_before=int(bug.record["tests_run"]))

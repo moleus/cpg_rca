@@ -12,6 +12,7 @@ import last
 
 OURS = {"all": "all.tsug", "lines10": "logs10.tsupgl", "logs10": "logs10.tsupgl", "lines30": "logs30.tsupgl", "logs30": "logs30.tsupgl", "ran": "ran.tsugn", "tests": "ran.tsugn"}
 PRIMARY = {"P1": ["lines10." + x for x in ("bm25", "buglocator", "bluir", "pathidea", "slice", "thin")], "P2": ["tests." + x for x in ("ochiai", "dstar", "prfl-ochiai", "prfl-dstar")]}
+SAME = {"lines10.sbest": "logs10.tsupgln"}                      # knows the runs of the passing tests as well
 CUTS = (1, 3, 5, 10, 20, 50, 100)
 OLD = {"Chart": 26, "Closure": 133, "Lang": 65, "Math": 106, "Time": 27}
 
@@ -41,9 +42,11 @@ def main(folder):
             print(f"  {ours:26s} {'/'.join(map(str, found(ranks[ours], [n for n, r in ranks[ours].items() if part(r)])))}")
             for k in sorted(ranks):
                 if k.split(".")[0] == pool and k.split(".")[1][0] != "t" or k.split(".")[0] == pool and re.match(r"thin", k.split(".")[1]):
-                    names = [n for n, r in ranks[ours].items() if part(r) and n in ranks[k]]
+                    own = SAME.get(k, ours)
+                    names = [n for n, r in ranks[own].items() if part(r) and n in ranks[k]]
                     if names:
-                        print(f"    {k:24s} {'/'.join(map(str, found(ranks[k], names))):32s} of {len(names)}   ours first 5: {against(ranks, ours, k, names)[0]};   first 1: {against(ranks, ours, k, names, 1)[0]}")
+                        print(f"    {k:24s} {'/'.join(map(str, found(ranks[k], names))):32s} of {len(names)}   {'ours' if own == ours else own} first 5: "
+                              f"{against(ranks, own, k, names)[0]};   first 1: {against(ranks, own, k, names, 1)[0]}")
     hard = last.PARTS[0][1]
     print("\nPrimary, 711 bugs, first 5: ours +, the method -")
     for label, methods in PRIMARY.items():

@@ -12,9 +12,10 @@ import numpy as np
 K1, B = 1.2, 0.75
 
 
-def score(corpus, query):
+def score(corpus, query, positive=False):
+    """positive: the form of Lucene, ln(1 + ...), in which a word of more than half of the documents does not count against them."""
     out = np.zeros(corpus.size)
     size = corpus.length / max(corpus.length.mean(), 1e-9)
     for n, where, tf, having in corpus.query(query):
-        out[where] += n * tf / (K1 * (1 - B + B * size[where]) + tf) * np.log((corpus.size - having + 0.5) / (having + 0.5))
+        out[where] += n * tf / (K1 * (1 - B + B * size[where]) + tf) * np.log(positive + (corpus.size - having + 0.5) / (having + 0.5))
     return out

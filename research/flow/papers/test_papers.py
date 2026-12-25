@@ -15,9 +15,11 @@ import bm25
 import buglocator
 import check_cases
 import flowfacts
+import inquest
 import javafacts
 import pathidea
 import prfl
+import sbest
 import spectrum
 import words
 from bugs import Bug
@@ -280,6 +282,26 @@ def test_prfl():
     close(ef, [1, 1, 0])
     assert ep[0] == 2 and ep[1] == 0 and 0 < ep[2] < 2 and nf[2] == 1
     assert np.argmax(prfl.score(np.array([[1, 1, 0.0]]), np.array([[1, 0, 1.0], [1, 0, 0]]), np.zeros((3, 3)))) == 1
+
+
+def test_sbest():
+    from scipy.sparse import csr_matrix
+    # 16 tests; method 0 (10 lines) is seen in the failing run and run by 2 tests, method 1 by the same two and by one more, method 2 by the other 14
+    runs = np.array([[1, 1, 0], [1, 1, 0], [0, 1, 1]] + [[0, 0, 1]] * 13, float)
+    got = sbest.score(csr_matrix(runs), {0}, [10, 5, 5], [])
+    close(got, [1, 2 / np.sqrt(2 * 3), 0])                                    # only two tests cover something of method 0, they stand in for the failing ones
+    close(sbest.score(csr_matrix(runs), {0}, [10, 5, 5], [2]), [1, 2 / np.sqrt(2 * 3), 1])
+    # more than 15 candidates: the ones with the most lines. Methods 0 (10 lines) and 2 (5 lines) are seen: tests 0, 1 have 10, the other 14 have 5, the last one is left out
+    close(sbest.score(csr_matrix(runs), {0, 2}, [10, 5, 5], []), [2 / np.sqrt(15 * 2), 3 / np.sqrt(15 * 3), 13 / np.sqrt(15 * 14)])
+
+
+def test_inquest():
+    paths = [["net", "client"], ["net", "server"], ["disk"]]
+    texts = [["x", "x"], ["x", "y"], ["y", "y", "y"]]
+    # the report names file 2 and has the words server and y. S1: 2. S2: 1. S3 among files 2 and 1: 2 has y three times, 1 once
+    got = inquest.rank_files([2], paths, texts, ["server", "y"])
+    close(got, [0, 1 / 61 + 1 / 62, 2 / 61], 6)
+    assert inquest.score(np.array([0, 0.5, 0.2]), [0, 1, 2, 2], [["y"], ["z"], ["y"], ["z"]], ["y"])[0] == -np.inf
 
 
 # ---------- places ----------

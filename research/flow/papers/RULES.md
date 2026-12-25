@@ -34,6 +34,12 @@ to the report; `pathidea-files` the equations applied to files as in the paper, 
 data of the authors; `-queue` the statements of one distance one after another instead of together; `thin-wider` the thin slice that grows by one explanation at a time into the full slice.
 Pools `logs10`, `logs30`: the slices after the pruning of this project. `ran`: the text methods and the slices among the methods that the failing test ran.
 
+## Two newer methods, added before their own results
+
+SBEST (2024) and the retrieval layer of INQUEST (November 2026) work for a failure without a failing test. Added at 22:02 MSK, after the first run of the other methods had been started and
+before any result was opened. `sbest`: 15 stand-in tests, chosen by the methods that wrote a log line; it knows the runs of the passing tests, so with 10 % of log lines it is compared
+with `logs10.tsupgln`. `inquest`: the layer without the language model and without earlier incidents, equal weights. They are not in the primary family; the same two tests are reported.
+
 ## Comparisons
 
 Our side: `all.tsug` without log lines, `logs10.tsupgl` and `logs30.tsupgl` with them (run 51816069582, trained on 16 projects, judged on the 17th). For the methods with coverage
