@@ -72,11 +72,11 @@ class Analysis:
         self.ranked = sorted(((score, m) for score, m in found if m not in self.failing), key=lambda x: (-x[0], x[1]))
 
     def rows(self, top):
-        project, out = self.project, []
+        project, forgotten, out = self.project, self.walk.forgotten(), []
         for score, m in self.ranked[:top]:
             decl = project.methods[m]
             out.append({"method": self.explainer.name(m), "file": project.path(m), "line": decl.start, "end": decl.end, "score": round(score, 3),
-                        "distance": self.walk.cost.get(m), "path": self.explainer.steps(m)})
+                        "distance": self.walk.cost.get(m), "path": self.explainer.steps(m), "forgotten": m in forgotten})
         return out
 
 
@@ -91,7 +91,7 @@ def main():
     print(f"{len(found.written)} methods in {len(project.paths)} files, {len(found.kept)} can have run\n")
     for place, row in enumerate(rows, 1):
         print(f"{place:3d}  {row['method']}  {row['file']}:{row['line']}  score {row['score']:.2f}")
-        print("     " + (" <- ".join(row["path"]) or "could have changed a value on the way, but does not"))
+        print("     " + (" <- ".join(row["path"]) or ("could have changed a field on the way, but does not" if row["forgotten"] else "no way from the failure")))
     if args.json:
         args.json.write_text(json.dumps({"failure": {"log_line": found.record.number, "text": found.record.text[0], "written_by": places},
                                          "methods": len(found.written), "can_have_run": len(found.kept), "ranked": rows}, indent=1, ensure_ascii=False) + "\n")
