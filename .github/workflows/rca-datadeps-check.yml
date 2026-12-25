@@ -15,7 +15,7 @@ env:
   PYTHONUNBUFFERED: '1'
 
 jobs:
-  # research/flow/datadeps/CHECK: runs=numbers of recording runs, parts=artifacts of each, graphs=refs whose graph is checked, "own" is this commit
+  # research/flow/datadeps/CHECK: runs=numbers of recording runs, parts=numbers of their artifacts, graphs=refs whose graph is checked, "own" is this commit
   plan:
     runs-on: ubuntu-24.04
     outputs:
@@ -29,7 +29,7 @@ jobs:
           python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
           import json
           c = dict(x.strip().split("=", 1) for x in open("research/flow/datadeps/CHECK") if "=" in x)
-          print("matrix=" + json.dumps([{"run": r, "part": p, "graph": g, "name": g[:9].replace("/", "-")} for g in c["graphs"].split() for r in c["runs"].split() for p in range(int(c["parts"]))]))
+          print("matrix=" + json.dumps([{"run": r, "part": p, "graph": g, "name": g[:9].replace("/", "-")} for g in c["graphs"].split() for r in c["runs"].split() for p in c["parts"].split()]))
           PY
 
   check:
