@@ -249,6 +249,9 @@ class FlowGraph:
 
     def find(self, mid, i, c, name, argc):
         s, tid = self.s, self.s.m_type[mid]
+        if name == "<components>":
+            t = self.type_of(mid, c.where)
+            return [m for x in (s.type_facts(t)[5] if t >= 0 else ()) for m in self.declared(t, x, 0) if not s.m(m)[M_FLAGS] & F_STATIC]
         if c.where == "" and name != "<init>":
             scope = tid
             while scope >= 0:
@@ -720,13 +723,13 @@ class FlowGraph:
                         for p in self.keepers(mid, a):
                             flows[p].add(place)
         self.flows = flows
-        self.spread(bits)
+        self.spread(bits, self.can_hold)
         sets = {}
         for b in set(bits.values()):
             sets[b] = [t for t in range(b.bit_length()) if b >> t & 1]
         self.held_by = {p: sets[b] for p, b in bits.items() if b}
 
-    def spread(self, bits):
+    def spread(self, bits, fits):
         """Carry sets (bits of a number) from place to place along the flows of objects."""
         front, fit = list(bits), {}
         while front:
@@ -734,7 +737,7 @@ class FlowGraph:
             for q in self.flows.get(p, ()):
                 if bits[p] & ~bits[q]:
                     if q not in fit:
-                        fit[q] = self.can_hold(q)
+                        fit[q] = fits(q)
                     if fit[q]:
                         bits[q] |= bits[p]
                         front.append(q)
@@ -765,6 +768,7 @@ class FlowGraph:
     def link_functions(self):
         """A call on an object that holds a function runs that function with the arguments of the call."""
         self.invocations = defaultdict(list)        # lambda (method, number) -> calls that run it
+        self.walked = defaultdict(list)             # lambda -> (method, what a library walks over to feed it)
         self.lambda_params = {(mid, name): (f, k) for mid in range(self.s.n) for f, names in enumerate(self.facts(mid).functions)
                               for k, name in enumerate(names)}
         number, bits = {}, defaultdict(int)
@@ -774,18 +778,28 @@ class FlowGraph:
         functions = list(number)
         if not functions:
             return
-        self.spread(bits)
+        self.spread(bits, lambda place: True)        # a function can also be kept as an interface of the project
         for mid in range(self.s.n):
             for i, c in self.facts(mid).calls.items():
-                if c.name in NOT_INVOKING or c.name[0] == "<" or not c.root or self.targets(mid, i) and (mid, i) not in self.open or self.container(
-                        self.typed(mid, c.where)[0]):
+                if c.name in NOT_INVOKING or c.name[0] == "<":
                     continue
-                held = 0
-                for p in self.keepers(mid, c.root):
-                    held |= bits.get(p, 0)
-                for k in range(held.bit_length()):
-                    if held >> k & 1:
-                        self.invoke(mid, i, functions[k])
+                library = not self.targets(mid, i) or (mid, i) in self.open
+                if c.root and (library or any(self.s.m(t)[M_FLAGS] & F_ABSTRACT for t in self.targets(mid, i))) and not self.container(
+                        self.typed(mid, c.where)[0]):
+                    for f in self.held_functions(mid, [c.root], bits, functions):
+                        self.invoke(mid, i, f)
+                if library:                                   # list.forEach(show): the library runs the lambda with what it walks over
+                    for f in self.held_functions(mid, [r for r in c.roots if r], bits, functions):
+                        if f[0] == "lambda":
+                            self.invocations[f[1:]].append((mid, i))
+                            self.walked[f[1:]].append((mid, c.recv))
+
+    def held_functions(self, mid, roots, bits, functions):
+        held = 0
+        for root in roots:
+            for p in self.keepers(mid, root):
+                held |= bits.get(p, 0)
+        return [functions[k] for k in range(held.bit_length()) if held >> k & 1]
 
     def container(self, name):
         """A library type that keeps objects: a call on it is not a call of a function that it keeps."""
@@ -1173,6 +1187,14 @@ class FlowGraph:
             return recv, (), tid
         if c == "|":
             return self.common(mid, [self.typed(mid, x, depth + 1) for x in self.facts(mid).choices[int(rest)]])
+        if c == "p":                                                 # component of a record
+            place, record = rest.split("|", 1)
+            t = self.type_of(mid, record)
+            fields = list(s.type_facts(t)[5]) if t >= 0 else []
+            if int(place) >= len(fields):
+                return none
+            fi, ti = s.types[t]
+            return s.type_facts(t)[5][fields[int(place)]], self.parsed[fi][2].get((ti, fields[int(place)]), ()), t
         if c == "$":
             return self.facts(mid).written[int(rest)] + (tid,)
         if c == "[":
@@ -1470,6 +1492,7 @@ class FlowGraph:
         self.cost, self.best, self.heap, self.known = {}, {}, [], known or {}
         self.link, self.fields, self.barred, self.only, self.real = {}, {}, barred, only, real
         self.at, self.starts = None, starts
+        self.site_memo = {}                            # method -> sites(); it does not depend on the cost, only on what this walk was given
         for mid, line, whole, cost in starts:
             self.start(mid, line, whole, cost)
             if not line:                               # the line is unknown: it may be another method with this name
@@ -1711,6 +1734,9 @@ class FlowGraph:
         if (mid, name) in self.lambda_params:
             f, k = self.lambda_params[mid, name]
             self.given(self.invocations.get((mid, f), ()), k, cost)
+            for m, atoms in self.walked.get((mid, f), ()):
+                self.touch(m, cost + STEP["library"])
+                self.atoms(m, atoms, cost + STEP["library"], True)
         if up and name in F.params:
             k = F.params.index(name)
             sites, groups = self.sites(mid)
@@ -1794,6 +1820,11 @@ class FlowGraph:
             self.push(("E", c), step)
 
     def sites(self, mid):
+        if mid not in self.site_memo:
+            self.site_memo[mid] = self.find_sites(mid)
+        return self.site_memo[mid]
+
+    def find_sites(self, mid):
         """Calls that can enter the method, and groups of methods it is called as a part of; only the call in the stack when the stack names it."""
         if mid in self.known:
             all_sites = self.callers.get(mid, []) + [x for g in self.member_of.get(mid, ()) for x in self.group_callers[g]]

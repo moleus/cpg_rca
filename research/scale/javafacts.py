@@ -227,6 +227,10 @@ def walk(node, body, f, type_index):
         f.anon[node.id] = len(body.calls)
         body.calls.append(("close", 0, node.start_point[0] + 1, receiver(name or inner(node), body, f)))
         return
+    elif t in ("type_pattern", "record_pattern_component"):
+        parts = [c for c in node.named_children if c.type != "modifiers" and not c.type.endswith("comment")]
+        if len(parts) == 2 and parts[1].type == "identifier":
+            body.locals[_text(parts[1])] = "" if _text(parts[0]) == "var" else base_type(parts[0])
     elif t == "catch_formal_parameter":
         n = node.child_by_field_name("name")
         c = [x for x in node.named_children if x.type == "catch_type"]
@@ -279,6 +283,9 @@ def walk(node, body, f, type_index):
         body.calls.append((name, len(real), line, receiver(obj, body, f)))
         body.words.update(words(name))
         return
+    if t == "record_pattern":                             # it takes the record apart with the accessors, nobody writes these calls
+        f.anon[node.id] = len(body.calls)
+        body.calls.append(("<components>", 0, node.start_point[0] + 1, "T:" + base_type(inner(node))))
     if t == "object_creation_expression":
         ty = base_type(node.child_by_field_name("type"))
         args = node.child_by_field_name("arguments")
@@ -456,7 +463,8 @@ def members(body, f, index):
                  [b] if b is not None else [], f, index)
         elif t in ("constructor_declaration", "compact_constructor_declaration"):
             b = m.child_by_field_name("body")
-            emit(m, "<init>", parameters(m), "", flags_of(m) | F_CTOR, [b] if b is not None else [], f, index)
+            header = m.parent.parent if t == "compact_constructor_declaration" else m      # a compact one has the record's
+            emit(m, "<init>", parameters(header), "", flags_of(m) | F_CTOR, [b] if b is not None else [], f, index)
         elif t == "static_initializer":
             emit(m, "<clinit>", [], "", F_CLINIT | F_STATIC, m.named_children, f, index)
         elif t == "block":
@@ -507,6 +515,23 @@ def declare_type(node, f, outer):
     b = node.child_by_field_name("body")
     if b is not None:
         members(b, f, index)
+        if node.type == "record_declaration":
+            implicit_members(node, b, f, index)
+
+
+def implicit_members(record, body, f, index):
+    """The accessors and the canonical constructor that a record has without a text of their own."""
+    header = record.child_by_field_name("parameters")
+    declared = [f.methods[m] for m in range(len(f.methods)) if f.methods[m] is not None and f.methods[m][M_TYPE] == index]
+    accessors = {m[M_NAME] for m in declared if not m[M_PARAMS]}
+    components = [x for x in header.named_children if x.type in ("formal_parameter", "spread_parameter")]
+    for x, (name, ty) in zip(components, parameters(record)):
+        if name not in accessors:
+            emit(x, name, [], ty, F_PUBLIC | F_FIELD, [], f, index)
+    types = tuple(ty for _, ty in parameters(record))
+    compact = any(m.type == "compact_constructor_declaration" for m in body.named_children)
+    if not compact and not any(m[M_NAME] == "<init>" and m[M_PARAMS] == types for m in declared):
+        emit(header, "<init>", parameters(record), "", F_CTOR | F_FIELD, [], f, index)
 
 
 def anonymous(body, base, f, outer):
