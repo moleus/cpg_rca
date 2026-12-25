@@ -148,6 +148,7 @@ class Method:
         self.aliases = {}                                 # variable -> roots of the objects it can be
         self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
         self.labels = []                                  # atoms of the labels and guards of the switches that are read now
+        self.results, self.gathered = {}, []
         self.lambdas, self.types, self.args, self.written = 0, {}, {}, []
         self.home, self.block = {}, None                   # variable -> block of its declaration; the block that is read now
         self.scope, self.scopes, self.yields = {}, {}, {}   # name in this place -> its variable; the same at the place of an inner class; lambda -> shape
@@ -367,7 +368,7 @@ class Method:
                     stack.extend(x.named_children)
             out = self.uses(n.child_by_field_name("body"))
             self.scope = outer
-            return out | {("n", self.function_of[n.id])} if n.id in self.function_of else out
+            return out | self.results.get(n.id, EMPTY) | {("n", self.function_of[n.id])} if n.id in self.function_of else out
         if t == "field_access":
             o = n.child_by_field_name("object")
             out = {("f", self.recv(o), text(n.child_by_field_name("field")))}
@@ -514,6 +515,7 @@ class Method:
             if text(n.child_by_field_name("operator")) != "=":
                 atoms = atoms | self.uses(left) | self.converted(n)
             self.visit(right, ctrl)
+            atoms |= self.results.get(right.id, EMPTY)
             self.visit(left, ctrl)
             self.assign(left, atoms, ctrl, line, right if n.child_by_field_name("operator").type == "=" else None)
             return False, ()
@@ -538,6 +540,12 @@ class Method:
             return self.loop(n, ctrl)
         if t in ("try_statement", "try_with_resources_statement"):
             return self.attempt(n, ctrl)
+        if t in ("return_statement", "throw_statement"):      # the visit gives the value of a lambda and declares the variables of patterns
+            for c in n.named_children:
+                self.visit(c, ctrl)
+        if t == "return_statement" and self.gathered:
+            got, first = self.gathered[-1]
+            got |= self.uses(n).union(*[self.conds[k] for k in ctrl if k not in first])
         if t == "return_statement" and not self.lambdas:
             for c in n.named_children:
                 self.returned |= self.objects(c)
@@ -548,8 +556,6 @@ class Method:
         if t in ("return_statement", "throw_statement", "break_statement", "continue_statement"):
             if not self.lambdas:
                 self.exits.append((t, label_of(n), ctrl))
-            for c in n.named_children:
-                self.visit(c, ctrl)
             return not self.lambdas, ()
         if t == "field_access":
             self.loads.append((self.recv(n.child_by_field_name("object")), ctrl))
@@ -616,7 +622,7 @@ class Method:
             f = self.function(n, [self.declared(x, ty) for x, ty in lambda_names(n)])
             b = n.child_by_field_name("body")
             if b is not None:
-                self.visit(b, merge(ctrl, (self.cond(frozenset([("d", f)])),)))
+                self.body_of(n, b, merge(ctrl, (self.cond(frozenset([("d", f)])),)))
                 self.yields[n.id] = "\\" + ("!" if b.type == "block" else self.recv(b))
             self.scope = outer
             self.lambdas -= 1
@@ -812,12 +818,13 @@ class Method:
                 self.lambdas += 1
                 if b is not None:
                     called = (self.cond(frozenset([("d", lambdas[x.id])])),)
-                    self.visit(b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),) + called) if i is not None else merge(ctrl, called))
+                    self.body_of(x, b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),) + called) if i is not None else merge(ctrl, called))
                     self.yields[x.id] = "\\" + ("!" if b.type == "block" else self.recv(b))
                 self.lambdas -= 1
                 self.scope = outer
                 continue
             self.visit(x, ctrl)
+        values = [v | (EMPTY if x.type == "lambda_expression" else self.uses(x)) | self.results.get(x.id, EMPTY) for v, x in zip(values, args)]
         for j, x in enumerate(args):
             k = self.f.anon.get(x.id) if x.type == "method_reference" else None
             source = base.union(*[v for other, v in enumerate(values) if other != j])
@@ -847,6 +854,12 @@ class Method:
                              where, base, tuple(values), ctrl, self.root(o) if o is not None and plain else None,
                              tuple(("t",) if x.type == "this" else self.root(x) for x in args),
                              tuple(self.recv(x) for x in args), bare, (name or n).start_point[0] + 1, explicit_type_arguments(n))
+
+    def body_of(self, n, b, ctrl):
+        self.gathered.append((set(), ctrl))
+        self.visit(b, ctrl)
+        got, _ = self.gathered.pop()
+        self.results[n.id] = frozenset(got) if b.type == "block" else self.uses(b)
 
     def owner(self, n):
         n = n.parent
