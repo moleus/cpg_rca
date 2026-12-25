@@ -1,0 +1,1 @@
+{"feature": "yield from a block of a switch rule", "comment": "the value goes through a local variable of the block"}

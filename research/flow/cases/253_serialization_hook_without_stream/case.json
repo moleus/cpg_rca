@@ -1,0 +1,1 @@
+{"feature": "a serialization hook runs only with an object stream", "comment": "the object is serializable but nobody writes it"}

@@ -17,7 +17,7 @@ The figures are in `PROTOCOL.md` and `LAST_RESULT.txt`.
 - `flowfacts.py` reads one method: what every value is made of, which conditions decide that code runs, what is known about the type of an expression.
 - `flowgraph.py` finds the targets of every call by the rules of Java and walks backward from the observed lines.
 - `prune.py` removes a method only with a proof that it did not run. The proofs: its log line is absent; all its callers did not run; nobody created an object of its class.
-- `cases/` has small programs. `run_cases.py` proves the marks by execution: a change at `CAUSE` changes the output, a change in a `NOT` method does not.
+- `cases/` has 257 small programs; `CONSTRUCTS.md` says which Java construct each one checks and what the graph cannot do. `run_cases.py` (Java 21) proves the marks by execution: a change at `CAUSE` changes the output, a change in a `NOT` method does not.
 - `bench.py` is the quick loop. `last.py` is the experiment of stage 5. `apache.py` and `fixtures.py` prepare real bugs.
 
 ## Quick loop

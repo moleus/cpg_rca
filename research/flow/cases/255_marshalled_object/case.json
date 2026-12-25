@@ -1,0 +1,1 @@
+{"feature": "a library class that serializes by itself", "comment": "MarshalledObject.get reads the object; the log line is inside readObject"}

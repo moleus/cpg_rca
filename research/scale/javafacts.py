@@ -16,7 +16,7 @@ from tree_sitter import Language, Parser
 
 LANG = Language(tree_sitter_java.language())
 M_TYPE, M_NAME, M_PARAMS, M_RET, M_START, M_END, M_FLAGS, M_CALLS, M_READS, M_WRITES, M_LOGS, M_THROWS, M_TOKENS = range(13)
-F_CTOR, F_STATIC, F_ABSTRACT, F_PUBLIC, F_CLINIT, F_NULLRET, F_TEST, F_CATCH, F_SYNC, F_FIELD = (1 << i for i in range(10))
+F_CTOR, F_STATIC, F_ABSTRACT, F_PUBLIC, F_CLINIT, F_NULLRET, F_TEST, F_CATCH, F_SYNC, F_FIELD, F_PRIVATE, F_PACKAGE, F_ANNOTATED = (1 << i for i in range(13))
 VOCAB = 1 << 20
 LEVELS = {"trace", "debug", "info", "warn", "warning", "error", "fatal", "severe", "fine", "finer", "finest", "log", "logp",
           "exception", "audit", "logInfo", "logWarn", "logError", "logDebug", "logTrace"}
@@ -43,6 +43,11 @@ def token(word):
 
 def tokens(text):
     return [token(w) for w in words(text) if len(w) > 1 and w not in STOP]
+
+
+def inner(node):
+    """The first child that is code: a comment can stand before it."""
+    return next(c for c in node.named_children if not c.type.endswith("comment"))
 
 
 def base_type(node):
@@ -97,7 +102,7 @@ def literal_parts(node, out):
         literal_parts(node.child_by_field_name("left"), out)
         literal_parts(node.child_by_field_name("right"), out)
     elif t == "parenthesized_expression" and node.named_children:
-        literal_parts(node.named_children[0], out)
+        literal_parts(inner(node), out)
     elif t == "method_invocation":
         name = _text(node.child_by_field_name("name"))
         args = node.child_by_field_name("arguments").named_children
@@ -156,7 +161,7 @@ def receiver(node, body, f):
     if t == "object_creation_expression":
         return "T:" + base_type(node.child_by_field_name("type"))
     if t == "parenthesized_expression" and node.named_children:
-        return receiver(node.named_children[0], body, f)
+        return receiver(inner(node), body, f)
     if t == "cast_expression":
         return "T:" + base_type(node.child_by_field_name("type"))
     if t == "array_access":
@@ -213,8 +218,19 @@ def walk(node, body, f, type_index):
     if t == "enhanced_for_statement":
         n = node.child_by_field_name("name")
         body.locals[_text(n)] = base_type(node.child_by_field_name("type"))
-    elif t == "resource" and node.child_by_field_name("name") is not None:
-        body.locals[_text(node.child_by_field_name("name"))] = base_type(node.child_by_field_name("type"))
+    elif t == "resource":                                 # try (...) calls close() on it, nobody writes that call
+        name = node.child_by_field_name("name")
+        if name is not None:
+            body.locals[_text(name)] = base_type(node.child_by_field_name("type"))
+        for c in node.named_children:
+            walk(c, body, f, type_index)
+        f.anon[node.id] = len(body.calls)
+        body.calls.append(("close", 0, node.start_point[0] + 1, receiver(name or inner(node), body, f)))
+        return
+    elif t in ("type_pattern", "record_pattern_component"):
+        parts = [c for c in node.named_children if c.type != "modifiers" and not c.type.endswith("comment")]
+        if len(parts) == 2 and parts[1].type == "identifier":
+            body.locals[_text(parts[1])] = "" if _text(parts[0]) == "var" else base_type(parts[0])
     elif t == "catch_formal_parameter":
         n = node.child_by_field_name("name")
         c = [x for x in node.named_children if x.type == "catch_type"]
@@ -267,6 +283,9 @@ def walk(node, body, f, type_index):
         body.calls.append((name, len(real), line, receiver(obj, body, f)))
         body.words.update(words(name))
         return
+    if t == "record_pattern":                             # it takes the record apart with the accessors, nobody writes these calls
+        f.anon[node.id] = len(body.calls)
+        body.calls.append(("<components>", 0, node.start_point[0] + 1, "T:" + base_type(inner(node))))
     if t == "object_creation_expression":
         ty = base_type(node.child_by_field_name("type"))
         args = node.child_by_field_name("arguments")
@@ -382,16 +401,30 @@ def _write(node, body, f, type_index):
         body.words.update(words(k[1]))
 
 
+QUIET_ANNOTATIONS = {"SuppressWarnings", "Deprecated"}      # no tool calls a method because of these
+
+
+def access_of(node):
+    """Who can see the method, and does an annotation name it for somebody."""
+    modifiers = next((c for c in node.children if c.type == "modifiers"), None)
+    marks = modifiers.children if modifiers is not None else ()
+    words = {c.type for c in marks}
+    out = F_PRIVATE if "private" in words else 0 if words & {"public", "protected"} else F_PACKAGE
+    if any(c.type in ("annotation", "marker_annotation") and _text(c.child_by_field_name("name")).split(".")[-1] not in QUIET_ANNOTATIONS for c in marks):
+        out |= F_ANNOTATED
+    return out
+
+
 def flags_of(node):
     out = 0
     for c in node.children:
         if c.type == "modifiers":
-            s = _text(c)
-            out |= F_STATIC if re.search(r"\bstatic\b", s) else 0
-            out |= F_ABSTRACT if re.search(r"\babstract\b", s) else 0
-            out |= F_PUBLIC if re.search(r"\bpublic\b", s) else 0
-            out |= F_TEST if "@Test" in s else 0
-            out |= F_SYNC if re.search(r"\bsynchronized\b", s) else 0
+            words = {x.type for x in c.children}              # the keywords only: the text of an annotation can hold the same words
+            out |= F_STATIC if "static" in words else 0
+            out |= F_ABSTRACT if "abstract" in words else 0
+            out |= F_PUBLIC if "public" in words else 0
+            out |= F_TEST if "@Test" in _text(c) else 0
+            out |= F_SYNC if "synchronized" in words else 0
     return out
 
 
@@ -439,12 +472,13 @@ def members(body, f, index):
         t = m.type
         if t == "method_declaration":
             b = m.child_by_field_name("body")
-            fl = flags_of(m) | (0 if b is not None else F_ABSTRACT)
+            fl = flags_of(m) | access_of(m) | (0 if b is not None else F_ABSTRACT)
             emit(m, _text(m.child_by_field_name("name")), parameters(m), base_type(m.child_by_field_name("type")) + dims(m), fl,
                  [b] if b is not None else [], f, index)
         elif t in ("constructor_declaration", "compact_constructor_declaration"):
             b = m.child_by_field_name("body")
-            emit(m, "<init>", parameters(m), "", flags_of(m) | F_CTOR, [b] if b is not None else [], f, index)
+            header = m.parent.parent if t == "compact_constructor_declaration" else m      # a compact one has the record's
+            emit(m, "<init>", parameters(header), "", flags_of(m) | F_CTOR, [b] if b is not None else [], f, index)
         elif t == "static_initializer":
             emit(m, "<clinit>", [], "", F_CLINIT | F_STATIC, m.named_children, f, index)
         elif t == "block":
@@ -454,7 +488,7 @@ def members(body, f, index):
             values = [v for v in values if v is not None and v.type not in ("decimal_integer_literal", "string_literal",
                                                                             "true", "false", "null_literal")]
             if values:
-                st = flags_of(m) & F_STATIC
+                st = F_STATIC if t == "constant_declaration" else flags_of(m) & F_STATIC      # a field of an interface is static
                 emit(m, "<clinit>" if st else "<init>", [], "", F_CLINIT | F_FIELD | st, values, f, index)
         elif t in TYPES:
             declare_type(m, f, index)
@@ -495,6 +529,23 @@ def declare_type(node, f, outer):
     b = node.child_by_field_name("body")
     if b is not None:
         members(b, f, index)
+        if node.type == "record_declaration":
+            implicit_members(node, b, f, index)
+
+
+def implicit_members(record, body, f, index):
+    """The accessors and the canonical constructor that a record has without a text of their own."""
+    header = record.child_by_field_name("parameters")
+    declared = [f.methods[m] for m in range(len(f.methods)) if f.methods[m] is not None and f.methods[m][M_TYPE] == index]
+    accessors = {m[M_NAME] for m in declared if not m[M_PARAMS]}
+    components = [x for x in header.named_children if x.type in ("formal_parameter", "spread_parameter")]
+    for x, (name, ty) in zip(components, parameters(record)):
+        if name not in accessors:
+            emit(x, name, [], ty, F_PUBLIC | F_FIELD, [], f, index)
+    types = tuple(ty for _, ty in parameters(record))
+    compact = any(m.type == "compact_constructor_declaration" for m in body.named_children)
+    if not compact and not any(m[M_NAME] == "<init>" and m[M_PARAMS] == types for m in declared):
+        emit(header, "<init>", parameters(record), "", F_CTOR | F_FIELD, [], f, index)
 
 
 def anonymous(body, base, f, outer):

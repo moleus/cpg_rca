@@ -1,0 +1,1 @@
+{"feature": "anonymous class in a field initializer", "comment": "the object in the field is called through a library interface"}
