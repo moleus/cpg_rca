@@ -221,8 +221,8 @@ class Method:
             if o.type in ("this", "super"):
                 return "?" + x
             s = text(n)
-            if re.fullmatch(r"[\w.]+", s) and s.split(".")[0] not in self.scope:
-                if x[:1].isupper():
+            if re.fullmatch(r"[\w.$]+", s) and s.split(".")[0] not in self.scope:
+                if x[:1].isupper() or x[:1] == "$":
                     return "T:" + s
             return "." + x + "|" + self.recv(o)
         if t in ("method_invocation", "method_reference"):
@@ -241,7 +241,7 @@ class Method:
             self.written.append(("Class", ((base_type(n.named_children[0]), ()),) if n.named_children else ()))
             return "$%d" % (len(self.written) - 1)
         if t == "array_creation_expression":
-            return "T:" + base_type(n.child_by_field_name("type")) + "[]" * max(1, sum(c.type in ("dimensions", "dimensions_expr") for c in n.children))
+            return "T:" + base_type(n.child_by_field_name("type")) + "[]" * max(1, sum(c.text.count(b"[") if c.type == "dimensions" else c.type == "dimensions_expr" for c in n.children))
         if t == "assignment_expression":
             return self.recv(n.child_by_field_name("left"))
         if t == "ternary_expression":
@@ -808,6 +808,19 @@ def bounds(node):
     return out
 
 
+def bound_arguments(node):
+    """{type variable: (bound, type arguments of the bound)} for the variables with a generic bound."""
+    out = {}
+    for c in node.children:
+        if c.type == "type_parameters":
+            for p in c.named_children:
+                names = [x for x in p.named_children if x.type in ("type_identifier", "identifier")]
+                limit = [x for x in p.named_children if x.type == "type_bound"]
+                if names and limit and limit[0].named_children and type_args(limit[0].named_children[0]):
+                    out[text(names[0])] = base_type(limit[0].named_children[0]), type_args(limit[0].named_children[0])
+    return out
+
+
 def members(f, root):
     """Type arguments of fields {(class index, field): args} and of method results {method index: args}; bounds of type variables
     {(class index, name): bound} and {(None, method index, name): bound}; methods marked @Override;
@@ -821,6 +834,7 @@ def members(f, root):
         if n.type in TYPES:
             ti = starts.get((n.start_point[0] + 1, n.end_point[0] + 1, text(n.child_by_field_name("name"))), -1)
             limits.update({(ti, k): v for k, v in bounds(n).items()})
+            limits.update({("args", ti, None, k): v for k, v in bound_arguments(n).items()})
             parents[ti] = generic_supers(n)
             if n.child_by_field_name("superclass") is not None:
                 extending.add(ti)
@@ -843,6 +857,7 @@ def members(f, root):
         if a:
             results[slot] = a
         limits.update({(None, slot, k): v for k, v in bounds(node).items()})
+        limits.update({("args", None, slot, k): v for k, v in bound_arguments(node).items()})
     named, members, lookup = set(), set(), False
     stack = [root]
     while stack:

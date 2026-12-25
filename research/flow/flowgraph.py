@@ -19,6 +19,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[1] / "scale"))
 
 import flowfacts
+import jdk
+from jdktyping import JdkTyping, Ups, written as jdk_written
 from javafacts import F_ABSTRACT, F_ANNOTATED, F_CLINIT, F_PACKAGE, F_PRIVATE, F_PUBLIC, F_STATIC, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
 
 MUTATORS = ("add", "put", "set", "remove", "append", "push", "offer", "poll", "pop", "clear", "insert", "write", "incr", "decr", "compareAnd",
@@ -29,30 +31,7 @@ COMMON = {"String", "StringBuilder", "StringBuffer", "Integer", "Long", "Double"
           "Collection", "Collections", "Arrays", "Math", "System", "Thread", "Pattern", "Matcher", "BigDecimal", "BigInteger", "Calendar", "Date", "File",
           "int", "long", "double", "float", "short", "byte", "boolean", "char", "Assert", "Exception", "Throwable", "IOException", "RuntimeException",
           "AtomicInteger", "AtomicLong", "AtomicBoolean", "AtomicReference", "Optional", "Objects", "Method", "Field", "Constructor", "Entry", "Map.Entry"}
-JDK = {"List": "Collection Iterable", "Set": "Collection Iterable", "SortedSet": "Set Collection Iterable", "NavigableSet": "SortedSet Set Collection Iterable",
-       "Queue": "Collection Iterable", "Deque": "Queue Collection Iterable", "BlockingQueue": "Queue Collection Iterable", "Collection": "Iterable",
-       "AbstractCollection": "Collection Iterable", "AbstractList": "List Collection Iterable", "ArrayList": "AbstractList List Collection Iterable",
-       "LinkedList": "List Deque Queue Collection Iterable", "Vector": "List Collection Iterable", "Stack": "Vector List Collection Iterable",
-       "AbstractSet": "Set Collection Iterable", "HashSet": "Set Collection Iterable", "LinkedHashSet": "HashSet Set Collection Iterable",
-       "TreeSet": "NavigableSet SortedSet Set Collection Iterable", "AbstractQueue": "Queue Collection Iterable", "PriorityQueue": "Queue Collection Iterable",
-       "LinkedBlockingQueue": "BlockingQueue Queue Collection Iterable", "ArrayBlockingQueue": "BlockingQueue Queue Collection Iterable",
-       "AbstractMap": "Map", "HashMap": "Map", "LinkedHashMap": "HashMap Map", "TreeMap": "NavigableMap SortedMap Map", "SortedMap": "Map",
-       "NavigableMap": "SortedMap Map", "ConcurrentMap": "Map", "ConcurrentHashMap": "ConcurrentMap Map", "ConcurrentSkipListMap": "NavigableMap SortedMap Map",
-       "Properties": "Hashtable Map", "Hashtable": "Map", "WeakHashMap": "Map", "IdentityHashMap": "Map", "ListIterator": "Iterator",
-       "InputStream": "Closeable AutoCloseable", "FilterInputStream": "InputStream Closeable AutoCloseable", "BufferedInputStream": "FilterInputStream InputStream Closeable",
-       "DataInputStream": "FilterInputStream InputStream DataInput Closeable", "ByteArrayInputStream": "InputStream Closeable", "FileInputStream": "InputStream Closeable",
-       "ObjectInputStream": "InputStream ObjectInput DataInput Closeable", "OutputStream": "Closeable AutoCloseable Flushable",
-       "FilterOutputStream": "OutputStream Closeable Flushable", "BufferedOutputStream": "FilterOutputStream OutputStream Closeable Flushable",
-       "DataOutputStream": "FilterOutputStream OutputStream DataOutput Closeable Flushable", "ByteArrayOutputStream": "OutputStream Closeable Flushable",
-       "PrintStream": "FilterOutputStream OutputStream Appendable Closeable", "ObjectOutputStream": "OutputStream ObjectOutput DataOutput Closeable",
-       "Reader": "Closeable AutoCloseable Readable", "BufferedReader": "Reader Closeable", "FilterReader": "Reader Closeable", "InputStreamReader": "Reader Closeable",
-       "Writer": "Closeable AutoCloseable Appendable Flushable", "FilterWriter": "Writer Closeable", "PrintWriter": "Writer Closeable Appendable",
-       "StringWriter": "Writer Closeable Appendable", "BufferedWriter": "Writer Closeable", "Closeable": "AutoCloseable", "Thread": "Runnable", "TimerTask": "Runnable",
-       "FutureTask": "Runnable Future", "ThreadPoolExecutor": "ExecutorService Executor", "ExecutorService": "Executor",
-       "ScheduledExecutorService": "ExecutorService Executor", "AbstractExecutorService": "ExecutorService Executor", "Number": "", "ClassLoader": "",
-       "URLClassLoader": "ClassLoader", "Exception": "Throwable", "RuntimeException": "Exception Throwable", "IOException": "Exception Throwable", "Error": "Throwable", "Enum": "Comparable Serializable", "Comparator": "", "Iterable": "", "Iterator": "",
-       "Runnable": "", "Callable": "", "Comparable": "", "Serializable": "", "Cloneable": "", "Map": "", "Entry": "", "Date": "", "Calendar": "", "Class": "", "File": "",
-       "StringBuilder": "CharSequence Appendable", "StringBuffer": "CharSequence Appendable", "BigDecimal": "Number", "BigInteger": "Number", "Locale": "", "TimeZone": ""}
+JDK = Ups()      # simple name -> simple names of the supertypes, from the table of the JDK
 KEEP = {"descendingSet", "tailSet", "headSet", "subSet", "subMap", "clone", "keys", "elements", "unordered", "sequential", "parallel", "iterator", "stream", "entrySet", "filter", "sorted", "entry", "subList", "listIterator", "descendingMap", "tailMap", "headMap", "parallelStream",
         "firstEntry", "lastEntry", "floorEntry", "distinct", "limit", "skip", "peek", "descendingIterator"}
 ELEMENT = {"get", "next", "previous", "peek", "poll", "pop", "first", "last", "element", "getKey", "getValue", "take", "remove", "firstKey", "lastKey", "floorKey",
@@ -106,16 +85,18 @@ HOOKS = frozenset(hook for hooks in SERIAL.values() for hook in hooks)      # (n
 JAVA_LANG = {"Object", "Thread", "Exception", "RuntimeException", "Error", "Throwable", "Number", "Enum", "Record", "ClassLoader", "IllegalArgumentException",
              "IllegalStateException", "UnsupportedOperationException", "ThreadLocal", "InheritableThreadLocal", "SecurityManager"}
 SETTER = re.compile(r"set[A-Z].*")
+BEAN = re.compile(r"(get|set|is)[A-Z].*")
 OBJECT_STREAMS = {"ObjectInputStream", "ObjectInput", "ObjectOutputStream", "ObjectOutput"}
 SERIALIZERS = {"MarshalledObject", "SealedObject", "SignedObject"}      # of the JDK: the constructor writes the object, get and getObject read it
 STREAMS = {"readObject": "read", "readUnshared": "read", "defaultReadObject": "read", "writeObject": "write", "writeUnshared": "write", "defaultWriteObject": "write"}
 
 
-class FlowGraph:
+class FlowGraph(JdkTyping):
     def __init__(self, snap, parsed):
         """parsed: per file of the snapshot the result of flowfacts.parse."""
         self.s, self.parsed = snap, parsed
         self.encl = {}
+        self.full_memo, self.jdk_libs = {}, set()         # names of the JDK among the library types: their supertypes are known
         first = 0
         for fi, (facts, enclosing, *_) in enumerate(parsed):
             for ti, slot in enclosing.items():
@@ -287,6 +268,9 @@ class FlowGraph:
                 scope = s.outer(scope)
             return []
         written, _, at = self.typed(mid, c.where)
+        limit = self.bound(written, at, mid) if written and at >= 0 and not written.endswith("]") else None
+        if limit and limit[0] != "Object" and self.named(written, at, mid) < 0:
+            written = limit[0]                                # T extends Collection<?>: the calls are the calls of the bound
         t = self.named(written, at, mid) if written and at >= 0 else -1
         if name == "<init>":
             if t >= 0:
@@ -307,24 +291,34 @@ class FlowGraph:
         if written and written not in ("Object", "λ") and not self.bound(written, at, mid):
             self.open.add((mid, i))
             lib = self.library(written, at)
-            self.asked[lib].add((name, argc))
-            self.pending.append((mid, i, lib, c, name, argc))
             self.library_calls.append((mid, i, lib))
-            return self.fitting(mid, c, self.foreign(lib, name, argc))
+            if c.where[:1] == "^":
+                return []                                     # super.m() runs no override; what the parent calls back is in its entry group
+            full = self.jdk_full(written, at)
+            if full:
+                self.jdk_libs.add(lib)
+            else:
+                self.asked[lib].add((name, argc))
+                self.pending.append((mid, i, lib, c, name, argc))
+            return self.fitting(mid, c, self.overriding(self.foreign(lib, name, argc), full))
         if argc >= 0 and (name, argc) not in OBJECT and name not in ("toString", "getClass", "clone", "notify", "notifyAll", "wait"):
             return self.fitting(mid, c, self.heirs(name, argc, 60 if written else 6))   # the type was not found out: every method with this name
         return []
 
+    def overriding(self, ms, full):
+        """Of the methods with one name those that can override the method of the type of the JDK."""
+        return [m for m in ms if self.overrides_jdk(m, full)] if full else ms
+
     def guess_supertypes(self):
         """class Parser extends LibraryBase, and LibraryBase may well be a LibraryParser: the project has no source of it. The class counts as a
         LibraryParser when it has the methods that the project calls on a LibraryParser."""
-        self.maybe = [t for t in range(len(self.s.types)) if any(u not in JDK and u not in COMMON and u != "Enum" for u in self.lib_ups(t))]
+        self.maybe = [t for t in range(len(self.s.types)) if self.unknown_up(t)]
         shape = {t: {(n, len(self.s.m(m)[M_PARAMS])) for u in self.line(t) for n, ms in self.s.type_methods[u].items() for m in ms if not self.s.m(m)[M_FLAGS] & F_STATIC}
                  for t in self.maybe}
         for lib, asked in self.asked.items():
             asked = {x for x in asked if x[0] not in ("equals", "hashCode", "toString", "close", "getClass")}
             last = lib.rsplit(".", 1)[-1]
-            if lib in COMMON or lib in FINAL or not asked:
+            if lib in COMMON or lib in FINAL or lib in self.jdk_libs or not asked:
                 continue
             fit = [t for t in self.maybe if last not in self.lib_ups(t) and len(asked & shape[t]) >= min(3, len(asked))]
             if len(asked) < 2 and len(fit) > 12:
@@ -369,9 +363,11 @@ class FlowGraph:
     def same_signature(self, upper, lower):
         """Does the lower method override the upper one?"""
         a, b = self.s.m(upper)[M_PARAMS], self.s.m(lower)[M_PARAMS]
+        tu, tl = self.s.m_type[upper], self.s.m_type[lower]
+        if tu != tl and len(a) == len(b) and not self.substitutes(upper, lower, a, b):
+            return False
         if a == b:
             return True
-        tu, tl = self.s.m_type[upper], self.s.m_type[lower]
         if len(a) != len(b) or tu == tl:
             return False
         plain = lambda ps: [p.rsplit(".", 1)[-1] for p in ps]
@@ -384,6 +380,18 @@ class FlowGraph:
         return not any(plain(self.s.m(m)[M_PARAMS]) == b for m in self.s.type_methods[tu].get(name, ()) if m != upper) and not any(
             plain(self.s.m(m)[M_PARAMS]) == a for m in self.s.type_methods[tl].get(name, ()) if m != lower)
 
+    def substitutes(self, upper, lower, a, b):
+        """JLS 8.4.2: where the upper method has a type variable of its class, the lower one has what its class puts there."""
+        tu, tl = self.s.m_type[upper], self.s.m_type[lower]
+        for x, y in zip(a, b):
+            var = x.rstrip("[]")
+            if (None, self.s.m_local[upper], var) in self.parsed[self.s.m_file[upper]][4] or not self.bound(var, tu, -1) or self.named(var, tu) == tu:
+                continue
+            got = self.actual(var, tl, (), tl, tu)
+            if got and got[0] and not self.bound(got[0], got[2], lower) and got[0].rsplit(".", 1)[-1] != y.rstrip("[]").rsplit(".", 1)[-1]:
+                return False
+        return True
+
     def declared(self, tid, name, argc):
         """Methods with this name that an object of the type has, the nearest declaration of every signature."""
         key = (tid, name, argc)
@@ -391,7 +399,7 @@ class FlowGraph:
             out = []
             for t in self.line(tid):
                 for m in self.s.type_methods[t].get(name, ()):
-                    if self.takes(m, argc) and not any(self.same_signature(m, x) for x in out):
+                    if (t == tid or not self.s.m(m)[M_FLAGS] & F_PRIVATE) and self.takes(m, argc) and not any(self.same_signature(m, x) for x in out):
                         out.append(m)
             self.found_memo[key] = out
         return self.found_memo[key]
@@ -430,10 +438,10 @@ class FlowGraph:
         if key not in self.version_memo:
             out, inherit = {m: None}, []
             f = self.s.m(m)
-            if not f[M_FLAGS] & F_STATIC and f[M_NAME] != "<init>":
+            if not f[M_FLAGS] & (F_STATIC | F_PRIVATE) and f[M_NAME] != "<init>":
                 line, tree = self.line(tid), self.tree(tid)
                 for t in tree:
-                    own = [x for x in self.s.type_methods[t].get(f[M_NAME], ()) if self.same_signature(m, x)]
+                    own = [x for x in self.s.type_methods[t].get(f[M_NAME], ()) if not self.s.m(x)[M_FLAGS] & F_PRIVATE and self.same_signature(m, x)]
                     out.update(dict.fromkeys(own))
                     if not own and self.s.type_facts(t)[1] != "interface" and self.body_in_library(t, m):
                         inherit.append(t)
@@ -521,6 +529,9 @@ class FlowGraph:
         name, _, at = given
         if shape == "0":
             return 0 if param in WIDER else 3
+        limit = self.bound(name, at, mid) if name and at >= 0 and not name.endswith("]") else None
+        if limit and limit[0] != "Object" and limit[0] != name and name != param:
+            name = limit[0]                              # the argument is at least its bound
         if not name:
             return 0 if shape[:1] == "\\" and (param in WIDER or param in FINAL or param.endswith("[]")) else 2
         if name == "λ":
@@ -565,6 +576,8 @@ class FlowGraph:
         """Full name of a library type when an import gives it, otherwise the simple name. Standard library types have simple names."""
         head = name.split(".")[0]
         full = ""
+        if name.startswith(("java.", "javax.")):
+            return name.split(".")[-1]
         if tid >= 0:
             exact, wild = self.s.imports[self.s.types[tid][0]]
             full = exact.get(head) or next((w + "." + head for w in wild if w + "." + head in self.imported), "")
@@ -626,7 +639,9 @@ class FlowGraph:
                     if self.s.resolve_type(up, u) < 0:
                         x = up.split(".")[-1]
                         out.add(x)
-                        out.update(JDK.get(x, "").split())
+                        full = self.jdk_full(up, u)
+                        if full:
+                            out.update(jdk.table().simple_supers(full))
                 if f[1] == "enum":
                     out.update(("Comparable", "Serializable", "Enum"))
             self.lib_memo[t] = out
@@ -893,7 +908,7 @@ class FlowGraph:
                 self.revives.add(mid)
             if not self.targets(mid, i) and self.may_write(mid, c):
                 found[self.streams["write"]] = None
-            for x in dict.fromkeys(c.shapes + (c.where,) if name != "<init>" else c.shapes):
+            for x in dict.fromkeys(c.shapes + (c.where,) if name != "<init>" and c.where[:1] != "^" else c.shapes):     # super.m() runs the parent
                 found.update(dict.fromkeys(self.touched(mid, name, x, x is c.where)))
             if c.where[:1] == "^" or c.where == "" and (mid, i) in self.open:       # the library parent calls what its child overrides
                 found[self.entry_group(self.s.m_type[mid])] = None
@@ -1080,7 +1095,7 @@ class FlowGraph:
             return bool(SETTER.fullmatch(f[M_NAME])) and len(f[M_PARAMS]) == 1     # but Jackson calls private setters
         if f[M_FLAGS] & F_PACKAGE and self.s.type_facts(tid)[1] != "interface":
             return self.under_library_class(tid)
-        return True
+        return bool(BEAN.fullmatch(f[M_NAME])) or self.overrides_library(m)      # reflection finds accessors by their names
 
     def under_library_class(self, tid):
         """Is there a superclass without a source that can be in the package of the class? Then a method without an access modifier can override its method.
@@ -1214,6 +1229,21 @@ class FlowGraph:
             tid = self.s.outer(tid)
         return None
 
+    def bound_arguments(self, name, tid, mid):
+        """(bound, its type arguments) of a type variable that is bounded by a generic type."""
+        name = name.rstrip("[]")
+        if mid >= 0:
+            got = self.parsed[self.s.m_file[mid]][4].get(("args", None, self.s.m_local[mid], name))
+            if got:
+                return got
+        while tid >= 0:
+            fi, ti = self.s.types[tid]
+            got = self.parsed[fi][4].get(("args", ti, None, name))
+            if got:
+                return got
+            tid = self.s.outer(tid)
+        return None
+
     def actual(self, name, tid, args, at, owner):
         """What a type variable of the class owner stands for in an object of type tid<args>."""
         env, queue, seen = {}, [(tid, args, at)], {tid}
@@ -1267,6 +1297,12 @@ class FlowGraph:
                 f = self.own_field(t, last) if t >= 0 else -1
                 if f >= 0:
                     return s.type_facts(f)[5][last], self.parsed[s.types[f][0]][2].get((s.types[f][1], last), ()), f
+                full = self.jdk_full(owner, tid) if t < 0 else None
+                field = self.jdk_field(full, last, tid) if full else None
+                if field:
+                    return field
+                if t < 0 and last.isupper() and owner.rsplit(".", 1)[-1][:1].isupper() and owner not in BOXES:
+                    return none                                           # a constant of another library, not a nested type
                 if owner in BOXES or CONSTANT.fullmatch(last):          # a constant of a library class
                     return (BOXES[owner], (), tid) if owner in BOXES else none
             return name, (), tid
@@ -1303,6 +1339,9 @@ class FlowGraph:
                 return none
             return next((x for x in ("double", "float", "long") if x in (a, b)), "int"), (), tid
         if c == "^":
+            ti = s.types[tid][1]
+            if not rest and ti not in self.parsed[s.types[tid][0]][9] and s.type_facts(tid)[1] == "class":
+                return "Object", (), tid                                  # no extends: the interfaces are not the superclass
             if rest:                                                  # X.super
                 t = self.named(rest, tid, mid)
                 if t >= 0 and s.type_facts(t)[1] == "interface":
@@ -1330,7 +1369,16 @@ class FlowGraph:
                 return name, args, t
             if p:
                 return self.typed(p[1], "=" + p[2], depth + 1)
-            return (rest, (), tid) if c == "?" and (rest[:1].isupper() or rest in s.small) and not CONSTANT.fullmatch(rest) else none
+            if inner:
+                owner = self.typed(mid, inner, depth + 1)
+                full = self.jdk_full(owner[0], owner[2]) if owner[0] else None
+                got = self.jdk_field(full, rest, owner[2]) if full else None
+            else:
+                got = self.inherited_field(tid, rest)
+            if got:
+                return got
+            named = rest[:1].isupper() or rest[:1] == "$" or rest in s.small
+            return (rest, (), tid) if c == "?" and named and (not CONSTANT.fullmatch(rest) or s.resolve_type(rest, tid) >= 0) else none
         if c == "=":
             F = self.facts(mid)
             if F.types.get(rest):
@@ -1422,6 +1470,9 @@ class FlowGraph:
                 return self.parsed[s.m_file[t]][4][None, s.m_local[t], var][0] + name[len(var):], (), at
             elif self.bound(var, at, -1) and call.where not in ("", "^"):
                 r = self.typed(mid, call.where, depth + 1)
+                limit = self.bound_arguments(r[0], r[2], mid) if r[0] else None
+                if limit:                                             # T extends Element<T>: the arguments of the bound
+                    r = limit[0], limit[1], r[2]
                 rt = self.named(r[0], r[2], mid) if r[0] and r[2] >= 0 else -1
                 got = self.actual(var, rt, r[1], r[2], at) if rt >= 0 else None
                 if got and got[0]:
@@ -1432,11 +1483,20 @@ class FlowGraph:
         if call.name in ANY_RESULT:
             return ANY_RESULT[call.name], (), tid
         name, args, at = self.typed(mid, call.where, depth + 1)
+        t = self.named(name, at, mid) if name and at >= 0 else -1
+        full = self.jdk_full(name, at) if name and t < 0 else None
+        if t >= 0:
+            given = self.library_args(t)
+            full = self.jdk_full(given[0], given[2]) if given[0] else None
+        if full and call.name not in RECAST:
+            receiver = (name, args, at) if t < 0 else given
+            got = self.jdk_result(mid, call, full, receiver[1], receiver[2], depth)
+            if got:
+                return got
         if (name, call.name) in RESULT:
             return RESULT[name, call.name], (), tid
-        t = self.named(name, at, mid) if name and at >= 0 else -1
         if t >= 0:
-            name, args, at = self.library_args(t)
+            name, args, at = given
         if call.name in RECAST:
             got = next((self.typed(mid, x, depth + 1) for x in call.shapes if x[:1] in "#\\"), none)
             got = got[1][0] if got[0] == "λ" else got

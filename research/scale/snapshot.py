@@ -112,7 +112,7 @@ class Snapshot:
         if head[:1].islower() and head not in self.small:
             parts = name.split(".")
             for i, p in enumerate(parts):
-                if p[:1].isupper():
+                if p[:1].isupper() or p[:1] == "$":
                     return get(".".join(parts[:i + 1]) + "".join("$" + q for q in parts[i + 1:]), -1)
             return -1
         found = -1

@@ -153,7 +153,7 @@ def receiver(node, body, f):
             return "?" + x
         if o is not None and o.type in ("identifier", "field_access"):
             s = _text(node)
-            if re.fullmatch(r"[\w.]+", s) and x[:1].isupper():
+            if re.fullmatch(r"[\w.$]+", s) and (x[:1].isupper() or x[:1] == "$"):
                 return "T:" + s
         return "!"
     if t == "method_invocation":
@@ -392,7 +392,10 @@ def _read(node, body, f):
 def _write(node, body, f, type_index):
     if node.type == "array_access":
         walk(node.child_by_field_name("index"), body, f, type_index)
-        return _write(node.child_by_field_name("array"), body, f, type_index)
+        array = node.child_by_field_name("array")
+        if array.type not in ("identifier", "field_access", "array_access"):
+            walk(array, body, f, type_index)                  # a()[0] = x calls a
+        return _write(array, body, f, type_index)
     if node.type == "field_access" and node.child_by_field_name("object").type not in ("this", "super", "identifier"):
         walk(node.child_by_field_name("object"), body, f, type_index)
     k = _field(node, body, f)
@@ -566,7 +569,7 @@ def parse_file(data):
             f.package = _text(c.named_children[-1])
         elif c.type == "import_declaration":
             s = re.sub(r"\s+", " ", _text(c))
-            m = re.match(r"import (static )?([\w.]+?)( ?\. ?\*)? ?;", s)
+            m = re.match(r"import (static )?([\w.$]+?)( ?\. ?\*)? ?;", s)
             if m:
                 f.imports.append((m.group(2), bool(m.group(1)), bool(m.group(3))))
         elif c.type in TYPES:

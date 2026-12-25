@@ -1,0 +1,1 @@
+{"feature": "overload for an argument of a type variable with a bound", "comment": "T extends Collection is not an array"}

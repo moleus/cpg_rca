@@ -36,7 +36,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "scale")]
 STATE = Path(os.environ.get("BENCH_STATE", "/tmp/flowbench"))
 SOCK = str(STATE / "sock")
 PARSERS = [HERE / "flowfacts.py", HERE.parent / "scale/javafacts.py"]
-CODE = ("prune", "check_cases", "flowgraph", "snapshot", "flowfacts", "javafacts")
+CODE = ("jdk", "jdktyping", "prune", "check_cases", "flowgraph", "snapshot", "flowfacts", "javafacts")
 FAR = 99
 VIEW = os.environ.get("BENCH_VIEW") or "stack"     # what is known about the failure: "stack" all frames of the stack trace, "line" only the line that reported it
 
