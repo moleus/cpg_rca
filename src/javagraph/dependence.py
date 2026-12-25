@@ -8,7 +8,7 @@
   SITE method i            the call that enters a method                 ARGUMENT method i k    argument k of that call
   GROUP_RESULT g           methods of a group, run by a library          LIBRARY name           the same for objects the library got earlier
   GROUP_RUN g              why a method of the group runs                GROUP_ARGUMENT g k     what it gets as parameter k
-  SITES b                  the calls of a bundle, see library.Groups     ARGUMENTS b k          argument k of these calls
+  BUNDLE_RESULT b          the groups of a bundle, see library.Groups    SITES b, ARGUMENTS b k the calls of a bundle, their argument k
   START method line whole  the observed line; not whole: only the conditions of the line, for a caller in a stack trace
 
 `up` is False inside a method entered through its result: its parameters then do not lead to all callers, the call itself has the arguments.
@@ -23,8 +23,9 @@ from .values import NOTHING, THIS
 
 VARIABLE, FIELD, CALL, FAILED, RESULT, EXCEPTION, RUN, CONDITION = "variable", "field", "call", "failed", "result", "exception", "run", "condition"
 FILLED, RUNNER, SITE, ARGUMENT, START = "filled", "runner", "site", "argument", "start"
-GROUP_RESULT, GROUP_RUN, GROUP_ARGUMENT, SITES, ARGUMENTS, LIBRARY = "group result", "group run", "group argument", "sites", "arguments", "library"
-WITHOUT_METHOD = {FIELD, SITE, ARGUMENT, START, GROUP_RESULT, GROUP_RUN, GROUP_ARGUMENT, SITES, ARGUMENTS, LIBRARY}
+GROUP_RESULT, GROUP_RUN, GROUP_ARGUMENT, LIBRARY = "group result", "group run", "group argument", "library"
+BUNDLE_RESULT, SITES, ARGUMENTS = "bundle result", "sites", "arguments"
+WITHOUT_METHOD = {FIELD, SITE, ARGUMENT, START, GROUP_RESULT, GROUP_RUN, GROUP_ARGUMENT, LIBRARY, BUNDLE_RESULT, SITES, ARGUMENTS}
 
 # Cost of one step back. The larger the cost, the weaker the connection.
 TO_CALL = TO_CALLER = TO_FIELD = TO_RUN = TO_TEXT = TO_FILLED = 1.0
@@ -200,7 +201,11 @@ class Dependences:
             out.add(TO_CALL + spread(len(targets)), RESULT, t)
         if (m, i) in graph.library.enters:
             out.add(TO_LIBRARY + 1, LIBRARY, graph.library.enters[m, i])
-        for g in graph.library.run_by_call.get((m, i), ()):
+        if graph.library.run_by_call[m, i]:
+            out.add(0, BUNDLE_RESULT, graph.library.run_by_call[m, i])
+
+    def _of_bundle(self, out, b):
+        for g in self.graph.groups.of_bundle[b]:
             out.add(self._cost_of_group(g), GROUP_RESULT, g)
 
     def _cost_of_group(self, g):
@@ -359,5 +364,5 @@ class Dependences:
 
     _BY_KIND = {VARIABLE: _of_variable, FIELD: _of_field, CALL: _of_call, FAILED: _of_failed, RESULT: _of_result, EXCEPTION: _of_exception, RUN: _of_run,
                 CONDITION: _of_condition, FILLED: _of_filled, RUNNER: _of_runner, SITE: _of_site, ARGUMENT: _of_argument, START: _of_start,
-                GROUP_RESULT: _of_group, GROUP_RUN: _of_group_run, GROUP_ARGUMENT: _of_group_argument, SITES: _of_sites, ARGUMENTS: _of_arguments,
-                LIBRARY: _of_library}
+                GROUP_RESULT: _of_group, GROUP_RUN: _of_group_run, GROUP_ARGUMENT: _of_group_argument, LIBRARY: _of_library,
+                BUNDLE_RESULT: _of_bundle, SITES: _of_sites, ARGUMENTS: _of_arguments}

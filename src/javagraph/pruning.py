@@ -37,9 +37,8 @@ class Pruning:
             for targets, site in zip(self.graph.targets.of_method[m], self.project.methods[m].calls):
                 if site.name != ANONYMOUS_BODY:     # the class is created here, its methods run when somebody calls them
                     direct.update(targets)
-            groups = set(library.run_by_language[m])
-            for i in self.project.values[m].calls:
-                groups.update(library.run_by_call.get((m, i), ()))
+            bundles = [library.run_by_language[m], *(library.run_by_call[m, i] for i in self.project.values[m].calls)]
+            groups = {g for b in bundles for g in library.groups.of_bundle[b]}
             self._callees[m] = direct, groups
         return self._callees[m]
 

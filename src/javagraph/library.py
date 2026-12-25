@@ -22,8 +22,9 @@ class Groups:
     def __init__(self):
         self.methods = []                           # group -> its methods
         self.of_method = defaultdict(list)          # method -> groups that hold it
-        self.bundles, self.bundles_of = [], []      # bundle -> [(method, call)], call is -1 for the language; group -> its bundles
-        self._ids, self._bundle_ids = {}, {}
+        self.bundles, self.bundles_of = [[]], []    # bundle -> [(method, call)], call is -1 for the language; group -> bundles that run it
+        self.of_bundle = [()]                       # bundle -> its groups; bundle 0 runs nothing
+        self._ids, self._bundle_ids = {}, {(): 0}
 
     def id_of(self, methods):
         """Number of the group, -1 for no methods."""
@@ -39,16 +40,17 @@ class Groups:
         return self._ids[key]
 
     def add_call(self, call, groups):
-        """The call can run these groups. Returns them without repetitions and empty ones."""
+        """The call can run these groups, -1 is an empty one. Returns the bundle."""
         groups = tuple(g for g in dict.fromkeys(groups) if g >= 0)
-        if groups:
-            if groups not in self._bundle_ids:
-                self._bundle_ids[groups] = len(self.bundles)
-                self.bundles.append([])
-                for g in groups:
-                    self.bundles_of[g].append(self._bundle_ids[groups])
-            self.bundles[self._bundle_ids[groups]].append(call)
-        return groups
+        if groups not in self._bundle_ids:
+            self._bundle_ids[groups] = len(self.bundles)
+            self.bundles.append([])
+            self.of_bundle.append(groups)
+            for g in groups:
+                self.bundles_of[g].append(self._bundle_ids[groups])
+        b = self._bundle_ids[groups]
+        self.bundles[b].append(call)
+        return b
 
     def callers(self, g):
         return [call for b in self.bundles_of[g] for call in self.bundles[b]]
@@ -58,13 +60,13 @@ class Library:
     def __init__(self, project, types, targets, calls):
         self.project, self.types, self.targets, self.calls = project, types, targets, calls
         self.groups = Groups()
-        self.run_by_call = {}                       # call -> groups that the library can run during it
-        self.run_by_language = {}                   # method -> groups run by string concatenation and for-each loops in it
+        self.run_by_call = {}                       # call -> bundle that the library can run during it
+        self.run_by_language = {}                   # method -> bundle run by string concatenation and for-each loops in it
         self.reads_objects = set()                  # methods that read objects from a stream
         self.named = [self._named_classes(f) for f in range(len(project.files))]      # file -> classes that its code names by a literal
         self._annotated = self._annotation_classes()
         self._on_objects, self._entries, self._elements, self._implied, self._single = {}, {}, {}, {}, {}
-        self._object_group, self._entry_groups = {}, {}
+        self._object_group, self._entry_groups, self._library_objects = {}, {}, {}
         self._known_methods = None
         self._marks_overrides = [any(project.methods[m].is_override for m in project.methods_of(t)) for t in range(len(project.types))]
         self.held = Callbacks(self).classes         # place or call -> project classes whose objects the library object there got and can call
@@ -239,9 +241,7 @@ class Library:
                     found.append(self.implied(m, source))
         self.run_by_language[m] = self.groups.add_call((m, -1), found)
         for i, call in values.calls.items():
-            groups = self.groups.add_call((m, i), self._run_during(m, i, call))
-            if groups:
-                self.run_by_call[m, i] = groups
+            self.run_by_call[m, i] = self.groups.add_call((m, i), self._run_during(m, i, call))
 
     def _run_during(self, m, i, call):
         """Groups that the library can run during the call."""
@@ -316,12 +316,16 @@ class Library:
         return out + self._object_groups(dict.fromkeys((*keys, "toString")), t)
 
     def _touched_library_object(self, library, is_receiver):
-        classes = self.calls.classes_of_library_type(library)
-        if library not in COMMON:
-            return [self._entry_group(t) for t in classes]
-        if is_receiver:
+        """A project class can stand behind the library type."""
+        if library in COMMON and is_receiver:
             return []
-        return [self.groups.id_of([m for name in ITERABLE_METHODS for m in self.calls.declared(t, name, -1)] + self._iteration(t)) for t in classes]
+        if library not in self._library_objects:
+            classes = self.calls.classes_of_library_type(library)
+            self._library_objects[library] = [self._iterable_group(t) if library in COMMON else self._entry_group(t) for t in classes]
+        return self._library_objects[library]
+
+    def _iterable_group(self, t):
+        return self.groups.id_of([m for name in ITERABLE_METHODS for m in self.calls.declared(t, name, -1)] + self._iteration(t))
 
     def _touched_elements(self, m, name, library, args, scope, keys, is_receiver):
         """Methods of the elements of a container."""

@@ -82,8 +82,10 @@ RESULTS_BY_NAME = {"toString": "String", "getClass": "Class", "hashCode": "int",
                    "booleanValue": "boolean", "charValue": "char"}
 
 # Methods of containers: the result holds the same elements, is one element, is a key, is made by the function in the argument.
-SAME_ELEMENTS = set("""descendingSet tailSet headSet subSet subMap clone keys elements unordered sequential parallel iterator stream entrySet filter sorted entry
-    subList listIterator descendingMap tailMap headMap parallelStream firstEntry lastEntry floorEntry distinct limit skip peek descendingIterator""".split())
+SAME_ELEMENTS = set("""descendingSet tailSet headSet subSet subMap clone keys elements unordered sequential parallel iterator stream entrySet filter
+    sorted entry
+    subList listIterator descendingMap tailMap headMap parallelStream firstEntry lastEntry floorEntry distinct limit skip peek
+    descendingIterator""".split())
 SAME_ELEMENTS_TYPE = {"iterator": "Iterator", "descendingIterator": "Iterator", "listIterator": "ListIterator", "stream": "Stream", "parallelStream": "Stream",
                       "entrySet": "Set", "subList": "List", "keys": "Enumeration", "elements": "Enumeration", "firstEntry": "Entry", "lastEntry": "Entry",
                       "floorEntry": "Entry", "entry": "Entry"}

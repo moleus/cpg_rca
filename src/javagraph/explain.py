@@ -1,10 +1,8 @@
 """Tells in words how the walk came from the observed line to a method."""
 
-from .dependence import (ARGUMENT, ARGUMENTS, CALL, CONDITION, EXCEPTION, FAILED, FIELD, FILLED, GROUP_ARGUMENT, GROUP_RESULT, GROUP_RUN, LIBRARY, RESULT,
-                         RUN, RUNNER, SITE, SITES, START, VARIABLE)
+from .dependence import (ARGUMENT, CALL, CONDITION, EXCEPTION, FAILED, FIELD, FILLED, GROUP_RESULT, GROUP_RUN, LIBRARY, RESULT, RUNNER, SITE, START, VARIABLE,
+                         WITHOUT_METHOD)
 from .syntax import CONSTRUCTOR, STATIC_BLOCK
-
-NO_METHOD = (FIELD, GROUP_RESULT, GROUP_RUN, GROUP_ARGUMENT, SITES, ARGUMENTS, LIBRARY)
 
 
 class Explainer:
@@ -23,16 +21,22 @@ class Explainer:
         """Phrases from the observed line to method m, [] when no way was found."""
         path, out = self.walk.path({m}), []
         for before, node, after in zip([None, *path], path, [*path[1:], None]):
-            method = -1 if node[0] in NO_METHOD else node[1].method if node[0] == VARIABLE else node[1]
+            method = self._method(node)
             if before and before[0] == FIELD and method >= 0:
                 out.append(self._change(before[1], method))
             elif not (node[0] == CALL and after and after[0] == RESULT):        # "result of" says the same
-                phrase = self._PHRASES[node[0]](self, *node[1:])
+                phrase = self._PHRASES[node[0]](self, *node[1:]) if node[0] in self._PHRASES else None
                 if phrase and phrase not in out:
                     out.append(phrase)
             if method == m:
                 break
         return out
+
+    @staticmethod
+    def _method(node):
+        if node[0] in (SITE, ARGUMENT, START):
+            return node[1]
+        return -1 if node[0] in WITHOUT_METHOD else node[1].method if node[0] == VARIABLE else node[1]
 
     def _change(self, place, m):
         """The method that changed the field, or passes the object in it to the method that does."""
@@ -76,8 +80,8 @@ class Explainer:
     _PHRASES = {
         START: _start, VARIABLE: _variable, FIELD: _field, CALL: _call, FAILED: _failed, CONDITION: _condition, SITE: _site, ARGUMENT: _argument,
         RESULT: lambda self, m: f"result of {self.name(m)} ({self.at(m)})", EXCEPTION: lambda self, m: f"exception from {self.name(m)} ({self.at(m)})",
-        RUN: lambda self, m: None, FILLED: lambda self, m, k: f"argument {k + 1} is changed in {self.name(m)} ({self.at(m)})",
+        FILLED: lambda self, m, k: f"argument {k + 1} is changed in {self.name(m)} ({self.at(m)})",
         RUNNER: lambda self, m, k: f"{self.name(m)} gets the code as argument {k + 1} ({self.at(m)})",
         GROUP_RESULT: lambda self, g: "called by a library or by the language", GROUP_RUN: lambda self, g: "run by a library or by the language",
-        GROUP_ARGUMENT: lambda self, g, k: None, SITES: lambda self, b: None, ARGUMENTS: lambda self, b, k: None, LIBRARY: lambda self, name: f"library {name}",
+        LIBRARY: lambda self, name: f"library {name}",
     }
