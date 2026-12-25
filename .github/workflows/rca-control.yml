@@ -47,7 +47,7 @@ jobs:
       max-parallel: 8
       matrix:
         replicate: [1, 2]
-        variant: [static_notn, flat_entry_notn, static_perm_notn, static_permfile_notn]
+        variant: [flat_entry_near_notn, static_near_notn, static_near_perm_notn, static_near_permfile_notn]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -81,6 +81,11 @@ jobs:
         with:
           pattern: ranks3-*
           path: ranks
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          . research/runtime/RUN3
+          gh run download $first_run -R ${{ github.repository }} -p 'ranks3-*' -D ranks/first
       - run: |
           pip install -q -r research/runtime/requirements.txt
           python research/runtime/control.py report features ranks results3

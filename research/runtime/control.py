@@ -14,7 +14,10 @@ import numpy as np
 import rank as R
 
 VARIANTS = {"static_notn": ("F", "GS"), "flat_entry_notn": ("F", "E"), "static_perm_notn": ("F", "GSP"),
-            "static_permfile_notn": ("F", "GSPF")}
+            "static_permfile_notn": ("F", "GSPF"),
+            "flat_entry_near_notn": ("F", "E", "N"), "static_near_notn": ("F", "E", "N", "GS"),
+            "static_near_perm_notn": ("F", "E", "N", "GSP"), "static_near_permfile_notn": ("F", "E", "N", "GSPF")}
+NEAR = ("static_near_notn", "flat_entry_near_notn", "static_near_perm_notn", "static_near_permfile_notn")
 
 
 def within_file(edges, methods, rng):
@@ -27,6 +30,35 @@ def within_file(edges, methods, rng):
         rng.shuffle(targets)
         for i, v in zip(ids, targets):
             out[i] = (edges[i][0], int(v))
+    return out
+
+
+def near_features(methods, entry):
+    """What the flat ranker knows about the neighbourhood of the entry calls, without any edge beyond them."""
+    n = len(methods)
+    cls = collections.Counter((methods[e]["pkg"], methods[e]["cls"]) for e in entry)
+    file = collections.Counter(methods[e]["file"] for e in entry)
+    pkg = collections.Counter(methods[e]["pkg"] for e in entry)
+    query = sorted({w for e in entry for w in R.words(methods[e]["cls"].replace("$", " ") + " " + methods[e]["name"])})
+    body = R.bm25([m["words"] for m in methods], query)
+    name = R.bm25([collections.Counter(R.words(m["cls"].replace("$", " ") + " " + m["name"])) for m in methods], query)
+    parts = [p.split(".") for p in pkg]
+    depth = {}
+    for m in methods:
+        if m["pkg"] not in depth:
+            best, own = 0, m["pkg"].split(".")
+            for other in parts:
+                common = 0
+                for a, b in zip(own, other):
+                    if a != b:
+                        break
+                    common += 1
+                best = max(best, common)
+            depth[m["pkg"]] = best
+    rows = [[cls[(m["pkg"], m["cls"])] > 0, file[m["file"]] > 0, pkg[m["pkg"]] > 0, cls[(m["pkg"], m["cls"])],
+             file[m["file"]], pkg[m["pkg"]], depth[m["pkg"]], len(entry), body[i], name[i], 0] for i, m in enumerate(methods)]
+    out = np.array(rows, np.float32)
+    out[:, 10] = np.argsort(np.argsort(body)) / max(1, n - 1)
     return out
 
 
@@ -49,6 +81,7 @@ def build_one(job):
     local = within_file(static, rec["methods"], rng)
     name = f"{rec['project']}-{rec['bug']}"
     np.savez_compressed(Path(out) / f"{name}.npz", y=y, train=train, F=groups["F"], E=groups["E"], GS=groups["GS"],
+                        N=near_features(rec["methods"], rec["entry"]),
                         GSP=R.graph_features(n, permuted, lines, rec["frames"], rec["entry"]),
                         GSPF=R.graph_features(n, local, lines, rec["frames"], rec["entry"]))
     info["called"] = bool(info["truth_entry"])
@@ -89,13 +122,17 @@ def report(feats, ranks, out):
             r = np.array([table[name][k] for k in ks])
             summary.append([stratum, *name.split("."), len(ks), *[int((r <= t).sum()) for t in (1, 5, 10)]])
         for replicate in ("r1", "r2"):
-            for other in ("static_perm_notn", "static_permfile_notn", "flat_entry_notn"):
-                a = np.array([table[f"static_notn.{replicate}"][k] for k in ks])
+            compared = [("static_notn", x) for x in ("static_perm_notn", "static_permfile_notn", "flat_entry_notn")]
+            compared += [("static_near_notn", x) for x in ("flat_entry_near_notn", "static_near_perm_notn",
+                                                           "static_near_permfile_notn")]
+            compared += [("flat_entry_near_notn", "flat_entry_notn"), ("static_near_notn", "static_notn")]
+            for first, other in compared:
+                a = np.array([table[f"{first}.{replicate}"][k] for k in ks])
                 b = np.array([table[f"{other}.{replicate}"][k] for k in ks])
                 for t in (1, 5, 10):
                     win, loss = int(((a <= t) & (b > t)).sum()), int(((b <= t) & (a > t)).sum())
                     p = binomtest(win, win + loss).pvalue if win + loss else 1.0
-                    pairs.append([stratum, replicate, "static_notn", other, t, win, loss, f"{p:.3g}"])
+                    pairs.append([stratum, replicate, first, other, t, win, loss, f"{p:.3g}"])
     for name, header, rows in (("summary.csv", "stratum ranker replicate bugs top1 top5 top10", summary),
                                ("pairs.csv", "stratum replicate a b top only_a only_b mcnemar_p", pairs)):
         with open(Path(out) / name, "w") as fh:

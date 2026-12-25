@@ -158,3 +158,18 @@ Expectation: about half of the gain stays with permuted edges, as in the setting
 
 Refutation of "the exact edges matter": `static_notn` is not better than `static_perm_notn` at Top-10 on hard bugs with
 exact McNemar p < 0.05, in either replicate.
+
+## Control: the neighbourhood of the entry calls without edges (written before the run)
+
+`flat_entry_notn` knows one flag, "the entry calls this method". Its class, file and package features are computed
+against stack frames, and 542 bugs have no production frame. So the graph could win only because it brings the
+neighbourhood of the entry calls. `flat_entry_near_notn` adds: same class, file, package as an entry-called method
+(flag and count), common package depth, and text similarity of the method body and name to the names of the
+entry-called methods (for frames there is no such text feature; it is added here only). `static_near_notn` = the same
+features and the static graph features; `static_near_perm_notn` and `static_near_permfile_notn` = the same with
+permuted edges. Two seed sets as above.
+
+Expectation: a part of the 192 to 276 gain disappears.
+
+Refutation of "the graph itself helps": `static_near_notn` is not better than `flat_entry_near_notn` at Top-10 on the
+621 hard bugs with exact McNemar p < 0.05.
