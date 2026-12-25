@@ -1,0 +1,695 @@
+"""Reads one Java file: its classes, methods, calls, uses of fields and log statements. Knows nothing about the other files.
+
+Names of types are kept as written, without type arguments; `[]` is kept. Lines start at 1.
+"""
+
+import re
+import zlib
+from functools import lru_cache
+from typing import NamedTuple
+
+import tree_sitter_java
+from tree_sitter import Language, Parser, Query, QueryCursor
+
+JAVA = Language(tree_sitter_java.language())
+CONSTRUCTOR, STATIC_BLOCK, ANONYMOUS_BODY = "<init>", "<clinit>", "<anonymous>"
+
+TYPE_KINDS = {"class_declaration": "class", "interface_declaration": "interface", "enum_declaration": "enum",
+              "record_declaration": "record", "annotation_type_declaration": "annotation"}
+FIELD_NODES = ("field_declaration", "constant_declaration")
+COMMENTS = ("line_comment", "block_comment")
+LITERAL_VALUES = ("decimal_integer_literal", "string_literal", "true", "false", "null_literal")
+
+LEVELS = {"trace", "debug", "info", "warn", "warning", "error", "fatal", "severe", "fine", "finer", "finest", "log", "logp",
+          "exception", "audit", "logInfo", "logWarn", "logError", "logDebug", "logTrace"}
+LOGGER = re.compile(r"(?i)^(_|s_|m_)?(static)?(perf|audit|state|event|my|class|request|console)?_?(log|logger)\w*$")
+LOGGER_CALLS = ("getLog", "getLogger", "atInfo", "atWarn", "atError")
+
+WORD = re.compile(r"[A-Za-z][A-Za-z0-9]*")
+CAMEL = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
+STOP_WORDS = set("the a an of to in is for and or be on by with not no this that it as at from was are if can will new null true "
+                 "false int long string void return get set java org apache com util".split())
+IMPORT = re.compile(r"import (static )?([\w.]+?)( ?\. ?\*)? ?;")
+
+CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
+MEMBER_NAME = re.compile(r"[a-z_$][\w$]*")
+METHOD_LOOKUPS = (b"getMethod", b"getDeclaredMethod", b"getMethods", b"getDeclaredMethods", b"findStatic", b"findVirtual", b"findSpecial", b"bind")
+CONSTANTS = Query(JAVA, """(class_literal) @class
+                           (string_literal) @text
+                           (binary_expression operator: "+" right: [(string_literal) (binary_expression)]) @text
+                           (method_invocation name: (identifier) @call)""")
+
+
+class Import(NamedTuple):
+    name: str
+    is_static: bool
+    is_wildcard: bool
+
+
+class TypeRef(NamedTuple):
+    """A type as written: Map<String, List<Foo>> is TypeRef('Map', (TypeRef('String', ()), TypeRef('List', (TypeRef('Foo', ()),))))."""
+    name: str
+    args: tuple = ()
+
+
+class TypeDecl(NamedTuple):
+    name: str               # with the classes around it: Outer$Inner; Outer$1 for an anonymous class
+    kind: str               # class, interface, enum, record, annotation, anonymous
+    supers: list            # names of the superclass and the interfaces
+    super_args: list        # the type arguments of each of them
+    type_params: dict       # type variable -> its bounds
+    start: int
+    end: int
+    fields: dict            # name -> TypeRef
+    outer: int              # index of the class around it in the file, -1 for a top-level class
+    method: int             # index of the method it is declared in, -1 for a member of a class
+
+
+class CallSite(NamedTuple):
+    name: str               # CONSTRUCTOR for `new`, this(...) and super(...), ANONYMOUS_BODY for the class body after `new X()`
+    arity: int              # -1 for a method reference
+    line: int
+    target: object = None   # "this" or "super" of a constructor call, index of the class of an anonymous body
+
+
+class LogStatement(NamedTuple):
+    level: str
+    message: tuple          # pieces of literal text, None for every value between them
+    line: int
+
+
+class MethodDecl(NamedTuple):
+    owner: int              # index of its class in the file
+    name: str
+    params: tuple           # types of the parameters
+    returns: TypeRef
+    type_params: dict
+    start: int
+    end: int
+    is_static: bool
+    is_abstract: bool
+    is_public: bool
+    is_override: bool       # marked @Override
+    is_constructor: bool    # a constructor or an instance initializer block
+    is_initializer: bool    # a static or instance block, or the values of a field declaration
+    is_field: bool          # the values of a field declaration
+    returns_null: bool
+    calls: tuple            # CallSite
+    reads: tuple            # (owner, field), the owner as BodyReader.owner_of describes it
+    writes: tuple
+    logs: tuple             # LogStatement
+    throws: int             # number of `throw new`
+    words: tuple            # hashed words of the names and texts in the body
+
+
+class SourceFile(NamedTuple):
+    package: str
+    imports: list
+    types: list             # TypeDecl
+    methods: list           # MethodDecl
+    named_classes: set      # X.class and "a.b.X": reflection can create them
+    named_methods: set      # texts that can be the name of a method, when the file looks methods up by name
+    annotation_classes: dict    # index of a class -> classes that annotations inside it name
+
+
+EMPTY_FILE = SourceFile("", [], [], [], set(), set(), {})
+
+
+# ---------- words ----------
+def words(text):
+    """Words of a text in lower case; a name in camel case gives itself and its parts."""
+    for w in WORD.findall(text):
+        parts = [p.lower() for p in CAMEL.findall(w)]
+        if len(parts) > 1:
+            yield w.lower()
+        yield from parts
+
+
+def token(word):
+    return zlib.crc32(word.encode()) & 0xFFFFF
+
+
+@lru_cache(1 << 16)
+def tokens(text):
+    return tuple({token(w) for w in words(text) if len(w) > 1 and w not in STOP_WORDS})
+
+
+# ---------- small readers of syntax nodes ----------
+def text_of(node):
+    return node.text.decode("utf8", "replace")
+
+
+def line_of(node):
+    return node.start_point[0] + 1
+
+
+def base_type(node):
+    """Name of a type as written, without type arguments."""
+    if node is None:
+        return ""
+    kind = node.type
+    if kind == "generic_type":
+        return base_type(node.named_children[0]) if node.named_children else ""
+    if kind == "array_type":
+        return base_type(node.child_by_field_name("element")) + "[]" * max(1, node.child_by_field_name("dimensions").text.count(b"["))
+    if kind == "annotated_type":
+        return base_type(node.named_children[-1])
+    if kind == "scoped_type_identifier":
+        return re.sub(r"<.*?>|\s|@\w+", "", text_of(node))
+    return text_of(node)
+
+
+def type_args(node):
+    """Type arguments of a written type as TypeRefs."""
+    while node is not None and node.type in ("array_type", "annotated_type"):
+        node = node.child_by_field_name("element") or node.named_children[-1]
+    if node is None or node.type != "generic_type":
+        return ()
+    out = []
+    for arg in node.named_children[-1].named_children:
+        if arg.type == "wildcard":
+            arg = arg.named_children[-1] if arg.named_children else None
+        out.append(TypeRef(base_type(arg), type_args(arg)))
+    return tuple(out)
+
+
+def type_params(node):
+    """Type variables that a class or a method declares, with their bounds: <T extends Foo<T> & Bar> gives {'T': ('Foo', 'Bar')}."""
+    out = {}
+    for child in node.children:
+        if child.type == "type_parameters":
+            for param in child.named_children:
+                names = [x for x in param.named_children if x.type in ("type_identifier", "identifier")]
+                bound = next((x for x in param.named_children if x.type == "type_bound"), None)
+                if names:
+                    out[text_of(names[0])] = tuple(map(base_type, bound.named_children)) if bound and bound.named_children else ("Object",)
+    return out
+
+
+def array_suffix(node):
+    """`int x[]` is an array too."""
+    dimensions = node.child_by_field_name("dimensions")
+    return "[]" * dimensions.text.count(b"[") if dimensions is not None else ""
+
+
+def arguments(node):
+    """Arguments of a call without the comments between them."""
+    args = node.child_by_field_name("arguments")
+    return [a for a in args.named_children if a.type not in COMMENTS] if args is not None else []
+
+
+def parameters(node):
+    """[(name, type, type arguments)] of a method, a constructor or a record."""
+    out = []
+    holder = node.child_by_field_name("parameters")
+    for x in holder.named_children if holder is not None else ():
+        if x.type == "formal_parameter":
+            kind = x.child_by_field_name("type")
+            out.append((text_of(x.child_by_field_name("name")), base_type(kind) + array_suffix(x), type_args(kind)))
+        elif x.type == "spread_parameter":
+            name = next((c for c in x.named_children if c.type == "variable_declarator"), None)
+            kind = next((c for c in x.named_children if c.type not in ("modifiers", "variable_declarator")), None)
+            if name is not None and kind is not None:
+                out.append((text_of(name.child_by_field_name("name")), base_type(kind) + "[]", type_args(kind)))
+    return out
+
+
+def super_types(node):
+    """Nodes of the superclass and the interfaces in the order of the text."""
+    out = []
+    for child in node.children:
+        if child.type in ("superclass", "super_interfaces", "extends_interfaces"):
+            for x in child.named_children:
+                out += x.named_children if x.type == "type_list" else [x]
+    return out
+
+
+def modifiers(node):
+    text = b" ".join(c.text for c in node.children if c.type == "modifiers")
+    return dict(is_static=bool(re.search(rb"\bstatic\b", text)), is_abstract=bool(re.search(rb"\babstract\b", text)),
+                is_public=bool(re.search(rb"\bpublic\b", text)), is_override=b"@Override" in text)
+
+
+def has_constructor(enum_body):
+    return any(m.type == "constructor_declaration" for b in enum_body.named_children if b.type == "enum_body_declarations" for m in b.named_children)
+
+
+def constant_text(node):
+    """Text of a string constant, written in one piece or as a sum; None for other expressions."""
+    if node.type == "string_literal":
+        return text_of(node)[1:-1]
+    if node.type == "binary_expression" and node.child_by_field_name("operator").type == "+":
+        right = constant_text(node.child_by_field_name("right"))
+        left = constant_text(node.child_by_field_name("left")) if right is not None else None
+        return left + right if left is not None else None
+    return None
+
+
+def class_name(node):
+    """Full name of a class in a string constant, None for other expressions."""
+    text = constant_text(node)
+    return text if text and CLASS_NAME.fullmatch(text) else None
+
+
+# ---------- log statements ----------
+def is_log_call(name, receiver):
+    if name not in LEVELS:
+        return False
+    if receiver is None:
+        return name.startswith("log")
+    text = text_of(receiver) if receiver.end_byte - receiver.start_byte < 60 else ""
+    last = text.split(".")[-1].replace("()", "")
+    return bool(LOGGER.match(last)) or last in LOGGER_CALLS
+
+
+def log_level(name, args):
+    """`log(Level.WARNING, ...)` names the level in the first argument."""
+    level = text_of(args[0]).split(".")[-1] if name in ("log", "logp") and args else name
+    return level.lower().replace("log", "")
+
+
+def message_of(args):
+    """Text of the first argument that has any: pieces of literal text, None for every value between them."""
+    for a in args:
+        out = []
+        message_parts(a, out)
+        if any(out):
+            return tuple(out)
+    return ()
+
+
+def message_parts(node, out):
+    kind = node.type
+    if kind == "string_literal":
+        s = text_of(node)
+        s = s[3:-3] if s.startswith('"""') else s[1:-1]
+        out.append(s.replace('\\"', '"').replace("\\n", " ").replace("\\t", " ").replace("\\'", "'"))
+    elif kind == "binary_expression" and node.child_by_field_name("operator").type == "+":
+        message_parts(node.child_by_field_name("left"), out)
+        message_parts(node.child_by_field_name("right"), out)
+    elif kind == "parenthesized_expression" and node.named_children:
+        message_parts(node.named_children[0], out)
+    elif kind == "method_invocation":
+        built_message(node, out)
+    elif kind == "object_creation_expression" and base_type(node.child_by_field_name("type")).startswith("StringBu"):
+        for a in node.child_by_field_name("arguments").named_children:
+            message_parts(a, out)
+    else:
+        out.append(None)
+
+
+def built_message(node, out):
+    """String.format(...) and builder.append(...).toString()."""
+    name, receiver = text_of(node.child_by_field_name("name")), node.child_by_field_name("object")
+    args = node.child_by_field_name("arguments").named_children
+    if name == "format" and args:
+        template = next((a for a in args[:2] if a.type in ("string_literal", "binary_expression")), None)
+        if template is not None:
+            message_parts(template, out)
+        else:
+            out.append(None)
+    elif name in ("append", "toString") and receiver is not None:
+        for x in [receiver] + args:
+            message_parts(x, out)
+    else:
+        out.append(None)
+
+
+# ---------- the file ----------
+class SyntaxTree:
+    """A parsed file: its declarations and the syntax nodes they come from."""
+
+    def __init__(self, data):
+        self.package, self.imports, self.types, self.methods = "", [], [], []
+        self.bodies = []            # per method: (node of the declaration, nodes of its body)
+        self.call_index = {}        # node id of a call -> its index in MethodDecl.calls
+        self.logger_calls = set()   # node ids of calls like log(x): a log statement or a method of the class
+        self.class_index = {}       # node id of a class declaration, or of a `new` or an enum constant with a body -> index of the class
+        self.root = Parser(JAVA).parse(data).root_node
+        for node in self.root.named_children:
+            if node.type == "package_declaration":
+                self.package = text_of(node.named_children[-1])
+            elif node.type == "import_declaration":
+                m = IMPORT.match(re.sub(r"\s+", " ", text_of(node)))
+                if m:
+                    self.imports.append(Import(m.group(2), bool(m.group(1)), bool(m.group(3))))
+            elif node.type in TYPE_KINDS:
+                self.declare_type(node, -1)
+
+    def source_file(self):
+        return SourceFile(self.package, self.imports, self.types, self.methods, *self.named_by_constants())
+
+    def declare_type(self, node, outer, method=-1):
+        name = text_of(node.child_by_field_name("name"))
+        supers = super_types(node)
+        fields = {n: TypeRef(t) for n, t, _ in parameters(node)} if node.type == "record_declaration" else {}
+        index = self.class_index[node.id] = len(self.types)
+        self.types.append(TypeDecl(self.types[outer].name + "$" + name if outer >= 0 else name, TYPE_KINDS[node.type], [base_type(x) for x in supers],
+                                   [type_args(x) for x in supers], type_params(node), line_of(node), node.end_point[0] + 1, fields, outer, method))
+        body = node.child_by_field_name("body")
+        if body is not None:
+            self.declare_members(body, index)
+
+    def declare_anonymous(self, node, body, base, base_args, outer, method=-1):
+        """The class of `new Base() {...}` or of an enum constant with a body. They are numbered within the named class around them."""
+        named = outer
+        while self.types[named].kind == "anonymous" and self.types[named].outer >= 0:
+            named = self.types[named].outer
+        prefix = self.types[named].name + "$"
+        number = 1 + sum(t.kind == "anonymous" and t.name.startswith(prefix) for t in self.types)
+        index = self.class_index[node.id] = len(self.types)
+        self.types.append(TypeDecl(f"{prefix}{number}", "anonymous", [base], base_args, {}, line_of(body), body.end_point[0] + 1, {}, outer, method))
+        self.declare_members(body, index)
+
+    def declare_members(self, body, index):
+        for node in body.named_children:
+            if node.type in FIELD_NODES:
+                self.declare_fields(node, index)
+        for node in body.named_children:
+            kind = node.type
+            if kind == "method_declaration":
+                self.declare_method(node, index)
+            elif kind in ("constructor_declaration", "compact_constructor_declaration"):
+                self.declare_constructor(node, index)
+            elif kind == "static_initializer":
+                self.add_method(node, node.named_children, index, STATIC_BLOCK, is_static=True, is_initializer=True)
+            elif kind == "block":
+                self.add_method(node, [node], index, CONSTRUCTOR, is_constructor=True, is_initializer=True)
+            elif kind in FIELD_NODES:
+                self.declare_field_values(node, index)
+            elif kind in TYPE_KINDS:
+                self.declare_type(node, index)
+            elif kind == "enum_body_declarations":
+                self.declare_members(node, index)
+            elif kind == "enum_constant":
+                self.declare_enum_constant(node, body, index)
+
+    def declare_fields(self, node, index):
+        kind = node.child_by_field_name("type")
+        args = type_args(kind) if node.type == "field_declaration" else ()
+        for d in node.children_by_field_name("declarator"):
+            value = d.child_by_field_name("value")
+            named = class_name(value) if value is not None and node.type == "field_declaration" and not args else None
+            self.types[index].fields[text_of(d.child_by_field_name("name"))] = TypeRef(base_type(kind) + array_suffix(d), (TypeRef(named),) if named else args)
+
+    def declare_field_values(self, node, index):
+        values = [d.child_by_field_name("value") for d in node.children_by_field_name("declarator")]
+        values = [v for v in values if v is not None and v.type not in LITERAL_VALUES]
+        if values:
+            is_static = modifiers(node)["is_static"]
+            self.add_method(node, values, index, STATIC_BLOCK if is_static else CONSTRUCTOR, is_static=is_static, is_initializer=True, is_field=True)
+
+    def declare_enum_constant(self, node, enum_body, index):
+        own = self.types[index].name.split("$")[-1]
+        self.types[index].fields[text_of(node.child_by_field_name("name"))] = TypeRef(own)
+        if node.child_by_field_name("arguments") is not None or b"(" in enum_body.text and has_constructor(enum_body):
+            self.add_method(node, [node], index, STATIC_BLOCK, is_static=True, is_initializer=True, is_field=True)
+        body = node.child_by_field_name("body")
+        if body is not None:
+            self.declare_anonymous(node, body, own, [], index)
+
+    def declare_method(self, node, index):
+        kind, body, flags = node.child_by_field_name("type"), node.child_by_field_name("body"), modifiers(node)
+        flags["is_abstract"] |= body is None
+        self.add_method(node, [body] if body is not None else [], index, text_of(node.child_by_field_name("name")), parameters(node),
+                        TypeRef(base_type(kind) + array_suffix(node), type_args(kind)), **flags)
+
+    def declare_constructor(self, node, index):
+        body = node.child_by_field_name("body")
+        self.add_method(node, [body] if body is not None else [], index, CONSTRUCTOR, parameters(node), is_constructor=True, **modifiers(node))
+
+    def add_method(self, node, bodies, owner, name, params=(), returns=TypeRef(""), is_static=False, is_abstract=False, is_public=False,
+                   is_override=False, is_constructor=False, is_initializer=False, is_field=False):
+        slot = len(self.methods)
+        self.methods.append(None)           # the classes declared inside the method come after it
+        self.bodies.append((node, bodies))
+        read = BodyReader(self, owner, slot, params)
+        for b in bodies:
+            read.visit(b)
+        self.methods[slot] = MethodDecl(
+            owner, name, tuple(p[1] for p in params), returns, type_params(node), line_of(node), node.end_point[0] + 1,
+            is_static, is_abstract, is_public, is_override, is_constructor, is_initializer, is_field, read.returns_null,
+            tuple(read.calls), tuple(read.reads), tuple(read.writes), tuple(read.logs), read.throws, tuple(sorted(read.words)))
+
+    def named_by_constants(self):
+        """(classes named by a literal, names of methods in texts, {class: classes named in annotations inside it})."""
+        found = QueryCursor(CONSTANTS).captures(self.root)
+        literals = [(n, base_type(n.named_children[0])) for n in found.get("class", ()) if n.named_children]
+        texts = {constant_text(n) for n in found.get("text", ())} - {None, ""}
+        looks_up = any(n.text in METHOD_LOOKUPS for n in found.get("call", ()))
+        in_annotations = {}
+        for n, name in literals:
+            if inside_annotation(n):
+                in_annotations.setdefault(self.class_around(n), set()).add(name)
+        return ({name for _, name in literals} | {t for t in texts if CLASS_NAME.fullmatch(t)},
+                {t for t in texts if MEMBER_NAME.fullmatch(t)} if looks_up else set(), in_annotations)
+
+    def class_around(self, node):
+        while node is not None:
+            if node.type in TYPE_KINDS:
+                return self.class_index.get(node.id, -1)
+            if node.type == "class_body" and node.parent.id in self.class_index:
+                return self.class_index[node.parent.id]
+            node = node.parent
+        return -1
+
+
+def inside_annotation(node):
+    while node is not None and node.type not in TYPE_KINDS and node.type != "block":
+        if node.type == "annotation":
+            return True
+        node = node.parent
+    return False
+
+
+# ---------- the body of one method ----------
+class BodyReader:
+    """Collects the calls, uses of fields, log statements and words of one method, in the order in which the arguments come before the call."""
+
+    def __init__(self, tree, owner, slot, params):
+        self.tree, self.owner, self.slot = tree, owner, slot
+        self.calls, self.reads, self.writes, self.logs, self.words = [], [], [], [], set()
+        self.locals = {name: kind for name, kind, _ in params}
+        self.throws, self.returns_null = 0, False
+
+    def visit(self, node):
+        handle = HANDLERS.get(node.type)
+        if handle is None or not handle(self, node):
+            for child in node.named_children:
+                self.visit(child)
+
+    def visit_all(self, nodes):
+        for node in nodes:
+            self.visit(node)
+
+    def note_words(self, node):
+        self.words.update(tokens(text_of(node)))
+        return True
+
+    # The handlers return True when the children of the node need no visit.
+    def on_comment(self, node):
+        return True
+
+    def on_type(self, node):
+        self.tree.declare_type(node, self.owner, self.slot)
+        return True
+
+    def on_local_variable(self, node):
+        declarators = node.children_by_field_name("declarator")
+        for d in declarators:
+            value = d.child_by_field_name("value")
+            if value is not None:
+                self.visit(value)
+        kind = node.child_by_field_name("type")
+        declared = base_type(kind)
+        self.note_words(kind)
+        for d in declarators:
+            name, value = d.child_by_field_name("name"), d.child_by_field_name("value")
+            own = declared
+            if declared in ("var", ""):
+                own = base_type(value.child_by_field_name("type")) if value is not None and value.type == "object_creation_expression" else ""
+            self.locals[text_of(name)] = own + array_suffix(d) if own else own
+            self.note_words(name)
+        return True
+
+    def on_loop_variable(self, node):
+        self.locals[text_of(node.child_by_field_name("name"))] = base_type(node.child_by_field_name("type"))
+
+    def on_resource(self, node):
+        if node.child_by_field_name("name") is not None:
+            self.on_loop_variable(node)
+
+    def on_instanceof(self, node):
+        name = node.child_by_field_name("name")
+        if name is not None:
+            self.locals[text_of(name)] = base_type(node.child_by_field_name("right"))
+
+    def on_catch_parameter(self, node):
+        kinds = next((x.named_children for x in node.named_children if x.type == "catch_type"), None)
+        self.locals[text_of(node.child_by_field_name("name"))] = base_type(kinds[0]) if kinds else ""
+        return self.note_words(node)
+
+    def on_lambda(self, node):
+        params = node.child_by_field_name("parameters")
+        for x in ([params] if params.type == "identifier" else params.named_children) if params is not None else ():
+            if x.type == "identifier":
+                self.locals[text_of(x)] = ""
+            elif x.type == "formal_parameter":
+                self.locals[text_of(x.child_by_field_name("name"))] = base_type(x.child_by_field_name("type"))
+        body = node.child_by_field_name("body")
+        if body is not None:
+            self.visit(body)
+        return True
+
+    def on_call(self, node):
+        receiver, name_node, args = node.child_by_field_name("object"), node.child_by_field_name("name"), arguments(node)
+        name, line = text_of(name_node), line_of(name_node)
+        if receiver is not None:
+            self.visit(receiver)
+        self.visit_all(args)
+        if is_log_call(name, receiver):
+            message = message_of(args)
+            self.logs.append(LogStatement(log_level(name, args), message, line))
+            self.words.update(tokens(" ".join(p for p in message if p)))
+            if receiver is None:            # log(x) may be a method of the class: a logger helper or a logarithm
+                self.tree.logger_calls.add(node.id)
+                self.add_call(node, name, len(args), line)
+        else:
+            self.add_call(node, name, len(args), line)
+            self.words.update(tokens(name))
+        return True
+
+    def add_call(self, node, name, arity, line, target=None):
+        self.tree.call_index[node.id] = len(self.calls)
+        self.calls.append(CallSite(name, arity, line, target))
+
+    def on_creation(self, node):
+        kind, args = node.child_by_field_name("type"), arguments(node)
+        name = base_type(kind)
+        self.visit_all(args)
+        self.add_call(node, CONSTRUCTOR, len(args), line_of(node))
+        self.words.update(tokens(name))
+        for body in node.named_children:
+            if body.type == "class_body":
+                self.calls.append(CallSite(ANONYMOUS_BODY, -1, line_of(node), len(self.tree.types)))
+                self.tree.declare_anonymous(node, body, name, [type_args(kind)], self.owner, self.slot)
+        return True
+
+    def on_enum_constant(self, node):
+        args = arguments(node)
+        self.visit_all(args)
+        self.add_call(node, CONSTRUCTOR, len(args), line_of(node))
+        return True
+
+    def on_constructor_call(self, node):
+        args = arguments(node)
+        self.visit_all(args)
+        self.add_call(node, CONSTRUCTOR, len(args), line_of(node), node.child_by_field_name("constructor").type)
+        return True
+
+    def on_method_reference(self, node):
+        parts = node.named_children
+        if parts:
+            name = text_of(parts[-1]) if len(parts) > 1 else CONSTRUCTOR
+            self.add_call(node, name, -1, line_of(node))
+            self.words.update(tokens(name))
+        return True
+
+    def on_throw(self, node):
+        self.throws += bool(node.named_children) and node.named_children[0].type == "object_creation_expression"
+
+    def on_return(self, node):
+        self.returns_null |= bool(node.named_children) and node.named_children[0].type == "null_literal"
+
+    def on_assignment(self, node):
+        left = node.child_by_field_name("left")
+        self.visit(node.child_by_field_name("right"))
+        self.write(left)
+        if node.child_by_field_name("operator").type != "=":
+            self.read(left)
+        return True
+
+    def on_update(self, node):
+        if node.named_children:
+            self.write(node.named_children[0])
+            self.read(node.named_children[0])
+        return bool(node.named_children)
+
+    # ---------- fields ----------
+    def owner_of(self, node):
+        """Object whose field is used: '' this, '^' super, 'T:x' an object of type x, '?x' the field x, '!' unknown."""
+        if node is None or node.type == "this":
+            return ""
+        kind = node.type
+        if kind == "super":
+            return "^"
+        if kind == "identifier":
+            name = text_of(node)
+            if name in self.locals:
+                return "T:" + self.locals[name] if self.locals[name] else "!"
+            return "?" + name
+        if kind == "field_access":
+            inner, name = node.child_by_field_name("object"), text_of(node.child_by_field_name("field"))
+            if inner.type == "this":
+                return "?" + name
+            text = text_of(node)
+            is_type = inner.type in ("identifier", "field_access") and name[:1].isupper() and re.fullmatch(r"[\w.]+", text)
+            return "T:" + text if is_type else "!"
+        if kind in ("object_creation_expression", "cast_expression"):
+            return "T:" + base_type(node.child_by_field_name("type"))
+        if kind == "parenthesized_expression" and node.named_children:
+            return self.owner_of(node.named_children[0])
+        if kind == "array_access":
+            array = self.owner_of(node.child_by_field_name("array"))
+            return array[:-2] if array.endswith("[]") else "!"
+        return "T:String" if kind in ("string_literal", "binary_expression") else "!"
+
+    def field_named(self, node):
+        """(owner, name) when the node can be a field."""
+        if node.type == "identifier":
+            name = text_of(node)
+            return None if name in self.locals else ("", name)
+        if node.type == "field_access":
+            return self.owner_of(node.child_by_field_name("object")), text_of(node.child_by_field_name("field"))
+        return None
+
+    def read(self, node):
+        """Record the use of a field. Returns whether everything inside the node is recorded."""
+        field = self.field_named(node)
+        if node.type == "identifier":
+            self.note_words(node)
+        if field is None:
+            return False
+        self.reads.append(field)
+        self.words.update(tokens(field[1]))
+        owner = node.child_by_field_name("object") if node.type == "field_access" else None
+        if owner is not None and owner.type == "identifier":
+            self.read(owner)
+        return owner is None or owner.type in ("this", "super", "identifier")
+
+    def on_identifier(self, node):
+        self.read(node)
+        return True
+
+    def write(self, node):
+        while node.type == "array_access":
+            self.visit(node.child_by_field_name("index"))
+            node = node.child_by_field_name("array")
+        if node.type == "field_access" and node.child_by_field_name("object").type not in ("this", "super", "identifier"):
+            self.visit(node.child_by_field_name("object"))
+        field = self.field_named(node)
+        if field is not None:
+            self.writes.append(field)
+            self.words.update(tokens(field[1]))
+
+
+HANDLERS = {
+    **dict.fromkeys(COMMENTS, BodyReader.on_comment), **dict.fromkeys(TYPE_KINDS, BodyReader.on_type),
+    "local_variable_declaration": BodyReader.on_local_variable, "enhanced_for_statement": BodyReader.on_loop_variable, "resource": BodyReader.on_resource,
+    "instanceof_expression": BodyReader.on_instanceof, "catch_formal_parameter": BodyReader.on_catch_parameter, "lambda_expression": BodyReader.on_lambda,
+    "method_invocation": BodyReader.on_call, "object_creation_expression": BodyReader.on_creation, "enum_constant": BodyReader.on_enum_constant,
+    "explicit_constructor_invocation": BodyReader.on_constructor_call, "method_reference": BodyReader.on_method_reference,
+    "throw_statement": BodyReader.on_throw, "return_statement": BodyReader.on_return, "assignment_expression": BodyReader.on_assignment,
+    "update_expression": BodyReader.on_update, "field_access": BodyReader.read, "identifier": BodyReader.on_identifier,
+    "string_literal": BodyReader.note_words, "type_identifier": BodyReader.note_words,
+}

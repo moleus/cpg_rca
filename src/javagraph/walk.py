@@ -1,0 +1,112 @@
+"""Walk back from the observed lines: which methods could have influenced them, and how far they are."""
+
+import heapq
+from typing import NamedTuple
+
+from .dependence import FIELD, START, WITHOUT_METHOD, spread
+
+LIMIT = 40.0                # farther methods are not looked for
+TO_FORGOTTEN = 2.5
+FORGOTTEN_LIMIT = 25
+INFINITY = float("inf")
+
+
+class Start(NamedTuple):
+    """An observed place. line is 0 when only the method is known."""
+    method: int
+    line: int
+    cost: float = 0.0
+    is_whole: bool = True   # False for a caller in a stack trace: only the conditions of the line matter
+    is_log: bool = False    # the line writes a log message, so the code after it ran as well
+
+
+class Walk:
+    """The shortest ways from the starts. cost: {method: cost}, 0 is the observed place. With `only` the walk stays inside these methods."""
+
+    def __init__(self, dependences, starts, only=None):
+        self.dependences, self.graph, self.starts = dependences, dependences.graph, starts
+        self.cost = {}
+        self.best = {}              # node -> cost
+        self.origin = {}            # node -> the node before it on the way from the start
+        self._run(self._first_nodes(), only)
+
+    def _first_nodes(self):
+        """[(cost, node)]"""
+        project, id_of, out = self.graph.project, self.dependences.id_of, []
+        for s in self.starts:
+            out.append((s.cost, id_of((START, s.method, s.line, s.is_whole))))
+            if not s.line:          # it may be another method with this name
+                same = project.own_methods[project.method_type[s.method]][project.methods[s.method].name]
+                out += [(s.cost + 1, id_of((START, m, 0, s.is_whole))) for m in same if m != s.method and not project.methods[m].is_initializer]
+        return out
+
+    def _run(self, first, only):
+        best, origin, cost, edges, method_of = self.best, self.origin, self.cost, self.dependences.edges, self.dependences.method_of
+        heap, count = [], 0
+        for c, node in first:
+            if c < best.get(node, INFINITY):
+                best[node], origin[node] = c, None
+                heapq.heappush(heap, (c, count, node))
+                count += 1
+        while heap:
+            at, _, node = heapq.heappop(heap)
+            if at > LIMIT:
+                break
+            if at > best[node]:
+                continue
+            nodes, methods = edges(node)
+            for step, ms in methods:
+                c = at + step
+                for m in ms:
+                    if c < cost.get(m, INFINITY) and (only is None or m in only):
+                        cost[m] = c
+            for step, ns in nodes:
+                c = at + step
+                for n in ns:
+                    if c < best.get(n, INFINITY) and (only is None or method_of[n] < 0 or method_of[n] in only):
+                        best[n], origin[n] = c, node
+                        heapq.heappush(heap, (c, count, n))
+                        count += 1
+
+    def forgotten(self):
+        """The only trace of code that nobody wrote: methods that could have changed a field on the way but do not, and methods that ran before the
+        observed line and did not fail. After a log line also the calls that follow it: "deleting old files" comes before the deletion. {method: cost}"""
+        out = self._called_near_starts()
+        nearest = {}                # class -> cost of its nearest field on the way
+        for n, c in self.best.items():
+            node = self.dependences.nodes[n]
+            if node[0] == FIELD and c <= LIMIT:
+                nearest[node[1].owner] = min(c, nearest.get(node[1].owner, INFINITY))
+        for t, c in nearest.items():
+            methods = self.graph.project.methods_of(t)
+            for m in methods:
+                out[m] = min(out.get(m, INFINITY), c + TO_FORGOTTEN + spread(1 + len(methods), 0.25))
+        return {m: c for m, c in out.items() if c < self.cost.get(m, INFINITY)}
+
+    def _called_near_starts(self):
+        values, targets, out, front = self.graph.project.values, self.graph.targets, {}, []
+        for s in self.starts:
+            for i, call in values[s.method].calls.items():
+                if not s.line or call.line <= s.line or s.is_log:
+                    front += [(s.cost + TO_FORGOTTEN, t) for t in targets.of(s.method, i)]
+        heapq.heapify(front)
+        while front:
+            c, m = heapq.heappop(front)
+            if c < out.get(m, INFINITY) and c < FORGOTTEN_LIMIT:
+                out[m] = c
+                for i in values[m].calls:
+                    ts = targets.of(m, i)
+                    for t in ts:
+                        heapq.heappush(front, (c + 1 + spread(len(ts)), t))
+        return out
+
+    def path(self, methods):
+        """Nodes from the start to the nearest node of one of the methods, [] when the walk did not reach them."""
+        nodes, method_of = self.dependences.nodes, self.dependences.method_of
+        ends = [n for n in self.best if method_of[n] in methods]
+        out = []
+        node = min(ends, key=self.best.get) if ends else None
+        while node is not None:
+            out.append(nodes[node])
+            node = self.origin[node]
+        return out[::-1]
