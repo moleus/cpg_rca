@@ -38,6 +38,7 @@ jobs:
             for p in kafka zookeeper; do gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n "fixtures-apache-$p" -D packs/$p; done
           fi
           mkdir base out && git archive "$(cat research/flow/BENCH_SAME)" research/flow research/scale | tar x -C base
+          cp research/flow/golden.py base/research/flow/golden.py
           files=$([ ${{ matrix.set }} = d4j ] && ls packs/*/*.zip || (ls packs/kafka/*.zip | head -6; ls packs/zookeeper/*.zip | head -6))
           BENCH_STATE=$(mktemp -d) python base/research/flow/golden.py save out/before.json $files
           BENCH_STATE=$(mktemp -d) python research/flow/golden.py check out/before.json $files | tee out/golden.txt
