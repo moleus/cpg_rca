@@ -69,6 +69,7 @@ FILL = {"arraycopy", "read", "readFully", "addAll", "sort", "fill", "shuffle", "
         "putAll", "copyInto", "decode", "populate"}
 OBJECT = (("equals", 1), ("hashCode", 0), ("compareTo", 1))
 OWN = frozenset([("t",)])
+ENDLESS = 10 ** 9      # a line after every line
 NOT_INVOKING = {"equals", "hashCode", "toString", "getClass", "andThen", "compose", "negate", "and", "or", "reversed", "thenComparing", "identity"}
 THIS = "this"      # no field can have this name: stands for the content that a project object keeps in its library parent
 TEXT = {"append", "print", "println", "printf", "format", "valueOf", "join", "toString", "deepToString", "write", "concat", "insert"}
@@ -1457,11 +1458,11 @@ class FlowGraph:
         for w in F.writes:
             p = self.place(mid, w.recv, w.name)
             if p:
-                self.note(p, (mid, w.atoms, w.ctrl))
-        for root, atoms, ctrl in F.stores:
+                self.note(p, (mid, w.atoms, w.ctrl, False, w.line))
+        for root, atoms, ctrl, line in F.stores:
             for p in self.holders(mid, root):
                 if p != ("L", mid, root[1]) or root[1] in F.params:
-                    self.note(p, (mid, atoms, ctrl, True))
+                    self.note(p, (mid, atoms, ctrl, True, line))
         for i, c in F.calls.items():
             if c.root:
                 for p in self.holders(mid, c.root):
@@ -1477,15 +1478,15 @@ class FlowGraph:
                     continue                           # otherwise the object may be a library one: writer.write() on a StringWriter
             content = frozenset().union(*c.args)
             if self.on_this(mid, i, c) and c.name.startswith(MUTATORS):
-                self.note(("F", (self.s.m_type[mid], THIS)), (mid, content, c.ctrl, True))
+                self.note(("F", (self.s.m_type[mid], THIS)), (mid, content, c.ctrl, True, c.line))
             if c.root and (c.bare or c.name.startswith(MUTATORS)):
                 for p in self.holders(mid, c.root):
-                    self.note(p, (mid, content, c.ctrl, True))
+                    self.note(p, (mid, content, c.ctrl, True, c.line))
             if c.name in FILL:
                 for k, r in enumerate(c.roots):
                     if r:
                         for p in self.holders(mid, r):
-                            self.note(p, (mid, content | c.recv, c.ctrl, True))
+                            self.note(p, (mid, content | c.recv, c.ctrl, True, c.line))
 
     def on_this(self, mid, i, c):
         """A call of an inherited library method on the object itself."""
@@ -1559,7 +1560,7 @@ class FlowGraph:
         for w in self.facts(t).writes:
             if w.atoms == {("v", name)}:
                 p = self.place(t, w.recv, w.name)
-                if p and p[0] == "F" and any(len(c) > 3 for c in self.writers.get(p[1], ())):
+                if p and p[0] == "F" and any(c[3] for c in self.writers.get(p[1], ())):
                     out.append(p[1])
         return out
 
@@ -1577,6 +1578,7 @@ class FlowGraph:
         The walk never climbs to callers in barred; with only it stays inside these methods, with real it follows only these (caller, callee) pairs.
         Returns {method: cost}, cost 0 is the observed place itself."""
         self.cost, self.best, self.heap, self.known = {}, {}, [], known or {}
+        self.before = {}                               # method -> line up to which preceding() has looked
         self.link, self.fields, self.barred, self.only, self.real = {}, {}, barred, only, real
         self.at, self.starts = None, starts
         self.site_memo = {}                            # method -> sites(); it does not depend on the cost, only on what this walk was given
@@ -1652,9 +1654,7 @@ class FlowGraph:
             if whole:
                 self.atoms(mid, s.atoms, cost, True)
             self.conditions(mid, s.ctrl, cost, True)
-        for i, c in F.calls.items():
-            if not line or c.line < line:
-                self.failure(mid, i, cost + STEP["before"] - STEP["raise"], True)
+        self.preceding(mid, line or ENDLESS, cost, True)
         self.push(("E", mid), cost)
 
     def atoms(self, mid, atoms, cost, up):
@@ -1686,6 +1686,18 @@ class FlowGraph:
             elif k == "l":
                 for t in self.targets(mid, a[1]):
                     self.push(("U", t, a[2]), cost + STEP["call"])
+
+    def preceding(self, mid, line, cost, up):
+        """A call that can throw decides whether what stands after it happens: the calls above the line, and all calls of a loop around it."""
+        F = self.facts(mid)
+        line = max([line] + [last + 1 for first, last in F.loops if first <= line <= last])
+        done = self.before.get(mid, 0)
+        if line <= done:
+            return
+        self.before[mid] = line
+        for i, c in F.calls.items():
+            if done <= c.line < line:
+                self.failure(mid, i, cost + STEP["before"] - STEP["raise"], up)
 
     def failure(self, mid, i, cost, up):
         """The call may have ended with an exception."""
@@ -1797,6 +1809,7 @@ class FlowGraph:
                         self.push(("R", m), cost + STEP["library"])
                         self.push(("X", m), cost + STEP["library"] + STEP["raise"])
         for d in F.returns:
+            self.preceding(mid, d.line, cost, False)
             if d.atoms != OWN or d.ctrl:
                 self.touch(mid, cost)
             self.atoms(mid, d.atoms, cost, False)
@@ -1814,6 +1827,7 @@ class FlowGraph:
     def go_L(self, cost, mid, name, up):
         F = self.facts(mid)
         for d in F.defs.get(name, ()):
+            self.preceding(mid, d.line, cost, up)
             self.touch(mid, cost)
             self.atoms(mid, d.atoms, cost, up)
             self.conditions(mid, d.ctrl, cost, up)
@@ -1852,10 +1866,11 @@ class FlowGraph:
 
     def changes(self, place, direct, cost, up):
         extra = 0.25 * math.log2(1 + len(direct))
-        for m, atoms, ctrl, *_ in direct:
+        for m, atoms, ctrl, _, line in direct:
             self.touch(m, cost + extra)
             self.atoms(m, atoms, cost + extra, up if place[0] == "L" else True)
             self.conditions(m, ctrl, cost + extra, up if place[0] == "L" else True)
+            self.preceding(m, line, cost + extra, up if place[0] == "L" else True)
             if place[0] == "F" and not self.constant_of_own_class(m, place[1][0], atoms, ctrl):
                 self.push(("E", m), cost + extra + STEP["run"])
         for m, i, k in self.passed.get(place, ()):
@@ -1879,7 +1894,7 @@ class FlowGraph:
             p = ps[min(k, len(ps) - 1)]
             self.changes(("L", mid, p), self.changed.get((mid, p), ()), cost, False)
             for f in self.kept(mid, p):
-                self.changes(("F", f), [w for w in self.writers[f] if len(w) > 3], cost + STEP["field"], True)
+                self.changes(("F", f), [w for w in self.writers[f] if w[3]], cost + STEP["field"], True)
 
     def go_E(self, cost, mid):
         sites, groups = self.sites(mid)
@@ -1906,6 +1921,7 @@ class FlowGraph:
             call = self.facts(c).calls.get(i)
             if call:
                 self.conditions(c, call.ctrl, step, True)
+                self.preceding(c, call.line, step, True)
             self.push(("E", c), step)
 
     def sites(self, mid):

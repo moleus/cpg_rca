@@ -28,8 +28,8 @@ Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
 Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line witness", defaults=((),))   # witness: m() written as <T>m()
 Spot = namedtuple("Spot", "start end atoms ctrl")
-Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints")
-EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {})
+Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints loops")
+EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {}, [])
 EMPTY = frozenset()
 CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
 MEMBER_NAME = re.compile(r"[a-z_$][\w$]*")
@@ -114,6 +114,7 @@ class Method:
         self.hints = {}                                   # variable without a written type -> shape of its value
         self.matched = EMPTY, set()                       # value that the patterns read now test: atoms, objects
         self.values, self.yielded = {}, []                # switch -> atoms of its value; (atoms, ctrl, shape) of the values of arms
+        self.loops = []                                   # (first line, last line) of every loop
         self.aliases = {}                                 # variable -> roots of the objects it can be
         self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
         self.labels = []                                  # atoms of the labels and guards of the switches that are read now
@@ -155,7 +156,7 @@ class Method:
             self.assign_components(params, node)          # after its body the parameters become the fields
         self.fill_values()
         self.facts = Facts(params, self.types, self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores,
-                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints)
+                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints, self.loops)
 
     def fill_values(self):
         """Replace every mark ('w', switch) by the value of that switch."""
@@ -171,7 +172,7 @@ class Method:
         self.returns[:] = [d._replace(atoms=full(d.atoms)) for d in self.returns]
         self.throws[:] = [d._replace(atoms=full(d.atoms)) for d in self.throws]
         self.spots[:] = [s._replace(atoms=full(s.atoms)) for s in self.spots]
-        self.stores[:] = [(r, full(atoms), ctrl) for r, atoms, ctrl in self.stores]
+        self.stores[:] = [(r, full(atoms), ctrl, line) for r, atoms, ctrl, line in self.stores]
         self.conds[:] = [full(c) for c in self.conds]
 
     def assign_components(self, params, node):
@@ -417,7 +418,7 @@ class Method:
         if r is None:
             return
         if inside:
-            self.stores.append((r, atoms, ctrl))
+            self.stores.append((r, atoms, ctrl, line))
         if r[0] == "v":
             x = self.renewed(whole, r[1]) if whole is not None else r[1]
             self.defs.setdefault(x, []).append(Def(atoms, ctrl, line))
@@ -616,6 +617,8 @@ class Method:
         if n.type not in LOOPS:
             self.matched = self.uses(head), self.objects(head)
         inner, k, exits, labels = ctrl, None, len(self.exits), len(self.labels)
+        if n.type in LOOPS:
+            self.loops.append((n.start_point[0] + 1, n.end_point[0] + 1))
         arms = len(self.yielded)
         outer = dict(self.scope)
         for x in n.children_by_field_name("init"):
