@@ -147,8 +147,11 @@ class Snapshot:
             q = exact[head]
             found = get(q, -1)
             if found < 0:
-                outer, _, inner = q.rpartition(".")
-                found = get(outer + "$" + inner, -1)
+                outer, inner = q, ""
+                while found < 0 and "." in outer:
+                    outer, _, last = outer.rpartition(".")
+                    inner = "$" + last + inner
+                    found = get(outer + inner, -1)
             if found < 0:
                 return -1
         if found < 0:

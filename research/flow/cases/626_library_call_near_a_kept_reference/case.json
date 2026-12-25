@@ -1,0 +1,1 @@
+{"feature": "library call whose receiver holds the result of a method reference", "comment": "anyMatch runs the project Predicate that it gets, not only the kept reference"}

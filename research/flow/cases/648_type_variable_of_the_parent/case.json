@@ -1,0 +1,1 @@
+{"feature": "super.get() of class Box<X>, called in class Name extends Box<String>", "comment": "the result is a String, so show(String) is taken; the graph resolves X only when the call has a receiver, not for super.get() and get()"}

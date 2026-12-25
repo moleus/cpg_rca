@@ -267,6 +267,8 @@ class Method:
         if t == "object_creation_expression":
             if n.id in self.f.class_of:
                 return "@%d" % self.f.class_of[n.id]
+            if n.children[1].type == ".":
+                return "N:%s|%s" % (base_type(n.child_by_field_name("type")), self.recv(n.named_children[0]))
             return self.noted(n.child_by_field_name("type"))
         if t == "parenthesized_expression":
             return self.recv(inner(n))
@@ -291,7 +293,8 @@ class Method:
             if text(n.child_by_field_name("operator")) in LOGIC:
                 return "T:boolean"
             if text(n.child_by_field_name("operator")) in SHIFTS:
-                return self.recv(n.child_by_field_name("left"))       # the distance does not widen the result
+                a = self.recv(n.child_by_field_name("left"))
+                return "!" if a == "!" else "%%%d:%s%s" % (len(a), a, a)
             a, b = self.recv(n.child_by_field_name("left")), self.recv(n.child_by_field_name("right"))
             if "T:String" in (a, b):
                 return "T:String"
@@ -498,10 +501,10 @@ class Method:
                     self.visit(v, ctrl)
                     atoms = self.uses(v)
                     ty = n.child_by_field_name("type")
-                    if text(ty) == "var" and v.type == "object_creation_expression" and v.id not in self.f.class_of:
+                    if text(ty) == "var" and v.type == "object_creation_expression" and v.id not in self.f.class_of and v.children[1].type != ".":
                         ty = v.child_by_field_name("type")
                     x = self.declared(d.child_by_field_name("name"), ty, javafacts.dims(d))
-                    if text(ty) == "var" and self.recv(v)[:1] == "|":      # var x = c ? a : b, var x = switch (..)
+                    if text(ty) == "var":                          # the type is that of the value
                         self.hints[x] = self.recv(v)
                     self.defs.setdefault(x, []).append(Def(atoms, ctrl, line))
                     self.alias(x, v)
@@ -512,6 +515,7 @@ class Method:
             return False, ()
         if t == "assignment_expression":
             left, right = n.child_by_field_name("left"), n.child_by_field_name("right")
+            self.visit(right, ctrl)
             atoms = self.uses(right)
             if text(n.child_by_field_name("operator")) != "=":
                 atoms = atoms | self.uses(left) | self.converted(n)

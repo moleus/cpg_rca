@@ -1,0 +1,1 @@
+{"feature": "stream.collect(Collectors.collectingAndThen(Collectors.toList(), all -> all.get(0))).label()", "comment": "the result of the collector is not known, the graph then has the placeholder _0 or the type Collector and no target. prune.possible also removes Item.label, although it ran"}

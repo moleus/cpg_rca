@@ -1,0 +1,1 @@
+{"feature": "field of a value whose type was not found out", "comment": "new TreeSet<>(items).first() has no written type; two classes have a field with this name at most"}

@@ -1,0 +1,1 @@
+{"feature": "result type of a call that was found by its name only", "comment": "Optional.get is not Box.get: its result type says nothing about the overload"}

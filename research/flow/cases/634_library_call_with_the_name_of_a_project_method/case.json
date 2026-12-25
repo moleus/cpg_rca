@@ -1,0 +1,1 @@
+{"feature": "map on a stream of unknown type, and a project class with a method map", "comment": "Box.map is found by the name only: the library map runs the project Function that it gets"}

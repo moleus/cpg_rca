@@ -1,0 +1,1 @@
+{"feature": "static method of an interface that a class implements", "comment": "nobody inherits it: the name in the class means the outer method"}
