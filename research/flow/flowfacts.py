@@ -6,10 +6,12 @@ An atom is one source of a value:
   ('s', receiver)     text of an object: its toString  ('t',)                the object itself
   ('i', receiver)     elements of an object: its iterator
   ('l', i, k)         the code is a lambda passed as argument k to call i
+  ('n', f)             the value is lambda f, Facts.functions    ('d', f)  the code is in lambda f and runs when somebody calls it
 Two variables with one name in different blocks are two variables: the second is called name~2.
 
 A shape says what is known about the type of an expression, on top of the forms of javafacts.receiver:
   '=x' local variable     '.x|shape' field of an object     '[shape' element of an array     '@k' object of the class k of the file
+  '^' the superclass    '^X' the parent named in X.super: the interface X, or the superclass of the outer class X
   '|i' one of the expressions Facts.choices[i]
   '$k' type written with its arguments, Facts.written[k]     'N:X|shape' class X of the class of an object     '0' null
   '%n:ab' arithmetic on a and b, n is the length of a     '\\shape' code whose value has this shape     '!' unknown
@@ -23,10 +25,10 @@ from javafacts import TYPES, base_type, inner
 
 Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
-Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line")
+Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line witness", defaults=((),))   # witness: m() written as <T>m()
 Spot = namedtuple("Spot", "start end atoms ctrl")
-Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices")
-EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [])
+Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints")
+EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {})
 EMPTY = frozenset()
 CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
 MEMBER_NAME = re.compile(r"[a-z_$][\w$]*")
@@ -75,6 +77,22 @@ def label_of(n):
     return next((text(c) for c in n.named_children if c.type == "identifier"), None)
 
 
+def qualified_super(n, o):
+    """X of X.super.m() and of X.super::m, None for other calls."""
+    if o is None:
+        return None
+    if n.type == "method_invocation" and any(c.type == "super" and c.id != o.id for c in n.children):
+        return text(o)
+    if n.type == "method_reference" and o.type == "scoped_type_identifier" and text(o.named_children[-1]) == "super":
+        return text(o.named_children[0])
+    return None
+
+
+def explicit_type_arguments(n):
+    a = n.child_by_field_name("type_arguments") if n.type == "method_invocation" else None
+    return tuple((base_type(x), type_args(x)) for x in a.named_children if not x.type.endswith("comment")) if a is not None else ()
+
+
 def lambda_names(n):
     p = n.child_by_field_name("parameters")
     if p is None:
@@ -89,6 +107,8 @@ class Method:
         self.conds, self.spots, self.stores = [], [], []
         self.loads = []                                   # (shape, ctrl) of every X in X.field: the class X may be loaded here
         self.choices = []                                 # shapes of a value that is one of several expressions, see the shape '|i'
+        self.functions, self.function_of = [], {}         # parameters of every lambda; node -> its number
+        self.hints = {}                                   # variable without a written type -> shape of its value
         self.aliases = {}                                 # variable -> roots of the objects it can be
         self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
         self.labels = []                                  # atoms of the labels and guards of the switches that are read now
@@ -118,7 +138,7 @@ class Method:
                 _, more = self.visit(b, ctrl)
                 ctrl = merge(ctrl, more)
         self.facts = Facts(params, self.types, self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores,
-                           self.written, self.scopes, self.loads, self.aliases, self.choices)
+                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints)
 
     def declare(self, name, ty, args=()):
         x, k = name, 2
@@ -217,6 +237,11 @@ class Method:
         self.choices.append(known)
         return "|%d" % (len(self.choices) - 1)
 
+    def function(self, n, params):
+        self.function_of[n.id] = len(self.functions)
+        self.functions.append(tuple(params))
+        return self.function_of[n.id]
+
     def spot(self, n, atoms, ctrl):
         self.spots.append(Spot(n.start_point[0] + 1, n.end_point[0] + 1, atoms, ctrl))
 
@@ -246,7 +271,7 @@ class Method:
                     stack.extend(x.named_children)
             out = self.uses(n.child_by_field_name("body"))
             self.scope = outer
-            return out
+            return out | {("n", self.function_of[n.id])} if n.id in self.function_of else out
         if t == "field_access":
             o = n.child_by_field_name("object")
             out = {("f", self.recv(o), text(n.child_by_field_name("field")))}
@@ -436,11 +461,10 @@ class Method:
         if t == "lambda_expression":
             self.lambdas += 1
             outer = dict(self.scope)
-            for x, ty in lambda_names(n):
-                self.declared(x, ty)
+            f = self.function(n, [self.declared(x, ty) for x, ty in lambda_names(n)])
             b = n.child_by_field_name("body")
             if b is not None:
-                self.visit(b, ctrl)
+                self.visit(b, merge(ctrl, (self.cond(frozenset([("d", f)])),)))
                 self.yields[n.id] = "\\" + ("!" if b.type == "block" else self.recv(b))
             self.scope = outer
             self.lambdas -= 1
@@ -504,7 +528,6 @@ class Method:
             if n.type == "enhanced_for_statement":
                 x = self.declared(n.child_by_field_name("name"), n.child_by_field_name("type"))
                 self.defs.setdefault(x, []).append(Def(self.conds[k], ctrl, n.start_point[0] + 1))
-                self.alias(x, head)
         elif n.type == "for_statement":
             k = self.cond(EMPTY)                              # for (;;): only the jumps decide
             inner = merge(ctrl, (k,))
@@ -535,6 +558,8 @@ class Method:
         r = n.child_by_field_name("resources")
         outer = dict(self.scope)
         for x in r.named_children if r is not None else ():
+            if x.type != "resource":
+                continue
             v = x.child_by_field_name("value")
             if v is not None:
                 self.visit(v, ctrl)
@@ -543,8 +568,11 @@ class Method:
                 self.defs.setdefault(name, []).append(Def(atoms, ctrl, x.start_point[0] + 1))
                 self.alias(name, v)
                 self.spot(x, atoms, ctrl)
+                self.close(x, "=" + name, ("v", name), ctrl)
             else:
-                self.visit(x, ctrl)
+                held = inner(x)
+                self.visit(held, ctrl)
+                self.close(x, self.recv(held), self.root(held), ctrl)
         leaves, more = self.visit(n.child_by_field_name("body"), ctrl)
         self.scope = outer
         source = frozenset([("x", tuple(sorted(set(self.calls) - before)))]).union(*[d.atoms for d in self.throws[thrown:]])
@@ -557,7 +585,10 @@ class Method:
                 name = p[0].child_by_field_name("name") if p else None
                 if name is not None:
                     ty = [x for x in p[0].named_children if x.type == "catch_type"]
-                    x = self.declared(name, ty[0].named_children[0] if ty and ty[0].named_children else None)
+                    kinds = [k for k in ty[0].named_children if not k.type.endswith("comment")] if ty else []
+                    x = self.declared(name, kinds[0] if len(kinds) == 1 else None)
+                    if len(kinds) > 1:                        # catch (A | B e): e has the common supertype
+                        self.hints[x] = self.one_of(["T:" + base_type(k) for k in kinds])
                     self.defs.setdefault(x, []).append(Def(source, merge(ctrl, guards), c.start_point[0] + 1))
                 k = self.cond(source)
                 a, b = self.visit(c.child_by_field_name("body"), merge(ctrl, (k,)))
@@ -570,6 +601,12 @@ class Method:
                 more = merge(more, b)
         return leaves, more
 
+    def close(self, resource, where, root, ctrl):
+        """try (...) calls close() on the resource when the block is left."""
+        i = self.f.anon[resource.id]
+        holder = frozenset([root]) if root else EMPTY
+        self.calls[i] = Call("close", where, holder, (), ctrl, root, (), (), True, resource.start_point[0] + 1)
+
     def call(self, n, ctrl):
         o = n.child_by_field_name("object")
         if n.type == "method_reference" and n.named_children:
@@ -580,6 +617,7 @@ class Method:
         args = [x for x in a.named_children if not x.type.endswith("comment")] if a is not None else []
         if o is not None:
             self.visit(o, ctrl)
+        lambdas = {x.id: self.function(x, []) for x in args if x.type == "lambda_expression"}
         values = [self.uses(x) for x in args]
         base = self.uses(o) if o is not None else EMPTY
         i = self.f.anon.get(n.id)
@@ -588,6 +626,7 @@ class Method:
                 source = base.union(*[v for k, v in enumerate(values) if k != j])
                 outer = dict(self.scope)
                 names = [self.declared(y, ty) for y, ty in lambda_names(x)]
+                self.functions[lambdas[x.id]] = tuple(names)
                 for y in names:
                     self.defs.setdefault(y, []).append(Def(source, ctrl, n.start_point[0] + 1))
                     if o is not None:
@@ -601,6 +640,11 @@ class Method:
                 self.scope = outer
                 continue
             self.visit(x, ctrl)
+        for j, x in enumerate(args):
+            k = self.f.anon.get(x.id) if x.type == "method_reference" else None
+            source = base.union(*[v for other, v in enumerate(values) if other != j])
+            if k is not None and source:
+                self.calls[k] = self.calls[k]._replace(args=(source,))
         if n.id in self.f.class_of:
             self.scopes[self.f.class_of[n.id]] = {k: v for k, v in self.scope.items() if k != v}
         if i is None:
@@ -616,12 +660,14 @@ class Method:
             where = "^" if n.child_by_field_name("constructor").type == "super" else ""
         elif n.type == "enum_constant":
             where = "T:" + self.f.types[self.owner(n)][0].split("$")[-1]
+        elif qualified_super(n, o):
+            where = "^" + qualified_super(n, o)
         else:
             where = self.recv(o) if o is not None else ""
         plain = n.type in ("method_invocation", "method_reference")
         self.calls[i] = Call(text(name) if name is not None and n.type == "method_invocation" else "<ref>" if n.type == "method_reference" else "<init>",
                              where, base, tuple(values), ctrl, self.root(o) if o is not None and plain else None, tuple(self.root(x) for x in args),
-                             tuple(self.recv(x) for x in args), bare, (name or n).start_point[0] + 1)
+                             tuple(self.recv(x) for x in args), bare, (name or n).start_point[0] + 1, explicit_type_arguments(n))
 
     def owner(self, n):
         n = n.parent

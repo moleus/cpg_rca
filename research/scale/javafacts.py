@@ -218,8 +218,15 @@ def walk(node, body, f, type_index):
     if t == "enhanced_for_statement":
         n = node.child_by_field_name("name")
         body.locals[_text(n)] = base_type(node.child_by_field_name("type"))
-    elif t == "resource" and node.child_by_field_name("name") is not None:
-        body.locals[_text(node.child_by_field_name("name"))] = base_type(node.child_by_field_name("type"))
+    elif t == "resource":                                 # try (...) calls close() on it, nobody writes that call
+        name = node.child_by_field_name("name")
+        if name is not None:
+            body.locals[_text(name)] = base_type(node.child_by_field_name("type"))
+        for c in node.named_children:
+            walk(c, body, f, type_index)
+        f.anon[node.id] = len(body.calls)
+        body.calls.append(("close", 0, node.start_point[0] + 1, receiver(name or inner(node), body, f)))
+        return
     elif t == "catch_formal_parameter":
         n = node.child_by_field_name("name")
         c = [x for x in node.named_children if x.type == "catch_type"]

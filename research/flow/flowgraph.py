@@ -69,6 +69,7 @@ FILL = {"arraycopy", "read", "readFully", "addAll", "sort", "fill", "shuffle", "
         "putAll", "copyInto", "decode", "populate"}
 OBJECT = (("equals", 1), ("hashCode", 0), ("compareTo", 1))
 OWN = frozenset([("t",)])
+NOT_INVOKING = {"equals", "hashCode", "toString", "getClass", "andThen", "compose", "negate", "and", "or", "reversed", "thenComparing", "identity"}
 THIS = "this"      # no field can have this name: stands for the content that a project object keeps in its library parent
 TEXT = {"append", "print", "println", "printf", "format", "valueOf", "join", "toString", "deepToString", "write", "concat", "insert"}
 QUIET = {"size", "isEmpty", "length", "iterator", "entrySet", "keySet", "values", "getKey", "getValue", "clear", "charAt", "substring", "intValue", "getClass",
@@ -161,6 +162,7 @@ class FlowGraph:
         self.guess_supertypes()
         self.settled = True                    # every call has its targets: what is found out from now on can be kept
         self.keep_callbacks()
+        self.link_functions()
         self.open_libraries()
         self.implicit = defaultdict(list)      # constructor -> field initializers of its class and the constructor of the superclass
         for tid, ms in enumerate(snap.type_methods):
@@ -284,10 +286,10 @@ class FlowGraph:
         if t >= 0:
             ms = self.declared(t, name, argc)
             if ms and not (self.outside(t) and not self.suits(mid, c, ms)):
-                return self.choose(mid, i, c, t, ms, c.where != "^")
+                return self.choose(mid, i, c, t, ms, c.where[:1] != "^")          # super.m() runs no override
             if self.outside(t):
                 self.enter_library(mid, i, t)
-            ms = self.below(t, name, argc) if c.where != "^" else []
+            ms = self.below(t, name, argc) if c.where[:1] != "^" else []
             return self.fitting(mid, c, ms) if self.suits(mid, c, ms) else []
         if written and written not in ("Object", "λ") and not self.bound(written, at, mid):
             self.open.add((mid, i))
@@ -717,20 +719,85 @@ class FlowGraph:
                     if a[0] in "cvf" and place:
                         for p in self.keepers(mid, a):
                             flows[p].add(place)
+        self.flows = flows
+        self.spread(bits)
+        sets = {}
+        for b in set(bits.values()):
+            sets[b] = [t for t in range(b.bit_length()) if b >> t & 1]
+        self.held_by = {p: sets[b] for p, b in bits.items() if b}
+
+    def spread(self, bits):
+        """Carry sets (bits of a number) from place to place along the flows of objects."""
         front, fit = list(bits), {}
         while front:
             p = front.pop()
-            for q in flows.get(p, ()):
+            for q in self.flows.get(p, ()):
                 if bits[p] & ~bits[q]:
                     if q not in fit:
                         fit[q] = self.can_hold(q)
                     if fit[q]:
                         bits[q] |= bits[p]
                         front.append(q)
-        sets = {}
-        for b in set(bits.values()):
-            sets[b] = [t for t in range(b.bit_length()) if b >> t & 1]
-        self.held_by = {p: sets[b] for p, b in bits.items() if b}
+
+    # ---------- functions kept in variables and fields ----------
+    def functions_in(self, mid):
+        """(place, function) for every place that the method puts a function into: a variable, a field, its result, a parameter, a collection."""
+        F = self.facts(mid)
+        refs = {i: ("method", tuple(self.targets(mid, i))) for i, c in F.calls.items() if c.name == "<ref>" and self.targets(mid, i)}
+        for i, f in refs.items():
+            yield ("C", mid, i), f
+
+        def held(atoms):
+            return [("lambda", mid, a[1]) for a in atoms if a[0] == "n"]
+        kept = [(self.place(mid, w.recv, w.name), w.atoms) for w in F.writes] + [(("L", mid, v), d.atoms) for v, ds in F.defs.items() for d in ds]
+        for place, atoms in kept + [(("R", mid), d.atoms) for d in F.returns]:
+            for f in held(atoms) if place else ():
+                yield place, f
+        for i, c in F.calls.items():
+            for k, (atoms, shape) in enumerate(zip(c.args, c.shapes)):
+                given = held(atoms) + [refs[j] for j in [int(shape[1:]) if shape[:1] == "#" else -1] if j in refs]
+                for f in given:
+                    for t in self.targets(mid, i):
+                        ps = self.facts(t).params
+                        if ps:
+                            yield ("L", t, ps[min(k, len(ps) - 1)]), f
+
+    def link_functions(self):
+        """A call on an object that holds a function runs that function with the arguments of the call."""
+        self.invocations = defaultdict(list)        # lambda (method, number) -> calls that run it
+        self.lambda_params = {(mid, name): (f, k) for mid in range(self.s.n) for f, names in enumerate(self.facts(mid).functions)
+                              for k, name in enumerate(names)}
+        number, bits = {}, defaultdict(int)
+        for mid in range(self.s.n):
+            for place, f in self.functions_in(mid):
+                bits[place] |= 1 << number.setdefault(f, len(number))
+        functions = list(number)
+        if not functions:
+            return
+        self.spread(bits)
+        for mid in range(self.s.n):
+            for i, c in self.facts(mid).calls.items():
+                if c.name in NOT_INVOKING or c.name[0] == "<" or not c.root or self.targets(mid, i) and (mid, i) not in self.open or self.container(
+                        self.typed(mid, c.where)[0]):
+                    continue
+                held = 0
+                for p in self.keepers(mid, c.root):
+                    held |= bits.get(p, 0)
+                for k in range(held.bit_length()):
+                    if held >> k & 1:
+                        self.invoke(mid, i, functions[k])
+
+    def container(self, name):
+        """A library type that keeps objects: a call on it is not a call of a function that it keeps."""
+        name = name.rsplit(".", 1)[-1]
+        return name.endswith("[]") or bool({name, *JDK.get(name, "").split()} & {"Collection", "Map", "Iterable", "Iterator", "Optional", "Stream"})
+
+    def invoke(self, mid, i, function):
+        if function[0] == "lambda":
+            self.invocations[function[1:]].append((mid, i))
+        else:
+            out = self.s.targets_of[mid]
+            out[i] = list(dict.fromkeys([*out[i], *function[1]]))
 
     def can_hold(self, p):
         """Is it a place for a library object?"""
@@ -792,7 +859,7 @@ class FlowGraph:
                     self.revives.add(mid)
             for x in dict.fromkeys(c.shapes + (c.where,) if name != "<init>" else c.shapes):
                 found.update(dict.fromkeys(self.touched(mid, name, x, x is c.where)))
-            if c.where == "^" or c.where == "" and (mid, i) in self.open:       # the library parent calls what its child overrides
+            if c.where[:1] == "^" or c.where == "" and (mid, i) in self.open:       # the library parent calls what its child overrides
                 found[self.entry_group(self.s.m_type[mid])] = None
             found.update((self.entry_group(t), None) for t in self.held_by.get(("C", mid, i), ()))
             found.pop(-1, None)
@@ -1127,6 +1194,11 @@ class FlowGraph:
                 return none
             return next((x for x in ("double", "float", "long") if x in (a, b)), "int"), (), tid
         if c == "^":
+            if rest:                                                  # X.super
+                t = self.named(rest, tid, mid)
+                if t >= 0 and s.type_facts(t)[1] == "interface":
+                    return "&%d" % t, (), tid
+                tid = t if t >= 0 else tid
             up = s._supers(tid)
             if up:
                 return "@%d" % s.types[up[0]][1], (), up[0]
@@ -1154,6 +1226,10 @@ class FlowGraph:
             F = self.facts(mid)
             if F.types.get(rest):
                 return F.types[rest], F.args.get(rest, ()), tid
+            if rest in F.hints:
+                got = self.typed(mid, F.hints[rest], depth + 1)
+                if got[0]:
+                    return got
             for d in F.defs.get(rest, ()):
                 code = [a for a in d.atoms if a[0] == "i"]
                 got = self.typed(mid, code[0][1], depth + 1) if code else none
@@ -1186,6 +1262,11 @@ class FlowGraph:
 
     def inferred(self, mid, call, t, var, depth):
         """What a type variable of the called method stands for, by the arguments of the call."""
+        if call.witness:                              # <Item>first(...): the call says what the variables are
+            declared = [key[2] for key in self.parsed[self.s.m_file[t]][4] if len(key) == 3 and key[1] == self.s.m_local[t]]
+            if var in declared and declared.index(var) < len(call.witness):
+                name, args = call.witness[declared.index(var)]
+                return name, args, self.s.m_type[mid]
         F, found = self.facts(t), []
         for x, shape in zip(F.params, call.shapes):
             k = -1
@@ -1490,6 +1571,8 @@ class FlowGraph:
                 g = self.implied(mid, a)
                 if g >= 0:
                     self.push(("G", g), cost + STEP["call"] + 0.5 * math.log2(len(self.groups[g])))
+            elif k == "d":
+                self.entered_from(self.invocations.get((mid, a[1]), ()), cost)
             elif k == "l":
                 for t in self.targets(mid, a[1]):
                     self.push(("U", t, a[2]), cost + STEP["call"])
@@ -1625,6 +1708,9 @@ class FlowGraph:
             self.atoms(mid, d.atoms, cost, up)
             self.conditions(mid, d.ctrl, cost, up)
         self.changes(("L", mid, name), self.changed.get((mid, name), ()), cost, up)
+        if (mid, name) in self.lambda_params:
+            f, k = self.lambda_params[mid, name]
+            self.given(self.invocations.get((mid, f), ()), k, cost)
         if up and name in F.params:
             k = F.params.index(name)
             sites, groups = self.sites(mid)
@@ -1657,7 +1743,7 @@ class FlowGraph:
             self.touch(m, cost + extra)
             self.atoms(m, atoms, cost + extra, up if place[0] == "L" else True)
             self.conditions(m, ctrl, cost + extra, up if place[0] == "L" else True)
-            if place[0] == "F":
+            if place[0] == "F" and not self.static_initializer(m):
                 self.push(("E", m), cost + extra + STEP["run"])
         for m, i, k in self.passed.get(place, ()):
             for t in self.targets(m, i):
@@ -1667,6 +1753,9 @@ class FlowGraph:
                     self.touch(m, cost + extra)
                     self.atoms(m, frozenset().union(*c.args), cost + STEP["out"], up if place[0] == "L" else True)
                     self.conditions(m, c.ctrl, cost + STEP["out"], up if place[0] == "L" else True)
+
+    def static_initializer(self, mid):
+        return self.s.m(mid)[M_FLAGS] & (F_CLINIT | F_STATIC) == F_CLINIT | F_STATIC
 
     def go_M(self, cost, mid, k):
         ps = self.facts(mid).params
