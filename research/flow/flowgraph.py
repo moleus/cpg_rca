@@ -103,6 +103,7 @@ STEP = {"call": 1.0, "caller": 1.0, "field": 1.0, "ctrl": 0.5, "raise": 1.5, "ru
 
 SERIAL = {"read": (("readObject", 1), ("readExternal", 1), ("readResolve", 0), ("readObjectNoData", 0), ("validateObject", 0)), "write": (("writeObject", 1), ("writeExternal", 1), ("writeReplace", 0))}
 HOOKS = frozenset(hook for hooks in SERIAL.values() for hook in hooks)      # (name, parameters) that only an object stream calls
+SETTER = re.compile(r"set[A-Z].*")
 STREAMS = {"readObject": "read", "readUnshared": "read", "defaultReadObject": "read", "writeObject": "write", "writeUnshared": "write", "defaultWriteObject": "write"}
 
 
@@ -1044,8 +1045,8 @@ class FlowGraph:
             return False                                       # only reading or writing a stream runs it: self.streams
         if f[M_FLAGS] & F_ANNOTATED:
             return True                                        # a framework can call it by reflection
-        if f[M_FLAGS] & F_PRIVATE:
-            return False                                       # JLS 8.4.8: not inherited, so it overrides nothing
+        if f[M_FLAGS] & F_PRIVATE:                             # JLS 8.4.8: not inherited, so it overrides nothing
+            return bool(SETTER.fullmatch(f[M_NAME])) and len(f[M_PARAMS]) == 1     # but Jackson calls private setters
         if f[M_FLAGS] & F_PACKAGE and self.s.type_facts(tid)[1] != "interface":
             return self.beside_library_parent(tid)
         return True
