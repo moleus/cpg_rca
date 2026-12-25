@@ -121,3 +121,14 @@ proxy for the cause. Reports come from users, developers and test runs.
 
 15. Exploratory, after the powered test: length of the list. 60 candidates instead of 30 for `flat` and `turn` on the first 600 bugs. Expected: more bugs with
     the cause in the list (296 and 321 against 247 and 265), so more hits in Top-10, unless the model loses attention in a longer prompt.
+
+## Feedback through the graph after the answer of the language model, 2026-12-25, before any table of this study was computed
+
+16. Question: the answers of the language model are a weak oracle. Does the code graph spread that answer to methods that the model did not pick or never
+    saw? `feedback.py` measures for every candidate how close it is to the stored answers: by graph (columns `k_`) and, as a control, by file, class,
+    package and shared words (columns `n_`). `second.py` ranks once more with LambdaRank; the project of a test bug is never in the training part.
+17. Split: the 1,200 bugs of `LLM_CASES.txt` and `LLM_CASES_2.txt` are for exploration, cross-fitted by project. The 1,475 bugs of `LLM_CASES_3.txt`
+    are the test part. They are scored once, after the arms and parameters are frozen in this file, with models fitted on the 1,200 bugs of other
+    projects. The stored answers for them were read in study 14, but no quantity of this study was computed on them.
+18. Controls: `words` (closeness without the graph) is the reference, not `base`, because methods of the class of a good answer are good candidates for
+    any reader. `mixed` permutes the graph columns between methods of one file.

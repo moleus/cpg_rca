@@ -7,6 +7,8 @@ The project of a test bug is never in the training part. Arms:
   graph        words + closeness to the answers in the code graph
   mixed        graph, but the graph columns are permuted between methods of one file
   only         base + closeness in the code graph
+--unread: rank only the methods that the model has not read, trained on them alone. Extra arms: start = words + the first list that knows the graph,
+all = start + closeness in the code graph.
 Prefix flat-: neither the first list nor the text model knows the graph. Prefix turn-: both first lists, read in turn.
 """
 
@@ -24,13 +26,15 @@ import train
 PARAMS = train.PARAMS | dict(num_leaves=15, min_data_in_leaf=50, lambdarank_truncation_level=15)
 FOLDS, ROUNDS, SEEDS, SAMPLE = 7, 250, 3, 150
 ARMS = ("base", "words", "graph", "mixed", "only")
+UNREAD = ("base", "words", "start", "graph", "all", "mixed", "mixall")
+READ, NEW = 30, 30
 
 
 def names(columns, arm, kind):
     pre = "a_" if kind == "flat" else "b_"
-    first = ["s_flat", "r_flat"] + (["s_full", "r_full"] if kind == "turn" else [])
-    near = [c for c in columns if c.startswith(pre + "n_")] if arm in ("words", "graph", "mixed") else []
-    graph = [c for c in columns if c.startswith(pre + "k_")] if arm in ("graph", "mixed", "only") else []
+    first = ["s_flat", "r_flat"] + (["s_full", "r_full"] if kind == "turn" or arm in ("start", "all", "mixall") else [])
+    near = [c for c in columns if c.startswith(pre + "n_")] if arm in ("words", "graph", "mixed", "start", "all", "mixall") else []
+    graph = [c for c in columns if c.startswith(pre + "k_")] if arm in ("graph", "mixed", "only", "all", "mixall") else []
     return first + [pre + "llm"], near, graph
 
 
@@ -39,7 +43,7 @@ def matrix(t, arm, kind, seed):
     out = [t[c] for c in first + near]
     if graph:
         perm = np.arange(len(t["method"]))
-        if arm == "mixed":
+        if arm.startswith("mix"):
             rng = np.random.default_rng(seed)
             free = np.flatnonzero(t[("a_" if kind == "flat" else "b_") + "llm"] > 90)
             order = free[np.argsort(t["file"][free], kind="stable")]
@@ -48,11 +52,24 @@ def matrix(t, arm, kind, seed):
     return np.column_stack(out).astype(np.float32)
 
 
+def first_list(t, kind):
+    r = t["r_flat"] if kind == "flat" else np.fmin(2 * t["r_full"] - 1, 2 * t["r_flat"])
+    return -np.nan_to_num(r, nan=1e6)
+
+
 def untrained(t, kind):
     """The order the reader gets today: the answers of the model, then the rest of the first list."""
-    r = t["r_flat"] if kind == "flat" else np.fmin(2 * t["r_full"] - 1, 2 * t["r_flat"])
+    r = -first_list(t, kind)
     llm = t[("a_" if kind == "flat" else "b_") + "llm"]
-    return -np.where(llm < 90, llm, 100 + np.nan_to_num(r, nan=1e6))
+    return -np.where(llm < 90, llm, 100 + r)
+
+
+def unread(t, kind):
+    """The case without the candidates that the model has read."""
+    first = np.argsort(-first_list(t, kind), kind="stable")[:READ]
+    keep = np.ones(len(t["method"]), bool)
+    keep[first] = False
+    return {c: v[keep] for c, v in t.items()}
 
 
 def main():
@@ -63,6 +80,7 @@ def main():
     p.add_argument("--fit", type=int, nargs="+", default=[1, 2])
     p.add_argument("--test", type=int, nargs="+", default=[1, 2])
     p.add_argument("--save-top", type=int, default=60)
+    p.add_argument("--unread", action="store_true")
     a = p.parse_args()
     files = {f.stem.split("-", 1)[1]: f for f in sorted(a.data.rglob("feedback-*.parquet"))}
     out_of = sorted(files)[a.fold::FOLDS]
@@ -76,37 +94,41 @@ def main():
             use = "test" if name in out_of else "fit"
             if int(col["part"][i]) in (a.test if use == "test" else a.fit):
                 cases[use].append((name, key[i], {c: v[i:j] for c, v in col.items()}))
-    rng = np.random.default_rng(0)
-    fit = []
-    for _, _, t in cases["fit"]:
-        if t["hit"].any():
-            neg = np.flatnonzero(~t["hit"])
-            # answers of the model always stay: they are the hard negatives
-            sure = neg[(t["a_llm"][neg] < 90) | (t["b_llm"][neg] < 90)]
-            rest = np.setdiff1d(neg, sure)
-            pick = np.sort(np.concatenate([np.flatnonzero(t["hit"]), sure, rng.choice(rest, min(SAMPLE, len(rest)), replace=False)]))
-            fit.append((t, pick))
-    group = [len(k) for _, k in fit]
-    y = np.concatenate([t["hit"][k] for t, k in fit]).astype(np.int8)
-    print("fit", len(fit), "test", len(cases["test"]), out_of, flush=True)
+    print("fit", len(cases["fit"]), "test", len(cases["test"]), out_of, flush=True)
     models = {}
     for kind in ("flat", "turn"):
-        for arm in ARMS:
+        rng = np.random.default_rng(0)
+        fit = []
+        for _, _, t in cases["fit"]:
+            t = unread(t, kind) if a.unread else t
+            if t["hit"].any():
+                neg = np.flatnonzero(~t["hit"])
+                # answers of the model always stay: they are the hard negatives
+                sure = neg[t[("a_" if kind == "flat" else "b_") + "llm"][neg] < 90]
+                rest = np.setdiff1d(neg, sure)
+                fit.append((t, np.sort(np.concatenate([np.flatnonzero(t["hit"]), sure, rng.choice(rest, min(SAMPLE, len(rest)), replace=False)]))))
+        y = np.concatenate([t["hit"][k] for t, k in fit]).astype(np.int8)
+        params = PARAMS | ({"lambdarank_truncation_level": NEW} if a.unread else {})
+        print(kind, "bugs with a cause to learn from", len(fit), flush=True)
+        for arm in UNREAD if a.unread else ARMS:
             x = np.concatenate([matrix(t, arm, kind, i)[k] for i, (t, k) in enumerate(fit)])
-            ds = lgb.Dataset(x, y, group=group, params=PARAMS).construct()
-            models[f"{kind}-{arm}"] = [lgb.train(PARAMS | {"seed": s, "bagging_seed": s, "feature_fraction_seed": s, "num_threads": 4}, ds, ROUNDS) for s in range(SEEDS)]
+            ds = lgb.Dataset(x, y, group=[len(k) for _, k in fit], params=params).construct()
+            models[f"{kind}-{arm}"] = [lgb.train(params | {"seed": s, "bagging_seed": s, "feature_fraction_seed": s, "num_threads": 4}, ds, ROUNDS) for s in range(SEEDS)]
     a.out.mkdir(parents=True, exist_ok=True)
     tops = []
     with (a.out / f"second-{a.fold}.csv").open("w", newline="") as h:
         w = csv.writer(h)
         w.writerow(["project", "case", "part", "distance", "variant", "rank", "known"])
         for i, (project, key, t) in enumerate(cases["test"]):
+            whole = t
             scores = {f"{k}-read": untrained(t, k) for k in ("flat", "turn")}
             for v, ms in models.items():
                 kind, arm = v.split("-")
+                t = unread(whole, kind) if a.unread else whole
                 x = matrix(t, arm, kind, 10 ** 6 + i)
                 scores[v] = sum(m.predict(x) for m in ms) / SEEDS
             for v, s in scores.items():
+                t = unread(whole, v.split("-")[0]) if a.unread and not v.endswith("-read") else whole
                 w.writerow([project, key, int(t["part"][0]), float(t["distance"][0]), v, train.rank_of(s, t["hit"]), int((t["hit"] & ~np.isnan(t["s_flat"])).any())])
                 tops += [(key, v, k + 1, int(t["method"][j])) for k, j in enumerate(np.argsort(-s, kind="stable")[:a.save_top])]
     pq.write_table(pa.table({n: list(c) for n, c in zip(("case", "variant", "place", "method"), zip(*tops))}), a.out / f"tops-{a.fold}.parquet", compression="zstd")

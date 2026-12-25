@@ -21,6 +21,7 @@ jobs:
       ready: ${{ steps.plan.outputs.ready }}
       fit: ${{ steps.plan.outputs.fit }}
       test: ${{ steps.plan.outputs.test }}
+      extra: ${{ steps.plan.outputs.extra }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,7 +32,7 @@ jobs:
           import json
           c = json.load(open("research/scale/FEEDBACK.json"))
           print("projects=" + json.dumps(list(json.load(open("research/scale/projects.json"))["sealed"])))
-          for k in ("tables", "ranks", "ready", "fit", "test"):
+          for k in ("tables", "ranks", "ready", "fit", "test", "extra"):
               print(f"{k}={c[k]}")
           PY
 
@@ -88,7 +89,7 @@ jobs:
         run: |
           run='${{ needs.plan.outputs.ready }}'
           gh run download "${run:-$GITHUB_RUN_ID}" -R "$GITHUB_REPOSITORY" -p 'feedback-*' -D data
-          python research/scale/second.py --data data --out out --fold ${{ matrix.fold }} --fit ${{ needs.plan.outputs.fit }} --test ${{ needs.plan.outputs.test }}
+          python research/scale/second.py --data data --out out --fold ${{ matrix.fold }} --fit ${{ needs.plan.outputs.fit }} --test ${{ needs.plan.outputs.test }} ${{ needs.plan.outputs.extra }}
       - uses: actions/upload-artifact@v4
         with:
           name: second-${{ matrix.fold }}
