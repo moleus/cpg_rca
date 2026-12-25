@@ -102,13 +102,14 @@ class Store:
 
 
 class Happened:
-    """Calls seen in the run. The record has no calls made by the test itself, so these all count as possible."""
+    """Calls seen in the run. The record has no calls from or to the code of the test, and a method that ran out of memory is not in it although
+    the failing line is there; these calls all count as possible."""
 
-    def __init__(self, links, snap):
-        self.links, self.snap = links, snap
+    def __init__(self, links, snap, unseen=()):
+        self.links, self.snap, self.unseen = links, snap, unseen
 
     def __contains__(self, pair):
-        return pair in self.links or self.snap.path(pair[0]).startswith("T/")
+        return pair in self.links or pair[1] in self.unseen or any(self.snap.path(m).startswith("T/") for m in pair)
 
 
 def opened(store, name):
@@ -218,7 +219,7 @@ def study(store, name, detail=False, quick=False):
     track = {}
     if ran and not quick:
         links = real | {(c, p) for c, ps in graph.implicit.items() for p in ps} | {(p, v) for c, ps in graph.implicit.items() for u, v in real if u == c for p in ps}
-        track = {m: c for m, c in graph.slice(starts, known, barred=barred, only=ran | seen | tests | parts, real=Happened(links, snap)).items() if m in good and m in ran}
+        track = {m: c for m, c in graph.slice(starts, known, barred=barred, only=ran | seen | tests | parts, real=Happened(links, snap, seen - ran)).items() if m in good and m in ran}
     if ran:
         graph.real = None
         for share in (10, 30) if quick else (0, 3, 10, 30, 100):
