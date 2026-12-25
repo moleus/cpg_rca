@@ -18,6 +18,7 @@ class Report extends TimerTask {
         return name + " " + type + Text.end();
     }
 
+    @Override
     public void run() {
         count();
     }
