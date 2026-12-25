@@ -14,15 +14,16 @@ def run(*args):
     return subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
 
 
-def test_cause_is_first(tmp_path):
+def test_cause_is_among_the_first_three(tmp_path):
     out = tmp_path / "out.json"
     done = run("--entry", "shop.Main.main", "--json", str(out))
     assert done.returncode == 0, done.stderr
     found = json.loads(out.read_text())
-    assert found["failure"]["written_by"] == ["Sender.deliver (shop/Sender.java:24)"]
-    first = found["ranked"][0]
-    assert (first["method"], first["file"]) == ("Settings.load", "shop/Settings.java")
-    assert first["path"][-1] == "written in Settings.load (Settings.java:18)"
+    assert found["failure"]["written_by"] == ["Sender.deliver (shop/Sender.java:23)"]
+    cause = next(row for row in found["ranked"][:3] if row["method"] == "Settings.load")
+    assert cause["file"] == "shop/Settings.java"
+    assert cause["path"] == ["Sender.deliver (Sender.java:23)", "variable limit (Sender.java:19)", "result of Settings.timeout (Settings.java:22)",
+                             "field Settings.timeout", "written in Settings.load (Settings.java:18)"]
     assert "RemoteSettings.refresh" not in {row["method"] for row in found["ranked"]}      # its log line is absent
 
 

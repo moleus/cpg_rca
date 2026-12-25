@@ -1,6 +1,7 @@
 """The graph of a project: who calls a method, who changes a field or an object. Built from source text, nothing is compiled."""
 
 from collections import defaultdict
+from typing import NamedTuple
 
 from .calls import Calls
 from .java import CHANGES_RECEIVER, FILLS_ARGUMENT, PART_OF_OBJECT, SAME_ELEMENTS
@@ -12,12 +13,13 @@ from .values import NOTHING
 MAX_LISTED_TARGETS = 4          # a call with more targets is kept as a group
 
 
-class Change:
-    """A place where the value of a variable or a field, or the content of the object in it, is changed."""
-    __slots__ = ("method", "sources", "conditions", "line", "is_content")
-
-    def __init__(self, method, sources, conditions, line, is_content):
-        self.method, self.sources, self.conditions, self.line, self.is_content = method, sources, conditions, line, is_content
+class Change(NamedTuple):
+    """A place where the value of a variable or a field is changed."""
+    method: int
+    sources: frozenset
+    conditions: tuple
+    line: int
+    is_content: bool        # the content of the object is changed, not the reference to it
 
 
 class Graph:

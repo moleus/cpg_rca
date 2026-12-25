@@ -136,8 +136,8 @@ def rank(tables, out, method):
 
 
 def save_model(tables):
-    models = train([(x[chosen], y[chosen]) for _, x, y, chosen, *_ in read_tables(tables, "text+logs10+graph") if chosen])
-    TRAINED.write_text("".join(m.model_to_string() for m in models))
+    bugs = [(x[chosen], y[chosen]) for _, x, y, chosen, *_ in read_tables(tables, "text+logs10+graph") if chosen]
+    train(bugs, seeds=(1,))[0].save_model(TRAINED)
 
 
 def place_of_cause(score, is_cause, letters):

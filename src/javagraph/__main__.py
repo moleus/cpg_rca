@@ -13,7 +13,7 @@ from .explain import Explainer
 from .graph import Graph
 from .logs import LogIndex, find_failure, observe, read_records
 from .pruning import Pruning
-from .ranking import Candidates, load_model, scores
+from .ranking import Candidates, load_models, scores
 from .reading import read_project
 from .walk import Walk
 
@@ -68,7 +68,7 @@ class Analysis:
         source = (Path(repo) / project.path(starts[0].method)).read_bytes()
         candidates = Candidates(graph, self.kept)
         features = candidates.table(self.observed.message, starts, self.failing, source, ran & self.kept, pruning, self.kept, self.walk)
-        found = zip(scores(load_model(), features).tolist(), candidates.methods)
+        found = zip(scores(load_models(), features).tolist(), candidates.methods)
         self.ranked = sorted(((score, m) for score, m in found if m not in self.failing), key=lambda x: (-x[0], x[1]))
 
     def rows(self, top):

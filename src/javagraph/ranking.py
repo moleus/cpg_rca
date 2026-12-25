@@ -162,14 +162,15 @@ def training_rows(name, is_cause, text, distance=None):
     return sorted(chosen)
 
 
-def train(bugs):
-    """bugs: [(features, is_cause)], one table per bug. Several models with different seeds, their scores are added."""
+def train(bugs, seeds=SEEDS):
+    """bugs: [(features, is_cause)], one table per bug. Models with different seeds, their scores are added."""
     import lightgbm
     features, labels, sizes = np.vstack([x for x, _ in bugs]), np.concatenate([y for _, y in bugs]).astype(int), [len(y) for _, y in bugs]
-    return [lightgbm.train(dict(MODEL, seed=seed), lightgbm.Dataset(features, labels, group=sizes), ROUNDS) for seed in SEEDS]
+    return [lightgbm.train(dict(MODEL, seed=seed), lightgbm.Dataset(features, labels, group=sizes), ROUNDS) for seed in seeds]
 
 
-def load_model():
+def load_models():
+    """The model that was trained on all bugs of the experiment. One, because three find the cause as often as one."""
     import lightgbm
     return [lightgbm.Booster(model_file=TRAINED)]
 

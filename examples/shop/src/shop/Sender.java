@@ -20,7 +20,7 @@ class Sender {
         boolean sent = network.send(order, limit);
         statistics.add(order, sent);
         if (!sent) {
-            LOG.severe("Delivery of " + order + " stopped after " + limit + " ms");
+            LOG.severe("Timeout, order " + order + " is not delivered after " + limit + " ms");
         }
     }
 }
