@@ -38,6 +38,19 @@ class Walk(FlowGraph):
         if not (self.data_only and node[0] in "EKQXY"):
             super().push(node, cost)
 
+    # both are remembered by the graph, so they must not depend on the calls of the present walk
+    def raises(self, t):
+        real, self.real = self.real, None
+        out = super().raises(t)
+        self.real = real
+        return out
+
+    def fills(self, t, k):
+        real, self.real = self.real, None
+        out = super().fills(t, k)
+        self.real = real
+        return out
+
     def slice(self, *a, **k):
         self.used = set()
         return super().slice(*a, **k)
@@ -361,6 +374,8 @@ class Bug:
         r, snap, g = self.r, self.snap, self.graph
         out = []
         base = [(r["source"], r["rows"], r["calls"])] + [(r["source"], r["mrows"], r["mcalls"])]
+        deadline = time.time() + 1200
+        runs, walks = {}, {}                          # many mutants fail in the same place after the same calls
         tried = {(self.line_method(x["class"], x["method"], x["line"]), x["line"]) for x in r["mutants"]}
         for x in r["mutants"]:
             m = self.line_method(x["class"], x["method"], x["line"])
@@ -370,9 +385,15 @@ class Bug:
             if m < 0:
                 y["verdict"] = "not placed"
                 continue
+            if time.time() > deadline:
+                y["verdict"] = "no time"
+                continue
             if x["outcome"] == "PASS":
                 y["verdict"] = "changed nothing"
-            ran, links, roots = self.happened(base + [(r["source"], r["mrows"], x["calls"])])
+            calls = frozenset(map(tuple, x.get("calls", ())))
+            if calls not in runs:
+                runs[calls] = self.happened(base + [(r["source"], r["mrows"], calls)])
+            ran, links, roots = runs[calls]
             if m not in ran:
                 y["verdict"] = "not executed"
                 continue
@@ -380,19 +401,24 @@ class Bug:
             if not starts:
                 y["verdict"] = "no start"
                 continue
-            real = Happened(links, roots)
-            cost = g.slice(starts, known, only=ran | seen, real=real)
-            y["share"] = round(len(set(cost) & ran) / len(ran), 3)
+            real, key = Happened(links, roots), (calls, tuple(starts), tuple(sorted(known.items())))
+            if key not in walks:
+                cost = g.slice(starts, known, only=ran | seen, real=real)
+                g.real = real
+                lines = {(a, b): g.uses_line(a, b) for a, b in tried if a in cost}
+                walks[key] = cost, lines, round(len(set(cost) & ran) / len(ran), 3)
+            cost, lines, y["share"] = walks[key]
             y["reached"] = m in cost
             y["hard"] = m not in seen
             if x["outcome"] == "PASS":
                 g.real = g.only = None
                 continue
             y["kind"] = "excused" if x["outcome"] == "TIME" or y["error"] in EXCUSED else "fail"
-            y["statement"] = starts[0][:2] == (m, x["line"]) or g.uses_line(m, x["line"]) if m in cost else False
-            lines = [g.uses_line(a, b) for a, b in tried if a in cost]
-            y["line_share"] = round(sum(map(bool, lines)) / max(1, len(tried)), 3)
-            y["verdict"] = "found" if m in cost else "far" if m in g.slice(starts, known, only=ran | seen, real=real, limit=1e9, budget=10 ** 8) else "lost"
+            y["statement"] = starts[0][:2] == (m, x["line"]) or lines[m, x["line"]] if m in cost else False
+            y["line_share"] = round(sum(map(bool, lines.values())) / max(1, len(tried)), 3)
+            if m not in cost and (key, "far") not in walks:
+                walks[key, "far"] = set(g.slice(starts, known, only=ran | seen, real=real, limit=1e9, budget=4 * 10 ** 6))
+            y["verdict"] = "found" if m in cost else "far" if m in walks[key, "far"] else "lost"
             g.real = g.only = None
             if m not in cost or not y["statement"]:
                 y["start"] = [f"{self.label(a)}:{b} {self.line_of(a, b)}" for a, b, *_ in starts[:6]]
@@ -450,8 +476,11 @@ def work(job):
             if r["status"] != "ok":
                 return {"name": name, "status": r["status"], "error": r.get("error", "")[-600:]}
             files = [(p, z.read("blobs/" + sha)) for p, sha in r["files"]]
-        b = Bug(files, r)
-        out = {"name": name, "status": "ok", "data": b.data(), "mutants": b.mutants(), "tried": r.get("tried"), "seconds": round(time.time() - t0, 1), "record_seconds": r.get("seconds")}
+        b, laps = Bug(files, r), [time.time() - t0]
+        data = b.data()
+        laps.append(time.time() - t0)
+        out = {"name": name, "status": "ok", "data": data, "mutants": b.mutants(), "tried": r.get("tried"), "seconds": [round(x, 1) for x in laps + [time.time() - t0]], "record_seconds": r.get("seconds"),
+               "mutation": r.get("mutation", "")[-300:], "weak": r.get("weak")}
         print(name, len(out["data"]["distinct"]), "pairs", len(out["data"]["lost"]), "lost;", len(out["mutants"]), "mutants", collections.Counter(m.get("verdict") for m in out["mutants"]),
               out["seconds"], "s", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss >> 10, "MB", flush=True)
         return out
