@@ -15,6 +15,10 @@ Expected.
 3. `turnflow` is better than `turn`, McNemar p < 0.05.
 4. The gain is not limited to causes one call away: among bugs whose cause is two or more calls away `flow` is better than `flat` with p < 0.05 (`full` was not).
 
+Note, 16:10 MSK. The first attempt (run 51767519720) was stopped before any training: the tables of Hive and Cassandra hit the limit of three hours, because the walk went through
+the same conditions again on every path. No ranks were computed or seen. Since then the graph was corrected further on test programs and on Defects4J (choice of overloads, blocks with
+equal names, library parents, callbacks through library objects) and the walk visits every condition once. The recount is started again with this graph and the same four expectations.
+
 # Rules written before the last-stage run (2026-12-25, 15:21 MSK)
 
 Question: does the repaired graph find the cause when it is used as intended, first to remove what did not run, then to order the rest. `last.py`, 818 bugs of Defects4J.

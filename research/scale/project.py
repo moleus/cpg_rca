@@ -9,6 +9,7 @@ import calendar
 import json
 import math
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -421,7 +422,11 @@ def main():
     (a.out / "graphs").mkdir(parents=True, exist_ok=True)
     repo = a.work / f"{a.name}.git"
     if not repo.exists():
-        subprocess.run(["git", "clone", "-q", "--bare", f"https://github.com/{conf['repo']}.git", str(repo)], check=True)
+        for attempt in range(4):                 # a long download can break off
+            done = subprocess.run(["git", "clone", "-q", "--bare", f"https://github.com/{conf['repo']}.git", str(repo)], check=attempt == 3)
+            if not done.returncode:
+                break
+            shutil.rmtree(repo, ignore_errors=True)
     issues = {}
     for k in conf["keys"]:
         for r in fetch(a.work, k):

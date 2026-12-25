@@ -27,15 +27,16 @@ jobs:
           python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
           import json
           p = json.load(open("research/scale/projects.json"))
-          shards = {"hive": 4, "hadoop": 4, "flink": 6, "hbase": 4, "kafka": 2, "cassandra": 2, "camel": 2, "ignite": 2, "geode": 2}
-          print("matrix=" + json.dumps([{"part": k, "name": n, "shard": i, "shards": shards.get(n, 1), "flags": "" if k == "dev" else "--cases research/flow/HELDOUT.txt"}
+          shards = {"hive": 12, "hadoop": 10, "flink": 12, "hbase": 6, "kafka": 4, "cassandra": 6, "camel": 4, "ignite": 4, "geode": 3, "iotdb": 3, "ofbiz": 2, "jackrabbit": 2}
+          large = ("hive", "hadoop", "flink", "camel", "ignite", "geode", "iotdb")
+          print("matrix=" + json.dumps([{"part": k, "name": n, "shard": i, "shards": shards.get(n, 1), "jobs": 2 if n in large else 4, "flags": "" if k == "dev" else "--cases research/flow/HELDOUT.txt"}
                                         for k in ("dev", "sealed", "fresh") for n in p[k] for i in range(shards.get(n, 1))]))
           PY
 
   tables:
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -59,7 +60,7 @@ jobs:
           PYTHONHASHSEED: '0'
           OMP_NUM_THREADS: '1'
           OPENBLAS_NUM_THREADS: '1'
-        run: python research/scale/project.py --name '${{ matrix.name }}' --shard ${{ matrix.shard }} --shards ${{ matrix.shards }} --work work --out out --jobs 4 --flow ${{ matrix.flags }}
+        run: python research/scale/project.py --name '${{ matrix.name }}' --shard ${{ matrix.shard }} --shards ${{ matrix.shards }} --work work --out out --jobs ${{ matrix.jobs }} --flow ${{ matrix.flags }}
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -75,7 +76,7 @@ jobs:
     needs: tables
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
