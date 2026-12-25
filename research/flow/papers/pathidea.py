@@ -16,9 +16,9 @@ Differences:
 - The stack trace is one line, the method that reported the failure. The simulated log lines have no text, so they add nothing to the report as text.
 """
 
-from collections import defaultdict
-
 import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import breadth_first_order
 
 import buglocator
 from corpus import Corpus, normalized
@@ -42,37 +42,50 @@ def log_score(trace, lines):
     return out
 
 
-def reach(links, starts, inside=None):
-    seen, front = set(starts), list(starts)
-    while front:
-        for t in links(front.pop()):
-            if t not in seen and (inside is None or t in inside):
-                seen.add(t)
-                front.append(t)
-    return seen
-
-
 def on_paths(calls, lines, absent=frozenset(), between=True):
     """(methods on the execution paths, methods that these call). lines: methods in the order of their log lines, the one that reported the failure last.
-    calls: method -> called methods."""
-    memo = {}
+    calls: node -> nodes. A tuple is not a method but a set of methods that can be entered from one place, it is no step of its own."""
+    number, links = {}, []
 
-    def walk(m):
-        if m not in memo:
-            memo[m] = [t for t in calls(m) if t not in absent]
-        return memo[m]
-    found = set(lines)
+    def add(node):
+        if node not in number:
+            number[node] = len(links)
+            links.append(None)
+            front.append(node)
+        return number[node]
+    front = []
+    for m in lines:
+        add(m)
+    while front:
+        node = front.pop()
+        links[number[node]] = [add(t) for t in calls(node) if t not in absent]
+    nodes = list(number)
+    found = {number[m] for m in lines}
     if between:
-        row = [m for i, m in enumerate(lines) if i == 0 or m != lines[i - 1]]                 # equal lines in a row count once
-        callers = defaultdict(list)
-        for m in reach(walk, row):
-            for t in walk(m):
-                callers[t].append(m)
+        starts = np.cumsum([0] + [len(x) for x in links])
+        down = csr_matrix((np.ones(starts[-1]), np.array([t for x in links for t in x], int), starts), shape=(len(links),) * 2)
+        up, memo = down.T.tocsr(), {}
+
+        def reach(way, i):
+            if (way, i) not in memo:
+                memo[way, i] = seen = np.zeros(len(links), bool)
+                seen[breadth_first_order((down, up)[way], i, return_predecessors=False)] = True
+            return memo[way, i]
+        on = np.zeros(len(links), bool)
+        row = [number[m] for i, m in enumerate(lines) if i == 0 or m != lines[i - 1]]         # equal lines in a row count once
         for a, b in dict.fromkeys(zip(row, row[1:])):
-            after = reach(walk, [a])
-            if b in after:
-                found |= reach(lambda m: callers[m], [b], after)                              # what lies on some way from a to b
-    return found, {t for m in found for t in walk(m)}
+            if reach(0, a)[b]:
+                on |= reach(0, a) & reach(1, b)                                               # what lies on some way from a to b
+        found |= set(np.flatnonzero(on).tolist())
+    called, front = set(), [t for i in found for t in links[i]]
+    while front:
+        i = front.pop()
+        if i not in called:
+            called.add(i)
+            if type(nodes[i]) is tuple:
+                front += links[i]
+    methods = lambda ids: {nodes[i] for i in ids if type(nodes[i]) is not tuple}
+    return methods(found), methods(called)
 
 
 def final(similar, logs, path):

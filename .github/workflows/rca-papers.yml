@@ -103,7 +103,9 @@ jobs:
         if: always()
         with:
           name: prfl-${{ matrix.pack }}
-          path: prfl-${{ matrix.pack }}.json
+          path: |
+            prfl-${{ matrix.pack }}.json
+            normal
 
   ours:
     needs: test
@@ -129,8 +131,36 @@ jobs:
           name: ours
           path: ranks
 
+  corrected:
+    needs: prfl
+    if: always() && needs.prfl.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy lightgbm==4.6.0
+      - run: |
+          gh run download $RANKED -R "$GITHUB_REPOSITORY" -p 'table-*' -D tables
+          gh run download $GITHUB_RUN_ID -R "$GITHUB_REPOSITORY" -p 'prfl-*' -D new
+          python research/flow/papers/run.py corrected new tables fixed
+          python research/flow/last.py rank fixed again ran tsugn
+          python research/flow/last.py rank fixed again logs10 tsupgln
+          mkdir -p ranks
+          for f in again/*.csv; do mv $f ranks/$(basename $f .csv)-corrected.csv; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected
+          path: ranks
+
   report:
-    needs: [test, rank, prfl, ours]
+    needs: [test, rank, prfl, ours, corrected]
     if: always() && needs.test.result == 'success'
     runs-on: ubuntu-24.04
     steps:
@@ -147,6 +177,7 @@ jobs:
           for run in ${{ needs.test.outputs.ranks }} $GITHUB_RUN_ID; do
             for p in 'papers-*' 'prfl-*'; do gh run download $run -R "$GITHUB_REPOSITORY" -p "$p" -D json || true; done
             gh run download $run -R "$GITHUB_REPOSITORY" -n ours -D ranks || true
+            gh run download $run -R "$GITHUB_REPOSITORY" -n corrected -D ranks || true
           done
           gh run download $RANKED -R "$GITHUB_REPOSITORY" -p 'last-*' -D ranks
           python research/flow/papers/run.py merge ranks $(find json -name '*.json')

@@ -48,6 +48,10 @@ def main(folder):
                         print(f"    {k:24s} {'/'.join(map(str, found(ranks[k], names))):32s} of {len(names)}   {'ours' if own == ours else own} first 5: "
                               f"{against(ranks, own, k, names)[0]};   first 1: {against(ranks, own, k, names, 1)[0]}")
     hard = last.PARTS[0][1]
+    for k in ("ran.tsugn", "logs10.tsupgln"):
+        if k in ranks and k + "-corrected" in ranks:
+            names = [n for n, r in ranks[k].items() if hard(r) and n in ranks[k + "-corrected"]]
+            print(f"\n{k} with the share of normal runs counted again: {found(ranks[k], names)[2]} -> {found(ranks[k + '-corrected'], names)[2]}, {against(ranks, k + '-corrected', k, names)[0]}")
     print("\nPrimary, 711 bugs, first 5: ours +, the method -")
     for label, methods in PRIMARY.items():
         got = []

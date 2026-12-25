@@ -3,6 +3,7 @@
 python run.py rank OUT.json RECORDS TRACES FIXTURES.zip ...      everything except PRFL
 python run.py prfl OUT.json RECORDS TESTS FIXTURES.zip ...       PRFL and SBEST, and Ochiai and DStar again from the same table of tests
 python run.py merge RANKS OUT.json ...                           one csv per method, for last.py report and table.py
+python run.py corrected NORMAL TABLES OUT                        the tables of last.py with the share of normal runs counted again, see corrected()
 python run.py distance RANKS TABLES                              our graph without any training: the methods in the order of their distance, from the tables of last.py
 
 Name of a method: POOL.METHOD[-VARIANT]. POOL: all; lines10, lines30: log lines in 10 or 30 % of the methods, methods whose line is absent are left out; logs10, logs30: what the
@@ -181,10 +182,7 @@ def tables(bug, tests):
 
 def by_tests(bug, tests):
     failing, passing = tables(bug, tests)
-    pairs = [(bug.at[m], bug.at[t]) for m in bug.methods for t in bug.calls(m) if t in bug.at and t != m]
-    n = len(bug.methods)
-    calls = csr_matrix((np.ones(len(pairs)), tuple(np.array(pairs, int).reshape(-1, 2).T)), shape=(n, n))
-    calls.data[:] = 1
+    calls = bug.call_table
     ef, ep = np.asarray(failing.sum(0)).ravel(), np.asarray(passing.sum(0)).ravel()
     out = {}
     for name, formula in (("ochiai", spectrum.ochiai), ("dstar", spectrum.dstar)):
@@ -225,6 +223,10 @@ def work(command, out, records, extra, zips):
         bug = bugs.Bug(x, read(records[name]), read(extra[name]) if command == "rank" and name in extra else None)
         got, notes = rank(bug) if command == "rank" else by_tests(bug, np.load(extra[name]))
         print(name, round(time.time() - t0, 1), "s", notes, flush=True)
+        if command == "prfl":
+            Path("normal").mkdir(exist_ok=True)
+            _, ep, _, np_ = bug.spectrum
+            np.savez_compressed(f"normal/{name}.npz", share=ep / np.maximum(1, ep + np_), y=bug.truth)
         return {"name": name, "hard": int(x.hard), "kind": bug.kind, "places": got, "notes": notes}
     done = bench.split(names, int(os.environ.get("BENCH_JOBS", os.cpu_count())), one)
     Path(out).write_text(json.dumps(done))
@@ -262,10 +264,31 @@ def distance(folder, tables):
     merge(folder, ["distance.json"])
 
 
+def corrected(normal, tables, out):
+    """last.table subtracts the failing tests from the number of tests that run a method, but collect.py had taken them out of the suite before it counted. So a method that few passing
+    tests run looks as if none did. Here the share is counted from the passing tests alone; everything else in the tables stays."""
+    new = {f.stem: f for f in Path(normal).rglob("*.npz")}
+    Path(out).mkdir(parents=True, exist_ok=True)
+    changed = other = 0
+    for f in sorted(Path(tables).rglob("*.npz")):
+        z = dict(np.load(f))
+        w = np.load(new[f.stem]) if f.stem in new else None
+        if w is None or len(w["y"]) != len(z["y"]) or (w["y"] != z["y"]).any():
+            other += 1
+        else:
+            n = np.stack([w["share"], np.log2(1 + 1000 * w["share"])], 1).astype(np.float32)
+            changed += bool(np.abs(n[:, 0] - z["n"][:, 0]).max(initial=0) > 1e-4)
+            z["n"] = n
+        np.savez_compressed(Path(out) / f.name, **z)
+    print("tables with another share", changed, "left as they were because the methods differ or there is no record", other)
+
+
 if __name__ == "__main__":
     command, first, *rest = sys.argv[1:]
     if command == "merge":
         merge(first, rest)
+    elif command == "corrected":
+        corrected(first, *rest)
     elif command == "distance":
         distance(first, *rest)
     else:

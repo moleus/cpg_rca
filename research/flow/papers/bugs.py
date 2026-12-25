@@ -7,6 +7,7 @@ from functools import cached_property
 from pathlib import Path
 
 import numpy as np
+from scipy.sparse import csr_matrix
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[1] / "scale")]
@@ -124,10 +125,36 @@ class Bug:
                 out[m] = min(first, out.get(m, first))
         return out
 
-    def calls(self, m):
-        """Methods that a method can enter, with the ones that a library or the language runs for it."""
-        direct, groups = prune.callees(self.x.graph, m)
-        return direct.union(*[self.x.graph.groups[g] for g in groups])
+    def calls(self, node):
+        """Methods that a method can enter. ("g", number) stands for a group: many methods of which a library or the language can run any."""
+        if type(node) is tuple:
+            return self.x.graph.groups[node[1]]
+        direct, groups = prune.callees(self.x.graph, node)
+        return list(direct) + [("g", g) for g in groups]
+
+    @cached_property
+    def call_table(self):
+        """The same as a table methods x methods."""
+        n, direct, enters, members = len(self.methods), [], [], []
+        for m in self.methods:
+            for t in self.calls(m):
+                if type(t) is tuple:
+                    enters.append((self.at[m], t[1]))
+                elif t in self.at:
+                    direct.append((self.at[m], self.at[t]))
+        for g in {g for _, g in enters}:
+            members += [(g, self.at[t]) for t in self.x.graph.groups[g] if t in self.at]
+
+        def table(pairs, shape):
+            t = csr_matrix((np.ones(len(pairs)), tuple(np.array(pairs, int).reshape(-1, 2).T)), shape=shape)
+            t.sum_duplicates()
+            return t
+        size = len(self.x.graph.groups)
+        out = (table(direct, (n, n)) + table(enters, (n, size)) @ table(members, (size, n))).tocsr()
+        out.setdiag(0)
+        out.eliminate_zeros()
+        out.data[:] = 1
+        return out
 
     @cached_property
     def spectrum(self):

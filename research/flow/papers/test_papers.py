@@ -104,6 +104,8 @@ def test_pathidea_paths():
     assert pathidea.on_paths(lambda m: links.get(m, []), ["a", "b"])[0] == {"a", "x", "y", "b"}                                 # every path, not only the shortest
     assert pathidea.on_paths(lambda m: links.get(m, []), ["a", "b"], between=False)[0] == {"a", "b"}
     assert pathidea.on_paths(lambda m: links.get(m, []), ["b", "a"])[0] == {"a", "b"}                                           # no way from b to a
+    links = {"a": [("g", 1)], ("g", 1): ["x", "y"], "x": ["b"], "b": ["c"]}                                                     # a library runs x or y
+    assert pathidea.on_paths(lambda m: links.get(m, []), ["a", "b"]) == ({"a", "x", "b"}, {"x", "y", "b", "c"})
 
 
 def test_pathidea_score():
