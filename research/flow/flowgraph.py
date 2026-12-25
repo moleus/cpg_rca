@@ -658,7 +658,24 @@ class FlowGraph:
             else:
                 ms = self.declared(tid, name, int(n))
                 self.object_memo[key] = self.versions(tid, ms[0]) if ms else self.below(tid, name, int(n))
+                if not ms and self.s.type_facts(tid)[1] == "record" and name != "compareTo":
+                    self.object_memo[key] = self.object_memo[key] + self.of_components(tid, name)
         return self.object_memo[key]
+
+    def of_components(self, tid, name):
+        """A record without the method calls it on every component."""
+        fi, ti = self.s.types[tid]
+        left = [(written, self.parsed[fi][2].get((ti, x), ())) for x, written in self.s.type_facts(tid)[5].items()]
+        out = []
+        while left:
+            written, args = left.pop()
+            u = self.named(written, tid) if written else -1
+            if u >= 0:
+                out += self.on_objects(name, u)
+            elif written == "Object" or written and self.bound(written, tid, -1):
+                out += self.on_objects(name)
+            left += args
+        return out
 
     def texts(self, mid, shape):
         """toString methods that run when the object becomes text."""
