@@ -3,6 +3,7 @@
 
 fuzz.py run FROM TO [off=B1,B2] [out=FILE] [seconds=N]   check the programs with these seeds, one line of JSON for each
 fuzz.py replay KEPT [out=FILE]                           check another graph (FUZZ_FLOW=folder) with the answers that run kept with keep=FILE
+fuzz.py summary FOLDER [even|odd]                        rates with 95 % bounds and the precision; even or odd: only these machines
 fuzz.py show SEED [off=...] [probed]                     print one program
 """
 
@@ -170,7 +171,7 @@ def judge(q, plan, answer, seed):
                         groups_kept[q.group(m)] += 1
                         groups_idle[q.group(m)] += m not in live
                         groups_never[q.group(m)] += m not in alive
-    out.update(kinds=dict(kinds), lost=lost, extra=dict(extra), dead=q.dead[:40], prune_checks=checks, prune_runs=len(sets), kept_groups=dict(groups_kept), idle_groups=dict(groups_idle), never_groups=dict(groups_never), ran=len(sets[0][1]), ran_somewhere=len(alive), kept=kept,
+    out.update(kinds=dict(kinds), lost=lost, extra=dict(extra), dead=q.dead[:40], dead_count=len(q.dead), prune_checks=checks, prune_runs=len(sets), kept_groups=dict(groups_kept), idle_groups=dict(groups_idle), never_groups=dict(groups_never), ran=len(sets[0][1]), ran_somewhere=len(alive), kept=kept,
                slice=len({g for g in got if not isinstance(g, tuple)}))
     return out
 
@@ -269,6 +270,48 @@ def replay(path, opts):
         out.write(json.dumps(row) + "\n")
 
 
+def summary(folder, which=""):
+    from scipy.stats import chi2
+    bound = lambda k, n: "%d of %d = %.4f %%, 95 %% bound %.4f %%" % (k, n, 100 * k / max(n, 1), 100 * chi2.ppf(0.95, 2 * k + 2) / 2 / max(n, 1))
+    status, kinds, lost, extra, why = Counter(), Counter(), Counter(), Counter(), Counter()
+    groups, sizes, bad, dead, checks = {w: Counter() for w in ("kept", "idle", "never")}, Counter(), 0, 0, 0
+    dead_checks, kept = 0, [0, 0, 0]
+    for f in sorted(Path(folder).rglob("*.jsonl")):
+        m = re.fullmatch(r"(\d+)-\d+\.jsonl", f.name)
+        if not m or which and int(m.group(1)) % 2 != (which == "odd"):
+            continue
+        for row in map(json.loads, open(f)):
+            if "shape" in row:
+                continue
+            status[row["status"]] += 1
+            if row["status"] != "OK":
+                why[row["status"] + " " + re.sub(r"\d+", "", row.get("why", "").strip().split("\n")[-1 if row["status"] == "CRASH" else 0].split(": ", 1)[-1])[:80]] += 1
+                continue
+            kinds.update(row["kinds"])
+            lost.update(x["kind"] for x in row["lost"])
+            bad += any(x["kind"] in CLAIMED for x in row["lost"])
+            dead += bool(row["dead"])
+            dead_checks += row.get("dead_count", len(row["dead"]))
+            checks += row["prune_checks"]
+            extra.update(row["extra"])
+            sizes.update(methods=row["methods"], ran=row["ran"])
+            for w in groups:
+                groups[w].update(row[w + "_groups"])
+            kept = [a + b for a, b in zip(kept, row["kept"])]
+    print("programs", dict(status), "methods", sizes["methods"], "ran", sizes["ran"])
+    for k in ("value", "throw", "caught", "implicit", "hang"):
+        print("dependences %-9s lost %s" % (k, bound(lost[k], kinds[k])))
+    print("programs with a lost value or throw:", bound(bad, status["OK"]))
+    print("programs where pruning removed a method that ran:", bound(dead, status["OK"]))
+    print("checks of a method that ran, removed:", bound(dead_checks, checks))
+    print("methods without influence in the slice: ran %.1f %% of %d, did not run %.1f %% of %d" % (
+        100 * extra["ran in slice"] / max(extra["ran"], 1), extra["ran"], 100 * extra["other in slice"] / max(extra["other"], 1), extra["other"]))
+    print("kept methods that did not run: no absent lines %.1f %%, a tenth of the methods has a line %.1f %%, every method %.1f %%" % tuple(100 * (1 - sizes["ran"] / max(k, 1)) for k in kept))
+    for k, n in groups["kept"].most_common():
+        print("  %-14s kept %7d, did not run %5.1f %%, not in a changed run either %5.1f %%" % (k, n, 100 * groups["idle"][k] / n, 100 * groups["never"][k] / n))
+    print(why.most_common(12))
+
+
 def main():
     opts, args = options(sys.argv[2:])
     sys.setrecursionlimit(5000)
@@ -276,6 +319,8 @@ def main():
         run(int(args[0]), int(args[1]), opts)
     elif sys.argv[1] == "replay":
         replay(args[0], opts)
+    elif sys.argv[1] == "summary":
+        summary(*args)
     elif sys.argv[1] == "show":
         files, used = gen.program(int(args[0]), tuple(x for x in opts.get("off", "").split(",") if x))
         for p, s in files.items():
