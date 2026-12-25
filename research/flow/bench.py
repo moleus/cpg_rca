@@ -4,6 +4,7 @@ again, so an edit is tested without a restart. Parsed files are kept on disk, on
 python bench.py serve FIXTURES.zip ... [--max-size BYTES]     start the server
 python bench.py cases [prefix ...]      conformance programs
 python bench.py bug NAME ...            one bug in detail: place of the cause, the path to it, lost calls
+python bench.py calls [NAME ...]        real calls that the graph does not have, with the line of code (default: the bugs in CALLS.txt)
 python bench.py misses                  only the bugs whose cause was not reached in the last full run
 python bench.py all [PROJECT ...]       every loaded bug: summary and what changed since the last full run
 python bench.py batch OUT.json FIXTURES.zip ...     without a server: study every bug and store the records
@@ -146,10 +147,7 @@ def study(store, name, detail=False):
         barred = {m for m in range(snap.n) if snap.path(m).startswith("T/") and snap.path(m) not in homes}
         cost = graph.slice(starts, known, barred=barred)
         skip = set()
-        ours = {(c, m) for m, cs in graph.callers.items() for c, _ in cs}
-        for c, parts in graph.implicit.items():
-            ours |= {(c, t) for p in parts for ts in snap.targets_of.get(p, ()) for t in ts}
-            ours |= {(c, t) for p in parts for t in graph.hidden.get(p, ())} | {(c, t) for p in parts for t in graph.implicit.get(p, ())}
+        ours = known_calls(graph)
         lost = sorted(real - ours)
     else:
         import features
@@ -201,6 +199,44 @@ def study(store, name, detail=False):
         print("first ", [f"{label(m)} {c:.1f}" for c, m in order[:14]], file=out)
         print("lost calls", collections.Counter(r["lost"]).most_common(12), file=out)
     return r, out.getvalue()
+
+
+def calls(store, name):
+    """Stage one: which real calls are missing in the graph, and what the graph knows about the place. Returns [(caller -> callee, explanation)] and counts."""
+    from flowgraph import FlowGraph
+    from javafacts import M_NAME, M_START
+    from snapshot import Snapshot
+    b = store.bug(name)
+    facts = [store.facts(s) for _, s in b["files"]]
+    snap = Snapshot([(p, f[0]) for (p, _), f in zip(b["files"], facts)])
+    snap.build()
+    graph = FlowGraph(snap, [f[1] for f in facts])
+    label = lambda m: snap.type_facts(snap.m_type[m])[0] + "." + snap.m(m)[M_NAME]
+    ids = {(snap.path(m), snap.m(m)[M_START], snap.m(m)[M_NAME]): m for m in range(snap.n)}
+    here = [ids.get(tuple(k), -1) for k in b["methods"]]
+    real = {(here[u], here[v]) for u, v in b["edges"]}
+    real = {(u, v) for u, v in real if u >= 0 and v >= 0 and u != v}
+    sha = dict(b["files"])
+    out = []
+    for u, v in sorted(real - known_calls(graph)):
+        want = snap.m(v)[M_NAME]
+        text = store.source(sha[snap.path(u)]).decode("utf8", "replace").split("\n")
+        places = []
+        for m in [u] + graph.implicit.get(u, []):
+            for i, c in graph.facts(m).calls.items():
+                if c.name == want and (want != "<init>" or c.where[2:].split(".")[-1] in label(v) or c.where in ("", "^")):
+                    places.append(f"{c.line}: {text[c.line - 1].strip()[:110]}   [on {c.where or 'this'} = {graph.typed(m, c.where)[0] if c.where else ''}; found {[label(t) for t in graph.targets(m, i)][:3]}]")
+        out.append((label(u) + " -> " + label(v), places[:2] or [f"no such call in the text of the caller, {snap.path(u)}:{snap.m(u)[M_START]}; the callee is {snap.path(v)}:{snap.m(v)[M_START]}"]))
+    return name, len(real), out
+
+
+def known_calls(graph):
+    ours = {(c, m) for m, cs in graph.callers.items() for c, _ in cs}
+    for c, parts in graph.implicit.items():
+        ours |= {(c, t) for p in parts for ts in graph.s.targets_of.get(p, ()) for t in ts}
+        ours |= {(c, t) for p in parts for t in graph.hidden.get(p, ())} | {(c, t) for p in parts for t in graph.implicit.get(p, ())}
+        ours |= {(c, t) for p in parts for i in graph.facts(p).calls for t in graph.lib.get((p, i), ())}
+    return ours
 
 
 def summary(rs, before):
@@ -272,6 +308,19 @@ def answer(store, words):
         return
     last = STATE / "last.json"
     before = json.loads(last.read_text()) if last.exists() else {}
+    if command == "calls":
+        names = args or (HERE / "CALLS.txt").read_text().split()
+        rs = split(names, min(4, len(names)), lambda n: calls(store, n))
+        seen = {}
+        for name, _, lost in rs:
+            for k, places in lost:
+                seen.setdefault(k, (name, places))
+        for k, (name, places) in sorted(seen.items(), key=lambda x: x[0]):
+            print(f"{k}   ({name})")
+            for p in places:
+                print("      " + p)
+        print(f"{len(names)} bugs, real calls {sum(r[1] for r in rs)}, lost {sum(len(r[2]) for r in rs)}, different {len(seen)}")
+        return
     if command == "bug":
         for n in args:
             print(study(store, n, True)[1])
