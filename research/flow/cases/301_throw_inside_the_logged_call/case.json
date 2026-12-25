@@ -1,0 +1,1 @@
+{"feature": "exceptions: a call inside a method whose result is logged", "comment": "the value exists only when check() does not throw"}

@@ -1,0 +1,1 @@
+{"feature": "hooks of serialization behind a library constructor", "comment": "java.security.SignedObject writes its argument and reads it back in getObject"}

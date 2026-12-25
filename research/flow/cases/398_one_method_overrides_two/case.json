@@ -1,0 +1,1 @@
+{"feature": "overriding of a generic method", "comment": "JLS 8.4.8.1: on(String) overrides both on(T) with T = String and on(String)"}

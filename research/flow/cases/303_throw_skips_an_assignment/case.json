@@ -1,0 +1,1 @@
+{"feature": "exceptions: an assignment after a call in a try block", "comment": "JLS 14.20: the assignment in try is skipped when check() throws"}

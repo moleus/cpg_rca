@@ -1,0 +1,1 @@
+{"feature": "exceptions of the language: call on null", "comment": "JLS 15.12.4.4: the target is null, name() does not run"}

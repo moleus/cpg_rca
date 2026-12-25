@@ -1,0 +1,1 @@
+{"feature": "field initializer in the body of an enum constant", "comment": "JLS 8.9.1: the body is an anonymous class, its initializers run when the constant is created"}
