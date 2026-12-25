@@ -198,7 +198,7 @@ def executed(snap, hits):
 
 def lost(folder, hits):
     """(methods that ran, those of them that prune.possible removes)."""
-    sources = {p.relative_to(folder).as_posix(): p.read_bytes() for p in sorted(folder.rglob("*.java"))}
+    sources = {p.relative_to(folder).as_posix(): p.read_bytes() for p in sorted(folder.rglob("*.java")) if p.relative_to(folder).parts[0] != "lib"}
     snap = Snapshot([(p, javafacts.parse(s)) for p, s in sources.items()])
     snap.build(False)
     graph = FlowGraph(snap, [flowfacts.parse(s) for s in sources.values()])

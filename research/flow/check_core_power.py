@@ -20,7 +20,7 @@ BROKEN = [
      'if s is None or s.type != "expression_statement" or self.lambdas:'),
     ("arguments do not reach parameters", GRAPH, "        if up and name in F.params:", "        if False:"),
     ("the conditions of a call are lost", GRAPH, "            if call:\n                self.conditions(c, call.ctrl, step, True)\n", ""),
-    ("a writer does not ask why it runs", GRAPH, '            if place[0] == "F" and not self.static_initializer(m):', "            if False:"),
+    ("a writer does not ask why it runs", GRAPH, '            if place[0] == "F" and not self.constant_of_own_class(m, place[1][0], atoms, ctrl):', "            if False:"),
     ("the conditions of a return are lost", GRAPH, "            self.conditions(mid, d.ctrl, cost, False)\n\n    def go_X", "\n    def go_X"),
 ]
 
