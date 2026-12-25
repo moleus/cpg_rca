@@ -129,13 +129,14 @@ class FlowGraph:
                 if ti >= 0:
                     found = [snap.resolve_type(x, snap.first_type[fi] + ti) for x in names]
                     self.marks[snap.first_type[fi] + ti] = [x for x in found if x >= 0]
-        self.maybe, self.library_methods, self.made_memo = [], None, {}
+        self.maybe, self.library_methods, self.made_memo, self.entry_memo = [], None, {}, {}
         self.imported = {name for exact, _ in snap.imports for name in exact.values()}
         self.asked, self.pending = defaultdict(set), []   # library type -> (method, arity) that the project calls on it
         for mid in range(snap.n):
             self.resolve(mid)
         self.guess_supertypes()
         self.keep_callbacks()
+        self.open_libraries()
         self.implicit = defaultdict(list)      # constructor -> field initializers of its class and the constructor of the superclass
         for tid, ms in enumerate(snap.type_methods):
             inits = ms.get("<init>", ())
@@ -149,7 +150,7 @@ class FlowGraph:
                 if not first:
                     for up in snap._supers(tid)[:1]:
                         self.implicit[c] += self.construct(up, 0)
-        self.lib, self.entry_memo, self.hidden = {}, {}, {}
+        self.lib, self.hidden = {}, {}
         self.inside = defaultdict(set)         # method -> classes declared inside it
         for t, m in self.encl.items():
             self.inside[m].add(t)
@@ -227,8 +228,8 @@ class FlowGraph:
             self.asked[lib].add((name, argc))
             self.pending.append((mid, i, lib, c, name, argc))
             return self.fitting(mid, c, self.foreign(lib, name, argc))
-        if argc >= 0 and (name, argc) not in OBJECT and name != "toString" and not written:
-            return self.fitting(mid, c, self.heirs(name, argc))
+        if argc >= 0 and (name, argc) not in OBJECT and name not in ("toString", "getClass", "clone", "notify", "notifyAll", "wait"):
+            return self.fitting(mid, c, self.heirs(name, argc, 60 if written else 6))   # the type was not found out: every method with this name
         return []
 
     def guess_supertypes(self):
@@ -445,6 +446,34 @@ class FlowGraph:
         last = name.split(".")[-1]
         return last if not full or full.startswith(("java.", "javax.")) else full + name[len(head):]
 
+    def near(self, x, home):
+        """Is the library type from the same library?"""
+        return x.count(".") > 1 and x.split(".")[:-1][:3][:len(home)] == home[:len(x.split(".")[:-1])]
+
+    def open_libraries(self):
+        """A library keeps the project objects it was given and calls them from any of its methods. inner: library -> such methods;
+        enters: call -> library; entered: method -> library."""
+        self.inner, self.enters, self.entered, self.outer_calls = {}, {}, {}, defaultdict(list)
+        found = defaultdict(dict)
+        for t in self.maybe:
+            for u in self.line(t):
+                for y in self.s.type_facts(u)[2]:
+                    if self.s.resolve_type(y, u) < 0:
+                        x = self.library(y, u)
+                        if x.count(".") > 1:
+                            found[".".join(x.split(".")[:-1][:3])][t] = None
+        self.inner = {h: list(dict.fromkeys(m for t in ts for m in self.entries(t))) for h, ts in found.items()}
+        for h, ms in self.inner.items():
+            for m in ms:
+                self.entered.setdefault(m, h)
+        homes = {}
+        for mid, i, lib, *_ in self.pending:
+            if lib.count(".") > 1:
+                h = ".".join(lib.split(".")[:-1][:3])
+                if h in self.inner:
+                    self.enters[mid, i] = h
+                    self.outer_calls[h].append((mid, i))
+
     def classes(self, lib):
         """Project classes that are of a library type."""
         if lib not in self.class_memo:
@@ -455,7 +484,7 @@ class FlowGraph:
             out = out + self.like.get(lib, [])
             if "." in lib and lib not in self.asked:   # only the library uses the type: the classes that extend something of the same library
                 home = lib.split(".")[:-1][:3]
-                near = lambda x: x.split(".")[:-1][:3][:len(home)] == home[:len(x.split(".")[:-1])] and x.count(".") > 1
+                near = lambda x: self.near(x, home)
                 out = out + [t for t in self.maybe if t not in out and any(near(x) for u in self.line(t) for x in (self.library(y, u) for y in self.s.type_facts(u)[2]))]
             self.class_memo[lib] = out
         return self.class_memo[lib]
@@ -728,10 +757,10 @@ class FlowGraph:
         """The method is inherited from a library class; the implementations are in the project subclasses."""
         return list(dict.fromkeys(m for t in self.tree(tid) for m in self.declared(t, name, argc) if not self.s.m(m)[M_FLAGS] & F_STATIC))
 
-    def heirs(self, name, n):
+    def heirs(self, name, n, most):
         """Receiver of unknown type: the few project methods with this name and arity."""
         same = [m for m in self.s.by_name.get(name, ()) if len(self.s.m(m)[M_PARAMS]) == n]
-        return same if len(same) <= 6 else []
+        return same if len(same) <= most else []
 
     def outside(self, tid):
         """Does the class have a supertype that is not in the project?"""
@@ -781,6 +810,8 @@ class FlowGraph:
 
     def named(self, name, tid, mid=-1):
         """Project type of a written name; a type variable stands for its bound."""
+        if name[:1] == "&":
+            return int(name[1:].rstrip("[]"))
         if name[:1] == "@":
             return self.s.first_type[self.s.types[tid][0]] + int(name[1:])
         b = self.bound(name, tid, mid) if "." not in name else None
@@ -934,6 +965,31 @@ class FlowGraph:
             return self.result(mid, int(rest), depth)
         return none
 
+    def is_variable(self, t, name):
+        """Is the name a type variable of the method itself?"""
+        return (None, self.s.m_local[t], name) in self.parsed[self.s.m_file[t]][4]
+
+    def fixed(self, got):
+        """A type that does not depend on the place where it is written."""
+        t = self.named(got[0], got[2]) if got[0] and got[2] >= 0 else -1
+        return ("&%d" % t if t >= 0 else got[0], tuple(self.fixed((a[0], a[1], got[2])) or a for a in got[1])) if got[0] else None
+
+    def inferred(self, mid, call, t, var, depth):
+        """What a type variable of the called method stands for, by the arguments of the call."""
+        F = self.facts(t)
+        for x, shape in zip(F.params, call.shapes):
+            k = -1
+            if F.types.get(x) != var:
+                k = next((k for k, a in enumerate(F.args.get(x, ())) if a[0] == var), -1)
+                if k < 0:
+                    continue
+            got = self.typed(mid, shape, depth + 1)
+            if k >= 0:
+                got = (got[1][k][0], got[1][k][1], got[2]) if k < len(got[1]) and got[0] != "λ" else ("", (), -1)
+            if got[0] and got[0] != "λ" and not self.bound(got[0], got[2], mid):
+                return got
+        return "", (), -1
+
     def result(self, mid, i, depth):
         """Type of the value that a call returns."""
         s, tid, none = self.s, self.s.m_type[mid], ("", (), -1)
@@ -948,17 +1004,12 @@ class FlowGraph:
                 return "@%d" % s.types[s.m_type[t]][1], (), s.m_type[t]
             name, args, at = d[M_RET], self.parsed[s.m_file[t]][3].get(s.m_local[t], ()), s.m_type[t]
             var = name.rstrip("[]")
-            if self.parsed[s.m_file[t]][4].get((None, s.m_local[t], var)):
-                F = self.facts(t)
-                for x, shape in zip(F.params, call.shapes):
-                    if F.types.get(x) == var:
-                        got = self.typed(mid, shape, depth + 1)
-                    else:
-                        k = next((k for k, a in enumerate(F.args.get(x, ())) if a[0] == var), -1)
-                        got = self.typed(mid, shape, depth + 1) if k >= 0 else none
-                        got = (got[1][k][0], got[1][k][1], got[2]) if k >= 0 and k < len(got[1]) and got[0] != "λ" else none
-                    if got[0] and got[0] != "λ" and not self.bound(got[0], got[2], mid):
-                        return got[0] + name[len(var):], got[1], got[2]
+            if args and any(self.is_variable(t, a[0]) for a in args):
+                args = tuple(self.fixed(self.inferred(mid, call, t, a[0], depth)) or a if self.is_variable(t, a[0]) else a for a in args)
+            if self.is_variable(t, var):
+                got = self.inferred(mid, call, t, var, depth)
+                if got[0]:
+                    return got[0] + name[len(var):], got[1], got[2]
             elif self.bound(var, at, -1) and call.where not in ("", "^"):
                 r = self.typed(mid, call.where, depth + 1)
                 rt = self.named(r[0], r[2], mid) if r[0] and r[2] >= 0 else -1
@@ -1152,7 +1203,7 @@ class FlowGraph:
         return {m: c for m, c in out.items() if c < self.cost.get(m, 1e9)}
 
     def push(self, node, cost):
-        if self.only is not None and node[0] != "F" and node[1] not in self.only:
+        if self.only is not None and node[0] not in "FH" and node[1] not in self.only:
             return
         if cost < self.best.get(node, 1e9):
             self.best[node] = cost
@@ -1273,12 +1324,20 @@ class FlowGraph:
         ts = self.targets(mid, i)
         for t in ts:
             self.push(("R", t), cost + STEP["call"] + 0.5 * math.log2(len(ts)))
+        if (mid, i) in self.enters:
+            self.push(("H", self.enters[mid, i]), cost + STEP["library"] + 1)
         for m in self.lib.get((mid, i), ()):
             if self.real is not None and (mid, m) not in self.real:
                 continue
             keyed = self.s.m(m)[M_NAME] in ("equals", "hashCode", "compareTo", "compare")
             self.push(("R", m), cost + (STEP["call"] if keyed else STEP["library"] + 0.25 * math.log2(len(self.lib[mid, i]))))
             self.push(("X", m), cost + STEP["library"] + STEP["raise"])
+
+    def go_H(self, cost, home):
+        """The library runs one of the project objects it knows."""
+        step = cost + 0.5 * math.log2(1 + len(self.inner[home]))
+        for m in self.inner[home]:
+            self.push(("R", m), step)
 
     def go_R(self, cost, mid):
         F = self.facts(mid)
@@ -1353,6 +1412,8 @@ class FlowGraph:
 
     def go_E(self, cost, mid):
         sites = self.sites(mid)
+        if not sites and mid in self.entered:
+            sites = [x for x in self.outer_calls[self.entered[mid]] if x[0] not in self.barred]
         for c, i in sites:
             step = cost + STEP["run"] + 0.5 * math.log2(len(sites))
             self.touch(c, step)

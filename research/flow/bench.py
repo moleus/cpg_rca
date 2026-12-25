@@ -110,7 +110,7 @@ class Happened:
 def study(store, name, detail=False):
     """The walk of one bug. Returns a small record; with detail also a text."""
     from flowgraph import FlowGraph, starts_of
-    from javafacts import F_ABSTRACT, F_FIELD, M_END, M_FLAGS, M_NAME, M_START
+    from javafacts import F_ABSTRACT, F_CLINIT, F_FIELD, M_END, M_FLAGS, M_NAME, M_START
     from snapshot import Snapshot
     t0 = time.time()
     b = store.bug(name)
@@ -119,7 +119,7 @@ def study(store, name, detail=False):
     snap.build(False)
     graph = FlowGraph(snap, [f[1] for f in facts])
     label = lambda m: snap.type_facts(snap.m_type[m])[0] + "." + snap.m(m)[M_NAME]
-    cuts, ranks = {}, {}
+    cuts, ranks, gone = {}, {}, set()
     ids = {(snap.path(m), snap.m(m)[M_START], snap.m(m)[M_NAME]): m for m in range(snap.n)}
     out = io.StringIO()
     if "stack" in b:
@@ -177,30 +177,30 @@ def study(store, name, detail=False):
         import zlib
         roots = [m for m in range(snap.n) if snap.path(m) in homes]
         for share in (0, 3, 10, 30, 100):
-            logged = {m for m in good if zlib.crc32(f"{label(m)}/{len(snap.m(m)[2])}".encode()) % 100 < share}
+            logged = {m for m in good if not snap.m(m)[M_FLAGS] & F_CLINIT and zlib.crc32(f"{label(m)}/{len(snap.m(m)[2])}".encode()) % 100 < share}
             kept = prune.possible(graph, roots, logged - ran, logged & ran) & good
             cuts[str(share)] = (len(kept), bool(truth & kept), len(ran & good - kept))
+            gone |= ran & good - kept
             if share in (10, 30):
                 part = graph.slice(starts, known, barred=barred, only=kept | seen | {m for m in range(snap.n) if snap.path(m).startswith("T/")} | {p for ps in graph.implicit.values() for p in ps})
                 inside = sorted([(c, m) for m, c in part.items() if m in kept] + [(c + 1, m) for m, c in graph.silent().items() if m in kept and m not in part])
                 ranks[str(share)] = (next((i + 1 for i, (c, m) in enumerate(inside) if m in truth), 0), len(inside))
-        r_gone = [label(m) for m in ran & good - (prune.possible(graph, roots, set()) & good)][:10]
     track_order = sorted((c, m) for m, c in track.items())
     order = sorted((c, m) for m, c in cost.items() if m in good)
     place = lambda allowed: next((i + 1 for i, (c, m) in enumerate(x for x in order if x[1] in allowed) if m in truth), 0)
     r = {"name": name, "place": place(good), "size": len(order), "ran": len(ran & good), "ran_place": place(ran), "ran_size": sum(1 for _, m in order if m in ran),
          "in_place": next((i + 1 for i, (c, m) in enumerate(inner_order) if m in truth), 0), "in_size": len(inner), "track_place": next((i + 1 for i, (c, m) in enumerate(track_order) if m in truth), 0), "track_size": len(track), "cost": round(min([cost[t] for t in truth if t in cost], default=0), 1),
          "sizes": [sum(1 for c, _ in order if c <= q) for q in (3, 6, 9, 12)],
-         "n": len(good), "cuts": cuts, "ranks": ranks, "gone": r_gone if ran else [],
+         "n": len(good), "cuts": cuts, "ranks": ranks, "gone": [label(m) + "<-" + ",".join(label(u) for u, v in real if v == m)[:200] for m in gone][:10],
          "silent": round(min([silent[t] for t in truth if t in silent], default=0), 1), "ran_truth": bool(truth & ran), "edges": len(real), "lost": [label(u) + " -> " + label(v) for u, v in lost],
          "starts": len(starts), "seconds": round(time.time() - t0, 2)}
     if detail:
         print(json.dumps(r | {"lost": len(lost)}), file=out)
         print("starts", [f"{label(m)}:{line}" for m, line, *_ in starts[:8]], file=out)
         print("cause ", [f"{label(t)} {snap.path(t)}:{snap.m(t)[M_START]} cost {cost.get(t, FAR):.1f}{'' if t in ran or not ran else ' NOT EXECUTED'}" for t in truth], file=out)
-        show = lambda x: x[0] + ":" + (snap.type_facts(x[1][0])[0] + "." + x[1][1] if x[0] == "F" else label(x[1]) + "".join("/" + str(y) for y in x[2:]))
+        show = lambda x: x[0] + ":" + (x[1] if x[0] == "H" else snap.type_facts(x[1][0])[0] + "." + x[1][1] if x[0] == "F" else label(x[1]) + "".join("/" + str(y) for y in x[2:]))
         for t in truth:
-            nodes = [x for x in graph.best if x[0] != "F" and x[1] == t]
+            nodes = [x for x in graph.best if x[0] not in "FH" and x[1] == t]
             if nodes:
                 print("path  ", " < ".join(show(x) for x in graph.why(min(nodes, key=lambda x: graph.best[x]))), file=out)
             elif ran:
@@ -258,6 +258,7 @@ def through_test(graph, u, v):
 
 def known_calls(graph):
     ours = {(c, m) for m, cs in graph.callers.items() for c, _ in cs}
+    ours |= {(c, m) for (c, _), h in graph.enters.items() for m in graph.inner[h]}
     for c, parts in graph.implicit.items():
         ours |= {(c, t) for p in parts for ts in graph.s.targets_of.get(p, ()) for t in ts}
         ours |= {(c, t) for p in parts for t in graph.hidden.get(p, ())} | {(c, t) for p in parts for t in graph.implicit.get(p, ())}
@@ -328,6 +329,7 @@ def split(items, jobs, work):
                 try:
                     got.append(work(n))
                 except Exception:
+                    got.append(f"{n}: {traceback.format_exc().strip().splitlines()[-1]}")
                     traceback.print_exc()
             with os.fdopen(w, "wb") as h:
                 pickle.dump(got, h)
@@ -338,7 +340,10 @@ def split(items, jobs, work):
     for r in pipes:
         with os.fdopen(r, "rb") as h:
             out += pickle.load(h)
-    return out
+    broken = [x for x in out if isinstance(x, str)]
+    if broken:
+        print(f"BROKEN: {len(broken)} of {len(out)} bugs were not studied", *broken[:5], sep="\n   ")
+    return [x for x in out if not isinstance(x, str)]
 
 
 def answer(store, words):
