@@ -24,12 +24,13 @@ def load(path=HERE / "bugs.jsonl.gz"):
 def select(bugs, a):
     return [b for b in bugs.values()
             if (not a.split or b["split"] == a.split) and (not a.set or b["set"] == a.set) and (not a.hard or b["hard"])
+            and (not a.with_observed or b["frame_methods"] + b["log_methods"] > 0)
             and (not a.starter or b["starter"]) and (not a.drop_seen or not b["seen_in_rule_design"])
             and (not a.project or b["project"] == a.project)]
 
 
 def filtered(a):
-    return bool(a.split or a.set or a.hard or a.starter or a.drop_seen or a.project)
+    return bool(a.split or a.set or a.hard or a.with_observed or a.starter or a.drop_seen or a.project)
 
 
 def one(bugs, key):
@@ -161,6 +162,7 @@ def main(argv=None):
     filters.add_argument("--split", choices=["dev", "test"])
     filters.add_argument("--set", choices=["dev7", "sealed", "fresh"])
     filters.add_argument("--hard", action="store_true", help="only bugs whose cause is not in the stack or in a logging method")
+    filters.add_argument("--with-observed", action="store_true", help="only bugs where a frame or a log line was found in the code")
     filters.add_argument("--starter", action="store_true", help="only the bugs of starter.json")
     filters.add_argument("--drop-seen", action="store_true", help="without the bugs that were read while the rules were written")
     filters.add_argument("--project")
