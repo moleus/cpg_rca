@@ -1,5 +1,6 @@
 """Limits of the two theorems of SOUNDNESS.md that are not a matter of one program text. Each part runs the program and then asks the graph.
 
+body:  a new body writes a field that the old one did not touch: the method is in the graph of the changed program only
 stack: the walk follows only the callers of the stack trace, although an earlier run of the same method wrote the value
 roots: pruning starts at the method where the request enters, although the object was created before the request
 exit:  System.exit ends the program before the log line
@@ -91,6 +92,19 @@ ANONYMOUS = """public class Main {
 }
 """
 
+BODY = """public class Main {
+    static String state = "a";
+
+    public static void main(String[] args) {
+        ping();
+        System.out.println(state);
+    }
+
+    static void ping() {
+    }
+}
+"""
+
 
 def built(sources):
     snap = Snapshot([(p, javafacts.parse(s)) for p, s in sources.items()])
@@ -115,6 +129,23 @@ def stack():
     return free, bound
 
 
+def body(tmp):
+    out, reached = [], []
+    for name, text in (("old", BODY), ("new", BODY.replace("ping() {\n", 'ping() {\n        state = "b";\n'))):
+        out.append(run(Path(tmp) / name, text))
+        _, graph, ids = built({"Main.java": text.encode()})
+        line = next(i for i, x in enumerate(text.split("\n"), 1) if "println" in x)
+        reached.append(ids["Main.ping"] in graph.slice([(ids["Main.main"], line, True, 0.0)]))
+    print(f"body: output {out[0]!r} becomes {out[1]!r}; Main.ping in the graph of the old program {reached[0]}, of the new program {reached[1]}")
+    return out[0] != out[1], reached
+
+
+def run(folder, text):
+    folder.mkdir()
+    (folder / "Main.java").write_text(text)
+    return subprocess.run(["java", "-XX:TieredStopAtLevel=1", str(folder / "Main.java")], capture_output=True, text=True, timeout=110).stdout.strip()
+
+
 def roots(tmp):
     folder = Path(tmp) / "program" / "service"
     folder.mkdir(parents=True)
@@ -130,12 +161,7 @@ def roots(tmp):
 
 
 def leave(tmp):
-    out = []
-    for name, text in (("open", EXIT), ("closed", EXIT.replace("return false", "return true"))):
-        folder = Path(tmp) / name
-        folder.mkdir()
-        (folder / "Main.java").write_text(text)
-        out.append(subprocess.run(["java", "-XX:TieredStopAtLevel=1", str(folder / "Main.java")], capture_output=True, text=True, timeout=110).stdout.strip())
+    out = [run(Path(tmp) / name, text) for name, text in (("open", EXIT), ("closed", EXIT.replace("return false", "return true")))]
     snap, graph, ids = built({"Main.java": EXIT.encode()})
     line = next(i for i, x in enumerate(EXIT.split("\n"), 1) if "println" in x)
     reached = ids["Main.closed"] in graph.slice([(ids["Main.main"], line, True, 0.0)])
@@ -144,10 +170,7 @@ def leave(tmp):
 
 
 def frame(tmp):
-    folder = Path(tmp) / "anonymous"
-    folder.mkdir()
-    (folder / "Main.java").write_text(ANONYMOUS)
-    text = subprocess.run(["java", "-XX:TieredStopAtLevel=1", str(folder / "Main.java")], capture_output=True, text=True, timeout=110).stdout.split()
+    text = run(Path(tmp) / "anonymous", ANONYMOUS).split()
     name, method, line = text[0], text[1], int(text[2])
     snap, _, _ = built({"Main.java": ANONYMOUS.encode()})
     m = snap.find_frame(name, method, line)
@@ -158,4 +181,4 @@ def frame(tmp):
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
-        stack(), roots(tmp), leave(tmp), frame(tmp)
+        body(tmp), stack(), roots(tmp), leave(tmp), frame(tmp)
