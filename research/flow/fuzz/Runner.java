@@ -136,7 +136,8 @@ public class Runner {
             return "COMPILE " + b64("plain " + errors);
         }
         int[] none = {-1, 0};
-        Map<String, byte[]> probed = compile(un64(f[2]), errors);
+        String text = un64(f[2]);
+        Map<String, byte[]> probed = compile(text, errors);
         if (probed == null) {
             return "COMPILE " + b64("probed " + errors);
         }
@@ -164,6 +165,9 @@ public class Runner {
                 continue;
             }
             ran.append(from[0]).append(':').append(from[1]).append('=').append(now.ran.toString().replaceAll("[{} ]", "")).append(';');
+            if (text.contains("zz.P.on(" + from[0] + ")")) {
+                continue;                                  // the plain text has the statement that is deleted here, and it can overwrite a value: only pruning is checked
+            }
             long limit = zz.P.steps() * 20 + 3000;
             for (int g = 0; g < groups.length; g++) {
                 search:

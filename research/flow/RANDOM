@@ -1,6 +1,6 @@
-from=800000
-minutes=5
-shrink=6
+from=900000
+minutes=8
+shrink=8
 machines=6
 probe=half
 faults=15

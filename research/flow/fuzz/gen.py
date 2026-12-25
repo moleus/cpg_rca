@@ -1644,7 +1644,7 @@ def pattern(g, c, T, d):
     get = "%s.%s" % (y, f[2] + "()" if f[2] else f[0])
     if way < 0.5 or "B3" in g.off:
         return "%s instanceof %s %s ? %s : %s" % (x, u.path, y, (g.convert(c, get, f[1], T) or g.leaf(c, T)), g.leaf(c, T))
-    if u.kind == "record" and g.chance(0.6):
+    if u.kind == "record" and g.chance(0.6) and ("." not in u.path or "G1" not in g.off):
         return "switch (%s) {\ncase %s(%s %s) -> %s;\ndefault -> %s;\n}" % (x, u.path, g.r.choice(["var", g.tn(f[1])]), y, (g.convert(c, y, f[1], T) or g.leaf(c, T)), g.leaf(c.code(False), T))
     return "switch (%s) {\ncase %s %s -> %s;\ndefault -> %s;\n}" % (x, u.path, y, (g.convert(c, get, f[1], T) or g.leaf(c, T)), g.leaf(c.code(False), T))
 
@@ -2769,6 +2769,29 @@ def w_reference(g, c, h, S, body, d):
     c.out.append("Consumer<%s> %s = %s::%s;\n%s.accept(%s);" % (g.tn(S, True), y, t.path, x, y, h))
 
 
+def gate(g, c):
+    """Something before the log line can prevent it: a return, a throw here or in a called method."""
+    r = g.r
+    never = lambda k: "%s && %s" % (g.atom(g.cond(k, 1)), g.atom(g.cond(k, 1))) if g.chance(0.8) else g.cond(k, 1)
+    way = r.random()
+    if way < 0.35:
+        c.out.append("if (%s) {\nreturn;\n}" % never(c))
+        return
+    fault = "throw new %s(%s);" % (r.choice(["IllegalStateException", "IllegalArgumentException", "UnsupportedOperationException"]), g.leaf(c.code(False), "String"))
+    if way < 0.55 or g.full():
+        c.out.append("if (%s) {\n%s\n}" % (never(c), fault))
+        return
+    t = g.host(c)
+    x = g.mname(t, ["check", "verify", "ensure", "validate"])
+    params, args = g.params_for(c, 1, 2)
+
+    def body(k):
+        k.out.append("if (%s) {\n%s\n}" % (never(k), fault))
+        return None
+    g.define(t, x, params, None, True, body)
+    c.out.append("%s.%s(%s);" % (t.path, x, ", ".join(args)))
+
+
 # ================= the whole program =================
 def build(seed, off=()):
     g = Gen(seed, off)
@@ -2803,7 +2826,31 @@ def build(seed, off=()):
         g.implement(t, 1)
     text = ' + "," + '.join(g.atom(e) for e, _ in parts)
     line = lambda k, s: k.out.append(r.choice(["System.out.println(%s);", "System.out.println(%s);", 'System.out.printf("%%s%%n", %s);']) % ('"r=" + ' + s) + " // LOG")
-    if g.chance(0.4):
+    guarded = "guarded" not in g.off and g.chance(0.5)
+    if guarded and g.chance(0.5):
+        gate(g, c)
+        g.used.add("gate")
+    if guarded and g.chance(0.7):                                      # the statement that prints stands inside anything that can surround a change
+        g.used.add("guarded")
+        if len(parts) == 1:
+            whole, S = parts[0]
+        else:
+            whole, S = text, "String"
+        if not re.fullmatch(r"\w+", whole):
+            whole = g.local(c, S, whole)
+
+        shown = []
+
+        def show(k, h):
+            if shown:                                                  # one log line in the text
+                k.out.append("zz.P.step();")
+                return
+            shown.append(1)
+            if g.chance(0.25):
+                gate(g, k)
+            line(k, h)
+        g.wrap(c, whole, S, show, r.choice([2, 4]))
+    elif g.chance(0.4):
         t = g.host(c)
         x = g.mname(t, ["report", "print", "show"])
         g.define(t, x, [("p%d" % i, T) for i, (_, T) in enumerate(parts)], None, True,

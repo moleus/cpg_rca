@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-G, F, J, S = "flow/flowgraph.py", "flow/flowfacts.py", "scale/javafacts.py", "scale/snapshot.py"
+G, F, P, J, S = "flow/flowgraph.py", "flow/flowfacts.py", "flow/prune.py", "scale/javafacts.py", "scale/snapshot.py"
 EDITS = [
     # values() and valueOf() of an enum give its constants
     (500, G, '''        if call.name in ANY_RESULT:
@@ -200,6 +200,30 @@ CONSTANT = re.compile('''),
                     if t != tid and self.s.m(m)[M_FLAGS] & F_STATIC and self.s.type_facts(t)[1] == "interface":
                         continue
                     if self.takes(m, argc)'''),
+    # javac puts the tables of all switches over enums of one outer class into one class: the first such switch loads all these enums
+    (535, F, '''        if t in LOOPS or t in ("switch_expression", "switch_statement"):
+''', '''        if t == "switch_expression":
+            self.loads.append(("S:" + self.recv(n.child_by_field_name("condition")), ctrl))
+        if t in LOOPS or t in ("switch_expression", "switch_statement"):
+'''),
+    (535, P, '''        owner = {i: f[0] for f, i in s.field_ids.items()}
+''', '''        self.tables, self.top = defaultdict(set), {}
+        for m in range(s.n):
+            for shape, _ in graph.facts(m).loads:
+                t = graph.type_of(m, shape[2:]) if shape[:2] == "S:" else -1
+                if t >= 0 and s.type_facts(t)[1] == "enum":
+                    top = s.m_type[m]
+                    while s.outer(top) >= 0:
+                        top = s.outer(top)
+                    self.tables[top].add(t)
+                    self.top[m] = top
+        owner = {i: f[0] for f, i in s.field_ids.items()}
+'''),
+    (535, P, '''        for t in graph.made_in(m):
+            create(t)''', '''        if m in load.top:
+            new |= load.tables[load.top[m]]
+        for t in graph.made_in(m):
+            create(t)'''),
     # get()[0] = x
     (533, J, '''    if node.type == "field_access" and node.child_by_field_name("object").type not in''', '''    if node.type in ("method_invocation", "parenthesized_expression", "cast_expression"):
         return walk(node, body, f, type_index)

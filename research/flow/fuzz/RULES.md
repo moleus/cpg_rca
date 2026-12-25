@@ -14,6 +14,8 @@ Written before the first result.
    does not claim them. The kind of a dependence is the first of value, throw, caught, implicit, hang that was seen.
 5. An error of pruning: a method that ran is not in `prune.possible`. Three sets of absent lines: none; a random tenth of the methods has a log line; every method has one.
    Only a method that did not run has an absent line.
+   Corrected after the run 51847625957: dependences are not counted from a starting point that deletes a statement. The graph reads the text with the statement, and the
+   statement can overwrite a value (`f = a; f = b;`), so the changed program is not the program of the graph. Pruning is still checked there: fewer calls, same proof.
 6. Precision is not an error: the share of methods in the slice among the methods whose marks were all tried and never changed anything, separately for methods that ran
    and that did not run.
 7. An error counts as new when its reduced program fails for a reason that is not in B1-B29 of `CONSTRUCTS.md`. The reason is a line of the code of the graph, and it is
