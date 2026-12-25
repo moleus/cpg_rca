@@ -88,6 +88,7 @@ class FlowGraph:
         self.static_all = [[n for n, static, wild in f[1][1] if static and wild] for f in snap.files]
         self.invoked = defaultdict(list)       # field -> (method, call) where the object in the field is called
         self.reflected = set()                 # classes that the code names by a literal: reflection can create them
+        self.reflected_in = [set() for _ in parsed]
         for fi, p in enumerate(parsed):
             for x in p[6]:
                 t = snap.type_id.get(x, -1) if "." in x else -1
@@ -95,6 +96,7 @@ class FlowGraph:
                     t = snap.resolve_type(x, snap.first_type[fi])
                 if t >= 0:
                     self.reflected.add(t)
+                    self.reflected_in[fi].add(t)
         self.created = [m for t in self.reflected for m in snap.type_methods[t].get("<init>", ()) if not snap.m(m)[M_FLAGS] & F_CLINIT]
         self.invocable = [m for t in self.reflected for n, ms in snap.type_methods[t].items() if n[0] != "<" for m in ms if snap.m(m)[M_FLAGS] & F_PUBLIC]
         self.open = set()                      # calls whose receiver has a library type: the library method can run as well
@@ -109,7 +111,7 @@ class FlowGraph:
                 if ti >= 0:
                     found = [snap.resolve_type(x, snap.first_type[fi] + ti) for x in names]
                     self.marks[snap.first_type[fi] + ti] = [x for x in found if x >= 0]
-        self.maybe, self.library_methods = [], None
+        self.maybe, self.library_methods, self.made_memo = [], None, {}
         self.imported = {name for exact, _ in snap.imports for name in exact.values()}
         self.asked, self.pending = defaultdict(set), []   # library type -> (method, arity) that the project calls on it
         for mid in range(snap.n):
@@ -128,7 +130,7 @@ class FlowGraph:
                     self.implicit[c] += parts
                 if not first:
                     for up in snap._supers(tid)[:1]:
-                        self.implicit[c] += snap._own(up, "<init>", 0)
+                        self.implicit[c] += self.construct(up, 0)
         self.lib, self.entry_memo, self.hidden = {}, {}, {}
         self.inside = defaultdict(set)         # method -> classes declared inside it
         for t, m in self.encl.items():
@@ -191,8 +193,7 @@ class FlowGraph:
         written, _, at = self.typed(mid, c.where)
         t = self.named(written, at, mid) if written and at >= 0 else -1
         if name == "<init>":
-            own = [m for m in s.type_methods[t].get("<init>", ()) if not s.m(m)[M_FLAGS] & F_CLINIT] if t >= 0 else []
-            return self.choose(mid, c, t, [m for m in own if self.takes(m, argc)], False)
+            return self.fitting(mid, c, self.construct(t, argc)) if t >= 0 else []
         if written.endswith("[]"):
             return []
         if t >= 0:
@@ -232,6 +233,18 @@ class FlowGraph:
         for mid, i, lib, c, name, argc in self.pending:
             if self.like.get(lib):
                 self.s.targets_of[mid][i] = self.fitting(mid, c, self.foreign(lib, name, argc))
+
+    def construct(self, tid, argc):
+        """What a constructor call runs. A class without a constructor runs its field initializers and the constructor of its superclass."""
+        ms = self.s.type_methods[tid].get("<init>", ())
+        own = [m for m in ms if not self.s.m(m)[M_FLAGS] & F_CLINIT]
+        if own:
+            return [m for m in own if self.takes(m, argc)]
+        out = list(ms)
+        for up in self.s._supers(tid):
+            if self.s.type_facts(up)[1] != "interface":
+                out += self.construct(up, 0 if self.s.type_facts(tid)[1] != "anonymous" else argc)
+        return out
 
     def takes(self, m, argc):
         """Can the method be called with this number of arguments?"""
@@ -602,8 +615,18 @@ class FlowGraph:
                 out += self.entries(u)
             elif not receiver:
                 out += [m for x in ("iterator", "size", "toArray", "entrySet", "get", "contains", "isEmpty", "keySet") for m in self.declared(u, x, -1)] + self.iteration(u)
+        listed = {lib} | set(JDK.get(lib, "").split())
+        if not args and listed & {"Collection", "Map"}:
+            args = (("Object", ()),)
+        if call in ("add", "addAll", "get", "set", "put") and receiver and "List" in listed:
+            return out                                # a list compares its elements only when it looks for one of them
         if call not in QUIET:
             for a in args:
+                if a[0] == "Object" or a[0] and self.bound(a[0], at, mid):
+                    if call in KEYED or call in ("addAll", "putAll", "<init>", "containsAll", "sort") or call in TEXT:
+                        for x in ("equals", "hashCode", "compareTo") if call not in TEXT else ("toString",):
+                            out += self.on_objects(x)
+                    continue
                 u = self.named(a[0], at, mid) if a[0] else -1
                 if u >= 0:
                     for x in ("equals", "hashCode", "compareTo") if call not in TEXT else ("toString",):
@@ -1136,11 +1159,14 @@ class FlowGraph:
 
     def made_in(self, mid):
         """Project classes whose objects the method creates, anonymous ones included."""
+        if mid in self.made_memo:
+            return self.made_memo[mid]
         out = set(self.inside.get(mid, ()))
         for c in self.facts(mid).calls.values():
             if c.name == "<init>" and c.where[:1] in "TN" and c.where:
                 out.add(self.type_of(mid, c.where))
-        return out - {-1}
+        self.made_memo[mid] = out = out - {-1}
+        return out
 
     def go_U(self, cost, mid, k):
         """The object passed as parameter k is code: find who runs it."""

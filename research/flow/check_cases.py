@@ -24,7 +24,7 @@ def owner(snap, path, line):
 def check(folder):
     sources = {str(p.relative_to(folder)): p.read_bytes() for p in sorted(folder.rglob("*.java"))}
     snap = Snapshot([(p, javafacts.parse(s)) for p, s in sources.items()])
-    snap.build()
+    snap.build(False)
     graph = FlowGraph(snap, [flowfacts.parse(s) for s in sources.values()])
     marks = {"LOG": [], "CAUSE": [], "NOT": []}
     for path, s in sources.items():

@@ -1,59 +1,97 @@
 """Remove from the call graph what cannot have run, given the log lines that are present and absent.
 
-A method that writes a log line on every run and whose line is absent did not run. A method that can be entered only through such methods did not run.
-Everything else stays: a method is removed only with a proof. The proof needs a complete call graph and a complete log of the request.
+Three proofs that a method did not run:
+1. it writes a log line on every run and the line is absent;
+2. every way to enter it goes through methods that did not run;
+3. it is a method of an object, and no method that may have run creates an object of its class or of a subclass.
+Everything else stays. The proofs need a complete call graph and a complete log of the request.
 """
+
+from collections import defaultdict
+
+from javafacts import F_STATIC, M_CALLS, M_FLAGS, M_NAME
 
 
 def callees(graph, mid):
     """Everything a method can enter: calls, constructors, calls made by the library or the language."""
-    out = set()
-    for ts in graph.s.targets_of.get(mid, ()):
-        out.update(ts)
-    out.update(graph.implicit.get(mid, ()))
-    out.update(graph.hidden.get(mid, ()))
-    for i in graph.facts(mid).calls:
-        out.update(graph.lib.get((mid, i), ()))
-    return out
+    memo = graph.__dict__.setdefault("callee_memo", {})
+    if mid not in memo:
+        out = set()
+        for ts, call in zip(graph.s.targets_of.get(mid, ()), graph.s.m(mid)[M_CALLS]):
+            if call[3][:1] != "@":                    # an anonymous class is created here, its methods run when somebody calls them
+                out.update(ts)
+        out.update(graph.implicit.get(mid, ()))
+        out.update(graph.hidden.get(mid, ()))
+        for i in graph.facts(mid).calls:
+            out.update(graph.lib.get((mid, i), ()))
+        memo[mid] = out
+    return memo[mid]
 
 
-def loading(graph):
-    """What runs when a class is loaded, and the classes whose fields a method reads: {class: methods}, {method: classes}."""
-    s = graph.s
-    first = {}
-    for t, ms in enumerate(s.type_methods):
-        run = ms.get("<clinit>", []) + (ms.get("<init>", []) if s.type_facts(t)[1] == "enum" else [])
-        if run:
-            first[t] = run
-    owner = {i: f[0] for f, i in s.field_ids.items()}
-    reads = {}
-    for m, f in s.reads.tolist():
-        reads.setdefault(m, set()).add(owner[f])
-    return first, reads
+class Loading:
+    """What runs when a class is loaded, which classes a method loads, and which classes it creates."""
+
+    def __init__(self, graph):
+        s = graph.s
+        self.first = {}
+        for t, ms in enumerate(s.type_methods):
+            run = ms.get("<clinit>", []) + (ms.get("<init>", []) if s.type_facts(t)[1] == "enum" else [])
+            if run:
+                self.first[t] = run
+        owner = {i: f[0] for f, i in s.field_ids.items()}
+        self.reads = defaultdict(set)
+        for m, f in s.reads.tolist():
+            self.reads[m].add(owner[f])
+        self.free = [bool(s.m(m)[M_FLAGS] & F_STATIC) or s.m(m)[M_NAME][0] == "<" or s.type_facts(s.m_type[m])[1] in ("interface", "annotation", "enum")
+                     for m in range(s.n)]
 
 
 def possible(graph, roots, absent, seen=()):
     """Methods that may have run. roots: where the request enters. absent: methods whose log line is missing. seen: methods known to have run.
 
     A stronger rule, "a method that has to call an absent one did not run", is wrong: an exception can end it before that call. On 177 bugs it lost 7 causes."""
-    first, reads = loading(graph)
-    dead, kept, front, classes = set(absent) - set(seen), set(), list(roots) + list(seen), set()
-    made = set()
+    if "loading" not in graph.__dict__:
+        graph.loading = Loading(graph)
+    s, load = graph.s, graph.loading
+    dead, kept, classes, made, files = set(absent) - set(seen), set(), set(), set(), set()
+    waiting = defaultdict(list)                       # class -> its methods that somebody calls, while no object of the class exists
+    front = list(roots) + list(seen)
+    sure = set(front)
+
+    def create(t):
+        for u in graph.line(t):
+            if u not in made:
+                made.add(u)
+                front.extend(waiting.pop(u, ()))
+
+    for m in sure:
+        create(s.m_type[m])
     while front:
         m = front.pop()
         if m in kept or m in dead:
             continue
+        home = s.m_type[m]
+        if not load.free[m] and home not in made:
+            waiting[home].append(m)
+            continue
         kept.add(m)
         front += callees(graph, m) - kept
+        if s.m(m)[M_NAME] == "<init>":
+            create(home)
         for t in graph.made_in(m):
-            if t not in made:
-                made.add(t)
-                front += graph.entries(t)  # the library can call what a new object overrides
-        new = {graph.s.m_type[m]} | reads.get(m, set())
+            create(t)
+            front += graph.entries(t)                 # the library can call what a new object overrides
+        fi = s.m_file[m]
+        if fi not in files:                           # a class named by a literal can be created by reflection or replaced by a stub
+            files.add(fi)
+            for t in graph.reflected_in[fi]:
+                for u in graph.tree(t):
+                    create(u)
+        new = {home} | load.reads.get(m, set())
         while new:
             t = new.pop()
             if t not in classes:
                 classes.add(t)
-                front += first.get(t, [])
-                new.update(graph.s._supers(t))
+                front += load.first.get(t, [])
+                new.update(s._supers(t))
     return kept

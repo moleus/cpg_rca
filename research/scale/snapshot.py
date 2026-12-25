@@ -309,8 +309,14 @@ class Snapshot:
             out.append((call, ts))
         return out
 
-    def build(self):
-        """Arrays of call edges and field accesses."""
+    def anonymous(self, tid, call):
+        if call[3][:1] != "@":
+            return []
+        own = self.type_methods[self.first_type[self.types[tid][0]] + int(call[3][1:])]
+        return [t for ms in own.values() for t in ms]
+
+    def build(self, calls=True):
+        """Arrays of call edges and field accesses. Without calls only the fields: FlowGraph finds the calls itself."""
         src, dst, w = [], [], []
         field_ids, fr, fw = {}, [], []
         self.targets_of = {}
@@ -318,7 +324,7 @@ class Snapshot:
             m, tid = self.m(mid), self.m_type[mid]
             seen = {}
             if m[M_CALLS]:
-                resolved = self.calls_of(mid)
+                resolved = self.calls_of(mid) if calls else [(c, self.anonymous(tid, c)) for c in m[M_CALLS]]
                 self.targets_of[mid] = [ts for _, ts in resolved]
                 for call, ts in resolved:
                     if ts:

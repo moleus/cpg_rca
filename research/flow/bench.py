@@ -113,7 +113,7 @@ def study(store, name, detail=False):
     b = store.bug(name)
     facts = [store.facts(s) for _, s in b["files"]]
     snap = Snapshot([(p, f[0]) for (p, _), f in zip(b["files"], facts)])
-    snap.build()
+    snap.build(False)
     graph = FlowGraph(snap, [f[1] for f in facts])
     label = lambda m: snap.type_facts(snap.m_type[m])[0] + "." + snap.m(m)[M_NAME]
     cuts = {}
@@ -144,6 +144,8 @@ def study(store, name, detail=False):
                     starts.append((m, 0, True, 0.0))
                     seen.add(m)
         homes = {snap.path(m) for m in seen}
+        test = snap.type_id.get(b["trigger"][0], -1)
+        homes |= {snap.files[snap.types[t][0]][0] for t in (graph.line(test) if test >= 0 else ())}
         barred = {m for m in range(snap.n) if snap.path(m).startswith("T/") and snap.path(m) not in homes}
         cost = graph.slice(starts, known, barred=barred)
         skip = set()
@@ -209,7 +211,7 @@ def calls(store, name):
     b = store.bug(name)
     facts = [store.facts(s) for _, s in b["files"]]
     snap = Snapshot([(p, f[0]) for (p, _), f in zip(b["files"], facts)])
-    snap.build()
+    snap.build(False)
     graph = FlowGraph(snap, [f[1] for f in facts])
     label = lambda m: snap.type_facts(snap.m_type[m])[0] + "." + snap.m(m)[M_NAME]
     ids = {(snap.path(m), snap.m(m)[M_START], snap.m(m)[M_NAME]): m for m in range(snap.n)}
@@ -269,12 +271,15 @@ def summary(rs, before):
                      f"walk inside the executed methods: reached {sum(r['in_place'] > 0 for r in rs)}, first 1/5/10/30/100: {hits('in_place')}, median {med('in_size')}; "
                      f"walk along the calls that happened: reached {sum(r['track_place'] > 0 for r in rs)}, first 1/5/10/30/100: {hits('track_place')}, median {med('track_size')}; "
                      f"executed holds the cause {sum(r['ran_truth'] for r in rs)}; real calls {e}, lost {l} ({l / max(e, 1):.1%})")
+        rs, everyone = [r for r in rs if r["cuts"]], rs
+        n = len(rs)
         for k in rs[0]["cuts"]:
             lines.append(f"   log lines in {k:>4s} % of methods: median {sorted(r['cuts'][k][0] for r in rs)[n // 2]} of {med('n')} methods stay, cause stays in {sum(r['cuts'][k][1] for r in rs)}, "
                          f"executed methods removed by mistake {sum(r['cuts'][k][2] for r in rs)} of {sum(r['ran'] for r in rs)}")
         lines.append("   executed but unreachable: " + str(collections.Counter(x for r in rs for x in r["gone"]).most_common(12)))
         for k, v in collections.Counter(x for r in rs for x in set(r["lost"])).most_common(12):
             lines.append(f"   {v:4d} {k}")
+        rs = everyone
     miss = [r["name"] for r in rs if not r["place"]]
     lines.append("not reached: " + " ".join(miss))
     if before:
@@ -326,7 +331,7 @@ def answer(store, words):
     last = STATE / "last.json"
     before = json.loads(last.read_text()) if last.exists() else {}
     if command == "calls":
-        names = args or (HERE / "CALLS.txt").read_text().split()
+        names = [n for n, (_, size) in store.bugs.items() if n in args or n.split("-")[0] in args and size <= store.limit] if args else (HERE / "CALLS.txt").read_text().split()
         rs = split(names, min(4, len(names)), lambda n: calls(store, n))
         seen = {}
         for name, _, lost in rs:
