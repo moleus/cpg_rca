@@ -1,6 +1,6 @@
-from=100000
+from=200000
 minutes=2
-shrink=5
-machines=5
-off=
+shrink=6
+machines=6
+off=B1,B4,B5,N1
 task=run
