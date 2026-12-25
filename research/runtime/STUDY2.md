@@ -290,3 +290,14 @@ Comparing a failing run with normal runs is an old idea (spectrum-based fault lo
 Top-10 328. TAS: 176 / 173 and 437 / 440, Top-10 won / lost 136/27 and 139/27, p below 1e-17, by project 0.0001. The gain over the known formula comes from joining it
 with the stack, the message and the entry point in one trained ranker. TA, which needs no normal runs, is also above Ochiai: 378 / 376, p = 0.001, by project 0.005. T, without any
 recorded run, is below it: 252 / 250. Part of the gain may be the breaking of ties, which count at the worst rank for Ochiai; that part is not measured.
+
+## Only a part of the methods is recorded (written before the run)
+
+With the complete record of the failing run the graph adds nothing. In production a complete record is not affordable. Question: does the graph restore what the
+unrecorded methods did? `partial.py`: 3, 10 or 30 % of the methods are recorded (chosen by a hash of the name, the same in all runs and bugs of a project; another choice in
+seed set 2), or only the methods called from another package (`pkg`). A recorded method gives: executed or not in the failing run, share of normal runs that execute it.
+`flat`: these facts and their summary over the class, file and package, no edges. `graph`: also the static graph and the facts of callers and callees, distances from executed
+methods, a walk from suspicious methods. `mixed`: as `graph` with the edge targets exchanged inside one file. Same 818 bugs, 620 hard, Top-10, two seed sets.
+Primary: `graph_p10` against `flat_p10`, exact McNemar p < 0.05 in both seed sets and sign flips by project p < 0.05 in at least one.
+Expected: gain at 10 % at least 20 bugs net; gain at `pkg` at least 15; the gain at 30 % is smaller than at 3 %; `mixed_p10` keeps less than half of the gain at 10 %.
+Each expectation is refuted if it fails in both seed sets; the primary one if it fails in either.
