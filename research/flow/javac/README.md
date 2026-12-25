@@ -68,3 +68,5 @@ Choices of the graph, not defects: fields in `case` labels are not read (7,698 +
 statement (87); all overloads are kept when an argument type is unknown (the right one is among them in 614 of 624 production calls with an extra overload).
 Effects of the comparison: an annotated enum constant has another line in `javac` (24 unpaired calls); enum constants without arguments have no call in the
 graph and no text to reach.
+
+The table for every bug is in `RESULT.txt`.
