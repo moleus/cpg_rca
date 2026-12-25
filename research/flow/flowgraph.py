@@ -2069,10 +2069,11 @@ class FlowGraph(JdkTyping):
             return                                              # a removed method did not run: nothing is read from it
         F = self.facts(mid)
         line = max([line] + [last + 1 for first, last in F.loops if first <= line <= last])
-        done = self.before.get(mid, 0)
+        seen = self.before.setdefault(mid, [])                  # (line, cost) looked at before
+        done = max((l for l, c in seen if c <= cost), default=0)      # a cheaper visit has to look again: the order of the walk must not matter
         if line <= done:
             return
-        self.before[mid] = line
+        seen[:] = [(l, c) for l, c in seen if l > line or c < cost] + [(line, cost)]
         for i, c in F.calls.items():
             if done <= c.line < line:
                 self.failure(mid, i, cost + STEP["before"] - STEP["raise"], up)
