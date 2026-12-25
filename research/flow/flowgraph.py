@@ -1483,7 +1483,7 @@ class FlowGraph:
                 if (mid, i) not in self.open:
                     continue                           # otherwise the object may be a library one: writer.write() on a StringWriter
             content = frozenset().union(*c.args)
-            if self.on_this(mid, i, c) and c.name.startswith(MUTATORS):
+            if self.on_this(mid, i, c) and (c.name == "<init>" or c.name.startswith(MUTATORS)):
                 self.note(("F", (self.s.m_type[mid], THIS)), (mid, content, c.ctrl, True, c.line))
             if c.root and (c.bare or c.name.startswith(MUTATORS)):
                 for p in self.holders(mid, c.root):
@@ -1496,7 +1496,9 @@ class FlowGraph:
 
     def on_this(self, mid, i, c):
         """A call of an inherited library method on the object itself."""
-        return not c.root and c.where in ("", "^") and c.name != "<init>" and (mid, i) in self.open
+        if c.name == "<init>":                              # super(x) of a library class
+            return c.where == "^" and not self.targets(mid, i)
+        return not c.root and c.where in ("", "^") and (mid, i) in self.open
 
     def note(self, place, change):
         if place[0] == "F":
@@ -1521,6 +1523,8 @@ class FlowGraph:
                     out |= self.holders(m, r, seen)
             return out
         F = self.facts(mid)
+        if root[0] == "t":                                  # the object itself: what its library parent keeps
+            return {("F", (self.s.m_type[mid], THIS))}
         if root[0] == "c" and F.calls.get(root[1]) and F.calls[root[1]].name == "<init>":
             if not self.targets(mid, root[1]):
                 for r in F.calls[root[1]].roots:
@@ -1834,7 +1838,7 @@ class FlowGraph:
         else:
             tid = self.s.m_type[mid] if self.on_this(mid, i, c) else -1
         for u in self.line(tid) if tid >= 0 else ():
-            if (u, THIS) in self.writers:
+            if (u, THIS) in self.writers or ("F", (u, THIS)) in self.passed:
                 self.push(("F", (u, THIS)), cost + STEP["field"])
 
     def go_G(self, cost, g):

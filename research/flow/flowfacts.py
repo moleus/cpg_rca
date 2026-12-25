@@ -822,7 +822,8 @@ class Method:
             where = self.recv(o) if o is not None else ""
         plain = n.type in ("method_invocation", "method_reference")
         self.calls[i] = Call(text(name) if name is not None and n.type == "method_invocation" else "<ref>" if n.type == "method_reference" else "<init>",
-                             where, base, tuple(values), ctrl, self.root(o) if o is not None and plain else None, tuple(self.root(x) for x in args),
+                             where, base, tuple(values), ctrl, self.root(o) if o is not None and plain else None,
+                             tuple(("t",) if x.type == "this" else self.root(x) for x in args),
                              tuple(self.recv(x) for x in args), bare, (name or n).start_point[0] + 1, explicit_type_arguments(n))
 
     def owner(self, n):
