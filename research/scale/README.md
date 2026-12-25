@@ -108,6 +108,9 @@ The measure was defined after the test, so it was checked on two sets that took 
 The rankers of the second list were fitted on other repositories only. The graph features of the first list were developed on the seven repositories.
 The pooling was registered when the result of the fresh part was known, so the independent evidence is the second row; corrected for two attempts its p is 0.017.
 
+Sensitivity on the same 768 bugs (`PARAMS.json`: tree size, rounds, learning rate, sample of false candidates, loss, seeds, 600 to 2,675 bugs to learn from; 16 settings): the graph
+is ahead in all of them, no graph needs x1.3 to x1.7 methods with 10 new ones and x1.3 to x1.6 with 30. p < 0.05 in 15 of 16 and in 16 of 16 settings.
+
 For the first list the saving is smaller: 1,540 against 1,456 of 3,824 bugs with 30 methods, x1.20 [1.13; 1.27].
 
 The gain sits in Top-10; Top-1 to Top-5 do not differ between the two chains of two readings. Two readings show 70 methods instead of 30, so compare them

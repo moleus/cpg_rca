@@ -190,3 +190,6 @@ proxy for the cause. Reports come from users, developers and test runs.
     Closeness to the answers against its permuted control alone: 79 and 71, p = 0.29, not proved here either.
 35. Sensitivity, descriptive, no new calls of the model: the second lists of 30 and 34 again with other parameters of the ranker, other seeds, another loss and fewer
     bugs to learn from (`PARAMS.json`), one change at a time. All rows are reported. The frozen parameters stay the result.
+36. Result of 35, 768 bugs, 16 settings: the list with the graph covers more bugs in every setting. 10 new methods: 104 to 126 against 79 to 96, p below 0.05 in 15 of 16
+    (0.061 with 50 false candidates per bug), no graph needs x1.3 to x1.7 methods. 30 new methods: 192 to 236 against 161 to 192, p at most 0.019, x1.3 to x1.6. The frozen
+    setting is among the best, so the range is the fair statement.
