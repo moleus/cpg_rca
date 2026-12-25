@@ -353,7 +353,7 @@ class FlowGraph(JdkTyping):
         """Can at least one of the methods take the arguments?"""
         if c.name == "<ref>":
             return True
-        given = [self.typed(mid, x) for x in c.shapes]
+        given = [self.argument(mid, x, 0) for x in c.shapes]
         return any(self.rank(mid, c, given, m) for m in ms)
 
     def construct(self, tid, argc):
@@ -516,7 +516,7 @@ class FlowGraph(JdkTyping):
         n = len(c.shapes)
         if len({self.s.m(m)[M_PARAMS] for m in ms}) < 2:
             return ms
-        given = [self.typed(mid, x) for x in c.shapes]
+        given = [self.argument(mid, x, 0) for x in c.shapes]
         ranks = {}
         for m in ms:
             r = self.rank(mid, c, given, m)
@@ -1462,7 +1462,7 @@ class FlowGraph(JdkTyping):
                 return F.types[rest], F.args.get(rest, ()), tid
             if rest in F.hints:
                 got = self.typed(mid, F.hints[rest], depth + 1)
-                if got[0]:
+                if got[0] or got[2] == -2:
                     return got
             for d in F.defs.get(rest, ()):
                 code = [a for a in d.atoms if a[0] == "i"]

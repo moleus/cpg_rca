@@ -40,6 +40,9 @@ def written(full):
     return name[10:] if name.startswith("java.lang.") and "." not in name[10:] else name
 
 
+UNKNOWN = ("", (), -2)       # surely not decided by the object that the method is called on
+
+
 class Unknown(Exception):
     pass
 
@@ -245,8 +248,9 @@ class JdkTyping:
             return none
         t = jdk.table()
         given = [self.argument(mid, x, depth + 1) if x[:1] != "\\" else ("λ", (), at) for x in call.shapes]
-        found = []
+        found, static = [], True
         for declarer, m, ps in self.applicable(mid, full, call.name, given):
+            static = static and "s" in m[3]
             if j >= len(ps):
                 continue
             base, inner = jdk.split(ps[j].lstrip("+-"))
@@ -264,7 +268,9 @@ class JdkTyping:
                 found.append(self.from_table(self.filled(param, env, method_variables), values, dict(t.get(declarer)[1]) | method_variables, at))
             except Unknown:
                 return none
-        return found[0] if found and all(x[0] == found[0][0] for x in found) else none
+        if found and found[0][0] and all(x[0] == found[0][0] for x in found):
+            return found[0]
+        return UNKNOWN if static and found else none             # Collectors.toMap(x -> ...): x is no element of Collectors
 
     def argument(self, mid, shape, depth):
         """Type of an argument; a method reference is a function like a lambda, not the value that the method returns."""
