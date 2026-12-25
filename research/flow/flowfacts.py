@@ -125,7 +125,8 @@ class Method:
             params = tuple(self.declare(x, ty) for x, ty in javafacts.parameters(node.parent))
             self.assign_components(params, node)
         if node.parent is not None and node.parent.type == "formal_parameters" and node.parent.parent.type == "record_declaration":
-            name = next(x for x, _ in javafacts.parameters(node.parent.parent) if x in text(node).split()[-1])    # the accessor
+            components = [x for x in node.parent.named_children if x.type in ("formal_parameter", "spread_parameter")]
+            name = javafacts.parameters(node.parent.parent)[[x.id for x in components].index(node.id)][0]        # the accessor
             self.returns.append(Def(frozenset([("f", "", name)]), (), node.start_point[0] + 1))
         if node.type in ("method_declaration", "constructor_declaration", "compact_constructor_declaration"):
             holder = node if node.type != "compact_constructor_declaration" else node.parent.parent
