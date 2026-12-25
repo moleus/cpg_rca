@@ -1,6 +1,6 @@
 """One line of numbers per commit on the quick bugs: what every rule of the walk costs and gives.
 
-usage: steps.py <base commit> <packs glob> <out.json>"""
+usage: steps.py <base commit | commit,commit,...> <packs glob> <out.json>"""
 import glob, json, os, resource, subprocess, sys, tempfile, time
 from pathlib import Path
 
@@ -27,10 +27,10 @@ json.dump(dict(bench.split(open(names).read().split(), 3, record)), open(out, "w
 def main():
     base, packs, out = sys.argv[1:]
     git = lambda *a: subprocess.run(["git", "-C", str(HERE), *a], check=True, capture_output=True, text=True).stdout
-    commits = [base] + git("log", "--reverse", "--format=%h", base + "..HEAD", "--", ".", "../scale").split()
+    commits = base.split(",") if "," in base else [base] + git("log", "--reverse", "--format=%h", base + "..HEAD", "--", ".", "../scale").split()
     rows, done = [], {}
     for c in commits:
-        key = "".join(git("ls-tree", c, "../flow/flowgraph.py", "../flow/flowfacts.py", "../flow/prune.py", "../scale/javafacts.py", "../scale/snapshot.py").split())
+        key = "".join(git("ls-tree", c, "../flow/flowgraph.py", "../flow/flowfacts.py", "../flow/prune.py", "../scale/javafacts.py", "../scale/snapshot.py", "../flow/jdktyping.py", "../flow/jdk.py", "../flow/jdk.zip").split())
         if key not in done:
             with tempfile.TemporaryDirectory() as d:
                 subprocess.run(f"git -C '{HERE.parent.parent}' archive {c} research/flow research/scale | tar x -C '{d}'", shell=True, check=True)
@@ -38,7 +38,9 @@ def main():
                 (code / "bench.py").write_bytes((HERE / "bench.py").read_bytes())
                 (code / "worker.py").write_text(WORKER)
                 env = dict(os.environ, BENCH_VIEW="line", BENCH_STATE=tempfile.mkdtemp())
-                subprocess.run([sys.executable, str(code / "worker.py"), str(code), packs, os.environ.get("STEPS_BUGS", str(HERE / "QUICK.txt")), d + "/r.json"], check=True, env=env)
+                if subprocess.run([sys.executable, str(code / "worker.py"), str(code), packs, os.environ.get("STEPS_BUGS", str(HERE / "QUICK.txt")), d + "/r.json"], env=env).returncode:
+                    print(c, "does not run with the bench of this commit", flush=True)
+                    continue
                 done[key] = json.loads(Path(d, "r.json").read_text())
         rows.append({"commit": c, "title": git("log", "-1", "--format=%s", c).strip(), "bugs": done[key]})
         Path(out).write_text(json.dumps(rows))
