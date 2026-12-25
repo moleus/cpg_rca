@@ -1657,7 +1657,7 @@ class FlowGraph:
             self.touch(m, cost + extra)
             self.atoms(m, atoms, cost + extra, up if place[0] == "L" else True)
             self.conditions(m, ctrl, cost + extra, up if place[0] == "L" else True)
-            if place[0] == "F":
+            if place[0] == "F" and not self.static_initializer(m):
                 self.push(("E", m), cost + extra + STEP["run"])
         for m, i, k in self.passed.get(place, ()):
             for t in self.targets(m, i):
@@ -1667,6 +1667,9 @@ class FlowGraph:
                     self.touch(m, cost + extra)
                     self.atoms(m, frozenset().union(*c.args), cost + STEP["out"], up if place[0] == "L" else True)
                     self.conditions(m, c.ctrl, cost + STEP["out"], up if place[0] == "L" else True)
+
+    def static_initializer(self, mid):
+        return self.s.m(mid)[M_FLAGS] & (F_CLINIT | F_STATIC) == F_CLINIT | F_STATIC
 
     def go_M(self, cost, mid, k):
         ps = self.facts(mid).params
