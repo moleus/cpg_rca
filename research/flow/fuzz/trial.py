@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Trial corrections of the causes that the random programs found: they prove a cause and let the check look behind it. They are not proposed as final code.
+639 and 642 alone add losses, because the type is then unknown and takes the wrong way of 608, 643 and 645: use these five together.
 
 trial.py DEST [cause ...]      a copy of the graph code (flow, scale) in DEST with all corrections or only with those of the named causes
 The key is the number of the program in ../cases that shows the cause."""
@@ -11,6 +12,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 G, F, P, T, J, S = "flow/flowgraph.py", "flow/flowfacts.py", "flow/prune.py", "flow/jdktyping.py", "scale/javafacts.py", "scale/snapshot.py"
 EDITS = [
+    # X of the parent Box<X> is String in class Name extends Box<String>, for get() and super.get()
+    (648, G, '''            elif self.bound(var, at, -1) and call.where not in ("", "^"):
+                r = self.typed(mid, call.where, depth + 1)
+''', '''            elif self.bound(var, at, -1) and (call.where not in ("", "^") or s.m_type[t] != tid):
+                r = self.typed(mid, "" if call.where == "^" else call.where, depth + 1)
+'''),
     # the pattern on the right side of an assignment declares its variable before the value is read
     (646, F, '''            left, right = n.child_by_field_name("left"), n.child_by_field_name("right")
             atoms = self.uses(right)
@@ -22,8 +29,8 @@ EDITS = [
     (645, G, '''        if call.name in RECAST:
 ''', '''        if call.name in RECAST and call.name != "collect":
 '''),
-    # several methods found by the name only, with different results: seed 138, hidden behind 643
-    (646, G, '''        if ts and (mid, i) not in self.open:
+    # several methods found by the name only, with different results: seed 138, seen only after 643
+    (608, G, '''        if ts and (mid, i) not in self.open:
             t = ts[0]
 ''', '''        if ts and (mid, i) not in self.open and not ((mid, i) in self.unknown_calls and len({s.m(t)[M_RET] for t in ts}) > 1):
             t = ts[0]
