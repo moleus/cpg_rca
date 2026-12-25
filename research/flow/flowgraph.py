@@ -106,6 +106,8 @@ HOOKS = frozenset(hook for hooks in SERIAL.values() for hook in hooks)      # (n
 JAVA_LANG = {"Object", "Thread", "Exception", "RuntimeException", "Error", "Throwable", "Number", "Enum", "Record", "ClassLoader", "IllegalArgumentException",
              "IllegalStateException", "UnsupportedOperationException", "ThreadLocal", "InheritableThreadLocal", "SecurityManager"}
 SETTER = re.compile(r"set[A-Z].*")
+OBJECT_STREAMS = {"ObjectInputStream", "ObjectInput", "ObjectOutputStream", "ObjectOutput"}
+SERIALIZERS = {"MarshalledObject", "SealedObject", "SignedObject"}      # of the JDK: the constructor writes the object, get and getObject read it
 STREAMS = {"readObject": "read", "readUnshared": "read", "defaultReadObject": "read", "writeObject": "write", "writeUnshared": "write", "defaultWriteObject": "write"}
 
 
@@ -880,14 +882,14 @@ class FlowGraph:
             elif name in ("invoke", "invokeExact", "invokeWithArguments") and self.typed(mid, c.where)[0].split(".")[-1] in ("Method", "MethodHandle"):
                 made = self.created if self.typed(mid, c.where)[0].endswith("MethodHandle") else []
                 found[self.group(list(dict.fromkeys(self.invocable + made)))] = None
-            elif name in STREAMS and self.typed(mid, c.where)[0].split(".")[-1] in ("", "ObjectInputStream", "ObjectInput", "ObjectOutputStream", "ObjectOutput"):
+            elif name in STREAMS and self.is_stream(mid, c.where):
                 found[self.streams[STREAMS[name]]] = None
                 if STREAMS[name] == "read":
                     self.revives.add(mid)
             ways = () if self.targets(mid, i) else self.serializes(mid, c, name)
             for way in ways:
                 found[self.streams[way]] = None
-            if ways and ("deserializ" in name.lower() or name in ("clone", "get")):
+            if "read" in ways and ("deserializ" in name.lower() or name in ("clone", "get", "getObject")):
                 self.revives.add(mid)
             for x in dict.fromkeys(c.shapes + (c.where,) if name != "<init>" else c.shapes):
                 found.update(dict.fromkeys(self.touched(mid, name, x, x is c.where)))
@@ -900,10 +902,19 @@ class FlowGraph:
                 for g in found:
                     self.group_callers[g].append((mid, i))
 
+    def is_stream(self, mid, shape):
+        """Can the receiver be an object stream? By its library parents, and an unknown type can be one."""
+        written, _, at = self.typed(mid, shape)
+        t = self.named(written, at, mid) if written and at >= 0 else -1
+        names = self.lib_ups(t) if t >= 0 else {written.split(".")[-1]}
+        return not written or bool(names & OBJECT_STREAMS)
+
     def serializes(self, mid, c, name):
         """Ways in which a library call writes and reads objects without a stream of the program: SerializationUtils.clone, MarshalledObject.get."""
         owner = self.typed(mid, c.where)[0].split(".")[-1] if c.where else ""
-        if "serializ" not in f"{name} {owner}".lower() and owner != "MarshalledObject":
+        if owner in SERIALIZERS:
+            return ("write",) if name == "<init>" else ("read",) if name in ("get", "getObject") else ()
+        if "serializ" not in f"{name} {owner}".lower():
             return ()
         return "read", "write"
 
