@@ -2055,6 +2055,7 @@ class FlowGraph(JdkTyping):
                         self.atoms(mid, call.recv.union(*call.args), cost + STEP["raise"], up)
                         self.conditions(mid, call.ctrl, cost + STEP["raise"], up)
             elif k == "s":
+                self.record_fields(mid, a[1], cost)
                 g = self.implied(mid, a)
                 if g >= 0:
                     self.push(("G", g), cost + STEP["text"] + 0.5 * math.log2(len(self.groups[g])))
@@ -2088,6 +2089,22 @@ class FlowGraph(JdkTyping):
             if done <= d.line < line:
                 self.atoms(mid, d.atoms, cost + STEP["before"], up)
                 self.conditions(mid, d.ctrl, cost + STEP["before"], up)
+
+    def record_fields(self, mid, shape, cost):
+        """toString, equals and hashCode that the compiler writes for a record read all its components."""
+        name, args, at = self.typed(mid, shape)
+        records = [t for n in [name] + [a[0] for a in args] if n and at >= 0 for t in [self.named(n, at, mid)] if t >= 0]
+        records = [u for t in records for u in self.tree(t)]
+        seen = set()
+        while records:
+            u = records.pop()
+            if u in seen or self.s.type_facts(u)[1] != "record":
+                continue
+            seen.add(u)
+            for x, written in self.s.type_facts(u)[5].items():
+                self.push(("F", (u, x)), cost + STEP["text"] + STEP["field"])
+                t = self.named(written, u) if written else -1
+                records += self.tree(t) if t >= 0 else []
 
     def failure(self, mid, i, cost, up):
         """The call may have ended with an exception."""
@@ -2166,6 +2183,9 @@ class FlowGraph(JdkTyping):
             return
         self.atoms(mid, c.recv.union(*c.args), cost, up)
         self.inherited_content(mid, i, c, cost)
+        if c.name not in QUIET and (not self.targets(mid, i) or (mid, i) in self.open):
+            for x in c.shapes + (c.where,):
+                self.record_fields(mid, x, cost)
         ts = self.targets(mid, i)
         for t in ts:
             self.push(("R", t), cost + STEP["call"] + 0.5 * math.log2(len(ts)))
