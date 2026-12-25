@@ -1,0 +1,4 @@
+{
+ "feature": "toString is called on a value of type Object",
+ "comment": "toString is called on a value of type Object; found on real bugs of Defects4J, 25.12.2026"
+}

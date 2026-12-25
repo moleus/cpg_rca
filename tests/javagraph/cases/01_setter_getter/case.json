@@ -1,0 +1,1 @@
+{"feature": "setter then getter", "comment": "value written through a setter in a helper and read through a getter"}

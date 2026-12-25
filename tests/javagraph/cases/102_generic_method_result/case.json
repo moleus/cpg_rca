@@ -1,0 +1,4 @@
+{
+ "feature": "the type of the receiver follows from the arguments of a generic method",
+ "comment": "the type of the receiver follows from the arguments of a generic method; found on real bugs of Defects4J, 25.12.2026"
+}

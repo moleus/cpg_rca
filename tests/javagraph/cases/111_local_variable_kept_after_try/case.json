@@ -1,0 +1,4 @@
+{
+ "feature": "an assignment in a try block may fail, so the earlier value stays",
+ "comment": "an assignment in a try block may fail, so the earlier value stays"
+}

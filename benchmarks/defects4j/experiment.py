@@ -99,7 +99,7 @@ def make_tables(out, *paths):
         np.savez_compressed(folder / f"{name}.npz", **table(Bug(packs, name), " ".join(messages[name])))
         print(name, flush=True)
         return name
-    names = sorted(packs.zip_of_bug)
+    names = [n for n in sorted(packs.zip_of_bug) if not os.environ.get("ONLY") or n in os.environ["ONLY"].split()]
     done = in_processes(names, os.cpu_count(), work)
     print(len(done), "of", len(names))
     sys.exit(len(done) != len(names))

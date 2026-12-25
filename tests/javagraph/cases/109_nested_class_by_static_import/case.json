@@ -1,0 +1,4 @@
+{
+ "feature": "a nested class is imported by import static",
+ "comment": "found on real bugs of Defects4J, 25.12.2026"
+}

@@ -1,0 +1,1 @@
+{"feature": "copy taken before a later mutation", "comment": "the later write changes the source list but not the copy; the NOT needs flow and object sensitivity"}

@@ -1,0 +1,4 @@
+{
+ "feature": "a method is inherited from a class two levels up and declared by an interface one level up",
+ "comment": "a method is inherited from a class two levels up and declared by an interface one level up; found on real bugs of Defects4J, 25.12.2026"
+}

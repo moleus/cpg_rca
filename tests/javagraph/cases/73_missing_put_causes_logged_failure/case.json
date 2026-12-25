@@ -1,0 +1,1 @@
+{"feature": "missing map entry causing a logged failure", "comment": "a method forgets to put an entry and the later read fails"}

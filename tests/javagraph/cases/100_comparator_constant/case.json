@@ -1,0 +1,4 @@
+{
+ "feature": "a comparator is a constant of another class with a library type",
+ "comment": "a comparator is a constant of another class with a library type; found on real bugs of Defects4J, 25.12.2026"
+}

@@ -1,0 +1,1 @@
+{"feature": "comparator handed to a sorted collection", "comment": "the library calls compare on every add"}

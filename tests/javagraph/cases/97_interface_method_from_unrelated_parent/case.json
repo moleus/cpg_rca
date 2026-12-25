@@ -1,0 +1,4 @@
+{
+ "feature": "the body of an interface method comes from a parent class that does not implement the interface",
+ "comment": "the body of an interface method comes from a parent class that does not implement the interface; found on real bugs of Defects4J, 25.12.2026"
+}

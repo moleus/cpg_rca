@@ -1,0 +1,1 @@
+{"feature": "early return guard", "comment": "static flag makes the method return before the log line"}

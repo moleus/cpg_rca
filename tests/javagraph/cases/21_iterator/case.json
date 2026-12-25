@@ -1,0 +1,1 @@
+{"feature": "iterator", "comment": "element inserted into a deque is read through an iterator"}

@@ -1,0 +1,1 @@
+{"feature": "callback stored in a field and run later", "comment": "lambda saved in a field, run by another method; the log is inside the lambda"}

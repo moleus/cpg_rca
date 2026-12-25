@@ -1,0 +1,4 @@
+{
+ "feature": "a method is called on an element that a queue returns",
+ "comment": "a method is called on an element that a queue returns; found on real bugs of Defects4J, 25.12.2026"
+}

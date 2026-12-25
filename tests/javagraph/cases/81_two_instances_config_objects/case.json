@@ -1,0 +1,1 @@
+{"feature": "constructor argument per object", "comment": "two instances built from different methods; the NOT needs object sensitivity"}

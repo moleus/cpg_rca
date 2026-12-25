@@ -1,0 +1,4 @@
+{
+ "feature": "two variables with one name and different types live in different blocks",
+ "comment": "two variables with one name and different types live in different blocks; found on real bugs of Defects4J, 25.12.2026"
+}

@@ -1,0 +1,1 @@
+{"feature": "validation method that throws before the log", "comment": "a throw in the validator skips the log line"}

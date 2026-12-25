@@ -1,0 +1,1 @@
+{"feature": "custom Iterable with an anonymous Iterator", "comment": "for-each calls the user iterator"}

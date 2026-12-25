@@ -1,0 +1,1 @@
+{"feature": "early assignment overwritten later", "comment": "the second unconditional write kills the first"}

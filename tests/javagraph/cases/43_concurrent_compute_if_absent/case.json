@@ -1,0 +1,1 @@
+{"feature": "ConcurrentHashMap.computeIfAbsent", "comment": "value created by a method reference on first access and returned later"}

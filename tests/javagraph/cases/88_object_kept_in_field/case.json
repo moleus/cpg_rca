@@ -1,0 +1,1 @@
+{"feature": "object kept in a field and changed later", "comment": "the constructor keeps the list, another method adds to it"}

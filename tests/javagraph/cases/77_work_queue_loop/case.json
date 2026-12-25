@@ -1,0 +1,1 @@
+{"feature": "work queue drained in a loop", "comment": "items added earlier, and re-added during processing, are summed"}

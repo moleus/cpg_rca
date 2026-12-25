@@ -1,0 +1,1 @@
+{"feature": "constructor of the superclass without an explicit call", "comment": "the superclass constructor sets the field"}

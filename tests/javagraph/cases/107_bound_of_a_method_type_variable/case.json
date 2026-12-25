@@ -1,0 +1,4 @@
+{
+ "feature": "the receiver type is a type variable of the called method with a bound",
+ "comment": "the receiver type is a type variable of the called method with a bound; found on real bugs of Defects4J, 25.12.2026"
+}

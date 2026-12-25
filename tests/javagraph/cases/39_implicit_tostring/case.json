@@ -1,0 +1,1 @@
+{"feature": "implicit toString in string concatenation", "comment": "toString is called implicitly"}

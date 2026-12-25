@@ -1,0 +1,1 @@
+{"feature": "reflection", "comment": "a class named in a string is loaded, its static block registers a value"}

@@ -9,7 +9,7 @@ from .java import (CALLS_NOTHING, CHANGES_RECEIVER, COMMON, COMPARES_KEYS, FINAL
                    STREAM_TYPES, SUPERTYPES, WIDER, simple)
 from .syntax import CONSTRUCTOR
 from .types import FieldPlace, VariablePlace
-from .values import SUPER, THIS
+from .values import SUPER, THIS, UNKNOWN
 
 KEY_METHODS = ("equals", "hashCode", "compareTo")
 OBJECT_METHODS = (*KEY_METHODS, "toString")
@@ -241,9 +241,10 @@ class Library:
             return out
         name = self.project.methods[m].calls[i].name
         out += self._reflection(m, name, call)
-        shapes = call.arg_shapes if name == CONSTRUCTOR else (*call.arg_shapes, call.receiver)
-        for shape in dict.fromkeys(shapes):
-            out += self._touched(m, name, shape, shape == call.receiver)
+        for shape in dict.fromkeys(call.arg_shapes):
+            out += self._touched(m, name, shape, is_receiver=shape == call.receiver and shape in (THIS, UNKNOWN))
+        if name != CONSTRUCTOR and call.receiver not in call.arg_shapes:
+            out += self._touched(m, name, call.receiver, is_receiver=True)
         if call.receiver == SUPER or call.receiver == THIS and is_open:      # the library parent calls what its child overrides
             out.append(self._entry_group(self.project.method_type[m]))
         return out + [self._entry_group(t) for t in self.held.get((m, i), ())]

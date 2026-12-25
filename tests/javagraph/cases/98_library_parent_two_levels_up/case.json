@@ -1,0 +1,4 @@
+{
+ "feature": "a class extends a library class through a project class",
+ "comment": "a class extends a library class through a project class; found on real bugs of Defects4J, 25.12.2026"
+}

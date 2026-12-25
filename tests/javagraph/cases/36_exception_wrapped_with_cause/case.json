@@ -1,0 +1,1 @@
+{"feature": "exception wrapping with cause", "comment": "root message is read through getCause after rethrow"}
