@@ -1,0 +1,59 @@
+name: log-automaton-study
+on:
+  push:
+    branches: ["research/automaton-check-*"]
+    paths: ["study/**", ".github/workflows/study.yml"]
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - name: programs
+          - name: zt-zip
+            repo: zeroturnaround/zt-zip
+            sha: 2bce0bc48bc9f7a2773375297c7f5be78356c3ca
+          - name: zt-exec
+            repo: zeroturnaround/zt-exec
+            sha: 9f1e4e196784ac768dd29c44f0be6b545c554cee
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ba0a3c22fa6c2d6a9455a3aa4d9884b8fedfe677
+          path: source
+      - if: matrix.repo
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repo }}
+          ref: ${{ matrix.sha }}
+          path: project
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q aalpy
+      - run: ./study/build.sh
+      - if: ${{ !matrix.repo }}
+        run: ./study/programs.sh "$PWD/source"
+      - if: matrix.repo
+        run: ./study/project.sh "${{ matrix.name }}" "$PWD/project" "$PWD/source"
+      - if: always()
+        run: |
+          mkdir -p out && cp -r work/results out/ 2>/dev/null || true
+          cp work/*/stats-*.txt work/*/harness.txt out/ 2>/dev/null || true
+          [ -d work/p ] || tar -C work -czf out/raw.tgz $(cd work && ls */traces.tsv */lsa-*.tsv 2>/dev/null) || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: study-${{ matrix.name }}
+          path: out
+          retention-days: 14

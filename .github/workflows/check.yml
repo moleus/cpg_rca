@@ -2,6 +2,7 @@ name: automaton-check
 on:
   push:
     branches: ["research/automaton-check-*"]
+    paths: ["programs/**", "drivers/**", "patches/**", "check.py", "run.sh", "prepare.sh"]
 permissions:
   contents: read
 jobs:
