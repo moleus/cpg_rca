@@ -20,7 +20,7 @@ sys.path[:0] = [str(FLOW), str(FLOW.parent / "scale")]
 
 import flowfacts
 import javafacts
-from flowgraph import FlowGraph
+from flowgraph import FILL, FlowGraph
 from javafacts import F_ABSTRACT, F_CLINIT, M_END, M_FLAGS, M_NAME, M_PARAMS, M_START
 from snapshot import Snapshot
 
@@ -32,10 +32,76 @@ EXCUSED = ("TIME", "java.lang.OutOfMemoryError", "java.lang.StackOverflowError")
 class Walk(FlowGraph):
     """The graph with a walk that can be limited to data: no conditions, no reasons why a method runs, no exceptions."""
     data_only = False
+    used = frozenset()                # calls that the walk used without a node of their own
 
     def push(self, node, cost):
         if not (self.data_only and node[0] in "EKQXY"):
             super().push(node, cost)
+
+    def slice(self, *a, **k):
+        self.used = set()
+        return super().slice(*a, **k)
+
+    def entered_from(self, sites, cost):
+        self.used.update(sites)
+        super().entered_from(sites, cost)
+
+    def given(self, sites, k, cost):
+        self.used.update(sites)
+        super().given(sites, k, cost)
+
+    def changes(self, place, direct, cost, up):
+        self.used.update((m, i) for m, i, k in self.passed.get(place, ()) if any(self.fills(t, k) for t in self.targets(m, i)))
+        super().changes(place, direct, cost, up)
+
+    def uses_line(self, m, line):
+        """Did the last walk use the statement that holds the line? None when the graph has no element there."""
+        F, best = self.facts(m), self.best
+        spots = [s for s in F.spots if s.start <= line <= s.end]
+        size = min((s.end - s.start for s in spots), default=0)
+        spots = [s for s in spots if s.end - s.start == size]
+        a, b = min((s.start for s in spots), default=line), max((s.end for s in spots), default=line)
+        some, either = False, lambda *node: (*node, True) in best or (*node, False) in best
+
+        def held(root):
+            for p in self.holders(m, root):
+                if (p[0] == "F" and p in best) or p[0] == "L" and (either("L", p[1], p[2]) or p[2] in self.facts(p[1]).params and ("M", p[1], self.facts(p[1]).params.index(p[2])) in best):
+                    return True
+            return False
+        for v, ds in F.defs.items():
+            for d in ds:
+                if a <= d.line <= b:
+                    some = True
+                    if either("L", m, v):
+                        return True
+        for w in F.writes:
+            if a <= w.line <= b:
+                some, p = True, self.place(m, w.recv, w.name)
+                if p and (p in best if p[0] == "F" else either("L", p[1], p[2])):
+                    return True
+        for node, ds in (("R", F.returns), ("X", F.throws)):
+            for d in ds:
+                if a <= d.line <= b:
+                    some = True
+                    if (node, m) in best:
+                        return True
+        for i, c in F.calls.items():
+            if a <= c.line <= b:
+                some = True
+                if either("C", m, i) or either("Y", m, i) or (m, i) in self.used:
+                    return True
+                if any(r and held(r) for r in (c.root,) + (c.roots if c.name in FILL else ())):
+                    return True
+        for s in spots:
+            for k, atoms in enumerate(F.conds):
+                if atoms == s.atoms:
+                    some = True
+                    if either("Q", m, k):
+                        return True
+        for root, atoms, ctrl in F.stores:
+            if any(atoms <= s.atoms or not atoms for s in spots) and held(root):
+                return True
+        return False if some else None
 
 
 class Happened:
@@ -198,10 +264,10 @@ class Bug:
             else:
                 kind, cls, name, desc, line, field = rows[i]
             m = self.node(source, cls, name, (int(line),)) if name in ("<init>", "<clinit>") or name.startswith("lambda$") else self.node(source, cls, name, self.lines(cls, name, desc) or (int(line),))
-            bare = m < 0 and name in ("<init>", "<clinit>") and field and bool(re.search(r"\b%s\b[\s\[\]]*=" % re.escape(field.rsplit(".", 1)[-1]), self.at(source, cls, int(line))))
+            bare = m < 0 and name in ("<init>", "<clinit>") and field and bool(re.search(r"\b%s\b[\s\[\]]*(=|[,;}]|//|/\*|$)" % re.escape(field.rsplit(".", 1)[-1]), self.at(source, cls, int(line))))
             return kind, m, int(line), field, bare
 
-        pairs = {}
+        pairs, odd = {}, []
         for w, x in r["data"]:
             kind, reader, line, field, _ = place(x)
             what = {"F": "field", "S": "static", "V": "captured", "A": "array", "C": "collection", "B": "text"}[kind[0]]
@@ -217,12 +283,14 @@ class Bug:
                 _, writer, wline, _, bare = place(w)
             if reader < 0:
                 counts[what, "not placed"] += 1
+                odd.append(("reader", *(via[x][0] if x in via else rows[x])))
                 continue
             if bare:
                 counts[what, "bare literal"] += 1
                 continue
             if writer == -1:
                 counts[what, "not placed"] += 1
+                odd.append(("writer", *(via[w][0] if w in via else rows[w])))
                 continue
             pairs.setdefault((what, writer, reader, field), (wline, line))
         reached = collections.Counter()
@@ -260,7 +328,7 @@ class Bug:
                 counts[what, inner + " lost"] += 1
                 lost.append({"what": what, "inner": inner, "why": why, "field": field, "reader": f"{self.label(reader)} {snap.path(reader)}:{line}", "read": self.line_of(reader, line),
                              "writer": f"{self.label(writer)} {snap.path(writer)}:{wline}" if writer is not None else "", "written": self.line_of(writer, wline) if writer is not None else ""})
-        return {"counts": {" / ".join(k): v for k, v in counts.items()}, "lost": lost, "distinct": distinct, "strength": sorted(strength)[len(strength) // 2] if strength else None, "ran": len(ran)}
+        return {"counts": {" / ".join(k): v for k, v in counts.items()}, "lost": lost, "distinct": distinct, "strength": sorted(strength)[len(strength) // 2] if strength else None, "ran": len(ran), "odd": odd[:40]}
 
     def lines(self, cls, name, desc):
         if "spans" not in vars(self):
@@ -288,6 +356,7 @@ class Bug:
         r, snap, g = self.r, self.snap, self.graph
         out = []
         base = [(r["source"], r["rows"], r["calls"])] + [(r["source"], r["mrows"], r["mcalls"])]
+        tried = {(self.line_method(x["class"], x["method"], x["line"]), x["line"]) for x in r["mutants"]}
         for x in r["mutants"]:
             m = self.line_method(x["class"], x["method"], x["line"])
             y = {"id": x["id"], "op": x["op"], "change": x["change"], "line": x["line"], "outcome": x["outcome"], "error": x.get("error", ""), "method": self.label(m) if m >= 0 else x["class"] + "." + x["method"],
@@ -315,9 +384,12 @@ class Bug:
                 g.real = g.only = None
                 continue
             y["kind"] = "excused" if x["outcome"] == "TIME" or y["error"] in EXCUSED else "fail"
+            y["statement"] = starts[0][:2] == (m, x["line"]) or g.uses_line(m, x["line"]) if m in cost else False
+            lines = [g.uses_line(a, b) for a, b in tried if a in cost]
+            y["line_share"] = round(sum(map(bool, lines)) / max(1, len(tried)), 3)
             y["verdict"] = "found" if m in cost else "far" if m in g.slice(starts, known, only=ran | seen, real=real, limit=1e9, budget=10 ** 8) else "lost"
             g.real = g.only = None
-            if m not in cost:
+            if m not in cost or not y["statement"]:
                 y["start"] = [f"{self.label(a)}:{b} {self.line_of(a, b)}" for a, b, *_ in starts[:6]]
                 y["text"] = self.line_of(m, x["line"])
                 y["callers"] = [self.label(a) + ("" if a in cost else " (not reached)") + ("" if g.can_call(a, b) else " NO CALL") for a, b in sorted(links) if b == m][:6]

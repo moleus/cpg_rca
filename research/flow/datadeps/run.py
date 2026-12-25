@@ -29,7 +29,7 @@ D4J = Path(os.environ.get("D4J_HOME", "defects4j")).resolve()
 TOOLS = Path(os.environ.get("TOOLS", "tools")).resolve()
 JUNIT = D4J / "framework/projects/lib/junit-4.12-hamcrest-1.3.jar"
 ASM = [x for p in ("", ".tree", ".commons") for x in ("--add-exports", f"java.base/jdk.internal.org.objectweb.asm{p}=ALL-UNNAMED")]
-CHANGE = re.compile(r"^(\d+):(\w+):(.*?):(\d+):(.*)$")
+MUTANT = re.compile(r"^(\d+):([A-Z]+):(.*?):(.*?):([\w.$]+(?:@[\w<>$]+\([^)]*\))?):(\d+):(\d+):(.*)$")     # number, operator, from, to, class@method(types), line, position, change
 
 
 def sh(cmd, timeout=900, cwd=None, env=None):
@@ -138,9 +138,10 @@ def mutants(r, rows, run, project, work, scratch, classes, tests, tail, test, li
     r["mutate"] = out.strip()[-200:]
     text = {}
     for line in (work / "mutants.log").read_text(errors="replace").split("\n"):
-        if line and line.split(":")[0].isdigit():
-            text[int(line.split(":")[0])] = line
-    r["generated"], r["sample"] = len(text), list(text.values())[:5]
+        m = MUTANT.match(line)
+        if m:
+            text[int(m[1])] = m.groups()
+    r["generated"] = len(text)
     must("instrument", sh(["java", *ASM, "-cp", TOOLS / "tool", "Instrument", "calls", scratch / "calls", scratch / "mtable", f"P:{changed}", f"T:{tests}"]))
     mrows, _, _ = record.table(scratch / "mtable")
     cp = f"{scratch / 'calls'}:{tail}"
@@ -155,31 +156,30 @@ def mutants(r, rows, run, project, work, scratch, classes, tests, tail, test, li
     by_method = defaultdict(list)
     for i in base["covered"]:
         if i in text:
-            by_method[text[i].split(":")[4]].append(i)
+            by_method[text[i][4]].append(i)
     ids, deadline = set(), time.time() + limit
 
     def one(key):
         got = []
-        for i in sorted(by_method[key], key=order)[:5]:
-            if time.time() > deadline:
+        for i in sorted(by_method[key], key=order)[:8]:
+            if time.time() > deadline or sum(x["outcome"] in ("FAIL", "TIME") for x in got) == 3:
                 break
             m, log = start(work, cp, test, scratch / f"out-{i}", seconds, i)
             if m is None:
                 got.append({"id": i, "outcome": "BROKEN", "error": log})
                 continue
             got.append({"id": i, "outcome": m["outcome"], "error": m["error"], "message": m["message"], "stack": m["stack"][:6], "calls": [x for x in m["calls"] if tuple(x) not in same]})
-            if m["outcome"] != "PASS":
-                break
         return key, got
     with ThreadPoolExecutor(jobs) as pool:
         for key, got in pool.map(one, sorted(by_method, key=order)):
             for x in got:
-                r["mutants"].append(x | {"text": text[x["id"]], "method": key})
+                _, op, _, _, where, line, _, change = text[x["id"]]
+                r["mutants"].append(x | {"op": op, "class": where.split("@")[0], "method": where.partition("@")[2], "line": int(line), "change": change[:300]})
                 ids |= {y for pair in x.get("calls", ()) for y in pair}
     ids |= {y for pair in base["calls"] for y in pair}
     names = {tuple(mrows[i][1:4]) for i in ids if i in mrows}
     r["mrows"] = {i: x for i, x in mrows.items() if i in ids or x[0] == "M" and tuple(x[1:4]) in names}
-    r["methods"], r["tried"] = len(by_method), len({x["method"] for x in r["mutants"]})
+    r["methods"], r["tried"] = len(by_method), len({(x["class"], x["method"]) for x in r["mutants"]})
     again, _ = start(work, cp, test, scratch / "out", 300, 0)
     r["passes_again"] = again is not None and again["outcome"] == "PASS"
     lap("mutants")

@@ -30,7 +30,7 @@ when the walk reaches the writer. For the strength of this check the report give
 
 Not judged, but counted: fields that nobody wrote (default value, or written by reflection); an object that two methods put into the same collection; elements that a library put there;
 fields with no text in the source (`this$0`, `$assertionsDisabled`, `$VALUES`). Constants of the compiler (`static final int X = 1`) are not read at run time and give no pair.
-A field initializer with a bare literal (`int x = 5;`) has no node in the graph by design; such writers are counted apart.
+A field initializer with a bare literal (`int x = 5;`) and an enum constant without arguments have no node in the graph by design; such writers are counted apart.
 Pairs inside one method are reported apart: the main figure is about pairs of two different methods.
 
 A lost pair gets one of: reader lost, writer lost, both lost, wrong class (the name was found, but as a field of another class).
@@ -38,12 +38,17 @@ A lost pair gets one of: reader lost, writer lost, both lost, wrong class (the n
 ### Part 2. Mutants
 
 Major (the version that Defects4J installs) changes all classes that the test executed. For every executed method with covered mutants, in the order of a hash of its name, mutants are tried in
-the order of a hash of their number until one makes the test fail; at most 5 per method; one fixed time limit per bug. A mutant that makes the test fail proves that its method influences the result.
+the order of a hash of their number until three make the test fail; at most 8 per method; one fixed time limit per bug. A mutant that makes the test fail proves that its method influences the result.
 
 Judged by the strict walk of `bench.study` (`track`): it starts from the stack trace of the failure of this mutant (cause first, known callers from the stack; without a frame of the project:
 from the whole test method), stays inside methods that ran and follows only calls that happened. "Ran" and "happened" are the union of the run without a mutant and the run with it, because the
 difference of two runs can come from code that only one of them executed. Calls from and to the code of the tests are recorded too, so nothing is excused.
 The mutant is found when the walk touches the method that holds the changed line.
+
+The walk reaches most of the executed methods, so this check is weak: a method can be reached for another reason than the changed code. Second, stricter check (added at 22:20 MSK, after the first three
+records and before any count of it): the walk must use the changed statement. Its elements are the definitions, writes, returns, throws, calls and conditions on the lines of the smallest statement
+that holds the changed line; at least one of them must be used by the walk (the variable, field, result, exception, condition or call is visited, or the call is the way by which a method was entered).
+Strength of this check: the share of the statements with tried mutants of the same bug that the same walk uses.
 
 The main figure: methods that are not in the stack trace itself ("hard"). Reported apart: methods in the stack trace (found by definition); tests that did not end, ran out of memory or stack
 (started from the stack at that moment). For the strength of the check: the share of executed methods that the walk reaches, and the same share for methods all of whose tried mutants changed nothing.
