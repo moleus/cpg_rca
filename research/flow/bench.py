@@ -29,7 +29,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "scale")]
 STATE = Path(os.environ.get("BENCH_STATE", "/tmp/flowbench"))
 SOCK = str(STATE / "sock")
 PARSERS = [HERE / "flowfacts.py", HERE.parent / "scale/javafacts.py"]
-CODE = ("check_cases", "flowgraph", "snapshot", "flowfacts", "javafacts")
+CODE = ("prune", "check_cases", "flowgraph", "snapshot", "flowfacts", "javafacts")
 FAR = 99
 
 
@@ -61,6 +61,12 @@ class Store:
                 else:
                     self.bugs[n[5:-5]] = p, z.getinfo(n).file_size
 
+    @classmethod
+    def like(cls, other):
+        new = cls([], other.limit)
+        new.where, new.bugs = other.where, other.bugs
+        return new
+
     def bug(self, name):
         with zipfile.ZipFile(self.bugs[name][0]) as z:
             return json.loads(z.read(f"bugs/{name}.json"))
@@ -87,6 +93,16 @@ class Store:
         (STATE / "parsed" / self.version).mkdir(parents=True, exist_ok=True)
 
 
+class Happened:
+    """Calls seen in the run. The record has no calls made by the test itself, so these all count as possible."""
+
+    def __init__(self, links, snap):
+        self.links, self.snap = links, snap
+
+    def __contains__(self, pair):
+        return pair in self.links or self.snap.path(pair[0]).startswith("T/")
+
+
 def study(store, name, detail=False):
     """The walk of one bug. Returns a small record; with detail also a text."""
     from flowgraph import FlowGraph, starts_of
@@ -99,6 +115,7 @@ def study(store, name, detail=False):
     snap.build()
     graph = FlowGraph(snap, [f[1] for f in facts])
     label = lambda m: snap.type_facts(snap.m_type[m])[0] + "." + snap.m(m)[M_NAME]
+    cuts = {}
     ids = {(snap.path(m), snap.m(m)[M_START], snap.m(m)[M_NAME]): m for m in range(snap.n)}
     out = io.StringIO()
     if "stack" in b:
@@ -148,11 +165,26 @@ def study(store, name, detail=False):
     if ran:
         inner = {m: c for m, c in graph.slice(starts, known, barred=barred, only=ran | seen).items() if m in good and m in ran}
     inner_order = sorted((c, m) for m, c in inner.items())
+    track = {}
+    if ran:
+        links = real | {(c, p) for c, ps in graph.implicit.items() for p in ps} | {(p, v) for c, ps in graph.implicit.items() for u, v in real if u == c for p in ps}
+        track = {m: c for m, c in graph.slice(starts, known, barred=barred, only=ran | seen | {p for ps in graph.implicit.values() for p in ps}, real=Happened(links, snap)).items() if m in good and m in ran}
+        graph.real = None
+        import prune
+        import zlib
+        roots = [m for m in range(snap.n) if snap.path(m) in homes]
+        for share in (0, 3, 10, 30, 100):
+            logged = {m for m in good if zlib.crc32(f"{label(m)}/{len(snap.m(m)[2])}".encode()) % 100 < share}
+            kept = prune.possible(graph, roots, logged - ran, logged & ran) & good
+            cuts[str(share)] = (len(kept), bool(truth & kept), len(ran & good - kept))
+        r_gone = [label(m) for m in ran & good - (prune.possible(graph, roots, set()) & good)][:10]
+    track_order = sorted((c, m) for m, c in track.items())
     order = sorted((c, m) for m, c in cost.items() if m in good)
     place = lambda allowed: next((i + 1 for i, (c, m) in enumerate(x for x in order if x[1] in allowed) if m in truth), 0)
     r = {"name": name, "place": place(good), "size": len(order), "ran": len(ran & good), "ran_place": place(ran), "ran_size": sum(1 for _, m in order if m in ran),
-         "in_place": next((i + 1 for i, (c, m) in enumerate(inner_order) if m in truth), 0), "in_size": len(inner), "cost": round(min([cost[t] for t in truth if t in cost], default=0), 1),
+         "in_place": next((i + 1 for i, (c, m) in enumerate(inner_order) if m in truth), 0), "in_size": len(inner), "track_place": next((i + 1 for i, (c, m) in enumerate(track_order) if m in truth), 0), "track_size": len(track), "cost": round(min([cost[t] for t in truth if t in cost], default=0), 1),
          "sizes": [sum(1 for c, _ in order if c <= q) for q in (3, 6, 9, 12)],
+         "n": len(good), "cuts": cuts, "gone": r_gone if ran else [],
          "silent": round(min([silent[t] for t in truth if t in silent], default=0), 1), "ran_truth": bool(truth & ran), "edges": len(real), "lost": [label(u) + " -> " + label(v) for u, v in lost],
          "starts": len(starts), "seconds": round(time.time() - t0, 2)}
     if detail:
@@ -182,7 +214,12 @@ def summary(rs, before):
         e, l = sum(r["edges"] for r in rs), sum(len(r["lost"]) for r in rs)
         lines.append(f"executed only: reached {sum(r['ran_place'] > 0 for r in rs)}, first 1/5/10/30/100: {hits('ran_place')}, median {med('ran_size')} of {med('ran')} executed; "
                      f"walk inside the executed methods: reached {sum(r['in_place'] > 0 for r in rs)}, first 1/5/10/30/100: {hits('in_place')}, median {med('in_size')}; "
+                     f"walk along the calls that happened: reached {sum(r['track_place'] > 0 for r in rs)}, first 1/5/10/30/100: {hits('track_place')}, median {med('track_size')}; "
                      f"executed holds the cause {sum(r['ran_truth'] for r in rs)}; real calls {e}, lost {l} ({l / max(e, 1):.1%})")
+        for k in rs[0]["cuts"]:
+            lines.append(f"   log lines in {k:>4s} % of methods: median {sorted(r['cuts'][k][0] for r in rs)[n // 2]} of {med('n')} methods stay, cause stays in {sum(r['cuts'][k][1] for r in rs)}, "
+                         f"executed methods removed by mistake {sum(r['cuts'][k][2] for r in rs)} of {sum(r['ran'] for r in rs)}")
+        lines.append("   executed but unreachable: " + str(collections.Counter(x for r in rs for x in r["gone"]).most_common(12)))
         for k, v in collections.Counter(x for r in rs for x in set(r["lost"])).most_common(12):
             lines.append(f"   {v:4d} {k}")
     miss = [r["name"] for r in rs if not r["place"]]
@@ -269,7 +306,8 @@ def serve(paths, limit):
                 os.dup2(c.fileno(), 1)
                 os.dup2(c.fileno(), 2)
                 try:
-                    answer(store, words)
+                    import bench  # the present text of this file, not the one the server was started with
+                    bench.answer(bench.Store.like(store), words)
                 except SystemExit:
                     pass
                 except BaseException:

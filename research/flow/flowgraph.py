@@ -139,9 +139,12 @@ class FlowGraph:
     def facts(self, mid):
         return self.parsed[self.s.m_file[mid]][0][self.s.m_local[mid]]
 
+    real = None
+
     def targets(self, mid, i):
         ts = self.s.targets_of.get(mid)
-        return ts[i] if ts and i < len(ts) else ()
+        ts = ts[i] if ts and i < len(ts) else ()
+        return ts if self.real is None else [t for t in ts if (mid, t) in self.real]
 
     def resolve(self, mid):
         """Targets of the calls that the first pass left open: static imports, elements of containers, fields of other objects."""
@@ -543,11 +546,12 @@ class FlowGraph:
         return self.raise_memo[t]
 
     # ---------- the walk ----------
-    def slice(self, starts, known=None, limit=40.0, budget=400000, barred=(), only=None):
+    def slice(self, starts, known=None, limit=40.0, budget=400000, barred=(), only=None, real=None):
         """starts: [(method, line, whole line or only its conditions, cost)]. known: {method: (caller, line, callee name)} from a stack.
-        The walk never climbs to callers in barred; with only it stays inside these methods. Returns {method: cost}, cost 0 is the observed place itself."""
+        The walk never climbs to callers in barred; with only it stays inside these methods, with real it follows only these (caller, callee) pairs.
+        Returns {method: cost}, cost 0 is the observed place itself."""
         self.cost, self.best, self.heap, self.known = {}, {}, [], known or {}
-        self.link, self.fields, self.barred, self.only = {}, {}, barred, only
+        self.link, self.fields, self.barred, self.only, self.real = {}, {}, barred, only, real
         self.at, self.starts = None, starts
         for mid, line, whole, cost in starts:
             self.start(mid, line, whole, cost)
@@ -710,6 +714,8 @@ class FlowGraph:
         for t in ts:
             self.push(("R", t), cost + STEP["call"] + 0.5 * math.log2(len(ts)))
         for m in self.lib.get((mid, i), ()):
+            if self.real is not None and (mid, m) not in self.real:
+                continue
             keyed = self.s.m(m)[M_NAME] in ("equals", "hashCode", "compareTo", "compare")
             self.push(("R", m), cost + (STEP["call"] if keyed else STEP["library"] + 0.25 * math.log2(len(self.lib[mid, i]))))
             self.push(("X", m), cost + STEP["library"] + STEP["raise"])
@@ -806,6 +812,8 @@ class FlowGraph:
             if mine:
                 near = min(abs(self.facts(c).calls[i].line - line) if i in self.facts(c).calls else 999 for c, i in mine)
                 return [(c, i) for c, i in mine if i in self.facts(c).calls and abs(self.facts(c).calls[i].line - line) == near] or mine
+        if self.real is not None:
+            all_sites = [x for x in all_sites if (x[0], mid) in self.real]
         return [x for x in all_sites if x[0] not in self.barred] if self.barred else all_sites
 
     def why(self, node):
