@@ -161,16 +161,18 @@ def study(store, name, detail=False, quick=False):
         ran, real, lost = set(), set(), []
         cost = graph.slice(starts, known)
         skip = {s[0] for s in starts}
+    tests = {m for m in range(snap.n) if snap.path(m).startswith("T/")}
+    parts = {p for ps in graph.implicit.values() for p in ps}
     good = {m for m in range(snap.n) if not snap.path(m).startswith("T/") and not snap.m(m)[M_FLAGS] & (F_ABSTRACT | F_FIELD)} - skip
     silent = graph.silent()
     inner = {}
     if ran and not quick:
-        inner = {m: c for m, c in graph.slice(starts, known, barred=barred, only=ran | seen).items() if m in good and m in ran}
+        inner = {m: c for m, c in graph.slice(starts, known, barred=barred, only=ran | seen | tests).items() if m in good and m in ran}
     inner_order = sorted((c, m) for m, c in inner.items())
     track = {}
     if ran and not quick:
         links = real | {(c, p) for c, ps in graph.implicit.items() for p in ps} | {(p, v) for c, ps in graph.implicit.items() for u, v in real if u == c for p in ps}
-        track = {m: c for m, c in graph.slice(starts, known, barred=barred, only=ran | seen | {p for ps in graph.implicit.values() for p in ps}, real=Happened(links, snap)).items() if m in good and m in ran}
+        track = {m: c for m, c in graph.slice(starts, known, barred=barred, only=ran | seen | tests | parts, real=Happened(links, snap)).items() if m in good and m in ran}
     if ran:
         graph.real = None
         import prune
@@ -182,7 +184,7 @@ def study(store, name, detail=False, quick=False):
             cuts[str(share)] = (len(kept), bool(truth & kept), len(ran & good - kept))
             gone |= ran & good - kept
             if share in (10, 30):
-                part = graph.slice(starts, known, barred=barred, only=kept | seen | {m for m in range(snap.n) if snap.path(m).startswith("T/")} | {p for ps in graph.implicit.values() for p in ps})
+                part = graph.slice(starts, known, barred=barred, only=kept | seen | tests | parts)
                 inside = sorted([(c, m) for m, c in part.items() if m in kept] + [(c + 1, m) for m, c in graph.silent().items() if m in kept and m not in part])
                 ranks[str(share)] = (next((i + 1 for i, (c, m) in enumerate(inside) if m in truth), 0), len(inside))
     track_order = sorted((c, m) for m, c in track.items())
@@ -266,6 +268,10 @@ def stages(rs):
     lines = [f"2. a path to the cause: {sum(r['place'] > 0 for r in rs)} of {n}, and {sum(r['place'] == 0 and r['silent'] > 0 for r in rs)} more as code that somebody forgot to write; "
              f"none: {' '.join(r['name'] for r in rs if not r['place'] and not r['silent']) or '-'}"]
     if ran:
+        there = [r for r in ran if r["ran_truth"]]
+        if any(r["track_size"] for r in there):
+            broken = [r["name"] for r in there if not r["track_place"]]
+            lines.append(f"   along the methods and calls that really happened: {len(there) - len(broken)} of {len(there)}; broken: {' '.join(broken[:30]) or '-'}")
         e, l = sum(r["edges"] for r in ran), sum(len(r["lost"]) for r in ran)
         lines.insert(0, f"1. real calls that the graph has: {e - l} of {e}, lost {l} in {sum(bool(r['lost']) for r in ran)} bugs")
         mid = lambda xs: sorted(xs)[len(xs) // 2]
