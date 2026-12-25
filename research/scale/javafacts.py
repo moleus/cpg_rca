@@ -53,7 +53,7 @@ def base_type(node):
     if t == "generic_type":
         return base_type(node.named_children[0]) if node.named_children else ""
     if t == "array_type":
-        return base_type(node.child_by_field_name("element")) + "[]"
+        return base_type(node.child_by_field_name("element")) + "[]" * max(1, node.child_by_field_name("dimensions").text.count(b"["))
     if t == "annotated_type":
         return base_type(node.named_children[-1])
     if t == "scoped_type_identifier":

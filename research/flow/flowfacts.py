@@ -490,7 +490,7 @@ class Method:
                                          or n.parent.type == "lambda_expression" and n.parent.child_by_field_name("body") == n)
         if n.type == "object_creation_expression":
             ty = base_type(n.child_by_field_name("type"))
-            where = f"N:{ty}|{self.recv(o)}" if o is not None else "T:" + ty
+            where = "@%d" % self.f.class_of[n.id] if n.id in self.f.class_of else f"N:{ty}|{self.recv(o)}" if o is not None else "T:" + ty
         elif n.type == "explicit_constructor_invocation":
             where = "^" if n.child_by_field_name("constructor").type == "super" else ""
         elif n.type == "enum_constant":

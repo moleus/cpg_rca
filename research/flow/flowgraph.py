@@ -8,6 +8,7 @@ Nodes: ('L', method, variable, up)  value of a local variable or parameter      
 
 import heapq
 import math
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -65,6 +66,23 @@ RECAST = {"map", "flatMap", "mapToObj", "collect", "reduce", "thenApply", "thenC
 WIDER = {"byte": "short int long float double", "short": "int long float double", "char": "int long float double", "int": "long float double",
          "long": "float double", "float": "double", "double": "", "boolean": ""}
 BOXES = {"Byte": "byte", "Short": "short", "Character": "char", "Integer": "int", "Long": "long", "Float": "float", "Double": "double", "Boolean": "boolean"}
+ANY_RESULT = {"toString": "String", "getClass": "Class", "hashCode": "int", "equals": "boolean", "compareTo": "int", "hasNext": "boolean", "isEmpty": "boolean",
+              "intValue": "int", "longValue": "long", "doubleValue": "double", "floatValue": "float", "booleanValue": "boolean", "charValue": "char"}
+RESULT = {(t, m): r for t, ms in {
+    "String": "substring trim toLowerCase toUpperCase format concat replace replaceAll intern valueOf join strip repeat:String length indexOf lastIndexOf:int "
+              "charAt:char contains startsWith endsWith equalsIgnoreCase matches:boolean toCharArray:char[] getBytes:byte[] split:String[]",
+    "Character": "toLowerCase toUpperCase toChars:char isDigit isLetter isWhitespace isUpperCase isLowerCase isLetterOrDigit:boolean getNumericValue digit:int",
+    "Integer": "parseInt compare bitCount signum:int toHexString toBinaryString toOctalString:String valueOf:Integer", "Long": "parseLong:long toHexString:String valueOf:Long compare:int",
+    "Double": "parseDouble longBitsToDouble:double valueOf:Double doubleToLongBits doubleToRawLongBits:long isNaN isInfinite:boolean compare:int",
+    "Float": "parseFloat intBitsToFloat:float floatToIntBits floatToRawIntBits:int isNaN isInfinite:boolean", "Boolean": "parseBoolean:boolean valueOf:Boolean",
+    "Class": "getName getSimpleName getCanonicalName:String isArray isInterface isPrimitive isAssignableFrom isInstance isEnum:boolean getSuperclass getComponentType:Class",
+    "StringBuilder": "length indexOf:int charAt:char substring:String append insert reverse delete deleteCharAt:StringBuilder",
+    "StringBuffer": "length indexOf:int charAt:char substring:String append insert reverse delete:StringBuffer",
+    "System": "currentTimeMillis nanoTime:long getProperty getenv lineSeparator:String identityHashCode:int", "Thread": "currentThread:Thread getName:String getId:long",
+    "List": "size indexOf:int contains add remove:boolean", "Map": "size:int containsKey containsValue:boolean", "Set": "size:int contains add remove:boolean",
+    "Collection": "size:int contains add remove:boolean", "ArrayList": "size indexOf:int contains add:boolean", "File": "length lastModified:long getName getPath getAbsolutePath:String",
+    "Math": "floor ceil sqrt pow log log10 exp sin cos tan atan atan2 asin acos rint random:double", "Field": "getName:String getType:Class", "Method": "getName:String getReturnType:Class",
+}.items() for part in re.findall(r"([^:]+):(\S+)", ms) for m in part[0].split() for r in [part[1]]}
 FINAL = {"String": {"Object", "CharSequence", "Comparable", "Serializable"},
          **{b: {"Object", "Comparable", "Serializable"} | ({"Number"} if b not in ("Character", "Boolean") else set()) for b in BOXES}}
 STEP = {"call": 1.0, "caller": 1.0, "field": 1.0, "ctrl": 0.5, "raise": 1.5, "run": 1.0, "before": 2.0, "text": 1.0, "out": 1.0, "silent": 2.5, "library": 2.0}
@@ -334,6 +352,9 @@ class FlowGraph:
 
     def fitting(self, mid, c, ms):
         """Of the methods with one name keep those that accept the arguments; of these the most specific one when all argument types are known."""
+        always = [m for m in ms if self.s.m(m)[M_FLAGS] & F_CLINIT]
+        if always:
+            return always + self.fitting(mid, c, [m for m in ms if m not in always])
         if len(ms) < 2 or c.name == "<ref>":
             return ms
         n = len(c.shapes)
@@ -344,7 +365,7 @@ class FlowGraph:
         for m in ms:
             ps = self.s.m(m)[M_PARAMS]
             r = [self.accepts(mid, x, g, p, m) for x, g, p in zip(c.shapes, given, ps)] if len(ps) == n else [0]
-            if len(ps) != n or 0 in r and ps and ps[-1].endswith("[]"):
+            if ps and ps[-1].endswith("[]") and (len(ps) != n or 0 in r):
                 k = len(ps) - 1
                 if n < k:
                     continue
@@ -899,16 +920,12 @@ class FlowGraph:
                     return got[0] + name[len(var):], got[1], got[2]
             return name, args, at
         if call.name == "<init>":
-            return call.where[2:].split("|")[0], (), tid
-        if call.name == "getClass":
-            return "Class", (), tid
-        if call.name in ("toString", "getName", "substring", "trim", "format", "toLowerCase", "toUpperCase", "getSimpleName", "name") and not ts:
-            return "String", (), tid
-        if call.name in ("size", "length", "hashCode", "indexOf", "compareTo", "intValue", "ordinal"):
-            return "int", (), tid
-        if call.name in ("equals", "isEmpty", "contains", "containsKey", "startsWith", "endsWith", "hasNext"):
-            return "boolean", (), tid
+            return call.where if call.where[:1] == "@" else call.where[2:].split("|")[0], (), tid
+        if call.name in ANY_RESULT:
+            return ANY_RESULT[call.name], (), tid
         name, args, at = self.typed(mid, call.where, depth + 1)
+        if (name, call.name) in RESULT:
+            return RESULT[name, call.name], (), tid
         t = self.named(name, at, mid) if name and at >= 0 else -1
         if t >= 0:
             name, args, at = self.library_args(t)
@@ -1163,7 +1180,7 @@ class FlowGraph:
             return self.made_memo[mid]
         out = set(self.inside.get(mid, ()))
         for c in self.facts(mid).calls.values():
-            if c.name == "<init>" and c.where[:1] in "TN" and c.where:
+            if c.name == "<init>" and c.where[:1] in ("T", "N", "@"):
                 out.add(self.type_of(mid, c.where))
         self.made_memo[mid] = out = out - {-1}
         return out

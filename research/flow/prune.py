@@ -93,5 +93,8 @@ def possible(graph, roots, absent, seen=()):
             if t not in classes:
                 classes.add(t)
                 front += load.first.get(t, [])
+                if s.type_facts(t)[1] == "enum":      # its constants may be classes of their own
+                    for u in graph.tree(t):
+                        create(u)
                 new.update(s._supers(t))
     return kept
