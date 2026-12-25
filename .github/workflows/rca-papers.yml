@@ -27,6 +27,8 @@ jobs:
       tests: ${{ steps.p.outputs.tests }}
       ranks: ${{ steps.p.outputs.ranks }}
       ranked: ${{ steps.p.outputs.ranked }}
+      packs: ${{ steps.p.outputs.packs }}
+      parallel: ${{ steps.p.outputs.parallel }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,7 +41,7 @@ jobs:
       - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
       - run: python research/flow/papers/test_papers.py
       - id: p
-        run: for k in do tests ranks ranked; do echo "$k=$(sed -n "s/^$k=//p" research/flow/papers/RUN)" >> "$GITHUB_OUTPUT"; done
+        run: for k in do tests ranks ranked packs parallel; do echo "$k=$(sed -n "s/^$k=//p" research/flow/papers/RUN)" >> "$GITHUB_OUTPUT"; done
 
   rank:
     needs: test
@@ -48,9 +50,9 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: ${{ fromJSON(needs.test.outputs.parallel || '5') }}
       matrix:
-        pack: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        pack: ${{ fromJSON(needs.test.outputs.packs || '[0,1,2,3,4,5,6,7,8,9]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -81,9 +83,9 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: ${{ fromJSON(needs.test.outputs.parallel || '5') }}
       matrix:
-        pack: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        pack: ${{ fromJSON(needs.test.outputs.packs || '[0,1,2,3,4,5,6,7,8,9]') }}
     steps:
       - uses: actions/checkout@v4
         with:

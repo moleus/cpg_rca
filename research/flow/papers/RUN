@@ -1,5 +1,7 @@
-do=explain
+do=rank
 tests=
 ranks=51832890954 51843582023
 ranked=51816069582
-run=6
+packs=[0,1,2,3]
+parallel=1
+run=7

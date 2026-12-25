@@ -1,4 +1,4 @@
-# Two changes of our ranker, rules written before anything was computed with them (2026-12-26, 01:45 MSK)
+# Two changes of our ranker, rules written before anything was computed with them (2026-12-26, 01:29 MSK)
 
 ## What was seen
 
@@ -9,8 +9,8 @@ found only by the slice, 10 only by the ranker (McNemar p = 0.33, so "as good as
 Reasons, from the contributions of the features (`explain.py`; mean lift of the five best wrong methods over the cause):
 1. Text of the reporter. A test names its target: the cause is called by name in 33 % and its class is named in 39 % of the bugs with a line in a test. With a line in the project it is 9 % and 3 %. The
    ranker learns mostly from tests (575 of 711), so words shared with the reporter lift wrong methods: +0.90, the largest single term.
-2. Size. Long methods are lifted by +0.80 (lines) and +0.39 (calls). In the 16 bugs that only the slice finds, the cause has a median of 10 lines and stands one call from the line in 13 of them; above it
-   stand methods of 20 to 180 lines at a distance of 7 to 13 on the walk.
+2. Size. Long methods are lifted by +0.80 (lines) and +0.39 (calls). In the 16 bugs that only the slice finds, the cause has a median of 10 lines and stands one step from the line in 12 of them; above it
+   often stand methods of 20 to 180 lines at a distance of 7 to 13 on the walk.
 3. The weights of the walk. The same graph in plain breadth-first order (values, then conditions, exceptions, callers) has 32, with the weights of the walk 22.
 4. The reporter itself is on place 1 in 104 of the 136 bugs. It is the cause in 107 of all 243 bugs with a line in the project, so this is right on average and costs one place here.
 Not proven: that reason 1 comes from the mixture of the training set (no other training was tried). It cannot act on Apache, where every observed line is in the project and the observed methods are left out
