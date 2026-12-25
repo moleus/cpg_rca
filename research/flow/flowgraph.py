@@ -2111,6 +2111,9 @@ class FlowGraph(JdkTyping):
         if self.only is not None and mid not in self.only:
             return                                              # a removed method did not run: nothing is read from it
         ts = self.targets(mid, i)
+        for t in ts:                                       # the first use of a class: its initialization may have thrown
+            if self.s.m_type[t] != self.s.m_type[mid]:
+                self.raising_initializers(self.s.m_type[t], cost + STEP["before"])
         if any(self.raises(t) for t in ts):
             self.push(("Y", mid, i, up), cost + STEP["raise"])
         call = self.facts(mid).calls.get(i)
@@ -2331,7 +2334,16 @@ class FlowGraph(JdkTyping):
             for f in self.kept(mid, p):
                 self.changes(("F", f), [w for w in self.writers[f] if w[3]], cost + STEP["field"], True)
 
+    def raising_initializers(self, tid, cost):
+        """A class whose initialization throws is never usable: what decides the throw decides every use."""
+        for u in self.line(tid):
+            for m in self.initializers(u):
+                if self.raises(m):
+                    self.push(("X", m), cost)
+
     def go_E(self, cost, mid):
+        if not self.s.m(mid)[M_FLAGS] & F_CLINIT:
+            self.raising_initializers(self.s.m_type[mid], cost + STEP["before"])
         sites, groups = self.sites(mid)
         if not sites and not groups and mid in self.entered:
             sites = [x for x in self.outer_calls[self.entered[mid]] if x[0] not in self.barred]

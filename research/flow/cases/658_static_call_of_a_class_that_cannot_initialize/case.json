@@ -1,0 +1,1 @@
+{"feature": "a call into a class whose field initializer throws", "comment": "JLS 12.4.2: the first use ends with ExceptionInInitializerError"}
