@@ -1876,18 +1876,18 @@ class FlowGraph:
         if up and name in F.params:
             k = F.params.index(name)
             sites, groups = self.sites(mid)
-            self.given(sites, k, cost)
+            self.given(sites, k, cost, k == len(F.params) - 1 and self.s.m(mid)[M_PARAMS][k].endswith("[]"))
             for g in groups:
                 self.push(("P", g, k), cost)
 
-    def given(self, sites, k, cost):
-        """Arguments number k of these calls."""
+    def given(self, sites, k, cost, rest=False):
+        """Arguments number k of these calls; with rest also all that follow it."""
         for c, i in sites:
             args = self.facts(c).calls[i].args if i in self.facts(c).calls else ()
             if args:
                 step = cost + STEP["caller"] + 0.5 * math.log2(len(sites))
                 self.touch(c, step)
-                self.atoms(c, args[min(k, len(args) - 1)], step, True)
+                self.atoms(c, frozenset().union(*args[k:]) if rest and k < len(args) else args[min(k, len(args) - 1)], step, True)
 
     def go_P(self, cost, g, k):
         self.given([x for x in self.group_callers[g] if x[0] not in self.barred], k, cost)
