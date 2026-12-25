@@ -2053,6 +2053,309 @@ def cause_chain(g, c, T, d):
     return x
 
 
+@production(1)
+def reference_to_value(g, c, T, d):
+    """The object before :: is an expression: a call, a new object, this, a field."""
+    if g.full() or not scalar(T):
+        return None
+    r, t = g.r, g.data_class(T)
+    get = next((f[2] for u in t.line() for f in u.fields if f[1] == T and f[2]), None)
+    if not get:
+        return None
+    if c.this and not c.static and c.cls.name and g.chance(0.3) and any(v[0] == "this" for v in c.vars):
+        x = g.mname(c.cls)
+        g.define(c.cls, x, [], T, False, lambda k: g.gen(k, T, d))
+        who, get = "this", x
+    elif g.chance(0.5):
+        who = g.static_call(c, ("o", t), d)
+    else:
+        who = "(%s)" % g.object(c, t, d) if t.kind != "enum" and not t.abstract else g.object(c, t, d)
+        who = who[1:-1] if who.startswith("(new ") else who
+    f = g.local(c, ("sup", T), "%s::%s" % (who, get))
+    if g.chance(0.3):
+        g.stmt(c, "%s.get()" % f, 0)
+    return "%s.get()" % f if g.chance(0.6) else "Optional.<%s>empty().orElseGet(%s)" % (g.tn(T, True), f)
+
+
+@production(1)
+def generic_parent(g, c, T, d):
+    """class Names extends Box<String>, or an implementation of an own generic interface."""
+    if g.full() or not scalar(T):
+        return None
+    r, B, t = g.r, g.tn(T, True), g.new_class()
+    x = g.name(c)
+    g.count += 2
+    if g.chance(0.5):
+        b = g.box()
+        t.sup = b.path + "<%s>" % B
+        t.members.append("public %s(%s value) {\nsuper(value);\nzz.P.enter(%d);\n}" % (t.name, g.tn(T), g.number()))
+        k = Context(t, True, [("super.get()", T, True)], [], [], False)
+        e = g.gen(k, T, d)
+        t.members.append("@Override\npublic %s get() { zz.P.enter(%d);\n%sreturn %s;\n}" % (B, g.number(), "".join(y + "\n" for y in k.out), g.mark(e, T)))
+        c.out.append("%s %s = new %s(%s);" % (r.choice([t.path, b.path + "<%s>" % B]), x, t.path, g.gen(c, T, d)))
+        if g.chance(0.4):
+            g.stmt(c, "%s.set(%s)" % (x, g.gen(c, T, d)))
+        return "%s.%s" % (x, r.choice(["get()", "get()", "value"]))
+    i = g.new_class(kind="interface")
+    i.params = "<A, R>"
+    m = g.mname(i)
+    i.members.append("R %s(A a);" % m)
+    A = g.T()
+    if g.chance(0.4):
+        n = g.mname(i)
+        i.members.append("default R %s(A a, boolean again) { zz.P.enter(%d);\nreturn %s ? %s(a) : %s(a);\n}" % (n, g.number(), g.mark("again", "boolean"), m, m))
+    else:
+        n = None
+    t.impls.append("%s<%s, %s>" % (i.path, g.tn(A, True), B))
+    t.names.add(m)
+    k = Context(t, True, [("a", A, True)], [], ["a"], False)
+    e = g.gen(k, T, d)
+    t.members.append("@Override\npublic %s %s(%s a) { zz.P.enter(%d);\n%sreturn %s;\n}" % (B, m, g.tn(A, True), g.number(), "".join(y + "\n" for y in k.out), g.mark(e, T)))
+    c.out.append("%s<%s, %s> %s = %s;" % (i.path, g.tn(A, True), B, x, "new %s()" % t.path if g.chance(0.6) else "%s ? new %s() : %s" % (g.atom(g.cond(c, d)), t.path, g.lambda_of(c, [A], T, d))))
+    return "%s.%s(%s%s)" % (x, n or m, g.gen(c, A, d), ", " + g.leaf(c, "boolean") if n else "")
+
+
+@production(1)
+def views(g, c, T, d):
+    """The content of a collection changes through a view, an entry or an iterator of it."""
+    if not scalar(T):
+        return None
+    r, B = g.r, g.tn(T, True)
+    x, y = g.name(c), g.name(c)
+    if g.chance(0.5):
+        c.out.append('Map<String, %s> %s = new TreeMap<>(Map.of("a", %s, "b", %s));' % (B, x, g.gen(c, T, d), g.gen(c, T, d)))
+        k = c.block()
+        way = r.random()
+        if way < 0.4:
+            c.out.append("for (Map.Entry<String, %s> %s : %s.entrySet()) {\nzz.P.step();" % (B, y, x))
+            k.vars.append((y + ".getValue()", T, True))
+            c.out.append("%s.setValue(%s);\n}" % (y, g.gen(k, T, d)))
+        elif way < 0.7:
+            g.stmt(c, '%s.%s' % (x, r.choice(['keySet().remove(%s)' % g.mark('"a"', "String"), 'entrySet().removeIf(%s -> %s.getKey().equals(%s))' % (y, y, g.mark('"a"', "String"))])), 0.5)
+        else:
+            f = c.code(False)
+            z = g.name(f)
+            f.vars.append((z, T, True))
+            g.stmt(c, "%s.values().removeIf(%s -> %s)" % (x, z, g.gen(f, "boolean", d)), 0.5)
+        return '%s.getOrDefault("a", %s)' % (x, g.leaf(c, T))
+    c.out.append("List<%s> %s = new ArrayList<>(List.of(%s, %s, %s));" % (B, x, g.gen(c, T, d), g.leaf(c, T), g.leaf(c, T)))
+    way = r.random()
+    if way < 0.3:
+        k = c.block()
+        c.out.append("for (ListIterator<%s> %s = %s.listIterator(); %s.hasNext(); ) {\nzz.P.step();" % (B, y, x, y))
+        z = g.local(k, T, y + ".next()")
+        c.out.append("if (%s) {\n%s.set(%s);\n}\n}" % (g.leaf(k, "boolean"), y, g.gen(k.block(), T, 0)))
+    elif way < 0.55:
+        c.out.append("Iterator<%s> %s = %s.iterator();\n%s.next();\nif (%s) {\n%s.remove();\n}" % (B, y, x, y, g.cond(c, d), y))
+    elif way < 0.75:
+        g.stmt(c, "%s.subList(0, %s).clear()" % (x, g.mark("1", "int")), 0.5)
+    else:
+        c.out.append("List<%s> %s = %s.subList(0, 2);" % (B, y, x))
+        g.stmt(c, "%s.set(0, %s)" % (y, g.gen(c, T, d)))
+    return r.choice(["%s.get(0)", "%s.get(%s.size() - 1)" % (x, x) + "%.0s"]) % x
+
+
+@production(1)
+def arrays(g, c, T, d):
+    """Copies, an index that is data, arraycopy, setAll, an assignment inside an index."""
+    if not scalar(T):
+        return None
+    r, B = g.r, g.tn(T)
+    x, y = g.name(c), g.name(c)
+    c.out.append("%s[] %s = {%s, %s, %s};" % (B, x, g.gen(c, T, d), g.leaf(c, T), g.leaf(c, T)))
+    way = r.random()
+    if way < 0.25:
+        c.out.append("%s[] %s = %s;" % (B, y, r.choice(["%s.clone()", "Arrays.copyOf(%s, 3)", "Arrays.copyOfRange(%s, 0, 3)"]) % x))
+        g.stmt(c, "%s[%s] = %s" % (y, r.choice("01"), g.gen(c, T, d)))
+        return "%s[%s]" % (y, r.choice("012"))
+    if way < 0.45:
+        c.out.append("%s[] %s = new %s[3];" % (B, y, B))
+        g.stmt(c, "System.arraycopy(%s, 0, %s, %s, 2)" % (x, y, g.mark("1", "int")), 0)
+        return "%s[%s]" % (y, r.choice("12"))
+    if way < 0.6 and T in ("int", "String"):
+        k = c.code(False)
+        z = g.name(k)
+        k.vars.append((z, "int", True))
+        g.stmt(c, "Arrays.setAll(%s, %s -> %s)" % (x, z, g.gen(k, T, d)))
+        return "%s[%s]" % (x, r.choice("012"))
+    if way < 0.8:
+        i = g.local(c, "int", "0", final=False)
+        c.out.append("%s[%s++] = %s;" % (x, i, g.gen(c, T, d)))
+        c.out.append("%s[%s] = %s;" % (x, i, g.gen(c, T, d)))
+        return "%s[%s]" % (x, r.choice(["0", "1", i]))
+    return "%s[(%s & 1) + %s]" % (x, g.atom(g.gen(c, "int", d)), g.mark("1", "int"))
+
+
+@production(1, expr=True)
+def functions(g, c, T, d):
+    """andThen, compose, negate, flatMap, filter, or, groupingBy, thenComparing."""
+    if not scalar(T):
+        return None
+    r, A = g.r, g.T()
+    B, C = g.tn(A, True), g.tn(T, True)
+    f = lambda P, R: g.lambda_of(c, [P], R, 1 if d > 0 else 0)
+    way = r.randint(0, 7)
+    a = g.gen(c, A, d)
+    if way == 0:
+        return "((Function<%s, %s>) %s).andThen(%s).apply(%s)" % (B, C, f(A, T), f(T, T), a)
+    if way == 1:
+        return "((Function<%s, %s>) %s).compose((Function<%s, %s>) %s).apply(%s)" % (C, C, f(T, T), B, C, f(A, T), a)
+    if way == 2:
+        return g.convert(c, "((Predicate<%s>) %s).%s.test(%s)" % (B, f(A, "boolean"), r.choice(["negate()", "and(v -> true)", "or(v -> false)"]), a), "boolean", T)
+    if way == 3:
+        return "Optional.of(%s).flatMap(v -> Optional.of(%s)).get()" % (a, g.gen(c.code(False), T, d))
+    if way == 4:
+        return "Optional.of(%s).filter(%s).%s" % (g.gen(c, T, d), f(T, "boolean"), r.choice(["orElse(%s)" % g.leaf(c, T), "or(() -> Optional.of(%s)).get()" % g.leaf(c.code(False), T), "isPresent() ? %s : %s" % (g.leaf(c, T), g.leaf(c, T))]))
+    if way == 5 and A not in ("double", "char"):
+        k = c.code(False)
+        v = "v%d" % g.number()
+        k.vars.append((v, A, True))
+        return "Stream.of(%s, %s).collect(Collectors.groupingBy(%s -> %s)).size() > %s ? %s : %s" % (a, g.leaf(c, A), v, g.gen(k, "boolean", d), g.mark("1", "int"), g.gen(c, T, d), g.leaf(c, T))
+    if way == 6:
+        return "((BiFunction<%s, %s, %s>) %s).apply(%s, %s)" % (B, C, C, g.lambda_of(c, [A, T], T, 1 if d > 0 else 0), a, g.gen(c, T, d))
+    return "((Function<%s, Function<%s, %s>>) %s).apply(%s).apply(%s)" % (B, C, C, g.lambda_of(c, [A], ("fun", T, T), 1), a, g.gen(c, T, d))
+
+
+@production(0.8)
+def constants(g, c, T, d):
+    """A constant of an interface, a static method of an interface, a private one behind it."""
+    if g.full() or not scalar(T):
+        return None
+    t = g.new_class(kind="interface")
+    x, y = g.mname(t), g.mname(t)
+    name = g.r.choice(["LIMIT", "BASE_VALUE", "START"])
+    g.count += 2
+    k = Context(t, True, [], None, [], False)
+    t.members.append("%s %s = zz.P.init(%d, %s);" % (g.tn(T), name, g.number(), g.gen(k, T, d)))
+    g.define(t, y, [], T, True, lambda m: g.combine(T, name, g.gen(m, T, d)), mods="private ")
+    g.define(t, x, [("a", T)], T, True, lambda m: g.combine(T, "a", y + "()"))
+    return g.r.choice(["%s.%s" % (t.path, name), "%s.%s(%s)" % (t.path, x, g.gen(c, T, d))])
+
+
+@production(0.8)
+def chained(g, c, T, d):
+    """a = b = value; while ((x = next()) ...); if-else-if; a value that a loop condition assigns."""
+    if not scalar(T):
+        return None
+    r = g.r
+    a = g.local(c, T, g.leaf(c, T), final=False)
+    if g.chance(0.4):
+        b = g.local(c, T, g.leaf(c, T), final=False)
+        c.out.append("%s = %s = %s;" % (a, b, g.gen(c, T, d)))
+        return r.choice([a, b])
+    if T == "int" and g.chance(0.5) and not g.full():
+        n = g.local(c, "int", g.mark("5", "int"), final=False)
+        b = c.block()
+        c.out.append("while ((%s = %s - 2) > 0) {\nzz.P.step();" % (n, n))
+        c.out.append("%s = %s;\n}" % (a, g.combine(T, a, g.gen(b, T, d))))
+        return g.combine(T, a, n)
+    v = g.gen(c, "int", d)
+    n = g.local(c, "int", v)
+    for i, w in enumerate(r.sample(["%s < 2", "%s == 5", "%s > 9", "(%s & 1) == 0"], 3)):
+        k = c.block()
+        c.out.append(("" if i == 0 else "} else ") + "if (%s) {" % (w % n))
+        c.out.append("%s = %s;" % (a, g.gen(k, T, d if i < 2 else 0)))
+    c.out.append("}")
+    return a
+
+
+@production(0.8)
+def rethrow(g, c, T, d):
+    """An exception caught and thrown again, thrown by an overridden getMessage, or one that leaves a loop."""
+    if g.full() or not scalar(T):
+        return None
+    r, t = g.r, g.new_class()
+    t.sup, t.thrown = "RuntimeException", True
+    g.classes.remove(t)
+    k = Context(t, True, [], None, [], False)
+    g.count += 1
+    t.members += ["@Override\npublic String getMessage() { zz.P.enter(%d);\nreturn %s;\n}" % (g.number(), g.gen(k, "String", d))]
+    x = g.local(c, T, g.leaf(c, T), final=False)
+    b = c.block()
+    c.out.append("try {\nfor (int i%d = 0; i%d < 3; i%d++) {\nzz.P.step();\ntry {" % ((g.k,) * 3))
+    i = "i%d" % g.k
+    b.vars.append((i, "int", False))
+    c.out.append("if (%s) {\nthrow new %s();\n}" % (g.cond(b, d), t.path))
+    c.out.append("%s = %s;" % (x, g.combine(T, x, g.gen(b, T, d))))
+    e = g.name(c, ["e", "failure", "wrong"])
+    c.out.append("} catch (%s %s) {" % (t.path, e))
+    c.out.append("if (%s > %s) {\nthrow %s;\n}\n}\n}" % (i, g.mark("1", "int"), e))
+    f = g.name(c, ["e", "failure", "last"])
+    c.out.append("} catch (RuntimeException %s) {" % f)
+    m = c.block()
+    c.out.append("%s = %s;\n}" % (x, g.combine(T, x, g.convert(m, f + ".getMessage()", "String", T) or g.leaf(m, T))))
+    return x
+
+
+@production(0.7, expr=True)
+def formatter(g, c, T, d):
+    """static String text(String pattern, Object... parts)"""
+    if g.full() or T != "String":
+        return None
+    t = g.host(c)
+    x = g.mname(t)
+    g.count += 1
+    a, b = g.T(), g.T()
+    t.members.append("public static String %s(String pattern, Object... parts) { zz.P.enter(%d);\n%s\n}" % (x, g.number(), g.r.choice([
+        "return %s;" % g.mark("String.format(pattern, parts)", "String"),
+        "StringBuilder out = new StringBuilder(pattern);\nfor (Object part : parts) {\nzz.P.step();\nout.append(part);\n}\nreturn out.toString();",
+        "return pattern + (%s ? parts[0] : parts[1]);" % g.mark("true", "boolean")])))
+    return '%s.%s("%%s-%%s", %s, %s)' % (t.path, x, g.gen(c, a, d), g.gen(c, b, d))
+
+
+@production(0.7)
+def counters(g, c, T, d):
+    """AtomicInteger and StringBuilder with chained calls, changed inside a lambda or a helper."""
+    r = g.r
+    x = g.name(c)
+    if T == "int":
+        c.out.append("AtomicInteger %s = new AtomicInteger(%s);" % (x, g.gen(c, "int", d)))
+        k = c.code(False)
+        code = r.choice(["%s.incrementAndGet()", "%s.addAndGet(%s)" % ("%s", g.gen(k, "int", d)), "%s.getAndAdd(%s)" % ("%s", g.gen(k, "int", d)), "%s.compareAndSet(%s, %s)" % ("%s", g.leaf(k, "int"), g.gen(k, "int", d)),
+                         "%s.accumulateAndGet(%s, (one, two) -> one * 2 + two)" % ("%s", g.gen(k, "int", d))]).replace("%s", x, 1)
+        c.out.append(r.choice(["%s;", "((Runnable) () -> %s).run();", "Stream.of(1, 2).forEach(v -> %s);", "if (%s) {\n%%s;\n}" % g.cond(c, d)]) % code)
+        return x + ".get()"
+    if T == "String":
+        c.out.append("StringBuilder %s = new StringBuilder();" % x)
+        c.out.append("%s.append(%s).append(%s)%s;" % (x, g.gen(c, g.T(), d), g.gen(c, "String", d), r.choice(["", ".append('x')", ".reverse()", ".insert(0, %s)" % g.gen(c, "int", d)])))
+        if g.chance(0.4):
+            c.out.append(r.choice(["%s.setLength(%s);" % (x, g.mark("1", "int")), "%s.setCharAt(0, %s);" % (x, g.gen(c, "char", d)), "%s.deleteCharAt(0);" % x, "%s.replace(0, 1, %s);" % (x, g.gen(c, "String", d))]))
+        return x + ".toString()"
+    return None
+
+
+@production(0.8)
+def nested_types(g, c, T, d):
+    """A record, an enum or an interface declared inside a method."""
+    if not scalar(T) or g.full():
+        return None
+    r, F, n = g.r, g.T(), g.number()
+    x = g.name(c)
+    way = r.random()
+    k = Context(c.cls, True, [("part", F, True)], [], ["part"], False)
+    if way < 0.5:
+        g.count += 1
+        e = g.gen(k, T, d)
+        c.out.append("record Pair%d(%s part, int rest) {\npublic %s get() { zz.P.enter(%d);\n%sreturn %s;\n}\n}" % (n, g.tn(F), g.tn(T), g.number(), "".join(y + "\n" for y in k.out), g.mark(e, T)))
+        c.out.append("Pair%d %s = new Pair%d(%s, 1);" % (n, x, n, g.gen(c, F, d)))
+        return x + ".get()"
+    if way < 0.75:
+        c.out.append("enum Kind%d {\nON, OFF\n}" % n)
+        c.out.append("Kind%d %s = %s ? Kind%d.ON : Kind%d.OFF;" % (n, x, g.atom(g.cond(c, d)), n, n))
+        if g.chance(0.5):
+            y = g.name(c)
+            c.out += ["%s %s;" % (g.tn(T), y), "switch (%s) {\ncase ON:" % x]
+            b = c.block()
+            c.out += ["%s = %s;\nbreak;" % (y, g.gen(b, T, d)), "default:"]
+            b = c.block()
+            c.out += ["%s = %s;\n}" % (y, g.gen(b, T, d))]
+            return y
+        return "%s == Kind%d.ON ? %s : %s" % (x, n, g.gen(c, T, d), g.leaf(c, T))
+    c.out.append("interface Source%d {\n%s get(%s part);\n}" % (n, g.tn(T), g.tn(F)))
+    c.out.append("Source%d %s = %s;" % (n, x, g.lambda_of(c, [F], T, d)))
+    return "%s.get(%s)" % (x, g.gen(c, F, d))
+
+
 # ================= wrappers =================
 @wrapper(2, local=True)
 def w_plain(g, c, h, S, body, d):
@@ -2377,6 +2680,12 @@ def program(seed, off=()):
             need = sorted(n for n in seen if n in tops and tops[n].package == q and q != t.package)
             if need:
                 lines += ["import %s.*;" % q] if g.style["java.util"] else ["import %s.%s;" % (q, n) for n in need]
+        if g.chance(0.15):                                  # some static methods come through import static
+            for q, m in sorted(set(re.findall(r"\b([A-Z]\w*)\.([a-z]\w*)\(", body))):
+                if q in tops and q != t.name and " static " in tops[q].text() and not re.search(r"[\w>\]] %s\(" % m, body) and re.search(
+                        r"\n    public static [^\n(]* %s\(" % m, indent(tops[q].text())) and g.chance(0.5):
+                    body = re.sub(r"\b(?<!\.)%s\.%s\(" % (q, m), m + "(", body)
+                    lines.append("import static %s.%s.%s;" % (tops[q].package, q, "*" if g.chance(0.3) else m))
         text = "package %s;\n\n%s%s\n" % (t.package, "".join(x + "\n" for x in lines), body)
         files["%s/%s.java" % (t.package.replace(".", "/"), t.name)] = indent(text)
     return files, g.used
