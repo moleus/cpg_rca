@@ -194,6 +194,7 @@ class FlowGraph:
         # Many calls can run the same long list of methods (every equals of the project), so a list is stored once, as a group.
         self.groups, self.group_ids, self.steps, self.member_of, self.group_callers = [], {}, [], defaultdict(list), defaultdict(list)
         self.object_groups, self.entry_groups, self.implied_memo, self.element_memo = {}, {}, {}, {}
+        self.hidden_at = {}                      # method -> conditions and last line of the calls that the language makes in it
         self.lib, self.hidden = {}, {}         # call -> groups that the library can run; method -> groups that the language runs
         self.inside = defaultdict(set)         # method -> classes declared inside it
         for t, m in self.encl.items():
@@ -894,13 +895,19 @@ class FlowGraph:
     def through_library(self, mid):
         """Project methods that a library method or the language itself can run on the objects it is given."""
         F = self.facts(mid)
-        hidden, seen = {}, set()
-        for atoms in [s.atoms for s in F.spots] + F.conds + [x for c in F.calls.values() for x in c.args + (c.recv,)]:
+        hidden, seen, under, last = {}, set(), {}, 0
+        at = [(s.atoms, s.ctrl, s.end) for s in F.spots] + [(d.atoms, d.ctrl, d.line) for ds in F.defs.values() for d in ds] \
+            + [(x, c.ctrl, c.line) for c in F.calls.values() for x in c.args + (c.recv,)]
+        for atoms, ctrl, line in at + [(x, (), 0) for x in F.conds]:
             for a in atoms:
-                if (a[0] == "s" or a[0] == "i") and a not in seen:
-                    seen.add(a)
-                    hidden[self.implied(mid, a)] = None
+                if a[0] == "s" or a[0] == "i":
+                    under.update(dict.fromkeys(ctrl))            # what decides the place decides whether the language makes the call
+                    last = max(last, line)
+                    if a not in seen:
+                        seen.add(a)
+                        hidden[self.implied(mid, a)] = None
         hidden.pop(-1, None)
+        self.hidden_at[mid] = tuple(under), last
         for g in hidden:
             self.group_callers[g].append((mid, -1))
         self.hidden[mid] = tuple(hidden)
@@ -2046,6 +2053,10 @@ class FlowGraph:
                 self.preceding(c, call.line, step, True)
                 if len(self.targets(c, i)) > 1:                        # the class of the receiver chooses the body
                     self.atoms(c, call.recv, step, True)
+            elif i < 0 and c in self.hidden_at:
+                ctrl, line = self.hidden_at[c]
+                self.conditions(c, ctrl, step, True)
+                self.preceding(c, line, step, True)
             self.push(("E", c), step)
 
     def sites(self, mid):
