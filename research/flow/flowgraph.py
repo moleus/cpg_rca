@@ -95,6 +95,20 @@ SERIALIZERS = {"MarshalledObject", "SealedObject", "SignedObject"}      # of the
 STREAMS = {"readObject": "read", "readUnshared": "read", "defaultReadObject": "read", "writeObject": "write", "writeUnshared": "write", "defaultWriteObject": "write"}
 
 
+class Gathered:
+    """key -> the entries of all its chunks in the order in which they came. Thousands of functions share the calls that run them, so the calls are
+    stored once for a set of functions and put together for one function only when the walk asks."""
+
+    def __init__(self):
+        self.chunks, self.keys, self.made = defaultdict(list), defaultdict(list), {}
+
+    def get(self, key, default=()):
+        if key not in self.made:
+            chunks = [self.chunks[h] for h in self.keys.get(key, ()) if h in self.chunks]
+            self.made[key] = [x for _, x in heapq.merge(*chunks)]
+        return self.made[key] or default
+
+
 class FlowGraph(JdkTyping):
     def __init__(self, snap, parsed):
         """parsed: per file of the snapshot the result of flowfacts.parse."""
@@ -946,8 +960,8 @@ class FlowGraph(JdkTyping):
 
     def link_functions(self):
         """A call on an object that holds a function runs that function with the arguments of the call."""
-        self.invocations = defaultdict(list)        # lambda (method, number) -> calls that run it
-        self.walked = defaultdict(list)             # lambda -> (method, what a library walks over to feed it)
+        self.invocations = Gathered()               # lambda (method, number) -> calls that run it
+        self.walked = Gathered()                    # lambda -> (method, what a library walks over to feed it)
         self.lambda_params = {(mid, name): (f, k) for mid in range(self.s.n) for f, names in enumerate(self.facts(mid).functions)
                               for k, name in enumerate(names)}
         number, bits = {}, defaultdict(int)
@@ -958,13 +972,16 @@ class FlowGraph(JdkTyping):
         if not functions:
             return
         self.spread(bits, lambda place: True)        # a function can also be kept as an interface of the project
-        sets = {}                                    # set of functions as bits -> (calls of each lambda, lambdas, methods); many calls share one
-        def decoded(held):
-            if held not in sets:
+        methods = {}                                 # set of functions as bits -> its methods; many calls share one set
+        def held_by(held):
+            if held not in methods:
                 fs = [functions[k] for k, bit in enumerate(reversed(bin(held)[2:])) if bit == "1"]
-                lambdas = [f[1:] for f in fs if f[0] == "lambda"]
-                sets[held] = [self.invocations[f] for f in lambdas], lambdas, [t for f in fs if f[0] != "lambda" for t in f[1]]
-            return sets[held]
+                for f in fs:
+                    if f[0] == "lambda":
+                        self.invocations.keys[f[1:]].append(held)
+                methods[held] = list(dict.fromkeys(t for f in fs if f[0] != "lambda" for t in f[1]))
+            return methods[held]
+        seen = 0                                     # calls in the order in which they were found
         for mid in range(self.s.n):
             for i, c in self.facts(mid).calls.items():
                 if c.name in NOT_INVOKING or c.name[0] == "<":
@@ -974,22 +991,20 @@ class FlowGraph(JdkTyping):
                         self.typed(mid, c.where)[0]):
                     held = self.held_bits(mid, [c.root], bits)
                     if held:
-                        calls, _, methods = decoded(held)
-                        site = (mid, i)
-                        for sites in calls:
-                            sites.append(site)
-                        if methods:
+                        run = held_by(held)
+                        seen += 1
+                        self.invocations.chunks[held].append((seen, (mid, i)))
+                        if run:
                             out = self.s.targets_of[mid]
-                            out[i] = list(dict.fromkeys([*out[i], *methods]))
+                            out[i] = list(dict.fromkeys([*out[i], *run])) if out[i] else run
                 if library:                                   # list.forEach(show): the library runs the lambda with what it walks over
                     held = self.held_bits(mid, [r for r in c.roots if r], bits)
                     if held:
-                        calls, lambdas, _ = decoded(held)
-                        site, over = (mid, i), (mid, c.recv)
-                        for sites in calls:
-                            sites.append(site)
-                        for f in lambdas:
-                            self.walked[f].append(over)
+                        held_by(held)
+                        seen += 1
+                        self.invocations.chunks[held].append((seen, (mid, i)))
+                        self.walked.chunks[held].append((seen, (mid, c.recv)))
+        self.walked.keys = self.invocations.keys
 
     def held_bits(self, mid, roots, bits):
         held = 0
@@ -1758,8 +1773,9 @@ class FlowGraph(JdkTyping):
             if ts:
                 for k, r in enumerate(c.roots):
                     if r:
+                        site = (mid, i, k)                       # one object for all places
                         for p in self.holders(mid, r):
-                            self.passed[p].append((mid, i, k))
+                            self.passed[p].append(site)
                 if (mid, i) not in self.open:
                     continue                           # otherwise the object may be a library one: writer.write() on a StringWriter
             content = frozenset().union(*c.args)
@@ -1837,7 +1853,11 @@ class FlowGraph(JdkTyping):
         c = F.calls.get(root[1])
         ts = self.targets(mid, root[1])
         for t in ts:
-            out |= self.getter(t)
+            got = self.getters.get(t)                         # a call can have thousands of targets
+            if got is None:
+                got = self.getter(t)
+            if got:
+                out |= got
         if (not ts or (mid, root[1]) in self.open) and c is not None:       # a library call can return a part of its receiver or an argument
             for r in (c.root,) + c.roots:
                 if r:
