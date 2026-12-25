@@ -33,8 +33,8 @@ KEY_METHODS = ("equals", "hashCode", "compareTo", "compare")
 
 @lru_cache(None)
 def spread(count, weight=0.5):
-    """Extra cost for one of many possible ways. A multiple of 2**-40, so that sums are exact and equal ways have equal costs."""
-    return round(weight * math.log2(count) * 2 ** 40) / 2 ** 40
+    """Extra cost for one of many possible ways. The logarithm is a multiple of 2**-38, so that sums are exact and equal ways have equal costs."""
+    return weight * round(math.log2(count) * 2 ** 38) / 2 ** 38
 
 
 class Edges:

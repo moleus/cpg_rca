@@ -1,0 +1,82 @@
+name: Defects4J experiment
+
+# Runs by the button, or by a push that changes the file RUN.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - benchmarks/defects4j/RUN
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  tables:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        pack: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r benchmarks/defects4j/requirements.txt
+      - run: gh run download 51759794931 -R moleus/cpg_rca -n 'fixtures-d4j-${{ matrix.pack }}' -D packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python -m benchmarks.defects4j.experiment tables tables packs/*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: table-${{ matrix.pack }}
+          path: tables
+
+  rank:
+    needs: tables
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        method: [text, text+graph, text+logs10, text+logs10+graph, text+logs30, text+logs30+graph]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r benchmarks/defects4j/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: table-*
+          path: tables
+      - run: python -m benchmarks.defects4j.experiment rank tables ranks '${{ matrix.method }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ranks-${{ strategy.job-index }}
+          path: ranks
+
+  report:
+    needs: rank
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r benchmarks/defects4j/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ranks-*
+          path: ranks
+      - run: python -m benchmarks.defects4j.experiment report ranks | tee result.txt "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result
+          path: |
+            result.txt
+            ranks

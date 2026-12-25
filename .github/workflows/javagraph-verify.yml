@@ -1,0 +1,36 @@
+name: Temporary, old and new tables
+
+on:
+  push:
+    paths: [.github/verify/RUN]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        pack: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 7b42350c
+          path: old
+          sparse-checkout: research
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r benchmarks/defects4j/requirements.txt
+      - run: gh run download 51759794931 -R moleus/cpg_rca -n 'fixtures-d4j-${{ matrix.pack }}' -D packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: time python -m benchmarks.defects4j.experiment tables new packs/*.zip | tail -3
+      - run: time python .github/verify/tables.py old/research old-tables packs/*.zip
+      - run: python .github/verify/compare.py old-tables new
