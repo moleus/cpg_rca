@@ -265,6 +265,8 @@ class Method:
         if t == "object_creation_expression":
             if n.id in self.f.class_of:
                 return "@%d" % self.f.class_of[n.id]
+            if n.children[1].type == ".":
+                return "N:%s|%s" % (base_type(n.child_by_field_name("type")), self.recv(n.named_children[0]))
             return self.noted(n.child_by_field_name("type"))
         if t == "parenthesized_expression":
             return self.recv(inner(n))
