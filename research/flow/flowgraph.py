@@ -103,6 +103,8 @@ STEP = {"call": 1.0, "caller": 1.0, "field": 1.0, "ctrl": 0.5, "raise": 1.5, "ru
 
 SERIAL = {"read": (("readObject", 1), ("readExternal", 1), ("readResolve", 0), ("readObjectNoData", 0), ("validateObject", 0)), "write": (("writeObject", 1), ("writeExternal", 1), ("writeReplace", 0))}
 HOOKS = frozenset(hook for hooks in SERIAL.values() for hook in hooks)      # (name, parameters) that only an object stream calls
+JAVA_LANG = {"Object", "Thread", "Exception", "RuntimeException", "Error", "Throwable", "Number", "Enum", "Record", "ClassLoader", "IllegalArgumentException",
+             "IllegalStateException", "UnsupportedOperationException", "ThreadLocal", "InheritableThreadLocal", "SecurityManager"}
 SETTER = re.compile(r"set[A-Z].*")
 STREAMS = {"readObject": "read", "readUnshared": "read", "defaultReadObject": "read", "writeObject": "write", "writeUnshared": "write", "defaultWriteObject": "write"}
 
@@ -1048,22 +1050,28 @@ class FlowGraph:
         if f[M_FLAGS] & F_PRIVATE:                             # JLS 8.4.8: not inherited, so it overrides nothing
             return bool(SETTER.fullmatch(f[M_NAME])) and len(f[M_PARAMS]) == 1     # but Jackson calls private setters
         if f[M_FLAGS] & F_PACKAGE and self.s.type_facts(tid)[1] != "interface":
-            return self.beside_library_parent(tid)
+            return self.under_library_class(tid)
         return True
 
-    def beside_library_parent(self, tid):
-        """Can a supertype without a source be in the package of the class? Only then a method without an access modifier overrides its method."""
-        package = self.s.packages[self.s.types[tid][0]]
-        return any(self.s.resolve_type(up, t) < 0 and self.may_be_in(up, t, package) for t in self.line(tid) for up in self.s.type_facts(t)[2])
+    def under_library_class(self, tid):
+        """Is there a superclass without a source that can be in the package of the class? Then a method without an access modifier can override its method.
+        Only a class of java.* and javax.* surely is in another package."""
+        for t in self.line(tid):
+            fi, ti = self.s.types[t]
+            if ti in self.parsed[fi][9]:
+                up = self.s.type_facts(t)[2][0]
+                if self.s.resolve_type(up, t) < 0 and not self.standard(up, t):
+                    return True
+        return False
 
-    def may_be_in(self, name, tid, package):
+    def standard(self, name, tid):
+        """Is it surely a type of java.* or javax.*?"""
         head = name.split(".")[0]
-        full = name if head[:1].islower() else self.s.imports[self.s.types[tid][0]][0].get(head)
-        if full is None:                                       # the same package, a wildcard import or java.lang
-            return head not in JDK and head not in COMMON or package.startswith("java")
-        parts = full.split(".")
-        cut = next((i for i, part in enumerate(parts) if part[:1].isupper()), len(parts) - 1)
-        return ".".join(parts[:cut]) == package
+        exact, wild = self.s.imports[self.s.types[tid][0]]
+        full = name if head[:1].islower() else exact.get(head, "")
+        if full:
+            return full.startswith(("java.", "javax."))
+        return head in JAVA_LANG or head in JDK and any(w.startswith(("java.", "javax.")) for w in wild)
 
     def is_new(self, m):
         """The method has no @Override although the class marks its other overrides, and nothing else says that the library knows it."""
