@@ -200,3 +200,7 @@ proxy for the cause. Reports come from users, developers and test runs.
     both arms, seed 20261225. Primary: on the 177 bugs, the share of causes in Top-10, stronger against small model, exact paired test. Second: the gain of the graph for the
     stronger model, stage A counted exactly plus stage B scaled to 866 bugs, 95% interval by bootstrap. Expected: the stronger model recognises more of the causes that the
     graph brings than 55 of 125.
+38. Result of 37, 477 calls. Primary: of 177 causes that only one list holds the stronger model puts 125 in Top-10, the small one 73, +55/-3, p = 2e-13 (Top-1 56 against 22).
+    From the list of the graph 92 of 125, from the other list 33 of 52. Bugs with the cause in both lists, sample of 150: 142 and 143 hits, +2/-3, so the arms are equal
+    there again. Gain of the graph for the stronger model: Top-10 +2.8 points [+1.0; +4.6], against +2.0 for the small one; the ceiling of these lists is 3.8. Top-5 +2.3
+    [-0.3; +4.6], Top-1 +0.7 [-1.7; +2.8], not proved. The first reading was still done by the small model; a chain with the stronger model in both steps was not run.

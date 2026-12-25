@@ -119,6 +119,18 @@ With graph columns permuted inside files, the coverage falls from 749 to 713 (p 
 the graph is also used, the permuted control has 752 against 769 (p = 0.08), so there most of the gain already comes from the graph around the failure.
 `again_eval.py` prints all numbers from `llm/again`.
 
+### A stronger reader
+
+`claude-sonnet-5-6` read the same second lists (PROTOCOL 37, 38, `strong_eval.py`). The two lists differ only on 177 of 1,923 bugs: 125 causes are only in the list of the graph, 52 only in the
+other one. So these lists allow at most +3.8 points for any reader.
+
+| Top-10 | small model | stronger model |
+|---|---:|---:|
+| causes only the graph brings, 125 | 55 | 92 |
+| causes only the other list brings, 52 | 18 | 33 |
+| cause in both lists, sample of 150 bugs: graph / no graph | 132 / 130 | 142 / 143 |
+| gain of the graph, points | +2.0 | +2.8 [+1.0; +4.6] |
+
 ### The same on 43 fresh repositories
 
 | | bugs | no graph | graph | won/lost | p | by project |
