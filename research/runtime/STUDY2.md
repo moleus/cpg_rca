@@ -289,4 +289,4 @@ groups, carry less information per run and the needed number may be larger; test
 Comparing a failing run with normal runs is an old idea (spectrum-based fault localization). Plain Ochiai on the same 620 hard bugs, worst rank for ties: Top-1 87,
 Top-10 328. TAS: 176 / 173 and 437 / 440, Top-10 won / lost 136/27 and 139/27, p below 1e-17, by project 0.0001. The gain over the known formula comes from joining it
 with the stack, the message and the entry point in one trained ranker. TA, which needs no normal runs, is also above Ochiai: 378 / 376, p = 0.001, by project 0.005. T, without any
-recorded run, is below it: 252 / 250. Part of the gain is the breaking of ties, which Ochiai leaves to the reader.
+recorded run, is below it: 252 / 250. Part of the gain may be the breaking of ties, which count at the worst rank for Ochiai; that part is not measured.
