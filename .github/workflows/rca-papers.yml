@@ -133,6 +133,32 @@ jobs:
           name: ours
           path: ranks
 
+  explain:
+    needs: test
+    if: contains(needs.test.outputs.do, 'explain')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy lightgbm==4.6.0
+      - run: |
+          gh run download ${{ needs.test.outputs.ranked }} -R "$GITHUB_REPOSITORY" -p 'table-*' -D tables
+          python research/flow/papers/explain.py tables explained.json | tee explained.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: explained
+          path: |
+            explained.json
+            explained.txt
+            explained
+
   corrected:
     needs: [test, prfl]
     if: always() && needs.prfl.result == 'success'

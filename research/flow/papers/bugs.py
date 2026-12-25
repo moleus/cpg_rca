@@ -188,7 +188,8 @@ class Bug:
         return np.array(out)
 
     def place(self, score, absent=frozenset()):
-        """[methods to choose from, place of the best cause, letters of code up to it]; the worst place among equal scores, 0 when the cause is not in the list.
+        """[methods to choose from, place of the best cause, letters of code up to it, methods with a better score, methods with the same score as the cause, causes among them].
+        The place is the worst among equal scores, 0 when the cause is not in the list.
         score: a number per method, larger is better, -inf for a method that the answer does not have; or {method: distance}."""
         if isinstance(score, dict):
             score = np.array([-float(score.get(m, np.inf)) for m in self.methods])
@@ -196,9 +197,9 @@ class Bug:
         score = np.where(inside, score, -np.inf)
         best = score[self.truth].max(initial=-np.inf)
         if best == -np.inf:
-            return [int(inside.sum()), 0, 0]
-        before = score >= best
-        return [int(inside.sum()), int(before.sum()), int(self.size[before].sum())]
+            return [int(inside.sum()), 0, 0, 0, 0, 0]
+        before, equal = score >= best, score == best
+        return [int(inside.sum()), int(before.sum()), int(self.size[before].sum()), int((score > best).sum()), int(equal.sum()), int((equal & self.truth).sum())]
 
     @cached_property
     def kind(self):

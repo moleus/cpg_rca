@@ -241,8 +241,8 @@ def merge(folder, sources):
     rows = collections.defaultdict(dict)                                                          # a later run replaces an earlier one
     for f in [f for s in sources for f in sorted(Path(s).rglob("*-*.json"))]:                  # Project-number.json
         r = json.loads(f.read_text())
-        for name, (n, place, read) in r["places"].items():
-            rows[name][r["name"]] = [r["name"], r["hard"], n, place, read, *r["kind"]]
+        for name, (n, place, read, *ties) in r["places"].items():
+            rows[name][r["name"]] = [r["name"], r["hard"], n, place, read, *r["kind"], *ties]                         # last.py does not read the last three
     Path(folder).mkdir(parents=True, exist_ok=True)
     for name, r in rows.items():
         with open(Path(folder) / f"{name}.csv", "w") as h:
@@ -259,8 +259,9 @@ def distance(folder, tables):
             cost = np.where(inside, z["g_" + pool][:, :2].min(1), np.inf)
             cost[cost >= 40] = np.inf                                             # last.FAR: not on the walk
             best = cost[z["y"]].min(initial=np.inf)
-            before = cost <= best
-            places[pool + ".distance"] = [int(inside.sum()), int(before.sum()), int(z["size"][before].sum())] if best < np.inf else [int(inside.sum()), 0, 0]
+            before, equal = cost <= best, cost == best
+            places[pool + ".distance"] = [int(inside.sum()), int(before.sum()), int(z["size"][before].sum()), int((cost < best).sum()), int(equal.sum()), int((equal & z["y"]).sum())
+                                          ] if best < np.inf else [int(inside.sum()), 0, 0, 0, 0, 0]
         Path("distance", f.stem + ".json").write_text(json.dumps(
             {"name": f.stem, "hard": int(z["hard"]), "kind": [int(z[k]) for k in ("far", "field", "production", "other")], "places": places}))
     merge(folder, ["distance"])

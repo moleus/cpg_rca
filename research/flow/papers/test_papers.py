@@ -21,6 +21,7 @@ import pathidea
 import prfl
 import sbest
 import spectrum
+import table
 import words
 from bugs import Bug
 from corpus import Corpus, normalized
@@ -310,9 +311,12 @@ def test_inquest():
 def test_place():
     bug = types.SimpleNamespace(methods=[5, 6, 7, 8], truth=np.array([False, True, False, True]), size=np.array([10, 20, 30, 40]))
     place = lambda *a: Bug.place(bug, *a)
-    assert place(np.array([3, 2, 2, 1.0])) == [4, 3, 60]                                                                          # the worst place among equal scores, of the best cause
-    assert place({5: 1, 6: 4}) == [4, 2, 30] and place({5: 1}) == [4, 0, 0]
-    assert place(np.array([3, 2, 2, 1.0]), {6}) == [3, 3, 80] and place(np.array([3, 2, 2, 1.0]), {6, 8}) == [2, 0, 0]
+    assert place(np.array([3, 2, 2, 1.0])) == [4, 3, 60, 1, 2, 1]                                                                          # the worst place among equal scores, of the best cause
+    assert place({5: 1, 6: 4})[:3] == [4, 2, 30] and place({5: 1}) == [4, 0, 0, 0, 0, 0]
+    assert place(np.array([3, 2, 2, 1.0]), {6})[:3] == [3, 3, 80] and place(np.array([3, 2, 2, 1.0]), {6, 8})[:3] == [2, 0, 0]
+    # one better method, four equal ones with one cause: in the first 1/3/5 with chance 0, 2/4, 1; with two causes 1 - (2 * 1) / (4 * 3)
+    chance = lambda causes, q: table.chance({"place": 5, "above": 1, "equal": 4, "causes": causes}, q)
+    close([chance(1, 1), chance(1, 3), chance(1, 5), chance(2, 3), chance(2, 2)], [0, 0.5, 1, 5 / 6, 0.5])
 
 
 if __name__ == "__main__":
