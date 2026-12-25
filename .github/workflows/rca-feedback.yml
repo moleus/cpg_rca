@@ -1,0 +1,96 @@
+name: RCA graph feedback after the language model
+
+on:
+  push:
+    branches:
+      - research/rca-feedback-2026-12-25
+    paths:
+      - research/scale/FEEDBACK.json
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      projects: ${{ steps.plan.outputs.projects }}
+      tables: ${{ steps.plan.outputs.tables }}
+      ranks: ${{ steps.plan.outputs.ranks }}
+      ready: ${{ steps.plan.outputs.ready }}
+      fit: ${{ steps.plan.outputs.fit }}
+      test: ${{ steps.plan.outputs.test }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/scale
+      - id: plan
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
+          import json
+          c = json.load(open("research/scale/FEEDBACK.json"))
+          print("projects=" + json.dumps(list(json.load(open("research/scale/projects.json"))["sealed"])))
+          for k in ("tables", "ranks", "ready", "fit", "test"):
+              print(f"{k}={c[k]}")
+          PY
+
+  feedback:
+    needs: plan
+    if: needs.plan.outputs.ready == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 19
+      matrix:
+        name: ${{ fromJson(needs.plan.outputs.projects) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/scale
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download ${{ needs.plan.outputs.tables }} -R "$GITHUB_REPOSITORY" -p "*-${{ matrix.name }}-*" -D data
+          gh run download ${{ needs.plan.outputs.ranks }} -R "$GITHUB_REPOSITORY" -n ranks-sealed-beyond -D models
+          python research/scale/feedback.py --name '${{ matrix.name }}' --data data --models models --work work --out out
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feedback-${{ matrix.name }}
+          path: out
+          retention-days: 60
+
+  second:
+    needs: [plan, feedback]
+    if: always() && needs.plan.result == 'success' && needs.feedback.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        fold: [0, 1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/scale
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run='${{ needs.plan.outputs.ready }}'
+          gh run download "${run:-$GITHUB_RUN_ID}" -R "$GITHUB_REPOSITORY" -p 'feedback-*' -D data
+          python research/scale/second.py --data data --out out --fold ${{ matrix.fold }} --fit ${{ needs.plan.outputs.fit }} --test ${{ needs.plan.outputs.test }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: second-${{ matrix.fold }}
+          path: out
+          retention-days: 60
