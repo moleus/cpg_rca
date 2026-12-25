@@ -35,6 +35,7 @@ SIMPLE = {"expression_statement", "local_variable_declaration", "return_statemen
 LOOPS = {"while_statement", "do_statement", "for_statement", "enhanced_for_statement"}
 LITERAL = {"string_literal": "T:String", "true": "T:boolean", "false": "T:boolean", "character_literal": "T:char", "null_literal": "0",
            "text_block": "T:String", "instanceof_expression": "T:boolean"}
+EFFECTS = {"method_invocation", "object_creation_expression", "assignment_expression", "update_expression"}
 LOGIC = {"==", "!=", "<", ">", "<=", ">=", "&&", "||"}
 SKIP = {"class_body", "line_comment", "block_comment", "type_identifier", "generic_type", "modifiers", "annotation", "marker_annotation",
         "class_literal", "this", "super"} | set(TYPES)
@@ -58,6 +59,11 @@ def type_args(node):
         name = base_type(a) if a is not None else ""
         out.append((name, inner) if inner else (name, ()))
     return tuple(out)
+
+
+def acts(n):
+    """Can the evaluation of the expression change something?"""
+    return n.type in EFFECTS or any(map(acts, n.named_children))
 
 
 def lambda_names(n):
@@ -384,12 +390,25 @@ class Method:
         if t in ("method_invocation", "object_creation_expression", "explicit_constructor_invocation", "method_reference"):
             self.call(n, ctrl)
             return False, ()
+        if t == "ternary_expression" or t == "binary_expression" and n.child_by_field_name("operator").type in ("&&", "||"):
+            self.choice(n, ctrl)
+            return False, ()
         leaves, more = False, ()
         for c in n.named_children:
             a, b = self.visit(c, ctrl)
             leaves |= a
             more = merge(more, b)
         return leaves, more
+
+    def choice(self, n, ctrl):
+        """c ? a : b, a && b, a || b: the first operand decides whether the others run."""
+        first = n.child_by_field_name("condition") or n.child_by_field_name("left")
+        self.visit(first, ctrl)
+        others = [x for x in map(n.child_by_field_name, ("consequence", "alternative", "right")) if x is not None]
+        if any(map(acts, others)):
+            ctrl = merge(ctrl, (self.cond(self.uses(first)),))
+        for x in others:
+            self.visit(x, ctrl)
 
     def children(self, n):
         out = EMPTY
