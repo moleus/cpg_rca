@@ -1,0 +1,4 @@
+{
+ "feature": "a local variable gets a new value in the same block, and another one collects values in a loop",
+ "comment": "a local variable gets a new value in the same block, and another one collects values in a loop"
+}

@@ -71,6 +71,7 @@ class Method:
         self.defs, self.writes, self.calls, self.returns, self.throws = {}, [], {}, [], []
         self.conds, self.spots, self.stores = [], [], []
         self.lambdas, self.types, self.args, self.written = 0, {}, {}, []
+        self.home, self.block = {}, None                   # variable -> block of its declaration; the block that is read now
         self.scope, self.scopes, self.yields = {}, {}, {}   # name in this place -> its variable; the same at the place of an inner class; lambda -> shape
         params = ()
         if node.type in ("method_declaration", "constructor_declaration", "compact_constructor_declaration"):
@@ -101,7 +102,7 @@ class Method:
         x, k = name, 2
         while x in self.types:
             x, k = f"{name}~{k}", k + 1
-        self.scope[name], self.types[x] = x, "" if ty.startswith("var") and ty in ("var", "var[]") else ty
+        self.scope[name], self.types[x], self.home[x] = x, "" if ty.startswith("var") and ty in ("var", "var[]") else ty, self.block
         if args:
             self.args[x] = args
         return x
@@ -264,7 +265,16 @@ class Method:
             return ("c", self.f.anon[n.id])
         return None
 
+    def renewed(self, n, x):
+        """The assignment stands directly in the block of the declaration: every later use reads the new value, so it is a new variable."""
+        s = n.parent
+        if s is None or s.type != "expression_statement" or s.parent.id != self.home.get(x) or self.block != self.home.get(x) or self.lambdas:
+            return x
+        name = x.split("~")[0]
+        return self.declare(name, self.types[x], self.args.get(x, ()))
+
     def assign(self, left, atoms, ctrl, line):
+        whole = left.parent if left.type == "identifier" and left.parent.type == "assignment_expression" else None
         inside = left.type == "array_access"
         if left.type == "field_access":
             atoms = atoms | self.uses(left.child_by_field_name("object"))
@@ -280,7 +290,8 @@ class Method:
         if inside:
             self.stores.append((r, atoms, ctrl))
         if r[0] == "v":
-            self.defs.setdefault(r[1], []).append(Def(atoms, ctrl, line))
+            x = self.renewed(whole, r[1]) if whole is not None else r[1]
+            self.defs.setdefault(x, []).append(Def(atoms, ctrl, line))
         elif r[0] == "f":
             self.writes.append(Write(r[1], r[2], atoms, ctrl, line))
 
@@ -322,9 +333,9 @@ class Method:
             atoms = self.uses(right)
             if text(n.child_by_field_name("operator")) != "=":
                 atoms = atoms | self.uses(left)
-            self.assign(left, atoms, ctrl, line)
             self.visit(right, ctrl)
             self.visit(left, ctrl)
+            self.assign(left, atoms, ctrl, line)
             return False, ()
         if t == "update_expression":
             self.assign(n.named_children[0], self.uses(n.named_children[0]), ctrl, line)
@@ -387,12 +398,14 @@ class Method:
         return out
 
     def sequence(self, nodes, ctrl):
-        leaves, all_more = False, ()
+        leaves, all_more, outer = False, (), self.block
         for c in nodes:
+            self.block = nodes[0].parent.id
             a, b = self.visit(c, ctrl)
             leaves |= a
             all_more = merge(all_more, b)
             ctrl = merge(ctrl, b)
+        self.block = outer
         return leaves, all_more
 
     def loop(self, n, ctrl):
