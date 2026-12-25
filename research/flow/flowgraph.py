@@ -124,7 +124,7 @@ class FlowGraph:
             first += len(facts)
         self.callers = defaultdict(list)
         self.writers, self.changed, self.passed = defaultdict(list), defaultdict(list), defaultdict(list)
-        self.getters, self.change_memo, self.raise_memo = {}, {}, {}
+        self.getters, self.change_memo, self.raising = {}, {}, None
         self.out_memo, self.version_memo = {}, {}
         self.statics = [{n.rsplit(".", 1)[-1]: n.rsplit(".", 1)[0] for n, static, wild in f[1][1] if static and not wild} for f in snap.files]
         self.static_all = [[n for n, static, wild in f[1][1] if static and wild] for f in snap.files]
@@ -1565,12 +1565,31 @@ class FlowGraph:
         return out
 
     def raises(self, t):
-        """Can the method throw an exception of its own, directly or through its calls?"""
-        if t not in self.raise_memo:
-            self.raise_memo[t] = False
-            F = self.facts(t)
-            self.raise_memo[t] = bool(F.throws) or any(self.raises(u) for i in F.calls for u in self.targets(t, i)[:8])
-        return self.raise_memo[t]
+        """Can the method end with an exception of the project, its own or of a method it calls?"""
+        if self.raising is None:
+            self.raising = self.find_raising()
+        return t in self.raising
+
+    def find_raising(self):
+        out, entered = [], defaultdict(list)       # entered: method -> methods that pass its exceptions on
+        for mid in range(self.s.n):
+            F = self.facts(mid)
+            calls, throws = F.swallowed
+            if any(k not in throws for k in range(len(F.throws))):
+                out.append(mid)
+            for t in self.implicit.get(mid, ()):
+                entered[t].append(mid)
+            for i in F.calls:
+                if i not in calls:
+                    for t in self.targets(mid, i):
+                        entered[t].append(mid)
+        found = set(out)
+        while out:
+            for m in entered[out.pop()]:
+                if m not in found:
+                    found.add(m)
+                    out.append(m)
+        return found
 
     # ---------- the walk ----------
     def slice(self, starts, known=None, limit=40.0, budget=400000, barred=(), only=None, real=None):

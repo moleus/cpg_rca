@@ -28,8 +28,8 @@ Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
 Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line witness", defaults=((),))   # witness: m() written as <T>m()
 Spot = namedtuple("Spot", "start end atoms ctrl")
-Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints loops")
-EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {}, [])
+Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints loops swallowed")
+EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {}, [], (set(), set()))
 EMPTY = frozenset()
 CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
 MEMBER_NAME = re.compile(r"[a-z_$][\w$]*")
@@ -73,6 +73,20 @@ def acts(n):
     return n.type in EFFECTS or any(map(acts, n.named_children))
 
 
+def swallows(clause):
+    """A catch clause that takes every exception of the program and throws nothing itself."""
+    if clause.type != "catch_clause":
+        return False
+    kinds = [c for p in clause.named_children if p.type == "catch_formal_parameter" for c in p.named_children if c.type == "catch_type"]
+    stack = [clause.child_by_field_name("body")]
+    while stack:
+        x = stack.pop()
+        if x.type == "throw_statement":
+            return False
+        stack.extend(x.named_children)
+    return any(base_type(k).split(".")[-1] in ("Throwable", "Exception", "RuntimeException") for c in kinds for k in c.named_children)
+
+
 def label_of(n):
     """The label of a labeled statement, of a break or of a continue."""
     if n.type not in ("labeled_statement", "break_statement", "continue_statement"):
@@ -114,6 +128,7 @@ class Method:
         self.hints = {}                                   # variable without a written type -> shape of its value
         self.matched = EMPTY, set()                       # value that the patterns read now test: atoms, objects
         self.values, self.yielded = {}, []                # switch -> atoms of its value; (atoms, ctrl, shape) of the values of arms
+        self.swallowed = set(), set()                     # calls and throws (their numbers) whose exceptions a catch of everything takes
         self.loops = []                                   # (first line, last line) of every loop
         self.aliases = {}                                 # variable -> roots of the objects it can be
         self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
@@ -156,7 +171,7 @@ class Method:
             self.assign_components(params, node)          # after its body the parameters become the fields
         self.fill_values()
         self.facts = Facts(params, self.types, self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores,
-                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints, self.loops)
+                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints, self.loops, self.swallowed)
 
     def fill_values(self):
         """Replace every mark ('w', switch) by the value of that switch."""
@@ -496,7 +511,7 @@ class Method:
         if t == "return_statement" and not self.lambdas:
             own = n.named_children and n.named_children[0].type == "this"
             self.returns.append(Def(frozenset([("t",)]) if own else self.uses(n), ctrl, line))
-        if t == "throw_statement" and not self.lambdas:
+        if t == "throw_statement":
             self.throws.append(Def(self.uses(n), ctrl, line))
         if t in ("return_statement", "throw_statement", "break_statement", "continue_statement"):
             if not self.lambdas:
@@ -510,8 +525,7 @@ class Method:
             for c in n.named_children:
                 self.visit(c, ctrl)
             k = self.cond(self.uses(n))
-            if not self.lambdas:
-                self.throws.append(Def(self.conds[k], merge(ctrl, (k,)), line))
+            self.throws.append(Def(self.conds[k], merge(ctrl, (k,)), line))
             return False, (k,)
         if t == "instanceof_expression":
             tested = n.child_by_field_name("left")
@@ -692,6 +706,9 @@ class Method:
                 self.close(x, self.recv(held), self.root(held), ctrl)
         leaves, more = self.visit(n.child_by_field_name("body"), ctrl)
         self.scope = outer
+        if any(map(swallows, n.named_children)):
+            self.swallowed[0].update(set(self.calls) - before)
+            self.swallowed[1].update(range(thrown, len(self.throws)))
         source = frozenset([("x", tuple(sorted(set(self.calls) - before)))]).union(*[d.atoms for d in self.throws[thrown:]])
         guards = ()
         for d in self.throws[thrown:]:
