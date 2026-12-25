@@ -1173,6 +1173,14 @@ class FlowGraph:
             return recv, (), tid
         if c == "|":
             return self.common(mid, [self.typed(mid, x, depth + 1) for x in self.facts(mid).choices[int(rest)]])
+        if c == "p":                                                 # component of a record
+            place, record = rest.split("|", 1)
+            t = self.type_of(mid, record)
+            fields = list(s.type_facts(t)[5]) if t >= 0 else []
+            if int(place) >= len(fields):
+                return none
+            fi, ti = s.types[t]
+            return s.type_facts(t)[5][fields[int(place)]], self.parsed[fi][2].get((ti, fields[int(place)]), ()), t
         if c == "$":
             return self.facts(mid).written[int(rest)] + (tid,)
         if c == "[":

@@ -227,6 +227,10 @@ def walk(node, body, f, type_index):
         f.anon[node.id] = len(body.calls)
         body.calls.append(("close", 0, node.start_point[0] + 1, receiver(name or inner(node), body, f)))
         return
+    elif t in ("type_pattern", "record_pattern_component"):
+        parts = [c for c in node.named_children if c.type != "modifiers" and not c.type.endswith("comment")]
+        if len(parts) == 2 and parts[1].type == "identifier":
+            body.locals[_text(parts[1])] = "" if _text(parts[0]) == "var" else base_type(parts[0])
     elif t == "catch_formal_parameter":
         n = node.child_by_field_name("name")
         c = [x for x in node.named_children if x.type == "catch_type"]

@@ -11,6 +11,7 @@ Two variables with one name in different blocks are two variables: the second is
 
 A shape says what is known about the type of an expression, on top of the forms of javafacts.receiver:
   '=x' local variable     '.x|shape' field of an object     '[shape' element of an array     '@k' object of the class k of the file
+  'pN|shape' type of the component N of a record
   '^' the superclass    '^X' the parent named in X.super: the interface X, or the superclass of the outer class X
   '|i' one of the expressions Facts.choices[i]
   '$k' type written with its arguments, Facts.written[k]     'N:X|shape' class X of the class of an object     '0' null
@@ -109,6 +110,7 @@ class Method:
         self.choices = []                                 # shapes of a value that is one of several expressions, see the shape '|i'
         self.functions, self.function_of = [], {}         # parameters of every lambda; node -> its number
         self.hints = {}                                   # variable without a written type -> shape of its value
+        self.matched = EMPTY, set()                       # value that the patterns read now test: atoms, objects
         self.aliases = {}                                 # variable -> roots of the objects it can be
         self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
         self.labels = []                                  # atoms of the labels and guards of the switches that are read now
@@ -241,6 +243,25 @@ class Method:
         self.function_of[n.id] = len(self.functions)
         self.functions.append(tuple(params))
         return self.function_of[n.id]
+
+    def bind(self, name, ty, ctrl):
+        """A variable that a pattern declares. It holds the tested value or a part of it."""
+        x = self.declared(name, ty)
+        self.defs.setdefault(x, []).append(Def(self.matched[0], ctrl, name.start_point[0] + 1))
+        self.aliases.setdefault(x, set()).update(self.matched[1])
+        return x
+
+    def pattern(self, n, ctrl):
+        """case T x, and T x or var x inside a record pattern."""
+        parts = [c for c in n.named_children if c.type != "modifiers" and not c.type.endswith("comment")]
+        if len(parts) != 2 or parts[1].type != "identifier":
+            return
+        written = text(parts[0]) != "var"
+        x = self.bind(parts[1], parts[0] if written else None, ctrl)
+        if not written:                                   # the record declares the type of the component
+            record = n.parent.parent
+            place = [c.id for c in n.parent.named_children if c.type == "record_pattern_component"].index(n.id)
+            self.hints[x] = "p%d|T:%s" % (place, base_type(record.named_children[0]))
 
     def spot(self, n, atoms, ctrl):
         self.spots.append(Spot(n.start_point[0] + 1, n.end_point[0] + 1, atoms, ctrl))
@@ -449,6 +470,18 @@ class Method:
             if not self.lambdas:
                 self.throws.append(Def(self.conds[k], merge(ctrl, (k,)), line))
             return False, (k,)
+        if t == "instanceof_expression":
+            tested = n.child_by_field_name("left")
+            self.visit(tested, ctrl)
+            self.matched = self.uses(tested), self.objects(tested)
+            if n.child_by_field_name("name") is not None:
+                self.bind(n.child_by_field_name("name"), n.child_by_field_name("right"), ctrl)
+            for c in n.named_children:
+                if c.type == "record_pattern":
+                    self.visit(c, ctrl)
+            return False, ()
+        if t in ("type_pattern", "record_pattern_component"):
+            self.pattern(n, ctrl)
         if t == "switch_label":
             for c in n.named_children:
                 self.visit(c, ctrl)
@@ -513,6 +546,8 @@ class Method:
 
     def loop(self, n, ctrl):
         head = n.child_by_field_name("condition") or n.child_by_field_name("value")
+        if n.type not in LOOPS:
+            self.matched = self.uses(head), self.objects(head)
         inner, k, exits, labels = ctrl, None, len(self.exits), len(self.labels)
         outer = dict(self.scope)
         for x in n.children_by_field_name("init"):
