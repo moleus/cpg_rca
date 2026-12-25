@@ -571,6 +571,8 @@ class Method:
                 names = [self.declared(y, ty) for y, ty in lambda_names(x)]
                 for y in names:
                     self.defs.setdefault(y, []).append(Def(source, ctrl, n.start_point[0] + 1))
+                    if o is not None:
+                        self.alias(y, o)                              # an element of the collection that the lambda walks over
                 b = x.child_by_field_name("body")
                 self.lambdas += 1
                 if b is not None:
