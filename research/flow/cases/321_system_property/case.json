@@ -1,0 +1,1 @@
+{"feature": "state inside the library", "comment": "System.setProperty and getProperty share a place that no variable holds"}

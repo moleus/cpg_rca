@@ -1,0 +1,1 @@
+{"feature": "a method named like a log level", "comment": "logic.debug(2) is a call, not a log statement"}

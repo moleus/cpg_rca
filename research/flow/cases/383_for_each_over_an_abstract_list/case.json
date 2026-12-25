@@ -1,0 +1,1 @@
+{"feature": "for-each over a class with a library iterator", "comment": "the iterator of AbstractList calls size and get"}

@@ -1,0 +1,1 @@
+{"feature": "overriding by the full type name", "comment": "JLS 8.4.2: handle(b.Event) does not override handle(a.Event)"}

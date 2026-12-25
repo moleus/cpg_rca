@@ -1,0 +1,1 @@
+{"feature": "string conversion of nested containers", "comment": "a list in a map calls toString of its elements"}

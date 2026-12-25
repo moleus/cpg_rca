@@ -1,0 +1,1 @@
+{"feature": "objects made by a constructor reference", "comment": "JLS 15.13.3: Worker::new creates an object, the class has no constructor in the text"}

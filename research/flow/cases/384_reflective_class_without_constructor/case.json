@@ -1,0 +1,1 @@
+{"feature": "objects made by reflection", "comment": "JLS 8.8.9: the class has only a default constructor, its field initializer runs in newInstance"}

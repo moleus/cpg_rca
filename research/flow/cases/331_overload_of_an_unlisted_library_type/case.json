@@ -1,0 +1,1 @@
+{"feature": "overload choice", "comment": "JLS 15.12.2.5: Queue is more specific than Object; ArrayDeque is not in the table JDK"}

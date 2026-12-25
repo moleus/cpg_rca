@@ -1,0 +1,1 @@
+{"feature": "a library call that changes its object and returns a value", "comment": "readLine moves the reader on; its name is not in MUTATORS and its result is used"}

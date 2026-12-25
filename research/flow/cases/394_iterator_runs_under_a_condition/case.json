@@ -1,0 +1,1 @@
+{"feature": "when a method called by the language runs", "comment": "the condition around the loop decides whether iterator() runs"}

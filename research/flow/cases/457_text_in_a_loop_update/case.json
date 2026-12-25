@@ -1,0 +1,1 @@
+{"feature": "when the text of an object is made", "comment": "the condition around the concatenation decides whether toString runs"}

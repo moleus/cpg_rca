@@ -1,0 +1,1 @@
+{"feature": "enum constants found by valueOf", "comment": "JLS 8.9.3 and 12.4.1: valueOf initializes the enum and creates its constants"}

@@ -1,0 +1,1 @@
+{"feature": "string conversion when the type is not found", "comment": "the two arms have no common project type, so no toString is found"}

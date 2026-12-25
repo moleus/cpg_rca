@@ -35,7 +35,7 @@ class Loading:
         s = graph.s
         self.first = {}
         for t, ms in enumerate(s.type_methods):
-            run = ms.get("<clinit>", []) + (ms.get("<init>", []) if s.type_facts(t)[1] == "enum" else [])
+            run = graph.initializers(t)
             if run:
                 self.first[t] = run
         owner = {i: f[0] for f, i in s.field_ids.items()}
@@ -85,7 +85,7 @@ def possible(graph, roots, absent, seen=()):
             front += graph.groups[g]
         if s.m(m)[M_NAME] == "<init>":
             create(home)
-        new = {home} | load.reads.get(m, set()) | graph.made_in(m)
+        new = {home} | load.reads.get(m, set()) | graph.made_in(m) | {t for t, _ in graph.loads_of(m)}
         for t in graph.made_in(m):
             create(t)
             front += graph.entries(t)                 # the library can call what a new object overrides
