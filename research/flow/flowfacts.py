@@ -28,8 +28,8 @@ Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
 Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line witness", defaults=((),))   # witness: m() written as <T>m()
 Spot = namedtuple("Spot", "start end atoms ctrl")
-Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints loops swallowed risky kept returned")
-EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {}, [], (set(), set()), [], [], set())
+Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions hints loops swallowed risky kept returned switches")
+EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [], {}, [], (set(), set()), [], [], set(), [])
 EMPTY = frozenset()
 CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
 MEMBER_NAME = re.compile(r"[a-z_$][\w$]*")
@@ -143,11 +143,13 @@ class Method:
         self.swallowed = set(), set()                     # calls and throws (their numbers) whose exceptions a catch of everything takes
         self.kept = []                                    # (receiver, field, roots of the objects that are written into it)
         self.returned = set()                             # variables, fields and calls whose object a return statement gives back
+        self.switches = []                                # shapes of the values that a switch selects by
         self.risky = []                                   # Def of the operands of every operator that can throw
         self.loops = []                                   # (first line, last line) of every loop
         self.aliases = {}                                 # variable -> roots of the objects it can be
         self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
         self.labels = []                                  # atoms of the labels and guards of the switches that are read now
+        self.results, self.gathered = {}, []
         self.lambdas, self.types, self.args, self.written = 0, {}, {}, []
         self.home, self.block = {}, None                   # variable -> block of its declaration; the block that is read now
         self.scope, self.scopes, self.yields = {}, {}, {}   # name in this place -> its variable; the same at the place of an inner class; lambda -> shape
@@ -187,7 +189,7 @@ class Method:
             self.assign_components(params, node)          # after its body the parameters become the fields
         self.fill_values()
         self.facts = Facts(params, self.types, self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores,
-                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints, self.loops, self.swallowed, self.risky, self.kept, self.returned)
+                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints, self.loops, self.swallowed, self.risky, self.kept, self.returned, self.switches)
 
     def fill_values(self):
         """Replace every mark ('w', switch) by the value of that switch."""
@@ -265,6 +267,8 @@ class Method:
         if t == "object_creation_expression":
             if n.id in self.f.class_of:
                 return "@%d" % self.f.class_of[n.id]
+            if n.children[1].type == ".":
+                return "N:%s|%s" % (base_type(n.child_by_field_name("type")), self.recv(n.named_children[0]))
             return self.noted(n.child_by_field_name("type"))
         if t == "parenthesized_expression":
             return self.recv(inner(n))
@@ -289,7 +293,8 @@ class Method:
             if text(n.child_by_field_name("operator")) in LOGIC:
                 return "T:boolean"
             if text(n.child_by_field_name("operator")) in SHIFTS:
-                return self.recv(n.child_by_field_name("left"))       # the distance does not widen the result
+                a = self.recv(n.child_by_field_name("left"))
+                return "!" if a == "!" else "%%%d:%s%s" % (len(a), a, a)
             a, b = self.recv(n.child_by_field_name("left")), self.recv(n.child_by_field_name("right"))
             if "T:String" in (a, b):
                 return "T:String"
@@ -367,7 +372,7 @@ class Method:
                     stack.extend(x.named_children)
             out = self.uses(n.child_by_field_name("body"))
             self.scope = outer
-            return out | {("n", self.function_of[n.id])} if n.id in self.function_of else out
+            return out | self.results.get(n.id, EMPTY) | {("n", self.function_of[n.id])} if n.id in self.function_of else out
         if t == "field_access":
             o = n.child_by_field_name("object")
             out = {("f", self.recv(o), text(n.child_by_field_name("field")))}
@@ -496,10 +501,10 @@ class Method:
                     self.visit(v, ctrl)
                     atoms = self.uses(v)
                     ty = n.child_by_field_name("type")
-                    if text(ty) == "var" and v.type == "object_creation_expression" and v.id not in self.f.class_of:
+                    if text(ty) == "var" and v.type == "object_creation_expression" and v.id not in self.f.class_of and v.children[1].type != ".":
                         ty = v.child_by_field_name("type")
                     x = self.declared(d.child_by_field_name("name"), ty, javafacts.dims(d))
-                    if text(ty) == "var" and self.recv(v)[:1] == "|":      # var x = c ? a : b, var x = switch (..)
+                    if text(ty) == "var":                          # the type is that of the value
                         self.hints[x] = self.recv(v)
                     self.defs.setdefault(x, []).append(Def(atoms, ctrl, line))
                     self.alias(x, v)
@@ -510,10 +515,12 @@ class Method:
             return False, ()
         if t == "assignment_expression":
             left, right = n.child_by_field_name("left"), n.child_by_field_name("right")
+            self.visit(right, ctrl)
             atoms = self.uses(right)
             if text(n.child_by_field_name("operator")) != "=":
                 atoms = atoms | self.uses(left) | self.converted(n)
             self.visit(right, ctrl)
+            atoms |= self.results.get(right.id, EMPTY)
             self.visit(left, ctrl)
             self.assign(left, atoms, ctrl, line, right if n.child_by_field_name("operator").type == "=" else None)
             return False, ()
@@ -534,10 +541,18 @@ class Method:
                     leaves |= a
                     more = merge(more, b)
             return leaves, merge((k,), more) if leaves else ()
+        if t in ("switch_expression", "switch_statement"):
+            self.switches.append(self.recv(n.child_by_field_name("condition")))
         if t in LOOPS or t in ("switch_expression", "switch_statement"):
             return self.loop(n, ctrl)
         if t in ("try_statement", "try_with_resources_statement"):
             return self.attempt(n, ctrl)
+        if t in ("return_statement", "throw_statement"):      # the visit gives the value of a lambda and declares the variables of patterns
+            for c in n.named_children:
+                self.visit(c, ctrl)
+        if t == "return_statement" and self.gathered:
+            got, first = self.gathered[-1]
+            got |= self.uses(n).union(*[self.conds[k] for k in ctrl if k not in first])
         if t == "return_statement" and not self.lambdas:
             for c in n.named_children:
                 self.returned |= self.objects(c)
@@ -548,8 +563,6 @@ class Method:
         if t in ("return_statement", "throw_statement", "break_statement", "continue_statement"):
             if not self.lambdas:
                 self.exits.append((t, label_of(n), ctrl))
-            for c in n.named_children:
-                self.visit(c, ctrl)
             return not self.lambdas, ()
         if t == "field_access":
             self.loads.append((self.recv(n.child_by_field_name("object")), ctrl))
@@ -616,7 +629,7 @@ class Method:
             f = self.function(n, [self.declared(x, ty) for x, ty in lambda_names(n)])
             b = n.child_by_field_name("body")
             if b is not None:
-                self.visit(b, merge(ctrl, (self.cond(frozenset([("d", f)])),)))
+                self.body_of(n, b, merge(ctrl, (self.cond(frozenset([("d", f)])),)))
                 self.yields[n.id] = "\\" + ("!" if b.type == "block" else self.recv(b))
             self.scope = outer
             self.lambdas -= 1
@@ -812,12 +825,13 @@ class Method:
                 self.lambdas += 1
                 if b is not None:
                     called = (self.cond(frozenset([("d", lambdas[x.id])])),)
-                    self.visit(b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),) + called) if i is not None else merge(ctrl, called))
+                    self.body_of(x, b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),) + called) if i is not None else merge(ctrl, called))
                     self.yields[x.id] = "\\" + ("!" if b.type == "block" else self.recv(b))
                 self.lambdas -= 1
                 self.scope = outer
                 continue
             self.visit(x, ctrl)
+        values = [v | (EMPTY if x.type == "lambda_expression" else self.uses(x)) | self.results.get(x.id, EMPTY) for v, x in zip(values, args)]
         for j, x in enumerate(args):
             k = self.f.anon.get(x.id) if x.type == "method_reference" else None
             source = base.union(*[v for other, v in enumerate(values) if other != j])
@@ -847,6 +861,12 @@ class Method:
                              where, base, tuple(values), ctrl, self.root(o) if o is not None and plain else None,
                              tuple(("t",) if x.type == "this" else self.root(x) for x in args),
                              tuple(self.recv(x) for x in args), bare, (name or n).start_point[0] + 1, explicit_type_arguments(n))
+
+    def body_of(self, n, b, ctrl):
+        self.gathered.append((set(), ctrl))
+        self.visit(b, ctrl)
+        got, _ = self.gathered.pop()
+        self.results[n.id] = frozenset(got) if b.type == "block" else self.uses(b)
 
     def owner(self, n):
         n = n.parent

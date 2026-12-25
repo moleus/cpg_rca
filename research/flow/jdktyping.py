@@ -103,6 +103,8 @@ class JdkTyping:
                     raise Unknown
                 got = convert(bound, seen + (base,))
                 return got[0] + array, got[1]
+            if base[:1] == "_" and base[1:].isdigit():
+                return "", ()
             out = []
             for a in args:
                 try:
@@ -195,7 +197,8 @@ class JdkTyping:
                 self.bind(result, (args[0][0], args[0][1], at), method_variables, env)
             return
         if base in method_variables:
-            env.setdefault(base, (PRIMITIVE.get(name, name), args))
+            got = PRIMITIVE.get(name, name), args
+            env[base] = got if env.get(base, got)[0] == got[0] else ("", ())
         elif base.endswith("[]") and base[:-2] in method_variables and name.endswith("[]"):
             env.setdefault(base[:-2], (name[:-2], args))
         elif inner:

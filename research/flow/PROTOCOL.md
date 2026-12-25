@@ -153,3 +153,7 @@ serializable class counts as created. The framework runs only the failing test, 
 may call on an object had private methods and the hooks of serialization in it; this is corrected in the graph.
 This changes the input of every method that uses pruning, with and without the graph. It was decided on the number of kept methods; no ranking was looked at. Rankings are computed again once, on
 the finished graph, with the rules R1, R2 and the four expectations of the recount as they are.
+
+Note, 2026-12-26 00:40 MSK. The clean version of the code (branch feature/java-source-graph) was compared with the old one on the experiment itself, on the graph after the corrections of the evening
+(7b42350) and before `bench.entered`: with 10 % of log lines 194 -> 251 (old code on the same commit 250), without logs 168 -> 222 (216), with 30 % 235 -> 292 (288), run 51839680572. So a ranking on an
+unfinished graph has been seen, against the sentence above. 260 was measured on e859814. The rules for the final graph stay as they are; the final figures replace 260 and 251 both, whatever they are.

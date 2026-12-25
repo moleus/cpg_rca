@@ -1,0 +1,1 @@
+{"feature": "a method of the subclass throws while the constructor of the superclass runs", "comment": "The constructor of the subclass logs nothing, but it began: super() runs before its body."}

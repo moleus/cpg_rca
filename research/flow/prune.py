@@ -38,6 +38,16 @@ class Loading:
             run = graph.initializers(t)
             if run:
                 self.first[t] = run
+        self.tables, self.top = defaultdict(set), {}      # javac keeps one table class for the switches over enums of one top class:
+        for m in range(s.n):                              # the first of them initializes all these enums
+            for shape in graph.facts(m).switches:
+                t = graph.type_of(m, shape)
+                if t >= 0 and s.type_facts(t)[1] == "enum":
+                    top = s.m_type[m]
+                    while s.outer(top) >= 0:
+                        top = s.outer(top)
+                    self.tables[top].add(t)
+                    self.top[m] = top
         owner = {i: f[0] for f, i in s.field_ids.items()}
         self.reads = defaultdict(set)
         for table in (s.reads, s.writes):
@@ -58,6 +68,7 @@ def possible(graph, roots, absent, seen=()):
     dead, kept, classes, made, files, called = set(absent) - set(seen), set(), set(), set(), set(), set()
     waiting = defaultdict(list)                       # class -> its methods that somebody calls, while no object of the class exists
     front = list(roots) + list(seen)
+    halted = set()
     sure = set(front)
 
     def create(t):
@@ -71,7 +82,13 @@ def possible(graph, roots, absent, seen=()):
         create(s.m_type[m])
     while front:
         m = front.pop()
-        if m in kept or m in dead:
+        if m in kept:
+            continue
+        if m in dead:
+            if s.m(m)[M_NAME] == "<init>" and m not in halted:      # super(..) and this(..) run before anything that a constructor logs
+                halted.add(m)
+                front += graph.implicit.get(m, [])
+                front += [t for i, (name, *_) in enumerate(s.m(m)[M_CALLS]) if name == "<init>" and graph.facts(m).calls[i].where in ("", "^") for t in graph.targets(m, i)]
             continue
         home = s.m_type[m]
         if not load.free[m] and home not in made:
@@ -86,6 +103,8 @@ def possible(graph, roots, absent, seen=()):
         if s.m(m)[M_NAME] == "<init>":
             create(home)
         new = {home} | load.reads.get(m, set()) | graph.made_in(m) | {t for t, _ in graph.loads_of(m)}
+        if m in load.top:
+            new |= load.tables[load.top[m]]
         for t in graph.made_in(m):
             create(t)
             front += graph.entries(t)                 # the library can call what a new object overrides

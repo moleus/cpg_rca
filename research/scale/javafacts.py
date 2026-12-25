@@ -16,7 +16,7 @@ from tree_sitter import Language, Parser
 
 LANG = Language(tree_sitter_java.language())
 M_TYPE, M_NAME, M_PARAMS, M_RET, M_START, M_END, M_FLAGS, M_CALLS, M_READS, M_WRITES, M_LOGS, M_THROWS, M_TOKENS = range(13)
-F_CTOR, F_STATIC, F_ABSTRACT, F_PUBLIC, F_CLINIT, F_NULLRET, F_TEST, F_CATCH, F_SYNC, F_FIELD, F_PRIVATE, F_PACKAGE, F_ANNOTATED = (1 << i for i in range(13))
+F_CTOR, F_STATIC, F_ABSTRACT, F_PUBLIC, F_CLINIT, F_NULLRET, F_TEST, F_CATCH, F_SYNC, F_FIELD, F_PRIVATE, F_PACKAGE, F_ANNOTATED, F_VARARGS = (1 << i for i in range(14))
 VOCAB = 1 << 20
 LEVELS = {"trace", "debug", "info", "warn", "warning", "error", "fatal", "severe", "fine", "finer", "finest", "log", "logp",
           "exception", "audit", "logInfo", "logWarn", "logError", "logDebug", "logTrace"}
@@ -319,6 +319,8 @@ def walk(node, body, f, type_index):
     if t == "method_reference":
         kids = node.named_children
         if kids:
+            if kids[0].type != "super":
+                walk(kids[0], body, f, type_index)
             r = receiver(kids[0], body, f)
             name = _text(kids[-1]) if len(kids) > 1 else "<init>"
             if r.startswith("?") and r[1:2].isupper():
@@ -460,6 +462,11 @@ def parameters(node):
     return out
 
 
+def varargs_of(node):
+    p = node.child_by_field_name("parameters")
+    return F_VARARGS if p is not None and any(x.type == "spread_parameter" for x in p.named_children) else 0
+
+
 def has_constructor(body):
     return any(m.type == "constructor_declaration" for b in body.named_children if b.type == "enum_body_declarations" for m in b.named_children)
 
@@ -475,13 +482,13 @@ def members(body, f, index):
         t = m.type
         if t == "method_declaration":
             b = m.child_by_field_name("body")
-            fl = flags_of(m) | access_of(m) | (0 if b is not None else F_ABSTRACT)
+            fl = flags_of(m) | access_of(m) | varargs_of(m) | (0 if b is not None else F_ABSTRACT)
             emit(m, _text(m.child_by_field_name("name")), parameters(m), base_type(m.child_by_field_name("type")) + dims(m), fl,
                  [b] if b is not None else [], f, index)
         elif t in ("constructor_declaration", "compact_constructor_declaration"):
             b = m.child_by_field_name("body")
             header = m.parent.parent if t == "compact_constructor_declaration" else m      # a compact one has the record's
-            emit(m, "<init>", parameters(header), "", flags_of(m) | F_CTOR, [b] if b is not None else [], f, index)
+            emit(m, "<init>", parameters(header), "", flags_of(m) | varargs_of(header) | F_CTOR, [b] if b is not None else [], f, index)
         elif t == "static_initializer":
             emit(m, "<clinit>", [], "", F_CLINIT | F_STATIC, m.named_children, f, index)
         elif t == "block":
@@ -557,7 +564,7 @@ def implicit_members(record, body, f, index):
     types = tuple(ty for _, ty in parameters(record))
     compact = any(m.type == "compact_constructor_declaration" for m in body.named_children)
     if not compact and not any(m[M_NAME] == "<init>" and m[M_PARAMS] == types for m in declared):
-        emit(header, "<init>", parameters(record), "", F_CTOR | F_FIELD, [], f, index)
+        emit(header, "<init>", parameters(record), "", F_CTOR | F_FIELD | varargs_of(record), [], f, index)
 
 
 def anonymous(body, base, f, outer):

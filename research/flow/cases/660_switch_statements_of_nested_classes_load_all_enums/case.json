@@ -1,0 +1,1 @@
+{"feature": "one table class for the switches of all nested classes", "comment": "the switch over Color also initializes Size, over which another nested class switches"}

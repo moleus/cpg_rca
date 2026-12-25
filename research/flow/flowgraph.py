@@ -22,7 +22,7 @@ import flowfacts
 import javafacts
 import jdk
 from jdktyping import JdkTyping, Ups, written as jdk_written
-from javafacts import F_ABSTRACT, F_ANNOTATED, F_CLINIT, F_PACKAGE, F_PRIVATE, F_PUBLIC, F_STATIC, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
+from javafacts import F_ABSTRACT, F_ANNOTATED, F_CLINIT, F_PACKAGE, F_PRIVATE, F_PUBLIC, F_STATIC, F_VARARGS, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
 
 MUTATORS = ("add", "put", "set", "remove", "append", "push", "offer", "poll", "pop", "clear", "insert", "write", "incr", "decr", "compareAnd",
             "getAnd", "accumulate", "update", "delete", "compute", "merge", "complete", "replace", "retain", "mark", "reset", "increment", "submit",
@@ -57,10 +57,11 @@ THIS = "this"      # no field can have this name: stands for the content that a 
 TEXT = {"append", "print", "println", "printf", "format", "valueOf", "join", "toString", "deepToString", "write", "concat", "insert"}
 QUIET = {"size", "isEmpty", "length", "iterator", "entrySet", "keySet", "values", "getKey", "getValue", "clear", "charAt", "substring", "intValue", "getClass",
          "getName", "isInterface", "currentTimeMillis", "nanoTime", "arraycopy", "asList", "unmodifiableList", "emptyList", "requireNonNull"}
-RECAST = {"map", "flatMap", "mapToObj", "collect", "reduce", "thenApply", "thenCompose", "thenCombine", "handle", "supplyAsync", "transform"}
+RECAST = {"map", "flatMap", "mapToObj", "reduce", "thenApply", "thenCompose", "thenCombine", "handle", "supplyAsync", "transform"}
 WIDER = {"byte": "short int long float double", "short": "int long float double", "char": "int long float double", "int": "long float double",
          "long": "float double", "float": "double", "double": "", "boolean": ""}
 BOXES = {"Byte": "byte", "Short": "short", "Character": "char", "Integer": "int", "Long": "long", "Float": "float", "Double": "double", "Boolean": "boolean"}
+BOXED = {v: k for k, v in BOXES.items()}
 CONSTANT = re.compile(r"[A-Z][A-Z0-9]*_[A-Z0-9_]*|[A-Z][A-Z0-9]{4,}")
 ANY_RESULT = {"toString": "String", "getClass": "Class", "hashCode": "int", "equals": "boolean", "compareTo": "int", "hasNext": "boolean", "isEmpty": "boolean",
               "intValue": "int", "longValue": "long", "doubleValue": "double", "floatValue": "float", "booleanValue": "boolean", "charValue": "char"}
@@ -95,6 +96,20 @@ SERIALIZERS = {"MarshalledObject", "SealedObject", "SignedObject"}      # of the
 STREAMS = {"readObject": "read", "readUnshared": "read", "defaultReadObject": "read", "writeObject": "write", "writeUnshared": "write", "defaultWriteObject": "write"}
 
 
+class Gathered:
+    """key -> the entries of all its chunks in the order in which they came. Thousands of functions share the calls that run them, so the calls are
+    stored once for a set of functions and put together for one function only when the walk asks."""
+
+    def __init__(self):
+        self.chunks, self.keys, self.made = defaultdict(list), defaultdict(list), {}
+
+    def get(self, key, default=()):
+        if key not in self.made:
+            chunks = [self.chunks[h] for h in self.keys.get(key, ()) if h in self.chunks]
+            self.made[key] = [x for _, x in heapq.merge(*chunks)]
+        return self.made[key] or default
+
+
 class FlowGraph(JdkTyping):
     def __init__(self, snap, parsed):
         """parsed: per file of the snapshot the result of flowfacts.parse."""
@@ -109,7 +124,7 @@ class FlowGraph(JdkTyping):
             first += len(facts)
         self.callers = defaultdict(list)
         self.writers, self.changed, self.passed = defaultdict(list), defaultdict(list), defaultdict(list)
-        self.getters, self.solving, self.filling, self.raising = {}, None, None, None
+        self.getters, self.solving, self.filling, self.raising, self.failing = {}, None, None, None, None
         self.out_memo, self.version_memo = {}, {}
         self.statics = [{} for _ in snap.files]               # name -> the classes that import static gives it from
         for names, f in zip(self.statics, snap.files):
@@ -298,12 +313,9 @@ class FlowGraph(JdkTyping):
                 t = s.type_id.get(cls, -1)
                 if t < 0:
                     t = s.type_id.get("$".join(cls.rsplit(".", 1)), -1)
-                if t >= 0 and self.declared(t, name, argc):
-                    found.append(t)
-            if len(found) == 1:
-                return self.choose(mid, i, c, found[0], self.declared(found[0], name, argc), True)
+                found += [m for m in self.declared(t, name, argc) if s.m(m)[M_FLAGS] & F_STATIC] if t >= 0 else []
             if found:
-                return self.fitting(mid, c, [m for t in found for m in self.declared(t, name, argc)])
+                return self.fitting(mid, c, found)
             scope = tid
             while scope >= 0:
                 if self.outside(scope):
@@ -404,7 +416,7 @@ class FlowGraph(JdkTyping):
     def takes(self, m, argc):
         """Can the method be called with this number of arguments?"""
         ps = self.s.m(m)[M_PARAMS]
-        return argc < 0 or len(ps) == argc or bool(ps) and ps[-1].endswith("[]") and len(ps) - 1 <= argc
+        return argc < 0 or len(ps) == argc or bool(self.s.m(m)[M_FLAGS] & F_VARARGS) and len(ps) - 1 <= argc
 
     def same_signature(self, upper, lower):
         """Does the lower method override the upper one?"""
@@ -459,6 +471,8 @@ class FlowGraph(JdkTyping):
             out = []
             for t in self.line(tid):
                 for m in self.s.type_methods[t].get(name, ()):
+                    if t != tid and self.s.m(m)[M_FLAGS] & F_STATIC and self.s.type_facts(t)[1] == "interface":
+                        continue
                     if (t == tid or not self.s.m(m)[M_FLAGS] & F_PRIVATE) and self.takes(m, argc) and not any(self.same_signature(m, x) for x in out):
                         out.append(m)
             self.found_memo[key] = out
@@ -576,9 +590,9 @@ class FlowGraph(JdkTyping):
         ps, n = self.s.m(m)[M_PARAMS], len(c.shapes)
         if len(ps) == n:
             r = min((self.accepts(mid, x, g, p, m) for x, g, p in zip(c.shapes, given, ps)), default=3)
-            if r or not ps or not ps[-1].endswith("[]"):
+            if r or not self.s.m(m)[M_FLAGS] & F_VARARGS:
                 return r
-        if not ps or not ps[-1].endswith("[]") or n < len(ps) - 1:
+        if not self.s.m(m)[M_FLAGS] & F_VARARGS or n < len(ps) - 1:
             return 0
         k = len(ps) - 1
         return min([1] + [self.accepts(mid, x, g, p, m) for x, g, p in zip(c.shapes, given, ps[:k] + (ps[-1][:-2],) * (n - k))])
@@ -635,6 +649,10 @@ class FlowGraph(JdkTyping):
         mine = name.split(".")[-1]
         if p >= 0:
             return 0 if mine in JDK or mine == "Object" else 2
+        a = self.jdk_full(name, at) if at >= 0 else None
+        b = self.jdk_full(param, at_m) if a else None
+        if b:                                                 # both are types of the JDK: the table knows all their supertypes
+            return 3 if a == b or b in jdk.table().supers(a) else 0
         if mine == last or last in JDK.get(mine, "").split():
             return 3
         return 0 if param in FINAL or mine == "Object" or mine in JDK and last in JDK else 2
@@ -790,7 +808,10 @@ class FlowGraph(JdkTyping):
         if t >= 0 and not self.declared(t, "iterator", 0) and self.extends_library(t):   # the iterator of the parent calls what is overridden
             return list(dict.fromkeys(self.iteration(t) + self.entries(t)))
         out = self.iteration(t) if t >= 0 else [x for m in self.foreign(self.library(name, at), "iterator", 0) for x in [m] + self.iteration(self.s.m_type[m])]
-        for u in self.held(mid, shape):
+        inside = self.held(mid, shape)                       # behind a library type: any class that was put there
+        if t < 0:
+            inside = list(inside) + [u for u in self.classes(self.library(name, at)) if self.extends_library(u)]
+        for u in inside:
             out = out + self.entries(u)
         return list(dict.fromkeys(out))
 
@@ -939,8 +960,8 @@ class FlowGraph(JdkTyping):
 
     def link_functions(self):
         """A call on an object that holds a function runs that function with the arguments of the call."""
-        self.invocations = defaultdict(list)        # lambda (method, number) -> calls that run it
-        self.walked = defaultdict(list)             # lambda -> (method, what a library walks over to feed it)
+        self.invocations = Gathered()               # lambda (method, number) -> calls that run it
+        self.walked = Gathered()                    # lambda -> (method, what a library walks over to feed it)
         self.lambda_params = {(mid, name): (f, k) for mid in range(self.s.n) for f, names in enumerate(self.facts(mid).functions)
                               for k, name in enumerate(names)}
         number, bits = {}, defaultdict(int)
@@ -951,13 +972,16 @@ class FlowGraph(JdkTyping):
         if not functions:
             return
         self.spread(bits, lambda place: True)        # a function can also be kept as an interface of the project
-        sets = {}                                    # set of functions as bits -> (calls of each lambda, lambdas, methods); many calls share one
-        def decoded(held):
-            if held not in sets:
+        methods = {}                                 # set of functions as bits -> its methods; many calls share one set
+        def held_by(held):
+            if held not in methods:
                 fs = [functions[k] for k, bit in enumerate(reversed(bin(held)[2:])) if bit == "1"]
-                lambdas = [f[1:] for f in fs if f[0] == "lambda"]
-                sets[held] = [self.invocations[f] for f in lambdas], lambdas, [t for f in fs if f[0] != "lambda" for t in f[1]]
-            return sets[held]
+                for f in fs:
+                    if f[0] == "lambda":
+                        self.invocations.keys[f[1:]].append(held)
+                methods[held] = list(dict.fromkeys(t for f in fs if f[0] != "lambda" for t in f[1]))
+            return methods[held]
+        seen = 0                                     # calls in the order in which they were found
         for mid in range(self.s.n):
             for i, c in self.facts(mid).calls.items():
                 if c.name in NOT_INVOKING or c.name[0] == "<":
@@ -967,22 +991,20 @@ class FlowGraph(JdkTyping):
                         self.typed(mid, c.where)[0]):
                     held = self.held_bits(mid, [c.root], bits)
                     if held:
-                        calls, _, methods = decoded(held)
-                        site = (mid, i)
-                        for sites in calls:
-                            sites.append(site)
-                        if methods:
+                        run = held_by(held)
+                        seen += 1
+                        self.invocations.chunks[held].append((seen, (mid, i)))
+                        if run:
                             out = self.s.targets_of[mid]
-                            out[i] = list(dict.fromkeys([*out[i], *methods]))
+                            out[i] = list(dict.fromkeys([*out[i], *run])) if out[i] else run
                 if library:                                   # list.forEach(show): the library runs the lambda with what it walks over
                     held = self.held_bits(mid, [r for r in c.roots if r], bits)
                     if held:
-                        calls, lambdas, _ = decoded(held)
-                        site, over = (mid, i), (mid, c.recv)
-                        for sites in calls:
-                            sites.append(site)
-                        for f in lambdas:
-                            self.walked[f].append(over)
+                        held_by(held)
+                        seen += 1
+                        self.invocations.chunks[held].append((seen, (mid, i)))
+                        self.walked.chunks[held].append((seen, (mid, c.recv)))
+        self.walked.keys = self.invocations.keys
 
     def held_bits(self, mid, roots, bits):
         held = 0
@@ -1215,6 +1237,8 @@ class FlowGraph(JdkTyping):
         lib = self.library(name, at)
         for u in self.classes(lib):
             if lib not in COMMON or receiver and lib == "Thread":
+                out.append(self.entry_group(u))
+            elif receiver and self.extends_library(u) and not self.declared(u, call, -1):    # the inherited method calls what the class overrides
                 out.append(self.entry_group(u))
             elif not receiver:
                 out.append(self.group([m for x in ("iterator", "size", "toArray", "entrySet", "get", "contains", "isEmpty", "keySet") for m in self.declared(u, x, -1)] + self.iteration(u)))
@@ -1620,6 +1644,8 @@ class FlowGraph(JdkTyping):
                     got, t = self.library_args(t), -1
                 if got[1] and t < 0:
                     return got[1][-1][0], got[1][-1][1], got[2]
+                if not code and any(rest in names for names in F.functions):
+                    continue
                 if got[0]:
                     return got
             return none
@@ -1654,12 +1680,15 @@ class FlowGraph(JdkTyping):
             if k >= 0:
                 got = (got[1][k][0], got[1][k][1], got[2]) if k < len(got[1]) and got[0] != "λ" else ("", (), -1)
             if got[0] and got[0] != "λ" and not self.bound(got[0], got[2], mid):
-                found.append(got)
+                found.append((BOXED.get(got[0], got[0]),) + tuple(got[1:]))
         return self.common(mid, found)
 
     def common(self, mid, found):
         """Type of a value that can come from several places: the nearest supertype of the project that all of them have, else the first known one."""
         found = [x for x in found if x[0]]
+        plain = [BOXES.get(x[0], x[0]) for x in found]
+        if len(plain) > 1 and any(x[0] in WIDER for x in found) and all(x in WIDER for x in plain):
+            return next((x for x in ("double", "float", "long", "int") if x in plain), plain[0]), (), found[0][2]
         classes = [self.named(x[0], x[2], mid) for x in found]
         if len(set(classes)) > 1 and min(classes) >= 0:
             shared = next((t for t in self.line(classes[0]) if all(t in self.line(u) for u in classes)), -1)
@@ -1673,7 +1702,7 @@ class FlowGraph(JdkTyping):
         if call is None:
             return none
         ts = self.targets(mid, i)
-        if ts and (mid, i) not in self.open:
+        if ts and (mid, i) not in self.open and (mid, i) not in self.unknown_calls:      # the object may be of a library type
             t = ts[0]
             d = s.m(t)
             if d[M_NAME] == "<init>":
@@ -1686,9 +1715,10 @@ class FlowGraph(JdkTyping):
                 got = self.inferred(mid, call, t, var, depth)
                 if got[0]:
                     return got[0] + name[len(var):], got[1], got[2]
-                return self.parsed[s.m_file[t]][4][None, s.m_local[t], var][0] + name[len(var):], (), at
-            elif self.bound(var, at, -1) and call.where not in ("", "^"):
-                r = self.typed(mid, call.where, depth + 1)
+                limit = self.parsed[s.m_file[t]][4][None, s.m_local[t], var][0]
+                return (limit + name[len(var):], (), at) if limit != "Object" else none
+            elif self.bound(var, at, -1) and (call.where not in ("", "^") or s.m_type[t] != tid):
+                r = self.typed(mid, "" if call.where == "^" else call.where, depth + 1)
                 limit = self.bound_arguments(r[0], r[2], mid) if r[0] else None
                 if limit:                                             # T extends Element<T>: the arguments of the bound
                     r = limit[0], limit[1], r[2]
@@ -1749,8 +1779,9 @@ class FlowGraph(JdkTyping):
             if ts:
                 for k, r in enumerate(c.roots):
                     if r:
+                        site = (mid, i, k)                       # one object for all places
                         for p in self.holders(mid, r):
-                            self.passed[p].append((mid, i, k))
+                            self.passed[p].append(site)
                 if (mid, i) not in self.open:
                     continue                           # otherwise the object may be a library one: writer.write() on a StringWriter
             content = frozenset().union(*c.args)
@@ -1828,7 +1859,11 @@ class FlowGraph(JdkTyping):
         c = F.calls.get(root[1])
         ts = self.targets(mid, root[1])
         for t in ts:
-            out |= self.getter(t)
+            got = self.getters.get(t)                         # a call can have thousands of targets
+            if got is None:
+                got = self.getter(t)
+            if got:
+                out |= got
         if (not ts or (mid, root[1]) in self.open) and c is not None:       # a library call can return a part of its receiver or an argument
             for r in (c.root,) + c.roots:
                 if r:
@@ -1916,12 +1951,22 @@ class FlowGraph(JdkTyping):
             self.raising = self.find_raising()
         return t in self.raising
 
-    def find_raising(self):
+    def can_fail(self, t):
+        """Can anything inside end with an exception: a throw, an operator, a method without a source?"""
+        if self.failing is None:
+            self.failing = self.find_raising(hidden=True)
+        return t in self.failing
+
+    def can_fail_in(self, g):
+        """A method that a library runs (Method.invoke) is inside the try as well."""
+        return any(map(self.can_fail, self.groups[g]))
+
+    def find_raising(self, hidden=False):
         out, entered = [], defaultdict(list)       # entered: method -> methods that pass its exceptions on
         for mid in range(self.s.n):
             F = self.facts(mid)
             calls, throws = F.swallowed
-            if any(k not in throws for k in range(len(F.throws))):
+            if any(k not in throws for k in range(len(F.throws))) or hidden and (F.risky or any(i not in calls and not self.targets(mid, i) for i in F.calls)):
                 out.append(mid)
             for t in self.implicit.get(mid, ()):
                 entered[t].append(mid)
@@ -1929,12 +1974,20 @@ class FlowGraph(JdkTyping):
                 if i not in calls:
                     for t in self.targets(mid, i):
                         entered[t].append(mid)
-        found = set(out)
+        found, groups = set(out), set()
         while out:
-            for m in entered[out.pop()]:
-                if m not in found:
-                    found.add(m)
-                    out.append(m)
+            m = out.pop()
+            through = entered[m]
+            for g in () if hidden else self.member_of.get(m, ()):     # a library that runs the method passes its exception on:
+                if g not in groups:                                   # Method.invoke, forEach
+                    groups.add(g)
+                    through = through + [c for c, i in self.group_callers[g] if i not in self.facts(c).swallowed[0]]
+            for c in through:
+                if c not in found:
+                    found.add(c)
+                    out.append(c)
+        if not hidden:
+            self.raising_groups = groups
         return found
 
     # ---------- the walk ----------
@@ -2045,7 +2098,12 @@ class FlowGraph(JdkTyping):
                     if call:                                 # an exception can start anywhere below: in an operator, in a library
                         self.atoms(mid, call.recv.union(*call.args), cost + STEP["raise"], up)
                         self.conditions(mid, call.ctrl, cost + STEP["raise"], up)
+                        run = [m for g in self.lib.get((mid, i), ()) if self.can_fail_in(g) for m in self.groups[g]]
+                        for t in self.targets(mid, i) + run:
+                            if self.can_fail(t):
+                                self.push(("Z", t), cost + STEP["raise"])
             elif k == "s":
+                self.record_fields(mid, a[1], cost)
                 g = self.implied(mid, a)
                 if g >= 0:
                     self.push(("G", g), cost + STEP["text"] + 0.5 * math.log2(len(self.groups[g])))
@@ -2065,10 +2123,11 @@ class FlowGraph(JdkTyping):
             return                                              # a removed method did not run: nothing is read from it
         F = self.facts(mid)
         line = max([line] + [last + 1 for first, last in F.loops if first <= line <= last])
-        done = self.before.get(mid, 0)
+        seen = self.before.setdefault(mid, [])                  # (line, cost) looked at before
+        done = max((l for l, c in seen if c <= cost), default=0)      # a cheaper visit has to look again: the order of the walk must not matter
         if line <= done:
             return
-        self.before[mid] = line
+        seen[:] = [(l, c) for l, c in seen if l > line or c < cost] + [(line, cost)]
         for i, c in F.calls.items():
             if done <= c.line < line:
                 self.failure(mid, i, cost + STEP["before"] - STEP["raise"], up)
@@ -2079,22 +2138,51 @@ class FlowGraph(JdkTyping):
                 self.atoms(mid, d.atoms, cost + STEP["before"], up)
                 self.conditions(mid, d.ctrl, cost + STEP["before"], up)
 
+    def record_fields(self, mid, shape, cost):
+        """toString, equals and hashCode that the compiler writes for a record read all its components."""
+        name, args, at = self.typed(mid, shape)
+        records = [t for n in [name] + [a[0] for a in args] if n and at >= 0 for t in [self.named(n, at, mid)] if t >= 0]
+        records = [u for t in records for u in self.tree(t)]
+        seen = set()
+        while records:
+            u = records.pop()
+            if u in seen or self.s.type_facts(u)[1] != "record":
+                continue
+            seen.add(u)
+            for x, written in self.s.type_facts(u)[5].items():
+                self.push(("F", (u, x)), cost + STEP["text"] + STEP["field"])
+                t = self.named(written, u) if written else -1
+                records += self.tree(t) if t >= 0 else []
+
     def failure(self, mid, i, cost, up):
         """The call may have ended with an exception."""
         if self.only is not None and mid not in self.only:
             return                                              # a removed method did not run: nothing is read from it
         ts = self.targets(mid, i)
-        if any(self.raises(t) for t in ts):
+        for t in ts:                                       # the first use of a class: its initialization may have thrown
+            if self.s.m_type[t] != self.s.m_type[mid]:
+                self.raising_initializers(self.s.m_type[t], cost + STEP["before"])
+        if any(self.raises(t) for t in ts) or self.run_raising(mid, i):
             self.push(("Y", mid, i, up), cost + STEP["raise"])
         call = self.facts(mid).calls.get(i)
         if call and (not ts or (mid, i) in self.open):     # code without a source can always throw: what it is given decides
             self.push(("C", mid, i, up), cost + STEP["raise"])
             self.conditions(mid, call.ctrl, cost + STEP["raise"], up)
 
+    def run_raising(self, mid, i):
+        """Groups of methods that a library can run during the call and that can end with an exception."""
+        if self.raising is None:
+            self.raising = self.find_raising()
+        return [g for g in self.lib.get((mid, i), ()) if g in self.raising_groups]
+
     def go_Y(self, cost, mid, i, up):
         for t in self.targets(mid, i):
             if self.raises(t):
                 self.push(("X", t), cost)
+        for g in self.run_raising(mid, i):
+            for m in self.groups[g]:
+                if self.raises(m):
+                    self.push(("X", m), cost + self.steps[g])
         c = self.facts(mid).calls[i]
         self.atoms(mid, c.recv.union(*c.args), cost, up)
         self.conditions(mid, c.ctrl, cost, up)
@@ -2156,6 +2244,9 @@ class FlowGraph(JdkTyping):
             return
         self.atoms(mid, c.recv.union(*c.args), cost, up)
         self.inherited_content(mid, i, c, cost)
+        if c.name not in QUIET and (not self.targets(mid, i) or (mid, i) in self.open):
+            for x in c.shapes + (c.where,):
+                self.record_fields(mid, x, cost)
         ts = self.targets(mid, i)
         for t in ts:
             self.push(("R", t), cost + STEP["call"] + 0.5 * math.log2(len(ts)))
@@ -2218,6 +2309,16 @@ class FlowGraph(JdkTyping):
         for t in self.implicit.get(mid, ()):       # field initializers and the constructor of the superclass run inside
             if self.raises(t):
                 self.push(("X", t), cost)
+
+    def go_Z(self, cost, mid):
+        """Inside a try: a library or an operator anywhere below can throw what the catch takes (JLS 11.1.1)."""
+        self.go_X(cost, mid)
+        F = self.facts(mid)
+        for i in F.calls:
+            if i not in F.swallowed[0]:
+                for t in self.targets(mid, i):
+                    if self.can_fail(t):
+                        self.push(("Z", t), cost + STEP["call"])
 
     def go_L(self, cost, mid, name, up):
         F = self.facts(mid)
@@ -2301,7 +2402,16 @@ class FlowGraph(JdkTyping):
             for f in self.kept(mid, p):
                 self.changes(("F", f), [w for w in self.writers[f] if w[3]], cost + STEP["field"], True)
 
+    def raising_initializers(self, tid, cost):
+        """A class whose initialization throws is never usable: what decides the throw decides every use."""
+        for u in self.line(tid):
+            for m in self.initializers(u):
+                if self.raises(m):
+                    self.push(("X", m), cost)
+
     def go_E(self, cost, mid):
+        if not self.s.m(mid)[M_FLAGS] & F_CLINIT:
+            self.raising_initializers(self.s.m_type[mid], cost + STEP["before"])
         sites, groups = self.sites(mid)
         if not sites and not groups and mid in self.entered:
             sites = [x for x in self.outer_calls[self.entered[mid]] if x[0] not in self.barred]
