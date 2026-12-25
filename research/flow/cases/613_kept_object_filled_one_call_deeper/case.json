@@ -1,0 +1,1 @@
+{"feature": "an object kept in a field and changed by a method that gets the field", "comment": "the constructor keeps the map, run() hands it to put()"}

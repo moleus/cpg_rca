@@ -1,0 +1,1 @@
+{"feature": "type variable bound by a primitive argument", "comment": "same(5L) returns a Long: show(Object) is taken, not show(long)"}

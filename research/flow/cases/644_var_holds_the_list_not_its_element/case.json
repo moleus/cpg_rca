@@ -1,0 +1,1 @@
+{"feature": "var items = List.of(new Item()); items.get(0).label()", "comment": "the graph gives items the type of its element, the rule for the parameter of a lambda, so get(0) is Item.get. prune.possible also removes Item.label, although it ran"}

@@ -1,0 +1,1 @@
+{"feature": "one table class of javac for all switches over enums", "comment": "the first switch over Color also initializes Size, over which another method switches. prune.possible removes Size.<init> and Size.<clinit>, although they ran"}

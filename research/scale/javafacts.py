@@ -319,6 +319,8 @@ def walk(node, body, f, type_index):
     if t == "method_reference":
         kids = node.named_children
         if kids:
+            if kids[0].type != "super":
+                walk(kids[0], body, f, type_index)
             r = receiver(kids[0], body, f)
             name = _text(kids[-1]) if len(kids) > 1 else "<init>"
             if r.startswith("?") and r[1:2].isupper():

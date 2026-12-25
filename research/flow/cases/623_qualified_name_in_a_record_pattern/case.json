@@ -1,0 +1,1 @@
+{"feature": "record pattern with a qualified name", "comment": "tree-sitter-java 0.23.5 has no rule for Shape.Dot(...) and gives an ERROR node: everything after it in the condition is lost"}

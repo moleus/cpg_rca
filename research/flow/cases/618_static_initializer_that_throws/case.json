@@ -1,0 +1,1 @@
+{"feature": "static initializer that can throw", "comment": "when it throws, the class is not loaded and the log line is not reached"}
