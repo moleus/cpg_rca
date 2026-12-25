@@ -1,0 +1,1 @@
+{"feature": "lambda parameter declared with var", "comment": "a call on the parameter goes to the element type"}

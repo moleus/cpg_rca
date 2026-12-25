@@ -1,0 +1,1 @@
+{"feature": "recursive bound <T extends Comparable<T>>", "comment": "compareTo of the project class is called inside a generic method"}

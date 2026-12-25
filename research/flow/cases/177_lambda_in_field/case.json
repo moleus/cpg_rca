@@ -1,0 +1,1 @@
+{"feature": "lambda in a field initializer", "comment": "the lambda is stored and called through its interface"}

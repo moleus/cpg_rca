@@ -1,0 +1,1 @@
+{"feature": "var assigned from a switch expression", "comment": "the type of var is the common interface of the arms"}

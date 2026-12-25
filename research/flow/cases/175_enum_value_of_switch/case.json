@@ -1,0 +1,1 @@
+{"feature": "enum valueOf and a switch on the constant", "comment": "the name selects the constant, the constant selects the arm"}

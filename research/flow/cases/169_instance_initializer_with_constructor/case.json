@@ -1,0 +1,1 @@
+{"feature": "instance initializer block in a class with a constructor", "comment": "the block runs before every constructor"}

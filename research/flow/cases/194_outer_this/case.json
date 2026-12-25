@@ -1,0 +1,1 @@
+{"feature": "Outer.this.field in an inner class", "comment": "the inner class reads a field of the outer object"}
