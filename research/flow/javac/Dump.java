@@ -202,11 +202,22 @@ public class Dump {
                 if (parameters(x).equals(want)) same = x;
             if (same == null)
                 for (ExecutableElement x : ElementFilter.constructorsIn(type.getEnclosedElements()))
-                    if (x.getParameters().size() == want.size()) same = x;
+                    if (x.getParameters().size() == want.size() || x.isVarArgs() && x.getParameters().size() - 1 <= want.size()) same = x;
             if (same == null) return null;
             if (writtenMethod(same)) return same;
             want = parameters(same);
         }
+    }
+
+    /** [file, first line] of the project classes below a type of a library, "all" for Object. */
+    static Object subclasses(TypeElement r) {
+        if (r.getQualifiedName().contentEquals("java.lang.Object")) return "all";
+        List<Object> got = new ArrayList<>();
+        for (TypeElement x : below.getOrDefault(r, Collections.emptyList())) {
+            TreePath p = trees.getPath(x);
+            if (p != null) got.add(Arrays.asList(names.get(p.getCompilationUnit()), line(p.getCompilationUnit(), positions.getStartPosition(p.getCompilationUnit(), p.getLeaf()))));
+        }
+        return got;
     }
 
     static void record(Object... pairs) {
@@ -308,7 +319,8 @@ public class Dump {
             record("k", "call", "kind", kind, "file", names.get(u), "line", line(u, position), "col", column, "in", in, "name", name,
                     "owner", flat, "mine", project.contains(owner), "params", parameters(m), "abstract", m.getModifiers().contains(Modifier.ABSTRACT),
                     "text", writtenMethod(m), "virtual", virtual, "receiver", elements.getBinaryName(receiver).toString(),
-                    "target", declaration(m), "expected", declarations(expected), "allowed", declarations(allowed));
+                    "target", declaration(m), "expected", declarations(expected), "allowed", declarations(allowed),
+                    "below", project.contains(owner) ? null : subclasses(receiver));
         }
 
         @Override public Void visitMethodInvocation(MethodInvocationTree t, Void v) {

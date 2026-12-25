@@ -19,7 +19,7 @@ sys.path[:0] = [str(HERE.parent), str(HERE.parents[1] / "scale"), str(HERE.paren
 
 import bench
 from compare import chosen
-from javafacts import F_CLINIT, LEVELS, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_START
+from javafacts import F_ABSTRACT, F_CLINIT, LEVELS, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_START
 
 
 def java(folder, files, classpath, out):
@@ -58,9 +58,15 @@ def dump(out, spec, zips):
         print(name, flush=True)
         try:
             d4j.tool("checkout", "-p", project, "-v", bug + "b", "-w", str(work))
-            d4j.tool("compile", "-w", str(work))
+            try:
+                d4j.tool("compile", "-w", str(work))
+            except subprocess.CalledProcessError:
+                print("   defects4j compile failed, libraries only")
             export = lambda p: d4j.tool("export", "-p", p, "-w", str(work)).strip().split("\n")[-1]
-            classpath = ":".join(dict.fromkeys(export("cp.compile").split(":") + export("cp.test").split(":")))
+            entries = list(dict.fromkeys(export("cp.compile").split(":") + export("cp.test").split(":")))
+            print("   classpath entries", len(entries), "absent", [e for e in entries if not (work / e).exists()][:5])
+            entries += sorted(map(str, (d4j.D4J / "framework/projects/lib").glob("junit-4*.jar")))[-1:]
+            classpath = ":".join(str(work / e) for e in entries)
             files = []
             for prefix, prop in (("", "dir.src.classes"), ("T/", "dir.src.tests")):
                 root = work / export(prop)
@@ -205,7 +211,9 @@ class Bug:
                 kind = "all implementations lost"
             self.count[side + "a: " + kind] += 1
             same = {(s.m_type[v], s.m(v)[M_NAME]) for v in lost}
-            if not direct and not grouped:
+            if not r["mine"]:
+                cause = "override of a library method, receiver type not found" if not (where and graph.typed(u, where)[0]) else "override of a library method, class not known to be below the receiver"
+            elif not direct and not grouped:
                 cause = "no target"
             elif any((s.m_type[t], s.m(t)[M_NAME]) in same for t in direct):
                 cause = "another overload of the same class"
@@ -217,6 +225,9 @@ class Bug:
             self.count[side + "b2: targets outside the receiver type"] += len(wide)
         if r["mine"]:
             extra = direct - allowed
+            declared = {m for m in extra if s.m(m)[M_FLAGS] & F_ABSTRACT}
+            self.count[side + "abstract declarations among the targets"] += len(declared)
+            extra -= declared
             if r["name"] == "<init>":
                 extra = {m for m in extra if not s.m(m)[M_FLAGS] & F_CLINIT}
             if extra:
@@ -234,13 +245,25 @@ class Bug:
                 self.note(f"{side}impossible: {cause}", r, extra=[self.show(m) for m in sorted(extra)[:3]], **info())
         else:
             self.count[side + "library calls"] += 1
-            extra = direct - allowed
+            extra = {m for m in direct - allowed if not s.m(m)[M_FLAGS] & F_ABSTRACT}
             if r["name"] == "<init>":
                 extra = {m for m in extra if not s.m(m)[M_FLAGS] & F_CLINIT}
             if extra:
                 self.count[side + "d: library calls taken as project"] += 1
                 self.count[side + "d: project targets of library calls"] += len(extra)
-                cause = "constructor" if r["name"] == "<init>" else "no receiver" if where == "" else "receiver type not found" if not graph.typed(u, where)[0] else "receiver type known"
+                guessed = {t for ts in graph.like.values() for t in ts}
+                under = r["below"]
+                inside = lambda m: under == "all" or [s.files[s.types[s.m_type[m]][0]][0], s.type_facts(s.m_type[m])[3]] in under
+                if r["name"] == "<init>":
+                    cause = "constructor"
+                elif all(inside(m) for m in extra):
+                    cause = "another method of a subclass of the receiver"
+                elif where and not graph.typed(u, where)[0]:
+                    cause = "receiver type not found, any method with this name"
+                elif any(s.m_type[m] in guessed for m in extra if not inside(m)):
+                    cause = "class with a supertype that the graph guessed"
+                else:
+                    cause = "class that is not below the receiver"
                 self.note(f"{side}library taken as project: {cause}", r, extra=[self.show(m) for m in sorted(extra)[:3]], **info())
 
     def implicit(self):
@@ -257,13 +280,13 @@ class Bug:
         """(path, first line, simple name, kind) of the class of a field place."""
         fi = self.snap.types[place[1][0]][0]
         f = self.snap.type_facts(place[1][0])
-        return self.snap.files[fi][0], f[3], f[0].rsplit("$", 1)[-1], f[1]
+        return self.snap.files[fi][0], f[3], f[0].rsplit("$", 1)[-1], f[1], f[0]
 
     def same_class(self, declared, owner):
         path, line, name = declared
         if not name:
             return owner[0] == path and owner[3] == "anonymous" and abs(owner[1] - line) <= 3
-        return owner[0] == path and owner[2].lstrip("0123456789") == name and owner[1] == line
+        return owner[0] == path and owner[1] == line and (owner[4] == name or owner[4].endswith("$" + name) or owner[2].lstrip("0123456789") == name)
 
     def fields(self):
         graph = self.graph
