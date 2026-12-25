@@ -125,7 +125,7 @@ class FlowGraph:
             first += len(facts)
         self.callers = defaultdict(list)
         self.writers, self.changed, self.passed = defaultdict(list), defaultdict(list), defaultdict(list)
-        self.getters, self.change_memo, self.raising = {}, {}, None
+        self.getters, self.solving, self.filling, self.raising = {}, None, None, None
         self.out_memo, self.version_memo = {}, {}
         self.statics = [{n.rsplit(".", 1)[-1]: n.rsplit(".", 1)[0] for n, static, wild in f[1][1] if static and not wild} for f in snap.files]
         self.static_all = [[n for n, static, wild in f[1][1] if static and wild] for f in snap.files]
@@ -688,19 +688,25 @@ class FlowGraph:
         return self.object_memo[key]
 
     def of_components(self, tid, name):
-        """A record without the method calls it on every component."""
-        fi, ti = self.s.types[tid]
-        left = [(written, self.parsed[fi][2].get((ti, x), ())) for x, written in self.s.type_facts(tid)[5].items()]
-        out = []
-        while left:
-            written, args = left.pop()
-            u = self.named(written, tid) if written else -1
-            if u >= 0:
-                out += self.on_objects(name, u)
-            elif written == "Object" or written and self.bound(written, tid, -1):
-                out += self.on_objects(name)
-            left += args
-        return out
+        """A record without the method calls it on every component, and so does a record among the components."""
+        records, seen, out = [tid], {tid}, []
+        while records:
+            r = records.pop()
+            fi, ti = self.s.types[r]
+            left = [(written, self.parsed[fi][2].get((ti, x), ())) for x, written in self.s.type_facts(r)[5].items()]
+            while left:
+                written, args = left.pop()
+                u = self.named(written, r) if written else -1
+                if u >= 0 and self.s.type_facts(u)[1] == "record" and not self.declared(u, name, int(name == "equals")):
+                    if u not in seen:
+                        seen.add(u)
+                        records.append(u)
+                elif u >= 0:
+                    out += self.on_objects(name, u)
+                elif written == "Object" or written and self.bound(written, r, -1):
+                    out += self.on_objects(name)
+                left += args
+        return list(dict.fromkeys(out))
 
     def texts(self, mid, shape):
         """toString methods that run when the object becomes text."""
@@ -800,17 +806,55 @@ class FlowGraph:
         self.held_by = {p: sets[b] for p, b in bits.items() if b}
 
     def spread(self, bits, fits):
-        """Carry sets (bits of a number) from place to place along the flows of objects."""
-        front, fit = list(bits), {}
-        while front:
-            p = front.pop()
+        """Carry sets (bits of a number) from place to place along the flows of objects. Places that reach one another have one set, and every
+        flow is followed once: repeating until nothing changes took most of the building time of a large project."""
+        fit, order, low, open_, stack, groups = {}, {}, {}, set(), [], []
+
+        def following(p):
             for q in self.flows.get(p, ()):
-                if bits[p] & ~bits[q]:
-                    if q not in fit:
-                        fit[q] = fits(q)
-                    if fit[q]:
-                        bits[q] |= bits[p]
-                        front.append(q)
+                if q not in fit:
+                    fit[q] = fits(q)
+                if fit[q]:
+                    yield q
+
+        for start in list(bits):
+            if start in order:
+                continue
+            order[start] = low[start] = len(order)
+            stack.append(start)
+            open_.add(start)
+            path = [(start, following(start))]
+            while path:
+                p, rest = path[-1]
+                q = next(rest, None)
+                if q is None:
+                    path.pop()
+                    if path:
+                        up = path[-1][0]
+                        low[up] = min(low[up], low[p])
+                    if low[p] == order[p]:                      # p is the first place of its group
+                        group = []
+                        while not group or group[-1] != p:
+                            group.append(stack.pop())
+                            open_.discard(group[-1])
+                        groups.append(group)
+                elif q not in order:
+                    order[q] = low[q] = len(order)
+                    stack.append(q)
+                    open_.add(q)
+                    path.append((q, following(q)))
+                elif q in open_:
+                    low[p] = min(low[p], order[q])
+        for group in reversed(groups):                          # a group comes before the groups that it flows into
+            total = 0
+            for p in group:
+                total |= bits.get(p, 0)
+            if total:
+                for p in group:
+                    bits[p] = total
+                    for q in following(p):
+                        if total & ~bits[q]:
+                            bits[q] |= total
 
     # ---------- functions kept in variables and fields ----------
     def functions_in(self, mid):
@@ -854,6 +898,13 @@ class FlowGraph:
         if not functions:
             return
         self.spread(bits, lambda place: True)        # a function can also be kept as an interface of the project
+        sets = {}                                    # set of functions as bits -> (calls of each lambda, lambdas, methods); many calls share one
+        def decoded(held):
+            if held not in sets:
+                fs = [functions[k] for k, bit in enumerate(reversed(bin(held)[2:])) if bit == "1"]
+                lambdas = [f[1:] for f in fs if f[0] == "lambda"]
+                sets[held] = [self.invocations[f] for f in lambdas], lambdas, [t for f in fs if f[0] != "lambda" for t in f[1]]
+            return sets[held]
         for mid in range(self.s.n):
             for i, c in self.facts(mid).calls.items():
                 if c.name in NOT_INVOKING or c.name[0] == "<":
@@ -861,32 +912,36 @@ class FlowGraph:
                 library = not self.targets(mid, i) or (mid, i) in self.open
                 if c.root and (library or any(self.s.m(t)[M_FLAGS] & F_ABSTRACT for t in self.targets(mid, i))) and not self.container(
                         self.typed(mid, c.where)[0]):
-                    for f in self.held_functions(mid, [c.root], bits, functions):
-                        self.invoke(mid, i, f)
+                    held = self.held_bits(mid, [c.root], bits)
+                    if held:
+                        calls, _, methods = decoded(held)
+                        site = (mid, i)
+                        for sites in calls:
+                            sites.append(site)
+                        if methods:
+                            out = self.s.targets_of[mid]
+                            out[i] = list(dict.fromkeys([*out[i], *methods]))
                 if library:                                   # list.forEach(show): the library runs the lambda with what it walks over
-                    for f in self.held_functions(mid, [r for r in c.roots if r], bits, functions):
-                        if f[0] == "lambda":
-                            self.invocations[f[1:]].append((mid, i))
-                            self.walked[f[1:]].append((mid, c.recv))
+                    held = self.held_bits(mid, [r for r in c.roots if r], bits)
+                    if held:
+                        calls, lambdas, _ = decoded(held)
+                        site, over = (mid, i), (mid, c.recv)
+                        for sites in calls:
+                            sites.append(site)
+                        for f in lambdas:
+                            self.walked[f].append(over)
 
-    def held_functions(self, mid, roots, bits, functions):
+    def held_bits(self, mid, roots, bits):
         held = 0
         for root in roots:
             for p in self.keepers(mid, root):
                 held |= bits.get(p, 0)
-        return [functions[k] for k in range(held.bit_length()) if held >> k & 1]
+        return held
 
     def container(self, name):
         """A library type that keeps objects: a call on it is not a call of a function that it keeps."""
         name = name.rsplit(".", 1)[-1]
         return name.endswith("[]") or bool({name, *JDK.get(name, "").split()} & {"Collection", "Map", "Iterable", "Iterator", "Optional", "Stream"})
-
-    def invoke(self, mid, i, function):
-        if function[0] == "lambda":
-            self.invocations[function[1:]].append((mid, i))
-        else:
-            out = self.s.targets_of[mid]
-            out[i] = list(dict.fromkeys([*out[i], *function[1]]))
 
     def can_hold(self, p):
         """Is it a place for a library object?"""
@@ -1263,7 +1318,7 @@ class FlowGraph:
         if name[:1] == "&":
             return int(name[1:].rstrip("[]"))
         if name[:1] == "@":
-            return self.s.first_type[self.s.types[tid][0]] + int(name[1:])
+            return self.s.first_type[self.s.types[tid][0]] + int(name[1:].rstrip("[]"))     # an array of the own type
         b = self.bound(name, tid, mid) if "." not in name else None
         for up in b or ():
             t = self.s.resolve_type(up, tid)
@@ -1635,31 +1690,68 @@ class FlowGraph:
         return out
 
     def getter(self, t):
-        if t not in self.getters:
-            self.getters[t] = set()
-            out = set()
-            for d in self.facts(t).returns:
-                for a in d.atoms:
-                    if a[0] == "f":
-                        p = self.place(t, a[1], a[2])
-                        if p and p[0] == "F":
-                            out.add(p)
-                    elif len(d.atoms) == 1 and a[0] in "vc":
-                        out |= {p for p in self.holders(t, a) if p[0] == "F"}
-            self.getters[t] = out
+        """Fields whose object the method can return. Methods that call one another are solved together: an unfinished answer is never kept."""
+        if t in self.getters:
+            return self.getters[t]
+        if self.solving is not None:                              # inside the solving of another one
+            self.solving.add(t)
+            return self.partial.get(t, set())
+        self.solving, self.partial = {t}, {}
+        grew = True
+        while grew:
+            grew = False
+            for u in list(self.solving):
+                known = len(self.solving)
+                got = self.returned_fields(u)
+                if got != self.partial.get(u, set()) or len(self.solving) != known:
+                    self.partial[u], grew = got, True
+        self.getters.update({u: self.partial.get(u, set()) for u in self.solving})
+        self.solving = None
         return self.getters[t]
+
+    def returned_fields(self, t):
+        out = set()
+        for r in sorted(self.facts(t).returned, key=repr):        # the arm of ?: that is returned, whatever decides it
+            out |= {p for p in self.holders(t, r) if p[0] == "F"}
+        for d in self.facts(t).returns:
+            for a in d.atoms:
+                if a[0] == "f":
+                    p = self.place(t, a[1], a[2])
+                    if p and p[0] == "F":
+                        out.add(p)
+                elif len(d.atoms) == 1 and a[0] in "vc":
+                    out |= {p for p in self.holders(t, a) if p[0] == "F"}
+        return out
 
     def fills(self, t, k):
         """Does the method put something into the object passed as parameter k?"""
-        key = (t, k)
-        if key not in self.change_memo:
-            self.change_memo[key] = False
-            ps = self.facts(t).params
-            if ps:
-                p = (t, ps[min(k, len(ps) - 1)])
-                self.change_memo[key] = p in self.changed or bool(self.kept(*p)) or any(
-                    self.fills(u, j) for m, i, j in self.passed.get(("L",) + p, ()) for u in self.targets(m, i))
-        return self.change_memo[key]
+        ps = self.facts(t).params
+        if not ps:
+            return False
+        if self.filling is None:
+            self.filling = self.find_filling()
+        return (t, ps[min(k, len(ps) - 1)]) in self.filling
+
+    def find_filling(self):
+        """(method, parameter) that put something into the object, themselves or through a method that they pass it to."""
+        out, givers = [], defaultdict(list)                     # givers: parameter -> parameters passed into it
+        for mid in range(self.s.n):
+            for name in self.facts(mid).params:
+                p = (mid, name)
+                if p in self.changed or self.kept(*p):
+                    out.append(p)
+                for m, i, j in self.passed.get(("L",) + p, ()):
+                    for u in self.targets(m, i):
+                        ps = self.facts(u).params
+                        if ps:
+                            givers[u, ps[min(j, len(ps) - 1)]].append(p)
+        found = set(out)
+        while out:
+            for p in givers[out.pop()]:
+                if p not in found:
+                    found.add(p)
+                    out.append(p)
+        return found
 
     def kept(self, t, name):
         """Fields that keep the object of a parameter and whose content is changed through the field."""
@@ -1787,6 +1879,8 @@ class FlowGraph:
         self.push(("E", mid), cost)
 
     def atoms(self, mid, atoms, cost, up):
+        if self.only is not None and mid not in self.only:
+            return                                              # a removed method did not run: nothing is read from it
         for a in atoms:
             k = a[0]
             if k == "v":
@@ -1820,6 +1914,8 @@ class FlowGraph:
 
     def preceding(self, mid, line, cost, up):
         """A call that can throw decides whether what stands after it happens: the calls above the line, and all calls of a loop around it."""
+        if self.only is not None and mid not in self.only:
+            return                                              # a removed method did not run: nothing is read from it
         F = self.facts(mid)
         line = max([line] + [last + 1 for first, last in F.loops if first <= line <= last])
         done = self.before.get(mid, 0)
@@ -1838,6 +1934,8 @@ class FlowGraph:
 
     def failure(self, mid, i, cost, up):
         """The call may have ended with an exception."""
+        if self.only is not None and mid not in self.only:
+            return                                              # a removed method did not run: nothing is read from it
         ts = self.targets(mid, i)
         if any(self.raises(t) for t in ts):
             self.push(("Y", mid, i, up), cost + STEP["raise"])
@@ -1894,6 +1992,8 @@ class FlowGraph:
                     self.push(("E", m), step)
 
     def conditions(self, mid, ctrl, cost, up):
+        if self.only is not None and mid not in self.only:
+            return                                              # a removed method did not run: nothing is read from it
         for k in ctrl:
             self.push(("Q", mid, k, up), cost + STEP["ctrl"])
 

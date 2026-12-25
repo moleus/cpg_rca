@@ -34,7 +34,7 @@ def main():
     command, file, *zips = sys.argv[1:]
     store = bench.Store(zips, 10 ** 9)
     store.fresh()
-    names = [n for n in (bench.HERE / "QUICK.txt").read_text().split() if n in store.bugs]
+    names = [n for n in (bench.HERE / "QUICK.txt").read_text().split() if n in store.bugs] or sorted(store.bugs)     # or all that are given
     rows = dict(bench.split(names, 3, lambda n: (n, record(store, n))))
     if command == "save":
         json.dump(rows, open(file, "w"), indent=1, sort_keys=True)
