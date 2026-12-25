@@ -47,6 +47,12 @@ jobs:
             curl -sfL -o "jars/$a.jar" "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/$a/2.17.2/$a-2.17.2.jar"
           done
           python research/flow/check_library_rules.py jars
+      - name: every place of the JDK that makes an object stream
+        if: always()
+        run: |
+          mkdir jdk && unzip -q "$JAVA_HOME/lib/src.zip" -d jdk
+          echo "java files: $(find jdk -name '*.java' | wc -l)"
+          grep -rlE 'new [A-Za-z.]*Object(Out|In)putStream *[({]|extends +(java\.io\.)?Object(Out|In)putStream' jdk --include=*.java | sed 's/^/STREAM /' | sort
 
   core:
     if: contains(github.event.head_commit.message, '[core]')

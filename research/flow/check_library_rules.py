@@ -1,7 +1,7 @@
 """Which methods of a project class can a library call? Three proposed rules, tested by running a library whose source the graph does not see.
 
-(a) not a private method without an annotation, except by reflection on its name and by the hooks of serialization
-(b) a package-private method without an annotation only when an unresolved supertype has the package of the class
+(a) not a private method without an annotation, except a setter with one parameter, a method whose name is a string of the project, and the hooks of serialization
+(b) a package-private method without an annotation only when an unresolved superclass is outside java.* and javax.*, or can be in the package of the class
 Rule (c), the hooks of serialization, is tested by the programs 407 and 408 of cases/.
 
 usage: check_library_rules.py [FOLDER WITH JACKSON JARS]
@@ -18,6 +18,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "scale")]
 
 import flowfacts
 import javafacts
+import prune
 from flowgraph import FlowGraph
 from javafacts import M_NAME
 from snapshot import Snapshot
@@ -62,15 +63,66 @@ public class Child implements java.io.Serializable {
 }
 """
 
+SCALAR = """package p;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+public class Child implements java.io.Serializable {
+    private Child(String text) {
+        System.out.println("Child.hook");
+    }
+
+    public static void main(String[] args) throws Exception {
+        new ObjectMapper().readValue("\\"x\\"", Child.class);
+    }
+}
+"""
+
+DEFAULT = """package p;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+public class Child implements java.io.Serializable {
+    private Child() {
+        System.out.println("Child.hook");
+    }
+
+    public static void main(String[] args) throws Exception {
+        new ObjectMapper().readValue("{}", Child.class);
+    }
+}
+"""
+
+GETTER = """package p;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+public class Child implements java.io.Serializable {
+    public String word = "x";
+
+    private String getName() {
+        System.out.println("Child.hook");
+        return "y";
+    }
+
+    public static void main(String[] args) throws Exception {
+        new ObjectMapper().writeValueAsString(new Child());
+    }
+}
+"""
+
 # name, library sources, project source, the tested method, what the rule of the proposal says: can the library call it
 TESTS = [
     ("a: private method with the name of a library method, other package", {"p/Base.java": BASE}, child("r", "extends p.Base", "private ", "p.Base.go(new Child())"), "hook", False),
     ("a: private method, its name is given to the library as a string", {"lib/Caller.java": CALLER}, child("p", "implements Runnable", "private ", 'lib.Caller.call(new Child(), "hook")',
      "    public void run() {\n    }\n"), "hook", False),
-    ("a: private setter found by Jackson, the name comes from the data", None, JACKSON, "setName", False),
+    ("a: private setter found by Jackson, the name comes from the data", None, JACKSON, "setName", True),
+    ("a: private constructor with one argument, called by Jackson", None, SCALAR, "<init>", True),
+    ("a: private constructor without arguments, called by Jackson", None, DEFAULT, "<init>", True),
+    ("a: private getter, Jackson takes only public ones", None, GETTER, "getName", False),
     ("b: supertype in the same package", {"p/Base.java": BASE}, child("p", "extends Base", "", "Base.go(new Child())"), "hook", True),
     ("b: supertype in another package", {"p/Base.java": BASE}, child("r", "extends p.Base", "", "p.Base.go(new Child())"), "hook", False),
-    ("b: supertype in another package, its own parent in the same one", {"p/Base.java": BASE, "q/Middle.java": MIDDLE}, child("p", "extends q.Middle", "", "Base.go(new Child())"), "hook", False),
+    ("b: supertype in another package, its own parent in the same one", {"p/Base.java": BASE, "q/Middle.java": MIDDLE}, child("p", "extends q.Middle", "", "Base.go(new Child())"), "hook", True),
     ("b: no supertype, another module has a class in the same package", {"p/Tool.java": TOOL}, child("p", "implements Runnable", "", "Tool.go(new Child())",
      "    public void run() {\n    }\n"), "hook", False),
 ]
@@ -94,8 +146,11 @@ def test(name, library, project, method, allowed, jars):
     graph = FlowGraph(snap, [flowfacts.parse(data)])
     m = next(m for m in range(snap.n) if snap.m(m)[M_NAME] == method)
     held = [x for x, ms in (("entries", graph.entries(snap.m_type[m])), ("invocable", graph.invocable)) if m in ms]
+    root = next(m for m in range(snap.n) if snap.m(m)[M_NAME] == "main")
+    held += ["prune.possible"] if m in prune.possible(graph, [root], set()) else []
     error = (built.stderr + done.stderr).strip()[-300:]
-    print(f"{name}: ran {ran}, the rule allows it {allowed}{'  <- RULE REFUTED' if ran and not allowed else ''}; the graph has it now in {held}" + (f"; ERROR {error}" if error else ""))
+    print(f"{name}: ran {ran}, the rule allows it {allowed}{'  <- RULE REFUTED' if ran and not allowed else ''}{'  <- LOST' if ran and not held else ''}; the graph has it in {held}"
+          + (f"; ERROR {error}" if error else ""))
 
 
 def main():

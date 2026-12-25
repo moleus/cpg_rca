@@ -1,0 +1,1 @@
+{"feature": "a constructor run by the library", "comment": "java.beans.Beans.instantiate gets the name of the class, no call is named newInstance"}
