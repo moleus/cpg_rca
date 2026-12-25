@@ -45,6 +45,11 @@ def stack(project, bug):
     return [x for x in out[::-1] if x]
 
 
+def triggers(project, bug):
+    text = (D4J / "framework/projects" / project / "trigger_tests" / bug).read_bytes().decode("utf8", "replace")
+    return re.search(r"(?m)^--- (\S+?)::(\S+)", text).groups()
+
+
 def study(job):
     name, hard, record, trace, out = job
     project, bug = name.rsplit("-", 1)
@@ -87,8 +92,16 @@ def study(job):
                     known.setdefault(before[0], (mid, line, before[1]))
                 before = (mid, snap.m(mid)[M_NAME])
                 seen.add(mid)
+        if not starts:
+            cls, method = triggers(project, bug)
+            for m in range(snap.n):
+                if snap.m(m)[M_NAME] == method and snap.path(m) == "T/" + cls.replace(".", "/") + ".java":
+                    starts.append((m, 0, True, 0.0))
+                    seen.add(m)
         readable = {m for m in range(snap.n) if not snap.path(m).startswith("T/") and not snap.m(m)[M_FLAGS] & (F_ABSTRACT | F_FIELD)}
-        cost = {m: c for m, c in graph.slice(starts, known).items() if m in readable}
+        homes = {snap.path(m) for m in seen}
+        barred = {m for m in range(snap.n) if snap.path(m).startswith("T/") and snap.path(m) not in homes}
+        cost = {m: c for m, c in graph.slice(starts, known, barred=barred).items() if m in readable}
         both = {m: c for m, c in cost.items() if m in ran}
         silent = {m: c for m, c in graph.silent().items() if m in readable}
         wide = {m: min(cost.get(m, 99), silent.get(m, 99)) for m in cost.keys() | silent.keys()}
@@ -98,13 +111,16 @@ def study(job):
         real = {(u, v) for u, v in real if u >= 0 and v >= 0 and u != v}
         ours = {(c, m) for m, cs in graph.callers.items() for c, _ in cs}
         lost = sorted(real - ours)
+        library = [(u, v) for u, v in lost if snap.m(v)[M_NAME] in ("hashCode", "equals", "compare", "compareTo", "toString", "iterator", "next", "hasNext", "close", "run",
+                                                                    "call", "apply", "accept", "test", "get") or graph.outside(snap.m_type[v])]
+        lost = [e for e in lost if e not in set(library)]
         reach, front = set(), [s[0] for s in starts] + [m for m in ran if not any(v == m for _, v in real)]
         while front:
             m = front.pop()
             if m not in reach:
                 reach.add(m)
-                front += [t for ts in snap.targets_of.get(m, ()) for t in ts]
-        x = {"key": name, "edges": len(real), "edges_lost": len(lost), "lost": [label(u) + " -> " + label(v) for u, v in lost[:12]], "unreachable": len(ran - reach),
+                front += [t for ts in snap.targets_of.get(m, ()) for t in ts] + graph.implicit.get(m, [])
+        x = {"key": name, "edges": len(real), "edges_lost": len(lost), "edges_library": len(library), "lost": [label(u) + " -> " + label(v) for u, v in lost[:12]], "unreachable": len(ran - reach),
              "hard": hard, "n": len(readable), "truth": [label(t) for t in truth], "starts": [label(s[0]) + f":{s[1]}" for s in starts][:6],
              "ran": len(ran), "ran_truth": bool(truth & ran), "flow": places(cost, truth, set(), 0), "flow_size": len(cost), "full": graph.exhausted,
              "both": places(both, truth, set(), 0), "both_size": len(both),

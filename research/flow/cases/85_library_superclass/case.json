@@ -1,0 +1,1 @@
+{"feature": "method declared in a library superclass", "comment": "the call goes through a library type to the project class"}

@@ -483,9 +483,9 @@ def parse_file(data):
             f.package = _text(c.named_children[-1])
         elif c.type == "import_declaration":
             s = re.sub(r"\s+", " ", _text(c))
-            m = re.match(r"import (static )?([\w.]+)(\.\*)?", s)
+            m = re.match(r"import (static )?([\w.]+?)( ?\. ?\*)? ?;", s)
             if m:
-                f.imports.append((m.group(2).rstrip("."), bool(m.group(1)), bool(m.group(3))))
+                f.imports.append((m.group(2), bool(m.group(1)), bool(m.group(3))))
         elif c.type in TYPES:
             declare_type(c, f, -1)
     return f

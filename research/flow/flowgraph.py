@@ -15,16 +15,22 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[1] / "scale"))
 
 import flowfacts
-from javafacts import M_NAME, M_PARAMS, M_RET
+from javafacts import F_CLINIT, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
 from snapshot import MAX_VIRTUAL
 
 MUTATORS = ("add", "put", "set", "remove", "append", "push", "offer", "poll", "pop", "clear", "insert", "write", "incr", "decr", "compareAnd",
             "getAnd", "accumulate", "update", "delete", "compute", "merge", "complete", "replace", "retain", "mark", "reset", "increment", "submit",
             "register", "accept", "enqueue")
+COMMON = {"String", "StringBuilder", "StringBuffer", "Integer", "Long", "Double", "Float", "Short", "Byte", "Boolean", "Character", "Object", "Class", "List",
+          "ArrayList", "LinkedList", "Map", "HashMap", "TreeMap", "LinkedHashMap", "ConcurrentHashMap", "ConcurrentMap", "Set", "HashSet", "TreeSet", "LinkedHashSet",
+          "Collection", "Collections", "Arrays", "Math", "System", "Thread", "Pattern", "Matcher", "BigDecimal", "BigInteger", "Calendar", "Date", "File",
+          "int", "long", "double", "float", "short", "byte", "boolean", "char", "Assert", "Exception", "Throwable", "IOException", "RuntimeException",
+          "AtomicInteger", "AtomicLong", "AtomicBoolean", "AtomicReference", "Optional", "Objects", "Method", "Field", "Constructor", "Entry", "Map.Entry"}
 KEEP = {"iterator", "stream", "entrySet", "filter", "sorted", "entry", "subList", "listIterator", "descendingMap", "tailMap", "headMap", "parallelStream",
         "firstEntry", "lastEntry", "floorEntry", "distinct", "limit", "skip", "peek", "descendingIterator"}
 KEYED = {"get", "containsKey", "contains", "remove", "put", "indexOf", "equals", "add", "computeIfAbsent", "computeIfPresent", "compute", "merge", "putIfAbsent",
          "getOrDefault", "hash", "assertEquals", "removeAll", "retainAll"}
+PART = ("get", "compute", "peek", "first", "last", "values", "key", "next", "element", "put", "poll", "as")
 FILL = {"arraycopy", "read", "readFully", "addAll", "sort", "fill", "shuffle", "reverse", "copy", "drainTo", "getChars", "readFields", "mergeFrom",
         "putAll", "copyInto", "decode", "populate"}
 OWN = frozenset([("t",)])
@@ -44,7 +50,7 @@ class FlowGraph:
         self.callers = defaultdict(list)
         self.writers, self.changed, self.passed = defaultdict(list), defaultdict(list), defaultdict(list)
         self.getters, self.change_memo, self.raise_memo = {}, {}, {}
-        self.args_memo = {}
+        self.out_memo = {}
         self.statics = [{n.rsplit(".", 1)[-1]: n.rsplit(".", 1)[0] for n, static, wild in f[1][1] if static and not wild} for f in snap.files]
         self.static_all = [[n for n, static, wild in f[1][1] if static and wild] for f in snap.files]
         self.foreign = defaultdict(list)       # (simple name of a library type, method name, arity) -> project methods that implement it
@@ -57,6 +63,22 @@ class FlowGraph:
                             self.foreign[up.split(".")[-1], name, len(snap.m(m)[M_PARAMS])].append(m)
         for mid in range(snap.n):
             self.resolve(mid)
+        self.implicit = defaultdict(list)      # constructor -> field initializers of its class and the constructor of the superclass
+        for tid, ms in enumerate(snap.type_methods):
+            inits = ms.get("<init>", ())
+            parts = [m for m in inits if snap.m(m)[M_FLAGS] & F_CLINIT]
+            for c in inits:
+                if c in parts:
+                    continue
+                first = [x for x in snap.m(c)[M_CALLS] if x[0] == "<init>" and x[3] in ("", "^")]
+                if not first or first[0][3] == "^":
+                    self.implicit[c] += parts
+                if not first:
+                    for up in snap._supers(tid)[:1]:
+                        self.implicit[c] += snap._own(up, "<init>", 0)
+        for c, ts in self.implicit.items():
+            for t in ts:
+                self.callers[t].append((c, -1))
         for mid, targets in snap.targets_of.items():
             for i, ts in enumerate(targets):
                 for t in ts:
@@ -91,9 +113,40 @@ class FlowGraph:
                 name, _, at = self.typed(mid, c.where)
                 t = self.s.resolve_type(name, at) if name and at >= 0 else -1
                 if t >= 0:
-                    ts[i] = self.s.targets(t, c.name, len(c.args))
+                    ts[i] = self.s.targets(t, c.name, len(c.args)) or self.below(t, c.name, len(c.args))
                 elif name:
-                    ts[i] = self.foreign.get((name.split(".")[-1], c.name, len(c.args)), [])[:MAX_VIRTUAL]
+                    ts[i] = self.foreign.get((name.split(".")[-1], c.name, len(c.args)), [])[:MAX_VIRTUAL] or self.heirs(name, c.name, len(c.args))
+                elif c.where[:1] != "T":
+                    ts[i] = self.heirs("", c.name, len(c.args))
+
+    def below(self, tid, name, n):
+        """The method is inherited from a library class; the implementations are in the project subclasses."""
+        out, seen, queue = [], {tid}, [tid]
+        while queue and len(out) < MAX_VIRTUAL and len(seen) < 400:
+            for s in self.s.subs.get(queue.pop(0), ()):
+                if s not in seen:
+                    seen.add(s)
+                    queue.append(s)
+                    out += self.s._own(s, name, n)
+        return out[:MAX_VIRTUAL]
+
+    def heirs(self, owner, name, n):
+        """Receiver of a library or unknown type: the few project methods with this name and arity whose class extends a library class."""
+        if owner.rstrip("[]") in COMMON:
+            return []
+        same = [m for m in self.s.by_name.get(name, ()) if len(self.s.m(m)[M_PARAMS]) == n]
+        if len(same) > 60:
+            return []
+        same = [m for m in same if self.outside(self.s.m_type[m]) or not owner]
+        return same if len(same) <= (12 if owner else 6) else []
+
+    def outside(self, tid):
+        """Does the class have a supertype that is not in the project?"""
+        if tid not in self.out_memo:
+            self.out_memo[tid] = False
+            ups = self.s._supers(tid)
+            self.out_memo[tid] = len(ups) < len(self.s.type_facts(tid)[2]) or any(self.outside(u) for u in ups)
+        return self.out_memo[tid]
 
     # ---------- names ----------
     def own_field(self, tid, name):
@@ -261,7 +314,7 @@ class FlowGraph:
         ts = self.targets(mid, root[1])
         for t in ts[:8]:
             out |= self.getter(t)
-        if not ts and c is not None and c.root:
+        if not ts and c is not None and c.root and (c.name in KEEP or c.name.startswith(PART)):
             out |= self.holders(mid, c.root, depth + 1)
         return out
 
@@ -301,11 +354,11 @@ class FlowGraph:
         return self.raise_memo[t]
 
     # ---------- the walk ----------
-    def slice(self, starts, known=None, limit=12.0, budget=150000):
+    def slice(self, starts, known=None, limit=12.0, budget=150000, barred=()):
         """starts: [(method, line, whole line or only its conditions, cost)]. known: {method: (caller, line, callee name)} from a stack.
-        Returns {method: cost}, cost 0 is the observed place itself."""
+        The walk never climbs to callers in barred. Returns {method: cost}, cost 0 is the observed place itself."""
         self.cost, self.best, self.heap, self.known = {}, {}, [], known or {}
-        self.link, self.fields = {}, {}
+        self.link, self.fields, self.barred = {}, {}, barred
         self.at = None
         for mid, line, whole, cost in starts:
             self.start(mid, line, whole, cost)
@@ -544,7 +597,7 @@ class FlowGraph:
             if mine:
                 near = min(abs(self.facts(c).calls[i].line - line) if i in self.facts(c).calls else 999 for c, i in mine)
                 return [(c, i) for c, i in mine if i in self.facts(c).calls and abs(self.facts(c).calls[i].line - line) == near] or mine
-        return all_sites
+        return [x for x in all_sites if x[0] not in self.barred] if self.barred else all_sites
 
     def why(self, node):
         """The chain of nodes from the start to this node."""
