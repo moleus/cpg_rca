@@ -82,9 +82,10 @@ def main():
     p.add_argument("--test", type=int, nargs="+", default=[1, 2])
     p.add_argument("--save-top", type=int, default=60)
     p.add_argument("--unread", action="store_true")
+    p.add_argument("--fresh", action="store_true", help="test on the fresh repositories, fit on all others")
     a = p.parse_args()
     files = {f.stem.split("-", 1)[1]: f for f in sorted(a.data.rglob("feedback-*.parquet"))}
-    out_of = sorted(files)[a.fold::FOLDS]
+    out_of = sorted(set(files) & set(train.projects("fresh"))) if a.fresh else sorted(files)[a.fold::FOLDS]
     cases = {"fit": [], "test": []}
     for name, f in files.items():
         t = pq.read_table(f)

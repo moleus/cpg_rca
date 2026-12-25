@@ -28,11 +28,12 @@ KEEP, NONE = 300, 99.0
 
 def answers():
     out = {}
-    for part, folder in enumerate(("", "part2", "part3"), 1):
+    for part, folder in enumerate(("", "part2", "part3", "fresh"), 1):
         for arm in ("flat", "turn"):
-            for x in map(json.loads, (HERE / "llm" / folder / f"{arm}.jsonl").open()):
-                out.setdefault(x["case"], {"part": part})[arm] = x["order"]
-    return {k: v for k, v in out.items() if "flat" in v and "turn" in v}
+            f = HERE / "llm" / folder / f"{arm}.jsonl"
+            for x in map(json.loads, f.open()) if f.exists() else ():
+                out.setdefault(x["case"], {"part": part, "turn": []})[arm] = x["order"]
+    return {k: v for k, v in out.items() if "flat" in v}
 
 
 def observed_methods(data, name):

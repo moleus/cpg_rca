@@ -23,6 +23,8 @@ jobs:
       test: ${{ steps.plan.outputs.test }}
       extra: ${{ steps.plan.outputs.extra }}
       packs: ${{ steps.plan.outputs.packs }}
+      folds: ${{ steps.plan.outputs.folds }}
+      fitrun: ${{ steps.plan.outputs.fitrun }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,9 +34,10 @@ jobs:
           python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
           import json
           c = json.load(open("research/scale/FEEDBACK.json"))
-          print("projects=" + json.dumps(list(json.load(open("research/scale/projects.json"))["sealed"])))
-          for k in ("tables", "ranks", "ready", "fit", "test", "extra", "packs"):
-              print(f"{k}={c[k]}")
+          print("projects=" + json.dumps(list(json.load(open("research/scale/projects.json"))[c.get("part", "sealed")])))
+          for k in ("tables", "ranks", "ready", "fit", "test", "extra", "packs", "fitrun"):
+              print(f"{k}={c.get(k, '')}")
+          print("folds=" + json.dumps(c.get("folds", list(range(7)))))
           PY
 
   feedback:
@@ -76,7 +79,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        fold: [0, 1, 2, 3, 4, 5, 6]
+        fold: ${{ fromJson(needs.plan.outputs.folds) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -90,6 +93,7 @@ jobs:
         run: |
           run='${{ needs.plan.outputs.ready }}'
           gh run download "${run:-$GITHUB_RUN_ID}" -R "$GITHUB_REPOSITORY" -p 'feedback-*' -D data
+          [ -z '${{ needs.plan.outputs.fitrun }}' ] || gh run download '${{ needs.plan.outputs.fitrun }}' -R "$GITHUB_REPOSITORY" -p 'feedback-*' -D data
           python research/scale/second.py --data data --out out --fold ${{ matrix.fold }} --fit ${{ needs.plan.outputs.fit }} --test ${{ needs.plan.outputs.test }} ${{ needs.plan.outputs.extra }}
       - uses: actions/upload-artifact@v4
         with:
