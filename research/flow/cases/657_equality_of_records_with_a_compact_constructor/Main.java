@@ -11,6 +11,6 @@ public class Main {
 
 record Size(int value) {
     Size {
-        value = value / 2; // CAUSE: / 2 -> / 8
+        value = value / 1; // CAUSE: / 1 -> / 4
     }
 }
