@@ -989,7 +989,7 @@ class FlowGraph:
                 f = self.own_field(t, last) if t >= 0 else -1
                 if f >= 0:
                     return s.type_facts(f)[5][last], self.parsed[s.types[f][0]][2].get((s.types[f][1], last), ()), f
-                if CONSTANT.fullmatch(last):          # a constant of a library class
+                if owner in BOXES or CONSTANT.fullmatch(last):          # a constant of a library class
                     return (BOXES[owner], (), tid) if owner in BOXES else none
             return name, (), tid
         if c == "@":

@@ -19,6 +19,7 @@ import io
 import json
 import os
 import pickle
+import resource
 import signal
 import socket
 import sys
@@ -429,7 +430,12 @@ def batch(out, paths):
     store = Store(paths, 10 ** 6)
     store.fresh()
     names = sorted(store.bugs)
-    rs = split(names, os.cpu_count(), lambda n: study(store, n)[0])
+
+    def work(n):
+        r = study(store, n)[0]
+        print(n, r["seconds"], "s", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss >> 10, "MB", flush=True)
+        return r
+    rs = split(names, os.cpu_count(), work)
     Path(out).write_text(json.dumps(rs))
     print(summary(rs, {}) if rs else "no bugs")
 
