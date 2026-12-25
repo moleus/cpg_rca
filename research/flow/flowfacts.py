@@ -125,7 +125,8 @@ class Method:
             params = tuple(self.declare(x, ty) for x, ty in javafacts.parameters(node.parent))
             self.assign_components(params, node)
         if node.parent is not None and node.parent.type == "formal_parameters" and node.parent.parent.type == "record_declaration":
-            name = next(x for x, _ in javafacts.parameters(node.parent.parent) if x in text(node).split()[-1])    # the accessor
+            components = [x for x in node.parent.named_children if x.type in ("formal_parameter", "spread_parameter")]
+            name = javafacts.parameters(node.parent.parent)[[x.id for x in components].index(node.id)][0]        # the accessor
             self.returns.append(Def(frozenset([("f", "", name)]), (), node.start_point[0] + 1))
         if node.type in ("method_declaration", "constructor_declaration", "compact_constructor_declaration"):
             holder = node if node.type != "compact_constructor_declaration" else node.parent.parent
@@ -630,6 +631,7 @@ class Method:
             if n.type == "enhanced_for_statement":
                 x = self.declared(n.child_by_field_name("name"), n.child_by_field_name("type"))
                 self.defs.setdefault(x, []).append(Def(self.conds[k], ctrl, n.start_point[0] + 1))
+                self.alias(x, head)                             # a change of the element is a change of the collection
         elif n.type == "for_statement":
             k = self.cond(EMPTY)                              # for (;;): only the jumps decide
             inner = merge(ctrl, (k,))
@@ -746,7 +748,8 @@ class Method:
                 b = x.child_by_field_name("body")
                 self.lambdas += 1
                 if b is not None:
-                    self.visit(b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),)) if i is not None else ctrl)
+                    called = (self.cond(frozenset([("d", lambdas[x.id])])),)
+                    self.visit(b, merge(ctrl, (self.cond(frozenset([("l", i, j)])),) + called) if i is not None else merge(ctrl, called))
                     self.yields[x.id] = "\\" + ("!" if b.type == "block" else self.recv(b))
                 self.lambdas -= 1
                 self.scope = outer
@@ -810,7 +813,7 @@ def members(f, root):
     {(class index, name): bound} and {(None, method index, name): bound}; methods marked @Override;
     classes named by a literal, X.class or "a.b.X", and #name for a string that can name a method when the file looks methods up by name; type arguments of the supertypes; classes named in annotations inside a class."""
     fields, results = {}, {}
-    limits, parents, marks = {}, {}, {}
+    limits, parents, marks, extending = {}, {}, {}, set()      # extending: classes whose first supertype is a class
     starts = {(t[3], t[4], t[0].split("$")[-1]): i for i, t in enumerate(f.types)}
     stack = [(root, -1)]
     while stack:
@@ -819,8 +822,11 @@ def members(f, root):
             ti = starts.get((n.start_point[0] + 1, n.end_point[0] + 1, text(n.child_by_field_name("name"))), -1)
             limits.update({(ti, k): v for k, v in bounds(n).items()})
             parents[ti] = generic_supers(n)
+            if n.child_by_field_name("superclass") is not None:
+                extending.add(ti)
         elif n.type == "object_creation_expression" and n.id in f.class_of:
             parents[f.class_of[n.id]] = [type_args(n.child_by_field_name("type"))]
+            extending.add(f.class_of[n.id])                       # or an interface: then it keeps more, not less
         elif n.type == "field_declaration":
             a = type_args(n.child_by_field_name("type"))
             for d in n.children_by_field_name("declarator"):
@@ -851,10 +857,11 @@ def members(f, root):
             elif s and MEMBER_NAME.fullmatch(s):
                 members.add("#" + s)
         stack.extend(n.named_children)
+    named |= members                                  # names of methods: the file that looks them up can be another one
     if lookup:
-        named |= members
+        named.add("?lookup")
     return fields, results, limits, {slot for slot, (node, _, _) in enumerate(f.nodes) if node.type == "method_declaration" and any(
-        c.type == "modifiers" and b"@Override" in c.text for c in node.children)}, named, parents, marks
+        c.type == "modifiers" and b"@Override" in c.text for c in node.children)}, named, parents, marks, extending
 
 
 def generic_supers(node):
@@ -898,11 +905,11 @@ def inside_annotation(n):
 def safe(data, n, f=None):
     """parse, or empty facts for the n methods of a file that cannot be read. f: the file as javafacts.parse_file read it."""
     if not n:
-        return [], {}, {}, {}, {}, set(), set(), {}, {}
+        return [], {}, {}, {}, {}, set(), set(), {}, {}, set()
     try:
         return parse(data, f)
     except (RecursionError, AttributeError, IndexError, TypeError):
-        return [EMPTY_FACTS] * n, {}, {}, {}, {}, set(), set(), {}, {}
+        return [EMPTY_FACTS] * n, {}, {}, {}, {}, set(), set(), {}, {}, set()
 
 
 def parse(data, f=None):
