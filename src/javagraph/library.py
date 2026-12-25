@@ -48,6 +48,7 @@ class Library:
         self.named = [self._named_classes(f) for f in range(len(project.files))]      # file -> classes that its code names by a literal
         self._annotated = self._annotation_classes()
         self._on_objects, self._entries, self._elements, self._implied, self._single = {}, {}, {}, {}, {}
+        self._object_group, self._entry_groups = {}, {}
         self._known_methods = None
         self.held = Callbacks(self).classes         # place or call -> project classes whose objects the library object there got and can call
         self._open_libraries()
@@ -241,7 +242,7 @@ class Library:
             return out
         name = self.project.methods[m].calls[i].name
         out += self._reflection(m, name, call)
-        for shape in dict.fromkeys(call.arg_shapes):
+        for shape in dict.fromkeys(call.arg_shapes):    # x.put(null, x): the object counts as an argument
             out += self._touched(m, name, shape, is_receiver=shape == call.receiver and shape in (THIS, UNKNOWN))
         if name != CONSTRUCTOR and call.receiver not in call.arg_shapes:
             out += self._touched(m, name, call.receiver, is_receiver=True)
@@ -266,10 +267,17 @@ class Library:
         return []
 
     def _entry_group(self, t):
-        return self.groups.id_of(self.entries(t))
+        if t not in self._entry_groups:
+            self._entry_groups[t] = self.groups.id_of(self.entries(t))
+        return self._entry_groups[t]
 
     def _object_groups(self, names, t=-1):
-        return [self.groups.id_of(self.on_objects(name, t)) for name in names]
+        out = []
+        for key in ((name, t) for name in names):
+            if key not in self._object_group:
+                self._object_group[key] = self.groups.id_of(self.on_objects(*key))
+            out.append(self._object_group[key])
+        return out
 
     def _touched(self, m, name, shape, is_receiver):
         """Groups of the methods of one object that the library can run during the call `name`."""

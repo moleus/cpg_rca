@@ -1,0 +1,6 @@
+2026-12-25 22:27:16 INFO shop.Main - Shop starts
+2026-12-25 22:27:18 INFO shop.Sender - Delivery of A-17 starts
+2026-12-25 22:27:18 SEVERE shop.Sender - Delivery of A-17 stopped after 5 ms
+2026-12-25 22:27:19 INFO shop.Sender - Delivery of B-4 starts
+2026-12-25 22:27:19 SEVERE shop.Sender - Delivery of B-4 stopped after 5 ms
+2026-12-25 22:27:19 INFO shop.Statistics - Orders: 2, failed: 2

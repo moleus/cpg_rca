@@ -10,7 +10,7 @@ SHOP = ROOT / "examples" / "shop"
 
 
 def run(*args):
-    command = [sys.executable, "-m", "src.javagraph", "--repo", str(SHOP / "src"), "--log", str(SHOP / "shop.log"), *args]
+    command = [sys.executable, "-m", "src.javagraph", "--repo", str(SHOP / "src"), "--log", str(SHOP / "log.txt"), *args]
     return subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
 
 

@@ -20,6 +20,7 @@
 - [Core Modules](#core-modules)
 - [Notebook: interactive exploration](#notebook-interactive-exploration)
 - [Log observability coverage](#log-observability-coverage)
+- [From a log line to the cause, for Java sources](#from-a-log-line-to-the-cause-for-java-sources)
 - [Notes and Known Limitations](#notes-and-known-limitations)
 
 ## Description
@@ -182,3 +183,42 @@ Optionally, `<entrypoint>.fsm.png` (Graphviz) when `--render-graphviz` is set.
 python3 -m eval.coverage output coverage/new   # writes coverage.json and coverage.md
 python3 -m eval.compare coverage/old/coverage.json coverage/new/coverage.json   # exit 1 if visible decreases or lost increases
 ```
+
+## From a log line to the cause, for Java sources
+
+`src/javagraph` takes a directory with Java sources and a log file, and lists the methods that most probably caused the failure. For every method it tells the way through
+the code from the failing line. It needs no compilation, no Joern and no network. It is independent of the pipeline above.
+
+```bash
+pip install -r src/javagraph/requirements.txt
+python -m src.javagraph --repo examples/shop/src --log examples/shop/log.txt --entry shop.Main.main
+```
+
+EXAMPLE_OUTPUT
+
+How it works:
+
+1. Read every file: classes, methods, calls, log statements (`syntax.py`), and what each value inside a method is made of (`values.py`).
+2. Find the targets of every call by the rules of Java: types, overloads, overrides (`project.py`, `types.py`, `calls.py`), and what a library or the language can call by itself,
+   such as listeners, `toString`, `equals` (`library.py`).
+3. Find the log statement that wrote the failing line, and the methods whose log line is present or absent (`logs.py`).
+4. Remove the methods that cannot have run: every run of the method writes a log line and the line is absent, or nothing that ran can enter the method (`pruning.py`).
+5. Walk back from the failing line along values, conditions, calls and fields (`dependence.py`, `walk.py`).
+6. Order the methods that are left with a model trained on known bugs (`ranking.py`), and print the way in words (`explain.py`).
+
+| Option | Meaning |
+|---|---|
+| `--at TEXT` | text of the line that reports the failure; the default is the last error of the log |
+| `--entry CLASS.METHOD` | method where the request or the program enters; what it cannot reach is removed. The default is every method that the project never calls |
+| `--top N`, `--json FILE` | number of methods to print, and a file for the result |
+
+Limits:
+
+- The code that ran and the sources must be the same version. A log line is found by its literal text; a message without literal text is not found.
+- A missing line removes a method only when the log has all lines of the run. The tool takes a level as switched on for all classes when the log has a line of this level.
+- With `--entry` of a request, code that ran before the request (start-up, configuration) is removed too. Use `main`, or leave the option out, when the cause can be there.
+- Two objects of one class, the order of writes to a field, and values of keys are not told apart. Calls into other services are not followed.
+- Missing code has no line. The tool then lists the methods that could have changed a value on the way, without a way in words.
+
+Tests: `python -m pytest tests/javagraph`. The programs in `tests/javagraph/cases` show one feature of Java each; copy a directory there to add one.
+The experiment on 818 real bugs and its result: [benchmarks/defects4j](benchmarks/defects4j/README.md).

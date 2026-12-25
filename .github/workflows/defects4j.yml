@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 5
       matrix:
         pack: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
@@ -41,7 +41,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 5
       matrix:
         method: [text, text+graph, text+logs10, text+logs10+graph, text+logs30, text+logs30+graph]
     steps:

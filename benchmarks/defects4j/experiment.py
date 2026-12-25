@@ -3,6 +3,7 @@
 python -m benchmarks.defects4j.experiment tables OUT PACKS.zip ...     features of every method of every bug
 python -m benchmarks.defects4j.experiment rank TABLES OUT METHOD       place of the cause, METHOD is a key of METHODS
 python -m benchmarks.defects4j.experiment report RANKS                 the comparison
+python -m benchmarks.defects4j.experiment model TABLES                 train the model of the command on all bugs
 """
 
 import csv
@@ -18,7 +19,7 @@ import numpy as np
 
 from src.javagraph.dependence import Dependences
 from src.javagraph.pruning import Pruning
-from src.javagraph.ranking import Candidates, scores, train, training_rows
+from src.javagraph.ranking import TRAINED, Candidates, scores, train, training_rows
 from src.javagraph.walk import Walk
 
 from .packs import Bug, Packs, in_processes
@@ -106,17 +107,22 @@ def make_tables(out, *paths):
 
 
 # ---------- the place of the cause ----------
-def rank(tables, out, method):
+def read_tables(folder, method):
+    """[(bug, features, is_cause, rows to learn from, letters, facts)] for the methods to choose from."""
     choices, blocks = METHODS[method]
-    bugs = []
-    for file in sorted(Path(tables).rglob("*.npz")):
+    out = []
+    for file in sorted(Path(folder).rglob("*.npz")):
         z = np.load(file)
         inside = z["in_" + choices]
         features, is_cause = np.hstack([z[b] for b in blocks])[inside], z["is_cause"][inside]
         distance = next((z[b][inside] for b in blocks if b.startswith("distance")), None)
         chosen = training_rows(file.stem, is_cause, z["text"][inside], distance)
-        bugs.append((file.stem, features, is_cause, chosen, z["letters"][inside], [int(z[k]) for k in FACTS[:3]]))
-    rows = []
+        out.append((file.stem, features, is_cause, chosen, z["letters"][inside], [int(z[k]) for k in FACTS[:3]]))
+    return out
+
+
+def rank(tables, out, method):
+    bugs, rows = read_tables(tables, method), []
     for held in sorted({project_of(b[0]) for b in bugs}):
         models = train([(x[chosen], y[chosen]) for name, x, y, chosen, *_ in bugs if chosen and project_of(name) != held])
         for name, x, y, _, letters, facts in bugs:
@@ -126,6 +132,11 @@ def rank(tables, out, method):
     with open(Path(out) / f"{method}.csv", "w", newline="") as h:
         csv.writer(h).writerows([("bug", *FACTS), *rows])
     print(method, len(rows), "bugs, cause in the first 1/3/5/10:", [sum(0 < r[4] <= q for r in rows) for q in (1, 3, 5, 10)])
+
+
+def save_model(tables):
+    models = train([(x[chosen], y[chosen]) for _, x, y, chosen, *_ in read_tables(tables, "text+logs10+graph") if chosen])
+    TRAINED.write_text("".join(m.model_to_string() for m in models))
 
 
 def place_of_cause(score, is_cause, letters):
@@ -176,4 +187,4 @@ def report(folder):
 
 if __name__ == "__main__":
     command, *args = sys.argv[1:]
-    {"tables": make_tables, "rank": rank, "report": report}[command](*args)
+    {"tables": make_tables, "rank": rank, "report": report, "model": save_model}[command](*args)
