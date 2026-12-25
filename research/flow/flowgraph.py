@@ -125,7 +125,6 @@ class FlowGraph(JdkTyping):
         self.callers = defaultdict(list)
         self.writers, self.changed, self.passed = defaultdict(list), defaultdict(list), defaultdict(list)
         self.getters, self.solving, self.filling, self.raising, self.failing = {}, None, None, None, None
-        self.held_memo = {}
         self.out_memo, self.version_memo = {}, {}
         self.statics = [{} for _ in snap.files]               # name -> the classes that import static gives it from
         for names, f in zip(self.statics, snap.files):
@@ -1828,13 +1827,7 @@ class FlowGraph(JdkTyping):
 
     def holders(self, mid, root, seen=None):
         """Variables and fields that hold the object named by root, followed through local aliases, fields, getters and containers."""
-        if seen is None:
-            out = self.held_memo.get((mid, root))
-            if out is None:
-                out = self.holders(mid, root, set())
-                if self.solving is None:                     # inside the solving of getters the answer is not finished
-                    self.held_memo[mid, root] = out
-            return out
+        seen = set() if seen is None else seen
         if (mid, root) in seen:
             return set()
         seen.add((mid, root))
@@ -1964,6 +1957,10 @@ class FlowGraph(JdkTyping):
             self.failing = self.find_raising(hidden=True)
         return t in self.failing
 
+    def can_fail_in(self, g):
+        """A method that a library runs (Method.invoke) is inside the try as well."""
+        return any(map(self.can_fail, self.groups[g]))
+
     def find_raising(self, hidden=False):
         out, entered = [], defaultdict(list)       # entered: method -> methods that pass its exceptions on
         for mid in range(self.s.n):
@@ -1977,12 +1974,20 @@ class FlowGraph(JdkTyping):
                 if i not in calls:
                     for t in self.targets(mid, i):
                         entered[t].append(mid)
-        found = set(out)
+        found, groups = set(out), set()
         while out:
-            for m in entered[out.pop()]:
-                if m not in found:
-                    found.add(m)
-                    out.append(m)
+            m = out.pop()
+            through = entered[m]
+            for g in () if hidden else self.member_of.get(m, ()):     # a library that runs the method passes its exception on:
+                if g not in groups:                                   # Method.invoke, forEach
+                    groups.add(g)
+                    through = through + [c for c, i in self.group_callers[g] if i not in self.facts(c).swallowed[0]]
+            for c in through:
+                if c not in found:
+                    found.add(c)
+                    out.append(c)
+        if not hidden:
+            self.raising_groups = groups
         return found
 
     # ---------- the walk ----------
@@ -2093,7 +2098,8 @@ class FlowGraph(JdkTyping):
                     if call:                                 # an exception can start anywhere below: in an operator, in a library
                         self.atoms(mid, call.recv.union(*call.args), cost + STEP["raise"], up)
                         self.conditions(mid, call.ctrl, cost + STEP["raise"], up)
-                        for t in self.targets(mid, i):
+                        run = [m for g in self.lib.get((mid, i), ()) if self.can_fail_in(g) for m in self.groups[g]]
+                        for t in self.targets(mid, i) + run:
                             if self.can_fail(t):
                                 self.push(("Z", t), cost + STEP["raise"])
             elif k == "s":
@@ -2156,17 +2162,27 @@ class FlowGraph(JdkTyping):
         for t in ts:                                       # the first use of a class: its initialization may have thrown
             if self.s.m_type[t] != self.s.m_type[mid]:
                 self.raising_initializers(self.s.m_type[t], cost + STEP["before"])
-        if any(self.raises(t) for t in ts):
+        if any(self.raises(t) for t in ts) or self.run_raising(mid, i):
             self.push(("Y", mid, i, up), cost + STEP["raise"])
         call = self.facts(mid).calls.get(i)
         if call and (not ts or (mid, i) in self.open):     # code without a source can always throw: what it is given decides
             self.push(("C", mid, i, up), cost + STEP["raise"])
             self.conditions(mid, call.ctrl, cost + STEP["raise"], up)
 
+    def run_raising(self, mid, i):
+        """Groups of methods that a library can run during the call and that can end with an exception."""
+        if self.raising is None:
+            self.raising = self.find_raising()
+        return [g for g in self.lib.get((mid, i), ()) if g in self.raising_groups]
+
     def go_Y(self, cost, mid, i, up):
         for t in self.targets(mid, i):
             if self.raises(t):
                 self.push(("X", t), cost)
+        for g in self.run_raising(mid, i):
+            for m in self.groups[g]:
+                if self.raises(m):
+                    self.push(("X", m), cost + self.steps[g])
         c = self.facts(mid).calls[i]
         self.atoms(mid, c.recv.union(*c.args), cost, up)
         self.conditions(mid, c.ctrl, cost, up)
