@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        commit: [cc6dce03a0e486d22ff788970bd298e9608f5a39, 3801651bd0e8f859d74d52def3119cf142374eb0, head]
+        commit: [head]
     steps:
       - uses: actions/checkout@v4
         with:

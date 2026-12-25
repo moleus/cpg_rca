@@ -1,0 +1,1 @@
+{"feature": "equals of a record with a primitive component", "comment": "the compiler writes equals from the components; the constructor changed them"}
