@@ -7,12 +7,17 @@ jars=$(echo "$PWD"/work/lib/*.jar | tr ' ' ':')
 bin=$PWD/work/bin
 w=$PWD/work/$name
 mkdir -p "$w" work/results
-(cd "$proj" && mvn -q -B -DskipTests -Dmaven.compiler.source=1.8 -Dmaven.compiler.target=1.8 \
-   -Dmaven.javadoc.skip=true -Denforcer.skip -Danimal.sniffer.skip \
-   test-compile dependency:build-classpath -Dmdep.outputFile="$w/cp.txt")
-# keep the project's dependencies but not its own logging libraries
-deps=$(tr ':' '\n' < "$w/cp.txt" | grep -vE '/(slf4j|logback)[^/]*\.jar$' | grep -vE '/junit-[0-9][^/]*\.jar$' | paste -sd: -)
-classes=$proj/target/classes; tests=$proj/target/test-classes
+get() { curl -fsSL -o "$w/deps/$(basename "$1")" "https://repo1.maven.org/maven2/$1"; }
+mkdir -p "$w/deps" "$w/classes" "$w/test-classes"
+get org/apache/commons/commons-lang3/3.17.0/commons-lang3-3.17.0.jar
+get commons-io/commons-io/2.18.0/commons-io-2.18.0.jar
+deps=$(echo "$w"/deps/*.jar | tr ' ' ':')
+classes=$w/classes; tests=$w/test-classes
+# both projects build with Gradle; their sources need no generation step, so plain javac is enough
+javac -nowarn -g -encoding utf-8 -d "$classes" -cp "$jars:$deps" $(find "$proj/src/main/java" -name '*.java' ! -name module-info.java)
+javac -nowarn -g -encoding utf-8 -d "$tests" -cp "$classes:$jars:$deps" $(find "$proj/src/test/java" -name '*.java')
+[ -d "$proj/src/main/resources" ] && cp -r "$proj/src/main/resources/." "$classes/"
+[ -d "$proj/src/test/resources" ] && cp -r "$proj/src/test/resources/." "$tests/"
 java -cp "$bin:$jars" Instrument "$classes" "$w/inst" "$w/points.tsv"
 (cd "$proj" && timeout 1300 java -cp "$w/inst:$tests:$jars:$bin:$deps" Harness tests "$w/points.tsv" "$w/traces.tsv" "$tests" 15) | tee "$w/harness.txt"
 for cb in false true; do
