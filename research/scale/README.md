@@ -106,6 +106,7 @@ The measure was defined after the test, so it was checked on two sets that took 
 | **768, both** | 30 | 188 / 229 | +85/-44 | **4e-4** | **5e-4** | **x1.5 [1.3; 1.7]** |
 
 The rankers of the second list were fitted on other repositories only. The graph features of the first list were developed on the seven repositories.
+The pooling was registered when the result of the fresh part was known, so the independent evidence is the second row; corrected for two attempts its p is 0.017.
 
 For the first list the saving is smaller: 1,540 against 1,456 of 3,824 bugs with 30 methods, x1.20 [1.13; 1.27].
 
