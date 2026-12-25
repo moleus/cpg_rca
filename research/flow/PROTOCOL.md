@@ -110,3 +110,10 @@ Joern 4.0.478 drops the bodies of enum constants and does not resolve a call whe
 Flows, 112 programs. Joern reaches 83 of 141 causes by data and 90 with conditions; it also takes 38 and 41 of 114 unrelated methods. This graph: 139 and 10.
 Three earlier versions of the script for the flows were wrong (the engine stopped at nodes that were sources themselves; types) and their numbers, 6, 30 and 35 causes, are not results.
 Not independent: this graph was corrected on these programs and on the calls of these projects, Joern was not; Joern had no compiled libraries.
+
+# Independent check of the calls: the suite of Reif et al. (2026-12-25, 19:43 MSK)
+
+github.com/opalj/JCG at 4737aac8c2, small Java programs with the expected calls written by the authors. The suite was never opened before; the graph was measured once, as it is
+(commit a420a29), before any correction: `joern/JCG_FIRST.txt`. Expected calls found 90 of 111, prohibited calls taken 2 of 13, programs passed 78 of 101.
+Expected targets in the Java library are left out (no text). Lost: calls by name through `Method.invoke` (10) and method handles (7), a callback of a class loader (1), subclasses that a
+user of a library might write (3). Every number after a correction for these is no longer independent. Joern 4.0.478 gets the same programs.

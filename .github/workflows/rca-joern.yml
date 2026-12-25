@@ -59,6 +59,9 @@ jobs:
           mkdir -p work/cpg out state
           if [ '${{ matrix.part }}' = cases ]; then
             python research/flow/joern/compare.py cases work
+          elif [ '${{ matrix.part }}' = jcg ]; then
+            git clone -q https://github.com/opalj/JCG.git suite && git -C suite checkout -q 4737aac8c2652acded1c4505961b6af52d06ceeb
+            python research/flow/joern/jcg.py sources suite work/src
           else
             for i in 0 1 2 3 4 5 6 7 8 9; do gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n "fixtures-d4j-$i" -D packs/$i; done
             BENCH_STATE=state python research/flow/joern/compare.py bugs work 2 packs/*/*.zip | tee names.txt
@@ -78,6 +81,9 @@ jobs:
           if [ '${{ matrix.part }}' = cases ]; then
             joern --script research/flow/joern/slice.sc --param cpgs=$PWD/work/cpg --param marks=$PWD/work/marks.tsv --param out=$PWD/out/reached.tsv 2>&1 | tail -60
             python research/flow/joern/compare.py flows out/reached.tsv | tee out/result.txt
+          elif [ '${{ matrix.part }}' = jcg ]; then
+            joern --script research/flow/joern/graph.sc --param cpgs=$PWD/work/cpg --param out=$PWD/out/graph.tsv 2>&1 | tail -60
+            python research/flow/joern/jcg.py check work/src out/graph.tsv | tee out/result.txt
           else
             joern -J-Xmx13g --script research/flow/joern/graph.sc --param cpgs=$PWD/work/cpg --param out=$PWD/out/graph.tsv 2>&1 | tail -60
             BENCH_STATE=state python research/flow/joern/compare.py calls out/graph.tsv packs/*/*.zip | tee out/result.txt
