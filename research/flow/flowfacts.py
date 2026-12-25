@@ -121,6 +121,12 @@ class Method:
         self.home, self.block = {}, None                   # variable -> block of its declaration; the block that is read now
         self.scope, self.scopes, self.yields = {}, {}, {}   # name in this place -> its variable; the same at the place of an inner class; lambda -> shape
         params = ()
+        if node.type == "formal_parameters":              # the canonical constructor of a record, without a text
+            params = tuple(self.declare(x, ty) for x, ty in javafacts.parameters(node.parent))
+            self.assign_components(params, node)
+        if node.parent is not None and node.parent.type == "formal_parameters" and node.parent.parent.type == "record_declaration":
+            name = next(x for x, _ in javafacts.parameters(node.parent.parent) if x in text(node).split()[-1])    # the accessor
+            self.returns.append(Def(frozenset([("f", "", name)]), (), node.start_point[0] + 1))
         if node.type in ("method_declaration", "constructor_declaration", "compact_constructor_declaration"):
             holder = node if node.type != "compact_constructor_declaration" else node.parent.parent
             p = holder.child_by_field_name("parameters")
@@ -134,6 +140,8 @@ class Method:
                     self.visit(v, ())
                     self.writes.append(Write("", text(d.child_by_field_name("name")), self.uses(v), (), d.start_point[0] + 1))
                     self.spot(node, self.writes[-1].atoms, ())
+        elif node.type in ("formal_parameters", "formal_parameter", "spread_parameter"):
+            pass
         elif node.type == "enum_constant":
             self.call(node, ())
             self.writes.append(Write("", text(node.child_by_field_name("name")), frozenset([("c", f.anon[node.id])]), (), node.start_point[0] + 1))
@@ -142,6 +150,8 @@ class Method:
             for b in bodies:
                 _, more = self.visit(b, ctrl)
                 ctrl = merge(ctrl, more)
+        if node.type == "compact_constructor_declaration":
+            self.assign_components(params, node)          # after its body the parameters become the fields
         self.fill_values()
         self.facts = Facts(params, self.types, self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores,
                            self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions, self.hints)
@@ -162,6 +172,10 @@ class Method:
         self.spots[:] = [s._replace(atoms=full(s.atoms)) for s in self.spots]
         self.stores[:] = [(r, full(atoms), ctrl) for r, atoms, ctrl in self.stores]
         self.conds[:] = [full(c) for c in self.conds]
+
+    def assign_components(self, params, node):
+        for x in params:
+            self.writes.append(Write("", x, frozenset([("v", x)]), (), node.start_point[0] + 1))
 
     def declare(self, name, ty, args=()):
         x, k = name, 2

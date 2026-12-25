@@ -512,6 +512,23 @@ def declare_type(node, f, outer):
     b = node.child_by_field_name("body")
     if b is not None:
         members(b, f, index)
+        if node.type == "record_declaration":
+            implicit_members(node, b, f, index)
+
+
+def implicit_members(record, body, f, index):
+    """The accessors and the canonical constructor that a record has without a text of their own."""
+    header = record.child_by_field_name("parameters")
+    declared = [f.methods[m] for m in range(len(f.methods)) if f.methods[m] is not None and f.methods[m][M_TYPE] == index]
+    accessors = {m[M_NAME] for m in declared if not m[M_PARAMS]}
+    components = [x for x in header.named_children if x.type in ("formal_parameter", "spread_parameter")]
+    for x, (name, ty) in zip(components, parameters(record)):
+        if name not in accessors:
+            emit(x, name, [], ty, F_PUBLIC | F_FIELD, [], f, index)
+    types = tuple(ty for _, ty in parameters(record))
+    compact = any(m.type == "compact_constructor_declaration" for m in body.named_children)
+    if not compact and not any(m[M_NAME] == "<init>" and m[M_PARAMS] == types for m in declared):
+        emit(header, "<init>", parameters(record), "", F_CTOR | F_FIELD, [], f, index)
 
 
 def anonymous(body, base, f, outer):
