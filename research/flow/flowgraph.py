@@ -996,7 +996,17 @@ class FlowGraph:
                 if x in F.types:
                     return ("L", m, x)
             tid = self.s.outer(tid)
-        return None
+        owner = self.imported_field(self.s.m_file[mid], name)
+        return ("F", (owner, name)) if owner >= 0 else None
+
+    def imported_field(self, fi, name):
+        """Class of a field that import static brings into the file, -1 when there is none."""
+        for cls in [self.statics[fi][name]] if name in self.statics[fi] else self.static_all[fi]:
+            t = self.s.type_id.get(cls, self.s.type_id.get("$".join(cls.rsplit(".", 1)), -1))
+            owner = self.own_field(t, name) if t >= 0 else -1
+            if owner >= 0:
+                return owner
+        return -1
 
     def type_of(self, mid, recv):
         """Project type of the object described by recv, -1 when it is not a project type."""
@@ -1137,13 +1147,6 @@ class FlowGraph:
                 return name, args, t
             if p:
                 return self.typed(p[1], "=" + p[2], depth + 1)
-            if c == "?":
-                fi = s.types[tid][0]
-                for cls in [self.statics[fi][rest]] if rest in self.statics[fi] else self.static_all[fi]:
-                    t = s.type_id.get(cls, s.type_id.get("$".join(cls.rsplit(".", 1)), -1))
-                    f = self.own_field(t, rest) if t >= 0 else -1
-                    if f >= 0:
-                        return s.type_facts(f)[5][rest], self.parsed[s.types[f][0]][2].get((s.types[f][1], rest), ()), f
             return (rest, (), tid) if c == "?" and (rest[:1].isupper() or rest in s.small) and not CONSTANT.fullmatch(rest) else none
         if c == "=":
             F = self.facts(mid)
