@@ -1890,7 +1890,15 @@ class FlowGraph:
                 self.atoms(c, frozenset().union(*args[k:]) if rest and k < len(args) else args[min(k, len(args) - 1)], step, True)
 
     def go_P(self, cost, g, k):
-        self.given([x for x in self.group_callers[g] if x[0] not in self.barred], k, cost)
+        sites = [x for x in self.group_callers[g] if x[0] not in self.barred]
+        own = [(c, i) for c, i in sites if self.targets(c, i) and (c, i) not in self.open]     # calls of the project: by position
+        self.given(own, k, cost)
+        for c, i in set(sites) - set(own):
+            call = self.facts(c).calls.get(i)
+            if call:
+                step = cost + STEP["caller"] + 0.5 * math.log2(len(sites))
+                self.touch(c, step)
+                self.atoms(c, call.recv.union(*call.args), step, True)
 
     def go_K(self, cost, g):
         self.entered_from([x for x in self.group_callers[g] if x[0] not in self.barred], cost)
