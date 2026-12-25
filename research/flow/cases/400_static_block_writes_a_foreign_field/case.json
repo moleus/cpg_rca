@@ -1,0 +1,1 @@
+{"feature": "when a static block runs", "comment": "JLS 12.4.1: the block writes a field of another class, so the condition of the first use decides the value"}
