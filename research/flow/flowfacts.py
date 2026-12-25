@@ -630,6 +630,7 @@ class Method:
             if n.type == "enhanced_for_statement":
                 x = self.declared(n.child_by_field_name("name"), n.child_by_field_name("type"))
                 self.defs.setdefault(x, []).append(Def(self.conds[k], ctrl, n.start_point[0] + 1))
+                self.alias(x, head)                             # a change of the element is a change of the collection
         elif n.type == "for_statement":
             k = self.cond(EMPTY)                              # for (;;): only the jumps decide
             inner = merge(ctrl, (k,))
