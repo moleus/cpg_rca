@@ -3,6 +3,7 @@
 Nodes: ('L', method, variable, up)  value of a local variable or parameter      ('F', field)   content of a field, one per declaration
        ('R', method)  returned value     ('C', method, call, up)  result of a call     ('M', method, k)  what the method puts into parameter k
        ('X', method)  exceptions that leave the method                              ('E', method)  why the method runs at all
+       ('G', group)   one of many methods that a library or the language can call    ('H', library)  the same, for objects the library was given earlier
 `up` is False inside a method entered through its result: its parameters then lead back only to the call it was entered from.
 """
 
@@ -129,7 +130,7 @@ class FlowGraph:
                 if ti >= 0:
                     found = [snap.resolve_type(x, snap.first_type[fi] + ti) for x in names]
                     self.marks[snap.first_type[fi] + ti] = [x for x in found if x >= 0]
-        self.maybe, self.library_methods, self.made_memo, self.entry_memo = [], None, {}, {}
+        self.maybe, self.library_methods, self.made_memo, self.entry_memo, self.reach_memo = [], None, {}, {}, {}
         self.imported = {name for exact, _ in snap.imports for name in exact.values()}
         self.asked, self.pending = defaultdict(set), []   # library type -> (method, arity) that the project calls on it
         for mid in range(snap.n):
@@ -150,7 +151,10 @@ class FlowGraph:
                 if not first:
                     for up in snap._supers(tid)[:1]:
                         self.implicit[c] += self.construct(up, 0)
-        self.lib, self.hidden = {}, {}
+        # Many calls can run the same long list of methods (every equals of the project), so a list is stored once, as a group.
+        self.groups, self.group_ids, self.steps, self.member_of, self.group_callers = [], {}, [], defaultdict(list), defaultdict(list)
+        self.object_groups, self.entry_groups = {}, {}
+        self.lib, self.hidden = {}, {}         # call -> groups that the library can run; method -> groups that the language runs
         self.inside = defaultdict(set)         # method -> classes declared inside it
         for t, m in self.encl.items():
             self.inside[m].add(t)
@@ -161,8 +165,11 @@ class FlowGraph:
                 self.callers[t].append((c, -1))
         for mid, targets in snap.targets_of.items():
             for i, ts in enumerate(targets):
-                for t in ts:
-                    self.callers[t].append((mid, i))
+                if len(ts) > 4:
+                    self.group_callers[self.group(ts)].append((mid, i))
+                else:
+                    for t in ts:
+                        self.callers[t].append((mid, i))
         for mid in range(snap.n):
             self.index(mid)
 
@@ -643,60 +650,100 @@ class FlowGraph:
     def through_library(self, mid):
         """Project methods that a library method or the language itself can run on the objects it is given."""
         F = self.facts(mid)
-        hidden = set()
+        hidden, seen = {}, set()
         for atoms in [s.atoms for s in F.spots] + F.conds + [x for c in F.calls.values() for x in c.args + (c.recv,)]:
             for a in atoms:
-                if a[0] == "s":
-                    hidden.update(self.texts(mid, a[1]))
-                elif a[0] == "i":
-                    hidden.update(self.elements(mid, a[1]))
-        for m in hidden:
-            self.callers[m].append((mid, -1))
-        self.hidden[mid] = hidden
+                if (a[0] == "s" or a[0] == "i") and a not in seen:
+                    seen.add(a)
+                    ms = self.texts(mid, a[1]) if a[0] == "s" else self.elements(mid, a[1])
+                    if ms:
+                        hidden[self.group(ms)] = None
+        for g in hidden:
+            self.group_callers[g].append((mid, -1))
+        self.hidden[mid] = tuple(hidden)
         for i, c in F.calls.items():
             if self.targets(mid, i) and (mid, i) not in self.open:
                 continue
             name = self.s.m(mid)[M_CALLS][i][0]
-            found = [m for m in self.created if c.args or not self.s.m(m)[M_PARAMS]] if name == "newInstance" else list(
-                self.invocable) if name == "invoke" and self.typed(mid, c.where)[0].split(".")[-1] == "Method" else []
-            for x in c.shapes + (c.where,) if name != "<init>" else c.shapes:
-                found += self.touched(mid, name, x, x is c.where)
-            for t in self.held_by.get(("C", mid, i), ()):
-                found += self.entries(t)
+            found = {}
+            if name == "newInstance":
+                found[self.group([m for m in self.created if c.args or not self.s.m(m)[M_PARAMS]])] = None
+            elif name == "invoke" and self.typed(mid, c.where)[0].split(".")[-1] == "Method":
+                found[self.group(self.invocable)] = None
+            for x in dict.fromkeys(c.shapes + (c.where,) if name != "<init>" else c.shapes):
+                found.update(dict.fromkeys(self.touched(mid, name, x, x is c.where)))
+            found.update((self.entry_group(t), None) for t in self.held_by.get(("C", mid, i), ()))
+            found.pop(-1, None)
             if found:
-                self.lib[mid, i] = tuple(dict.fromkeys(found))
-                for m in self.lib[mid, i]:
-                    self.callers[m].append((mid, i))
+                self.lib[mid, i] = tuple(found)
+                for g in found:
+                    self.group_callers[g].append((mid, i))
+
+    def group(self, ms):
+        """Number of a shared list of methods, -1 for the empty one."""
+        key = tuple(ms)
+        g = self.group_ids.get(key, -1)
+        if g < 0 and key:
+            g = self.group_ids[key] = len(self.groups)
+            self.groups.append(key)
+            keyed = all(self.s.m(m)[M_NAME] in ("equals", "hashCode", "compareTo", "compare") for m in key)
+            self.steps.append((STEP["call"] if keyed else STEP["library"]) + 0.25 * math.log2(len(key)))
+            for m in dict.fromkeys(key):
+                self.member_of[m].append(g)
+        return g
+
+    def object_group(self, name, tid=-1):
+        if (name, tid) not in self.object_groups:
+            self.object_groups[name, tid] = self.group(self.on_objects(name, tid))
+        return self.object_groups[name, tid]
+
+    def entry_group(self, tid):
+        if tid not in self.entry_groups:
+            self.entry_groups[tid] = self.group(self.entries(tid))
+        return self.entry_groups[tid]
+
+    def can_call(self, u, v):
+        """Does the graph have the call?"""
+        if u not in self.reach_memo:
+            direct, groups, homes = set(), set(), set()
+            for m in [u] + self.implicit.get(u, []):
+                direct.update(self.implicit.get(m, ()))
+                groups.update(self.hidden.get(m, ()))
+                for i, ts in enumerate(self.s.targets_of.get(m, ())):
+                    direct.update(ts)
+                    groups.update(self.lib.get((m, i), ()))
+                    if (m, i) in self.enters:
+                        homes.add(self.enters[m, i])
+            self.reach_memo[u] = direct, groups, homes
+        direct, groups, homes = self.reach_memo[u]
+        return v in direct or any(g in groups for g in self.member_of.get(v, ())) or any(v in self.inner[h] for h in homes)
 
     def touched(self, mid, call, shape, receiver):
-        """Methods of one object that the library can run during the call."""
+        """Groups of the methods of one object that the library can run during the call."""
         name, args, at = self.typed(mid, shape)
         if not name or name in WIDER or name in FINAL:
             return []
         out = []
+        keys = ("equals", "hashCode", "compareTo") if call not in TEXT else ("toString",)
         t = self.named(name, at, mid)
         if t >= 0:
-            out += self.entries(t)
-            for u in self.tree(t):
+            out.append(self.entry_group(t))
+            for u in self.tree(t) if self.marks else ():
                 for x in self.marks.get(u, ()):
-                    out += self.s.type_methods[x].get("<init>", []) + self.entries(x)
+                    out += [self.group(self.s.type_methods[x].get("<init>", [])), self.entry_group(x)]
             if receiver:
-                return out + (self.on_objects(call, t) if call in ("equals", "hashCode", "compareTo", "toString") else [])
-            for x in ("equals", "hashCode", "compareTo") if call not in TEXT else ():
-                out += self.on_objects(x, t)
-            return out + self.on_objects("toString", t)
+                return out + ([self.object_group(call, t)] if call in ("equals", "hashCode", "compareTo", "toString") else [])
+            return out + [self.object_group(x, t) for x in dict.fromkeys(keys + ("toString",))]
         if name == "Object" or self.bound(name, at, mid):
             if call in ("equals", "hashCode", "compareTo", "toString") and receiver:
-                return self.on_objects(call)
-            if call in TEXT:
-                return self.on_objects("toString")
-            return self.on_objects("equals") + self.on_objects("hashCode") + self.on_objects("compareTo") if call in KEYED else []
+                return [self.object_group(call)]
+            return [self.object_group(x) for x in keys] if call in TEXT or call in KEYED else []
         lib = self.library(name, at)
         for u in self.classes(lib):
             if lib not in COMMON:
-                out += self.entries(u)
+                out.append(self.entry_group(u))
             elif not receiver:
-                out += [m for x in ("iterator", "size", "toArray", "entrySet", "get", "contains", "isEmpty", "keySet") for m in self.declared(u, x, -1)] + self.iteration(u)
+                out.append(self.group([m for x in ("iterator", "size", "toArray", "entrySet", "get", "contains", "isEmpty", "keySet") for m in self.declared(u, x, -1)] + self.iteration(u)))
         listed = {lib} | set(JDK.get(lib, "").split())
         if not args and listed & {"Collection", "Map"}:
             args = (("Object", ()),)
@@ -706,17 +753,13 @@ class FlowGraph:
             for a in args:
                 if a[0] == "Object" or a[0] and self.bound(a[0], at, mid):
                     if call in KEYED or call in ("addAll", "putAll", "<init>", "containsAll", "sort") or call in TEXT:
-                        for x in ("equals", "hashCode", "compareTo") if call not in TEXT else ("toString",):
-                            out += self.on_objects(x)
+                        out += [self.object_group(x) for x in keys]
                     continue
                 u = self.named(a[0], at, mid) if a[0] else -1
                 if u >= 0:
-                    for x in ("equals", "hashCode", "compareTo") if call not in TEXT else ("toString",):
-                        out += self.on_objects(x, u)
-                    out += self.entries(u)
+                    out += [self.object_group(x, u) for x in keys] + [self.entry_group(u)]
                 elif a[0] and self.library(a[0], at) not in COMMON:
-                    for u in self.classes(self.library(a[0], at)):
-                        out += self.entries(u)
+                    out += [self.entry_group(u) for u in self.classes(self.library(a[0], at))]
         return out
 
     def iteration(self, t):
@@ -1203,7 +1246,7 @@ class FlowGraph:
         return {m: c for m, c in out.items() if c < self.cost.get(m, 1e9)}
 
     def push(self, node, cost):
-        if self.only is not None and node[0] not in "FH" and node[1] not in self.only:
+        if self.only is not None and node[0] not in "FHG" and node[1] not in self.only:
             return
         if cost < self.best.get(node, 1e9):
             self.best[node] = cost
@@ -1252,12 +1295,12 @@ class FlowGraph:
                         self.push(("C", mid, i, up), cost + STEP["raise"])
             elif k == "s":
                 ms = self.texts(mid, a[1])
-                for m in ms:
-                    self.push(("R", m), cost + STEP["text"] + 0.5 * math.log2(len(ms)))
+                if ms:
+                    self.push(("G", self.group(ms)), cost + STEP["text"] + 0.5 * math.log2(len(ms)))
             elif k == "i":
                 ms = self.elements(mid, a[1])
-                for m in ms:
-                    self.push(("R", m), cost + STEP["call"] + 0.5 * math.log2(len(ms)))
+                if ms:
+                    self.push(("G", self.group(ms)), cost + STEP["call"] + 0.5 * math.log2(len(ms)))
             elif k == "l":
                 for t in self.targets(mid, a[1]):
                     self.push(("U", t, a[2]), cost + STEP["call"])
@@ -1326,12 +1369,19 @@ class FlowGraph:
             self.push(("R", t), cost + STEP["call"] + 0.5 * math.log2(len(ts)))
         if (mid, i) in self.enters:
             self.push(("H", self.enters[mid, i]), cost + STEP["library"] + 1)
-        for m in self.lib.get((mid, i), ()):
-            if self.real is not None and (mid, m) not in self.real:
-                continue
-            keyed = self.s.m(m)[M_NAME] in ("equals", "hashCode", "compareTo", "compare")
-            self.push(("R", m), cost + (STEP["call"] if keyed else STEP["library"] + 0.25 * math.log2(len(self.lib[mid, i]))))
-            self.push(("X", m), cost + STEP["library"] + STEP["raise"])
+        for g in self.lib.get((mid, i), ()):
+            if self.real is None:
+                self.push(("G", g), cost + self.steps[g])
+            else:
+                for m in self.groups[g]:
+                    if (mid, m) in self.real:
+                        self.push(("R", m), cost + self.steps[g])
+                        self.push(("X", m), cost + self.steps[g] + STEP["raise"])
+
+    def go_G(self, cost, g):
+        for m in self.groups[g]:
+            self.push(("R", m), cost)
+            self.push(("X", m), cost + STEP["raise"])
 
     def go_H(self, cost, home):
         """The library runs one of the project objects it knows."""
@@ -1424,7 +1474,7 @@ class FlowGraph:
 
     def sites(self, mid):
         """Calls that can enter the method; only the one in the stack when the stack names it."""
-        all_sites = self.callers.get(mid, [])
+        all_sites = self.callers.get(mid, []) + [x for g in self.member_of.get(mid, ()) for x in self.group_callers[g]]
         if mid in self.known:
             caller, line, name = self.known[mid]
             mine = [(c, i) for c, i in all_sites if c == caller]

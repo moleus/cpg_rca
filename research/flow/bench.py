@@ -152,8 +152,7 @@ def study(store, name, detail=False):
         barred = {m for m in range(snap.n) if snap.path(m).startswith("T/") and snap.path(m) not in homes}
         cost = graph.slice(starts, known, barred=barred)
         skip = set()
-        ours = known_calls(graph)
-        lost = sorted((u, v) for u, v in real - ours if not through_test(graph, u, v))
+        lost = sorted((u, v) for u, v in real if not graph.can_call(u, v) and not through_test(graph, u, v))
     else:
         import features
         case = features.Case(snap, [s for _, s in b["files"]], features.FileCache(), b["observed"], "", None)
@@ -198,13 +197,13 @@ def study(store, name, detail=False):
         print(json.dumps(r | {"lost": len(lost)}), file=out)
         print("starts", [f"{label(m)}:{line}" for m, line, *_ in starts[:8]], file=out)
         print("cause ", [f"{label(t)} {snap.path(t)}:{snap.m(t)[M_START]} cost {cost.get(t, FAR):.1f}{'' if t in ran or not ran else ' NOT EXECUTED'}" for t in truth], file=out)
-        show = lambda x: x[0] + ":" + (x[1] if x[0] == "H" else snap.type_facts(x[1][0])[0] + "." + x[1][1] if x[0] == "F" else label(x[1]) + "".join("/" + str(y) for y in x[2:]))
+        show = lambda x: x[0] + ":" + (str(x[1]) if x[0] in "HG" else snap.type_facts(x[1][0])[0] + "." + x[1][1] if x[0] == "F" else label(x[1]) + "".join("/" + str(y) for y in x[2:]))
         for t in truth:
-            nodes = [x for x in graph.best if x[0] not in "FH" and x[1] == t]
+            nodes = [x for x in graph.best if x[0] not in "FHG" and x[1] == t]
             if nodes:
                 print("path  ", " < ".join(show(x) for x in graph.why(min(nodes, key=lambda x: graph.best[x]))), file=out)
             elif ran:
-                print("called by", [label(u) + ("" if (u, v) in ours else " LOST") + ("" if u in cost else " (not in the slice)") for u, v in real if v == t][:8], file=out)
+                print("called by", [label(u) + ("" if graph.can_call(u, v) else " LOST") + ("" if u in cost else " (not in the slice)") for u, v in real if v == t][:8], file=out)
         print("first ", [f"{label(m)} {c:.1f}" for c, m in order[:14]], file=out)
         print("lost calls", collections.Counter(r["lost"]).most_common(12), file=out)
     return r, out.getvalue()
@@ -227,8 +226,8 @@ def calls(store, name):
     real = {(u, v) for u, v in real if u >= 0 and v >= 0 and u != v}
     sha = dict(b["files"])
     out = []
-    for u, v in sorted(real - known_calls(graph)):
-        if through_test(graph, u, v):
+    for u, v in sorted(real):
+        if graph.can_call(u, v) or through_test(graph, u, v):
             continue
         want = snap.m(v)[M_NAME]
         text = store.source(sha[snap.path(u)]).decode("utf8", "replace").split("\n")
@@ -244,26 +243,19 @@ def calls(store, name):
 def through_test(graph, u, v):
     """The record skips the methods of the test itself: a call u -> test code -> v is written as u -> v."""
     import prune
-    front, seen = [m for m in prune.callees(graph, u) if graph.s.path(m).startswith("T/")], set()
+
+    def tests(m):
+        direct, groups = prune.callees(graph, m)
+        return [x for x in direct | {y for g in groups for y in graph.groups[g]} if graph.s.path(x).startswith("T/")]
+    front, seen = tests(u), set()
     while front:
         m = front.pop()
         if m not in seen:
             seen.add(m)
-            next_ = prune.callees(graph, m)
-            if v in next_:
+            if graph.can_call(m, v):
                 return True
-            front += [x for x in next_ if graph.s.path(x).startswith("T/")]
+            front += tests(m)
     return False
-
-
-def known_calls(graph):
-    ours = {(c, m) for m, cs in graph.callers.items() for c, _ in cs}
-    ours |= {(c, m) for (c, _), h in graph.enters.items() for m in graph.inner[h]}
-    for c, parts in graph.implicit.items():
-        ours |= {(c, t) for p in parts for ts in graph.s.targets_of.get(p, ()) for t in ts}
-        ours |= {(c, t) for p in parts for t in graph.hidden.get(p, ())} | {(c, t) for p in parts for t in graph.implicit.get(p, ())}
-        ours |= {(c, t) for p in parts for i in graph.facts(p).calls for t in graph.lib.get((p, i), ())}
-    return ours
 
 
 def stages(rs):

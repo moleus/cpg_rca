@@ -13,7 +13,7 @@ from javafacts import F_STATIC, M_CALLS, M_FLAGS, M_NAME
 
 
 def callees(graph, mid):
-    """Everything a method can enter: calls, constructors, calls made by the library or the language."""
+    """What a method can enter: (calls and constructors, groups of methods that the library or the language can call)."""
     memo = graph.__dict__.setdefault("callee_memo", {})
     if mid not in memo:
         out = set()
@@ -21,10 +21,10 @@ def callees(graph, mid):
             if call[3][:1] != "@":                    # an anonymous class is created here, its methods run when somebody calls them
                 out.update(ts)
         out.update(graph.implicit.get(mid, ()))
-        out.update(graph.hidden.get(mid, ()))
+        groups = set(graph.hidden.get(mid, ()))
         for i in graph.facts(mid).calls:
-            out.update(graph.lib.get((mid, i), ()))
-        memo[mid] = out
+            groups.update(graph.lib.get((mid, i), ()))
+        memo[mid] = out, groups
     return memo[mid]
 
 
@@ -53,7 +53,7 @@ def possible(graph, roots, absent, seen=()):
     if "loading" not in graph.__dict__:
         graph.loading = Loading(graph)
     s, load = graph.s, graph.loading
-    dead, kept, classes, made, files = set(absent) - set(seen), set(), set(), set(), set()
+    dead, kept, classes, made, files, called = set(absent) - set(seen), set(), set(), set(), set(), set()
     waiting = defaultdict(list)                       # class -> its methods that somebody calls, while no object of the class exists
     front = list(roots) + list(seen)
     sure = set(front)
@@ -75,7 +75,11 @@ def possible(graph, roots, absent, seen=()):
             waiting[home].append(m)
             continue
         kept.add(m)
-        front += callees(graph, m) - kept
+        direct, groups = callees(graph, m)
+        front += direct - kept
+        for g in groups - called:
+            called.add(g)
+            front += graph.groups[g]
         if s.m(m)[M_NAME] == "<init>":
             create(home)
         for t in graph.made_in(m):
