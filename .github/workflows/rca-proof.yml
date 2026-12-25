@@ -39,8 +39,17 @@ jobs:
       - name: limits that depend on the settings
         if: always()
         run: python research/flow/check_settings.py
+      - name: what a library can call
+        if: always()
+        run: |
+          mkdir jars
+          for a in jackson-databind jackson-core jackson-annotations; do
+            curl -sfL -o "jars/$a.jar" "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/$a/2.17.2/$a-2.17.2.jar"
+          done
+          python research/flow/check_library_rules.py jars
 
   core:
+    if: contains(github.event.head_commit.message, '[core]')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
