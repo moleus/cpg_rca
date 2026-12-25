@@ -39,3 +39,29 @@ jobs:
       - name: limits that depend on the settings
         if: always()
         run: python research/flow/check_settings.py
+
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        command:
+          - for s in 1 2 3 4 5 6 7 8; do python research/flow/check_core.py 100 $s; done
+          - for s in 11 12 13 14 15 16 17 18; do python research/flow/check_core.py 100 $s; done
+          - python research/flow/check_core_power.py 100 21
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: '21'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy
+      - run: ${{ matrix.command }}
