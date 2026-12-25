@@ -220,3 +220,14 @@ The refutation criterion is met: with the failing run known and no test names, t
 nothing measurable at Top-10 over features that need no edges. The expectation (gain shrinks, may vanish) held.
 The only nominal Top-1 difference favours the baseline, in seed set 2 only.
 `static_near` with test names was not computed.
+
+## Ablation of the sources, without test names (written before the run)
+
+Question of the group meeting: which extra sources, even weak ones, help next to the code graph? Same 818 traced bugs, strongest baseline (`flat_entry_near_notn`),
+two seed sets. Sources: T text, stack, entry calls and their neighbourhood; G static call graph; R facts of the normal runs alone (executed, number of calls,
+exits by exception); A methods of the failing run before the failure; D details of the failing run (number of calls, order, depth); S failing run compared with
+the normal runs (spectrum, frequency of calls). `ablation.py`, 12 combinations, Top-10 on the hard bugs, exact McNemar.
+
+Known: T 255, TG 297 / 288, TA 378 / 376, TGA 378 / 378. Expectations: R adds nothing to T and to TG (below 10 bugs). S adds at least 20 bugs to TA, because
+normal runs show which executed methods are ordinary. D adds at least 10 bugs to TA. G adds nothing to TADS. Refuted if p of the pair is above 0.05 in either
+seed set for an expected gain, or below 0.05 in both for an expected zero.

@@ -1,0 +1,69 @@
+name: RCA ablation of sources
+on:
+  push:
+    branches: [research/rca-runtime-2026-12-24]
+    paths: [research/runtime/RUN4]
+permissions:
+  contents: read
+  actions: read
+env:
+  PYTHONUNBUFFERED: "1"
+  PYTHONPATH: research/runtime
+jobs:
+  features:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    strategy:
+      matrix:
+        replicate: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          i=0
+          for run in 51654410774 51666407002 51674342629; do
+            i=$((i+1)); gh run download $run -R ${{ github.repository }} -p 'records-*' -D records$i
+          done
+          gh run download 51681079050 -R ${{ github.repository }} -p 'traces-*' -D traces
+      - env:
+          PYTHONHASHSEED: ${{ matrix.replicate }}
+        run: |
+          pip install -q -r research/runtime/requirements.txt
+          python research/runtime/ablation.py features records1,records2,records3 features
+      - uses: actions/upload-artifact@v4
+        with:
+          name: features4-${{ matrix.replicate }}
+          path: features
+          compression-level: 0
+  train:
+    needs: features
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        replicate: [1, 2]
+        variant: [T, TG, TR, TGR, TA, TGA, TAD, TGAD, TAS, TGAS, TADS, TGADS]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: features4-${{ matrix.replicate }}
+          path: features
+      - run: |
+          pip install -q -r research/runtime/requirements.txt
+          mkdir -p ranks
+          python research/runtime/ablation.py train features ${{ matrix.variant }} ${{ matrix.replicate }} ranks
+          mkdir info && cp features/*.json info/ && tar czf ranks/info.tgz info
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ranks4-${{ matrix.variant }}-${{ matrix.replicate }}
+          path: ranks
