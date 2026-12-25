@@ -17,10 +17,13 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 6
       matrix:
-        code: [before, after]
+        code: [after]
         pack: [d4j-0, d4j-1, d4j-2, d4j-3, d4j-4, d4j-5, d4j-6, d4j-7, d4j-8, d4j-9, apache-kafka, apache-zookeeper]
+        include:
+          - {code: before, pack: apache-kafka}
+          - {code: before, pack: apache-zookeeper}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,7 +35,7 @@ jobs:
       - name: The graph before or after the fixes, the measuring script of this commit for both
         run: |
           mkdir code
-          git archive "${{ matrix.code == 'before' && 'cc6dce03a0e486d22ff788970bd298e9608f5a39' || github.sha }}" research/flow research/scale | tar x -C code
+          git archive "${{ matrix.code == 'before' && 'cc6dce03a0e486d22ff788970bd298e9608f5a39' || '3801651bd0e8f859d74d52def3119cf142374eb0' }}" research/flow research/scale | tar x -C code
           cp research/flow/bench.py code/research/flow/bench.py
       - env:
           GH_TOKEN: ${{ github.token }}
