@@ -176,11 +176,11 @@ CONSTANT = re.compile('''),
             for cls in [self.statics[fi][name]] if name in self.statics[fi] else self.static_all[fi]:
                 t = s.type_id.get(cls, -1)'''),
     # a kept method reference does not replace the library method that is called
-    (526, G, '''            out = self.s.targets_of[mid]
-            out[i] = list(''', '''            out = self.s.targets_of[mid]
-            if not out[i]:
-                self.open.add((mid, i))
-            out[i] = list('''),
+    (526, G, '''                            out = self.s.targets_of[mid]
+''', '''                            out = self.s.targets_of[mid]
+                            if not out[i]:
+                                self.open.add((mid, i))
+'''),
     # a parameter of a lambda is not the object whose method takes the lambda
     (527, G, '''                if got[1] and t < 0:
                     return got[1][-1][0], got[1][-1][1], got[2]
