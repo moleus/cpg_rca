@@ -396,8 +396,8 @@ class Bug:
             if m < 0:
                 y["verdict"] = "not placed"
                 continue
-            if time.time() > deadline:
-                y["verdict"] = "no time"
+            if time.time() > deadline or x["outcome"] == "BROKEN":
+                y["verdict"] = "no time" if x["outcome"] != "BROKEN" else "no record"
                 continue
             if x.get("message", "").startswith("No tests found"):
                 y["verdict"] = "test class did not load"              # JUnit hides where that failed
