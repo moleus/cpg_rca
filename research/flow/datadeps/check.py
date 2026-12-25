@@ -328,7 +328,10 @@ class Bug:
                     counts[what, "logger"] += 1
                     counts[what, inner] -= 1
                     continue
-                if not read_ok or not write_ok:
+                stored = not read_ok and any(self.is_field(graph.place(reader, x[1], x[2]), path, owner, name) for x, _, _ in graph.facts(reader).stores if x[0] == "f")
+                if stored and write_ok:
+                    why = "reader: only the place of a store into an element"
+                elif not read_ok or not write_ok:
                     side = "both" if not read_ok and not write_ok else "reader" if not read_ok else "writer"
                     other = [p for p in (seen if not read_ok else written)]
                     why = side + (": not in the text of the method" if not other else ": no class" if None in other else ": wrong class " + str(sorted(self.show(p) for p in other)))
