@@ -61,6 +61,37 @@ the model finds 98 of the first 600 bugs.
 Longer list, exploratory, first 600 bugs, Top-1 / Top-5 / Top-10: 30 candidates 110/168/202 without and 112/188/222 with graph candidates; 60 candidates
 111/190/223 without and 125/205/239 with them (+38/-22 in Top-10, p = 0.05). A longer list helps both, and the graph keeps its lead.
 
+## Two readings: the graph chooses what to read next
+
+The first ten answers of the model are a weak oracle. `feedback.py` measures how close every method that the model has not read is to these answers and to the
+observed methods, `second.py --unread` chooses 30 new methods, and the same model reads its ten answers and the 30 new ones. Rules, split and
+results: PROTOCOL 16 to 24. Design chosen on 1,200 bugs, tested once on 1,475 others (`LLM_CASES_3.txt`, 21 projects).
+
+| 1,475 test bugs | Top-1 | Top-3 | Top-5 | Top-10 |
+|---|---:|---:|---:|---:|
+| BM25 | 27 | 59 | 79 | 142 |
+| walk with restart, calls and field data flow | 58 | 117 | 151 | 216 |
+| text ranker | 104 | 202 | 259 | 365 |
+| ranker with the graph | 126 | 221 | 303 | 420 |
+| one reading, text list | 244 | 357 | 416 | 481 |
+| one reading, both lists in turn | 287 | 401 | 462 | 527 |
+| two readings, no graph: new methods by file, class, package and words | 292 | 413 | 466 | 548 |
+| two readings, the graph chooses the new methods | 299 | 425 | 474 | 577 |
+| two readings, the graph in both steps | 307 | 420 | 477 | 578 |
+
+| test | won/lost in Top-10 | p | points, 95% by project |
+|---|---:|---:|---|
+| registered (21): graph chooses the new methods, against no graph | +63/-34 | 0.0042 | +2.0 [+0.1; +3.7] |
+| registered (23): graph in both steps, against no graph | +86/-56 | 0.015 | +2.0 [+0.2; +3.9] |
+| cause among the 60 methods read, 769 against 709 | +90/-30 | 4e-8 | +4.1 |
+| two readings with the graph against one reading without it | +129/-33 | 1e-14 | +6.5 [+4.4; +8.3] |
+
+The gain sits in Top-10; Top-1 to Top-5 do not differ between the two chains of two readings. Two readings show 70 methods instead of 30, so compare them
+with each other. When the new methods contain the cause, the model finds it in 58 to 65% of the cases. Flipping signs by project gives p = 0.066 and 0.059.
+With graph columns permuted inside files, the coverage falls from 749 to 713 (p = 2e-4) for closeness to the answers alone; when the first list that knows
+the graph is also used, the permuted control has 752 against 769 (p = 0.08), so there most of the gain already comes from the graph around the failure.
+`again_eval.py` prints all numbers from `llm/again`.
+
 ## Development: 7 repositories, 2,454 hard bugs, leave one repository out
 
 Text 707, graph 768 in Top-10 (+159/-98, p = 2e-4). What did not improve on the graph list (Top-10, all p > 0.05):

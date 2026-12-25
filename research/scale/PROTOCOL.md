@@ -150,3 +150,5 @@ proxy for the cause. Reports come from users, developers and test runs.
 23. Registered before any call: the graph in both steps against no graph in any step. First reading of `turn`, then `turn-all` for the 30 new methods; same model
     and prompt, 1,475 bugs, one call per bug. Primary: Top-10 against `flat` then `words` (548), exact paired test, two sided. Expected: coverage is the same as
     for `flat-all` (765 against 769), so Top-10 close to 577 and p below 0.05; Top-1 above 292, because the first reading of `turn` already had 287.
+24. Result of 23, 1,475 bugs: the graph in both steps 578, no graph in any step 548, +86/-56, p = 0.015, the prediction holds. Top-1 307 against 292, not
+    significant (p = 0.26). The chain with the graph only in the second step has 577, so one use of the graph is enough.
