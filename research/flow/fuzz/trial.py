@@ -139,6 +139,13 @@ CONSTANT = re.compile('''),
             for x in c.shapes + (c.where,):
                 self.record_text(mid, x, cost)
 '''),
+    # the variables of a pattern inside an argument
+    (647, F, '''            self.visit(x, ctrl)
+        for j, x in enumerate(args):
+            k = self.f.anon''', '''            self.visit(x, ctrl)
+        values = [v | (EMPTY if x.type == "lambda_expression" else self.uses(x)) | getattr(self, "results", {}).get(x.id, EMPTY) for v, x in zip(values, args)]
+        for j, x in enumerate(args):
+            k = self.f.anon'''),
     # a static initializer that throws
     (618, G, '''    def go_E(self, cost, mid):
 ''', '''    def go_E(self, cost, mid):
