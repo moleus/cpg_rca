@@ -477,7 +477,7 @@ def anonymous(body, base, f, outer):
 
 def parse_file(data):
     f = _File()
-    root = Parser(LANG).parse(data).root_node
+    root = f.root = Parser(LANG).parse(data).root_node
     for c in root.named_children:
         if c.type == "package_declaration":
             f.package = _text(c.named_children[-1])

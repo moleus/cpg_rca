@@ -1,0 +1,59 @@
+name: RCA data flow graph on Defects4J
+
+on:
+  push:
+    branches:
+      - research/rca-dataflow-2026-12-25
+    paths:
+      - research/flow/RUN_D4J
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  TZ: America/Los_Angeles
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  slices:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Defects4J
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq subversion libdbd-csv-perl libdbi-perl libjson-perl libjson-parse-perl libstring-interpolate-perl liburi-perl >/dev/null
+          git clone -q --depth 1 --branch v3.0.1 https://github.com/rjust/defects4j "$RUNNER_TEMP/defects4j"
+          cd "$RUNNER_TEMP/defects4j"
+          ./init.sh > init.log 2>&1 || { tail -50 init.log; exit 1; }
+          pip install -q -r "$GITHUB_WORKSPACE/research/scale/requirements.txt"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          i=0
+          for run in 51654410774 51666407002 51674342629; do i=$((i+1)); gh run download $run -R "$GITHUB_REPOSITORY" -p 'records-*' -D records/$i; done
+          gh run download 51681079050 -R "$GITHUB_REPOSITORY" -p 'traces-*' -D traces
+          D4J_HOME="$RUNNER_TEMP/defects4j" python research/flow/d4j.py --shard ${{ matrix.shard }} --shards 14 --records records --traces traces --out out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d4j-flow-${{ matrix.shard }}
+          path: out
+          retention-days: 60

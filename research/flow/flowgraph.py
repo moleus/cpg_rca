@@ -16,13 +16,19 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "scale"))
 
 import flowfacts
 from javafacts import M_NAME, M_PARAMS, M_RET
+from snapshot import MAX_VIRTUAL
 
 MUTATORS = ("add", "put", "set", "remove", "append", "push", "offer", "poll", "pop", "clear", "insert", "write", "incr", "decr", "compareAnd",
             "getAnd", "accumulate", "update", "delete", "compute", "merge", "complete", "replace", "retain", "mark", "reset", "increment", "submit",
             "register", "accept", "enqueue")
+KEEP = {"iterator", "stream", "entrySet", "filter", "sorted", "entry", "subList", "listIterator", "descendingMap", "tailMap", "headMap", "parallelStream",
+        "firstEntry", "lastEntry", "floorEntry", "distinct", "limit", "skip", "peek", "descendingIterator"}
+KEYED = {"get", "containsKey", "contains", "remove", "put", "indexOf", "equals", "add", "computeIfAbsent", "computeIfPresent", "compute", "merge", "putIfAbsent",
+         "getOrDefault", "hash", "assertEquals", "removeAll", "retainAll"}
 FILL = {"arraycopy", "read", "readFully", "addAll", "sort", "fill", "shuffle", "reverse", "copy", "drainTo", "getChars", "readFields", "mergeFrom",
         "putAll", "copyInto", "decode", "populate"}
-STEP = {"call": 1.0, "caller": 1.0, "field": 1.0, "ctrl": 0.5, "raise": 1.5, "run": 1.0, "before": 2.0, "text": 1.0, "out": 1.0}
+OWN = frozenset([("t",)])
+STEP = {"call": 1.0, "caller": 1.0, "field": 1.0, "ctrl": 0.5, "raise": 1.5, "run": 1.0, "before": 2.0, "text": 1.0, "out": 1.0, "silent": 2.5}
 
 
 class FlowGraph:
@@ -31,13 +37,26 @@ class FlowGraph:
         self.s, self.parsed = snap, parsed
         self.encl = {}
         first = 0
-        for fi, (facts, enclosing) in enumerate(parsed):
+        for fi, (facts, enclosing, _, _) in enumerate(parsed):
             for ti, slot in enclosing.items():
                 self.encl[snap.first_type[fi] + ti] = first + slot
             first += len(facts)
         self.callers = defaultdict(list)
         self.writers, self.changed, self.passed = defaultdict(list), defaultdict(list), defaultdict(list)
-        self.getters, self.type_memo, self.change_memo = {}, {}, {}
+        self.getters, self.change_memo, self.raise_memo = {}, {}, {}
+        self.args_memo = {}
+        self.statics = [{n.rsplit(".", 1)[-1]: n.rsplit(".", 1)[0] for n, static, wild in f[1][1] if static and not wild} for f in snap.files]
+        self.static_all = [[n for n, static, wild in f[1][1] if static and wild] for f in snap.files]
+        self.foreign = defaultdict(list)       # (simple name of a library type, method name, arity) -> project methods that implement it
+        self.invoked = defaultdict(list)       # field -> (method, call) where the object in the field is called
+        for tid, ms in enumerate(snap.type_methods):
+            for up in snap.type_facts(tid)[2]:
+                if snap.resolve_type(up, tid) < 0:
+                    for name, ids in ms.items():
+                        for m in ids if name[0] != "<" else ():
+                            self.foreign[up.split(".")[-1], name, len(snap.m(m)[M_PARAMS])].append(m)
+        for mid in range(snap.n):
+            self.resolve(mid)
         for mid, targets in snap.targets_of.items():
             for i, ts in enumerate(targets):
                 for t in ts:
@@ -51,6 +70,30 @@ class FlowGraph:
     def targets(self, mid, i):
         ts = self.s.targets_of.get(mid)
         return ts[i] if ts and i < len(ts) else ()
+
+    def resolve(self, mid):
+        """Targets of the calls that the first pass left open: static imports, elements of containers, fields of other objects."""
+        ts = self.s.targets_of.get(mid)
+        if not ts:
+            return
+        tid = self.s.m_type[mid]
+        F = self.facts(mid)
+        for i, c in F.calls.items():
+            if i >= len(ts) or ts[i] or c.name[0] == "<":
+                continue
+            if c.where == "":
+                fi = self.s.m_file[mid]
+                for cls in [self.statics[fi][c.name]] if c.name in self.statics[fi] else self.static_all[fi]:
+                    t = self.s.type_id.get(cls, -1)
+                    if t >= 0:
+                        ts[i] = self.s.targets(t, c.name, len(c.args))
+            else:
+                name, _, at = self.typed(mid, c.where)
+                t = self.s.resolve_type(name, at) if name and at >= 0 else -1
+                if t >= 0:
+                    ts[i] = self.s.targets(t, c.name, len(c.args))
+                elif name:
+                    ts[i] = self.foreign.get((name.split(".")[-1], c.name, len(c.args)), [])[:MAX_VIRTUAL]
 
     # ---------- names ----------
     def own_field(self, tid, name):
@@ -83,21 +126,80 @@ class FlowGraph:
         return None
 
     def type_of(self, mid, recv):
+        """Project type of the object described by recv, -1 when it is not a project type."""
+        name, _, tid = self.typed(mid, recv)
+        return self.s.resolve_type(name, tid) if name and tid >= 0 else -1
+
+    def typed(self, mid, recv, depth=0):
+        """(type name as written, its type arguments, class where the name is written)."""
         s, tid = self.s, self.s.m_type[mid]
-        if recv[:1] == "#":
-            i = int(recv[1:])
-            if i < 0:
-                return -1
+        none = ("", (), -1)
+        if depth > 6 or recv == "!":
+            return none
+        if recv == "":
+            return s.type_facts(tid)[0].split("$")[-1], (), tid
+        c, rest = recv[0], recv[1:]
+        if c == "T":
+            for x, a in self.facts(mid).args.items():
+                if self.facts(mid).types.get(x) == rest[1:]:
+                    return rest[1:], a, tid
+            return rest[1:], (), tid
+        if c == "^":
+            up = s._supers(tid)
+            return (s.type_facts(up[0])[0].split("$")[-1], (), up[0]) if up else none
+        if c == "?" or c == ".":
+            if c == ".":
+                rest, inner = rest.split("|", 1)
+                p = self.place(mid, inner, rest)
+            else:
+                p = self.place(mid, "", rest)
+            if p and p[0] == "F":
+                t, x = p[1]
+                fi, ti = s.types[t]
+                return s.type_facts(t)[5][x], self.parsed[fi][2].get((ti, x), ()), t
+            if p:
+                F = self.facts(p[1])
+                return F.types.get(p[2], ""), F.args.get(p[2], ()), s.m_type[p[1]]
+            if c == "?" and rest[:1].isupper():
+                return rest, (), tid
+            return none
+        if c == "=":
+            for d in self.facts(mid).defs.get(rest, ()):
+                if len(d.atoms) == 1:
+                    (a,) = d.atoms
+                    if a[0] == "c":
+                        got = self.typed(mid, "#%d" % a[1], depth + 1)
+                    elif a[0] == "v" and a[1] != rest:
+                        F = self.facts(mid)
+                        got = (F.types.get(a[1], ""), F.args.get(a[1], ()), tid) if F.types.get(a[1]) else self.typed(mid, "=" + a[1], depth + 1)
+                    elif a[0] == "f":
+                        got = self.typed(mid, "?" + a[2] if a[1] == "" else "." + a[2] + "|" + a[1], depth + 1)
+                    else:
+                        continue
+                    if got[1] and s.resolve_type(got[0], got[2]) < 0:
+                        return got[1][-1][0], got[1][-1][1], got[2]
+                    if got[0]:
+                        return got
+            return none
+        if c == "#":
+            i = int(rest)
+            call = self.facts(mid).calls.get(i)
+            if call is None:
+                return none
             ts = self.targets(mid, i)
-            if not ts:
-                return -1
-            d = s.m(ts[0])
-            return s.resolve_type(d[M_RET], s.m_type[ts[0]]) if d[M_NAME] != "<init>" else s.m_type[ts[0]]
-        if recv[:1] == "?":
-            p = self.place(mid, "", recv[1:])
-            if p and p[0] == "L":
-                return s.resolve_type(self.facts(p[1]).types[p[2]], s.m_type[p[1]])
-        return s.receiver(tid, recv, ())
+            if ts:
+                d = s.m(ts[0])
+                if d[M_NAME] == "<init>":
+                    return s.type_facts(s.m_type[ts[0]])[0].split("$")[-1], (), s.m_type[ts[0]]
+                return d[M_RET], self.parsed[s.m_file[ts[0]]][3].get(s.m_local[ts[0]], ()), s.m_type[ts[0]]
+            if call.name == "<init>":
+                return call.where[2:], (), tid
+            name, args, at = self.typed(mid, call.where, depth + 1)
+            if args:
+                pick = args[0] if call.name in ("keySet", "getKey", "firstKey", "lastKey") else args[-1]
+                keep = call.name in KEEP
+                return (name, args, at) if keep else (pick[0], pick[1], at)
+        return none
 
     # ---------- who changes what ----------
     def index(self, mid):
@@ -106,7 +208,15 @@ class FlowGraph:
             p = self.place(mid, w.recv, w.name)
             if p:
                 self.note(p, (mid, w.atoms, w.ctrl))
+        for root, atoms, ctrl in F.stores:
+            for p in self.holders(mid, root):
+                if p != ("L", mid, root[1]) or root[1] in F.params:
+                    self.note(p, (mid, atoms, ctrl))
         for i, c in F.calls.items():
+            if c.root:
+                for p in self.holders(mid, c.root):
+                    if p[0] == "F":
+                        self.invoked[p[1]].append((mid, i))
             ts = self.targets(mid, i)
             if ts:
                 for k, r in enumerate(c.roots):
@@ -182,12 +292,20 @@ class FlowGraph:
                     self.fills(u, j) for m, i, j in self.passed.get(("L",) + p, ()) for u in self.targets(m, i))
         return self.change_memo[key]
 
+    def raises(self, t):
+        """Can the method throw an exception of its own, directly or through its calls?"""
+        if t not in self.raise_memo:
+            self.raise_memo[t] = False
+            F = self.facts(t)
+            self.raise_memo[t] = bool(F.throws) or any(self.raises(u) for i in F.calls for u in self.targets(t, i)[:8])
+        return self.raise_memo[t]
+
     # ---------- the walk ----------
     def slice(self, starts, known=None, limit=12.0, budget=150000):
         """starts: [(method, line, whole line or only its conditions, cost)]. known: {method: (caller, line, callee name)} from a stack.
         Returns {method: cost}, cost 0 is the observed place itself."""
         self.cost, self.best, self.heap, self.known = {}, {}, [], known or {}
-        self.link = {}
+        self.link, self.fields = {}, {}
         self.at = None
         for mid, line, whole, cost in starts:
             self.start(mid, line, whole, cost)
@@ -202,6 +320,17 @@ class FlowGraph:
             getattr(self, "go_" + node[0])(cost, *node[1:])
         self.exhausted = not budget
         return self.cost
+
+    def silent(self):
+        """Methods that could have changed a field on the path but do not: {method: cost}. The only trace of a forgotten update in the faulty code."""
+        out = {}
+        for (tid, _), c in self.fields.items():
+            ms = [m for ids in self.s.type_methods[tid].values() for m in ids]
+            step = c + STEP["silent"] + 0.25 * math.log2(1 + len(ms))
+            for m in ms:
+                if step < out.get(m, 1e9):
+                    out[m] = step
+        return {m: c for m, c in out.items() if c < self.cost.get(m, 1e9)}
 
     def push(self, node, cost):
         if cost < self.best.get(node, 1e9):
@@ -228,8 +357,7 @@ class FlowGraph:
             self.conditions(mid, s.ctrl, cost, True)
         for i, c in F.calls.items():
             if not line or c.line < line:
-                for t in self.targets(mid, i):
-                    self.push(("X", t), cost + STEP["before"])
+                self.failure(mid, i, cost + STEP["before"] - STEP["raise"], True)
         self.push(("E", mid), cost)
 
     def atoms(self, mid, atoms, cost, up):
@@ -245,13 +373,72 @@ class FlowGraph:
                 self.push(("C", mid, a[1], up), cost)
             elif k == "x":
                 for i in a[1]:
-                    for t in self.targets(mid, i):
-                        self.push(("X", t), cost + STEP["raise"])
+                    self.failure(mid, i, cost, up)
+                    if not self.targets(mid, i) and i in self.facts(mid).calls:
+                        self.push(("C", mid, i, up), cost + STEP["raise"])
             elif k == "s":
                 t = self.type_of(mid, a[1])
                 if t >= 0:
                     for m in self.s.targets(t, "toString", 0):
                         self.push(("R", m), cost + STEP["text"])
+
+            elif k == "i":
+                t = self.type_of(mid, a[1])
+                for m in self.s.targets(t, "iterator", 0) if t >= 0 else ():
+                    self.push(("R", m), cost + STEP["call"])
+                    for x in self.made_in(m):
+                        for name in ("hasNext", "next"):
+                            for u in self.s.type_methods[x].get(name, ()):
+                                self.push(("R", u), cost + STEP["call"])
+            elif k == "l":
+                for t in self.targets(mid, a[1]):
+                    self.push(("U", t, a[2]), cost + STEP["call"])
+
+    def failure(self, mid, i, cost, up):
+        """The call may have ended with an exception."""
+        ts = [t for t in self.targets(mid, i) if self.raises(t)]
+        for t in ts:
+            self.push(("X", t), cost + STEP["raise"])
+        if ts:
+            c = self.facts(mid).calls[i]
+            self.atoms(mid, c.recv.union(*c.args), cost + STEP["raise"], up)
+            self.conditions(mid, c.ctrl, cost + STEP["raise"], up)
+
+    def made_in(self, mid):
+        """Project classes whose objects the method creates, anonymous ones included."""
+        out = {t for t, m in self.encl.items() if m == mid}
+        for c in self.facts(mid).calls.values():
+            if c.name == "<init>" and c.where[:2] == "T:":
+                out.add(self.type_of(mid, c.where))
+        return out - {-1}
+
+    def go_U(self, cost, mid, k):
+        """The object passed as parameter k is code: find who runs it."""
+        F = self.facts(mid)
+        self.touch(mid, cost)
+        self.push(("E", mid), cost)
+        if not F.params:
+            return
+        p = ("v", F.params[min(k, len(F.params) - 1)])
+        for i, c in F.calls.items():
+            if c.root == p:
+                self.conditions(mid, c.ctrl, cost, True)
+            for j, r in enumerate(c.roots):
+                if r == p:
+                    for t in self.targets(mid, i):
+                        self.push(("U", t, j), cost + STEP["call"])
+        kept = {self.place(mid, w.recv, w.name) for w in F.writes if p in w.atoms}
+        for i, c in F.calls.items():
+            if p in c.roots and c.root and not self.targets(mid, i):
+                kept |= self.holders(mid, c.root)
+        for f in kept:
+            if f and f[0] == "F":
+                self.push(("F", f[1]), cost + STEP["field"])
+                for m, i in self.invoked.get(f[1], ()):
+                    step = cost + STEP["field"] + 0.5 * math.log2(len(self.invoked[f[1]]))
+                    self.touch(m, step)
+                    self.conditions(m, self.facts(m).calls[i].ctrl, step, True)
+                    self.push(("E", m), step)
 
     def conditions(self, mid, ctrl, cost, up):
         F = self.facts(mid)
@@ -266,11 +453,18 @@ class FlowGraph:
         ts = self.targets(mid, i)
         for t in ts:
             self.push(("R", t), cost + STEP["call"] + 0.5 * math.log2(len(ts)))
+        if not ts and c.name in KEYED:
+            for shape in c.shapes[:1] + ((c.where,) if c.name == "equals" else ()):
+                t = self.type_of(mid, shape)
+                for name, n in (("equals", 1), ("hashCode", 0)) if t >= 0 else ():
+                    for m in self.s.targets(t, name, n):
+                        self.push(("R", m), cost + STEP["call"])
 
     def go_R(self, cost, mid):
         F = self.facts(mid)
-        self.touch(mid, cost)
         for d in F.returns:
+            if d.atoms != OWN or d.ctrl:
+                self.touch(mid, cost)
             self.atoms(mid, d.atoms, cost, False)
             self.conditions(mid, d.ctrl, cost, False)
 
@@ -282,8 +476,7 @@ class FlowGraph:
             self.atoms(mid, d.atoms, cost, False)
             self.conditions(mid, d.ctrl, cost, False)
         for i in F.calls:
-            for t in self.targets(mid, i):
-                self.push(("X", t), cost + STEP["raise"])
+            self.failure(mid, i, cost, False)
 
     def go_L(self, cost, mid, name, up):
         F = self.facts(mid)
@@ -303,6 +496,7 @@ class FlowGraph:
                     self.atoms(c, args[min(k, len(args) - 1)], step, True)
 
     def go_F(self, cost, field):
+        self.fields[field] = cost
         self.changes(("F", field), self.writers.get(field, ()), cost, True)
 
     def changes(self, place, direct, cost, up):

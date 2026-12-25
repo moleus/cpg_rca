@@ -3,19 +3,22 @@
 An atom is one source of a value:
   ('v', name)         local variable or parameter        ('f', receiver, name)  field, receiver as in javafacts.receiver
   ('c', i)            result of call i of the method      ('x', calls)           exception thrown by one of these calls
-  ('s', receiver)     text of an object: its toString
+  ('s', receiver)     text of an object: its toString  ('t',)                the object itself
+  ('i', receiver)     elements of an object: its iterator
+  ('l', i, k)         the code is a lambda passed as argument k to call i
+A receiver may also be '.name|receiver' (field of an object) and '=name' (local variable without a declared type).
 """
 
 from collections import namedtuple
 
 import javafacts
-from javafacts import TYPES, receiver
+from javafacts import TYPES, base_type
 
 Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
-Call = namedtuple("Call", "name recv args ctrl root roots bare line")
+Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line")
 Spot = namedtuple("Spot", "start end atoms ctrl")
-Facts = namedtuple("Facts", "params types defs writes calls returns throws conds spots catches")
+Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores")
 EMPTY = frozenset()
 SIMPLE = {"expression_statement", "local_variable_declaration", "return_statement", "throw_statement", "assert_statement",
           "explicit_constructor_invocation", "yield_statement", "field_declaration"}
@@ -28,12 +31,29 @@ def text(n):
     return n.text.decode("utf8", "replace")
 
 
+def type_args(node):
+    """Names of the type arguments of a declared type: Map<String, List<Foo>> gives ('String', 'List')."""
+    while node is not None and node.type in ("array_type", "annotated_type"):
+        node = node.child_by_field_name("element") or node.named_children[-1]
+    if node is None or node.type != "generic_type":
+        return ()
+    out = []
+    for a in node.named_children[-1].named_children:
+        if a.type == "wildcard":
+            a = a.named_children[-1] if a.named_children else None
+        inner = type_args(a)
+        name = base_type(a) if a is not None else ""
+        out.append((name, inner) if inner else (name, ()))
+    return tuple(out)
+
+
 class Method:
     def __init__(self, node, bodies, body, f):
         self.body, self.f, self.locals = body, f, body.locals
         self.defs, self.writes, self.calls, self.returns, self.throws = {}, [], {}, [], []
-        self.conds, self.spots, self.catches = [], [], []
-        self.lambdas = 0
+        self.conds, self.spots, self.stores = [], [], []
+        self.lambdas, self.args = 0, {}
+        self.generics(node)
         if node.type in ("field_declaration", "constant_declaration"):
             for d in node.children_by_field_name("declarator"):
                 v = d.child_by_field_name("value")
@@ -47,7 +67,39 @@ class Method:
                 _, more = self.visit(b, ctrl)
                 ctrl = merge(ctrl, more)
         params = tuple(n for n, _ in javafacts.parameters(node)) if node.type in ("method_declaration", "constructor_declaration") else ()
-        self.facts = Facts(params, dict(body.locals), self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.catches)
+        self.facts = Facts(params, dict(body.locals), self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores)
+
+    def generics(self, node):
+        """Type arguments of the locals."""
+        stack = [node]
+        while stack:
+            n = stack.pop()
+            if n.type in ("class_body",):
+                continue
+            ty = n.child_by_field_name("type") if n.type in ("local_variable_declaration", "formal_parameter", "enhanced_for_statement", "resource") else None
+            a = type_args(ty)
+            if a:
+                names = [d.child_by_field_name("name") for d in n.children_by_field_name("declarator")] or [n.child_by_field_name("name")]
+                for x in names:
+                    if x is not None:
+                        self.args[text(x)] = a
+            stack.extend(n.named_children)
+
+    def recv(self, n):
+        """javafacts.receiver, with fields of other objects and untyped locals kept."""
+        while n is not None and n.type == "parenthesized_expression" and n.named_children:
+            n = n.named_children[0]
+        if n is not None and n.type == "field_access":
+            o = n.child_by_field_name("object")
+            if o.type not in ("this", "super"):
+                x = javafacts.receiver(n, self.body, self.f)
+                return "." + text(n.child_by_field_name("field")) + "|" + self.recv(o) if x == "!" or x[:1] == "?" else x
+        if n is not None and n.type == "identifier" and self.locals.get(text(n), "x") in ("", "var"):
+            return "=" + text(n)
+        if n is not None and n.type == "array_access":
+            x = self.recv(n.child_by_field_name("array"))
+            return x[:-2] if x.endswith("[]") else x
+        return javafacts.receiver(n, self.body, self.f)
 
     def spot(self, n, atoms, ctrl):
         self.spots.append(Spot(n.start_point[0] + 1, n.end_point[0] + 1, atoms, ctrl))
@@ -66,7 +118,7 @@ class Method:
             return frozenset([("v", x)]) if x in self.locals else frozenset([("f", "", x)])
         if t == "field_access":
             o = n.child_by_field_name("object")
-            out = {("f", receiver(o, self.body, self.f), text(n.child_by_field_name("field")))}
+            out = {("f", self.recv(o), text(n.child_by_field_name("field")))}
             return frozenset(out | self.uses(o))
         if t in ("method_invocation", "object_creation_expression", "explicit_constructor_invocation", "method_reference"):
             i = self.f.anon.get(n.id)
@@ -94,8 +146,8 @@ class Method:
         for c in n.named_children:
             out |= self.uses(c)
             if c.type in ("identifier", "field_access", "method_invocation"):
-                r = receiver(c, self.body, self.f)
-                if r[:1] in ("T", "?", "#"):
+                r = self.recv(c)
+                if r[:1] in ("T", "?", "#", ".", "="):
                     out |= {("s", r)}
         return out
 
@@ -109,12 +161,13 @@ class Method:
             x = text(n)
             return ("v", x) if x in self.locals else ("f", "", x)
         if n.type == "field_access":
-            return ("f", receiver(n.child_by_field_name("object"), self.body, self.f), text(n.child_by_field_name("field")))
+            return ("f", self.recv(n.child_by_field_name("object")), text(n.child_by_field_name("field")))
         if n.type == "method_invocation" and self.f.anon.get(n.id) is not None:
             return ("c", self.f.anon[n.id])
         return None
 
     def assign(self, left, atoms, ctrl, line):
+        inside = left.type == "array_access"
         while left.type in ("array_access", "parenthesized_expression"):
             if left.type == "array_access":
                 atoms = atoms | self.uses(left.child_by_field_name("index"))
@@ -124,6 +177,8 @@ class Method:
         r = self.root(left)
         if r is None:
             return
+        if inside:
+            self.stores.append((r, atoms, ctrl))
         if r[0] == "v":
             self.defs.setdefault(r[1], []).append(Def(atoms, ctrl, line))
         elif r[0] == "f":
@@ -178,7 +233,8 @@ class Method:
         if t in ("try_statement", "try_with_resources_statement"):
             return self.attempt(n, ctrl)
         if t == "return_statement" and not self.lambdas:
-            self.returns.append(Def(self.uses(n), ctrl, line))
+            own = n.named_children and n.named_children[0].type == "this"
+            self.returns.append(Def(frozenset([("t",)]) if own else self.uses(n), ctrl, line))
         if t == "throw_statement" and not self.lambdas:
             self.throws.append(Def(self.uses(n), ctrl, line))
         if t in ("return_statement", "throw_statement", "break_statement", "continue_statement", "yield_statement"):
@@ -227,7 +283,10 @@ class Method:
                 self.visit(x, ctrl)
         if head is not None:
             self.visit(head, ctrl)
-            k = self.cond(self.uses(head))
+            uses = self.uses(head)
+            if n.type == "enhanced_for_statement" and head.type in ("identifier", "field_access", "method_invocation", "object_creation_expression"):
+                uses |= {("i", self.recv(head))}
+            k = self.cond(uses)
             self.spot(head, self.conds[k], ctrl)
             inner = merge(ctrl, (k,))
             if n.type == "enhanced_for_statement":
@@ -279,6 +338,7 @@ class Method:
             self.visit(o, ctrl)
         values = [self.uses(x) for x in args]
         base = self.uses(o) if o is not None else EMPTY
+        i = self.f.anon.get(n.id)
         for j, x in enumerate(args):
             if x.type == "lambda_expression":
                 source = base.union(*[v for i, v in enumerate(values) if i != j])
@@ -287,8 +347,10 @@ class Method:
                 for y in names:
                     y = y.child_by_field_name("name") or y
                     self.defs.setdefault(text(y), []).append(Def(source, ctrl, n.start_point[0] + 1))
+                if i is not None:
+                    self.visit(x, merge(ctrl, (self.cond(frozenset([("l", i, j)])),)))
+                    continue
             self.visit(x, ctrl)
-        i = self.f.anon.get(n.id)
         if i is None:
             self.spot(n, self.uses(n), ctrl)
             return
@@ -296,7 +358,9 @@ class Method:
         bare = n.parent is not None and (n.parent.type == "expression_statement"
                                          or n.parent.type == "lambda_expression" and n.parent.child_by_field_name("body") == n)
         self.calls[i] = Call(text(name) if name is not None and n.type == "method_invocation" else "<init>" if n.type != "method_reference" else "<ref>",
-                             base, tuple(values), ctrl, self.root(o) if o is not None else None, tuple(self.root(x) for x in args), bare,
+                             self.recv(o) if o is not None else "T:" + base_type(n.child_by_field_name("type")) if n.type == "object_creation_expression" else "",
+                             base, tuple(values), ctrl, self.root(o) if o is not None else None, tuple(self.root(x) for x in args),
+                             tuple(self.recv(x) if x.type in ("identifier", "field_access", "method_invocation", "object_creation_expression") else "!" for x in args), bare,
                              (name or n).start_point[0] + 1)
 
 
@@ -304,7 +368,29 @@ def merge(a, b):
     return a + tuple(x for x in b if x not in a) if b else a
 
 
+def members(f, root):
+    """Type arguments of fields {(class index, field): args} and of method results {method index: args}."""
+    fields, results = {}, {}
+    starts = {(t[3], t[4], t[0].split("$")[-1]): i for i, t in enumerate(f.types)}
+    stack = [(root, -1)]
+    while stack:
+        n, ti = stack.pop()
+        if n.type in TYPES:
+            ti = starts.get((n.start_point[0] + 1, n.end_point[0] + 1, text(n.child_by_field_name("name"))), -1)
+        elif n.type == "field_declaration":
+            a = type_args(n.child_by_field_name("type"))
+            for d in n.children_by_field_name("declarator") if a else ():
+                fields[ti, text(d.child_by_field_name("name"))] = a
+        stack.extend((c, ti) for c in n.named_children)
+    for slot, (node, _, _) in enumerate(f.nodes):
+        a = type_args(node.child_by_field_name("type")) if node.type == "method_declaration" else ()
+        if a:
+            results[slot] = a
+    return fields, results
+
+
 def parse(data):
-    """(facts of every method in the order of javafacts.parse, {class index: enclosing method index})."""
+    """(facts of every method in the order of javafacts.parse, {class index: enclosing method index}, type arguments of fields, of results)."""
     f = javafacts.parse_file(data)
-    return [Method(node, bodies, body, f).facts for node, bodies, body in f.nodes], dict(f.enclosing)
+    root = f.root
+    return ([Method(node, bodies, body, f).facts for node, bodies, body in f.nodes], dict(f.enclosing)) + members(f, root)

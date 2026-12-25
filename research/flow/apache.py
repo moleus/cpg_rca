@@ -49,11 +49,11 @@ class Loader:
     def flow(self, sha):
         if sha not in self.flows:
             try:
-                self.flows[sha] = flowfacts.parse(self.blobs(sha)) if self.file(sha)[3] else ([], {})
+                self.flows[sha] = flowfacts.parse(self.blobs(sha)) if self.file(sha)[3] else ([], {}, {}, {})
             except (RecursionError, AttributeError, IndexError, TypeError) as e:
                 print("flow facts failed", sha, repr(e)[:200], file=sys.stderr)
-                empty = flowfacts.Facts((), {}, {}, [], {}, [], [], [], [], [])
-                self.flows[sha] = ([empty] * len(self.file(sha)[3]), {})
+                empty = flowfacts.Facts((), {}, {}, {}, [], {}, [], [], [], [], [])
+                self.flows[sha] = ([empty] * len(self.file(sha)[3]), {}, {}, {})
         return self.flows[sha]
 
     def commit(self, commit, observed):
@@ -119,9 +119,12 @@ def study(loader, r, fixed):
     readable = {int(m) for m in np.flatnonzero(case.body)}
     t0 = time.time()
     cost = {m: c for m, c in graph.slice(starts, known).items() if m in readable}
+    silent = {m: c for m, c in graph.silent().items() if m in readable}
+    wide = {m: min(cost.get(m, FAR), silent.get(m, FAR)) for m in cost.keys() | silent.keys()}
     out = {"key": r["key"], "project": r["project"], "n": len(readable), "truth": [snap.type_facts(snap.m_type[t])[0] + "." + snap.m(t)[M_NAME] for t in truth],
            "starts": len(starts), "frames": len(known), "seconds": round(time.time() - t0, 2), "full": graph.exhausted,
            "flow": places(cost, truth, seen, len(readable)), "flow_size": len(cost),
+           "wide": places(wide, truth, seen, 0), "wide_size": len(wide),
            "sizes": [sum(1 for v in cost.values() if v <= x) for x in (1, 2, 3, 4, 6, 8, 12)]}
     for name, g in (("calls", case.both), ("old", case.both + case.data + case.data.T)):
         d = case.distance(g.tocsr(), seen, 12)
