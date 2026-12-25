@@ -11,6 +11,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 G, F, P, T, J, S = "flow/flowgraph.py", "flow/flowfacts.py", "flow/prune.py", "flow/jdktyping.py", "scale/javafacts.py", "scale/snapshot.py"
 EDITS = [
+    # the pattern on the right side of an assignment declares its variable before the value is read
+    (646, F, '''            left, right = n.child_by_field_name("left"), n.child_by_field_name("right")
+            atoms = self.uses(right)
+''', '''            left, right = n.child_by_field_name("left"), n.child_by_field_name("right")
+            self.visit(right, ctrl)
+            atoms = self.uses(right)
+'''),
     # the result of a collector that is not known is not a Collector
     (645, G, '''        if call.name in RECAST:
 ''', '''        if call.name in RECAST and call.name != "collect":
