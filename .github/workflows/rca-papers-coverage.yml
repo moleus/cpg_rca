@@ -1,0 +1,80 @@
+name: RCA methods of every test
+
+on:
+  push:
+    branches:
+      - research/rca-papers-2026-12-25
+    paths:
+      - research/flow/papers/coverage/RUN
+
+permissions:
+  contents: read
+
+env:
+  TZ: America/Los_Angeles
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+      count: ${{ steps.p.outputs.count }}
+      bugs: ${{ steps.p.outputs.bugs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/flow/papers/coverage
+      - id: p
+        run: |
+          bugs=$(sed -n 's/^bugs=//p' research/flow/papers/coverage/RUN)
+          count=$(sed -n 's/^shards=//p' research/flow/papers/coverage/RUN)
+          echo "shards=[$(seq -s, 0 $((count-1)))]" >> "$GITHUB_OUTPUT"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "bugs=$bugs" >> "$GITHUB_OUTPUT"
+  tests:
+    needs: plan
+    runs-on: ubuntu-22.04
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/flow
+      - uses: actions/checkout@v4
+        with:
+          ref: 3086fb383cf0f7e4ec0a7e908f2717ac61947f03
+          path: recorder
+          sparse-checkout: research/runtime
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Defects4J and the recorder
+        run: |
+          git -C recorder apply "$GITHUB_WORKSPACE/research/flow/papers/coverage/recorder.patch"
+          sudo apt-get update -qq && sudo apt-get install -y -qq subversion libdbd-csv-perl libdbi-perl libjson-perl libjson-parse-perl libstring-interpolate-perl liburi-perl >/dev/null
+          git clone -q --depth 1 --branch v3.0.1 https://github.com/rjust/defects4j "$RUNNER_TEMP/defects4j"
+          cd "$RUNNER_TEMP/defects4j"
+          ./init.sh > init.log 2>&1 || { tail -50 init.log; exit 1; }
+          sed -i 's/<java classname="org.joda.time.tz.ZoneInfoCompiler"/<java fork="true" classname="org.joda.time.tz.ZoneInfoCompiler"/' framework/projects/Time/Time.build.xml
+          pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy
+          sh "$GITHUB_WORKSPACE/recorder/research/runtime/agent/build.sh" "$RUNNER_TEMP/agent"
+      - run: |
+          D4J_HOME="$RUNNER_TEMP/defects4j" AGENT_DIR="$RUNNER_TEMP/agent" python research/flow/papers/coverage/collect_tests.py --recorder recorder/research/runtime \
+            --shard ${{ matrix.shard }} --shards ${{ needs.plan.outputs.count }} --bugs "${{ needs.plan.outputs.bugs }}" --out tests | tee tests.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tests-${{ matrix.shard }}
+          path: |
+            tests
+            tests.log
+          compression-level: 0
