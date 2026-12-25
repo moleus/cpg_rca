@@ -36,6 +36,7 @@ LOOPS = {"while_statement", "do_statement", "for_statement", "enhanced_for_state
 LITERAL = {"string_literal": "T:String", "true": "T:boolean", "false": "T:boolean", "character_literal": "T:char", "null_literal": "0",
            "text_block": "T:String", "instanceof_expression": "T:boolean"}
 EFFECTS = {"method_invocation", "object_creation_expression", "assignment_expression", "update_expression"}
+SHIFTS = {"<<", ">>", ">>>"}
 LOGIC = {"==", "!=", "<", ">", "<=", ">=", "&&", "||"}
 SKIP = {"class_body", "line_comment", "block_comment", "type_identifier", "generic_type", "modifiers", "annotation", "marker_annotation",
         "class_literal", "this", "super"} | set(TYPES)
@@ -193,6 +194,8 @@ class Method:
         if t == "binary_expression":
             if text(n.child_by_field_name("operator")) in LOGIC:
                 return "T:boolean"
+            if text(n.child_by_field_name("operator")) in SHIFTS:
+                return self.recv(n.child_by_field_name("left"))       # the distance does not widen the result
             a, b = self.recv(n.child_by_field_name("left")), self.recv(n.child_by_field_name("right"))
             if "T:String" in (a, b):
                 return "T:String"
