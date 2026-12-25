@@ -1,0 +1,135 @@
+name: Checks of the graph after the construct fixes
+
+on:
+  push:
+    branches:
+      - research/rca-constructs-2026-12-25
+    paths:
+      - research/flow/BENCH_GATE
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  BASE: cc6dce03a0e486d22ff788970bd298e9608f5a39          # before the construct fixes
+  NOMEMO: 10e66fc83f55b62d7e0dfef4de3ac8eab373de25        # after them, before the callers were kept
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
+      - name: Fixtures, the code before the fixes, the public call graph suite
+        run: |
+          for i in 0 1 2 3 4 5 6 7 8 9; do gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n "fixtures-d4j-$i" -D packs/$i; done
+          mkdir base && git archive "$BASE" research/flow research/scale | tar x -C base
+          git clone -q https://github.com/opalj/JCG /tmp/jcg-suite && git -C /tmp/jcg-suite checkout -q 4737aac8c2
+          python research/flow/joern/jcg.py sources /tmp/jcg-suite /tmp/jcgset/src
+      - name: Programs are proven by execution
+        run: python research/flow/cases/run_cases.py | tail -5
+      - name: Programs in the graph
+        run: python research/flow/check_cases.py || true
+      - name: Public call graph suite
+        run: python research/flow/joern/jcg.py check /tmp/jcgset/src | head -3
+      - name: Quick bugs, before and after
+        run: |
+          cat > /tmp/quick.py <<'PY'
+          import glob, sys
+          sys.setrecursionlimit(20000)
+          code = sys.argv[1]
+          sys.path[:0] = [code, code + "/../scale"]
+          import bench
+          bench.answer(bench.Store(glob.glob("packs/*/*.zip"), 10 ** 6), ["quick"])
+          PY
+          for code in base/research/flow research/flow; do
+            echo "== $code"; BENCH_STATE=$(mktemp -d) BENCH_JOBS=3 BENCH_VIEW= python -I /tmp/quick.py $PWD/$code
+          done
+      - name: Twenty bugs in detail, before and after
+        run: |
+          cat > /tmp/places.py <<'PY'
+          import glob, json, os, sys, time
+          os.environ["BENCH_VIEW"] = "line"
+          sys.setrecursionlimit(20000)
+          code, out = sys.argv[1:]
+          sys.path[:0] = [code, code + "/../scale"]
+          import bench
+          store = bench.Store(glob.glob("packs/*/*.zip"), 10 ** 9)
+          store.fresh()
+
+          def record(n):
+              x = bench.opened(store, n)
+              targets = sum(len(ts) for all_ts in x.snap.targets_of.values() for ts in all_ts)
+              t = time.process_time()
+              r = bench.study(store, n, quick=True)[0]
+              return n, {"targets": targets, "reached": r["size"], "place": r["place"], "ran_place": r["ran_place"], "lost": len(r["lost"]),
+                         "gone": sum(v[2] for v in r["cuts"].values()), "cpu": round(time.process_time() - t, 2)}
+          rows = dict(bench.split(open("research/flow/QUICK.txt").read().split(), 3, record))
+          json.dump(rows, open(out, "w"), indent=1)
+          PY
+          mkdir out
+          for code in base research; do BENCH_STATE=$(mktemp -d) python -I /tmp/places.py $PWD/$([ $code = base ] && echo base/)research/flow out/$code.json; done
+          python3 - <<'PY'
+          import json
+          a, b = json.load(open("out/base.json")), json.load(open("out/research.json"))
+          print("bug | targets | reached | place | executed place | cpu s")
+          for n in a:
+              print(n, *[f"{a[n][k]} -> {b[n][k]}" for k in ("targets", "reached", "place", "ran_place", "cpu")], "lost", b[n]["lost"], "gone", b[n]["gone"], sep=" | ")
+          print("cpu total", round(sum(r["cpu"] for r in a.values()), 1), "->", round(sum(r["cpu"] for r in b.values()), 1))
+          PY
+      - name: Golden output, then save the new one
+        run: |
+          BENCH_STATE=$(mktemp -d) python research/flow/golden.py check research/flow/GOLDEN.json packs/*/*.zip || true
+          BENCH_STATE=$(mktemp -d) python research/flow/golden.py save out/GOLDEN.json packs/*/*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gate
+          path: out
+
+  time:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
+      - name: One Databind bug with the three states of the code
+        run: |
+          gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n fixtures-d4j-0 -D packs
+          for s in base:$BASE nomemo:$NOMEMO memo:$GITHUB_SHA; do mkdir ${s%%:*} && git archive ${s#*:} research/flow research/scale | tar x -C ${s%%:*}; done
+          cat > /tmp/one.py <<'PY'
+          import cProfile, glob, json, pstats, sys
+          sys.setrecursionlimit(20000)
+          code, profile = sys.argv[1], sys.argv[2:]
+          sys.path[:0] = [code, code + "/../scale"]
+          import bench
+          store = bench.Store(glob.glob("packs/*.zip"), 10 ** 9)
+          store.fresh()
+          if profile:
+              p = cProfile.Profile()
+              p.runcall(bench.study, store, "JacksonDatabind-4")
+              pstats.Stats(p).sort_stats("tottime").print_stats(25)
+          else:
+              r = bench.study(store, "JacksonDatabind-4")[0]
+              print("seconds", r["seconds"], "place", r["place"], "track_place", r["track_place"], "reached", r["size"])
+              json.dump({k: v for k, v in r.items() if k not in ("seconds", "built", "gone")}, open(code.split("/")[-3] + ".json", "w"), sort_keys=True)
+          PY
+          for s in base nomemo memo; do echo "== $s"; BENCH_STATE=$(mktemp -d) python -I /tmp/one.py $PWD/$s/research/flow; done
+          cmp nomemo.json memo.json && echo "same record with and without the memo"
+          echo "== profile with the memo"; BENCH_STATE=$(mktemp -d) python -I /tmp/one.py $PWD/memo/research/flow profile

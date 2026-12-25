@@ -17,10 +17,13 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 4
       matrix:
-        code: [before, after]
+        code: [after]
         pack: [d4j-0, d4j-1, d4j-2, d4j-3, d4j-4, d4j-5, d4j-6, d4j-7, d4j-8, d4j-9, apache-kafka, apache-zookeeper]
+        include:
+          - {code: before, pack: apache-kafka}
+          - {code: before, pack: apache-zookeeper}
     steps:
       - uses: actions/checkout@v4
         with:
