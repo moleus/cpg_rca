@@ -124,6 +124,7 @@ class FlowGraph(JdkTyping):
         self.callers = defaultdict(list)
         self.writers, self.changed, self.passed = defaultdict(list), defaultdict(list), defaultdict(list)
         self.getters, self.solving, self.filling, self.raising, self.failing = {}, None, None, None, None
+        self.held_memo = {}
         self.out_memo, self.version_memo = {}, {}
         self.statics = [{} for _ in snap.files]               # name -> the classes that import static gives it from
         for names, f in zip(self.statics, snap.files):
@@ -1821,7 +1822,13 @@ class FlowGraph(JdkTyping):
 
     def holders(self, mid, root, seen=None):
         """Variables and fields that hold the object named by root, followed through local aliases, fields, getters and containers."""
-        seen = set() if seen is None else seen
+        if seen is None:
+            out = self.held_memo.get((mid, root))
+            if out is None:
+                out = self.holders(mid, root, set())
+                if self.solving is None:                     # inside the solving of getters the answer is not finished
+                    self.held_memo[mid, root] = out
+            return out
         if (mid, root) in seen:
             return set()
         seen.add((mid, root))
