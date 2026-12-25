@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[1] / "scale"))
 
 import flowfacts
-from javafacts import F_CLINIT, F_STATIC, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
+from javafacts import F_CLINIT, F_PUBLIC, F_STATIC, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
 
 MUTATORS = ("add", "put", "set", "remove", "append", "push", "offer", "poll", "pop", "clear", "insert", "write", "incr", "decr", "compareAnd",
             "getAnd", "accumulate", "update", "delete", "compute", "merge", "complete", "replace", "retain", "mark", "reset", "increment", "submit",
@@ -95,7 +95,8 @@ class FlowGraph:
                     t = snap.resolve_type(x, snap.first_type[fi])
                 if t >= 0:
                     self.reflected.add(t)
-        self.created = [m for t in self.reflected for m in snap._own(t, "<init>", 0) if not snap.m(m)[M_FLAGS] & F_CLINIT]
+        self.created = [m for t in self.reflected for m in snap.type_methods[t].get("<init>", ()) if not snap.m(m)[M_FLAGS] & F_CLINIT]
+        self.invocable = [m for t in self.reflected for n, ms in snap.type_methods[t].items() if n[0] != "<" for m in ms if snap.m(m)[M_FLAGS] & F_PUBLIC]
         self.open = set()                      # calls whose receiver has a library type: the library method can run as well
         self.lib_memo, self.tree_memo, self.found_memo, self.foreign_memo, self.up_memo, self.object_memo, self.class_memo, self.like = {}, {}, {}, {}, {}, {}, {}, {}
         self.by_lib = defaultdict(list)        # simple name of a library type -> project classes that have it as a supertype
@@ -108,7 +109,7 @@ class FlowGraph:
                 if ti >= 0:
                     found = [snap.resolve_type(x, snap.first_type[fi] + ti) for x in names]
                     self.marks[snap.first_type[fi] + ti] = [x for x in found if x >= 0]
-        self.maybe = []
+        self.maybe, self.library_methods = [], None
         self.imported = {name for exact, _ in snap.imports for name in exact.values()}
         self.asked, self.pending = defaultdict(set), []   # library type -> (method, arity) that the project calls on it
         for mid in range(snap.n):
@@ -418,9 +419,10 @@ class FlowGraph:
             if "." in lib:
                 out = [t for t in out if not any(x != lib and x.endswith("." + last) for u in self.line(t) for x in (self.library(y, u) for y in self.s.type_facts(u)[2]))]
             out = out + self.like.get(lib, [])
-            if not out and "." in lib:              # nothing is known: the classes that extend something of the same library
-                home = lib.split(".")[:2]
-                out = [t for t in self.maybe if any(x.split(".")[:2] == home for u in self.line(t) for x in (self.library(y, u) for y in self.s.type_facts(u)[2]))]
+            if "." in lib and lib not in self.asked:   # only the library uses the type: the classes that extend something of the same library
+                home = lib.split(".")[:-1][:3]
+                near = lambda x: x.split(".")[:-1][:3][:len(home)] == home[:len(x.split(".")[:-1])] and x.count(".") > 1
+                out = out + [t for t in self.maybe if t not in out and any(near(x) for u in self.line(t) for x in (self.library(y, u) for y in self.s.type_facts(u)[2]))]
             self.class_memo[lib] = out
         return self.class_memo[lib]
 
@@ -560,7 +562,8 @@ class FlowGraph:
             if self.targets(mid, i) and (mid, i) not in self.open:
                 continue
             name = self.s.m(mid)[M_CALLS][i][0]
-            found = list(self.created) if name == "newInstance" else []
+            found = [m for m in self.created if c.args or not self.s.m(m)[M_PARAMS]] if name == "newInstance" else list(
+                self.invocable) if name == "invoke" and self.typed(mid, c.where)[0].split(".")[-1] == "Method" else []
             for x in c.shapes + (c.where,) if name != "<init>" else c.shapes:
                 found += self.touched(mid, name, x, x is c.where)
             for t in self.held_by.get(("C", mid, i), ()):
@@ -634,8 +637,14 @@ class FlowGraph:
         return self.entry_memo[tid]
 
     def is_new(self, m):
-        """The method has no @Override although the class marks its other overrides."""
-        fi = self.s.m_file[m]
+        """The method has no @Override although the class marks its other overrides, and nothing else says that the library knows it."""
+        if self.library_methods is None:
+            self.library_methods = {x for asked in self.asked.values() for x in asked}
+            for fi, p in enumerate(self.parsed):
+                self.library_methods |= {(f[M_NAME], len(f[M_PARAMS])) for f in (self.s.files[fi][1][3][k] for k in p[5])}
+        f, fi = self.s.m(m), self.s.m_file[m]
+        if (f[M_NAME], len(f[M_PARAMS])) in self.library_methods:
+            return False
         marked = self.parsed[fi][5]
         return any(self.s.m_local[x] in marked for ids in self.s.type_methods[self.s.m_type[m]].values() for x in ids)
 
