@@ -405,6 +405,13 @@ class Method:
             return not self.lambdas, ()
         if t == "field_access":
             self.loads.append((self.recv(n.child_by_field_name("object")), ctrl))
+        if t == "assert_statement":                       # a throw that happens when the condition is false
+            for c in n.named_children:
+                self.visit(c, ctrl)
+            k = self.cond(self.uses(n))
+            if not self.lambdas:
+                self.throws.append(Def(self.conds[k], merge(ctrl, (k,)), line))
+            return False, (k,)
         if t == "switch_label":
             for c in n.named_children:
                 self.visit(c, ctrl)
