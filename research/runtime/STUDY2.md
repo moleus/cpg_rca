@@ -174,6 +174,17 @@ Expectation: a part of the 192 to 276 gain disappears.
 Refutation of "the graph itself helps": `static_near_notn` is not better than `flat_entry_near_notn` at Top-10 on the
 621 hard bugs with exact McNemar p < 0.05.
 
+## Control: neighbourhood baseline and the executed set, without test names (written before the run)
+
+`flat_entry_near_notn` and `static_near_notn` with one more feature for both: the method runs in the first triggering
+test before its failure (E1). Also the two permuted graphs on the same features. Two seed sets.
+
+Expectation: the gain of the graph with the executed set known (329 to 372 on hard bugs without the neighbourhood
+features) shrinks and may vanish.
+
+Refutation of "the graph still helps when the failing run is known": `static_near_E1_notn` is not better than
+`flat_entry_near_E1_notn` at Top-10 on the hard bugs with exact McNemar p < 0.05 in both seed sets.
+
 ## Controls without test names: results
 
 Tables: `results3/`. Hard bugs, Top-10, two seed sets.

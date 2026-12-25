@@ -28,6 +28,7 @@ jobs:
           for run in 51654410774 51666407002 51674342629; do
             i=$((i+1)); gh run download $run -R ${{ github.repository }} -p 'records-*' -D records$i
           done
+          gh run download 51681079050 -R ${{ github.repository }} -p 'traces-*' -D traces
       - env:
           PYTHONHASHSEED: ${{ matrix.replicate }}
         run: |
@@ -47,7 +48,7 @@ jobs:
       max-parallel: 8
       matrix:
         replicate: [1, 2]
-        variant: [flat_entry_near_notn, static_near_notn, static_near_perm_notn, static_near_permfile_notn]
+        variant: [flat_entry_near_E1_notn, static_near_E1_notn, static_near_perm_E1_notn, static_near_permfile_E1_notn]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -85,7 +86,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           . research/runtime/RUN3
-          gh run download $first_run -R ${{ github.repository }} -p 'ranks3-*' -D ranks/first
+          for run in $first_run; do gh run download $run -R ${{ github.repository }} -p 'ranks3-*' -D ranks/$run; done
       - run: |
           pip install -q -r research/runtime/requirements.txt
           python research/runtime/control.py report features ranks results3

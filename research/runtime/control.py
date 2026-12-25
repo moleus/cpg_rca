@@ -17,6 +17,8 @@ VARIANTS = {"static_notn": ("F", "GS"), "flat_entry_notn": ("F", "E"), "static_p
             "static_permfile_notn": ("F", "GSPF"),
             "flat_entry_near_notn": ("F", "E", "N"), "static_near_notn": ("F", "E", "N", "GS"),
             "static_near_perm_notn": ("F", "E", "N", "GSP"), "static_near_permfile_notn": ("F", "E", "N", "GSPF")}
+# The same with the methods executed by the first triggering test before its failure.
+VARIANTS.update({k.replace("_notn", "_E1_notn"): v + ("E1",) for k, v in list(VARIANTS.items()) if "near" in k})
 NEAR = ("static_near_notn", "flat_entry_near_notn", "static_near_perm_notn", "static_near_permfile_notn")
 
 
@@ -80,7 +82,16 @@ def build_one(job):
     permuted = R.permuted(static, rng)
     local = within_file(static, rec["methods"], rng)
     name = f"{rec['project']}-{rec['bug']}"
-    np.savez_compressed(Path(out) / f"{name}.npz", y=y, train=train, F=groups["F"], E=groups["E"], GS=groups["GS"],
+    executed = np.zeros((n, 1), np.float32)
+    trace_path = Path("traces").rglob(f"{name}.json.gz")
+    for p in trace_path:
+        with gzip.open(p, "rt") as fh:
+            trace = json.load(fh)
+        if trace.get("status") == "ok" and trace["n_methods"] == n and trace["runs"][0]["nodes"]:
+            executed[[int(k) for k in trace["runs"][0]["nodes"]]] = 1
+    if not executed.any():
+        return 0
+    np.savez_compressed(Path(out) / f"{name}.npz", E1=executed, y=y, train=train, F=groups["F"], E=groups["E"], GS=groups["GS"],
                         N=near_features(rec["methods"], rec["entry"]),
                         GSP=R.graph_features(n, permuted, lines, rec["frames"], rec["entry"]),
                         GSPF=R.graph_features(n, local, lines, rec["frames"], rec["entry"]))
@@ -119,21 +130,26 @@ def report(feats, ranks, out):
     summary, pairs = [], []
     for stratum, ks in strata.items():
         for name in sorted(table):
-            r = np.array([table[name][k] for k in ks])
-            summary.append([stratum, *name.split("."), len(ks), *[int((r <= t).sum()) for t in (1, 5, 10)]])
+            have = [k for k in ks if k in table[name]]
+            r = np.array([table[name][k] for k in have])
+            summary.append([stratum, *name.split("."), len(have), *[int((r <= t).sum()) for t in (1, 3, 5, 10)]])
         for replicate in ("r1", "r2"):
             compared = [("static_notn", x) for x in ("static_perm_notn", "static_permfile_notn", "flat_entry_notn")]
             compared += [("static_near_notn", x) for x in ("flat_entry_near_notn", "static_near_perm_notn",
                                                            "static_near_permfile_notn")]
             compared += [("flat_entry_near_notn", "flat_entry_notn"), ("static_near_notn", "static_notn")]
+            compared += [("static_near_E1_notn", x) for x in ("flat_entry_near_E1_notn", "static_near_perm_E1_notn",
+                                                              "static_near_permfile_E1_notn")]
+            compared = [c for c in compared if f"{c[0]}.{replicate}" in table and f"{c[1]}.{replicate}" in table]
             for first, other in compared:
-                a = np.array([table[f"{first}.{replicate}"][k] for k in ks])
-                b = np.array([table[f"{other}.{replicate}"][k] for k in ks])
+                have = [k for k in ks if k in table[f"{first}.{replicate}"] and k in table[f"{other}.{replicate}"]]
+                a = np.array([table[f"{first}.{replicate}"][k] for k in have])
+                b = np.array([table[f"{other}.{replicate}"][k] for k in have])
                 for t in (1, 5, 10):
                     win, loss = int(((a <= t) & (b > t)).sum()), int(((b <= t) & (a > t)).sum())
                     p = binomtest(win, win + loss).pvalue if win + loss else 1.0
                     pairs.append([stratum, replicate, first, other, t, win, loss, f"{p:.3g}"])
-    for name, header, rows in (("summary.csv", "stratum ranker replicate bugs top1 top5 top10", summary),
+    for name, header, rows in (("summary.csv", "stratum ranker replicate bugs top1 top3 top5 top10", summary),
                                ("pairs.csv", "stratum replicate a b top only_a only_b mcnemar_p", pairs)):
         with open(Path(out) / name, "w") as fh:
             w = csv.writer(fh, lineterminator="\n")
