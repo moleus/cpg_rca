@@ -520,23 +520,26 @@ def main():
     sys.setrecursionlimit(20000)
     if sys.argv[1] == "cases":
         return programs(sys.argv[2], sys.argv[3])
+    if sys.argv[1] == "one":
+        Path(sys.argv[2]).write_text(json.dumps(work((sys.argv[3], sys.argv[4]))))
+        return
+    import subprocess
+    import tempfile
     import zipfile
-    from concurrent.futures import ProcessPoolExecutor, as_completed
-    from concurrent.futures.process import BrokenProcessPool
+    from concurrent.futures import ThreadPoolExecutor
     jobs = [(p, n[5:-5]) for p in sys.argv[2:] for n in zipfile.ZipFile(p).namelist() if n.startswith("bugs/") and (not os.environ.get("BUGS") or n[5:-5] in os.environ["BUGS"].split(","))]
-    rs, workers = {}, int(os.environ.get("JOBS") or os.cpu_count())
-    while len(rs) < len(jobs) and workers:
-        with ProcessPoolExecutor(workers, max_tasks_per_child=8) as pool:
-            left = {pool.submit(work, j): j[1] for j in jobs if j[1] not in rs}
-            for f in as_completed(left):
-                try:
-                    rs[left[f]] = f.result()
-                except BrokenProcessPool:                      # one process ran out of memory: the rest again with fewer of them
-                    pass
-        Path(sys.argv[1]).write_text(json.dumps(list(rs.values())))
-        workers //= 2
-    rs = list(rs.values()) + [{"name": j[1], "status": "check broken", "error": "the process was killed"} for j in jobs if j[1] not in rs]
-    Path(sys.argv[1]).write_text(json.dumps(rs))
+    scratch = Path(tempfile.mkdtemp())
+
+    def alone(job):
+        """A process of its own: one that hangs or runs out of memory takes nothing with it."""
+        out = scratch / (job[1] + ".json")
+        try:
+            subprocess.run([sys.executable, __file__, "one", str(out), *job], timeout=1500)
+        except subprocess.TimeoutExpired:
+            print("too long", job[1], flush=True)
+        return json.loads(out.read_text()) if out.exists() else {"name": job[1], "status": "check broken", "error": "killed or too long"}
+    with ThreadPoolExecutor(int(os.environ.get("JOBS") or os.cpu_count())) as pool:
+        Path(sys.argv[1]).write_text(json.dumps(list(pool.map(alone, jobs))))
 
 
 if __name__ == "__main__":
