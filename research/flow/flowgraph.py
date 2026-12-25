@@ -57,7 +57,7 @@ THIS = "this"      # no field can have this name: stands for the content that a 
 TEXT = {"append", "print", "println", "printf", "format", "valueOf", "join", "toString", "deepToString", "write", "concat", "insert"}
 QUIET = {"size", "isEmpty", "length", "iterator", "entrySet", "keySet", "values", "getKey", "getValue", "clear", "charAt", "substring", "intValue", "getClass",
          "getName", "isInterface", "currentTimeMillis", "nanoTime", "arraycopy", "asList", "unmodifiableList", "emptyList", "requireNonNull"}
-RECAST = {"map", "flatMap", "mapToObj", "collect", "reduce", "thenApply", "thenCompose", "thenCombine", "handle", "supplyAsync", "transform"}
+RECAST = {"map", "flatMap", "mapToObj", "reduce", "thenApply", "thenCompose", "thenCombine", "handle", "supplyAsync", "transform"}
 WIDER = {"byte": "short int long float double", "short": "int long float double", "char": "int long float double", "int": "long float double",
          "long": "float double", "float": "double", "double": "", "boolean": ""}
 BOXES = {"Byte": "byte", "Short": "short", "Character": "char", "Integer": "int", "Long": "long", "Float": "float", "Double": "double", "Boolean": "boolean"}
@@ -1677,7 +1677,7 @@ class FlowGraph(JdkTyping):
         if call is None:
             return none
         ts = self.targets(mid, i)
-        if ts and (mid, i) not in self.open:
+        if ts and (mid, i) not in self.open and not ((mid, i) in self.unknown_calls and len({s.m(t)[M_RET] for t in ts}) > 1):
             t = ts[0]
             d = s.m(t)
             if d[M_NAME] == "<init>":

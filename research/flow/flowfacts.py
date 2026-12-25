@@ -498,10 +498,10 @@ class Method:
                     self.visit(v, ctrl)
                     atoms = self.uses(v)
                     ty = n.child_by_field_name("type")
-                    if text(ty) == "var" and v.type == "object_creation_expression" and v.id not in self.f.class_of:
+                    if text(ty) == "var" and v.type == "object_creation_expression" and v.id not in self.f.class_of and v.children[1].type != ".":
                         ty = v.child_by_field_name("type")
                     x = self.declared(d.child_by_field_name("name"), ty, javafacts.dims(d))
-                    if text(ty) == "var" and self.recv(v)[:1] == "|":      # var x = c ? a : b, var x = switch (..)
+                    if text(ty) == "var":                          # the type is that of the value
                         self.hints[x] = self.recv(v)
                     self.defs.setdefault(x, []).append(Def(atoms, ctrl, line))
                     self.alias(x, v)
