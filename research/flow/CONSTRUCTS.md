@@ -161,7 +161,16 @@ The programs 400-408 come from the proof work: each showed a cause that the grap
 
 ## Known limitations
 
-Besides the three below: a lambda kept in a variable is followed to calls on a variable, a field or an interface of the project that hold it, and to library methods that get it. A switch has one condition for all its arms: every label and guard belongs to it. A call can end with an exception only when the project code under it has a `throw` or `assert`; an exception of a library or of the machine is not modelled, so a `catch` does not depend on such a call (Gson-8 of Defects4J is reached only as a forgotten update for this reason; before, a path went through a private test helper that no library can call).
+Besides the three below: a lambda kept in a variable is followed to calls on a variable, a field or an interface of the project that hold it, and to library methods that get it. A switch has one condition for all its arms: every label and guard belongs to it. A call without a source can always end with an exception: what it is given decides, and a catch clause depends on everything that can fail inside its try.
+
+Not modelled:
+
+- A field access on null (`Broker.instance().level = 7`) is not an operator that can throw: only a method call, a division, an array access and a cast are (random program 4000949).
+- A call on a project class whose name looks like a logger is a log statement, not a call (program 388).
+- The walk stops at a cost of 40; `beyond_limit` in the record says how many places it left (program 389). Anonymous classes are numbered over the outer class, javac numbers them per class.
+- A class that cannot be initialized decides the uses that go through a call or a creation, not a plain read of a static field from outside.
+
+Building time, against the graph before these corrections (commit `cc6dce0`), one process on a GitHub runner: KAFKA-19898 56.6 s instead of 34.4 s (1.65 times), KAFKA-16600 50.1 s instead of 26.3 s (1.90 times), ZOOKEEPER-1069 2.8 s instead of 2.4 s; peak memory for Kafka 1.8-1.9 GB instead of 0.8 GB. It was about 800 s before the flows of functions were computed once. The limit of 1.3 times is not met.
 
 ### B20. `(x) = v` is a parse error of tree-sitter-java 0.23.5
 
