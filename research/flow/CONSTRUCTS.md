@@ -161,7 +161,7 @@ The programs 400-408 come from the proof work: each showed a cause that the grap
 
 ## Known limitations
 
-Besides the three below: a lambda kept in a variable is followed to calls on a variable, a field or an interface of the project that hold it, and to library methods that get it. A switch has one condition for all its arms: every label and guard belongs to it.
+Besides the three below: a lambda kept in a variable is followed to calls on a variable, a field or an interface of the project that hold it, and to library methods that get it. A switch has one condition for all its arms: every label and guard belongs to it. A call can end with an exception only when the project code under it has a `throw` or `assert`; an exception of a library or of the machine is not modelled, so a `catch` does not depend on such a call (Gson-8 of Defects4J is reached only as a forgotten update for this reason; before, a path went through a private test helper that no library can call).
 
 ### B20. `(x) = v` is a parse error of tree-sitter-java 0.23.5
 
