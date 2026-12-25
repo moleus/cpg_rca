@@ -1,0 +1,1 @@
+{"feature": "a method that ran earlier from another caller", "comment": "without a stack the graph finds both callers; with the stack of the log line it follows only late()"}

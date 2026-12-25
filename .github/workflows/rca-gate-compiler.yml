@@ -72,6 +72,8 @@ jobs:
           python research/flow/joern/jcg.py sources /tmp/jcg-suite /tmp/jcgset/src
       - name: Programs are proven by execution
         run: python research/flow/cases/run_cases.py | grep -v " PASS$"
+      - name: Pruning on the programs
+        run: python research/flow/check_prune.py || true
       - name: Programs in the graph, before and after
         run: |
           cp -R research/flow/cases/. base/research/flow/cases/

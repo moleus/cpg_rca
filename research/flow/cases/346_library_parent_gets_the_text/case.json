@@ -1,0 +1,1 @@
+{"feature": "content given to the constructor of a library parent", "comment": "super(decorate(m)) puts the text into the exception"}

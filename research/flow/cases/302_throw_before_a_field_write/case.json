@@ -1,0 +1,1 @@
+{"feature": "exceptions: a call before the write of a field", "comment": "the write does not happen when check() throws"}

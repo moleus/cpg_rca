@@ -182,9 +182,15 @@ class JdkTyping:
     def bind(self, param, given, method_variables, env):
         """Learn what the variables of a method stand for from the type of one argument."""
         name, args, at = given
-        if not name or name == "λ":
+        if not name:
             return
         base, inner = jdk.split(param.lstrip("+-"))
+        if name == "λ":                                        # Function<T, R>: the body of the lambda says what R is
+            sam = self.functional(base) if inner else None
+            if sam and args and args[0][0]:
+                result = jdk.replace(sam[2], dict(zip(jdk.table().parameters(base), inner)))
+                self.bind(result, (args[0][0], args[0][1], at), method_variables, env)
+            return
         if base in method_variables:
             env.setdefault(base, (PRIMITIVE.get(name, name), args))
         elif base.endswith("[]") and base[:-2] in method_variables and name.endswith("[]"):
@@ -201,10 +207,77 @@ class JdkTyping:
                     a = args[int(value[1:])]
                     self.bind(p, (a[0], a[1], at), method_variables, env)
 
+    def iterated(self, tid):
+        """(name, arguments, at) of the elements of a project class that a loop walks over, by its Iterable parent."""
+        for t in self.line(tid):
+            fi, ti = self.s.types[t]
+            for up, given in zip(self.s.type_facts(t)[2], self.parsed[fi][7].get(ti, ())):
+                full = self.jdk_full(up, t) if given and self.s.resolve_type(up, t) < 0 else None
+                if not full or full != "java.lang.Iterable" and "java.lang.Iterable" not in jdk.table().supers(full):
+                    continue
+                value = jdk.table().substituted(full, ["_%d" % i for i in range(len(given))], "java.lang.Iterable").get("T", "")
+                if value[:1] == "_" and value[1:].isdigit() and int(value[1:]) < len(given):
+                    a = given[int(value[1:])]
+                    return (a[0], a[1], t) if a[0] else None
+        return None
+
+    def functional(self, full):
+        """The one method of an interface that a lambda gives a body to: [name, parameters, result, flags, type parameters] or None."""
+        t = jdk.table()
+        if not t.has(full) or "I" not in t.get(full)[0]:
+            return None
+        found = [m for c in (full, *t.supers(full)) if c != "java.lang.Object" for m in t.get(c)[4]
+                 if "a" in m[3] and m[0] not in ("equals", "hashCode", "toString")]
+        return found[0] if len({m[0] for m in found}) == 1 else None
+
+    def lambda_param(self, mid, i, j, k, depth):
+        """Type of parameter k of the lambda that is argument j of call i, by the method of the JDK that takes it."""
+        none = ("", (), -1)
+        call = self.facts(mid).calls.get(i)
+        if call is None or depth > 8 or not call.where:
+            return none
+        name, args, at = self.typed(mid, call.where, depth + 1)
+        owner = self.named(name, at, mid) if name and at >= 0 else -1
+        if owner >= 0:
+            name, args, at = self.library_args(owner, call.name)
+        full = self.jdk_full(name, at) if name else None
+        if not full:
+            return none
+        t = jdk.table()
+        given = [self.argument(mid, x, depth + 1) if x[:1] != "\\" else ("λ", (), at) for x in call.shapes]
+        found = []
+        for declarer, m, ps in self.applicable(mid, full, call.name, given):
+            if j >= len(ps):
+                continue
+            base, inner = jdk.split(ps[j].lstrip("+-"))
+            sam = self.functional(base)
+            if not sam or k >= len(sam[1]):
+                continue
+            param = jdk.replace(sam[1][k], dict(zip(t.parameters(base), inner))).lstrip("+-")
+            env = {} if "s" in m[3] else t.substituted(full, ["_%d" % x for x in range(len(args))], declarer)
+            method_variables = dict(m[4])
+            values = {"_%d" % x: (a[0], a[1]) for x, a in enumerate(args) if a[0]}
+            for p, g in zip(ps, given):
+                if g[0] != "λ":
+                    self.bind(p, g, method_variables, values)
+            try:
+                found.append(self.from_table(self.filled(param, env, method_variables), values, dict(t.get(declarer)[1]) | method_variables, at))
+            except Unknown:
+                return none
+        return found[0] if found and all(x[0] == found[0][0] for x in found) else none
+
+    def argument(self, mid, shape, depth):
+        """Type of an argument; a method reference is a function like a lambda, not the value that the method returns."""
+        if shape[:1] == "#":
+            call = self.facts(mid).calls.get(int(shape[1:]))
+            if call is not None and call.name == "<ref>":
+                return "λ", (), self.s.m_type[mid]
+        return self.typed(mid, shape, depth)
+
     def jdk_result(self, mid, call, full, args, at, depth):
         """Type of the value of a call on a type of the JDK, None when the table and the arguments do not decide it."""
         t = jdk.table()
-        given = [self.typed(mid, x, depth + 1) for x in call.shapes]
+        given = [self.argument(mid, x, depth + 1) for x in call.shapes]
         found = []
         for owner, m, ps in self.applicable(mid, full, call.name, given):
             if m[2] == "void":

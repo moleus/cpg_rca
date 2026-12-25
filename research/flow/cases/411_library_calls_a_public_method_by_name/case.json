@@ -1,0 +1,1 @@
+{"feature": "reflection inside the library", "comment": "java.beans.EventHandler runs the method that a string names; the class has no library parent, the project looks nothing up"}

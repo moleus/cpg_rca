@@ -19,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[1] / "scale"))
 
 import flowfacts
+import javafacts
 import jdk
 from jdktyping import JdkTyping, Ups, written as jdk_written
 from javafacts import F_ABSTRACT, F_ANNOTATED, F_CLINIT, F_PACKAGE, F_PRIVATE, F_PUBLIC, F_STATIC, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
@@ -49,6 +50,7 @@ FILL = {"arraycopy", "read", "readFully", "addAll", "sort", "fill", "shuffle", "
 OBJECT = (("equals", 1), ("hashCode", 0), ("compareTo", 1))
 OWN = frozenset([("t",)])
 NOT_INVOKING = {"equals", "hashCode", "toString", "getClass", "andThen", "compose", "negate", "and", "or", "reversed", "thenComparing", "identity"}
+NAMING = {"getLogger", "getLog", "getResource", "getResourceAsStream", "isInstance", "isAssignableFrom", "cast", "asSubclass", "equals"}
 THIS = "this"      # no field can have this name: stands for the content that a project object keeps in its library parent
 TEXT = {"append", "print", "println", "printf", "format", "valueOf", "join", "toString", "deepToString", "write", "concat", "insert"}
 QUIET = {"size", "isEmpty", "length", "iterator", "entrySet", "keySet", "values", "getKey", "getValue", "clear", "charAt", "substring", "intValue", "getClass",
@@ -97,6 +99,7 @@ class FlowGraph(JdkTyping):
         self.s, self.parsed = snap, parsed
         self.encl = {}
         self.full_memo, self.jdk_libs = {}, set()         # names of the JDK among the library types: their supertypes are known
+        self.unknown_calls, self.fields_named = {}, None    # (method, call) on a receiver of unknown type -> how many methods it took
         first = 0
         for fi, (facts, enclosing, *_) in enumerate(parsed):
             for ti, slot in enclosing.items():
@@ -106,7 +109,11 @@ class FlowGraph(JdkTyping):
         self.writers, self.changed, self.passed = defaultdict(list), defaultdict(list), defaultdict(list)
         self.getters, self.change_memo, self.raise_memo = {}, {}, {}
         self.out_memo, self.version_memo = {}, {}
-        self.statics = [{n.rsplit(".", 1)[-1]: n.rsplit(".", 1)[0] for n, static, wild in f[1][1] if static and not wild} for f in snap.files]
+        self.statics = [{} for _ in snap.files]               # name -> the classes that import static gives it from
+        for names, f in zip(self.statics, snap.files):
+            for n, static, wild in f[1][1]:
+                if static and not wild:
+                    names.setdefault(n.rsplit(".", 1)[-1], []).append(n.rsplit(".", 1)[0])
         self.static_all = [[n for n, static, wild in f[1][1] if static and wild] for f in snap.files]
         self.invoked = defaultdict(list)       # field -> (method, call) where the object in the field is called
         self.reflected = set()                 # classes that the code names by a literal: reflection can create them
@@ -253,12 +260,17 @@ class FlowGraph(JdkTyping):
                     return self.choose(mid, i, c, scope, ms, True)
                 scope = s.outer(scope)
             fi = s.m_file[mid]
-            for cls in [self.statics[fi][name]] if name in self.statics[fi] else self.static_all[fi]:
+            found = []
+            for cls in self.statics[fi].get(name) or self.static_all[fi]:
                 t = s.type_id.get(cls, -1)
                 if t < 0:
                     t = s.type_id.get("$".join(cls.rsplit(".", 1)), -1)
                 if t >= 0 and self.declared(t, name, argc):
-                    return self.choose(mid, i, c, t, self.declared(t, name, argc), True)
+                    found.append(t)
+            if len(found) == 1:
+                return self.choose(mid, i, c, found[0], self.declared(found[0], name, argc), True)
+            if found:
+                return self.fitting(mid, c, [m for t in found for m in self.declared(t, name, argc)])
             scope = tid
             while scope >= 0:
                 if self.outside(scope):
@@ -302,7 +314,8 @@ class FlowGraph(JdkTyping):
                 self.pending.append((mid, i, lib, c, name, argc))
             return self.fitting(mid, c, self.overriding(self.foreign(lib, name, argc), full))
         if argc >= 0 and (name, argc) not in OBJECT and name not in ("toString", "getClass", "clone", "notify", "notifyAll", "wait"):
-            return self.fitting(mid, c, self.heirs(name, argc, 60 if written else 6))   # the type was not found out: every method with this name
+            self.unknown_calls[mid, i] = len(self.heirs(name, argc)), 60 if written else 6      # and the limit that once gave nothing
+            return self.fitting(mid, c, self.heirs(name, argc))   # the type was not found out: every method with this name, dearer the more there are
         return []
 
     def overriding(self, ms, full):
@@ -364,9 +377,16 @@ class FlowGraph(JdkTyping):
         """Does the lower method override the upper one?"""
         a, b = self.s.m(upper)[M_PARAMS], self.s.m(lower)[M_PARAMS]
         tu, tl = self.s.m_type[upper], self.s.m_type[lower]
-        if tu != tl and len(a) == len(b) and not self.substitutes(upper, lower, a, b):
-            return False
-        if a == b:
+        filled = None
+        if tu != tl and len(a) == len(b):
+            for x, y in zip(a, b):
+                tx, ty = self.s.resolve_type(x, tu), self.s.resolve_type(y, tl)
+                if tx >= 0 and ty >= 0 and tx != ty and not self.bound(x, tu, upper) and not self.bound(y, tl, lower):
+                    return False                               # one.Event and two.Event
+            filled = self.substitutes(upper, lower, a, b)
+            if filled is False:
+                return False
+        if a == b or filled:
             return True
         if len(a) != len(b) or tu == tl:
             return False
@@ -383,14 +403,21 @@ class FlowGraph(JdkTyping):
     def substitutes(self, upper, lower, a, b):
         """JLS 8.4.2: where the upper method has a type variable of its class, the lower one has what its class puts there."""
         tu, tl = self.s.m_type[upper], self.s.m_type[lower]
+        last = lambda x: x.rstrip("[]").rsplit(".", 1)[-1]
+        filled = None                                          # True: every parameter is what the lower class puts there
         for x, y in zip(a, b):
             var = x.rstrip("[]")
             if (None, self.s.m_local[upper], var) in self.parsed[self.s.m_file[upper]][4] or not self.bound(var, tu, -1) or self.named(var, tu) == tu:
+                if last(x) != last(y):
+                    return None
                 continue
             got = self.actual(var, tl, (), tl, tu)
-            if got and got[0] and not self.bound(got[0], got[2], lower) and got[0].rsplit(".", 1)[-1] != y.rstrip("[]").rsplit(".", 1)[-1]:
+            if not got or not got[0] or self.bound(got[0], got[2], lower):
+                return None
+            if last(got[0]) != last(y):
                 return False
-        return True
+            filled = True
+        return filled
 
     def declared(self, tid, name, argc):
         """Methods with this name that an object of the type has, the nearest declaration of every signature."""
@@ -701,13 +728,17 @@ class FlowGraph(JdkTyping):
         if name in ("String", "Class") and args and args[0][0]:      # the name of a class: the library can create an object of it
             t = self.s.type_id.get(args[0][0], -1) if name == "String" else self.named(args[0][0], at, mid)
             return self.once(t) if t >= 0 and self.outside(t) else ()
-        if not name or name in WIDER or name in FINAL:
+        if not name or name in WIDER or self.final_name(name, at):
             return ()
         t = self.named(name, at, mid)
         if t >= 0:
             return [u for u in self.tree(t) if self.outside(u)]
         lib = self.library(name, at)
-        return self.classes(lib) if lib not in COMMON else ()
+        return self.classes(lib) if lib not in COMMON or lib == "Thread" else ()
+
+    def final_name(self, name, at):
+        """String or Integer, unless the project has a class of this name (JLS 6.4.1)."""
+        return name in FINAL and self.s.resolve_type(name, at) < 0
 
     def once(self, t):
         return self.single.setdefault(t, [t])
@@ -913,6 +944,8 @@ class FlowGraph(JdkTyping):
             if c.where[:1] == "^" or c.where == "" and (mid, i) in self.open:       # the library parent calls what its child overrides
                 found[self.entry_group(self.s.m_type[mid])] = None
             found.update((self.entry_group(t), None) for t in self.held_by.get(("C", mid, i), ()))
+            if name not in NAMING:
+                found.update(dict.fromkeys(self.group(self.s.type_methods[t].get("<init>", ())) for t in self.named_classes(mid, c.shapes)))
             found.pop(-1, None)
             if found:
                 self.lib[mid, i] = tuple(found)
@@ -950,6 +983,15 @@ class FlowGraph(JdkTyping):
         if "serializ" not in f"{name} {owner}".lower():
             return ()
         return "read", "write"
+
+    def named_classes(self, mid, shapes):
+        """Project classes that the arguments name, by X.class or a literal: the library can create an object of one."""
+        for shape in shapes:
+            name, args, at = self.typed(mid, shape)
+            if name in ("String", "Class") and args and args[0][0]:
+                t = self.s.type_id.get(args[0][0], -1) if name == "String" else self.named(args[0][0], at, mid)
+                if t >= 0:
+                    yield t
 
     def stream_methods(self, way):
         """Methods that the library runs when it reads or writes objects: by name, and the constructor without arguments of a parent that is not serializable."""
@@ -1021,7 +1063,7 @@ class FlowGraph(JdkTyping):
         name, args, at = self.typed(mid, shape)
         if not name and receiver and call in ("equals", "hashCode", "compareTo", "toString"):
             return [self.object_group(call)]          # the type was not found out: an object of any class
-        if not name or name in WIDER or name in FINAL:
+        if not name or name in WIDER or self.final_name(name, at):
             return []
         out = []
         keys = ("equals", "hashCode", "compareTo") if call not in TEXT else ("toString",)
@@ -1040,7 +1082,7 @@ class FlowGraph(JdkTyping):
             return [self.object_group(x) for x in keys] if call in TEXT or call in KEYED else []
         lib = self.library(name, at)
         for u in self.classes(lib):
-            if lib not in COMMON:
+            if lib not in COMMON or receiver and lib == "Thread":
                 out.append(self.entry_group(u))
             elif not receiver:
                 out.append(self.group([m for x in ("iterator", "size", "toArray", "entrySet", "get", "contains", "isEmpty", "keySet") for m in self.declared(u, x, -1)] + self.iteration(u)))
@@ -1080,7 +1122,7 @@ class FlowGraph(JdkTyping):
                         for name, ids in self.s.type_methods[t].items():
                             if name[0] != "<":
                                 out.update(dict.fromkeys(m for m in ids if not self.s.m(m)[M_FLAGS] & F_STATIC and (
-                                    self.s.m_local[m] in self.parsed[self.s.m_file[m]][5] or not self.is_new(m)) and self.can_override(m)))
+                                    self.s.m_local[m] in self.parsed[self.s.m_file[m]][5] or not self.unknown_up(self.s.m_type[m]) or not self.is_new(m)) and self.can_override(m)))
             self.entry_memo[tid] = list(out)
         return self.entry_memo[tid]
 
@@ -1133,10 +1175,23 @@ class FlowGraph(JdkTyping):
         """The method is inherited from a library class; the implementations are in the project subclasses."""
         return list(dict.fromkeys(m for t in self.tree(tid) for m in self.declared(t, name, argc) if not self.s.m(m)[M_FLAGS] & F_STATIC))
 
-    def heirs(self, name, n, most):
-        """Receiver of unknown type: the few project methods with this name and arity."""
-        same = [m for m in self.s.by_name.get(name, ()) if len(self.s.m(m)[M_PARAMS]) == n]
-        return same if len(same) <= most else []
+    def heirs(self, name, n):
+        """Receiver of unknown type: every project method with this name and arity."""
+        return [m for m in self.s.by_name.get(name, ()) if len(self.s.m(m)[M_PARAMS]) == n]
+
+    def places(self, mid, recv, name):
+        """The places that a name can mean: one, or every field with the name when the type of the object is not known."""
+        p = self.place(mid, recv, name)
+        if p:
+            return [p]
+        if recv == "" or self.typed(mid, recv)[0]:
+            return []
+        if self.fields_named is None:
+            self.fields_named = defaultdict(list)
+            for t in range(len(self.s.types)):
+                for x in self.s.type_facts(t)[5]:
+                    self.fields_named[x].append(t)
+        return [("F", (t, name)) for t in self.fields_named.get(name, ())]
 
     def outside(self, tid):
         """Does the class have a supertype that is not in the project?"""
@@ -1150,8 +1205,12 @@ class FlowGraph(JdkTyping):
     def own_field(self, tid, name):
         key = (tid, name)
         if key not in self.field_memo:
-            self.field_memo[key] = next((t for t in self.line(tid) if name in self.s.type_facts(t)[5]), -1)
+            self.field_memo[key] = next((t for t in self.line(tid) if name in self.s.type_facts(t)[5] and (t == tid or not self.private_field(t, name))), -1)
         return self.field_memo[key]
+
+    def private_field(self, tid, name):
+        fi, ti = self.s.types[tid]
+        return (ti, name) in self.parsed[fi][10]
 
     def place(self, mid, recv, name):
         """('F', (type, name)) or ('L', method, name) for a name that is not a local of the method."""
@@ -1184,7 +1243,7 @@ class FlowGraph(JdkTyping):
 
     def imported_field(self, fi, name):
         """Class of a field that import static brings into the file, -1 when there is none."""
-        for cls in [self.statics[fi][name]] if name in self.statics[fi] else self.static_all[fi]:
+        for cls in self.statics[fi].get(name) or self.static_all[fi]:
             t = self.s.type_id.get(cls, self.s.type_id.get("$".join(cls.rsplit(".", 1)), -1))
             owner = self.own_field(t, name) if t >= 0 else -1
             if owner >= 0:
@@ -1202,6 +1261,12 @@ class FlowGraph(JdkTyping):
             return int(name[1:].rstrip("[]"))
         if name[:1] == "@":
             return self.s.first_type[self.s.types[tid][0]] + int(name[1:])
+        m = mid if "." not in name else None
+        while m is not None and m >= 0 and self.s.local:
+            local = self.local_types().get((m, name), -1)
+            if local >= 0:
+                return local
+            m = self.encl.get(self.s.m_type[m])
         b = self.bound(name, tid, mid) if "." not in name else None
         for up in b or ():
             t = self.s.resolve_type(up, tid)
@@ -1213,6 +1278,11 @@ class FlowGraph(JdkTyping):
             return -1
         t = self.s.resolve_type(name, tid)
         return self.s.constant(name, tid) if t < 0 and "." in name else t
+
+    def local_types(self):
+        if "locals_memo" not in self.__dict__:
+            self.locals_memo = {(self.encl[t], javafacts.simple_name(self.s.type_facts(t)[0])): t for t in self.s.locals if t in self.encl}
+        return self.locals_memo
 
     def bound(self, name, tid, mid):
         """Bounds of a type variable, None for other names."""
@@ -1262,14 +1332,19 @@ class FlowGraph(JdkTyping):
                     queue.append((u, tuple((env[a[0]][0], env[a[0]][1]) if a[0] in env else a for a in given), t if not any(a[0] in env for a in given) else at))
         return None
 
-    def library_args(self, tid):
-        """Type arguments that a project type gives to its library supertype."""
+    def library_args(self, tid, method=""):
+        """Type arguments that a project type gives to its library supertype: to the one that has the method, else to the first one."""
+        first = "", (), -1
         for t in self.line(tid):
             fi, ti = self.s.types[t]
             for up, given in zip(self.s.type_facts(t)[2], self.parsed[fi][7].get(ti, ())):
                 if given and self.s.resolve_type(up, t) < 0:
-                    return up, given, t
-        return "", (), -1
+                    full = self.jdk_full(up, t) if method else None
+                    if not method or full and jdk.table().methods(full, method):
+                        return up, given, t
+                    if first[2] < 0:
+                        first = up, given, t
+        return first
 
     def typed(self, mid, recv, depth=0):
         """(type name as written, its type arguments, class where the name is written)."""
@@ -1379,6 +1454,8 @@ class FlowGraph(JdkTyping):
                 return got
             named = rest[:1].isupper() or rest[:1] == "$" or rest in s.small
             return (rest, (), tid) if c == "?" and named and (not CONSTANT.fullmatch(rest) or s.resolve_type(rest, tid) >= 0) else none
+        if c == "L":
+            return self.lambda_param(mid, *map(int, rest.split(":")), depth)
         if c == "=":
             F = self.facts(mid)
             if F.types.get(rest):
@@ -1398,6 +1475,9 @@ class FlowGraph(JdkTyping):
                 if code and got[0].endswith("[]"):
                     return got[0][:-2], (), got[2]
                 if code and t >= 0:
+                    element = self.iterated(t)
+                    if element:
+                        return element
                     got, t = self.library_args(t), -1
                 if got[1] and t < 0:
                     return got[1][-1][0], got[1][-1][1], got[2]
@@ -1486,9 +1566,9 @@ class FlowGraph(JdkTyping):
         t = self.named(name, at, mid) if name and at >= 0 else -1
         full = self.jdk_full(name, at) if name and t < 0 else None
         if t >= 0:
-            given = self.library_args(t)
+            given = self.library_args(t, call.name)
             full = self.jdk_full(given[0], given[2]) if given[0] else None
-        if full and call.name not in RECAST:
+        if full:
             receiver = (name, args, at) if t < 0 else given
             got = self.jdk_result(mid, call, full, receiver[1], receiver[2], depth)
             if got:
@@ -1515,8 +1595,7 @@ class FlowGraph(JdkTyping):
     def index(self, mid):
         F = self.facts(mid)
         for w in F.writes:
-            p = self.place(mid, w.recv, w.name)
-            if p:
+            for p in self.places(mid, w.recv, w.name):
                 self.note(p, (mid, w.atoms, w.ctrl))
         for root, atoms, ctrl in F.stores:
             for p in self.holders(mid, root):
@@ -1723,9 +1802,10 @@ class FlowGraph(JdkTyping):
             if k == "v":
                 self.push(("L", mid, a[1], up), cost)
             elif k == "f":
-                p = self.place(mid, a[1], a[2])
-                if p:
-                    self.push(("F", p[1]) if p[0] == "F" else ("L", p[1], p[2], True), cost + (STEP["field"] if p[0] == "F" else 0))
+                places = self.places(mid, a[1], a[2])
+                for p in places:
+                    self.push(("F", p[1]) if p[0] == "F" else ("L", p[1], p[2], True),
+                              cost + (STEP["field"] + 0.5 * math.log2(len(places)) if p[0] == "F" else 0))
             elif k == "c":
                 self.push(("C", mid, a[1], up), cost)
             elif k == "x":
@@ -1767,6 +1847,9 @@ class FlowGraph(JdkTyping):
         out = set(self.inside.get(mid, ()))
         for c in self.facts(mid).calls.values():
             if c.name == "<init>" and c.where[:1] in ("T", "N", "@"):
+                out.add(self.type_of(mid, c.where))
+        for i, c in self.facts(mid).calls.items():
+            if c.name == "<ref>" and self.s.m(mid)[M_CALLS][i][0] == "<init>":          # Worker::new
                 out.add(self.type_of(mid, c.where))
         self.made_memo[mid] = out = out - {-1}
         return out

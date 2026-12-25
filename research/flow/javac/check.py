@@ -295,6 +295,14 @@ class Bug:
                     cause = "class that is not below the receiver"
                 self.note(f"{side}library taken as project: {cause}", r, extra=[self.show(m) for m in sorted(extra)[:3]], **info())
 
+    def unknown(self):
+        """Calls whose receiver has an unknown type: the graph takes every method with the name."""
+        for (u, i), (n, old_limit) in self.graph.unknown_calls.items():
+            side = "test " if self.snap.path(u).startswith("T/") else ""
+            self.count[side + "calls on a receiver of unknown type"] += n > 0
+            self.count[side + "calls on a receiver of unknown type: targets"] += n
+            self.count[side + "calls on a receiver of unknown type: more methods than the old limit"] += n > old_limit
+
     def implicit(self):
         for r in self.records:
             if r["k"] == "implicit":
@@ -407,6 +415,7 @@ def compare(out, spec, zips):
             bug.calls()
             bug.implicit()
             bug.fields()
+            bug.unknown()
         except Exception as e:
             import traceback
             traceback.print_exc()

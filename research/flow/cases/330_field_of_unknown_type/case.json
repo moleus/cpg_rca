@@ -1,0 +1,1 @@
+{"feature": "a field of an expression whose type is not found", "comment": "Collections.max gives no type, so the field is not found"}

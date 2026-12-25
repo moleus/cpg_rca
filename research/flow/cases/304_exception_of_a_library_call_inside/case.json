@@ -1,0 +1,1 @@
+{"feature": "exceptions: a library call inside the called method throws", "comment": "parse() has no throw of its own, Integer.parseInt throws in it"}

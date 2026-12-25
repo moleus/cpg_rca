@@ -4,7 +4,7 @@ python diffcalls.py dump CODE OUT.json FIXTURES.zip ...     CODE: a folder resea
 python diffcalls.py show BEFORE.json AFTER.json"""
 
 import collections
-import glob
+import hashlib
 import json
 import os
 import sys
@@ -30,14 +30,20 @@ def dump(code, out, zips):
             if turn == 0:
                 s, g = x.snap, x.graph
                 key = lambda m: f"{s.path(m)}:{s.m(m)[M_START]}:{s.m(m)[M_NAME]}"
-                rows = {}
+                rows, memo = {}, {}
+
+                def library(ks):                                 # size and digest of the methods of the groups; a list of them for every call is too long
+                    if ks not in memo:
+                        members = sorted({key(t) for k in ks for t in g.groups[k]})
+                        memo[ks] = len(members), hashlib.sha1(json.dumps(members).encode()).hexdigest()[:8]
+                    return memo[ks]
                 for m in range(s.n):
                     for i, call in enumerate(s.m(m)[M_CALLS]):
                         ts = s.targets_of.get(m)
                         direct = sorted(key(t) for t in ts[i]) if ts and i < len(ts) else []
-                        group = sorted(key(t) for k in g.lib.get((m, i), ()) for t in g.groups[k])
-                        if direct or group:
-                            rows[f"{key(m)} -> {call[0]} line {call[2]} #{i}"] = direct, sorted(set(group))
+                        ks = g.lib.get((m, i), ())
+                        if direct or ks:
+                            rows[f"{key(m)} -> {call[0]} line {call[2]} #{i}"] = direct, library(ks)
                 bugs[n] = rows
         seconds.append(time.process_time() - t)
     json.dump({"seconds": seconds, "bugs": bugs}, open(out, "w"))
@@ -52,14 +58,16 @@ def show(before, after):
         x, y = a["bugs"][n], b["bugs"][n]
         row = collections.Counter()
         for k in x.keys() | y.keys():
-            for part, what in ((0, "targets"), (1, "library groups")):
-                old, new = set(x.get(k, ([], []))[part]), set(y.get(k, ([], []))[part])
-                for sign, ts in (("added", new - old), ("removed", old - new)):
-                    if ts:
-                        row[f"calls with {what} {sign}"] += 1
-                        row[f"{what} {sign}"] += len(ts)
-                        if part == 0:
-                            examples[sign, n].append(f"{k}  {sorted(ts)[:2]}")
+            none = [], [0, None]
+            old, new = x.get(k, none), y.get(k, none)
+            for sign, ts in (("added", set(new[0]) - set(old[0])), ("removed", set(old[0]) - set(new[0]))):
+                if ts:
+                    row[f"calls with targets {sign}"] += 1
+                    row[f"targets {sign}"] += len(ts)
+                    examples[sign, n].append(f"{k}  {sorted(ts)[:2]}")
+            if old[1][1] != new[1][1] and old[1][0] + new[1][0]:
+                row["calls with another library group"] += 1
+                row["library methods more or less"] += new[1][0] - old[1][0]
         total += row
         print(n, dict(sorted(row.items())))
     print("all", dict(sorted(total.items())))
