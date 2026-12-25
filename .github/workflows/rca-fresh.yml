@@ -1,0 +1,68 @@
+name: RCA fresh repositories
+
+on:
+  push:
+    branches:
+      - research/rca-feedback-2026-12-25
+    paths:
+      - research/scale/FRESH
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      projects: ${{ steps.plan.outputs.projects }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/scale
+      - id: plan
+        run: python3 -c 'import json; print("projects=" + json.dumps(list(json.load(open("research/scale/projects.json"))["fresh"])))' | tee -a "$GITHUB_OUTPUT"
+
+  tables:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 19
+      matrix:
+        name: ${{ fromJson(needs.plan.outputs.projects) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/scale
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONHASHSEED: '0'
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          gh run download 51682105169 -R "$GITHUB_REPOSITORY" -n ranks-sealed-beyond -D models
+          python research/scale/project.py --name '${{ matrix.name }}' --work work --out out --jobs 4
+          python research/scale/apply.py --name '${{ matrix.name }}' --data out --models models --out tops
+          python research/scale/packs.py --name '${{ matrix.name }}' --tops tops --labels out --work work --out tops --cases 'tops/cases-${{ matrix.name }}.txt'
+          gzip -9 tops/packs-*.jsonl
+          ls -la out tops
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fresh-features-${{ matrix.name }}-0
+          path: |
+            out/*.parquet
+            out/counts-*.json
+            out/labels-*.jsonl
+          retention-days: 60
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: first-${{ matrix.name }}
+          path: tops
+          retention-days: 60

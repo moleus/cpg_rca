@@ -155,3 +155,14 @@ proxy for the cause. Reports come from users, developers and test runs.
 25. Descriptive, defined after the tests 21 and 23 were read (only the coverage with 30 new methods was registered, 21a): reading saved at equal coverage,
     `budget.py`. Bugs without a cause among the first 30 methods. The same comparison on the 1,200 exploration bugs is shown next to it; the arms were chosen
     there by coverage with 30 new methods, so it is not an independent replication.
+
+## Independent check of the saved reading on 43 fresh repositories, 2026-12-25, registered before their tables were built
+
+26. Repositories: the 43 of the earlier atlas panel (`fresh` in `projects.json`), now with all their fixed bugs; the 144 bugs of the old panel are left out.
+    None of them was used for training, for the choice of the design or for tests 14, 21 and 23. None belongs to intakes 22 and 23 of the atlas.
+27. Frozen: first lists by the frozen `flat` and `full` models, first reading of 30 methods of `flat` by the same model and prompt, `second.py --unread` with the
+    parameters of 20. The two rankers `words` and `all` are fitted on all 2,675 earlier bugs, because no fresh project is among them. Bugs: hard, something observed.
+28. Primary: among bugs without a cause in the first 30 methods, the share with a cause among the first 10 new ones, `all` against `words`, exact paired test, two
+    sided. Second: the same with 30 new ones. Expected from the 919 bugs: 12% against 7%, and 23% against 17%. Refuted if p of the primary is above 0.05 or the sign is
+    negative. The number of bugs is not known at this moment; with fewer than 150 bugs left after the first reading the result is reported as undecided.
+29. Also, without a model: Top-10 of `full` and of `turn` against `flat` on all hard fresh bugs, exact paired test. Descriptive.
