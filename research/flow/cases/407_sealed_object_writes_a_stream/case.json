@@ -1,0 +1,1 @@
+{"feature": "hooks of serialization behind a library constructor", "comment": "javax.crypto.SealedObject serializes its argument, no name on the way says so"}

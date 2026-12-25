@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[1] / "scale"))
 
 import flowfacts
-from javafacts import F_ABSTRACT, F_CLINIT, F_PUBLIC, F_STATIC, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
+from javafacts import F_ABSTRACT, F_ANNOTATED, F_CLINIT, F_PACKAGE, F_PRIVATE, F_PUBLIC, F_STATIC, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
 
 MUTATORS = ("add", "put", "set", "remove", "append", "push", "offer", "poll", "pop", "clear", "insert", "write", "incr", "decr", "compareAnd",
             "getAnd", "accumulate", "update", "delete", "compute", "merge", "complete", "replace", "retain", "mark", "reset", "increment", "submit",
@@ -102,6 +102,12 @@ STEP = {"call": 1.0, "caller": 1.0, "field": 1.0, "ctrl": 0.5, "raise": 1.5, "ru
 
 
 SERIAL = {"read": (("readObject", 1), ("readExternal", 1), ("readResolve", 0), ("readObjectNoData", 0), ("validateObject", 0)), "write": (("writeObject", 1), ("writeExternal", 1), ("writeReplace", 0))}
+HOOKS = frozenset(hook for hooks in SERIAL.values() for hook in hooks)      # (name, parameters) that only an object stream calls
+JAVA_LANG = {"Object", "Thread", "Exception", "RuntimeException", "Error", "Throwable", "Number", "Enum", "Record", "ClassLoader", "IllegalArgumentException",
+             "IllegalStateException", "UnsupportedOperationException", "ThreadLocal", "InheritableThreadLocal", "SecurityManager"}
+SETTER = re.compile(r"set[A-Z].*")
+OBJECT_STREAMS = {"ObjectInputStream", "ObjectInput", "ObjectOutputStream", "ObjectOutput"}
+SERIALIZERS = {"MarshalledObject", "SealedObject", "SignedObject"}      # of the JDK: the constructor writes the object, get and getObject read it
 STREAMS = {"readObject": "read", "readUnshared": "read", "defaultReadObject": "read", "writeObject": "write", "writeUnshared": "write", "defaultWriteObject": "write"}
 
 
@@ -125,8 +131,11 @@ class FlowGraph:
         self.reflected = set()                 # classes that the code names by a literal: reflection can create them
         self.reflected_in = [set() for _ in parsed]
         looked_up = set()                      # names of methods in strings, in files that look methods up by name
+        lookup = any("?lookup" in p[6] for p in parsed)
         for fi, p in enumerate(parsed):
             for x in p[6]:
+                if x == "?lookup":
+                    continue
                 if x[0] == "#":
                     looked_up.add(x[1:])
                     continue
@@ -136,6 +145,7 @@ class FlowGraph:
                 if t >= 0:
                     self.reflected.add(t)
                     self.reflected_in[fi].add(t)
+        looked_up = looked_up if lookup else set()
         self.created = [m for t in self.reflected for m in snap.type_methods[t].get("<init>", ()) if not snap.m(m)[M_FLAGS] & F_CLINIT]
         self.invocable = [m for t in self.reflected for n, ms in snap.type_methods[t].items() if n[0] != "<" for m in ms if snap.m(m)[M_FLAGS] & F_PUBLIC]
         self.invocable += [m for ms in snap.type_methods for n in looked_up & ms.keys() for m in ms[n]]
@@ -160,6 +170,8 @@ class FlowGraph:
         for mid in range(snap.n):
             self.resolve(mid)
         self.guess_supertypes()
+        self.serial = [t for t in range(len(snap.types)) if self.lib_ups(t) & {"Serializable", "Externalizable"}]
+        self.serial_set = set(self.serial)
         self.settled = True                    # every call has its targets: what is found out from now on can be kept
         self.keep_callbacks()
         self.link_functions()
@@ -184,8 +196,6 @@ class FlowGraph:
         self.inside = defaultdict(set)         # method -> classes declared inside it
         for t, m in self.encl.items():
             self.inside[m].add(t)
-        self.serial = [t for t in range(len(snap.types)) if self.lib_ups(t) & {"Serializable", "Externalizable"}]
-        self.serial_set = set(self.serial)
         self.revives = set()                   # methods that read objects from a stream
         self.streams = {way: self.group(self.stream_methods(way)) for way in ("read", "write")}
         for mid in range(snap.n):
@@ -760,6 +770,11 @@ class FlowGraph:
             for k, (atoms, shape) in enumerate(zip(c.args, c.shapes)):
                 given = held(atoms) + [refs[j] for j in [int(shape[1:]) if shape[:1] == "#" else -1] if j in refs]
                 for f in given:
+                    if not self.targets(mid, i) or (mid, i) in self.open:
+                        yield ("C", mid, i), f
+                        if c.root and c.name.startswith(MUTATORS):
+                            for place in self.keepers(mid, c.root):
+                                yield place, f
                     for t in self.targets(mid, i):
                         ps = self.facts(t).params
                         if ps:
@@ -867,10 +882,15 @@ class FlowGraph:
             elif name in ("invoke", "invokeExact", "invokeWithArguments") and self.typed(mid, c.where)[0].split(".")[-1] in ("Method", "MethodHandle"):
                 made = self.created if self.typed(mid, c.where)[0].endswith("MethodHandle") else []
                 found[self.group(list(dict.fromkeys(self.invocable + made)))] = None
-            elif name in STREAMS and self.typed(mid, c.where)[0].split(".")[-1] in ("", "ObjectInputStream", "ObjectInput", "ObjectOutputStream", "ObjectOutput"):
+            elif name in STREAMS and self.is_stream(mid, c.where):
                 found[self.streams[STREAMS[name]]] = None
                 if STREAMS[name] == "read":
                     self.revives.add(mid)
+            ways = () if self.targets(mid, i) else self.serializes(mid, c, name)
+            for way in ways:
+                found[self.streams[way]] = None
+            if "read" in ways and ("deserializ" in name.lower() or name in ("clone", "get", "getObject")):
+                self.revives.add(mid)
             for x in dict.fromkeys(c.shapes + (c.where,) if name != "<init>" else c.shapes):
                 found.update(dict.fromkeys(self.touched(mid, name, x, x is c.where)))
             if c.where[:1] == "^" or c.where == "" and (mid, i) in self.open:       # the library parent calls what its child overrides
@@ -881,6 +901,22 @@ class FlowGraph:
                 self.lib[mid, i] = tuple(found)
                 for g in found:
                     self.group_callers[g].append((mid, i))
+
+    def is_stream(self, mid, shape):
+        """Can the receiver be an object stream? By its library parents, and an unknown type can be one."""
+        written, _, at = self.typed(mid, shape)
+        t = self.named(written, at, mid) if written and at >= 0 else -1
+        names = self.lib_ups(t) if t >= 0 else {written.split(".")[-1]}
+        return not written or bool(names & OBJECT_STREAMS)
+
+    def serializes(self, mid, c, name):
+        """Ways in which a library call writes and reads objects without a stream of the program: SerializationUtils.clone, MarshalledObject.get."""
+        owner = self.typed(mid, c.where)[0].split(".")[-1] if c.where else ""
+        if owner in SERIALIZERS:
+            return ("write",) if name == "<init>" else ("read",) if name in ("get", "getObject") else ()
+        if "serializ" not in f"{name} {owner}".lower():
+            return ()
+        return "read", "write"
 
     def stream_methods(self, way):
         """Methods that the library runs when it reads or writes objects: by name, and the constructor without arguments of a parent that is not serializable."""
@@ -1011,9 +1047,42 @@ class FlowGraph:
                         for name, ids in self.s.type_methods[t].items():
                             if name[0] != "<":
                                 out.update(dict.fromkeys(m for m in ids if not self.s.m(m)[M_FLAGS] & F_STATIC and (
-                                    self.s.m_local[m] in self.parsed[self.s.m_file[m]][5] or not self.is_new(m))))
+                                    self.s.m_local[m] in self.parsed[self.s.m_file[m]][5] or not self.is_new(m)) and self.can_override(m)))
             self.entry_memo[tid] = list(out)
         return self.entry_memo[tid]
+
+    def can_override(self, m):
+        """Can the method that a library calls on an object be this one? A library does not see every method."""
+        f, tid = self.s.m(m), self.s.m_type[m]
+        if (f[M_NAME], len(f[M_PARAMS])) in HOOKS and tid in self.serial_set:
+            return False                                       # only reading or writing a stream runs it: self.streams
+        if f[M_FLAGS] & F_ANNOTATED:
+            return True                                        # a framework can call it by reflection
+        if f[M_FLAGS] & F_PRIVATE:                             # JLS 8.4.8: not inherited, so it overrides nothing
+            return bool(SETTER.fullmatch(f[M_NAME])) and len(f[M_PARAMS]) == 1     # but Jackson calls private setters
+        if f[M_FLAGS] & F_PACKAGE and self.s.type_facts(tid)[1] != "interface":
+            return self.under_library_class(tid)
+        return True
+
+    def under_library_class(self, tid):
+        """Is there a superclass without a source that can be in the package of the class? Then a method without an access modifier can override its method.
+        Only a class of java.* and javax.* surely is in another package."""
+        for t in self.line(tid):
+            fi, ti = self.s.types[t]
+            if ti in self.parsed[fi][9]:
+                up = self.s.type_facts(t)[2][0]
+                if self.s.resolve_type(up, t) < 0 and not self.standard(up, t):
+                    return True
+        return False
+
+    def standard(self, name, tid):
+        """Is it surely a type of java.* or javax.*?"""
+        head = name.split(".")[0]
+        exact, wild = self.s.imports[self.s.types[tid][0]]
+        full = name if head[:1].islower() else exact.get(head, "")
+        if full:
+            return full.startswith(("java.", "javax."))
+        return head in JAVA_LANG or head in JDK and any(w.startswith(("java.", "javax.")) for w in wild)
 
     def is_new(self, m):
         """The method has no @Override although the class marks its other overrides, and nothing else says that the library knows it."""
@@ -1769,7 +1838,7 @@ class FlowGraph:
             self.touch(m, cost + extra)
             self.atoms(m, atoms, cost + extra, up if place[0] == "L" else True)
             self.conditions(m, ctrl, cost + extra, up if place[0] == "L" else True)
-            if place[0] == "F" and not self.static_initializer(m):
+            if place[0] == "F" and not self.constant_of_own_class(m, place[1][0], atoms, ctrl):
                 self.push(("E", m), cost + extra + STEP["run"])
         for m, i, k in self.passed.get(place, ()):
             for t in self.targets(m, i):
@@ -1780,8 +1849,10 @@ class FlowGraph:
                     self.atoms(m, frozenset().union(*c.args), cost + STEP["out"], up if place[0] == "L" else True)
                     self.conditions(m, c.ctrl, cost + STEP["out"], up if place[0] == "L" else True)
 
-    def static_initializer(self, mid):
-        return self.s.m(mid)[M_FLAGS] & (F_CLINIT | F_STATIC) == F_CLINIT | F_STATIC
+    def constant_of_own_class(self, mid, owner, atoms, ctrl):
+        """A static initializer writes a literal into a field of its own class: whenever the class is loaded, the value is the same."""
+        static = self.s.m(mid)[M_FLAGS] & (F_CLINIT | F_STATIC) == F_CLINIT | F_STATIC
+        return static and self.s.m_type[mid] == owner and not atoms and not ctrl
 
     def go_M(self, cost, mid, k):
         ps = self.facts(mid).params

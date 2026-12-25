@@ -1,0 +1,1 @@
+{"feature": "a package method cannot override a method of a library of another package", "comment": "the object goes to a library"}

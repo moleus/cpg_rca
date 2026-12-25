@@ -1,0 +1,1 @@
+{"feature": "a private method overrides nothing", "comment": "a library gets the object, it cannot call the private method"}

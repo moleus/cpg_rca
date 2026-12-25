@@ -16,7 +16,7 @@ from tree_sitter import Language, Parser
 
 LANG = Language(tree_sitter_java.language())
 M_TYPE, M_NAME, M_PARAMS, M_RET, M_START, M_END, M_FLAGS, M_CALLS, M_READS, M_WRITES, M_LOGS, M_THROWS, M_TOKENS = range(13)
-F_CTOR, F_STATIC, F_ABSTRACT, F_PUBLIC, F_CLINIT, F_NULLRET, F_TEST, F_CATCH, F_SYNC, F_FIELD = (1 << i for i in range(10))
+F_CTOR, F_STATIC, F_ABSTRACT, F_PUBLIC, F_CLINIT, F_NULLRET, F_TEST, F_CATCH, F_SYNC, F_FIELD, F_PRIVATE, F_PACKAGE, F_ANNOTATED = (1 << i for i in range(13))
 VOCAB = 1 << 20
 LEVELS = {"trace", "debug", "info", "warn", "warning", "error", "fatal", "severe", "fine", "finer", "finest", "log", "logp",
           "exception", "audit", "logInfo", "logWarn", "logError", "logDebug", "logTrace"}
@@ -401,16 +401,30 @@ def _write(node, body, f, type_index):
         body.words.update(words(k[1]))
 
 
+QUIET_ANNOTATIONS = {"SuppressWarnings", "Deprecated"}      # no tool calls a method because of these
+
+
+def access_of(node):
+    """Who can see the method, and does an annotation name it for somebody."""
+    modifiers = next((c for c in node.children if c.type == "modifiers"), None)
+    marks = modifiers.children if modifiers is not None else ()
+    words = {c.type for c in marks}
+    out = F_PRIVATE if "private" in words else 0 if words & {"public", "protected"} else F_PACKAGE
+    if any(c.type in ("annotation", "marker_annotation") and _text(c.child_by_field_name("name")).split(".")[-1] not in QUIET_ANNOTATIONS for c in marks):
+        out |= F_ANNOTATED
+    return out
+
+
 def flags_of(node):
     out = 0
     for c in node.children:
         if c.type == "modifiers":
-            s = _text(c)
-            out |= F_STATIC if re.search(r"\bstatic\b", s) else 0
-            out |= F_ABSTRACT if re.search(r"\babstract\b", s) else 0
-            out |= F_PUBLIC if re.search(r"\bpublic\b", s) else 0
-            out |= F_TEST if "@Test" in s else 0
-            out |= F_SYNC if re.search(r"\bsynchronized\b", s) else 0
+            words = {x.type for x in c.children}              # the keywords only: the text of an annotation can hold the same words
+            out |= F_STATIC if "static" in words else 0
+            out |= F_ABSTRACT if "abstract" in words else 0
+            out |= F_PUBLIC if "public" in words else 0
+            out |= F_TEST if "@Test" in _text(c) else 0
+            out |= F_SYNC if "synchronized" in words else 0
     return out
 
 
@@ -458,7 +472,7 @@ def members(body, f, index):
         t = m.type
         if t == "method_declaration":
             b = m.child_by_field_name("body")
-            fl = flags_of(m) | (0 if b is not None else F_ABSTRACT)
+            fl = flags_of(m) | access_of(m) | (0 if b is not None else F_ABSTRACT)
             emit(m, _text(m.child_by_field_name("name")), parameters(m), base_type(m.child_by_field_name("type")) + dims(m), fl,
                  [b] if b is not None else [], f, index)
         elif t in ("constructor_declaration", "compact_constructor_declaration"):
