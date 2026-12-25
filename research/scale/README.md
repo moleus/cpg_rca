@@ -156,3 +156,17 @@ the 29 other repositories 1048 -> 1103 (+178/-123, p = 0.002). These labels were
 `javafacts.py`, `snapshot.py`, `slices.py`, `observe.py`, `features.py`, `evolution.py`, `project.py`: tables of candidates.
 `train.py`, `stack.py`: rankers. `evaluate.py`, `table.py`, `predictions.py`, `relations.py`, `rare.py`: tests and tables.
 `sample.py`, `packs.py`, `explore.py`, `llm_input.py`, `llm.py`, `navigate.py`, `llm_eval.py`, `committee.py`: language model study.
+
+## Reading depth in the bad cases
+
+`levels.py`, descriptive: how many methods must be read so that only one incident in N stays unsolved. 3,123 hard bugs of 71 repositories with something observed (sealed and fresh).
+
+| unsolved incidents allowed | text only | both lists in turn | ratio, 95% by project |
+|---|---:|---:|---|
+| one in 2 | 57 | 47 | 0.82 [0.77; 0.89] |
+| two in 5 | 120 | 95 | 0.79 [0.74; 0.86] |
+| one in 3 | 201 | 168 | 0.84 [0.77; 0.89] |
+| one in 4 | 407 | 356 | 0.87 [0.79; 0.93] |
+
+The cause of 19% of these incidents is in no list; no ranking helps there. When the two lists differ in Top-10 (230 incidents, 7.4%), the graph is right in 72% [65%; 78%] of them
+(beta-binomial model with a project effect).
