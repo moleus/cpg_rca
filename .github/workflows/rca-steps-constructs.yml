@@ -1,0 +1,35 @@
+name: What every rule of the walk costs, on the quick bugs
+
+on:
+  push:
+    branches:
+      - research/rca-constructs-2026-12-25
+    paths:
+      - research/flow/BENCH_STEPS
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  steps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 0 1 2 3 4 5 6 7 8 9; do gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n "fixtures-d4j-$i" -D packs/$i; done
+          mkdir -p out
+          python research/flow/steps.py "$(cat research/flow/BENCH_STEPS)" "$PWD/packs/*/*.zip" out/steps.json | tee out/steps.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: steps
+          path: out
