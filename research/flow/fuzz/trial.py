@@ -9,8 +9,33 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-G, F, P, J, S = "flow/flowgraph.py", "flow/flowfacts.py", "flow/prune.py", "scale/javafacts.py", "scale/snapshot.py"
+G, F, P, T, J, S = "flow/flowgraph.py", "flow/flowfacts.py", "flow/prune.py", "flow/jdktyping.py", "scale/javafacts.py", "scale/snapshot.py"
 EDITS = [
+    # the result of a collector that is not known is not a Collector
+    (645, G, '''        if call.name in RECAST:
+''', '''        if call.name in RECAST and call.name != "collect":
+'''),
+    # several methods found by the name only, with different results: seed 138, hidden behind 643
+    (646, G, '''        if ts and (mid, i) not in self.open:
+            t = ts[0]
+''', '''        if ts and (mid, i) not in self.open and not ((mid, i) in self.unknown_calls and len({s.m(t)[M_RET] for t in ts}) > 1):
+            t = ts[0]
+'''),
+    # two arguments of different classes for one type variable: the element is of one of them
+    (642, T, '''            env.setdefault(base, (PRIMITIVE.get(name, name), args))
+''', '''            got = PRIMITIVE.get(name, name), args
+            env[base] = got if env.get(base, got)[0] == got[0] else ("", ())
+'''),
+    # _0, _1 stand for type arguments of the receiver that nobody knows
+    (643, T, '''            out = []
+            for a in args:
+                try:
+                    out.append(convert(a, seen))''', '''            if base[:1] == "_" and base[1:].isdigit():
+                return "", ()
+            out = []
+            for a in args:
+                try:
+                    out.append(convert(a, seen))'''),
     # the expression before :: is code
     (602, J, '''        kids = node.named_children
         if kids:
@@ -141,13 +166,14 @@ CONSTANT = re.compile('''),
                 return "N:%s|%s" % (base_type(n.child_by_field_name("type")), self.recv(n.named_children[0]))
             return self.noted(n.child_by_field_name("type"))
 '''),
+    # var x = call: x has the type of the result (639, 644)
     (639, F, '''                    if text(ty) == "var" and v.type == "object_creation_expression" and v.id not in self.f.class_of:
                         ty = v.child_by_field_name("type")
                     x = self.declared(d.child_by_field_name("name"), ty, javafacts.dims(d))
                     if text(ty) == "var" and self.recv(v)[:1] == "|":''', '''                    if text(ty) == "var" and v.type == "object_creation_expression" and v.id not in self.f.class_of and v.children[1].type != ".":
                         ty = v.child_by_field_name("type")
                     x = self.declared(d.child_by_field_name("name"), ty, javafacts.dims(d))
-                    if text(ty) == "var" and self.recv(v)[:1] in ("|", "N"):'''),
+                    if text(ty) == "var":'''),
     # a parameter of a lambda is not the object whose method takes the lambda
     (627, G, '''                if got[1] and t < 0:
                     return got[1][-1][0], got[1][-1][1], got[2]
