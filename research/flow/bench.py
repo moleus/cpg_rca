@@ -183,7 +183,8 @@ def study(store, name, detail=False, quick=False):
     cuts, ranks, gone = {}, {}, set()
     out = io.StringIO()
     cost = graph.slice(starts, known, barred=barred)
-    lost = sorted((u, v) for u, v in real if not graph.can_call(u, v) and not through_test(graph, u, v))
+    absent = sorted((u, v) for u, v in real if not graph.can_call(u, v))
+    lost = [(u, v) for u, v in absent if not through_test(x, u, v)]
     silent = graph.silent()
     inner = {}
     if ran and not quick:
@@ -210,7 +211,7 @@ def study(store, name, detail=False, quick=False):
          "in_place": next((i + 1 for i, (c, m) in enumerate(inner_order) if m in truth), 0), "in_size": len(inner), "track_place": next((i + 1 for i, (c, m) in enumerate(track_order) if m in truth), 0), "track_size": len(track), "cost": round(min([cost[t] for t in truth if t in cost], default=0), 1),
          "sizes": [sum(1 for c, _ in order if c <= q) for q in (3, 6, 9, 12)],
          "n": len(good), "cuts": cuts, "ranks": ranks, "gone": [label(m) + "<-" + ",".join(label(u) for u, v in real if v == m)[:200] for m in gone][:10],
-         "silent": round(min([silent[t] for t in truth if t in silent], default=0), 1), "ran_truth": bool(truth & ran), "edges": len(real), "lost": [label(u) + " -> " + label(v) for u, v in lost],
+         "silent": round(min([silent[t] for t in truth if t in silent], default=0), 1), "ran_truth": bool(truth & ran), "edges": len(real), "explained": len(absent) - len(lost), "lost": [label(u) + " -> " + label(v) for u, v in lost],
          "starts": len(starts), "seconds": round(time.time() - t0, 2)}
     if detail:
         print(json.dumps(r | {"lost": len(lost)}), file=out)
@@ -236,7 +237,7 @@ def calls(store, name):
     sha = dict(b["files"])
     out = []
     for u, v in sorted(real):
-        if graph.can_call(u, v) or through_test(graph, u, v):
+        if graph.can_call(u, v) or through_test(x, u, v):
             continue
         want = snap.m(v)[M_NAME]
         text = store.source(sha[snap.path(u)]).decode("utf8", "replace").split("\n")
@@ -249,21 +250,29 @@ def calls(store, name):
     return name, len(real), out
 
 
-def through_test(graph, u, v):
-    """The record skips the methods of the test itself: a call u -> test code -> v is written as u -> v."""
+def through_test(x, u, v):
+    """Reasons why the record has a call that nobody wrote. The record skips the methods of the test, so u -> test code -> v is written as u -> v. A constructor
+    that throws stays on top of the recorded stack, and the next calls of the test are written as its calls. Classes that the recorder left out are skipped as the test is."""
+    from javafacts import M_NAME
     import prune
+    graph, snap = x.graph, x.snap
+    if "shown" not in vars(x):
+        x.shown = {snap.m_type[m] for m in x.ran}
+    if snap.m(u)[M_NAME] == "<init>" and any(graph.can_call(t, v) for t in x.tests if snap.path(t) in x.homes):
+        return True
 
-    def tests(m):
+    def skipped(m):
         direct, groups = prune.callees(graph, m)
-        return [x for x in direct | {y for g in groups for y in graph.groups[g]} if graph.s.path(x).startswith("T/")]
-    front, seen = tests(u), set()
+        return [y for y in direct | {y for g in groups for y in graph.groups[g]} if y in x.tests or snap.m_type[y] not in x.shown]
+    front, seen = [(y, 1) for y in skipped(u)], set()
     while front:
-        m = front.pop()
+        m, step = front.pop()
         if m not in seen:
             seen.add(m)
             if graph.can_call(m, v):
                 return True
-            front += tests(m)
+            if step < 4 or m in x.tests:
+                front += [(y, step + 1) for y in skipped(m)]
     return False
 
 
@@ -279,7 +288,8 @@ def stages(rs):
             broken = [r["name"] for r in there if not r["track_place"]]
             lines.append(f"   along the methods and calls that really happened: {len(there) - len(broken)} of {len(there)}; broken: {' '.join(broken[:30]) or '-'}")
         e, l = sum(r["edges"] for r in ran), sum(len(r["lost"]) for r in ran)
-        lines.insert(0, f"1. real calls that the graph has: {e - l} of {e}, lost {l} in {sum(bool(r['lost']) for r in ran)} bugs")
+        lines.insert(0, f"1. real calls that the graph has: {e - l} of {e}, lost {l} in {sum(bool(r['lost']) for r in ran)} bugs; "
+                        f"{sum(r['explained'] for r in ran)} more are written by the recorder without the method in between")
         mid = lambda xs: sorted(xs)[len(xs) // 2]
         for k in ("10", "30"):
             lines.append(f"3. log lines in {k} % of methods: the cause stays in {sum(r['cuts'][k][1] or not r['ran_truth'] for r in ran)} of {len(ran)}; executed methods removed by mistake {sum(r['cuts'][k][2] for r in ran)} of {sum(r['ran'] for r in ran)}")

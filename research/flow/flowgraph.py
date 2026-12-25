@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[1] / "scale"))
 
 import flowfacts
-from javafacts import F_CLINIT, F_PUBLIC, F_STATIC, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
+from javafacts import F_ABSTRACT, F_CLINIT, F_PUBLIC, F_STATIC, M_CALLS, M_FLAGS, M_NAME, M_PARAMS, M_RET
 
 MUTATORS = ("add", "put", "set", "remove", "append", "push", "offer", "poll", "pop", "clear", "insert", "write", "incr", "decr", "compareAnd",
             "getAnd", "accumulate", "update", "delete", "compute", "merge", "complete", "replace", "retain", "mark", "reset", "increment", "submit",
@@ -50,7 +50,7 @@ JDK = {"List": "Collection Iterable", "Set": "Collection Iterable", "SortedSet":
        "StringWriter": "Writer Closeable Appendable", "BufferedWriter": "Writer Closeable", "Closeable": "AutoCloseable", "Thread": "Runnable", "TimerTask": "Runnable",
        "FutureTask": "Runnable Future", "ThreadPoolExecutor": "ExecutorService Executor", "ExecutorService": "Executor",
        "ScheduledExecutorService": "ExecutorService Executor", "AbstractExecutorService": "ExecutorService Executor", "Number": "", "ClassLoader": "",
-       "URLClassLoader": "ClassLoader", "Exception": "Throwable", "RuntimeException": "Exception Throwable", "IOException": "Exception Throwable", "Error": "Throwable", "Comparator": "", "Iterable": "", "Iterator": "",
+       "URLClassLoader": "ClassLoader", "Exception": "Throwable", "RuntimeException": "Exception Throwable", "IOException": "Exception Throwable", "Error": "Throwable", "Enum": "Comparable Serializable", "Comparator": "", "Iterable": "", "Iterator": "",
        "Runnable": "", "Callable": "", "Comparable": "", "Serializable": "", "Cloneable": "", "Map": "", "Entry": "", "Date": "", "Calendar": "", "Class": "", "File": "",
        "StringBuilder": "CharSequence Appendable", "StringBuffer": "CharSequence Appendable", "BigDecimal": "Number", "BigInteger": "Number", "Locale": "", "TimeZone": ""}
 KEEP = {"descendingSet", "tailSet", "headSet", "subSet", "subMap", "clone", "keys", "elements", "unordered", "sequential", "parallel", "iterator", "stream", "entrySet", "filter", "sorted", "entry", "subList", "listIterator", "descendingMap", "tailMap", "headMap", "parallelStream",
@@ -60,6 +60,8 @@ ELEMENT = {"get", "next", "previous", "peek", "poll", "pop", "first", "last", "e
            "ceiling", "higher", "lower", "getOrDefault", "computeIfAbsent", "computeIfPresent", "compute", "merge", "putIfAbsent", "put", "join", "call", "apply", "orElse",
            "orElseGet", "orElseThrow", "set", "getAndSet", "nextElement", "getNow", "elementAt", "firstElement", "lastElement", "getUnchecked", "load", "findFirst",
            "findAny", "min", "max", "newInstance", "cast", "getPlain", "getAcquire", "updateAndGet", "getAndUpdate", "invoke", "execute", "submit"}
+RENAMED = {"iterator": "Iterator", "descendingIterator": "Iterator", "listIterator": "ListIterator", "stream": "Stream", "parallelStream": "Stream", "entrySet": "Set",
+           "subList": "List", "keys": "Enumeration", "elements": "Enumeration", "firstEntry": "Entry", "lastEntry": "Entry", "floorEntry": "Entry", "entry": "Entry"}
 KEYED = {"get", "containsKey", "contains", "remove", "put", "indexOf", "equals", "add", "computeIfAbsent", "computeIfPresent", "compute", "merge", "putIfAbsent",
          "getOrDefault", "hash", "assertEquals", "removeAll", "retainAll"}
 PART = ("get", "compute", "peek", "first", "last", "values", "key", "next", "element", "put", "poll", "as")
@@ -139,6 +141,7 @@ class FlowGraph:
                     found = [snap.resolve_type(x, snap.first_type[fi] + ti) for x in names]
                     self.marks[snap.first_type[fi] + ti] = [x for x in found if x >= 0]
         self.settled, self.field_memo, self.place_memo, self.type_memo = False, {}, {}, {}
+        self.single, self.inherited, self.library_bodies = {}, {}, {}
         self.maybe, self.library_methods, self.made_memo, self.entry_memo, self.reach_memo = [], None, {}, {}, {}
         self.imported = {name for exact, _ in snap.imports for name in exact.values()}
         self.library_calls = []                # (method, call, library type)
@@ -214,7 +217,7 @@ class FlowGraph:
                     ms = self.declared(scope, name, argc)
                     if self.outside(scope) and not self.suits(mid, c, ms):
                         break                                 # the library parent has one more method with this name
-                    return self.choose(mid, c, scope, ms, True)
+                    return self.choose(mid, i, c, scope, ms, True)
                 scope = s.outer(scope)
             fi = s.m_file[mid]
             for cls in [self.statics[fi][name]] if name in self.statics[fi] else self.static_all[fi]:
@@ -222,7 +225,7 @@ class FlowGraph:
                 if t < 0:
                     t = s.type_id.get("$".join(cls.rsplit(".", 1)), -1)
                 if t >= 0 and self.declared(t, name, argc):
-                    return self.choose(mid, c, t, self.declared(t, name, argc), True)
+                    return self.choose(mid, i, c, t, self.declared(t, name, argc), True)
             scope = tid
             while scope >= 0:
                 if self.outside(scope):
@@ -244,7 +247,7 @@ class FlowGraph:
         if t >= 0:
             ms = self.declared(t, name, argc)
             if ms and not (self.outside(t) and not self.suits(mid, c, ms)):
-                return self.choose(mid, c, t, ms, c.where != "^")
+                return self.choose(mid, i, c, t, ms, c.where != "^")
             if self.outside(t):
                 self.enter_library(mid, i, t)
             ms = self.below(t, name, argc) if c.where != "^" else []
@@ -323,7 +326,7 @@ class FlowGraph:
         a, b, name = plain(a), plain(b), self.s.m(upper)[M_NAME]
         if a == b:
             return True
-        if not all(x == y or self.bound(x, tu, upper) or self.bound(y, tl, lower) for x, y in zip(a, b)):
+        if not all(x == y or x not in WIDER and y not in WIDER and (self.bound(x, tu, upper) or self.bound(y, tl, lower)) for x, y in zip(a, b)):
             return False
         # a type variable fits everything: an exact match with another overload is the better answer
         return not any(plain(self.s.m(m)[M_PARAMS]) == b for m in self.s.type_methods[tu].get(name, ()) if m != upper) and not any(
@@ -373,25 +376,45 @@ class FlowGraph:
         """Bodies that can run when the declared method m is called on an object whose static type is tid."""
         key = (tid, m)
         if key not in self.version_memo:
-            out = {m: None}
+            out, inherit = {m: None}, []
             f = self.s.m(m)
             if not f[M_FLAGS] & F_STATIC and f[M_NAME] != "<init>":
                 line, tree = self.line(tid), self.tree(tid)
                 for t in tree:
                     own = [x for x in self.s.type_methods[t].get(f[M_NAME], ()) if self.same_signature(m, x)]
                     out.update(dict.fromkeys(own))
+                    if not own and self.s.type_facts(t)[1] != "interface" and self.body_in_library(t, m):
+                        inherit.append(t)
                     if not own:
                         for u in self.s._supers(t):
                             if u not in tree and u not in line:
                                 out.update(dict.fromkeys([x for x in self.declared(u, f[M_NAME], len(f[M_PARAMS])) if self.same_signature(m, x)][:1]))
             self.version_memo[key] = list(out)
+            if inherit:
+                self.library_bodies[key] = inherit
         return self.version_memo[key]
 
-    def choose(self, mid, c, tid, ms, virtual):
+    def body_in_library(self, t, m):
+        """The class inherits the body of the method from a library class."""
+        for u in self.line(t):
+            if self.s.type_facts(u)[1] == "interface":
+                return False
+            if any(self.same_signature(m, x) and not self.s.m(x)[M_FLAGS] & F_ABSTRACT for x in self.s.type_methods[u].get(self.s.m(m)[M_NAME], ())):
+                return False
+            f = self.s.type_facts(u)
+            if f[1] in ("class", "anonymous") and f[2] and self.s.resolve_type(f[2][0], u) < 0:
+                return f[2][0].split(".")[-1] not in ("Object", "Serializable", "Comparable", "Runnable", "Cloneable")
+        return False
+
+    def choose(self, mid, i, c, tid, ms, virtual):
         """The overloads that accept the arguments, with their overrides."""
         ms = self.fitting(mid, c, ms)
         if not virtual:
             return list(ms)
+        for m in ms:
+            self.versions(tid, m)
+            if (tid, m) in self.library_bodies:
+                self.inherited[mid, i] = self.library_bodies[tid, m]
         if len(ms) == 1:
             return self.versions(tid, ms[0])
         return list(dict.fromkeys(x for m in ms for x in self.versions(tid, m)))
@@ -476,7 +499,7 @@ class FlowGraph:
         last = param.split(".")[-1]
         if t >= 0:
             ups = self.lib_ups(t)
-            return 3 if last in ups else 0 if param in FINAL or all(u in JDK for u in ups) and (last in JDK or not ups) else 2
+            return 3 if last in ups else 0 if param in FINAL or all(u in JDK for u in ups) and last not in ("Serializable", "Cloneable", "RandomAccess") else 2
         if self.bound(name, at, mid):
             return 2
         mine = name.split(".")[-1]
@@ -608,6 +631,9 @@ class FlowGraph:
     def handed(self, mid, shape):
         """Project classes whose methods the library can call on an argument."""
         name, args, at = self.typed(mid, shape)
+        if name in ("String", "Class") and args and args[0][0]:      # the name of a class: the library can create an object of it
+            t = self.s.type_id.get(args[0][0], -1) if name == "String" else self.named(args[0][0], at, mid)
+            return self.once(t) if t >= 0 and self.outside(t) else ()
         if not name or name in WIDER or name in FINAL:
             return ()
         t = self.named(name, at, mid)
@@ -615,6 +641,9 @@ class FlowGraph:
             return [u for u in self.tree(t) if self.outside(u)]
         lib = self.library(name, at)
         return self.classes(lib) if lib not in COMMON else ()
+
+    def once(self, t):
+        return self.single.setdefault(t, [t])
 
     def keep_callbacks(self):
         """held_by: place or result of a library call -> project classes whose objects the library object got and can call later."""
@@ -706,10 +735,15 @@ class FlowGraph:
             self.group_callers[g].append((mid, -1))
         self.hidden[mid] = tuple(hidden)
         for i, c in F.calls.items():
+            found = {self.entry_group(t): None for t in self.inherited.get((mid, i), ())}
             if self.targets(mid, i) and (mid, i) not in self.open:
+                found.pop(-1, None)
+                if found:
+                    self.lib[mid, i] = tuple(found)
+                    for g in found:
+                        self.group_callers[g].append((mid, i))
                 continue
             name = self.s.m(mid)[M_CALLS][i][0]
-            found = {}
             if name == "newInstance":
                 found[self.group([m for m in self.created if c.args or not self.s.m(m)[M_PARAMS]])] = None
             elif name == "invoke" and self.typed(mid, c.where)[0].split(".")[-1] == "Method":
@@ -1149,10 +1183,10 @@ class FlowGraph:
             return (name, ((got[0], got[1]),), got[2]) if got[0] and name else none
         if args:
             if call.name in KEEP and (call.name != "peek" or name.endswith("Stream")):
-                return name, args, at
+                return RENAMED.get(call.name, name), args, at
             pick = args[0] if call.name in ("keySet", "getKey", "firstKey", "lastKey", "floorKey", "ceilingKey", "lowerKey", "higherKey") else args[-1]
             if call.name in ("values", "keySet", "navigableKeySet") or call.name == "get" and name.endswith("Multimap"):
-                return "Collection", (pick,), at
+                return "Collection" if call.name in ("values", "get") else "Set", (pick,), at
             if call.name in ELEMENT:
                 return pick[0], pick[1], at
         return none

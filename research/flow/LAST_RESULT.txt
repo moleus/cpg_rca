@@ -1,0 +1,72 @@
+
+All bugs
+all.gn         first 1/3/5/10/30: 192/294/327/351/402 of 818, mean 1/place 0.310, methods to choose from 3680
+all.ts         first 1/3/5/10/30: 158/228/254/300/392 of 818, mean 1/place 0.256, methods to choose from 3680
+all.tsg        first 1/3/5/10/30: 204/310/347/396/484 of 818, mean 1/place 0.335, methods to choose from 3680
+all.tsgn       first 1/3/5/10/30: 216/308/349/410/489 of 818, mean 1/place 0.345, methods to choose from 3680
+all.tsn        first 1/3/5/10/30: 161/223/250/294/392 of 818, mean 1/place 0.257, methods to choose from 3680
+logs10.gn      first 1/3/5/10/30: 194/314/347/381/447 of 818, mean 1/place 0.324, methods to choose from 787
+logs10.ts      first 1/3/5/10/30: 186/285/327/388/484 of 818, mean 1/place 0.314, methods to choose from 787
+logs10.tsg     first 1/3/5/10/30: 224/332/379/439/529 of 818, mean 1/place 0.365, methods to choose from 787
+logs10.tsgn    first 1/3/5/10/30: 244/348/383/447/537 of 818, mean 1/place 0.385, methods to choose from 787
+logs10.tsn     first 1/3/5/10/30: 195/282/331/387/480 of 818, mean 1/place 0.319, methods to choose from 787
+logs30.gn      first 1/3/5/10/30: 196/314/362/397/477 of 818, mean 1/place 0.332, methods to choose from 553
+logs30.ts      first 1/3/5/10/30: 195/299/345/405/507 of 818, mean 1/place 0.329, methods to choose from 553
+logs30.tsg     first 1/3/5/10/30: 223/336/384/459/541 of 818, mean 1/place 0.370, methods to choose from 553
+logs30.tsgn    first 1/3/5/10/30: 247/356/409/466/549 of 818, mean 1/place 0.392, methods to choose from 553
+logs30.tsn     first 1/3/5/10/30: 198/303/350/409/508 of 818, mean 1/place 0.332, methods to choose from 553
+ran.gn         first 1/3/5/10/30: 212/381/455/539/669 of 818, mean 1/place 0.398, methods to choose from 117
+ran.ts         first 1/3/5/10/30: 233/394/445/522/645 of 818, mean 1/place 0.408, methods to choose from 117
+ran.tsg        first 1/3/5/10/30: 245/399/454/530/655 of 818, mean 1/place 0.420, methods to choose from 117
+ran.tsgn       first 1/3/5/10/30: 302/479/545/625/733 of 818, mean 1/place 0.506, methods to choose from 117
+ran.tsn        first 1/3/5/10/30: 282/473/544/622/732 of 818, mean 1/place 0.488, methods to choose from 117
+H1 the graph adds to the text: logs10.tsg against logs10.ts, first 1: +60 -22, McNemar p 3.2e-05, by project p 0.0049
+H1 the graph adds to the text: logs10.tsg against logs10.ts, first 5: +79 -27, McNemar p 4.3e-07, by project p 0.019
+H2 pruning helps to find the cause: logs10.tsg against all.tsg, first 1: +32 -12, McNemar p 0.0037, by project p 0.0096
+H2 pruning helps to find the cause: logs10.tsg against all.tsg, first 5: +48 -16, McNemar p 7.7e-05, by project p 0.038
+H3 the graph adds to the text and the normal runs: logs10.tsgn against logs10.tsn, first 1: +77 -28, McNemar p 1.9e-06, by project p 0.0082
+H3 the graph adds to the text and the normal runs: logs10.tsgn against logs10.tsn, first 5: +82 -30, McNemar p 9.3e-07, by project p 0.051
+all together against the text alone: logs30.tsgn against all.ts, first 1: +108 -19, McNemar p 2.7e-16, by project p 0.00049
+all together against the text alone: logs30.tsgn against all.ts, first 5: +171 -16, McNemar p 6.2e-34, by project p 0.00026
+the graph, when every call is recorded: ran.tsgn against ran.tsn, first 1: +50 -30, McNemar p 0.033, by project p 0.066
+the graph, when every call is recorded: ran.tsgn against ran.tsn, first 5: +32 -31, McNemar p 1, by project p 1
+the normal runs add to the graph: logs10.tsgn against logs10.tsg, first 1: +43 -23, McNemar p 0.019, by project p 0.083
+the normal runs add to the graph: logs10.tsgn against logs10.tsg, first 5: +30 -26, McNemar p 0.69, by project p 0.68
+the graph without pruning: all.tsg against all.ts, first 1: +61 -15, McNemar p 9.8e-08, by project p 0.017
+the graph without pruning: all.tsg against all.ts, first 5: +113 -20, McNemar p 6.1e-17, by project p 0.0016
+
+Hard bugs: the cause is neither in the stack nor in the observed line
+all.gn         first 1/3/5/10/30: 80/132/149/171/220 of 620, mean 1/place 0.185, methods to choose from 3800
+all.ts         first 1/3/5/10/30: 36/66/84/122/206 of 620, mean 1/place 0.107, methods to choose from 3800
+all.tsg        first 1/3/5/10/30: 83/147/175/219/298 of 620, mean 1/place 0.210, methods to choose from 3800
+all.tsgn       first 1/3/5/10/30: 96/142/177/232/303 of 620, mean 1/place 0.223, methods to choose from 3800
+all.tsn        first 1/3/5/10/30: 35/57/75/113/207 of 620, mean 1/place 0.101, methods to choose from 3800
+logs10.gn      first 1/3/5/10/30: 79/147/168/200/259 of 620, mean 1/place 0.199, methods to choose from 867
+logs10.ts      first 1/3/5/10/30: 65/123/158/209/299 of 620, mean 1/place 0.184, methods to choose from 867
+logs10.tsg     first 1/3/5/10/30: 102/167/207/260/343 of 620, mean 1/place 0.248, methods to choose from 867
+logs10.tsgn    first 1/3/5/10/30: 117/181/208/265/350 of 620, mean 1/place 0.268, methods to choose from 867
+logs10.tsn     first 1/3/5/10/30: 70/118/157/204/295 of 620, mean 1/place 0.184, methods to choose from 867
+logs30.gn      first 1/3/5/10/30: 80/148/183/213/289 of 620, mean 1/place 0.208, methods to choose from 653
+logs30.ts      first 1/3/5/10/30: 74/137/174/224/323 of 620, mean 1/place 0.204, methods to choose from 653
+logs30.tsg     first 1/3/5/10/30: 102/173/213/278/354 of 620, mean 1/place 0.255, methods to choose from 653
+logs30.tsgn    first 1/3/5/10/30: 121/187/228/282/361 of 620, mean 1/place 0.278, methods to choose from 653
+logs30.tsn     first 1/3/5/10/30: 74/137/173/224/320 of 620, mean 1/place 0.201, methods to choose from 653
+ran.gn         first 1/3/5/10/30: 101/217/279/351/476 of 620, mean 1/place 0.298, methods to choose from 162
+ran.ts         first 1/3/5/10/30: 115/222/262/336/452 of 620, mean 1/place 0.304, methods to choose from 162
+ran.tsg        first 1/3/5/10/30: 120/231/275/344/460 of 620, mean 1/place 0.315, methods to choose from 162
+ran.tsgn       first 1/3/5/10/30: 174/303/360/434/535 of 620, mean 1/place 0.421, methods to choose from 162
+ran.tsn        first 1/3/5/10/30: 158/298/359/432/534 of 620, mean 1/place 0.403, methods to choose from 162
+H1 the graph adds to the text: logs10.tsg against logs10.ts, first 1: +54 -17, McNemar p 1.3e-05, by project p 0.0077
+H1 the graph adds to the text: logs10.tsg against logs10.ts, first 5: +73 -24, McNemar p 6.4e-07, by project p 0.013
+H2 pruning helps to find the cause: logs10.tsg against all.tsg, first 1: +28 -9, McNemar p 0.0026, by project p 0.014
+H2 pruning helps to find the cause: logs10.tsg against all.tsg, first 5: +45 -13, McNemar p 3e-05, by project p 0.023
+H3 the graph adds to the text and the normal runs: logs10.tsgn against logs10.tsn, first 1: +70 -23, McNemar p 1.1e-06, by project p 0.012
+H3 the graph adds to the text and the normal runs: logs10.tsgn against logs10.tsn, first 5: +77 -26, McNemar p 4.9e-07, by project p 0.031
+all together against the text alone: logs30.tsgn against all.ts, first 1: +94 -9, McNemar p 5.5e-19, by project p 0.00049
+all together against the text alone: logs30.tsgn against all.ts, first 5: +159 -15, McNemar p 1.5e-31, by project p 0.00024
+the graph, when every call is recorded: ran.tsgn against ran.tsn, first 1: +40 -24, McNemar p 0.06, by project p 0.047
+the graph, when every call is recorded: ran.tsgn against ran.tsn, first 5: +30 -29, McNemar p 1, by project p 1
+the normal runs add to the graph: logs10.tsgn against logs10.tsg, first 1: +32 -17, McNemar p 0.044, by project p 0.18
+the normal runs add to the graph: logs10.tsgn against logs10.tsg, first 5: +25 -24, McNemar p 1, by project p 1
+the graph without pruning: all.tsg against all.ts, first 1: +56 -9, McNemar p 2e-09, by project p 0.0039
+the graph without pruning: all.tsg against all.ts, first 5: +108 -17, McNemar p 2.2e-17, by project p 0.002

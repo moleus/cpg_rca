@@ -122,6 +122,11 @@ class Method:
         if n is None or n.type == "this":
             return ""
         t = n.type
+        if t == "string_literal" or t == "binary_expression":
+            s = joined(n)
+            if s and CLASS_NAME.fullmatch(s):
+                self.written.append(("String", ((s, ()),)))
+                return "$%d" % (len(self.written) - 1)
         if t in LITERAL:
             return LITERAL[t]
         if t == "super":

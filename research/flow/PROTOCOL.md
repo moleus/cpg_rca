@@ -30,3 +30,13 @@ H1. After pruning at 10 % the graph adds to the text: `logs10.tsg` better than `
 H2. Pruning helps: `logs10.tsg` better than `all.tsg`.
 H3. The graph adds to the text and the normal runs: `logs10.tsgn` better than `logs10.tsn`.
 Everything else in the report is a description.
+
+## Result of the last-stage run (run 51785693876, 15:47 MSK)
+
+Hard bugs, cause in the first 5 (of 620); full tables in `LAST_RESULT.txt`.
+H1 confirmed. After pruning at 10 % the graph adds to the text: 158 -> 207, +73 -24, McNemar p = 6e-7, by project p = 0.013.
+H2 confirmed. Pruning helps: 175 -> 207, +45 -13, p = 3e-5, by project p = 0.023.
+H3 confirmed. The graph adds to the text and the normal runs: 157 -> 208, +77 -26, p = 5e-7, by project p = 0.031. On all 818 bugs by project p = 0.051.
+Not registered: text alone 84, everything together with log lines in 30 % of the methods 228. When every call of the failing run is recorded, the graph adds nothing in the
+first 5 (359 -> 360), only in the first place (158 -> 174, by project p = 0.047). The share of normal runs adds nothing to the graph in the first 5.
+Limits: log lines are simulated from real runs; the calls of the graph were corrected on the same bugs; the text ranker has no names of tests and no language model.
