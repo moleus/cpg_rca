@@ -1,0 +1,1 @@
+{"feature": "serialization", "comment": "the library runs readObject of the class, which fills a field that is not stored"}

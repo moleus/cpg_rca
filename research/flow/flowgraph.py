@@ -99,6 +99,10 @@ FINAL = {"String": {"Object", "CharSequence", "Comparable", "Serializable"},
 STEP = {"call": 1.0, "caller": 1.0, "field": 1.0, "ctrl": 0.5, "raise": 1.5, "run": 1.0, "before": 2.0, "text": 1.0, "out": 1.0, "silent": 2.5, "library": 2.0}
 
 
+SERIAL = {"read": (("readObject", 1), ("readExternal", 1), ("readResolve", 0), ("readObjectNoData", 0), ("validateObject", 0)), "write": (("writeObject", 1), ("writeExternal", 1), ("writeReplace", 0))}
+STREAMS = {"readObject": "read", "readUnshared": "read", "defaultReadObject": "read", "writeObject": "write", "writeUnshared": "write", "defaultWriteObject": "write"}
+
+
 class FlowGraph:
     def __init__(self, snap, parsed):
         """parsed: per file of the snapshot the result of flowfacts.parse."""
@@ -177,6 +181,10 @@ class FlowGraph:
         self.inside = defaultdict(set)         # method -> classes declared inside it
         for t, m in self.encl.items():
             self.inside[m].add(t)
+        self.serial = [t for t in range(len(snap.types)) if self.lib_ups(t) & {"Serializable", "Externalizable"}]
+        self.serial_set = set(self.serial)
+        self.revives = set()                   # methods that read objects from a stream
+        self.streams = {way: self.group(self.stream_methods(way)) for way in ("read", "write")}
         for mid in range(snap.n):
             self.through_library(mid)
         for c, ts in self.implicit.items():
@@ -752,7 +760,12 @@ class FlowGraph:
             if name == "newInstance":
                 found[self.group([m for m in self.created if c.args or not self.s.m(m)[M_PARAMS]])] = None
             elif name in ("invoke", "invokeExact", "invokeWithArguments") and self.typed(mid, c.where)[0].split(".")[-1] in ("Method", "MethodHandle"):
-                found[self.group(list(dict.fromkeys(self.invocable)))] = None
+                made = self.created if self.typed(mid, c.where)[0].endswith("MethodHandle") else []
+                found[self.group(list(dict.fromkeys(self.invocable + made)))] = None
+            elif name in STREAMS and self.typed(mid, c.where)[0].split(".")[-1] in ("", "ObjectInputStream", "ObjectInput", "ObjectOutputStream", "ObjectOutput"):
+                found[self.streams[STREAMS[name]]] = None
+                if STREAMS[name] == "read":
+                    self.revives.add(mid)
             for x in dict.fromkeys(c.shapes + (c.where,) if name != "<init>" else c.shapes):
                 found.update(dict.fromkeys(self.touched(mid, name, x, x is c.where)))
             if c.where == "^" or c.where == "" and (mid, i) in self.open:       # the library parent calls what its child overrides
@@ -763,6 +776,18 @@ class FlowGraph:
                 self.lib[mid, i] = tuple(found)
                 for g in found:
                     self.group_callers[g].append((mid, i))
+
+    def stream_methods(self, way):
+        """Methods that the library runs when it reads or writes objects: by name, and the constructor without arguments of a parent that is not serializable."""
+        s, out = self.s, []
+        for t in self.serial:
+            for name, argc in SERIAL[way]:
+                out += [m for m in s.type_methods[t].get(name, ()) if len(s.m(m)[M_PARAMS]) == argc]
+            if way == "read":
+                for u in self.line(t):
+                    if u != t and u not in self.serial_set or "Externalizable" in self.lib_ups(u):
+                        out += self.construct(u, 0)
+        return list(dict.fromkeys(out))
 
     def group(self, ms):
         """Number of a shared list of methods, -1 for the empty one."""

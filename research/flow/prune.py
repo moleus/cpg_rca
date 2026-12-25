@@ -9,7 +9,7 @@ Everything else stays. The proofs need a complete call graph and a complete log 
 
 from collections import defaultdict
 
-from javafacts import F_STATIC, M_CALLS, M_FLAGS, M_NAME
+from javafacts import F_STATIC, M_CALLS, M_FLAGS, M_NAME, M_PARAMS
 
 
 def callees(graph, mid):
@@ -29,7 +29,7 @@ def callees(graph, mid):
 
 
 class Loading:
-    """What runs when a class is loaded, which classes a method loads, and which classes it creates."""
+    """What runs when a class is loaded and when its object is thrown away, which classes a method loads."""
 
     def __init__(self, graph):
         s = graph.s
@@ -40,8 +40,10 @@ class Loading:
                 self.first[t] = run
         owner = {i: f[0] for f, i in s.field_ids.items()}
         self.reads = defaultdict(set)
-        for m, f in s.reads.tolist():
-            self.reads[m].add(owner[f])
+        for table in (s.reads, s.writes):
+            for m, f in table.tolist():
+                self.reads[m].add(owner[f])
+        self.last = {t: [m for m in ms["finalize"] if not s.m(m)[M_PARAMS]] for t, ms in enumerate(s.type_methods) if "finalize" in ms}
         self.free = [bool(s.m(m)[M_FLAGS] & F_STATIC) or s.m(m)[M_NAME][0] == "<" or s.type_facts(s.m_type[m])[1] in ("interface", "annotation", "enum")
                      for m in range(s.n)]
 
@@ -63,6 +65,7 @@ def possible(graph, roots, absent, seen=()):
             if u not in made:
                 made.add(u)
                 front.extend(waiting.pop(u, ()))
+                front.extend(load.last.get(u, ()))    # the machine runs finalize
 
     for m in sure:
         create(s.m_type[m])
@@ -89,9 +92,13 @@ def possible(graph, roots, absent, seen=()):
         fi = s.m_file[m]
         if fi not in files:                           # a class named by a literal can be created by reflection or replaced by a stub
             files.add(fi)
+            new |= graph.reflected_in[fi]
             for t in graph.reflected_in[fi]:
                 for u in graph.tree(t):
                     create(u)
+        if m in graph.revives:                        # objects read from a stream are made without a constructor
+            for t in graph.serial:
+                create(t)
         while new:
             t = new.pop()
             if t not in classes:
