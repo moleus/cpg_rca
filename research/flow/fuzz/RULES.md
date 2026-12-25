@@ -9,7 +9,7 @@ Written before the first result.
 3. Kinds of change. `value`: the LOG line is printed with another text. `throw`: it is not printed because of an exception that the program throws itself.
    `implicit`: not printed because of an exception of the machine or the library (index, null, division). `hang`: not printed because of the limit of steps.
    Added after the first runs: `caught`, the text changes because an exception of the machine or the library is thrown in the changed run and caught by the program, or
-   the other way round. The graph follows only throw statements through calls (program 332), so this kind is counted apart too.
+   the other way round. The graph follows only throw statements through calls (program 632), so this kind is counted apart too.
 4. An error of the graph (rule for `value` and `throw`): the method is not in `FlowGraph.slice` of the LOG line. `implicit` and `hang` are counted apart: the graph
    does not claim them. The kind of a dependence is the first of value, throw, caught, implicit, hang that was seen.
 5. An error of pruning: a method that ran is not in `prune.possible`. Three sets of absent lines: none; a random tenth of the methods has a log line; every method has one.

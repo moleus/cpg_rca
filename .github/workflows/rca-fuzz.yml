@@ -59,7 +59,7 @@ jobs:
           fi
           javac -d classes research/flow/fuzz/Runner.java research/flow/fuzz/zz/P.java
           if [ ${{ matrix.machine }} = 0 ]; then       # the marks of the programs are proved by execution, then the graph is checked on them
-            python research/flow/cases/run_cases.py 50 51 52 53 54 > out/run_cases.txt 2>&1 || true
+            python research/flow/cases/run_cases.py 60 61 62 63 64 > out/run_cases.txt 2>&1 || true
             python research/flow/check_cases.py > out/check_cases.txt 2>&1 || true
             [ -z "$FUZZ_FLOW" ] || python $FUZZ_FLOW/check_cases.py > out/check_cases_probe.txt 2>&1 || true
           fi
