@@ -25,3 +25,10 @@ for variant in false-false true-false true-true; do
   java -Xmx8g -cp "$bin:$jars" Lsa "$classes,$tests" "$jars:$deps" "$w/traces.tsv" "$w/lsa-$variant.tsv" "$w/stats-$variant.txt" $cb $typed
   python study/analyze.py "$name-callbacks-$cb-typed-$typed" "$w/traces.tsv" "$w/lsa-$variant.tsv" "$w/stats-$variant.txt" "$src" "work/results/$name-$variant.json" tests
 done
+# the same requests with only the request thread's lines: separates thread interleaving from missing graph edges
+python study/one_thread.py "$w/traces.tsv" "$w/traces-main.tsv"
+for variant in false-false true-false; do
+  cb=${variant%-*}; typed=${variant#*-}
+  java -Xmx8g -cp "$bin:$jars" Lsa "$classes,$tests" "$jars:$deps" "$w/traces-main.tsv" "$w/lsa-main-$variant.tsv" "$w/stats-main-$variant.txt" $cb $typed
+  python study/analyze.py "$name-request-thread-callbacks-$cb-typed-$typed" "$w/traces-main.tsv" "$w/lsa-main-$variant.tsv" "$w/stats-main-$variant.txt" "$src" "work/results/$name-main-$variant.json" tests
+done
