@@ -68,6 +68,7 @@ RECAST = {"map", "flatMap", "mapToObj", "collect", "reduce", "thenApply", "thenC
 WIDER = {"byte": "short int long float double", "short": "int long float double", "char": "int long float double", "int": "long float double",
          "long": "float double", "float": "double", "double": "", "boolean": ""}
 BOXES = {"Byte": "byte", "Short": "short", "Character": "char", "Integer": "int", "Long": "long", "Float": "float", "Double": "double", "Boolean": "boolean"}
+CONSTANT = re.compile(r"[A-Z][A-Z0-9]*_[A-Z0-9_]*|[A-Z][A-Z0-9]{4,}")
 ANY_RESULT = {"toString": "String", "getClass": "Class", "hashCode": "int", "equals": "boolean", "compareTo": "int", "hasNext": "boolean", "isEmpty": "boolean",
               "intValue": "int", "longValue": "long", "doubleValue": "double", "floatValue": "float", "booleanValue": "boolean", "charValue": "char"}
 RESULT = {(t, m): r for t, ms in {
@@ -988,6 +989,8 @@ class FlowGraph:
                 f = self.own_field(t, last) if t >= 0 else -1
                 if f >= 0:
                     return s.type_facts(f)[5][last], self.parsed[s.types[f][0]][2].get((s.types[f][1], last), ()), f
+                if CONSTANT.fullmatch(last):          # a constant of a library class
+                    return (BOXES[owner], (), tid) if owner in BOXES else none
             return name, (), tid
         if c == "@":
             return recv, (), tid
@@ -1041,7 +1044,7 @@ class FlowGraph:
                     f = self.own_field(t, rest) if t >= 0 else -1
                     if f >= 0:
                         return s.type_facts(f)[5][rest], self.parsed[s.types[f][0]][2].get((s.types[f][1], rest), ()), f
-            return (rest, (), tid) if c == "?" and rest[:1].isupper() else none
+            return (rest, (), tid) if c == "?" and rest[:1].isupper() and not CONSTANT.fullmatch(rest) else none
         if c == "=":
             F = self.facts(mid)
             if F.types.get(rest):
