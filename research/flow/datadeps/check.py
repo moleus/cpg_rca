@@ -401,7 +401,7 @@ class Bug:
                 continue
             if x["outcome"] == "PASS":
                 y["verdict"] = "changed nothing"
-            calls = frozenset(map(tuple, x.get("calls", ())))
+            calls = frozenset(map(tuple, x.get("calls", ()))) if x["outcome"] != "PASS" else frozenset()       # one walk for all that changed nothing
             if calls not in runs:
                 runs[calls] = self.happened(base + [(r["source"], r["mrows"], calls)])
             ran, links, roots = runs[calls]
