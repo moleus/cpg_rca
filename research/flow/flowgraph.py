@@ -69,6 +69,7 @@ FILL = {"arraycopy", "read", "readFully", "addAll", "sort", "fill", "shuffle", "
         "putAll", "copyInto", "decode", "populate"}
 OBJECT = (("equals", 1), ("hashCode", 0), ("compareTo", 1))
 OWN = frozenset([("t",)])
+THIS = "this"      # no field can have this name: stands for the content that a project object keeps in its library parent
 TEXT = {"append", "print", "println", "printf", "format", "valueOf", "join", "toString", "deepToString", "write", "concat", "insert"}
 QUIET = {"size", "isEmpty", "length", "iterator", "entrySet", "keySet", "values", "getKey", "getValue", "clear", "charAt", "substring", "intValue", "getClass",
          "getName", "isInterface", "currentTimeMillis", "nanoTime", "arraycopy", "asList", "unmodifiableList", "emptyList", "requireNonNull"}
@@ -1271,6 +1272,8 @@ class FlowGraph:
                 if (mid, i) not in self.open:
                     continue                           # otherwise the object may be a library one: writer.write() on a StringWriter
             content = frozenset().union(*c.args)
+            if self.on_this(mid, i, c) and c.name.startswith(MUTATORS):
+                self.note(("F", (self.s.m_type[mid], THIS)), (mid, content, c.ctrl, True))
             if c.root and (c.bare or c.name.startswith(MUTATORS)):
                 for p in self.holders(mid, c.root):
                     self.note(p, (mid, content, c.ctrl, True))
@@ -1279,6 +1282,10 @@ class FlowGraph:
                     if r:
                         for p in self.holders(mid, r):
                             self.note(p, (mid, content | c.recv, c.ctrl, True))
+
+    def on_this(self, mid, i, c):
+        """A call of an inherited library method on the object itself."""
+        return not c.root and c.where in ("", "^") and c.name != "<init>" and (mid, i) in self.open
 
     def note(self, place, change):
         if place[0] == "F":
@@ -1539,6 +1546,7 @@ class FlowGraph:
         if c is None:
             return
         self.atoms(mid, c.recv.union(*c.args), cost, up)
+        self.inherited_content(mid, i, c, cost)
         ts = self.targets(mid, i)
         for t in ts:
             self.push(("R", t), cost + STEP["call"] + 0.5 * math.log2(len(ts)))
@@ -1552,6 +1560,16 @@ class FlowGraph:
                     if (mid, m) in self.real:
                         self.push(("R", m), cost + self.steps[g])
                         self.push(("X", m), cost + self.steps[g] + STEP["raise"])
+
+    def inherited_content(self, mid, i, c, cost):
+        """A new object, and a library method called on this, give what was put into the object by inherited library methods."""
+        if c.name == "<init>":
+            tid = self.type_of(mid, c.where) if c.where not in ("", "^") else -1
+        else:
+            tid = self.s.m_type[mid] if self.on_this(mid, i, c) else -1
+        for u in self.line(tid) if tid >= 0 else ():
+            if (u, THIS) in self.writers:
+                self.push(("F", (u, THIS)), cost + STEP["field"])
 
     def go_G(self, cost, g):
         for m in self.groups[g]:
