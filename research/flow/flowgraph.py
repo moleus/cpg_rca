@@ -1104,6 +1104,8 @@ class FlowGraph:
             return name, (), tid
         if c == "@":
             return recv, (), tid
+        if c == "|":
+            return self.common(mid, [self.typed(mid, x, depth + 1) for x in self.facts(mid).choices[int(rest)]])
         if c == "$":
             return self.facts(mid).written[int(rest)] + (tid,)
         if c == "[":

@@ -10,6 +10,7 @@ Two variables with one name in different blocks are two variables: the second is
 
 A shape says what is known about the type of an expression, on top of the forms of javafacts.receiver:
   '=x' local variable     '.x|shape' field of an object     '[shape' element of an array     '@k' object of the class k of the file
+  '|i' one of the expressions Facts.choices[i]
   '$k' type written with its arguments, Facts.written[k]     'N:X|shape' class X of the class of an object     '0' null
   '%n:ab' arithmetic on a and b, n is the length of a     '\\shape' code whose value has this shape     '!' unknown
 """
@@ -24,8 +25,8 @@ Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
 Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line")
 Spot = namedtuple("Spot", "start end atoms ctrl")
-Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases")
-EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {})
+Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices")
+EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [])
 EMPTY = frozenset()
 CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
 MEMBER_NAME = re.compile(r"[a-z_$][\w$]*")
@@ -87,6 +88,7 @@ class Method:
         self.defs, self.writes, self.calls, self.returns, self.throws = {}, [], {}, [], []
         self.conds, self.spots, self.stores = [], [], []
         self.loads = []                                   # (shape, ctrl) of every X in X.field: the class X may be loaded here
+        self.choices = []                                 # shapes of a value that is one of several expressions, see the shape '|i'
         self.aliases = {}                                 # variable -> roots of the objects it can be
         self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
         self.labels = []                                  # atoms of the labels and guards of the switches that are read now
@@ -116,7 +118,7 @@ class Method:
                 _, more = self.visit(b, ctrl)
                 ctrl = merge(ctrl, more)
         self.facts = Facts(params, self.types, self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores,
-                           self.written, self.scopes, self.loads, self.aliases)
+                           self.written, self.scopes, self.loads, self.aliases, self.choices)
 
     def declare(self, name, ty, args=()):
         x, k = name, 2
@@ -185,8 +187,7 @@ class Method:
         if t == "assignment_expression":
             return self.recv(n.child_by_field_name("left"))
         if t == "ternary_expression":
-            a, b = (self.recv(n.child_by_field_name(x)) for x in ("consequence", "alternative"))
-            return b if a in ("0", "!") else a
+            return self.one_of([self.recv(n.child_by_field_name(x)) for x in ("consequence", "alternative")])
         if t == "unary_expression":
             return "T:boolean" if text(n.child_by_field_name("operator")) == "!" else self.recv(n.child_by_field_name("operand"))
         if t == "update_expression":
@@ -207,6 +208,14 @@ class Method:
         if t.endswith("floating_point_literal"):
             return "T:float" if text(n)[-1] in "fF" else "T:double"
         return "!"
+
+    def one_of(self, shapes):
+        """Shape of a value that comes from one of several expressions; null and unknown ones say nothing."""
+        known = tuple(dict.fromkeys(x for x in shapes if x not in ("0", "!")))
+        if len(known) < 2:
+            return known[0] if known else shapes[-1]
+        self.choices.append(known)
+        return "|%d" % (len(self.choices) - 1)
 
     def spot(self, n, atoms, ctrl):
         self.spots.append(Spot(n.start_point[0] + 1, n.end_point[0] + 1, atoms, ctrl))
