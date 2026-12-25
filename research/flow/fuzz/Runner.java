@@ -9,7 +9,7 @@ public class Runner {
     static final PrintStream REAL = System.out;
     static final JavaCompiler COMPILER = ToolProvider.getSystemJavaCompiler();
     static final StandardJavaFileManager FILES = COMPILER.getStandardFileManager(null, null, null);
-    static final String[] KINDS = {"value", "throw", "implicit", "hang"};
+    static final String[] KINDS = {"value", "throw", "caught", "implicit", "hang"};
     static final Set<String> MACHINE = Set.of("ArithmeticException", "NullPointerException", "ArrayIndexOutOfBoundsException", "ClassCastException",
             "NegativeArraySizeException", "ArrayStoreException", "OutOfMemoryError", "ExceptionInInitializerError", "NoClassDefFoundError");
 
@@ -62,7 +62,7 @@ public class Runner {
         }
     }
 
-    record Result(String kind, String text, String error, BitSet ran) {}
+    record Result(String kind, String text, String error, BitSet ran, boolean machine) {}
 
     static Map<String, byte[]> compile(String blob, StringBuilder errors) {
         List<Source> sources = new ArrayList<>();
@@ -113,7 +113,7 @@ public class Runner {
             boolean library = at.length > 0 && (at[0].getModuleName() != null) && !(root.getClass().getClassLoader() instanceof Loader);
             kind = library || MACHINE.contains(root.getClass().getSimpleName()) ? "implicit" : "throw";
         }
-        return new Result(kind, text, end == null ? "" : end.toString(), zz.P.ran());
+        return new Result(kind, text, end == null ? "" : end.toString(), zz.P.ran(), zz.P.machine());
     }
 
     static String b64(String s) {
@@ -180,7 +180,7 @@ public class Runner {
                         if (r.text.equals(now.text)) {
                             continue;                      // nothing changed, or only the end of the program after the line
                         }
-                        int kind = r.kind.equals("ok") || !r.text.isEmpty() ? 0 : r.kind.equals("throw") ? 1 : r.kind.equals("implicit") ? 2 : 3;
+                        int kind = r.kind.equals("ok") || !r.text.isEmpty() ? r.machine == now.machine ? 0 : 2 : r.kind.equals("throw") ? 1 : r.kind.equals("implicit") ? 3 : 4;
                         if (kind < best[g]) {
                             best[g] = kind;
                             found[g] = mark + ":" + way + ":" + KINDS[kind] + ":" + from[0] + ":" + from[1] + ":" + b64(r.text.isEmpty() ? r.error : r.text);

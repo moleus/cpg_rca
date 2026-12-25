@@ -84,6 +84,7 @@ class Shrinker:
 
     def fails(self, files, equal=False):
         """Is the error still there?"""
+        files = {p: gen.watch(s) for p, s in files.items()}
         key = hash(tuple(sorted(files.items())))
         if key in self.tried and not equal:
             return False

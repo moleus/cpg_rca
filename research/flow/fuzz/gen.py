@@ -1016,7 +1016,7 @@ class Gen:
         if self.chance(0.1) and scalar(E) and E != "boolean":
             s += ".sorted()"
         if self.chance(0.1):
-            s += ".peek(%s -> zz.P.step())" % x
+            s += ".peek(%s -> { })" % x
         e = self.convert(k, x, E, T) or self.gen(k, T, d - 1)
         if d > 0 and self.chance(0.4) and scalar(T):
             e = self.combine(T, e, self.gen(k, T, d - 1))
@@ -2847,6 +2847,7 @@ def program(seed, off=()):
         for y in sorted(set(re.findall(r"(?<![.\w])(?:Leaf|Pair|Other)\d+\b", body)) & set(g.places)):
             if t.name != g.places[y][1]:
                 lines.append("import %s.%s.%s;" % (g.places[y] + (y,)))
+        body = watch(body)
         text = "package %s;\n\n%s%s\n" % (t.package, "".join(x + "\n" for x in lines), body)
         files["%s/%s.java" % (t.package.replace(".", "/"), t.name)] = indent(text)
     return files, g.used
@@ -2896,6 +2897,12 @@ def narrow(g, t, body, others, near):
     return body
 
 
+def watch(text):
+    """Every catch tells the runner what it caught."""
+    text = re.sub(r" ?zz\.P\.caught\(\w+\);", "", text)
+    return re.sub(r"(catch \([^()]+ (\w+)\) \{)", r"\1 zz.P.caught(\2);", text)
+
+
 def indent(text):
     out, depth = [], 0
     for line in text.split("\n"):
@@ -2908,7 +2915,7 @@ def indent(text):
 
 
 VALUE = re.compile(r"zz\.P\.(?:[ijzscdo]|init)\((\d+), ")
-SOLID = re.compile(r"zz\.P\.(?:enter\(\d+\)|step\(\)); ?")
+SOLID = re.compile(r" ?zz\.P\.caught\(\w+\);|zz\.P\.(?:enter\(\d+\)|step\(\)); ?")
 
 
 def plain(text):
