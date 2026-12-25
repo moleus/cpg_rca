@@ -239,7 +239,7 @@ def work(command, out, records, extra, zips):
 
 def merge(folder, sources):
     rows = collections.defaultdict(list)
-    for f in [f for s in sources for f in sorted(Path(s).rglob("*.json"))]:
+    for f in [f for s in sources for f in sorted(Path(s).rglob("*-*.json"))]:                  # Project-number.json
         r = json.loads(f.read_text())
         for name, (n, place, read) in r["places"].items():
             rows[name].append([r["name"], r["hard"], n, place, read, *r["kind"]])

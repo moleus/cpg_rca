@@ -1,4 +1,4 @@
-do=rank
+do=report
 tests=
-ranks=51832890954
-run=3
+ranks=51832890954 51843582023
+run=4
