@@ -24,6 +24,8 @@ def descriptions(keys):
                     out |= {x["key"]: x["fields"]["description"] or "" for x in json.load(h)["issues"]}
                 break
             except Exception:
+                if attempt == 5:
+                    raise
                 time.sleep(5 * 2 ** attempt)
         time.sleep(1)
     return out
