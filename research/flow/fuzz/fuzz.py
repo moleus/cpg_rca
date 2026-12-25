@@ -254,8 +254,8 @@ def replay(path, opts):
     pruning keeps, the errors."""
     out = open(opts["out"], "w") if "out" in opts else sys.stdout
     until = time.time() + float(opts.get("seconds", 1e9))
-    for line in gzip.open(path, "rt"):
-        if time.time() > until:
+    for count, line in enumerate(gzip.open(path, "rt")):
+        if time.time() > until or count >= int(opts.get("most", 10 ** 9)):
             break
         x = json.loads(line)
         try:

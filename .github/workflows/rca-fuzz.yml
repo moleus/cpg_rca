@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  # research/flow/RANDOM: from=, minutes=, machines= (at most 6), probe= (1: with fuzz/probe.patch, half: on the machines with an even number), faults= (minutes), off= (constructs that are switched off), task= (run, reduce, faults, coverage)
+  # research/flow/RANDOM: from=, minutes=, machines= (at most 6), probe= (1: with fuzz/trial.py, half: on the machines with an even number), faults= (minutes), off= (constructs that are switched off), task= (run, reduce, faults, coverage)
   plan:
     runs-on: ubuntu-24.04
     outputs:
@@ -54,13 +54,12 @@ jobs:
           mkdir -p out classes keep
           export FUZZ_CLASSES=$PWD/classes
           if [ "${probe:-0}" = 1 ] || [ "${probe:-0}" = half -a $((${{ matrix.machine }} % 2)) = 0 ]; then       # a copy of the graph with trial corrections of the causes that are already known
-            mkdir -p probe && cp -r research probe/
-            patch -d probe -p1 < research/flow/fuzz/probe.patch
-            export FUZZ_FLOW=$PWD/probe/research/flow
+            python research/flow/fuzz/trial.py probe | tee out/trial.txt
+            export FUZZ_FLOW=$PWD/probe/flow
           fi
           javac -d classes research/flow/fuzz/Runner.java research/flow/fuzz/zz/P.java
           if [ ${{ matrix.machine }} = 0 ]; then       # the marks of the programs are proved by execution, then the graph is checked on them
-            python research/flow/cases/run_cases.py 30 31 32 > out/run_cases.txt 2>&1 || true
+            python research/flow/cases/run_cases.py 50 51 52 53 > out/run_cases.txt 2>&1 || true
             python research/flow/check_cases.py > out/check_cases.txt 2>&1 || true
             [ -z "$FUZZ_FLOW" ] || python $FUZZ_FLOW/check_cases.py > out/check_cases_probe.txt 2>&1 || true
           fi
@@ -75,7 +74,7 @@ jobs:
           fi
           if [ "${faults:-0}" != 0 ]; then             # minutes to put errors into the graph code and look whether the programs find them
             for i in 0 1 2 3; do
-              python research/flow/fuzz/faults.py keep/${{ matrix.machine }}-$i.gz $((${{ matrix.machine }} * 4 + i)) $((${machines:-6} * 4)) out/faults-${{ matrix.machine }}-$i.jsonl \
+              env -u FUZZ_FLOW python research/flow/fuzz/faults.py keep/${{ matrix.machine }}-$i.gz $((${{ matrix.machine }} * 4 + i)) $((${machines:-6} * 4)) out/faults-${{ matrix.machine }}-$i.jsonl \
                 seconds=$((faults * 60)) 2> out/faults-${{ matrix.machine }}-$i.txt &
             done
             wait

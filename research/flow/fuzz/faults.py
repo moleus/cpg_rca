@@ -61,7 +61,7 @@ def mutants():
 
 
 def replay(flow, kept, out):
-    p = subprocess.run([sys.executable, str(HERE / "fuzz.py"), "replay", kept, "out=" + out], env={**os.environ, "FUZZ_FLOW": str(flow)}, capture_output=True, text=True, timeout=1200)
+    p = subprocess.run([sys.executable, str(HERE / "fuzz.py"), "replay", kept, "out=" + out, "most=150"], env={**os.environ, "FUZZ_FLOW": str(flow)}, capture_output=True, text=True, timeout=1200)
     return {r["seed"]: r for r in map(json.loads, open(out))} if p.returncode == 0 else None
 
 
