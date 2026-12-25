@@ -1,9 +1,9 @@
-from=1000000
-minutes=20
-shrink=6
-machines=2
-probe=half
+from=200000000
+minutes=25
+shrink=8
+machines=4
+probe=0
 faults=0
-calls=1
+calls=0
 off=G1
 task=run

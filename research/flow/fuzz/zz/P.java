@@ -114,6 +114,27 @@ public final class P {
         return now(k) ? !v : v;
     }
 
+    /* A boxed value stays boxed: with the primitive result the compiler would choose another overload than without the probe. */
+    public static Integer i(int k, Integer v) {
+        return now(k) && v != null ? (Integer) i(k, (int) v) : v;
+    }
+
+    public static Long j(int k, Long v) {
+        return now(k) && v != null ? (Long) j(k, (long) v) : v;
+    }
+
+    public static Double d(int k, Double v) {
+        return now(k) && v != null ? (Double) d(k, (double) v) : v;
+    }
+
+    public static Character c(int k, Character v) {
+        return now(k) && v != null ? (Character) c(k, (char) v) : v;
+    }
+
+    public static Boolean z(int k, Boolean v) {
+        return now(k) && v != null ? (Boolean) z(k, (boolean) v) : v;
+    }
+
     public static String s(int k, String v) {
         return now(k) ? how == 0 ? v + "~" : how == 1 ? "" : "#" + v : v;
     }
