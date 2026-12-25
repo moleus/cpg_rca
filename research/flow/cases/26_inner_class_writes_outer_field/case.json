@@ -1,0 +1,1 @@
+{"feature": "inner class writing an outer field", "comment": "non-static inner class assigns a field of the enclosing object"}

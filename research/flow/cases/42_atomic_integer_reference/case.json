@@ -1,0 +1,1 @@
+{"feature": "AtomicInteger and AtomicReference", "comment": "atomic holders updated by one method and read by another"}

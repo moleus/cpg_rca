@@ -1,0 +1,1 @@
+{"feature": "equals and hashCode used by a map lookup", "comment": "lookup result depends on equals and hashCode; a case-insensitive key is found only if both agree"}

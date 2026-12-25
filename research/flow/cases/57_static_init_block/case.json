@@ -1,0 +1,1 @@
+{"feature": "static initializer block", "comment": "table filled by class initialization, read by a static method"}

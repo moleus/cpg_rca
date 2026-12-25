@@ -1,0 +1,1 @@
+{"feature": "inherited field and method", "comment": "subclass writes an inherited field read by an inherited method"}

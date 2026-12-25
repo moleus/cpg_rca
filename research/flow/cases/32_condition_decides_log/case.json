@@ -1,0 +1,1 @@
+{"feature": "condition that decides whether the log runs", "comment": "printed text is constant; only the guard depends on the earlier write"}

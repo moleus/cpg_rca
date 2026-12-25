@@ -1,0 +1,1 @@
+{"feature": "lambda captured variable", "comment": "local captured by a lambda that is invoked inside the log call"}

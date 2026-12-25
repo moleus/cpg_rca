@@ -1,0 +1,1 @@
+{"feature": "collection obtained by a getter and changed", "comment": "caller mutates the set returned by a getter"}

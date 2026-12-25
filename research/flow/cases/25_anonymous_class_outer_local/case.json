@@ -1,0 +1,1 @@
+{"feature": "anonymous class reading an outer local", "comment": "anonymous class captures a parameter and a local"}

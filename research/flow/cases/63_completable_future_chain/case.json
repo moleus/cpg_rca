@@ -1,0 +1,1 @@
+{"feature": "CompletableFuture chain", "comment": "value completed in one method flows through thenApply stages"}

@@ -1,0 +1,1 @@
+{"feature": "configuration object with string keys", "comment": "set in one class, get in another; the NOT needs string-key sensitivity"}

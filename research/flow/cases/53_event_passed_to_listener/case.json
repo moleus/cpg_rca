@@ -1,0 +1,1 @@
+{"feature": "event object passed to a listener", "comment": "event built by the publisher reaches the listener registered earlier"}

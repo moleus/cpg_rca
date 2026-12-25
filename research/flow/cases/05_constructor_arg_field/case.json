@@ -1,0 +1,1 @@
+{"feature": "constructor argument stored in a field", "comment": "literal passed to a constructor, stored, read by a getter"}

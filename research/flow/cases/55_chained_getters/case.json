@@ -1,0 +1,1 @@
+{"feature": "chained getters", "comment": "write through one getter chain, read through the same chain"}

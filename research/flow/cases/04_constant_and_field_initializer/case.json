@@ -1,0 +1,1 @@
+{"feature": "constant and field initializer", "comment": "compile-time constant and instance field initializer; the CAUSE lines are declarations, so the owning method is the class or instance initializer"}

@@ -1,0 +1,1 @@
+{"feature": "watcher triggered by a data change", "comment": "data written under a path fires the watcher registered for that path"}

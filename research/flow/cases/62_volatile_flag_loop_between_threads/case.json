@@ -1,0 +1,1 @@
+{"feature": "volatile fields shared between threads", "comment": "main configures and stops a worker thread that logs"}

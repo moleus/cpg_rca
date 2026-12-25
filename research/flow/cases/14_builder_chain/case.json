@@ -1,0 +1,1 @@
+{"feature": "builder with chained calls, static nested builder", "comment": "value set in one link of a chain reaches the built object"}

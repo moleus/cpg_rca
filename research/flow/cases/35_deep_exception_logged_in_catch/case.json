@@ -1,0 +1,1 @@
+{"feature": "exception created deep and logged in catch", "comment": "message is built in a deep frame from a value of another method"}

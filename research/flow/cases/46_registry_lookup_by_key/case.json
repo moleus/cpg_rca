@@ -1,0 +1,1 @@
+{"feature": "singleton registry looked up by key", "comment": "component registered under a key and fetched from the singleton; the NOT needs key sensitivity"}

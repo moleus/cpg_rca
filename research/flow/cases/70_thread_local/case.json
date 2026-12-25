@@ -1,0 +1,1 @@
+{"feature": "ThreadLocal", "comment": "value set in the context of the thread and read later"}

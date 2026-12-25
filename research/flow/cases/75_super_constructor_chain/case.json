@@ -1,0 +1,1 @@
+{"feature": "superclass constructor chain", "comment": "literal passed with super() into an inherited field"}

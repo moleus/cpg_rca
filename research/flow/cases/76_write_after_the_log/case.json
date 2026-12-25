@@ -1,0 +1,1 @@
+{"feature": "write that happens after the log", "comment": "the later write to the same field cannot reach the earlier read; the NOT needs flow sensitivity"}
