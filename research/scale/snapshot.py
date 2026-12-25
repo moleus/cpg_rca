@@ -44,6 +44,7 @@ class Snapshot:
                 self.m_type.append(tid)
                 self.type_methods[tid].setdefault(m[M_NAME], []).append(mid)
         self.first_type = first_type
+        self.small = {x for x in (t[0].rsplit("$", 1)[-1] for _, f in files for t in f[2]) if x[:1].islower()}   # classes named against the custom
         self.n = len(self.m_file)
         self.names = [{} for _ in files]       # per-file memo: simple name -> tid
         self.packages = [f[1][0] for f in files]
@@ -55,6 +56,8 @@ class Snapshot:
                     wild.append(name)
                 elif not static:
                     exact[name.rsplit(".", 1)[-1]] = name
+                elif "$".join(name.rsplit(".", 1)) in self.type_id:      # a nested class can be imported as a static member
+                    exact.setdefault(name.rsplit(".", 1)[-1], name)
             self.imports.append((exact, wild))
         self.supers = [None] * len(self.types)
         self.subs = defaultdict(list)
@@ -90,7 +93,7 @@ class Snapshot:
     def resolve_type(self, name, tid):
         """Type id for a name written inside type tid, or -1 when it is not a project type."""
         name = name.rstrip("[]")
-        if not name or name[0].islower() and "." not in name:
+        if not name or name[0].islower() and "." not in name and name not in self.small:
             return -1
         fi = self.types[tid][0]
         memo = self.names[fi]
@@ -106,7 +109,7 @@ class Snapshot:
         head, _, tail = name.partition(".")
         package = self.packages[fi]
         prefix = package + "." if package else ""
-        if head[:1].islower():
+        if head[:1].islower() and head not in self.small:
             parts = name.split(".")
             for i, p in enumerate(parts):
                 if p[:1].isupper():
@@ -261,7 +264,7 @@ class Snapshot:
             f = self.field(tid, recv[1:])
             if f:
                 return self.resolve_type(f[1], f[0])
-            return self.resolve_type(recv[1:], tid) if recv[1:2].isupper() else -1
+            return self.resolve_type(recv[1:], tid) if recv[1:2].isupper() or recv[1:] in self.small else -1
         if c == "#":
             i = int(recv[1:])
             return results[i] if 0 <= i < len(results) else -1

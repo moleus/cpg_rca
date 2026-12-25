@@ -440,7 +440,7 @@ def batch(out, paths):
         r = study(store, n)[0]
         print(n, r["seconds"], "s", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss >> 10, "MB", flush=True)
         return r
-    rs = split(names, os.cpu_count(), work)
+    rs = split(names, int(os.environ.get("BENCH_JOBS") or os.cpu_count()), work)
     Path(out).write_text(json.dumps(rs))
     print(summary(rs, {}) if rs else "no bugs")
 

@@ -1,0 +1,4 @@
+{
+ "feature": "the name of a class begins with a small letter; its static block fills a table",
+ "comment": "the name of a class begins with a small letter; its static block fills a table; found on real bugs of Defects4J, 25.12.2026"
+}

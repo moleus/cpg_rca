@@ -31,6 +31,7 @@ jobs:
       - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
       - env:
           GH_TOKEN: ${{ github.token }}
+          BENCH_JOBS: ${{ contains(fromJSON('["apache-hive", "apache-hadoop", "apache-flink"]'), matrix.pack) && '2' || '4' }}
         run: |
           gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n 'fixtures-${{ matrix.pack }}' -D packs
           mkdir -p out state

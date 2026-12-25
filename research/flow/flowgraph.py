@@ -53,8 +53,13 @@ JDK = {"List": "Collection Iterable", "Set": "Collection Iterable", "SortedSet":
        "URLClassLoader": "ClassLoader", "Exception": "Throwable", "RuntimeException": "Exception Throwable", "IOException": "Exception Throwable", "Error": "Throwable", "Comparator": "", "Iterable": "", "Iterator": "",
        "Runnable": "", "Callable": "", "Comparable": "", "Serializable": "", "Cloneable": "", "Map": "", "Entry": "", "Date": "", "Calendar": "", "Class": "", "File": "",
        "StringBuilder": "CharSequence Appendable", "StringBuffer": "CharSequence Appendable", "BigDecimal": "Number", "BigInteger": "Number", "Locale": "", "TimeZone": ""}
-KEEP = {"iterator", "stream", "entrySet", "filter", "sorted", "entry", "subList", "listIterator", "descendingMap", "tailMap", "headMap", "parallelStream",
+KEEP = {"descendingSet", "tailSet", "headSet", "subSet", "subMap", "clone", "keys", "elements", "unordered", "sequential", "parallel", "iterator", "stream", "entrySet", "filter", "sorted", "entry", "subList", "listIterator", "descendingMap", "tailMap", "headMap", "parallelStream",
         "firstEntry", "lastEntry", "floorEntry", "distinct", "limit", "skip", "peek", "descendingIterator"}
+ELEMENT = {"get", "next", "previous", "peek", "poll", "pop", "first", "last", "element", "getKey", "getValue", "take", "remove", "firstKey", "lastKey", "floorKey",
+           "ceilingKey", "lowerKey", "higherKey", "pollFirst", "pollLast", "getFirst", "getLast", "peekFirst", "peekLast", "removeFirst", "removeLast", "floor",
+           "ceiling", "higher", "lower", "getOrDefault", "computeIfAbsent", "computeIfPresent", "compute", "merge", "putIfAbsent", "put", "join", "call", "apply", "orElse",
+           "orElseGet", "orElseThrow", "set", "getAndSet", "nextElement", "getNow", "elementAt", "firstElement", "lastElement", "getUnchecked", "load", "findFirst",
+           "findAny", "min", "max", "newInstance", "cast", "getPlain", "getAcquire", "updateAndGet", "getAndUpdate", "invoke", "execute", "submit"}
 KEYED = {"get", "containsKey", "contains", "remove", "put", "indexOf", "equals", "add", "computeIfAbsent", "computeIfPresent", "compute", "merge", "putIfAbsent",
          "getOrDefault", "hash", "assertEquals", "removeAll", "retainAll"}
 PART = ("get", "compute", "peek", "first", "last", "values", "key", "next", "element", "put", "poll", "as")
@@ -337,9 +342,13 @@ class FlowGraph:
         return self.found_memo[key]
 
     def line(self, tid):
-        """The type and its project supertypes, nearest first."""
+        """The type and its project supertypes: the classes first, as the language looks a method up, then the interfaces, nearest first."""
         if tid not in self.up_memo:
-            out, queue = {tid: None}, [tid]
+            out, t = {}, tid
+            while t is not None and t not in out:
+                out[t] = None
+                t = next((u for u in self.s._supers(t) if self.s.type_facts(u)[1] != "interface"), None)
+            queue = list(out)
             while queue:
                 for u in self.s._supers(queue.pop(0)):
                     if u not in out:
@@ -1045,7 +1054,7 @@ class FlowGraph:
                     f = self.own_field(t, rest) if t >= 0 else -1
                     if f >= 0:
                         return s.type_facts(f)[5][rest], self.parsed[s.types[f][0]][2].get((s.types[f][1], rest), ()), f
-            return (rest, (), tid) if c == "?" and rest[:1].isupper() and not CONSTANT.fullmatch(rest) else none
+            return (rest, (), tid) if c == "?" and (rest[:1].isupper() or rest in s.small) and not CONSTANT.fullmatch(rest) else none
         if c == "=":
             F = self.facts(mid)
             if F.types.get(rest):
@@ -1116,6 +1125,7 @@ class FlowGraph:
                 got = self.inferred(mid, call, t, var, depth)
                 if got[0]:
                     return got[0] + name[len(var):], got[1], got[2]
+                return self.parsed[s.m_file[t]][4][None, s.m_local[t], var][0] + name[len(var):], (), at
             elif self.bound(var, at, -1) and call.where not in ("", "^"):
                 r = self.typed(mid, call.where, depth + 1)
                 rt = self.named(r[0], r[2], mid) if r[0] and r[2] >= 0 else -1
@@ -1140,10 +1150,11 @@ class FlowGraph:
         if args:
             if call.name in KEEP and (call.name != "peek" or name.endswith("Stream")):
                 return name, args, at
-            pick = args[0] if call.name in ("keySet", "getKey", "firstKey", "lastKey") else args[-1]
-            if call.name in ("values", "keySet"):
+            pick = args[0] if call.name in ("keySet", "getKey", "firstKey", "lastKey", "floorKey", "ceilingKey", "lowerKey", "higherKey") else args[-1]
+            if call.name in ("values", "keySet", "navigableKeySet") or call.name == "get" and name.endswith("Multimap"):
                 return "Collection", (pick,), at
-            return pick[0], pick[1], at
+            if call.name in ELEMENT:
+                return pick[0], pick[1], at
         return none
 
     # ---------- who changes what ----------

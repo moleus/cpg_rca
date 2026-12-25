@@ -82,6 +82,7 @@ def possible(graph, roots, absent, seen=()):
             front += graph.groups[g]
         if s.m(m)[M_NAME] == "<init>":
             create(home)
+        new = {home} | load.reads.get(m, set()) | graph.made_in(m)
         for t in graph.made_in(m):
             create(t)
             front += graph.entries(t)                 # the library can call what a new object overrides
@@ -91,7 +92,6 @@ def possible(graph, roots, absent, seen=()):
             for t in graph.reflected_in[fi]:
                 for u in graph.tree(t):
                     create(u)
-        new = {home} | load.reads.get(m, set())
         while new:
             t = new.pop()
             if t not in classes:
