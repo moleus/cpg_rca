@@ -1,0 +1,4 @@
+{
+ "feature": "comments stand between the arguments of a constructor call",
+ "comment": "comments stand between the arguments of a constructor call; found on real bugs of Defects4J, 25.12.2026"
+}

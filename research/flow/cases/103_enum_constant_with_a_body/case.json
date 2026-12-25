@@ -1,0 +1,4 @@
+{
+ "feature": "an enum constant has arguments and a body",
+ "comment": "an enum constant has arguments and a body; found on real bugs of Defects4J, 25.12.2026"
+}

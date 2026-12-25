@@ -1,0 +1,4 @@
+{
+ "feature": "a project stream is wrapped by library streams and handed to another class",
+ "comment": "a project stream is wrapped by library streams and handed to another class; found on real bugs of Defects4J, 25.12.2026"
+}

@@ -1,0 +1,4 @@
+{
+ "feature": "an overload with other parameter types is declared in the parent class",
+ "comment": "an overload with other parameter types is declared in the parent class; found on real bugs of Defects4J, 25.12.2026"
+}

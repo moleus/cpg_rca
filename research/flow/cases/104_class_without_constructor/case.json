@@ -1,0 +1,4 @@
+{
+ "feature": "a class has no constructor: its field initializers and the constructor of the parent run",
+ "comment": "a class has no constructor: its field initializers and the constructor of the parent run; found on real bugs of Defects4J, 25.12.2026"
+}
