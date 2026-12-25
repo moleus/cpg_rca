@@ -33,6 +33,7 @@ jobs:
           python-version: '3.12'
       - name: Types of the JDK 8 and 21
         run: |
+          mkdir -p out
           python research/flow/jdkgen.py out/jdk.zip "$JAVA_HOME_21_X64"/jmods/*.jmod "$JAVA_HOME_8_X64"/jre/lib/rt.jar
           ls -l out/jdk.zip
           cd research/flow && time python -c "import jdk; t = jdk.table(); [t.get(p + '.' + n) for p, ns in t.names.items() for n in ns]"
