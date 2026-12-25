@@ -1719,6 +1719,8 @@ class FlowGraph:
         for i, c in F.calls.items():
             if done <= c.line < line:
                 self.failure(mid, i, cost + STEP["before"] - STEP["raise"], up)
+                if c.name != "<init>":                       # a call on null does not happen
+                    self.atoms(mid, c.recv, cost + STEP["before"], up)
         for d in F.risky:
             if done <= d.line < line:
                 self.atoms(mid, d.atoms, cost + STEP["before"], up)
