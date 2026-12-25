@@ -27,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           sparse-checkout: |
             research/scale
             research/flow
@@ -50,6 +51,13 @@ jobs:
         run: D4J_HOME="$RUNNER_TEMP/defects4j" python research/flow/javac/check.py dump out ${{ matrix.part }}/4 packs/*/*.zip
       - name: Compare
         run: BENCH_STATE=state python research/flow/javac/check.py compare out ${{ matrix.part }}/4 packs/*/*.zip
+      - name: Compare the graph of the merged branch, the same targets of javac
+        run: |
+          BASE=$(sed -n 's/^base=//p' research/flow/javac/GATE)
+          mkdir -p base out/before && git archive "$BASE" research/flow research/scale | tar x -C base
+          rm -rf base/research/flow/javac && cp -R research/flow/javac base/research/flow/javac
+          cp out/*.jsonl out/before/
+          BENCH_STATE=state-before python base/research/flow/javac/check.py compare out/before ${{ matrix.part }}/4 packs/*/*.zip
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -75,11 +83,17 @@ jobs:
         with:
           pattern: javac-*
           path: out
-      - run: python research/flow/javac/check.py table out
+      - name: Tables before and after
+        run: |
+          mkdir before && for d in out/javac-*; do mv "$d/before" "before/$(basename $d)"; done
+          python research/flow/javac/check.py table before > /dev/null
+          python research/flow/javac/check.py table out
       - uses: actions/upload-artifact@v4
         with:
           name: javac-table
           path: |
             out/summary.txt
             out/found.jsonl.gz
+            before/summary.txt
+            before/found.jsonl.gz
           retention-days: 30

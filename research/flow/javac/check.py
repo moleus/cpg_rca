@@ -297,7 +297,7 @@ class Bug:
 
     def unknown(self):
         """Calls whose receiver has an unknown type: the graph takes every method with the name."""
-        for (u, i), (n, old_limit) in self.graph.unknown_calls.items():
+        for (u, i), (n, old_limit) in getattr(self.graph, "unknown_calls", {}).items():
             side = "test " if self.snap.path(u).startswith("T/") else ""
             self.count[side + "calls on a receiver of unknown type"] += n > 0
             self.count[side + "calls on a receiver of unknown type: targets"] += n
