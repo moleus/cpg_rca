@@ -30,13 +30,38 @@ All 13 predictions of the theory and both tests hold by their own refutation rul
 
 Panel of the earlier graph atlas, 144 hard bugs: text 32, graph 40 (+9/-1, p = 0.02). The best hand written rule there had +5/-0.
 
+Without the 249 reports whose stack or log lines changed after filing (2,426 bugs with something observed): 636 -> 706 (+160/-90, p = 1e-5).
+
+## A language model reads 30 candidates (600 sealed bugs, one call of a small model per bug)
+
+| hits of 600 | Top-1 | Top-3 | Top-5 | Top-10 | cause among the 30 |
+|---|---:|---:|---:|---:|---:|
+| BM25 | 21 | 36 | 48 | 76 | |
+| walk with restart, calls and field data flow | 21 | 47 | 64 | 113 | |
+| the model names methods from memory | 24 | 57 | 73 | 98 | |
+| text ranker | 45 | 95 | 122 | 171 | 247 |
+| graph ranker | 55 | 111 | 141 | 194 | 268 |
+| text list, read by the model | 110 | 151 | 168 | 202 | 247 |
+| graph list, read by the model | 124 | 168 | 191 | 226 | 268 |
+| graph list with a line about the graph link | 115 | 164 | 188 | 223 | 268 |
+| both lists in turn, read by the model | 112 | 164 | 188 | 222 | 265 |
+
+Registered comparison, graph list with the line against the text list: Top-5 +44/-24, p = 0.02; Top-10 +45/-24, p = 0.015, 95% interval over
+projects +1.2 to +6.0 points. The line itself adds nothing. The gain comes from candidates that the text ranker does not offer, as the theory
+says for a reader that sees the whole list.
+
 ## Development: 7 repositories, 2,454 hard bugs, leave one repository out
 
 Text 707, graph 768 in Top-10 (+159/-98, p = 2e-4). What did not improve on the graph list (Top-10, all p > 0.05):
 softmax losses instead of LambdaRank; a two level model of near and far causes; weighted sums of the rankers; history of single methods and
 links through earlier common changes (729 against 710 for the text list, +78/-59, p = 0.12); removing order of execution.
 
+Training on 36 repositories in six folds instead of six repositories: development bugs 720 -> 798 (+151/-73, p = 2e-7, 7 of 7 projects),
+the 29 other repositories 1048 -> 1103 (+178/-123, p = 0.002). These labels were already read, so this is not a second blind test.
+
 ## Files
+
+`results/`: ranks of every sealed bug and variant. `llm/`: answers of the model.
 
 `javafacts.py`, `snapshot.py`, `slices.py`, `observe.py`, `features.py`, `evolution.py`, `project.py`: tables of candidates.
 `train.py`, `stack.py`: rankers. `evaluate.py`, `table.py`, `predictions.py`, `relations.py`, `rare.py`: tests and tables.
