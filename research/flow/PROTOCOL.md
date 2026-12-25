@@ -27,6 +27,10 @@ Note, 18:10 MSK. In run 51792636498 nine tables (parts of Hive and Flink, both d
 machine. These tables are computed again with the same graph, one or two processes on a machine; the finished ones are kept. The training starts only when `complete.py` finds every
 development service and the test bugs. No ranks were computed or seen.
 
+Note, 21:52 MSK. The recount (runs 51792636498, 51804232579, 51809546504) was stopped before any training: no ranks were computed or seen. 132 new programs showed 29 defects of the
+graph (`research/rca-constructs-2026-12-25`), among them conditions of `&&`, `||` and `?:`. The recount starts again, once, when the correctness checks are finished; the expectations
+above stay as they are.
+
 # Rules written before the last-stage run (2026-12-25, 15:21 MSK)
 
 Question: does the repaired graph find the cause when it is used as intended, first to remove what did not run, then to order the rest. `last.py`, 818 bugs of Defects4J.
