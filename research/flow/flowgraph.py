@@ -4,6 +4,7 @@ Nodes: ('L', method, variable, up)  value of a local variable or parameter      
        ('R', method)  returned value     ('C', method, call, up)  result of a call     ('M', method, k)  what the method puts into parameter k
        ('X', method)  exceptions that leave the method                              ('E', method)  why the method runs at all
        ('G', group)   one of many methods that a library or the language can call    ('H', library)  the same, for objects the library was given earlier
+       ('K', group)   why a method of the group runs      ('P', group, k)  what the group gets as parameter k
 `up` is False inside a method entered through its result: its parameters then lead back only to the call it was entered from.
 """
 
@@ -130,12 +131,14 @@ class FlowGraph:
                 if ti >= 0:
                     found = [snap.resolve_type(x, snap.first_type[fi] + ti) for x in names]
                     self.marks[snap.first_type[fi] + ti] = [x for x in found if x >= 0]
+        self.settled, self.field_memo, self.place_memo, self.type_memo = False, {}, {}, {}
         self.maybe, self.library_methods, self.made_memo, self.entry_memo, self.reach_memo = [], None, {}, {}, {}
         self.imported = {name for exact, _ in snap.imports for name in exact.values()}
         self.asked, self.pending = defaultdict(set), []   # library type -> (method, arity) that the project calls on it
         for mid in range(snap.n):
             self.resolve(mid)
         self.guess_supertypes()
+        self.settled = True                    # every call has its targets: what is found out from now on can be kept
         self.keep_callbacks()
         self.open_libraries()
         self.implicit = defaultdict(list)      # constructor -> field initializers of its class and the constructor of the superclass
@@ -815,19 +818,21 @@ class FlowGraph:
 
     # ---------- names ----------
     def own_field(self, tid, name):
-        seen, queue = {tid}, [tid]
-        while queue:
-            t = queue.pop(0)
-            if name in self.s.type_facts(t)[5]:
-                return t
-            for s in self.s._supers(t):
-                if s not in seen:
-                    seen.add(s)
-                    queue.append(s)
-        return -1
+        key = (tid, name)
+        if key not in self.field_memo:
+            self.field_memo[key] = next((t for t in self.line(tid) if name in self.s.type_facts(t)[5]), -1)
+        return self.field_memo[key]
 
     def place(self, mid, recv, name):
         """('F', (type, name)) or ('L', method, name) for a name that is not a local of the method."""
+        if not self.settled:
+            return self.find_place(mid, recv, name)
+        key = (mid, recv, name)
+        if key not in self.place_memo:
+            self.place_memo[key] = self.find_place(mid, recv, name)
+        return self.place_memo[key]
+
+    def find_place(self, mid, recv, name):
         tid = self.s.m_type[mid]
         if recv != "":
             t = self.type_of(mid, recv)
@@ -913,6 +918,14 @@ class FlowGraph:
 
     def typed(self, mid, recv, depth=0):
         """(type name as written, its type arguments, class where the name is written)."""
+        if not self.settled or depth:
+            return self.find_type(mid, recv, depth)
+        key = (mid, recv)
+        if key not in self.type_memo:
+            self.type_memo[key] = self.find_type(mid, recv, 0)
+        return self.type_memo[key]
+
+    def find_type(self, mid, recv, depth):
         s, tid = self.s, self.s.m_type[mid]
         none = ("", (), -1)
         if depth > 8 or recv == "!":
@@ -1246,7 +1259,7 @@ class FlowGraph:
         return {m: c for m, c in out.items() if c < self.cost.get(m, 1e9)}
 
     def push(self, node, cost):
-        if self.only is not None and node[0] not in "FHG" and node[1] not in self.only:
+        if self.only is not None and node[0] not in "FHGKP" and node[1] not in self.only:
             return
         if cost < self.best.get(node, 1e9):
             self.best[node] = cost
@@ -1422,13 +1435,25 @@ class FlowGraph:
         self.changes(("L", mid, name), self.changed.get((mid, name), ()), cost, up)
         if up and name in F.params:
             k = F.params.index(name)
-            sites = self.sites(mid)
-            for c, i in sites:
-                args = self.facts(c).calls[i].args if i in self.facts(c).calls else ()
-                if args:
-                    step = cost + STEP["caller"] + 0.5 * math.log2(len(sites))
-                    self.touch(c, step)
-                    self.atoms(c, args[min(k, len(args) - 1)], step, True)
+            sites, groups = self.sites(mid)
+            self.given(sites, k, cost)
+            for g in groups:
+                self.push(("P", g, k), cost)
+
+    def given(self, sites, k, cost):
+        """Arguments number k of these calls."""
+        for c, i in sites:
+            args = self.facts(c).calls[i].args if i in self.facts(c).calls else ()
+            if args:
+                step = cost + STEP["caller"] + 0.5 * math.log2(len(sites))
+                self.touch(c, step)
+                self.atoms(c, args[min(k, len(args) - 1)], step, True)
+
+    def go_P(self, cost, g, k):
+        self.given([x for x in self.group_callers[g] if x[0] not in self.barred], k, cost)
+
+    def go_K(self, cost, g):
+        self.entered_from([x for x in self.group_callers[g] if x[0] not in self.barred], cost)
 
     def go_F(self, cost, field):
         self.fields[field] = cost
@@ -1461,9 +1486,14 @@ class FlowGraph:
                 self.changes(("F", f), [w for w in self.writers[f] if len(w) > 3], cost + STEP["field"], True)
 
     def go_E(self, cost, mid):
-        sites = self.sites(mid)
-        if not sites and mid in self.entered:
+        sites, groups = self.sites(mid)
+        if not sites and not groups and mid in self.entered:
             sites = [x for x in self.outer_calls[self.entered[mid]] if x[0] not in self.barred]
+        self.entered_from(sites, cost)
+        for g in groups:
+            self.push(("K", g), cost)
+
+    def entered_from(self, sites, cost):
         for c, i in sites:
             step = cost + STEP["run"] + 0.5 * math.log2(len(sites))
             self.touch(c, step)
@@ -1473,19 +1503,20 @@ class FlowGraph:
             self.push(("E", c), step)
 
     def sites(self, mid):
-        """Calls that can enter the method; only the one in the stack when the stack names it."""
-        all_sites = self.callers.get(mid, []) + [x for g in self.member_of.get(mid, ()) for x in self.group_callers[g]]
+        """Calls that can enter the method, and groups of methods it is called as a part of; only the call in the stack when the stack names it."""
         if mid in self.known:
+            all_sites = self.callers.get(mid, []) + [x for g in self.member_of.get(mid, ()) for x in self.group_callers[g]]
             caller, line, name = self.known[mid]
             mine = [(c, i) for c, i in all_sites if c == caller]
             if not mine:
                 mine = [(caller, i) for i, c in self.facts(caller).calls.items() if c.name == name]
             if mine:
                 near = min(abs(self.facts(c).calls[i].line - line) if i in self.facts(c).calls else 999 for c, i in mine)
-                return [(c, i) for c, i in mine if i in self.facts(c).calls and abs(self.facts(c).calls[i].line - line) == near] or mine
-        if self.real is not None:
-            all_sites = [x for x in all_sites if (x[0], mid) in self.real]
-        return [x for x in all_sites if x[0] not in self.barred] if self.barred else all_sites
+                return [(c, i) for c, i in mine if i in self.facts(c).calls and abs(self.facts(c).calls[i].line - line) == near] or mine, ()
+        direct = [x for x in self.callers.get(mid, ()) if x[0] not in self.barred]
+        if self.real is None:
+            return direct, self.member_of.get(mid, ())
+        return [x for x in direct + [x for g in self.member_of.get(mid, ()) for x in self.group_callers[g]] if (x[0], mid) in self.real], ()
 
     def why(self, node):
         """The chain of nodes from the start to this node."""

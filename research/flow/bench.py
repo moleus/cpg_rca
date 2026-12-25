@@ -107,8 +107,8 @@ class Happened:
         return pair in self.links or self.snap.path(pair[0]).startswith("T/")
 
 
-def study(store, name, detail=False):
-    """The walk of one bug. Returns a small record; with detail also a text."""
+def study(store, name, detail=False, quick=False):
+    """The walk of one bug. Returns a small record; with detail also a text. quick leaves out the walks inside the executed methods."""
     from flowgraph import FlowGraph, starts_of
     from javafacts import F_ABSTRACT, F_CLINIT, F_FIELD, M_END, M_FLAGS, M_NAME, M_START
     from snapshot import Snapshot
@@ -164,18 +164,19 @@ def study(store, name, detail=False):
     good = {m for m in range(snap.n) if not snap.path(m).startswith("T/") and not snap.m(m)[M_FLAGS] & (F_ABSTRACT | F_FIELD)} - skip
     silent = graph.silent()
     inner = {}
-    if ran:
+    if ran and not quick:
         inner = {m: c for m, c in graph.slice(starts, known, barred=barred, only=ran | seen).items() if m in good and m in ran}
     inner_order = sorted((c, m) for m, c in inner.items())
     track = {}
-    if ran:
+    if ran and not quick:
         links = real | {(c, p) for c, ps in graph.implicit.items() for p in ps} | {(p, v) for c, ps in graph.implicit.items() for u, v in real if u == c for p in ps}
         track = {m: c for m, c in graph.slice(starts, known, barred=barred, only=ran | seen | {p for ps in graph.implicit.values() for p in ps}, real=Happened(links, snap)).items() if m in good and m in ran}
+    if ran:
         graph.real = None
         import prune
         import zlib
         roots = [m for m in range(snap.n) if snap.path(m) in homes]
-        for share in (0, 3, 10, 30, 100):
+        for share in (10, 30) if quick else (0, 3, 10, 30, 100):
             logged = {m for m in good if not snap.m(m)[M_FLAGS] & F_CLINIT and zlib.crc32(f"{label(m)}/{len(snap.m(m)[2])}".encode()) % 100 < share}
             kept = prune.possible(graph, roots, logged - ran, logged & ran) & good
             cuts[str(share)] = (len(kept), bool(truth & kept), len(ran & good - kept))
@@ -197,9 +198,9 @@ def study(store, name, detail=False):
         print(json.dumps(r | {"lost": len(lost)}), file=out)
         print("starts", [f"{label(m)}:{line}" for m, line, *_ in starts[:8]], file=out)
         print("cause ", [f"{label(t)} {snap.path(t)}:{snap.m(t)[M_START]} cost {cost.get(t, FAR):.1f}{'' if t in ran or not ran else ' NOT EXECUTED'}" for t in truth], file=out)
-        show = lambda x: x[0] + ":" + (str(x[1]) if x[0] in "HG" else snap.type_facts(x[1][0])[0] + "." + x[1][1] if x[0] == "F" else label(x[1]) + "".join("/" + str(y) for y in x[2:]))
+        show = lambda x: x[0] + ":" + (str(x[1]) if x[0] in "HGKP" else snap.type_facts(x[1][0])[0] + "." + x[1][1] if x[0] == "F" else label(x[1]) + "".join("/" + str(y) for y in x[2:]))
         for t in truth:
-            nodes = [x for x in graph.best if x[0] not in "FHG" and x[1] == t]
+            nodes = [x for x in graph.best if x[0] not in "FHGKP" and x[1] == t]
             if nodes:
                 print("path  ", " < ".join(show(x) for x in graph.why(min(nodes, key=lambda x: graph.best[x]))), file=out)
             elif ran:
@@ -373,8 +374,10 @@ def answer(store, words):
     names = [n for n, (_, size) in store.bugs.items() if n in chosen or command == "all" and size <= store.limit and (not args or n.split("-")[0] in args)
              or command == "misses" and before.get(n, 1) == 0]
     jobs = min(int(os.environ.get("BENCH_JOBS", "3")), len(names)) or 1
-    rs = split(names, jobs, lambda n: study(store, n)[0])
-    print(summary(rs, before) if rs else "no bugs")
+    rs = split(names, jobs, lambda n: study(store, n, quick=command == "quick")[0])
+    print("\n".join(stages(rs)) if command == "quick" else summary(rs, before) if rs else "no bugs")
+    if command == "quick":
+        print("slowest", sorted(((r["seconds"], r["name"]) for r in rs), reverse=True)[:5])
     if command == "all":
         last.write_text(json.dumps(before | {r["name"]: r["place"] for r in rs}))
 
@@ -422,7 +425,7 @@ def batch(out, paths):
     names = sorted(store.bugs)
     rs = split(names, os.cpu_count(), lambda n: study(store, n)[0])
     Path(out).write_text(json.dumps(rs))
-    print(summary(rs, {}))
+    print(summary(rs, {}) if rs else "no bugs")
 
 
 def main():
