@@ -1,0 +1,1 @@
+{"feature": "a method inherited from a library class, called through an interface", "comment": "contains of AbstractList calls get and size of the class"}

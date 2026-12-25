@@ -794,7 +794,10 @@ class FlowGraph(JdkTyping):
         if t >= 0 and not self.declared(t, "iterator", 0) and self.extends_library(t):   # the iterator of the parent calls what is overridden
             return list(dict.fromkeys(self.iteration(t) + self.entries(t)))
         out = self.iteration(t) if t >= 0 else [x for m in self.foreign(self.library(name, at), "iterator", 0) for x in [m] + self.iteration(self.s.m_type[m])]
-        for u in self.held(mid, shape):
+        inside = self.held(mid, shape)                       # behind a library type: any class that was put there
+        if t < 0:
+            inside = list(inside) + [u for u in self.classes(self.library(name, at)) if self.extends_library(u)]
+        for u in inside:
             out = out + self.entries(u)
         return list(dict.fromkeys(out))
 
@@ -1219,6 +1222,8 @@ class FlowGraph(JdkTyping):
         lib = self.library(name, at)
         for u in self.classes(lib):
             if lib not in COMMON or receiver and lib == "Thread":
+                out.append(self.entry_group(u))
+            elif receiver and self.extends_library(u) and not self.declared(u, call, -1):    # the inherited method calls what the class overrides
                 out.append(self.entry_group(u))
             elif not receiver:
                 out.append(self.group([m for x in ("iterator", "size", "toArray", "entrySet", "get", "contains", "isEmpty", "keySet") for m in self.declared(u, x, -1)] + self.iteration(u)))
