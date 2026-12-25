@@ -44,7 +44,7 @@ python -m benchmarks.defects4j.experiment report ranks
 
 The packs (sources, failing lines, fixed methods, methods that ran) are the artifacts `fixtures-d4j-*` of run 51759794931. GitHub deletes them on 24 January 2027.
 
-`python -m benchmarks.defects4j.reference check packs/*.zip` compares the exact output of the graph on 20 bugs with `REFERENCE.json`. The workflow does it too. A change that
+`python -m benchmarks.defects4j.reference check packs/*.zip` compares the exact output of the graph on 20 bugs with `REFERENCE.json`. `.github/workflows/defects4j-reference.yml` does it after every push. A change that
 should not change the result must give "same".
 
 ## Limits

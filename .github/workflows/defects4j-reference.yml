@@ -1,0 +1,26 @@
+name: Defects4J reference
+
+# The exact output of the graph on 20 bugs must stay the same, or REFERENCE.json changes in the same commit.
+on:
+  push:
+    paths: [src/javagraph/**, benchmarks/defects4j/**, .github/workflows/defects4j-reference.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r benchmarks/defects4j/requirements.txt
+      - run: gh run download 51759794931 -R moleus/cpg_rca -p 'fixtures-d4j-*' -D packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python -m benchmarks.defects4j.reference check packs/*/*.zip
