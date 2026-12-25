@@ -562,9 +562,9 @@ def members(f, root):
         n = stack.pop()
         if n.type == "class_literal" and n.named_children:
             named.add(base_type(n.named_children[0]))
-        elif n.type == "string_literal":
-            s = text(n)[1:-1]
-            if CLASS_NAME.fullmatch(s):
+        elif n.type in ("string_literal", "binary_expression"):
+            s = joined(n)
+            if s and CLASS_NAME.fullmatch(s):
                 named.add(s)
         stack.extend(n.named_children)
     return fields, results, limits, {slot for slot, (node, _, _) in enumerate(f.nodes) if node.type == "method_declaration" and any(
@@ -584,6 +584,16 @@ def generic_supers(node):
                 else:
                     out.append(type_args(x))
     return out
+
+
+def joined(n):
+    """Text of a string constant, written in one piece or as a sum."""
+    if n.type == "string_literal":
+        return text(n)[1:-1]
+    if n.type == "binary_expression" and n.child_by_field_name("operator").type == "+":
+        a, b = joined(n.child_by_field_name("left")), joined(n.child_by_field_name("right"))
+        return a + b if a is not None and b is not None else None
+    return None
 
 
 def inside_annotation(n):
