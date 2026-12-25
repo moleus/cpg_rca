@@ -22,3 +22,6 @@ Written before the first result.
    proved by the reduced program with a real change of its text (`cases/run_cases.py`).
 8. Residual rate: with no errors on N dependences the 95 % upper bound is 3/N; with k errors the exact Poisson bound. Dependences of one program are not independent, so
    the bound is also given for programs.
+9. Two false alarms of the pruning check are known, both rare (one each in 862 programs). A probe gives a primitive value, so an argument of type `Long` can choose another
+   overload in the probed form (seed 71000388). The probe of a constructor stands after `super(...)`, so a constructor whose parent throws looks as if it did not run (seed
+   71000445, only with absent lines).
