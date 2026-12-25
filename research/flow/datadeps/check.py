@@ -1,6 +1,6 @@
 """Compare the data dependences of real runs with the graph. The rules are in README.md.
 
-python check.py OUT.json PACK.zip ...        packs of run.py; FLOW_DIR=... takes the graph code from another directory
+python check.py OUT.json PACK.zip ...        packs of run.py; FLOW_DIR=... takes the graph code from another directory, BUGS=A-1,B-2 only these, JOBS=processes
 python check.py cases PROGRAMS_DIR OUT.json  records of cases.py
 """
 
@@ -511,10 +511,21 @@ def main():
     if sys.argv[1] == "cases":
         return programs(sys.argv[2], sys.argv[3])
     import zipfile
-    from concurrent.futures import ProcessPoolExecutor
-    jobs = [(p, n[5:-5]) for p in sys.argv[2:] for n in zipfile.ZipFile(p).namelist() if n.startswith("bugs/")]
-    with ProcessPoolExecutor(int(os.environ.get("JOBS") or os.cpu_count()), max_tasks_per_child=8) as pool:
-        rs = list(pool.map(work, jobs))
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+    from concurrent.futures.process import BrokenProcessPool
+    jobs = [(p, n[5:-5]) for p in sys.argv[2:] for n in zipfile.ZipFile(p).namelist() if n.startswith("bugs/") and (not os.environ.get("BUGS") or n[5:-5] in os.environ["BUGS"].split(","))]
+    rs, workers = {}, int(os.environ.get("JOBS") or os.cpu_count())
+    while len(rs) < len(jobs) and workers:
+        with ProcessPoolExecutor(workers, max_tasks_per_child=8) as pool:
+            left = {pool.submit(work, j): j[1] for j in jobs if j[1] not in rs}
+            for f in as_completed(left):
+                try:
+                    rs[left[f]] = f.result()
+                except BrokenProcessPool:                      # one process ran out of memory: the rest again with fewer of them
+                    pass
+        Path(sys.argv[1]).write_text(json.dumps(list(rs.values())))
+        workers //= 2
+    rs = list(rs.values()) + [{"name": j[1], "status": "check broken", "error": "the process was killed"} for j in jobs if j[1] not in rs]
     Path(sys.argv[1]).write_text(json.dumps(rs))
 
 
