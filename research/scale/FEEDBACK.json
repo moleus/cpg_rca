@@ -1,1 +1,1 @@
-{"part": "fresh", "tables": 51728938186, "ranks": 51682105169, "ready": "", "fitrun": 51717945760, "fit": "1 2 3", "test": "4", "extra": "--unread --fresh", "packs": "yes", "folds": [0] }
+{"part": "dev", "tables": "51655044881 51660076640", "ranks": 51664844557, "models": "*", "without": "--without", "ready": "", "fitrun": 51717945760, "fit": "1 2 3", "test": "5", "extra": "--unread --fresh dev", "packs": "", "folds": [0] }
