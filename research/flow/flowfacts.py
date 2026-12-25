@@ -19,7 +19,7 @@ import re
 from collections import namedtuple
 
 import javafacts
-from javafacts import TYPES, base_type
+from javafacts import TYPES, base_type, inner
 
 Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
@@ -174,7 +174,7 @@ class Method:
                 return "@%d" % self.f.class_of[n.id]
             return self.noted(n.child_by_field_name("type"))
         if t == "parenthesized_expression":
-            return self.recv(next((c for c in n.named_children if not c.type.endswith("comment")), None))
+            return self.recv(inner(n))
         if t == "cast_expression":
             return self.noted(n.child_by_field_name("type"))
         if t == "array_access":
@@ -284,7 +284,7 @@ class Method:
     def root(self, n):
         """The variable or field that holds the object, if the expression names one."""
         while n is not None and n.type in ("parenthesized_expression", "cast_expression", "array_access"):
-            n = n.child_by_field_name("value") or n.child_by_field_name("array") or n.named_children[0]
+            n = n.child_by_field_name("value") or n.child_by_field_name("array") or inner(n)
         if n is None or n.type in ("this", "super"):
             return None
         if n.type == "identifier":
@@ -326,7 +326,7 @@ class Method:
                 atoms = atoms | self.uses(left.child_by_field_name("index"))
                 left = left.child_by_field_name("array")
             else:
-                left = left.named_children[0]
+                left = inner(left)
         r = self.root(left)
         if r is None:
             return

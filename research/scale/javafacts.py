@@ -45,6 +45,11 @@ def tokens(text):
     return [token(w) for w in words(text) if len(w) > 1 and w not in STOP]
 
 
+def inner(node):
+    """The first child that is code: a comment can stand before it."""
+    return next(c for c in node.named_children if not c.type.endswith("comment"))
+
+
 def base_type(node):
     """Name of a type node as written, generics and arrays removed."""
     if node is None:
@@ -97,7 +102,7 @@ def literal_parts(node, out):
         literal_parts(node.child_by_field_name("left"), out)
         literal_parts(node.child_by_field_name("right"), out)
     elif t == "parenthesized_expression" and node.named_children:
-        literal_parts(node.named_children[0], out)
+        literal_parts(inner(node), out)
     elif t == "method_invocation":
         name = _text(node.child_by_field_name("name"))
         args = node.child_by_field_name("arguments").named_children
@@ -156,7 +161,7 @@ def receiver(node, body, f):
     if t == "object_creation_expression":
         return "T:" + base_type(node.child_by_field_name("type"))
     if t == "parenthesized_expression" and node.named_children:
-        return receiver(node.named_children[0], body, f)
+        return receiver(inner(node), body, f)
     if t == "cast_expression":
         return "T:" + base_type(node.child_by_field_name("type"))
     if t == "array_access":
