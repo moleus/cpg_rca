@@ -1,2 +1,2 @@
-parts=6
-args=--per-project 12 --limit 120
+parts=2
+args=--limit 60 --bugs JacksonDatabind-64,JacksonXml-2,JacksonXml-5,Time-23,Csv-14,Compress-40,Jsoup-63,JxPath-4,Mockito-7,Mockito-27,Gson-2,Jsoup-86

@@ -65,6 +65,7 @@ jobs:
           sed -i 's/<java classname="org.joda.time.tz.ZoneInfoCompiler"/<java fork="true" classname="org.joda.time.tz.ZoneInfoCompiler"/' framework/projects/Time/Time.build.xml
           pip install -q -r "$GITHUB_WORKSPACE/research/scale/requirements.txt"
           sh "$GITHUB_WORKSPACE/research/flow/datadeps/java/build.sh" "$RUNNER_TEMP/tools" framework/projects/lib/junit-4.12-hamcrest-1.3.jar
+          python "$GITHUB_WORKSPACE/research/flow/datadeps/test/test_recorder.py" "$RUNNER_TEMP/tools" "$RUNNER_TEMP/selftest"
       - name: Record
         env:
           ARGS: ${{ needs.plan.outputs.args }}

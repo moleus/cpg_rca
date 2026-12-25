@@ -14,6 +14,7 @@ from cases import ASM
 
 def main():
     tools, work = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
+    work.mkdir(parents=True, exist_ok=True)
     source = HERE / "recorder/Main.java"
     want = set()
     for line in source.read_text().split("\n"):
@@ -21,7 +22,8 @@ def main():
             for kind, w, r, name in re.findall(r"PAIR (\w) (\S+) (\S+)(?: ([\w$]+))?", line.split("//", 1)[1]):
                 want.add((kind, w, r, name))
     bad = 0
-    for release in ("8", "17"):
+    version = re.search(r"\d+", subprocess.run(["javac", "-version"], capture_output=True, text=True).stdout).group()
+    for release in ("8", str(min(17, int(version)))):
         run = lambda *a: subprocess.run([str(x) for x in a], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True).stdout
         c, i = work / ("c" + release), work / ("i" + release)
         print(run("javac", "-nowarn", "-g", "-XDstringConcat=inline", "--release", release, "-d", c, source)[-300:])

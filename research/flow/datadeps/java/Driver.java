@@ -26,7 +26,17 @@ public final class Driver {
         rt.Rt.on = false;
         if (r.getRunCount() == 0) finish(file, "NONE", null, null);
         else if (r.wasSuccessful()) finish(file, "PASS", null, null);
-        else finish(file, "FAIL", null, r.getFailures().get(0).getException());
+        else {
+            Throwable t = r.getFailures().get(0).getException();
+            if (String.valueOf(t.getMessage()).startsWith("No tests found")) {         // JUnit hides why the class could not be read
+                try {
+                    Class.forName(args[0]).getMethods();
+                } catch (Throwable e) {
+                    t = e;
+                }
+            }
+            finish(file, "FAIL", null, t);
+        }
     }
 
     static synchronized void finish(String file, String outcome, StackTraceElement[] here, Throwable t) {
