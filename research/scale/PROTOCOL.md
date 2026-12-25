@@ -118,3 +118,6 @@ proxy for the cause. Reports come from users, developers and test runs.
     Two arms: 30 candidates of `flat` and 30 of `turn`. The arm `turn` is also run on the second 600. Primary: Top-10, `turn` against `flat`, exact paired
     test, two sided, on the second 600 and the remaining bugs together; the first 600 are not part of it, because `turn` was already seen there.
     With 2,075 bugs and 10% of differing pairs the standard error is 0.7 points. The test is final: no further sample exists.
+
+15. Exploratory, after the powered test: length of the list. 60 candidates instead of 30 for `flat` and `turn` on the first 600 bugs. Expected: more bugs with
+    the cause in the list (296 and 321 against 247 and 265), so more hits in Top-10, unless the model loses attention in a longer prompt.

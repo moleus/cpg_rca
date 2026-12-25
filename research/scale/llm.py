@@ -84,6 +84,8 @@ def prompt(arm, case, pack, top, description, size):
 def ask(cmd, text):
     r = subprocess.run(cmd + ["--system-prompt", SYSTEM], input=text, capture_output=True, text=True, timeout=400)
     d = json.loads(r.stdout)
+    if d.get("is_error") or not d.get("total_cost_usd"):
+        raise RuntimeError("no answer: " + str(d.get("result"))[:120])
     m = re.search(r"\{.*\}", d["result"], re.S)
     return json.loads(m.group(0)) if m else {}, d.get("total_cost_usd", 0), d.get("modelUsage", {})
 
@@ -118,8 +120,9 @@ def main():
                 "cost": cost, "model": list(usage)}
     with a.out.open("a") as out, concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:
         for x in pool.map(one, rows):
-            out.write(json.dumps(x) + "\n")
-            out.flush()
+            if not x["error"]:
+                out.write(json.dumps(x) + "\n")
+                out.flush()
 
 
 if __name__ == "__main__":

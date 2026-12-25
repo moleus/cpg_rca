@@ -58,6 +58,9 @@ graph list happened to contain the cause less often. The theory says that a read
 it is shown, so the size of the effect was predicted from the coverage and the last test was sized for it. From memory, without candidates,
 the model finds 98 of the first 600 bugs.
 
+Longer list, exploratory, first 600 bugs, Top-1 / Top-5 / Top-10: 30 candidates 110/168/202 without and 112/188/222 with graph candidates; 60 candidates
+111/190/223 without and 125/205/239 with them (+38/-22 in Top-10, p = 0.05). A longer list helps both, and the graph keeps its lead.
+
 ## Development: 7 repositories, 2,454 hard bugs, leave one repository out
 
 Text 707, graph 768 in Top-10 (+159/-98, p = 2e-4). What did not improve on the graph list (Top-10, all p > 0.05):
