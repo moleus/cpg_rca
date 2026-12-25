@@ -6,6 +6,7 @@ An atom is one source of a value:
   ('s', receiver)     text of an object: its toString  ('t',)                the object itself
   ('i', receiver)     elements of an object: its iterator
   ('l', i, k)         the code is a lambda passed as argument k to call i
+  ('n', f)             the value is lambda f, Facts.functions    ('d', f)  the code is in lambda f and runs when somebody calls it
 Two variables with one name in different blocks are two variables: the second is called name~2.
 
 A shape says what is known about the type of an expression, on top of the forms of javafacts.receiver:
@@ -25,8 +26,8 @@ Def = namedtuple("Def", "atoms ctrl line")
 Write = namedtuple("Write", "recv name atoms ctrl line")
 Call = namedtuple("Call", "name where recv args ctrl root roots shapes bare line")
 Spot = namedtuple("Spot", "start end atoms ctrl")
-Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices")
-EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [])
+Facts = namedtuple("Facts", "params types args defs writes calls returns throws conds spots stores written scopes loads aliases choices functions")
+EMPTY_FACTS = Facts((), {}, {}, {}, [], {}, [], [], [], [], [], [], {}, [], {}, [], [])
 EMPTY = frozenset()
 CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
 MEMBER_NAME = re.compile(r"[a-z_$][\w$]*")
@@ -89,6 +90,7 @@ class Method:
         self.conds, self.spots, self.stores = [], [], []
         self.loads = []                                   # (shape, ctrl) of every X in X.field: the class X may be loaded here
         self.choices = []                                 # shapes of a value that is one of several expressions, see the shape '|i'
+        self.functions, self.function_of = [], {}         # parameters of every lambda; node -> its number
         self.aliases = {}                                 # variable -> roots of the objects it can be
         self.exits = []                                   # (statement, label, ctrl) of the jumps that have not reached their target yet
         self.labels = []                                  # atoms of the labels and guards of the switches that are read now
@@ -118,7 +120,7 @@ class Method:
                 _, more = self.visit(b, ctrl)
                 ctrl = merge(ctrl, more)
         self.facts = Facts(params, self.types, self.args, self.defs, self.writes, self.calls, self.returns, self.throws, self.conds, self.spots, self.stores,
-                           self.written, self.scopes, self.loads, self.aliases, self.choices)
+                           self.written, self.scopes, self.loads, self.aliases, self.choices, self.functions)
 
     def declare(self, name, ty, args=()):
         x, k = name, 2
@@ -217,6 +219,11 @@ class Method:
         self.choices.append(known)
         return "|%d" % (len(self.choices) - 1)
 
+    def function(self, n, params):
+        self.function_of[n.id] = len(self.functions)
+        self.functions.append(tuple(params))
+        return self.function_of[n.id]
+
     def spot(self, n, atoms, ctrl):
         self.spots.append(Spot(n.start_point[0] + 1, n.end_point[0] + 1, atoms, ctrl))
 
@@ -246,7 +253,7 @@ class Method:
                     stack.extend(x.named_children)
             out = self.uses(n.child_by_field_name("body"))
             self.scope = outer
-            return out
+            return out | {("n", self.function_of[n.id])} if n.id in self.function_of else out
         if t == "field_access":
             o = n.child_by_field_name("object")
             out = {("f", self.recv(o), text(n.child_by_field_name("field")))}
@@ -436,11 +443,10 @@ class Method:
         if t == "lambda_expression":
             self.lambdas += 1
             outer = dict(self.scope)
-            for x, ty in lambda_names(n):
-                self.declared(x, ty)
+            f = self.function(n, [self.declared(x, ty) for x, ty in lambda_names(n)])
             b = n.child_by_field_name("body")
             if b is not None:
-                self.visit(b, ctrl)
+                self.visit(b, merge(ctrl, (self.cond(frozenset([("d", f)])),)))
                 self.yields[n.id] = "\\" + ("!" if b.type == "block" else self.recv(b))
             self.scope = outer
             self.lambdas -= 1
@@ -579,6 +585,7 @@ class Method:
         args = [x for x in a.named_children if not x.type.endswith("comment")] if a is not None else []
         if o is not None:
             self.visit(o, ctrl)
+        lambdas = {x.id: self.function(x, []) for x in args if x.type == "lambda_expression"}
         values = [self.uses(x) for x in args]
         base = self.uses(o) if o is not None else EMPTY
         i = self.f.anon.get(n.id)
@@ -587,6 +594,7 @@ class Method:
                 source = base.union(*[v for k, v in enumerate(values) if k != j])
                 outer = dict(self.scope)
                 names = [self.declared(y, ty) for y, ty in lambda_names(x)]
+                self.functions[lambdas[x.id]] = tuple(names)
                 for y in names:
                     self.defs.setdefault(y, []).append(Def(source, ctrl, n.start_point[0] + 1))
                     if o is not None:
