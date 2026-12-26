@@ -210,3 +210,13 @@ parts. The training still runs once, on all tables.
 Two defects of the frozen graph, found after the freeze and checked on f956a61, 08:10 MSK, before any rank of the recount. Program 669: a lambda that an assignment puts into a field
 (`step = () -> show();`) is counted as two functions, the method that calls `step.run()` is lost. Program 668: `f(x instanceof B b ? b.own : 0)` reads `b` as a field, one method too many. Also a write in
 `a = b = c` counts twice, the cost of the writer is 0.15 too high. The registered runs keep the frozen graph; the clean version on `feature/java-source-graph` has the corrections.
+
+## Full check of the frozen graph (run 51873863925, finished 2026-12-26, 08:42 MSK)
+
+Defects4J, all 818 bugs.
+- Real calls that the graph has: 355,556 of 355,557.
+- A path from the failure to the cause: 817 of 818; the one more is code that somebody forgot to write (Compress-44).
+- A path along methods and calls that really ran: 808 of 810 (broken: Mockito-2, Compress-44).
+- Pruning with log lines in 10 % and 30 % of the methods: the cause stays in 818 of 818; of 3,681 methods 706 and 504 stay (medians); removed although they ran: 64 and 56 of 219,914, all in Mockito,
+  where the class that makes the call is not among the packed sources.
+Apache, 138 of 168 packed bugs: a path to the cause in 138 of 138. The other 30 (Flink, a quarter of Hive) did not fit into the time limit and follow with the faster walks.
