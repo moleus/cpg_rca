@@ -18,6 +18,7 @@ CHANGES = {
               "                atoms = atoms | self.uses(left) | self.converted(n)\n")],
 }
 source, out, *names = sys.argv[1:]
+names = " ".join(names).split()
 shutil.rmtree(out, ignore_errors=True)
 shutil.copytree(source, out)
 for name in names:
