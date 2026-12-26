@@ -1,4 +1,4 @@
-from=200000000
+from=300000000
 minutes=25
 shrink=8
 machines=4
