@@ -1,0 +1,1 @@
+{"feature": "a field with type arguments in a file that has no method", "comment": "items.get(0) is an Item, the method of another class with the same name does not run"}
