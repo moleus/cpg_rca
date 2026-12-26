@@ -4,7 +4,7 @@ cat > /tmp/kafka.log <<'LOG'
 [2026-12-25 10:00:01,002] ERROR [Producer clientId=producer-1] Uncaught error in kafka producer I/O thread:  (org.apache.kafka.clients.producer.internals.Sender)
 LOG
 for r in 1 2; do timeout 900 /usr/bin/time -f "command %e s wall, %U s user, %M KB" python -m src.javagraph --repo /tmp/kafka --log /tmp/kafka.log --top 3 | tail -8 | cut -c1-200; done
-mv .github/verify/profile.py /tmp/steps.py
+mv .github/verify/kafka_steps.py /tmp/steps.py
 timeout 900 python /tmp/steps.py /tmp/kafka /tmp/kafka.log
 python .github/verify/command_steps.py /tmp/kafka
 nproc; lscpu | grep 'Model name'
