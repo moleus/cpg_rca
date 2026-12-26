@@ -1,43 +1,39 @@
-"""The graph of a project: who calls a method, who changes a field or an object. Built from source text, nothing is compiled."""
+"""The graph of a project: who calls a method, who changes a field or an object, which exceptions pass. Built from source text, nothing is compiled."""
 
-from collections import defaultdict
-from typing import NamedTuple
+from collections import Counter, defaultdict
+from functools import cached_property
 
 from .calls import Calls
-from .java import CHANGES_RECEIVER, FILLS_ARGUMENT, PART_OF_OBJECT, SAME_ELEMENTS
+from .changes import Changes
+from .expressions import SUPER, THIS
+from .flows import Flows, Functions
 from .library import Library
-from .syntax import CONSTRUCTOR
-from .types import FieldPlace, Targets, Types, VariablePlace
-from .values import NOTHING
+from .names import Names
+from .syntax import CONSTRUCTOR, STATIC_BLOCK
+from .types import FieldPlace, Targets, Types
 
 MAX_LISTED_TARGETS = 4          # a call with more targets is kept as a group
-
-
-class Change(NamedTuple):
-    """A place where the value of a variable or a field is changed."""
-    method: int
-    sources: frozenset
-    conditions: tuple
-    line: int
-    is_content: bool        # the content of the object is changed, not the reference to it
 
 
 class Graph:
     def __init__(self, project):
         self.project = project
         self.targets = Targets(project)
-        self.types = Types(project, self.targets)
-        self.calls = Calls(project, self.types, self.targets)
-        self.library = Library(project, self.types, self.targets, self.calls)
+        self.names = Names(project)
+        self.types = Types(self.names, self.targets)
+        self.calls = Calls(self.types, self.targets)
+        flows = Flows(self.types, self.targets)
+        self.library = Library(self.types, self.targets, self.calls, flows)
+        self.functions = Functions(flows)
+        self.library.read_calls()
         self.groups = self.library.groups
         self.callers = defaultdict(list)            # method -> [(method, call)], call is -1 for what a constructor runs without a written call
-        self.changes = defaultdict(list)            # place -> [Change]
-        self.passed = defaultdict(list)             # place -> [(method, call, argument)]
-        self.called_on = defaultdict(list)          # field -> [(method, call)] on the object in the field
-        self._getters, self._fills, self._raises = {}, {}, {}
         self._index_callers()
+        self.changes = Changes(self.types, self.targets)
+        self.classes_loaded = []                    # method -> classes that it can load
+        self.loaders = defaultdict(Counter)         # method that runs when a class is loaded -> {(method, conditions): number of places that load it}
         for m in range(len(project.methods)):
-            self._index_changes(m)
+            self._index_loads(m)
 
     def _index_callers(self):
         for m, run in self.calls.implicit.items():
@@ -51,120 +47,115 @@ class Graph:
                     for t in ts:
                         self.callers[t].append((m, i))
 
-    def _index_changes(self, m):
-        values = self.project.values[m]
-        for w in values.writes:
-            place = self.types.place(m, ("field", w.owner, w.name))
-            if place:
-                self.changes[place].append(Change(m, w.sources, w.conditions, w.line, False))
-        for s in values.stores:
-            for place in self.holders(m, s.holder):
-                if place != VariablePlace(m, s.holder[1]) or s.holder[1] in values.params:      # other local variables have the store as an assignment
-                    self.changes[place].append(Change(m, s.sources, s.conditions, s.line, True))
+    # ---------- loading of classes ----------
+    def initializers(self, t):
+        """Methods that run when the class is loaded. An enum creates its constants then, some of them with a body of their own (JLS 8.9)."""
+        project = self.project
+        out = list(project.own_methods[t].get(STATIC_BLOCK, ()))
+        if project.types[t].kind == "enum":
+            bodies = [u for u in project.descendants(t) if project.outer[u] == t and project.types[u].kind == "anonymous"]
+            out += [m for u in [t, *bodies] for m in project.own_methods[u].get(CONSTRUCTOR, ())]
+        return out
+
+    def _index_loads(self, m):
+        """The first use of a class runs its static initializers: a static field, a static method or a new object."""
+        uses, ancestors = [(t, conditions) for t, conditions in self._loads(m) if t >= 0], self.project.ancestors
+        self.classes_loaded.append(tuple({t for t, _ in uses}))
+        own = ancestors[self.project.method_type[m]]
+        for t, conditions in uses:
+            for u in ancestors[t]:
+                if u not in own:
+                    for x in self.initializers(u):
+                        self.loaders[x][m, conditions] += 1
+
+    def _loads(self, m):
+        """(class or -1, conditions) for every place of the method that uses a class."""
+        project, types, values = self.project, self.types, self.project.values[m]
+        for shape, conditions in values.class_uses:
+            is_class = shape[0] == "type" and not shape[2] or shape[:2] == ("field", THIS) and types.place(m, shape) is None
+            yield types.class_of(m, shape) if is_class else -1, conditions
         for i, call in values.calls.items():
-            self._index_call(m, i, call)
+            targets = self.targets.of(m, i)
+            if call.name == CONSTRUCTOR:
+                yield types.class_of(m, call.receiver) if call.receiver not in (THIS, SUPER) else -1, call.conditions
+                continue
+            for t in targets:
+                if project.methods[t].is_static:
+                    yield project.method_type[t], call.conditions
+            if call.name in ("values", "valueOf") and call.receiver != THIS and not targets:       # an enum has them without a text
+                t = types.class_of(m, call.receiver)
+                yield t if t >= 0 and project.types[t].kind == "enum" else -1, call.conditions
+        for sources, conditions in self._values(values):
+            for source in sources:
+                if source[0] == "field" and source[1] == THIS:      # a bare name: inherited, of a class around or imported
+                    place = types.place(m, source)
+                    yield place.owner if isinstance(place, FieldPlace) else -1, conditions
 
-    def _index_call(self, m, i, call):
-        receivers = self.holders(m, call.receiver_holder) if call.receiver_holder else ()
-        for place in receivers:
-            if isinstance(place, FieldPlace):
-                self.called_on[place].append((m, i))
-        if self.targets.of(m, i):
-            for k, place in self._held_arguments(m, call):
-                self.passed[place].append((m, i, k))
-            if (m, i) not in self.targets.open:
-                return
-        content = NOTHING.union(*call.args)
-        if call.is_statement or call.name.startswith(CHANGES_RECEIVER):
-            for place in receivers:
-                self.changes[place].append(Change(m, content, call.conditions, call.line, True))
-        if call.name in FILLS_ARGUMENT:
-            for _, place in self._held_arguments(m, call):
-                self.changes[place].append(Change(m, content | call.receiver_sources, call.conditions, call.line, True))
+    @staticmethod
+    def _values(values):
+        for s in values.statements:
+            yield s.sources, s.conditions
+        for found in values.assignments.values():
+            for a in found:
+                yield a.sources, a.conditions
+        for call in values.calls.values():
+            for sources in (*call.args, call.receiver_sources):
+                yield sources, call.conditions
 
-    def _held_arguments(self, m, call):
-        return [(k, place) for k, holder in enumerate(call.arg_holders) if holder for place in self.holders(m, holder)]
+    # ---------- exceptions ----------
+    @cached_property
+    def _raising(self):
+        """(methods that can end with an exception of the project, groups of methods run by a library that passes it on: Method.invoke, forEach)"""
+        front = [m for m, v in enumerate(self.project.values) if any(k not in v.swallowed_throws for k in range(len(v.throws)))]
+        groups = set()
 
-    # ---------- which places hold an object ----------
-    def holders(self, m, holder, depth=0):
-        """Variables and fields that hold the object, followed through local aliases, getters and containers."""
-        if depth > 4:
-            return set()
-        if holder[0] == "field":
-            place = self.types.place(m, holder)
-            return {place} if place else set()
-        values = self.project.values[m]
-        if holder[0] == "local":
-            out = {VariablePlace(m, holder[1])}
-            for a in values.assignments.get(holder[1], ()):
-                if len(a.sources) == 1:
-                    (source,) = a.sources
-                    if source[0] in ("local", "field", "call") and source != holder:
-                        out |= self.holders(m, source, depth + 1)
-            return out
-        return self._holders_of_result(m, holder[1], values.calls.get(holder[1]), depth)
+        def through_libraries(m):
+            for g in self.groups.of_method.get(m, ()):
+                if g not in groups:
+                    groups.add(g)
+                    yield from (u for u, i in self.groups.callers(g) if i not in self.project.values[u].swallowed_calls)
+        return self._passed_on(front, through_libraries), groups
 
-    def _holders_of_result(self, m, i, call, depth):
-        targets, out = self.targets.of(m, i), set()
-        if call is not None and call.name == CONSTRUCTOR:
-            for holder in call.arg_holders if not targets else ():          # a library wrapper: new BufferedWriter(writer)
-                if holder:
-                    out |= self.holders(m, holder, depth + 1)
-            return out
-        for t in targets[:8]:
-            out |= self._returned_fields(t)
-        is_library = not targets or (m, i) in self.targets.open
-        if is_library and call is not None and call.receiver_holder and (call.name in SAME_ELEMENTS or call.name.startswith(PART_OF_OBJECT)):
-            out |= self.holders(m, call.receiver_holder, depth + 1)
+    @cached_property
+    def _failing(self):
+        """Methods inside which anything can end with an exception: a throw, an operator, a method without a source."""
+        values = self.project.values
+        front = [m for m, v in enumerate(values) if v.can_throw or any(k not in v.swallowed_throws for k in range(len(v.throws)))
+                 or any(i not in v.swallowed_calls and not self.targets.of(m, i) for i in v.calls)]
+        return self._passed_on(front, lambda m: ())
+
+    @cached_property
+    def _passes_exceptions_to(self):
+        """method -> methods that call it and catch nothing"""
+        out = defaultdict(list)
+        for m, values in enumerate(self.project.values):
+            for t in self.calls.implicit.get(m, ()):
+                out[t].append(m)
+            for i in values.calls:
+                if i not in values.swallowed_calls:
+                    for t in self.targets.of(m, i):
+                        out[t].append(m)
         return out
 
-    def _returned_fields(self, m):
-        """Fields whose object the method returns."""
-        if m not in self._getters:
-            self._getters[m] = set()
-            out = set()
-            for value in self.project.values[m].returns:
-                for source in value.sources:
-                    if source[0] == "field" and len(value.sources) <= 2:
-                        place = self.types.place(m, source)
-                        out |= {place} if isinstance(place, FieldPlace) else set()
-                    elif source[0] in ("local", "call") and len(value.sources) == 1:
-                        out |= {p for p in self.holders(m, source, 2) if isinstance(p, FieldPlace)}
-            self._getters[m] = out
-        return self._getters[m]
-
-    # ---------- what a method does to its arguments and callers ----------
-    def parameter(self, m, k):
-        """Name of parameter k, the last one takes all further arguments; None when the method has none."""
-        params = self.project.values[m].params
-        return params[min(k, len(params) - 1)] if params else None
-
-    def fills(self, m, k):
-        """Does the method put something into the object passed as parameter k?"""
-        key = (m, k)
-        if key not in self._fills:
-            self._fills[key] = False
-            name = self.parameter(m, k)
-            if name is not None:
-                place = VariablePlace(m, name)
-                self._fills[key] = place in self.changes or bool(self.keeps(m, name)) or any(
-                    self.fills(t, j) for u, i, j in self.passed.get(place, ()) for t in self.targets.of(u, i))
-        return self._fills[key]
-
-    def keeps(self, m, name):
-        """Fields that keep the object of a parameter and whose content is changed through the field."""
-        out = []
-        for w in self.project.values[m].writes:
-            if w.sources == {("local", name)}:
-                place = self.types.place(m, ("field", w.owner, w.name))
-                if isinstance(place, FieldPlace) and any(c.is_content for c in self.changes.get(place, ())):
-                    out.append(place)
-        return out
+    def _passed_on(self, front, more):
+        found = set(front)
+        while front:
+            m = front.pop()
+            for u in (*self._passes_exceptions_to.get(m, ()), *more(m)):
+                if u not in found:
+                    found.add(u)
+                    front.append(u)
+        return found
 
     def raises(self, m):
-        """Can the method throw an exception of its own, directly or through its calls?"""
-        if m not in self._raises:
-            self._raises[m] = False
-            values = self.project.values[m]
-            self._raises[m] = bool(values.throws) or any(self.raises(t) for i in values.calls for t in self.targets.of(m, i)[:8])
-        return self._raises[m]
+        return m in self._raising[0]
+
+    def can_fail(self, m):
+        return m in self._failing
+
+    def groups_run(self, m, i):
+        """Groups of methods that a library can run during the call."""
+        return self.groups.of_bundle[self.library.run_by_call.get((m, i), 0)]
+
+    def raising_groups(self, m, i):
+        return [g for g in self.groups_run(m, i) if g in self._raising[1]]

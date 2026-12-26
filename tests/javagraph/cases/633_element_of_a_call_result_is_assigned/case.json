@@ -1,0 +1,1 @@
+{"feature": "get()[0] = value", "comment": "the call on the left side gives the array of the object"}

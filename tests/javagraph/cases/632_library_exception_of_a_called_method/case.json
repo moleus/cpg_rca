@@ -1,0 +1,1 @@
+{"feature": "exception of a library method one call below the try", "comment": "list.get throws in first(); no throw statement shows it"}

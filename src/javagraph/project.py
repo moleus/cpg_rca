@@ -6,11 +6,11 @@ Only names that belong to the project are resolved. A name of a library type giv
 import re
 from collections import defaultdict
 
-from .java import SUPERTYPES, simple
-from .syntax import CONSTRUCTOR, STATIC_BLOCK
+from .syntax import CONSTRUCTOR, STATIC_BLOCK, simple_class_name
 
 TEST = re.compile(r"(^|/)(test|tests|testing|it|itest|itests|jmh|testFixtures|test-\w+|\w+-tests?|src/test\w*|testutils?)(/|$)|"
                   r"(^|/)(Test\w*|\w*(Test|Tests|TestCase|TestBase|IT|ITCase|Benchmark))\.java$|(package|module)-info\.java$")
+MAX_SUPERTYPES = 40         # an inherited member class is looked for in so many supertypes
 GENERATED = re.compile(r"(^|/)(gen|generated|gen-java\w*|gen-javabean|generated-sources|thrift-gen|proto-gen)(/|$)")
 
 
@@ -39,7 +39,14 @@ class Project:
             for name, ms in own.items():
                 if name[0] != "<":
                     self.by_name[name] += ms
-        self.lower_case = {x for x in (t.name.rsplit("$", 1)[-1] for t in self.types) if x[:1].islower()}     # classes named against the custom
+        self.lower_case = {x for x in (simple_class_name(t.name) for t in self.types) if x[:1].islower()}     # classes named against the custom
+        self._local = {}                            # (full name of the class around, name) -> a class declared in a method
+        self.local_class = {}                       # (method, name) -> the same class
+        for t, full in enumerate(self.full_names):
+            around, _, last = full.rpartition("$")
+            if around and last[:1].isdigit() and not last.isdigit():
+                self._local.setdefault((around, simple_class_name(last)), t)
+                self.local_class[self.declared_in[t], simple_class_name(last)] = t
         self._read_imports()
         self._names = [{} for _ in files]           # file -> {name: class}, what resolve has found
         self._visible = {}
@@ -49,8 +56,8 @@ class Project:
             for s in self._supers(t):
                 self.subs[s].append(t)
         self.ancestors = [self._ancestors(t) for t in range(len(self.types))]
+        # Is a supertype missing in the project?
         self.extends_library = [any(len(self.supers[u]) < len(self.types[u].supers) for u in line) for line in self.ancestors]
-        self.library_supers = [self._library_supers(line) for line in self.ancestors]
         self._descendants, self._field_owner = {}, {}
 
     def _add_file(self, number, source, values):
@@ -73,7 +80,7 @@ class Project:
 
     def _read_imports(self):
         self.imports = []                           # file -> ({simple name: full name}, [packages and classes imported with *])
-        self.static_imports = []                    # file -> ({member: class}, [classes whose members are imported with *])
+        self.static_imports = []                    # file -> ({member: [classes]}, [classes whose members are imported with *])
         for source in self.files:
             exact, wildcard, members, all_members = {}, [], {}, []
             for name, is_static, is_wildcard in source.imports:
@@ -84,7 +91,7 @@ class Project:
                         all_members.append(name)
                     continue
                 if is_static:
-                    members[last] = owner
+                    members.setdefault(last, []).append(owner)
                     if f"{owner}${last}" in self.type_id:       # a nested class can be imported as a static member
                         exact.setdefault(last, name)
                 else:
@@ -139,7 +146,7 @@ class Project:
         if not name or name[0].islower() and "." not in name and name not in self.lower_case:
             return -1
         found = self._names[self.type_file[t]]
-        key = (name, t) if self.outer[t] >= 0 else name
+        key = (name, t) if self.outer[t] >= 0 or self.types[t].supers else name
         if key not in found:
             found[key] = -1
             found[key] = self._resolve(name, t)
@@ -149,61 +156,73 @@ class Project:
         head, _, tail = name.partition(".")
         if head[:1].islower() and head not in self.lower_case:
             return self._full_name(name)
-        found = self._enclosing(head, t)
+        found = self._visible_inside(head, t)
         exact, wildcard = self.imports[self.type_file[t]]
         if found < 0 and head in exact:
             found = self._imported(exact[head])
             if found < 0:
                 return -1                           # imported from a library
-        package = self.files[self.type_file[t]].package
         if found < 0:
-            found = self.type_id.get(f"{package}.{head}" if package else head, -1)
+            found = self.type_id.get(self._prefix(t) + head, -1)
         if found < 0:
             found = next((x for x in (self.type_id.get(f"{w}.{head}", self.type_id.get(f"{w}${head}", -1)) for w in wildcard) if x >= 0), -1)
         if found < 0:
-            found = self._inherited(head, t)
-        if found >= 0 and tail:
-            return self.type_id.get(self.full_names[found] + "$" + tail.replace(".", "$"), -1)
+            found = self._local_class(head, t)
+        for part in tail.split(".") if tail else ():
+            if found >= 0:
+                found = self.type_id.get(f"{self.full_names[found]}${part}", self._inherited(part, found))
         return found
 
+    def _prefix(self, t):
+        package = self.files[self.type_file[t]].package
+        return package + "." if package else ""
+
     def _full_name(self, name):
-        """a.b.Outer.Inner"""
+        """a.b.Outer.Inner. A package can have a capital letter too, so every cut is tried."""
         parts = name.split(".")
-        first = next((i for i, p in enumerate(parts) if p[:1].isupper()), -1)
-        return self.type_id.get("$".join([".".join(parts[:first + 1])] + parts[first + 1:]), -1) if first >= 0 else -1
+        cuts = (".".join(parts[:i]) + "".join("$" + p for p in parts[i:]) for i in range(1, len(parts) + 1))
+        return next((self.type_id[cut] for cut in cuts if cut in self.type_id), -1)
 
     def _imported(self, full):
-        owner, _, last = full.rpartition(".")
-        return self.type_id.get(full, self.type_id.get(f"{owner}${last}", -1))
+        parts = full.split(".")
+        cuts = (".".join(parts[:i]) + "".join("$" + p for p in parts[i:]) for i in range(len(parts), 0, -1))
+        return next((self.type_id[cut] for cut in cuts if cut in self.type_id), -1)
 
-    def _enclosing(self, head, t):
-        """A class around t or a class declared in one of them."""
-        package = self.files[self.type_file[t]].package
-        prefix = package + "." if package else ""
-        scope = self.types[t].name
-        while True:
-            found = self.type_id.get(f"{prefix}{scope}${head}", -1)
-            if scope.split("$")[-1] == head:
-                found = self.type_id.get(prefix + scope, found)
-            if found >= 0 or "$" not in scope:
+    def _visible_inside(self, head, t):
+        """A class around t, a class declared in one of them, or a member class that one of them inherits. They hide imports and the package."""
+        prefix, scope = self._prefix(t), self.types[t].name
+        while scope:
+            found = self.type_id.get(prefix + scope if simple_class_name(scope) == head else f"{prefix}{scope}${head}", -1)
+            if found >= 0:
                 return found
-            scope = scope.rsplit("$", 1)[0]
-
-    def _inherited(self, head, t):
-        """A class declared in a supertype of t or of a class around t."""
-        queue = []
+            scope = scope.rpartition("$")[0]
         while t >= 0:
-            queue.append(t)
+            found = self._inherited(head, t)
+            if found >= 0:
+                return found
             t = self.outer[t]
-        seen = set(queue)
-        while queue and len(seen) < 40:
+        return -1
+
+    def _inherited(self, name, t):
+        """A member class that t inherits, -1 when there is none."""
+        seen, queue = {t}, [t]
+        while queue and len(seen) < MAX_SUPERTYPES:
             for s in self._supers(queue.pop(0)):
                 if s not in seen:
                     seen.add(s)
                     queue.append(s)
-                    found = self.type_id.get(f"{self.full_names[s]}${head}", -1)
+                    found = self.type_id.get(f"{self.full_names[s]}${name}", -1)
                     if found >= 0:
                         return found
+        return -1
+
+    def _local_class(self, head, t):
+        """A class declared in a method, named inside another class of the same method."""
+        around = self.full_names[t]
+        while around:
+            if (around, head) in self._local:
+                return self._local[around, head]
+            around = around.rpartition("$")[0]
         return -1
 
     def constant(self, name, t):
@@ -235,18 +254,6 @@ class Project:
                     queue.append(u)
         return out
 
-    def _library_supers(self, line):
-        """Simple names of all library supertypes."""
-        out = set()
-        for u in line:
-            for name in self.library_parents(u):
-                last = simple(name)
-                out.add(last)
-                out.update(SUPERTYPES.get(last, ()))
-            if self.types[u].kind == "enum":
-                out.update(("Comparable", "Serializable", "Enum"))
-        return out
-
     def library_parents(self, t):
         """Direct supertypes, as written, that do not belong to the project."""
         return [name for name in self.types[t].supers if self.resolve(name, t) < 0]
@@ -265,10 +272,11 @@ class Project:
 
     # ---------- fields ----------
     def field_owner(self, t, name):
-        """The class t or its supertype that declares the field, -1 when none does."""
+        """The class t or its supertype that declares the field, -1 when none does. A private field is not inherited."""
         key = (t, name)
         if key not in self._field_owner:
-            self._field_owner[key] = next((u for u in self.ancestors[t] if name in self.types[u].fields), -1)
+            found = (u for u in self.ancestors[t] if name in self.types[u].fields and (u == t or name not in self.types[u].private_fields))
+            self._field_owner[key] = next(found, -1)
         return self._field_owner[key]
 
     def visible_field(self, t, name):

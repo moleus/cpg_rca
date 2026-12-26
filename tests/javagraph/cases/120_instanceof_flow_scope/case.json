@@ -1,0 +1,1 @@
+{"feature": "binding variable used after the if (flow scoping)", "comment": "the negated test returns early, the binding stays in scope"}

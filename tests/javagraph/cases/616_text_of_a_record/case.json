@@ -1,0 +1,1 @@
+{"feature": "text of a record without toString", "comment": "the compiler writes toString from the components; the constructor changed one"}

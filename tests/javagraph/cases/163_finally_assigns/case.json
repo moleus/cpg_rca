@@ -1,0 +1,1 @@
+{"feature": "finally assigns a variable after catch", "comment": "the value written in finally is logged"}

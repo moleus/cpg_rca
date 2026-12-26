@@ -1,0 +1,1 @@
+{"feature": "members of a class", "comment": "JLS 8.2: a private field of the superclass is not a member, the name means the field of the outer class"}

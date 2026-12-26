@@ -1,7 +1,7 @@
 """Tells in words how the walk came from the observed line to a method."""
 
-from .dependence import (ARGUMENT, CALL, CONDITION, EXCEPTION, FAILED, FIELD, FILLED, GROUP_RESULT, GROUP_RUN, LIBRARY, RESULT, RUNNER, SITE, START, VARIABLE,
-                         WITHOUT_METHOD)
+from .dependence import (ARGUMENT, BEFORE, CALL, CAUGHT, CHANGE, CONDITION, ELEMENTS, EXCEPTION, FAILED, FAILURE, FIELD, FILLED, GROUP_EXCEPTION, GROUP_RESULT,
+                         GROUP_RUN, LIBRARY, LOAD, OBJECTS, RESULT, RUN_THERE, RUNNER, SITE, START, VARIABLE, method_of_node)
 from .syntax import CONSTRUCTOR, STATIC_BLOCK
 
 
@@ -20,30 +20,19 @@ class Explainer:
     def steps(self, m):
         """Phrases from the observed line to method m, [] when no way was found."""
         path, out = self.walk.path({m}), []
-        for before, node, after in zip([None, *path], path, [*path[1:], None]):
-            method = self._method(node)
-            if before and before[0] == FIELD and method >= 0:
-                out.append(self._change(before[1], method))
-            elif not (node[0] == CALL and after and after[0] == RESULT):        # "result of" says the same
-                phrase = self._PHRASES[node[0]](self, *node[1:]) if node[0] in self._PHRASES else None
-                if phrase and phrase not in out:
-                    out.append(phrase)
-            if method == m:
+        for node, after in zip(path, [*path[1:], None]):
+            is_named_next = after and (node[0], after[0]) in ((CALL, RESULT), (CAUGHT, FAILURE), (CAUGHT, FAILED), (FAILURE, EXCEPTION), (BEFORE, BEFORE))
+            phrase = self._PHRASES[node[0]](self, *node[1:]) if node[0] in self._PHRASES and not is_named_next else None
+            if phrase and phrase not in out:
+                out.append(phrase)
+            if method_of_node(node) == m:
                 break
         return out
 
-    @staticmethod
-    def _method(node):
-        if node[0] in (SITE, ARGUMENT, START):
-            return node[1]
-        return -1 if node[0] in WITHOUT_METHOD else node[1].method if node[0] == VARIABLE else node[1]
-
-    def _change(self, place, m):
-        """The method that changed the field, or passes the object in it to the method that does."""
-        change = next((c for c in self.graph.changes.get(place, ()) if c.method == m), None)
-        if change is None:
-            return f"passed on in {self.name(m)} ({self.at(m)})"
-        return f"{'changed' if change.is_content else 'written'} in {self.name(m)} ({self.at(m, change.line)})"
+    def _change(self, m, k, up):
+        change = self.walk.dependences.change(m, k)
+        word = "may change" if change.is_possible else "changed" if change.is_content else "written"
+        return f"{word} in {self.name(m)} ({self.at(m, change.line)})"
 
     def _start(self, m, line, whole):
         return f"{self.name(m)} ({self.at(m, line)})"
@@ -74,7 +63,7 @@ class Explainer:
         call = self.project.values[m].calls.get(i)
         return f"called in {self.name(m)} ({self.at(m, call.line if call else 0)})"
 
-    def _argument(self, m, i, k):
+    def _argument(self, m, i, k, end):
         return f"argument {k + 1} given in {self.name(m)} ({self.at(m, self.project.values[m].calls[i].line)})"
 
     _PHRASES = {
@@ -83,5 +72,8 @@ class Explainer:
         FILLED: lambda self, m, k: f"argument {k + 1} is changed in {self.name(m)} ({self.at(m)})",
         RUNNER: lambda self, m, k: f"{self.name(m)} gets the code as argument {k + 1} ({self.at(m)})",
         GROUP_RESULT: lambda self, g: "called by a library or by the language", GROUP_RUN: lambda self, g: "run by a library or by the language",
-        LIBRARY: lambda self, name: f"library {name}",
+        LIBRARY: lambda self, name: f"library {name}", CHANGE: _change, CAUGHT: _failed, GROUP_EXCEPTION: lambda self, g: "exception through a library",
+        FAILURE: lambda self, m: f"failure inside {self.name(m)} ({self.at(m)})",
+        LOAD: lambda self, m, conditions: f"class loaded in {self.name(m)} ({self.at(m)})",
+        OBJECTS: _site, ELEMENTS: _site, RUN_THERE: _site,
     }

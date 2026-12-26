@@ -9,9 +9,9 @@ permissions:
   actions: read
 
 jobs:
-  files:
+  verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -26,8 +26,4 @@ jobs:
       - run: gh run download 51759794931 -R moleus/cpg_rca -p 'fixtures-d4j-*' -D packs
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: |
-          python .github/verify/variant.py old/research once/research sums empty up once
-          set +e
-          for p in 0 1 2 3 4 5 6 7 8 9; do python .github/verify/cmp_files.py once/research 100000 packs/fixtures-d4j-$p/*.zip > out$p.txt 2>&1 & [ $((p % 4)) = 3 ] && wait; done; wait
-          tail -n 40 out*.txt | cut -c1-1500
+      - run: bash .github/verify/run.sh

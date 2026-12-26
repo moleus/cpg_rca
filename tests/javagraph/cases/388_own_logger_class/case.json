@@ -1,0 +1,1 @@
+{"feature": "the project has its own logger", "comment": "the graph takes LOG.info as a log statement of a library and does not enter it"}

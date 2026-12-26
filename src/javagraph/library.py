@@ -5,15 +5,17 @@ Many calls can run the same long list of methods (every equals of the project), 
 
 from collections import defaultdict
 
-from .java import (CALLS_NOTHING, CHANGES_RECEIVER, COMMON, COMPARES_KEYS, FINAL, ITERABLE_METHODS, MAKES_TEXT, STREAM_CALLBACKS, STREAM_METHODS,
-                   STREAM_TYPES, SUPERTYPES, WIDER, simple)
+from .expressions import THIS, UNKNOWN
+from .flows import held_by_library_objects
+from .java import (ACCESSOR, CALLS_NOTHING, COMMON, FINAL, ITERABLE_METHODS, MAKES_TEXT, SERIALIZERS, SETTER, STREAM_CALLBACKS, STREAM_HOOKS, STREAM_METHODS,
+                   STREAM_TYPES, USES_CLASS_NAME, WIDER)
+from .jdk import simple
 from .syntax import CONSTRUCTOR
-from .types import FieldPlace, VariablePlace
-from .values import SUPER, THIS, UNKNOWN
 
 KEY_METHODS = ("equals", "hashCode", "compareTo")
 OBJECT_METHODS = (*KEY_METHODS, "toString")
 INVOKERS = ("invoke", "invokeExact", "invokeWithArguments")
+LIST_ACCESS = ("add", "addAll", "get", "set", "put")        # a list compares its elements only when it looks for one of them
 
 
 class Groups:
@@ -57,21 +59,29 @@ class Groups:
 
 
 class Library:
-    def __init__(self, project, types, targets, calls):
-        self.project, self.types, self.targets, self.calls = project, types, targets, calls
+    def __init__(self, types, targets, calls, flows):
+        self.types, self.targets, self.calls = types, targets, calls
+        self.names, self.project = types.names, types.project
         self.groups = Groups()
         self.run_by_call = {}                       # call -> bundle that the library can run during it
         self.run_by_language = {}                   # method -> bundle run by string concatenation and for-each loops in it
+        self.language_calls = {}                    # method -> (conditions, last line) of the places where the language runs them
         self.reads_objects = set()                  # methods that read objects from a stream
-        self.named = [self._named_classes(f) for f in range(len(project.files))]      # file -> classes that its code names by a literal
+        self.named = [self._named_classes(f) for f in range(len(self.project.files))]      # file -> classes that its code names by a literal
         self._annotated = self._annotation_classes()
         self._on_objects, self._entries, self._elements, self._implied, self._single = {}, {}, {}, {}, {}
         self._object_group, self._entry_groups, self._library_objects = {}, {}, {}
         self._known_methods = None
-        self._marks_overrides = [any(project.methods[m].is_override for m in project.methods_of(t)) for t in range(len(project.types))]
-        self.held = Callbacks(self).classes         # place or call -> project classes whose objects the library object there got and can call
+        self._marks_overrides = [any(self.project.methods[m].is_override for m in self.project.methods_of(t)) for t in range(len(self.project.types))]
+        self.serializable = [t for t, names in enumerate(self.names.library_supers) if names & {"Serializable", "Externalizable"}]
+        self._is_serializable = set(self.serializable)
+        # place or call -> project classes whose objects the library object there got and can call
+        self.held = held_by_library_objects(flows, self.classes_handed)
+
+    def read_calls(self):
+        """The second half: it needs the calls that run functions."""
+        project = self.project
         self._open_libraries()
-        self.serializable = [t for t, names in enumerate(project.library_supers) if names & {"Serializable", "Externalizable"}]
         self._streams = {way: self.groups.id_of(self._stream_callbacks(way)) for way in ("read", "write")}
         named = sorted(set().union(*self.named))
         self._constructors_by_name = [m for t in named for m in project.own_methods[t].get(CONSTRUCTOR, ()) if not project.methods[m].is_initializer]
@@ -99,22 +109,22 @@ class Library:
         return out
 
     def _found_by_name(self, named):
-        """Methods that Method.invoke can run: public ones of the named classes, and those whose name is in a text of a file that looks methods up."""
+        """Methods that Method.invoke can run: public ones of the named classes, and those whose name is in a text when any file looks methods up."""
         project = self.project
-        texts = set().union(*[source.named_methods for source in project.files])
+        looks_up = any(source.looks_up_methods for source in project.files)
+        texts = set().union(*[source.named_methods for source in project.files]) if looks_up else set()
         out = [m for t in named for m in project.methods_of(t) if project.methods[m].name[0] != "<" and project.methods[m].is_public]
         return out + [m for own in project.own_methods for name in texts & own.keys() for m in own[name]]
 
     # ---------- libraries that keep the objects ----------
     def _open_libraries(self):
         """A library keeps the project objects it was given and calls them from any of its methods."""
-        project, homes = self.project, defaultdict(dict)
+        homes = defaultdict(dict)
         for t in self.calls.unclear:
-            for u in project.ancestors[t]:
-                for up in project.library_parents(u):
-                    home = package_of(self.types.library_name(up, u))
-                    if home:
-                        homes[home][t] = None
+            for parent in self.names.library_parents(t):
+                home = package_of(self.names.library_name(parent.name, parent.scope))
+                if home:
+                    homes[home][t] = None
         self.callbacks = {home: list(dict.fromkeys(m for t in ts for m in self.entries(t))) for home, ts in homes.items()}     # library -> project methods
         self.library_of = {}                        # project method -> library that can call it
         for home, ms in self.callbacks.items():
@@ -135,13 +145,16 @@ class Library:
             if project.extends_library[t]:
                 for u in [*project.ancestors[t], *project.descendants(t)]:
                     if project.extends_library[u]:
-                        out.update(dict.fromkeys(m for m in project.methods_of(u) if self._can_override(m)))
+                        out.update(dict.fromkeys(m for m in project.methods_of(u) if self._is_known(m) and self._is_visible(m)))
             self._entries[t] = list(out)
         return self._entries[t]
 
-    def _can_override(self, m):
-        decl = self.project.methods[m]
-        return decl.name[0] != "<" and not decl.is_static and (decl.is_override or not self._is_new(m))
+    def _is_known(self, m):
+        """Does the library know a method like this one? The mark, the names of other marked methods and the table of the JDK tell."""
+        decl, t = self.project.methods[m], self.project.method_type[m]
+        if decl.name[0] == "<" or decl.is_static:
+            return False
+        return decl.is_override or not self._is_new(m) or not self.names.has_unknown_parent(t) and self.types.jdk.overrides_library(m)
 
     def _is_new(self, m):
         """The class marks its other overrides, this method has no mark, and nothing else says that a library knows it."""
@@ -150,19 +163,54 @@ class Library:
             self._known_methods = {x for asked in self.calls.asked.values() for x in asked} | {(d.name, len(d.params)) for d in methods if d.is_override}
         return self._marks_overrides[self.project.method_type[m]] and (methods[m].name, len(methods[m].params)) not in self._known_methods
 
+    def _is_visible(self, m):
+        """Can the method that a library calls on an object be this one? A library does not see every method."""
+        decl, t = self.project.methods[m], self.project.method_type[m]
+        if (decl.name, len(decl.params)) in STREAM_HOOKS and t in self._is_serializable:
+            return False                                    # only an object stream runs it
+        if decl.is_annotated:
+            return True                                     # a framework can call it by reflection
+        if decl.is_private:                                 # it overrides nothing (JLS 8.4.8), but Jackson calls private setters
+            return len(decl.params) == 1 and SETTER.fullmatch(decl.name) is not None
+        if decl.is_package and not self.project.is_interface(t):
+            parent = self.names.library_superclass(t)       # only a class of the same package can call it, and that is no class of java.*
+            return parent is not None and not self.names.is_standard(parent.name, parent.scope)
+        return ACCESSOR.fullmatch(decl.name) is not None or self.types.jdk.overrides_library(m)
+
     def on_objects(self, name, t=-1):
         """equals, hashCode, compareTo, toString or iterator of an object of class t; of any object when the class is not known."""
         key = (name, t)
         if key not in self._on_objects:
-            arity = int(name in ("equals", "compareTo"))
+            project, arity = self.project, int(name in ("equals", "compareTo"))
             if t < 0:
-                methods = self.project.methods
-                found = [m for m in self.project.by_name.get(name, ()) if len(methods[m].params) == arity and not methods[m].is_static]
+                found = [m for m in project.by_name.get(name, ()) if len(project.methods[m].params) == arity and not project.methods[m].is_static]
             else:
                 declared = self.calls.declared(t, name, arity)
                 found = self.calls.versions(t, declared[0]) if declared else self.calls.in_subclasses(t, name, arity)
+                if not declared and project.types[t].kind == "record" and name != "compareTo":
+                    found = found + self._on_components(name, t)
             self._on_objects[key] = found
         return self._on_objects[key]
+
+    def _on_components(self, name, record):
+        """A record without the method calls it on every component, and so does a record among the components."""
+        project, records, seen, out = self.project, [record], {record}, []
+        while records:
+            r = records.pop()
+            left = list(project.types[r].fields.values())
+            while left:
+                written, args = left.pop()[:2]
+                t = self.names.class_named(written, r) if written else -1
+                if t >= 0 and project.types[t].kind == "record" and not self.calls.declared(t, name, int(name == "equals")):
+                    if t not in seen:
+                        seen.add(t)
+                        records.append(t)
+                elif t >= 0:
+                    out += self.on_objects(name, t)
+                elif written == "Object" or written and self.names.bounds(written, r):
+                    out += self.on_objects(name)
+                left += args
+        return list(dict.fromkeys(out))
 
     def _iteration(self, t):
         """Methods that a for-each loop over the class runs."""
@@ -174,13 +222,13 @@ class Library:
 
     def _stream_callbacks(self, way):
         """Methods that the library runs when it reads or writes objects: by name, and the constructor of a parent that is not serializable."""
-        project, out, serializable = self.project, [], set(self.serializable)
+        project, out = self.project, []
         for t in self.serializable:
             for name, arity in STREAM_CALLBACKS[way]:
                 out += [m for m in project.own_methods[t].get(name, ()) if len(project.methods[m].params) == arity]
             if way == "read":
                 for u in project.ancestors[t]:
-                    if u != t and u not in serializable or "Externalizable" in project.library_supers[u]:
+                    if u != t and u not in self._is_serializable or "Externalizable" in self.names.library_supers[u]:
                         out += self.calls.constructors(u, 0)
         return list(dict.fromkeys(out))
 
@@ -194,18 +242,25 @@ class Library:
 
     def _texts(self, m, shape):
         """toString methods that run when the object becomes text."""
+        if shape[0] == "choice":
+            return list(dict.fromkeys(x for each in shape[1] for x in self._texts(m, each)))
         name, args, scope = self.types.type_of(m, shape)
         if not name or name.rstrip("[]") in WIDER or name in FINAL or name.endswith("[]"):
             return []
-        t = self.types.class_named(name, scope, m)
+        t = self.names.class_named(name, scope, m)
         if t >= 0:
-            return self.on_objects("toString", t)
-        if name == "Object" or self.types.bounds(name, scope, m):
+            out = self.on_objects("toString", t)
+            if not self.calls.declared(t, "toString", 0):   # an inherited text: of the library parent, or of Object with hashCode
+                out = out + (self.entries(t) if self.names.library_superclass(t) else self.on_objects("hashCode", t))
+            return out
+        if name == "Object" or self.names.bounds(name, scope, m):
             return self.on_objects("toString")
-        out = list(self.calls.foreign(self.types.library_name(name, scope), "toString", 0))
-        for arg in args:
-            u = self.types.class_named(arg[0], scope, m) if arg[0] else -1
+        out, left = list(self.calls.foreign(self.names.library_name(name, scope), "toString", 0)), list(args)
+        while left:                                         # a library object shows everything it holds, at any depth
+            arg = left.pop()
+            u = self.names.class_named(arg[0], scope, m) if arg[0] else -1
             out += self.on_objects("toString", u) if u >= 0 else []
+            left += arg[1]
         return out
 
     def _elements_of(self, m, shape):
@@ -214,16 +269,21 @@ class Library:
         if not name or name.endswith("[]"):
             return []
         held = self._held_by(m, shape)
-        key = (name, scope, tuple(held))                # many loops go over the same type
+        key = (name, scope, tuple(held))                    # many loops go over the same type
         if key not in self._elements:
-            t = self.types.class_named(name, scope, m)
-            if t >= 0:
-                out = self._iteration(t)
-            else:
-                iterators = self.calls.foreign(self.types.library_name(name, scope), "iterator", 0)
-                out = [x for i in iterators for x in [i] + self._iteration(self.project.method_type[i])]
-            self._elements[key] = list(dict.fromkeys(out + [x for u in held for x in self.entries(u)]))
+            self._elements[key] = list(dict.fromkeys(self._find_elements(self.names.class_named(name, scope, m), name, scope, held)))
         return self._elements[key]
+
+    def _find_elements(self, t, name, scope, held):
+        if t >= 0:
+            out = self._iteration(t)
+            if not self.calls.declared(t, "iterator", 0) and self.names.library_superclass(t):
+                return out + self.entries(t)                # the iterator of the parent calls what is overridden
+        else:
+            library = self.names.library_name(name, scope)
+            out = [x for i in self.calls.foreign(library, "iterator", 0) for x in [i] + self._iteration(self.project.method_type[i])]
+            held = [*held, *(u for u in self.calls.classes_of_library_type(library) if self.names.library_superclass(u))]
+        return out + [x for u in held for x in self.entries(u)]
 
     def _held_by(self, m, shape):
         """Project classes that a library object keeps."""
@@ -234,46 +294,105 @@ class Library:
 
     # ---------- what a library method runs ----------
     def _read_method(self, m):
-        values, found = self.project.values[m], []
-        for sources in [s.sources for s in values.statements] + values.conditions + [x for c in values.calls.values() for x in (*c.args, c.receiver_sources)]:
-            for source in sources:
-                if source[0] in ("text", "elements"):
-                    found.append(self.implied(m, source))
+        values, found, conditions, last = self.project.values[m], [], {}, 0
+        for sources, around, line in self._values_with_places(values):
+            implied = [s for s in sources if s[0] in ("text", "elements")]
+            if implied:
+                found += [self.implied(m, s) for s in implied]
+                conditions.update(dict.fromkeys(around))    # what decides the place decides whether the language makes the call
+                last = max(last, line)
+        self.language_calls[m] = tuple(conditions), last
         self.run_by_language[m] = self.groups.add_call((m, -1), found)
         for i, call in values.calls.items():
             self.run_by_call[m, i] = self.groups.add_call((m, i), self._run_during(m, i, call))
 
+    @staticmethod
+    def _values_with_places(values):
+        """(sources, conditions, line)"""
+        for s in values.statements:
+            yield s.sources, s.conditions, s.end
+        for found in values.assignments.values():
+            yield from found
+        for call in values.calls.values():
+            for sources in (*call.args, call.receiver_sources):
+                yield sources, call.conditions, call.line
+        for sources in values.conditions:
+            yield sources, (), 0
+
     def _run_during(self, m, i, call):
         """Groups that the library can run during the call."""
         out = [self._entry_group(t) for t in self.calls.inherited_bodies.get((m, i), ())]
-        is_open = (m, i) in self.targets.open
-        if self.targets.of(m, i) and not is_open:
+        if not self.targets.is_library(m, i):
             return out
-        name = self.project.methods[m].calls[i].name
+        name, has_no_target, is_super = self.project.methods[m].calls[i].name, not self.targets.of(m, i), call.receiver[0] == "super"
         out += self._reflection(m, name, call)
-        for shape in dict.fromkeys(call.arg_shapes):    # x.put(null, x): the object counts as an argument
+        if has_no_target:
+            out += self._serialization(m, name, call)
+        for shape in dict.fromkeys(call.arg_shapes):        # x.put(null, x): the object counts as an argument
             out += self._touched(m, name, shape, is_receiver=shape == call.receiver and shape in (THIS, UNKNOWN))
-        if name != CONSTRUCTOR and call.receiver not in call.arg_shapes:
+        if name != CONSTRUCTOR and not is_super and call.receiver not in call.arg_shapes:
             out += self._touched(m, name, call.receiver, is_receiver=True)
-        if call.receiver == SUPER or call.receiver == THIS and is_open:      # the library parent calls what its child overrides
+        if is_super or call.receiver == THIS and (m, i) in self.targets.open:       # the library parent calls what its child overrides
             out.append(self._entry_group(self.project.method_type[m]))
-        return out + [self._entry_group(t) for t in self.held.get((m, i), ())]
+        out += [self._entry_group(t) for t in self.held.get((m, i), ())]
+        if name not in USES_CLASS_NAME:
+            named = (self._named_class(m, shape) for shape in call.arg_shapes)
+            out += [self.groups.id_of(self.project.own_methods[t].get(CONSTRUCTOR, ())) for t in named if t >= 0]
+        return out
 
     def _reflection(self, m, name, call):
-        project = self.project
         if name == "newInstance":
-            return [self.groups.id_of([x for x in self._constructors_by_name if call.args or not project.methods[x].params])]
-        if name not in INVOKERS and name not in STREAM_METHODS:
-            return []
-        receiver = simple(self.types.type_of(m, call.receiver).name)
-        if name in INVOKERS and receiver in ("Method", "MethodHandle"):
-            made = self._constructors_by_name if receiver == "MethodHandle" else []
+            return [self.groups.id_of([x for x in self._constructors_by_name if call.args or not self.project.methods[x].params])]
+        receiver = self.types.type_of(m, call.receiver) if name in INVOKERS or name in STREAM_METHODS else None
+        if name in INVOKERS and simple(receiver.name) in ("Method", "MethodHandle"):
+            made = self._constructors_by_name if receiver.name.endswith("MethodHandle") else []
             return [self.groups.id_of(dict.fromkeys(self._methods_by_name + made))]
-        if name in STREAM_METHODS and receiver in STREAM_TYPES:
-            if STREAM_METHODS[name] == "read":
-                self.reads_objects.add(m)
-            return [self._streams[STREAM_METHODS[name]]]
+        if name in STREAM_METHODS:
+            t = self.names.class_of(receiver, m)
+            kinds = self.names.library_supers[t] if t >= 0 else {simple(receiver.name)}
+            if not receiver.name or kinds & STREAM_TYPES:   # an object of unknown type can be a stream
+                return self._use_stream(m, STREAM_METHODS[name])
         return []
+
+    def _use_stream(self, m, way):
+        if way == "read":
+            self.reads_objects.add(m)
+        return [self._streams[way]]
+
+    def _serialization(self, m, name, call):
+        """Objects written and read without a stream of the program: SerializationUtils.clone, MarshalledObject.get, a call of a library that gets an object."""
+        owner = self.types.type_of(m, call.receiver) if call.receiver != THIS else None
+        kind, out = simple(owner.name) if owner else "", []
+        reads, writes = name in ("get", "getObject"), name == CONSTRUCTOR
+        if kind not in SERIALIZERS:
+            reads = writes = "serializ" in f"{name} {kind}".lower()
+        if reads:
+            is_reader = "deserializ" in name.lower() or name in ("clone", "get", "getObject")
+            out += self._use_stream(m, "read") if is_reader else [self._streams["read"]]
+        if writes or owner and self._may_write(m, owner, call):
+            out.append(self._streams["write"])
+        return out
+
+    def _may_write(self, m, owner, call):
+        """A library outside java.* and javax.* gets a serializable object of the project, or a value of unknown type."""
+        if not owner.name or owner.scope < 0 or owner.name in WIDER or owner.name in FINAL or self.names.class_of(owner, m) >= 0 \
+                or self.names.is_standard(owner.name, owner.scope):
+            return False
+        return any(self._is_writable(m, shape) for shape in call.arg_shapes)
+
+    def _is_writable(self, m, shape):
+        if shape == ("null",):
+            return False
+        found = self.types.type_of(m, shape)
+        t = self.names.class_of(found, m)
+        return found.name in ("", "Object") or t >= 0 and any(u in self._is_serializable for u in self.project.descendants(t))
+
+    def _named_class(self, m, shape):
+        """Project class that the argument names, by X.class or a literal: the library can create an object of it. -1 for other arguments."""
+        name, args, scope = self.types.type_of(m, shape)
+        if name not in ("String", "Class") or not args or not args[0][0]:
+            return -1
+        return self.project.type_id.get(args[0][0], -1) if name == "String" else self.names.class_named(args[0][0], scope, m)
 
     def _entry_group(self, t):
         if t not in self._entry_groups:
@@ -288,23 +407,29 @@ class Library:
             out.append(self._object_group[key])
         return out
 
+    def _is_plain(self, name, scope):
+        """A value without methods of the project: a primitive type, String or a box, unless the project has a class with this name (JLS 6.4.1)."""
+        return name in WIDER or name in FINAL and self.project.resolve(name, scope) < 0
+
     def _touched(self, m, name, shape, is_receiver):
         """Groups of the methods of one object that the library can run during the call `name`."""
+        if shape[0] == "choice":
+            return [g for each in shape[1] for g in self._touched(m, name, each, is_receiver)]
         written, args, scope = self.types.type_of(m, shape)
         if not written and is_receiver and name in OBJECT_METHODS:
-            return self._object_groups([name])          # the type is not known: an object of any class
-        if not written or written in WIDER or written in FINAL:
+            return self._object_groups([name])              # the type is not known: an object of any class
+        if not written or self._is_plain(written, scope):
             return []
         keys = ("toString",) if name in MAKES_TEXT else KEY_METHODS
-        t = self.types.class_named(written, scope, m)
+        t = self.names.class_named(written, scope, m)
         if t >= 0:
             return self._touched_class(name, t, keys, is_receiver)
-        if written == "Object" or self.types.bounds(written, scope, m):
+        if written == "Object" or self.names.bounds(written, scope, m):
             if is_receiver and name in OBJECT_METHODS:
                 return self._object_groups([name])
-            return self._object_groups(keys) if name in MAKES_TEXT or name in COMPARES_KEYS else []
-        library = self.types.library_name(written, scope)
-        return self._touched_library_object(library, is_receiver) + self._touched_elements(m, name, library, args, scope, keys, is_receiver)
+            return self._object_groups(dict.fromkeys((*keys, "toString"))) if name not in CALLS_NOTHING else []
+        library = self.names.library_name(written, scope)
+        return self._touched_library_object(name, library, is_receiver) + self._touched_elements(m, name, library, args, scope, keys, is_receiver)
 
     def _touched_class(self, name, t, keys, is_receiver):
         out = [self._entry_group(t)]
@@ -315,144 +440,54 @@ class Library:
             return out + (self._object_groups([name], t) if name in OBJECT_METHODS else [])
         return out + self._object_groups(dict.fromkeys((*keys, "toString")), t)
 
-    def _touched_library_object(self, library, is_receiver):
+    def _touched_library_object(self, name, library, is_receiver):
         """A project class can stand behind the library type."""
-        if library in COMMON and is_receiver:
-            return []
-        if library not in self._library_objects:
+        is_common = library in COMMON and not (is_receiver and library == "Thread")
+        key = (library, is_receiver, name if is_common and is_receiver else "")
+        if key not in self._library_objects:
             classes = self.calls.classes_of_library_type(library)
-            self._library_objects[library] = [self._iterable_group(t) if library in COMMON else self._entry_group(t) for t in classes]
-        return self._library_objects[library]
+            if is_common and is_receiver:                   # the inherited method calls what the class overrides
+                classes = [t for t in classes if self.names.library_superclass(t) and not self.calls.declared(t, name, -1)]
+            self._library_objects[key] = [self._iterable_group(t) if is_common and not is_receiver else self._entry_group(t) for t in classes]
+        return self._library_objects[key]
 
     def _iterable_group(self, t):
         return self.groups.id_of([m for name in ITERABLE_METHODS for m in self.calls.declared(t, name, -1)] + self._iteration(t))
 
     def _touched_elements(self, m, name, library, args, scope, keys, is_receiver):
         """Methods of the elements of a container."""
-        kinds = {library, *SUPERTYPES.get(library, ())}
+        kinds = {library, *(self.names.jdk.usual_supers(library) or ())}
         if not args and kinds & {"Collection", "Map"}:
             args = (("Object", ()),)
-        if name in CALLS_NOTHING or is_receiver and "List" in kinds and name in ("add", "addAll", "get", "set", "put"):
-            return []                                   # a list compares its elements only when it looks for one of them
-        compares = name in COMPARES_KEYS or name in MAKES_TEXT or name in ("addAll", "putAll", CONSTRUCTOR, "containsAll", "sort")
+        if name in CALLS_NOTHING or is_receiver and "List" in kinds and name in LIST_ACCESS:
+            return []
         out = []
         for arg in args:
             element = arg[0]
-            if element == "Object" or element and self.types.bounds(element, scope, m):
-                out += self._object_groups(keys) if compares else []
+            if element == "Object" or element and self.names.bounds(element, scope, m):
+                out += self._object_groups(dict.fromkeys((*keys, "toString")))
                 continue
-            t = self.types.class_named(element, scope, m) if element else -1
+            t = self.names.class_named(element, scope, m) if element else -1
             if t >= 0:
                 out += self._object_groups(keys, t) + [self._entry_group(t)]
-            elif element and self.types.library_name(element, scope) not in COMMON:
-                out += [self._entry_group(u) for u in self.calls.classes_of_library_type(self.types.library_name(element, scope))]
+            elif element and self.names.library_name(element, scope) not in COMMON:
+                out += [self._entry_group(u) for u in self.calls.classes_of_library_type(self.names.library_name(element, scope))]
         return out
 
     def classes_handed(self, m, shape):
         """Project classes whose methods the library can call on an argument."""
-        project, types = self.project, self.types
-        name, args, scope = types.type_of(m, shape)
+        project = self.project
+        name, args, scope = self.types.type_of(m, shape)
         if name in ("String", "Class") and args and args[0][0]:      # the name of a class: the library can create an object of it
-            t = project.type_id.get(args[0][0], -1) if name == "String" else types.class_named(args[0][0], scope, m)
+            t = self._named_class(m, shape)
             return self._single.setdefault(t, [t]) if t >= 0 and project.extends_library[t] else ()
-        if not name or name in WIDER or name in FINAL:
+        if not name or self._is_plain(name, scope):
             return ()
-        t = types.class_named(name, scope, m)
+        t = self.names.class_named(name, scope, m)
         if t >= 0:
             return [u for u in project.descendants(t) if project.extends_library[u]]
-        library = types.library_name(name, scope)
-        return self.calls.classes_of_library_type(library) if library not in COMMON else ()
-
-
-class Callbacks:
-    """Follows library objects from the call that gave them a project object to every place that holds them: the library can call the object from there.
-    A place is a FieldPlace, a VariablePlace, a call (method, index) or the result ("result", method). Sets of classes are bits of a number."""
-
-    def __init__(self, library):
-        self.library, self.project, self.types, self.targets = library, library.project, library.types, library.targets
-        self.bits, self.flows = defaultdict(int), defaultdict(set)
-        self._bits_of = {}
-        for m in range(len(self.project.methods)):
-            for i, call in self.project.values[m].calls.items():
-                self._read_call(m, i, call)
-            self._read_assignments(m)
-        self._spread()
-        lists = {b: [t for t in range(b.bit_length()) if b >> t & 1] for b in set(self.bits.values())}
-        self.classes = {place: lists[b] for place, b in self.bits.items() if b}
-
-    def _place(self, m, holder):
-        return (m, holder[1]) if holder[0] == "call" else self.types.place(m, holder)
-
-    def _read_call(self, m, i, call):
-        targets = self.targets.of(m, i)
-        if targets and (m, i) not in self.targets.open:
-            for t in targets:
-                self.flows["result", t].add((m, i))
-                params = self.project.values[t].params
-                for k, holder in enumerate(call.arg_holders if params else ()):
-                    place = self._place(m, holder) if holder else None
-                    if place:
-                        self.flows[place].add(VariablePlace(t, params[min(k, len(params) - 1)]))
-            return
-        for shape in call.arg_shapes:
-            handed = self.library.classes_handed(m, shape)
-            if handed:
-                self.bits[m, i] |= self._as_bits(handed)
-        for holder in (*call.arg_holders, call.receiver_holder):
-            place = self._place(m, holder) if holder else None
-            if place:
-                self.flows[place].add((m, i))
-        holder = call.receiver_holder
-        if holder and (call.is_statement or call.name.startswith(CHANGES_RECEIVER)):
-            place = self._place(m, holder)
-            if place:
-                self.flows[m, i].add(place)
-
-    def _read_assignments(self, m):
-        values = self.project.values[m]
-        assigned = [(self.types.place(m, ("field", w.owner, w.name)), w.sources) for w in values.writes]
-        assigned += [(VariablePlace(m, name), a.sources) for name, found in values.assignments.items() for a in found]
-        assigned += [(("result", m), a.sources) for a in values.returns]
-        for place, sources in assigned:
-            for source in sources if place else ():
-                if source[0] in ("call", "local", "field"):
-                    origin = self._place(m, source)
-                    if origin:
-                        self.flows[origin].add(place)
-
-    def _as_bits(self, classes):
-        """The same list of classes is asked for many times."""
-        key = id(classes)
-        if key not in self._bits_of:
-            self._bits_of[key] = classes, sum(1 << t for t in set(classes))
-        return self._bits_of[key][1]
-
-    def _spread(self):
-        front, fit = list(self.bits), {}
-        while front:
-            place = front.pop()
-            for to in self.flows.get(place, ()):
-                if self.bits[place] & ~self.bits[to]:
-                    if to not in fit:
-                        fit[to] = self._can_hold(to)
-                    if fit[to]:
-                        self.bits[to] |= self.bits[place]
-                        front.append(to)
-
-    def _can_hold(self, place):
-        """Is it a place for a library object?"""
-        project, m = self.project, -1
-        if isinstance(place, FieldPlace):
-            name, scope = project.types[place.owner].fields[place.name].name, place.owner
-        elif isinstance(place, VariablePlace):
-            m = place.method
-            name, _, scope = self.types.type_of(m, ("local", place.name))
-        elif place[0] == "result":
-            m = place[1]
-            name, scope = project.methods[m].returns.name, project.method_type[m]
-        else:
-            return True
-        return name not in WIDER and name not in FINAL and name != "void" and (not name or self.types.class_named(name, scope, m) < 0)
+        library = self.names.library_name(name, scope)
+        return self.calls.classes_of_library_type(library) if library not in COMMON or library == "Thread" else ()
 
 
 def package_of(name):

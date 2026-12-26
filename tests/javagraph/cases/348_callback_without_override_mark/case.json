@@ -1,0 +1,1 @@
+{"feature": "a callback without @Override", "comment": "the class marks toString with @Override, compare is not marked"}

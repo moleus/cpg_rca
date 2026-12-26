@@ -11,6 +11,8 @@ CHANGES = {
     "empty": [("flow/flowfacts.py", "    if not n:\n        return [], {}, {}, {}, {}, set(), set(), {}, {}, set(), set()\n", "")],
     # what stands before a line is looked at once for each value of `up`
     "up": [("flow/flowgraph.py", "self.before.setdefault(mid, [])", "self.before.setdefault((mid, up), [])")],
+    # what the language runs is no call number -1
+    "minus": [("flow/flowgraph.py", "ts = ts[i] if ts and i < len(ts) else ()", "ts = ts[i] if ts and 0 <= i < len(ts) else ()")],
     # the right side of an assignment is read once
     "once": [("flow/flowfacts.py", "                atoms = atoms | self.uses(left) | self.converted(n)\n            self.visit(right, ctrl)\n",
               "                atoms = atoms | self.uses(left) | self.converted(n)\n")],

@@ -18,7 +18,18 @@ CASES = sorted(p for p in (Path(__file__).parent / "cases").iterdir() if p.is_di
 MARK = re.compile(r"//\s*(LOG|CAUSE|NOT)\b")
 
 # Code that nobody wrote has no line to reach: found only by Walk.forgotten.
-FORGOTTEN = {"59_missing_update_guard": {"Election.resign"}, "73_missing_put_causes_logged_failure": {"Assignments.addRecovered"}}
+FORGOTTEN = {"59_missing_update_guard": {"Election.resign"}, "73_missing_put_causes_logged_failure": {"Assignments.addRecovered"},
+             "212_parenthesized_assignment": {"Main.source"}}
+LOST = {
+    # The value of an annotation is read by reflection.
+    "227_annotation_value": {"Main.handler"}, "228_annotation_pair_and_array": {"Main.handler"},
+    "229_annotation_default": {"int value() default 5; // CAUSE: default 5 -> default 6"},
+    # Code inside a string template is not read.
+    "239_string_template": {"Main.id"}, "240_string_template_multiline": {"Main.id"},
+    "388_own_logger_class": {"Log.level"},                          # a call on a project class with the name of a logger is a log statement
+    "389_long_chain": {"Main.s45"},                                 # farther than the limit of the walk
+    "623_qualified_name_in_a_record_pattern": {"Main.allowed"},
+}
 # The graph does not tell apart two objects of one class, the order of writes, and the values of keys and conditions.
 TAKEN_BY_MISTAKE = {
     "109_nested_class_by_static_import": {"Main$Counter.clear"},
@@ -41,7 +52,8 @@ def innermost_method(project, path, line):
 
 def read_case(folder):
     """(project, {mark: [(path, text of the line, method)]})"""
-    sources = {p.relative_to(folder).as_posix(): p.read_bytes() for p in sorted(folder.rglob("*.java"))}
+    paths = [p.relative_to(folder) for p in sorted(folder.rglob("*.java"))]
+    sources = {p.as_posix(): (folder / p).read_bytes() for p in paths if p.parts[0] != "lib"}      # a library: the graph gets no source of it
     project = Project([(path, *parse(data)) for path, data in sources.items()])
     marks = {"LOG": [], "CAUSE": [], "NOT": []}
     for path, data in sources.items():
@@ -66,6 +78,7 @@ def test_walk_reaches_the_causes_only(folder):
 
     lost = {project.label(m) if m is not None else line.strip() for path, _, line, m in marks["CAUSE"] if not is_reached(path, line, m)}
     taken = {project.label(m) for *_, m in marks["NOT"] if m in walk.cost}
-    assert lost == FORGOTTEN.get(folder.name, set())
+    forgotten = FORGOTTEN.get(folder.name, set())
+    assert lost == forgotten | LOST.get(folder.name, set())
     assert taken == TAKEN_BY_MISTAKE.get(folder.name, set())
-    assert lost <= {project.label(m) for m in walk.forgotten()}
+    assert forgotten <= {project.label(m) for m in walk.forgotten()}

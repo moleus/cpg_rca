@@ -1,0 +1,1 @@
+{"feature": "a null pointer inside a called method is caught by the caller", "comment": "no throw statement anywhere"}

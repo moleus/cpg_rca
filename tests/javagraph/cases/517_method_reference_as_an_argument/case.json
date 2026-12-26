@@ -1,0 +1,1 @@
+{"feature": "a method reference passed to a method of the project", "comment": "this::answer is a function, not the int that answer returns"}

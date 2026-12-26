@@ -1,0 +1,1 @@
+{"feature": "qualified constant in a case label", "comment": "the constant of another class decides which rule runs"}

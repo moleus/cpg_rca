@@ -1,0 +1,1 @@
+{"feature": "object kept in a field is filled by the method it is passed to", "comment": "the constructor keeps the builder; nothing is appended through the field itself, the field is an argument of another call (Jsoup Node.outerHtml)"}

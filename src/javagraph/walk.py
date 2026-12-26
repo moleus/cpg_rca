@@ -57,7 +57,7 @@ class Walk:
             nodes, methods = edges(node)
             for step, ms in methods:
                 c = at + step
-                for m in ms:
+                for m in ms if c <= LIMIT else ():
                     if c < cost.get(m, INFINITY) and (only is None or m in only):
                         cost[m] = c
             for step, ns in nodes:
@@ -81,7 +81,7 @@ class Walk:
             methods = self.graph.project.methods_of(t)
             for m in methods:
                 out[m] = min(out.get(m, INFINITY), c + TO_FORGOTTEN + spread(1 + len(methods), 0.25))
-        return {m: c for m, c in out.items() if c < self.cost.get(m, INFINITY)}
+        return {m: c for m, c in out.items() if c <= LIMIT and c < self.cost.get(m, INFINITY)}
 
     def _called_near_starts(self):
         values, targets, out, front = self.graph.project.values, self.graph.targets, {}, []

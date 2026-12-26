@@ -1,0 +1,1 @@
+{"feature": "when the instance initializer of an enum runs", "comment": "JLS 8.9.2: a constant is created when the enum is initialized, there is no constructor in the text"}

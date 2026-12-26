@@ -59,7 +59,7 @@ def log_lines(bug, share):
 def kept_methods(bug, pruning, share):
     """Methods that stay when these log lines are known."""
     present, absent = log_lines(bug, share)
-    return pruning.may_have_run(bug.roots, absent, present) & bug.candidates
+    return pruning.may_have_run(bug.roots, absent | bug.not_run, present) & bug.candidates
 
 
 def steps_to_cause(walk, truth):

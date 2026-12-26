@@ -1,0 +1,1 @@
+{"feature": "wildcard with an upper bound", "comment": "a call on an element of List<? extends Shape>"}

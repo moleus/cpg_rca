@@ -1,0 +1,1 @@
+{"feature": "the library parent of a project class is itself a child of another library type", "comment": "RecursiveTask is a ForkJoinTask, this is written in no source; the object goes to the library under the name of the upper type (Hamcrest: TypeSafeDiagnosingMatcher and Matcher)"}

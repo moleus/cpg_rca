@@ -1,0 +1,1 @@
+{"feature": "implicit accessor of a record", "comment": "the name a is a part of the name last; the accessor last() must read the field last"}

@@ -1,0 +1,1 @@
+{"feature": "implicit methods of a record", "comment": "JLS 8.10.3: the implicit toString calls toString of the components"}

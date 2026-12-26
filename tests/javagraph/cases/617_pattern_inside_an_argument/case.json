@@ -1,0 +1,1 @@
+{"feature": "instanceof with a name inside an argument of a call", "comment": "the variable of the pattern is declared in the argument itself"}

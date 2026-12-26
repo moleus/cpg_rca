@@ -1,0 +1,1 @@
+{"feature": "parameter kept in a field through a call", "comment": "this.items = Objects.requireNonNull(items) keeps the same object"}

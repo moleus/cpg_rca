@@ -1,0 +1,1 @@
+{"feature": "a getter whose returned call stands behind a condition", "comment": "the condition is not a source of the object"}

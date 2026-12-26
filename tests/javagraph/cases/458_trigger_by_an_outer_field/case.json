@@ -1,0 +1,1 @@
+{"feature": "a static field of the outer class by its bare name", "comment": "JLS 12.4.1: the access initializes the outer class"}

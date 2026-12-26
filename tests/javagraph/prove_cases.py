@@ -36,7 +36,7 @@ public class Harness {
             Path out = dir.resolve("out");
             StringWriter errors = new StringWriter();
             boolean ok = compiler.getTask(errors, files, null,
-                    List.of("--release", "17", "-d", out.toString(), "-proc:none"), null,
+                    List.of("--release", "21", "--enable-preview", "-d", out.toString(), "-proc:none"), null,
                     files.getJavaFileObjectsFromFiles(sources)).call();
             if (!ok) {
                 emit(real, line, "COMPILE", errors.toString());
@@ -196,7 +196,7 @@ def run_batch(cases, work):
         manifest += originals + [d for _, d in cause_runs + not_runs]
         plans.append((case.name, None, originals, (cause_runs, not_runs)))
     (work / "manifest").write_text("\n".join(manifest) + "\n")
-    done = subprocess.run(["java", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1", "-Xmx256m",
+    done = subprocess.run(["java", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1", "-Xmx256m", "--enable-preview", "--source", "21",
                            str(work / "Harness.java"), str(work / "manifest")],
                           capture_output=True, text=True, timeout=110)
     results = {}

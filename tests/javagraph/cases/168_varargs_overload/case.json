@@ -1,0 +1,1 @@
+{"feature": "varargs next to a fixed arity overload", "comment": "the fixed one wins for one argument"}

@@ -1,0 +1,1 @@
+{"feature": "when a lambda kept in a variable runs", "comment": "the condition at run() decides, not the place where the lambda is written"}

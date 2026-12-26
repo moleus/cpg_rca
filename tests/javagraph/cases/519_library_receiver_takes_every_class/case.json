@@ -1,0 +1,1 @@
+{"feature": "put on a Map of type variables reaches every map that can be one, also with a key of a fixed type", "comment": "The most specific overload is chosen inside one class, not between classes."}

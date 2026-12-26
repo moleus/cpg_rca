@@ -1,0 +1,1 @@
+{"feature": "reflection over declared types", "comment": "a small injector creates the object by the type of the field, no literal names the class"}

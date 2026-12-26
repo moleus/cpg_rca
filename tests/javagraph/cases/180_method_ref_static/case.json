@@ -1,0 +1,1 @@
+{"feature": "reference to a static method called through its interface", "comment": "the log line is in the referenced method, the value comes from accept"}

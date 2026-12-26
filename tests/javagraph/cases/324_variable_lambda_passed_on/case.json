@@ -1,0 +1,1 @@
+{"feature": "when a lambda kept in a variable runs", "comment": "the variable is passed to a method that runs it under a condition"}

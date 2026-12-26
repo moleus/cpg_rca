@@ -1,0 +1,1 @@
+{"feature": "type of Long << int", "comment": "the result is a long: show(long) is taken, not show(Object)"}

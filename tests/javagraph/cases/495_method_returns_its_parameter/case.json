@@ -1,0 +1,1 @@
+{"feature": "a method returns its parameter and the result is filled", "comment": "the argument is a call; its result is the object of the caller under another name (Gson Streams.writerForAppendable)"}

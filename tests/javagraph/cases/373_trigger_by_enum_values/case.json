@@ -1,0 +1,1 @@
+{"feature": "when an enum is initialized", "comment": "JLS 12.4.1: values() is a static method, the block runs only then"}
