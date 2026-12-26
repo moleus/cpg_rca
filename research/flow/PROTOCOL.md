@@ -337,7 +337,7 @@ Rule, written before the run. The distances changed in 15 of the 20 reference bu
 new graph with the same settings and seeds. Its numbers and its model replace the ones of 360d909, whatever they are. Expected: no proven difference from 214 / 239 / 283, as after the earlier corrections.
 The frozen graph, the Apache tables and the lists for the reader stay as they are.
 
-## Result of the repeated experiment of the clean version (run 51969385180, commit 18e4d67, 2026-12-26, 19:25 MSK)
+## Result of the repeated experiment of the clean version (run 51969385180, commit 18e4d67, 2026-12-26, 19:17 MSK)
 
 711 hard bugs, one known line, the cause among the first 5, without -> with the graph: only the failing line 172 -> 210 (+62 -24, McNemar 5e-5, by project 0.008); log lines in 10 % of the methods 190 -> 250
 (+88 -28, 2e-8, 0.011); in 30 % 234 -> 286 (+87 -35, 3e-6, 0.007). The rows without the graph are the same as before.
@@ -346,7 +346,7 @@ in the first 5. The first place with 10 % went from 122 to 131 (p 0.06) and is a
 The cause is three or more steps away (294 bugs), 10 %: 25 -> 49, +32 -8, McNemar 2e-4, by project 0.037; before 25 -> 43, by project 0.047. The failing line is code of the project (136 bugs), 10 %: 17 -> 26,
 McNemar 0.049, by project 0.17: still not proven.
 
-## The table of Drill is calculated again (2026-12-26, 19:35 MSK, before any training)
+## The table of Drill is calculated again (2026-12-26, 19:19 MSK, before any training)
 
 The first start of the training (run 51973869828) stopped at `complete.py`: 25 of the 236 test bugs of Drill have no row. No model was trained. Drill keeps FreeMarker templates in files with the name `*.java`;
 a line `<#if inputType?starts_with("Nullable")>` is read as a call without a name, and `FlowGraph` stopped with an IndexError for the whole version of the project, `c.name[0]`. Now such a call runs no function.
