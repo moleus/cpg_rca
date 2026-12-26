@@ -138,7 +138,7 @@ class Project:
 
     # ---------- names of classes ----------
     def looks_like_type(self, name):
-        return name[:1].isupper() or name in self.lower_case
+        return name[:1].isupper() or name[:1] == "$" or name in self.lower_case
 
     def resolve(self, name, t):
         """Class that the name means inside class t, -1 when it is not a class of the project."""
