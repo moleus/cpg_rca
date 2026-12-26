@@ -82,9 +82,9 @@ for name in sys.argv[3:]:
             print("     ", lab(m), p.path(m), "old", oldc.get(m), "new", newc.get(m))
             q = [q for q in o.best if q[0] not in "FHGKP" and q[1] == m]
             if q: print("       OLD", [(r, round(o.best[r], 2)) for r in o.why(min(q, key=lambda r: o.best[r]))][-8:])
-            print("       NEW", [(r, round(w.best[dep.id_of(r)], 2)) for r in w.path({m})][-8:])
+            print("       NEW", [(r, round(w._best[dep.id_of(r)], 2)) for r in w.path({m})][-8:])
     t = time.process_time(); c = dict(o.slice(x.starts, x.known, barred=x.barred)); t1 = time.process_time(); w = Walk(dep, b.starts); t2 = time.process_time()
-    print("  walk seconds old %.2f new %.2f" % (t1 - t, t2 - t1), "nodes", len(o.best), len(w.best), "exhausted", o.exhausted)
+    print("  walk seconds old %.2f new %.2f" % (t1 - t, t2 - t1), "nodes", len(o.best), sum(1 for _ in w.reached()), "exhausted", o.exhausted)
     compare("cost", c, w.cost); compare("forgotten", o.silent(), w.forgotten, False)
     pr = Pruning(g); initializers = {m for ms in g.calls.implicit.values() for m in ms}
     print("  roots", set(x.roots) ^ set(b.roots), "not run", x.others ^ b.not_run, "good", len(x.good ^ b.candidates), "starts", [tuple(q)[:2] for q in x.starts], b.starts)

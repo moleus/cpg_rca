@@ -1,4 +1,4 @@
-"""What every value depends on, over method borders. A node of the walk is a tuple, its first item is the kind:
+"""What every value depends on, over method borders. A node of the walk is a tuple, its first item is the kind. Dependences._of_<kind> finds its edges.
 
   VARIABLE place up        value of a local variable or parameter        FIELD place            content of a field
   CHANGE m k up            change k of method m                          PASSED m i up          the arguments of a call that changes one of them
@@ -43,13 +43,13 @@ from .types import INHERITED_CONTENT, FieldPlace, VariablePlace
 VARIABLE, FIELD, CHANGE, PASSED, CALL, CONDITION = "variable", "field", "change", "passed", "call", "condition"
 RESULT, EXCEPTION, FAILED, FAILURE, CAUGHT, BEFORE = "result", "exception", "failed", "failure", "caught", "before"
 RUN, LOAD, SITE, ARGUMENT, OBJECTS, ELEMENTS, FILLED, RUNNER, RUN_THERE, START = (
-    "run", "load", "site", "argument", "objects", "elements", "filled", "runner", "run there", "start")
-GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY = "group result", "group exception", "group run", "group argument", "library"
-BUNDLE_RESULT, BUNDLE_EXCEPTION, SITES, ARGUMENTS, LIBRARY_OBJECTS = "bundle result", "bundle exception", "sites", "arguments", "library objects"
-TARGET_RESULTS, TARGET_FAILURES, TARGET_LOADS = "target results", "target failures", "target loads"
-CHANGES, PASSED_ON, CALLED_ON = "changes", "passed on", "called on"
-FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS = "function sites", "function arguments", "function elements"
-FAMILY_SITES, FAMILY_ARGUMENTS, FAMILY_ELEMENTS = "family sites", "family arguments", "family elements"
+    "run", "load", "site", "argument", "objects", "elements", "filled", "runner", "run_there", "start")
+GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY = "group_result", "group_exception", "group_run", "group_argument", "library"
+BUNDLE_RESULT, BUNDLE_EXCEPTION, SITES, ARGUMENTS, LIBRARY_OBJECTS = "bundle_result", "bundle_exception", "sites", "arguments", "library_objects"
+TARGET_RESULTS, TARGET_FAILURES, TARGET_LOADS = "target_results", "target_failures", "target_loads"
+CHANGES, PASSED_ON, CALLED_ON = "changes", "passed_on", "called_on"
+FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS = "function_sites", "function_arguments", "function_elements"
+FAMILY_SITES, FAMILY_ARGUMENTS, FAMILY_ELEMENTS = "family_sites", "family_arguments", "family_elements"
 WITHOUT_METHOD = {FIELD, GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY, BUNDLE_RESULT, BUNDLE_EXCEPTION, SITES, ARGUMENTS, LIBRARY_OBJECTS,
                   TARGET_RESULTS, TARGET_FAILURES, TARGET_LOADS, CHANGES, PASSED_ON, CALLED_ON, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS,
                   FAMILY_SITES, FAMILY_ARGUMENTS, FAMILY_ELEMENTS}
@@ -118,7 +118,7 @@ class Dependences:
         if self._edges and n in self._edges:
             return self._edges[n]
         out, node = Edges(self.id_of), self.nodes[n]
-        self._BY_KIND[node[0]](self, out, *node[1:])
+        getattr(self, "_of_" + node[0])(out, *node[1:])
         found = tuple(out.nodes.items()), tuple(out.methods.items())
         if self._edges is not None:
             self._edges[n] = found
@@ -293,7 +293,7 @@ class Dependences:
             self._earlier[m] = sorted(at_line), at_line
         return self._earlier[m]
 
-    def _of_earlier(self, out, m, k, up):
+    def _of_before(self, out, m, k, up):
         """What stands on line number k of the method, and on the lines before it."""
         lines, at_line = self._earlier_lines(m)
         for i, found in at_line[lines[k - 1]]:
@@ -310,7 +310,7 @@ class Dependences:
         if (m, i) in self.graph.target_group:
             out.add(0, GROUP_EXCEPTION, self.graph.target_group[m, i])
         else:
-            self._of_exceptions(out, self.targets.of(m, i))
+            self._add_exceptions(out, self.targets.of(m, i))
         if self.graph.raising_groups[self.graph.bundle(m, i)]:
             out.add(0, BUNDLE_EXCEPTION, self.graph.bundle(m, i))
         self._add_value(out, m, self.project.values[m].calls[i], 0, up)
@@ -320,9 +320,9 @@ class Dependences:
             out.add(self._cost_of_group(g), GROUP_EXCEPTION, g)
 
     def _of_group_exception(self, out, g):
-        self._of_exceptions(out, self.graph.groups.methods[g])
+        self._add_exceptions(out, self.graph.groups.methods[g])
 
-    def _of_exceptions(self, out, methods):
+    def _add_exceptions(self, out, methods):
         for m in methods:
             if self.graph.raises(m):
                 out.add(0, EXCEPTION, m)
@@ -505,7 +505,7 @@ class Dependences:
             if changes.is_changed(place):
                 out.add(TO_FIELD, FIELD, place)
 
-    def _of_bundle(self, out, b):
+    def _of_bundle_result(self, out, b):
         for g in self.graph.groups.of_bundle[b]:
             out.add(self._cost_of_group(g), GROUP_RESULT, g)
 
@@ -533,7 +533,7 @@ class Dependences:
         is_name = source[0] in ("call", "local") or source[0] == "field" and source[1] == THIS
         return self.graph.types.class_of(m, source) if is_name else -1
 
-    def _of_group(self, out, g):
+    def _of_group_result(self, out, g):
         for m in self.graph.groups.methods[g]:
             out.add(0, RESULT, m)
             out.add(TO_EXCEPTION, EXCEPTION, m)
@@ -701,13 +701,3 @@ class Dependences:
         "thrown": lambda self, out, m, source, step, up: [out.add(step, CAUGHT, m, i, up) for i in source[1]],
         "inside": lambda self, out, m, source, step, up: self._add_lambda(out, m, source[1], step + TO_RUN),
         "runs": lambda self, out, m, source, step, up: [out.add(step + TO_CALL, RUNNER, t, source[2]) for t in self.targets.of(m, source[1])]}
-    _BY_KIND = {
-        VARIABLE: _of_variable, FIELD: _of_field, CHANGE: _of_change, PASSED: _of_passed, CALL: _of_call, CONDITION: _of_condition, RESULT: _of_result,
-        EXCEPTION: _of_exception, FAILED: _of_failed, FAILURE: _of_failure, CAUGHT: _of_caught, BEFORE: _of_earlier, RUN: _of_run, LOAD: _of_load,
-        SITE: _of_site, ARGUMENT: _of_argument, OBJECTS: _of_objects, ELEMENTS: _of_elements, FILLED: _of_filled, RUNNER: _of_runner,
-        RUN_THERE: _of_run_there, START: _of_start, GROUP_RESULT: _of_group, GROUP_EXCEPTION: _of_group_exception, GROUP_RUN: _of_group_run,
-        GROUP_ARGUMENT: _of_group_argument, LIBRARY: _of_library, BUNDLE_RESULT: _of_bundle, BUNDLE_EXCEPTION: _of_bundle_exception, SITES: _of_sites,
-        ARGUMENTS: _of_arguments, LIBRARY_OBJECTS: _of_library_objects, TARGET_RESULTS: _of_target_results, TARGET_FAILURES: _of_target_failures, TARGET_LOADS: _of_target_loads,
-        CHANGES: _of_changes, PASSED_ON: _of_passed_on, CALLED_ON: _of_called_on,
-        FUNCTION_SITES: _of_function_sites, FUNCTION_ARGUMENTS: _of_function_arguments, FUNCTION_ELEMENTS: _of_function_elements,
-        FAMILY_SITES: _of_family_sites, FAMILY_ARGUMENTS: _of_family_arguments, FAMILY_ELEMENTS: _of_family_elements}

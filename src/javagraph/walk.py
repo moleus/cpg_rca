@@ -27,8 +27,8 @@ class Walk:
     def __init__(self, dependences, starts, only=None):
         self.dependences, self.graph, self.starts = dependences, dependences.graph, starts
         self.cost = {}
-        self.best = {}              # node -> cost
-        self.origin = {}            # node -> the node before it on the way from the start
+        self._best = []             # number of a node -> cost
+        self._origin = []           # number of a node -> the node before it on the way from the start
         self._run(self._first_nodes(), None if only is None else {*only, -1})
 
     def _first_nodes(self):
@@ -42,12 +42,13 @@ class Walk:
         return out
 
     def _run(self, first, only):
-        best, origin, cost, edges, nodes = self.best, self.origin, self.cost, self.dependences.edges, self.dependences.nodes
-        heap = []
+        best, origin, cost, edges, nodes = self._best, self._origin, self.cost, self.dependences.edges, self.dependences.nodes
+        heap = [(c, n) for c, n in first]
+        heapify(heap)
+        best += [INFINITY] * len(nodes)
+        origin += [None] * len(nodes)
         for c, n in first:
-            if c < best.get(n, INFINITY):
-                best[n], origin[n] = c, None
-                heappush(heap, (c, n))
+            best[n] = min(c, best[n])
         while heap:
             at, node = heappop(heap)
             if at > LIMIT:
@@ -55,6 +56,9 @@ class Walk:
             if at > best[node]:
                 continue
             next_nodes, methods = edges(node)
+            if len(nodes) > len(best):
+                origin += [None] * (len(nodes) - len(best))
+                best += [INFINITY] * (len(nodes) - len(best))
             for step, ms in methods:
                 c = at + step
                 for m in ms if c <= LIMIT else ():
@@ -63,9 +67,13 @@ class Walk:
             for step, ns in next_nodes:
                 c = at + step
                 for n in ns if c <= LIMIT else ():
-                    if c < best.get(n, INFINITY) and (only is None or method_of(nodes[n]) in only):
+                    if c < best[n] and (only is None or method_of(nodes[n]) in only):
                         best[n], origin[n] = c, node
                         heappush(heap, (c, n))
+
+    def reached(self):
+        """(node, cost)"""
+        return ((node, c) for node, c in zip(self.dependences.nodes, self._best) if c < INFINITY)
 
     @cached_property
     def forgotten(self):
@@ -73,9 +81,8 @@ class Walk:
         observed line and did not fail. After a log line also the calls that follow it: "deleting old files" comes before the deletion. {method: cost}"""
         out = self._called_near_starts()
         nearest = {}                # class -> cost of its nearest field on the way
-        for n, c in self.best.items():
-            node = self.dependences.nodes[n]
-            if node[0] == FIELD and c <= LIMIT:
+        for node, c in self.reached():
+            if node[0] == FIELD:
                 nearest[node[1].owner] = min(c, nearest.get(node[1].owner, INFINITY))
         for t, c in nearest.items():
             methods = self.graph.project.methods_of(t)
@@ -105,13 +112,20 @@ class Walk:
                         heappush(front, (c + 1 + spread(len(targets)), t))
         return out
 
+    @cached_property
+    def _nearest(self):
+        """method -> (cost, number) of its nearest node"""
+        out = {}
+        for n, (node, c) in enumerate(zip(self.dependences.nodes, self._best)):
+            if c < out.get(method_of(node), (INFINITY,))[0]:
+                out[method_of(node)] = c, n
+        return out
+
     def path(self, methods):
         """Nodes from the start to the nearest node of one of the methods, [] when the walk did not reach them."""
-        nodes = self.dependences.nodes
-        ends = [n for n in self.best if method_of(nodes[n]) in methods]
-        out = []
-        node = min(ends, key=self.best.get) if ends else None
-        while node is not None:
-            out.append(nodes[node])
-            node = self.origin[node]
+        out, ends = [], [self._nearest[m] for m in methods if m in self._nearest]
+        n = min(ends)[1] if ends else None
+        while n is not None:
+            out.append(self.dependences.nodes[n])
+            n = self._origin[n]
         return out[::-1]

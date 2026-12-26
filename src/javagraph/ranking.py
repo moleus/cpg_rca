@@ -119,8 +119,7 @@ class Candidates:
             for m, c in costs.items():
                 if m in self.row:
                     out[self.row[m], column] = c
-        for n, c in walk.best.items():
-            node = walk.dependences.nodes[n]
+        for node, c in walk.reached():
             if node[0] in (RESULT, EXCEPTION) and node[1] in self.row:
                 at = self.row[node[1]], 2 if node[0] == RESULT else 3
                 out[at] = min(out[at], c)

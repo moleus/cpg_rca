@@ -69,7 +69,7 @@ def test_walk_reaches_the_causes_only(folder):
     project, marks = read_case(folder)
     assert marks["LOG"], "the program has no LOG line"
     walk = Walk(Dependences(Graph(project)), [Start(m, number) for _, number, _, m in marks["LOG"]])
-    fields = {node[1] for node in map(walk.dependences.nodes.__getitem__, walk.best) if node[0] == FIELD}
+    fields = {node[1] for node, _ in walk.reached() if node[0] == FIELD}
 
     def is_reached(path, line, m):
         if m is not None:

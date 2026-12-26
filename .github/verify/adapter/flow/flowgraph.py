@@ -13,5 +13,5 @@ class FlowGraph:
         usual, walk.LIMIT = walk.LIMIT, limit
         found = walk.Walk(self.dependences, [walk.Start(m, line) for m, line, _, _ in starts])
         walk.LIMIT = usual
-        self.fields = {tuple(node[1])[:2] for node in map(self.dependences.nodes.__getitem__, found.best) if node[0] == FIELD}
+        self.fields = {tuple(node[1])[:2] for node, _ in found.reached() if node[0] == FIELD}
         return found.cost
