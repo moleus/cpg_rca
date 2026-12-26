@@ -18,8 +18,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q -r benchmarks/defects4j/requirements.txt
-      - run: gh run download 51759794931 -R moleus/cpg_rca -n fixtures-apache-flink -D packs
-        env:
-          GH_TOKEN: ${{ github.token }}
-      - run: JAVAGRAPH_CACHE=$PWD/cache python .github/verify/large_steps.py packs/*.zip FLINK-15443 | cut -c1-150
       - run: bash .github/verify/profile.sh

@@ -14,8 +14,8 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - {pack: hive, bug: HIVE-9386, frozen: 'yes'}
-          - {pack: hadoop, bug: HADOOP-11201, frozen: 'yes'}
+          - {pack: hive, bug: HIVE-9386}
+          - {pack: hadoop, bug: HADOOP-11201}
           - {pack: hive, bug: HIVE-25117}
           - {pack: flink, bug: FLINK-9458}
           - {pack: flink, bug: FLINK-15443}
