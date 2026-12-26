@@ -180,7 +180,7 @@ class Functions:
                 for i, call in values.calls.items():
                     if call.name not in RUNS_NO_FUNCTION and call.name[0] != "<":
                         self._read_call(m, i, call)
-        del self._bits, self._number, self._functions, self._methods
+        del self._bits, self._number, self._functions, self._methods, self.flows
 
     def _put(self, m, values):
         """(place, function) for every place that the method puts a function into. A function is a lambda (method, number) or a tuple of methods."""

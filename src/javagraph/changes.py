@@ -13,6 +13,7 @@ from .types import INHERITED_CONTENT, FieldPlace, VariablePlace
 
 WRITTEN, CHANGED = "written", "changed"     # another object is put into the field; the content of the object is changed
 MAY_CHANGE = "may change"                   # code without a source gets the object; nothing says that it changes it
+NOTHING_RETURNED = frozenset(), frozenset()
 
 
 class Change(NamedTuple):
@@ -42,7 +43,8 @@ class Changes:
         self.writes = defaultdict(list)             # field -> numbers of its assignments
         self.uses = []                              # number -> Uses
         self.uses_of = defaultdict(list)            # place -> Uses of the sets with it
-        self._uses_of_set, self._uses_of_holder, self._holders, self._returned, self._filled_by = {}, {}, {}, {}, {}
+        self._uses_of_set, self._uses_of_holder, self._filled_by = {}, {}, {}
+        self._holders, self._shared, self._returned, self._returned_by_targets = {}, {}, {}, {}
         self._unsolved = None                       # methods whose answers in _returned are not finished
         self._put = defaultdict(list)               # field -> [(method, holders of the object that is put there)]
         for m, values in enumerate(self.project.values):
@@ -52,8 +54,8 @@ class Changes:
                     self._put[place].append((m, holders))
         for m, values in enumerate(self.project.values):
             self._read_method(m, values)
-        self._holders.clear()                       # large, and rarely needed again
-        self._uses_of_holder.clear()
+        for memo in (self._holders, self._shared, self._uses_of_holder, self._returned_by_targets):     # large, and rarely needed again
+            memo.clear()
 
     def is_changed(self, place):
         return place in self.writes or any(uses.changes or uses.passed for uses in self.uses_of.get(place, ()))
@@ -139,7 +141,8 @@ class Changes:
         if found is None:
             found = self._find_holders(m, holder)
             if self._unsolved is None:
-                self._holders[key] = found
+                found = frozenset(found)
+                found = self._holders[key] = self._shared.setdefault(found, found)      # many names have equal sets
         return found
 
     def _find_holders(self, m, holder):
@@ -169,32 +172,39 @@ class Changes:
         if kind == "local":
             return [VariablePlace(m, holder[1])], [(m, h) for h in values.aliases.get(holder[1], ())]
         call = values.calls.get(holder[1])
-        return self._step_of_result(m, holder[1], call) if call is not None else (self._returned_places(m, holder[1]), ())
-
-    def _returned_places(self, m, i):
-        return [x for t in self.targets.of(m, i) for x in self._returned_by(t) if not isinstance(x, int)]
+        return self._step_of_result(m, holder[1], call) if call is not None else (self._returned_by_call(m, holder[1])[0], ())
 
     def _step_of_result(self, m, i, call):
         if call.name == CONSTRUCTOR:                        # a library wrapper: new BufferedWriter(writer)
             return (), () if self.targets.of(m, i) else [(m, h) for h in call.arg_holders if h]
-        more = []
-        for t in self.targets.of(m, i) if call.arg_holders else ():
-            for k in self._returned_by(t):
-                if isinstance(k, int):                      # the method returns this parameter: a second name of the argument
-                    more.append(call.arg_holders[min(k, len(call.arg_holders) - 1)])
+        fields, parameters = self._returned_by_call(m, i)   # a parameter that is returned: a second name of the argument
+        more = [call.arg_holders[min(k, len(call.arg_holders) - 1)] for k in parameters] if call.arg_holders else []
         if self.targets.is_library(m, i):                   # a library call can return a part of its receiver or an argument
             more += [call.receiver_holder, *call.arg_holders]
-        return self._returned_places(m, i), [(m, h) for h in more if h]
+        return fields, [(m, h) for h in more if h]
+
+    def _returned_by_call(self, m, i):
+        """(fields, numbers of parameters) whose object one of the called methods can return"""
+        targets = tuple(self.targets.of(m, i))
+        if len(targets) == 1:
+            return self._returned_by(targets[0])
+        found = self._returned_by_targets.get(targets)
+        if found is None:
+            every = [self._returned_by(t) for t in targets]
+            found = frozenset().union(*(fields for fields, _ in every)), frozenset().union(*(parameters for _, parameters in every))
+            if self._unsolved is None:
+                self._returned_by_targets[targets] = found
+        return found
 
     def _returned_by(self, m):
-        """Fields, and numbers of the parameters, whose object the method can return. Methods that call one another are solved together."""
+        """(fields, numbers of parameters) whose object the method can return. Methods that call one another are solved together."""
         if self._unsolved is not None:
             if m not in self._returned:
-                self._returned[m] = frozenset()
+                self._returned[m] = NOTHING_RETURNED
                 self._unsolved.add(m)
             return self._returned[m]
         if m not in self._returned:
-            self._returned[m], self._unsolved = frozenset(), {m}
+            self._returned[m], self._unsolved = NOTHING_RETURNED, {m}
             grew = True
             while grew:
                 grew = False
@@ -206,20 +216,17 @@ class Changes:
         return self._returned[m]
 
     def _find_returned(self, m):
-        out, values = set(), self.project.values[m]
+        places, values = set(), self.project.values[m]
         for holder in values.returned:                      # the arm of ?: that is returned, whatever decides it
-            for place in self.holders(m, holder):
-                if isinstance(place, FieldPlace):
-                    out.add(place)
-                elif place.method == m and place.name in values.params:
-                    out.add(values.params.index(place.name))
+            places |= self.holders(m, holder)
+        parameters = frozenset(values.params.index(p.name) for p in places if isinstance(p, VariablePlace) and p.method == m and p.name in values.params)
         for value in values.returns:
             for source in value.sources:
                 if source[0] == "field":
-                    out.add(self.types.place(m, source))
+                    places.add(self.types.place(m, source))
                 elif source[0] in ("local", "call") and len(value.sources) == 1:
-                    out |= self.holders(m, source)
-        return frozenset(x for x in out if isinstance(x, (FieldPlace, int)))
+                    places |= self.holders(m, source)
+        return frozenset(p for p in places if isinstance(p, FieldPlace)), parameters
 
     # ---------- what a method does to its arguments ----------
     def parameter(self, m, k):

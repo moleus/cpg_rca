@@ -18,7 +18,8 @@
   SITES b                  the calls of a bundle                         ARGUMENTS b k          argument k of its calls of the project
   LIBRARY_OBJECTS b        what its library calls get                    TARGET_RESULTS g       results of the methods that a call enters
   TARGET_FAILURES g        FAILURE of those that can fail                CHANGES u up owner     changes of an object, see changes.Uses
-  PASSED_ON u up           calls that get the object and change it       FUNCTION_SITES s       the calls that run a set of functions, see flows.Functions
+  PASSED_ON u up           calls that get the object and change it       CALLED_ON u            calls on the object
+  CALLED_FIELD place       calls on the object in the field              FUNCTION_SITES s       the calls that run a set of functions, see flows.Functions
   FUNCTION_ARGUMENTS s k   argument k of these calls                     FUNCTION_ELEMENTS s    what a library walks over to feed the functions
 
 Kinds without a method stand for a list that many nodes share.
@@ -44,10 +45,11 @@ RUN, LOAD, SITE, ARGUMENT, OBJECTS, ELEMENTS, FILLED, RUNNER, RUN_THERE, START =
     "run", "load", "site", "argument", "objects", "elements", "filled", "runner", "run there", "start")
 GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY = "group result", "group exception", "group run", "group argument", "library"
 BUNDLE_RESULT, SITES, ARGUMENTS, LIBRARY_OBJECTS = "bundle result", "sites", "arguments", "library objects"
-TARGET_RESULTS, TARGET_FAILURES, CHANGES, PASSED_ON = "target results", "target failures", "changes", "passed on"
+TARGET_RESULTS, TARGET_FAILURES = "target results", "target failures"
+CHANGES, PASSED_ON, CALLED_ON, CALLED_FIELD = "changes", "passed on", "called on", "called field"
 LAMBDA, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS = "lambda", "function sites", "function arguments", "function elements"
 WITHOUT_METHOD = {FIELD, GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY, BUNDLE_RESULT, SITES, ARGUMENTS, LIBRARY_OBJECTS, TARGET_RESULTS,
-                  TARGET_FAILURES, CHANGES, PASSED_ON, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS}
+                  TARGET_FAILURES, CHANGES, PASSED_ON, CALLED_ON, CALLED_FIELD, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS}
 
 # Cost of one step back. The larger the cost, the weaker the connection.
 TO_CALL = TO_CALLER = TO_FIELD = TO_RUN = TO_TEXT = TO_FILLED = 1.0
@@ -631,10 +633,20 @@ class Dependences:
             if call.receiver_holder and self.targets.is_library(m, i):      # put into a library container
                 kept |= self.graph.changes.holders(m, call.receiver_holder)
         for place in sorted(p for p in kept if isinstance(p, FieldPlace)):
-            out.add(TO_FIELD, FIELD, place)                 # the code runs where the object in the field is called
-            sites = [x for uses in self.graph.changes.uses_of.get(place, ()) for x in uses.called_on]
-            for site in sites:
-                out.add(TO_FIELD + spread(len(sites)), RUN_THERE, *site)
+            out.add(TO_FIELD, FIELD, place)
+            out.add(TO_FIELD, CALLED_FIELD, place)
+
+    def _of_called_field(self, out, place):
+        """The code runs where the object in the field is called."""
+        every_use = self.graph.changes.uses_of.get(place, ())
+        count = sum(len(uses.called_on) for uses in every_use)
+        for uses in every_use:
+            if uses.called_on:
+                out.add(spread(count), CALLED_ON, uses.number)
+
+    def _of_called_on(self, out, number):
+        for site in self.graph.changes.uses[number].called_on:
+            out.add(0, RUN_THERE, *site)
 
     def _of_run_there(self, out, m, i):
         out.reach(0, m)
@@ -672,5 +684,5 @@ class Dependences:
         RUN_THERE: _of_run_there, START: _of_start, GROUP_RESULT: _of_group, GROUP_EXCEPTION: _of_group_exception, GROUP_RUN: _of_group_run,
         GROUP_ARGUMENT: _of_group_argument, LIBRARY: _of_library, BUNDLE_RESULT: _of_bundle, SITES: _of_sites, ARGUMENTS: _of_arguments,
         LIBRARY_OBJECTS: _of_library_objects, TARGET_RESULTS: _of_target_results, TARGET_FAILURES: _of_target_failures, CHANGES: _of_changes,
-        PASSED_ON: _of_passed_on, LAMBDA: _of_lambda, FUNCTION_SITES: _of_function_sites, FUNCTION_ARGUMENTS: _of_function_arguments,
-        FUNCTION_ELEMENTS: _of_function_elements}
+        PASSED_ON: _of_passed_on, CALLED_ON: _of_called_on, CALLED_FIELD: _of_called_field, LAMBDA: _of_lambda, FUNCTION_SITES: _of_function_sites,
+        FUNCTION_ARGUMENTS: _of_function_arguments, FUNCTION_ELEMENTS: _of_function_elements}

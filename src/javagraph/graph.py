@@ -25,6 +25,7 @@ class Graph:
         flows = Flows(self.types, self.targets)
         self.library = Library(self.types, self.targets, self.calls, flows)
         self.functions = Functions(flows)
+        del flows                                   # large
         self.library.read_calls()
         self.groups = self.library.groups
         self.callers = defaultdict(list)            # method -> [(method, call)], call is -1 for what a constructor runs without a written call
