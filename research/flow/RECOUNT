@@ -1,2 +1,2 @@
-One training on all tables: run 51916729419 and the table of Solr from run 51958595675 (2026-12-26)
-runs=51916729419 51958595675
+The table of Drill again, templates that are not Java stopped the graph; no training (2026-12-26)
+redo=drill:0:1:3:1

@@ -345,3 +345,10 @@ Against the first run of the clean version: 214 -> 210 (p 0.6), 239 -> 250 (+19 
 in the first 5. The first place with 10 % went from 122 to 131 (p 0.06) and is above the frozen graph, 120 (+14 -3, p 0.013, one of several comparisons, not registered).
 The cause is three or more steps away (294 bugs), 10 %: 25 -> 49, +32 -8, McNemar 2e-4, by project 0.037; before 25 -> 43, by project 0.047. The failing line is code of the project (136 bugs), 10 %: 17 -> 26,
 McNemar 0.049, by project 0.17: still not proven.
+
+## The table of Drill is calculated again (2026-12-26, 19:35 MSK, before any training)
+
+The first start of the training (run 51973869828) stopped at `complete.py`: 25 of the 236 test bugs of Drill have no row. No model was trained. Drill keeps FreeMarker templates in files with the name `*.java`;
+a line `<#if inputType?starts_with("Nullable")>` is read as a call without a name, and `FlowGraph` stopped with an IndexError for the whole version of the project, `c.name[0]`. Now such a call runs no function.
+A call with a name is treated as before, so the other tables do not change. All seven development services and the other 71 test projects are complete.
+The table of Drill of run 51916729419 is left out and the one of the new run is used, because one project must come from one version of the code.

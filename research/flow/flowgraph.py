@@ -1011,7 +1011,7 @@ class FlowGraph(JdkTyping):
         seen = 0                                     # calls in the order in which they were found
         for mid in range(self.s.n):
             for i, c in self.facts(mid).calls.items():
-                if c.name in NOT_INVOKING or c.name[0] == "<":
+                if c.name in NOT_INVOKING or c.name[:1] in ("", "<"):        # no name: the file is not Java, for example a template
                     continue
                 library = not self.targets(mid, i) or (mid, i) in self.open
                 if c.root and (library or any(self.s.m(t)[M_FLAGS] & F_ABSTRACT for t in self.targets(mid, i))) and not self.container(
