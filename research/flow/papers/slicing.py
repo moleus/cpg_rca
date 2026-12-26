@@ -186,7 +186,7 @@ class Slice:
                         for t in self.each("Z", g.targets(mid, i), d):
                             if g.can_fail(t):
                                 self.push(("Z", t), d + self.other)
-                        for k in g.lib.get((mid, i), ()):
+                        for k in self.each("V", g.lib.get((mid, i), ()), d):
                             self.push(("V", k), d + self.other)
             elif a[0] in "si":
                 k = g.implied(mid, a)
@@ -259,7 +259,7 @@ class Slice:
                 self.use(mid, c.recv, d + self.other, up)                       # which method runs depends on the object
         for t in self.each("R", ts, d):
             self.push(("R", t), d + 1)
-        for k in g.lib.get((mid, i), ()):
+        for k in self.each("G", g.lib.get((mid, i), ()), d):
             self.push(("G", k), d + 2)
         if (mid, i) in g.enters:
             self.push(("H", g.enters[mid, i]), d + 2)
@@ -277,7 +277,7 @@ class Slice:
         for t in self.each("X", ts, d) if self.some_raise[id(ts)] else ():
             if g.raises(t):
                 self.push(("X", t), d + 1)
-        for k in groups:
+        for k in self.each("W", groups, d):
             self.push(("W", k), d + 1)
         if not self.other:
             return

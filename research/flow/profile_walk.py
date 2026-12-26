@@ -91,6 +91,7 @@ def study(store, name):
     return record
 
 
+gc.disable()                                           # as in project.py: collected once per bug
 store = bench.Store(packs, 10 ** 9)
 store.fresh()
 records = {}
