@@ -8,6 +8,7 @@ import sys
 import time
 
 import gen
+import more                                                             # noqa: F401
 from javafacts import LANG
 from tree_sitter import Parser
 
@@ -98,6 +99,11 @@ class Shrinker:
         import prune
         from javafacts import M_NAME
         e = self.error
+        if e["what"] == "extra":
+            if e["method"] not in {q.name(m) for m in q.slice() if not isinstance(m, tuple)}:
+                return False
+            self.asked += 1
+            return self.server.ask(q.main, {}, q.probed, [], 1)[0] == "OK"
         if e["what"] == "lost":
             g = next((g for g, ks in q.marks.items() if e["mark"] in ks), None)
             if g is None or g in q.slice() or g in q.slice(limit=1e9, budget=10 ** 9):
@@ -117,7 +123,8 @@ class Shrinker:
             return x[0] != "-" and x[2] in ("value", "throw")
         live = {q.enters[int(k)] for k in answer[2].split(";")[0].split("=")[1].split(",") if k and int(k) in q.enters}
         main = next(m for m in range(q.snap.n) if q.snap.m(m)[M_NAME] == "main" and q.snap.path(m)[:-5].replace("/", ".") == q.main)
-        return m in live and m not in prune.possible(q.graph, [main], ())
+        absent = [x for x in range(q.snap.n) if x not in live and x in q.observable] if e.get("absent") == "all" else ()
+        return m in live and m not in prune.possible(q.graph, [main], absent)
 
     def attempt(self, path, edits):
         """edits: [(start byte, end byte, new text)]"""

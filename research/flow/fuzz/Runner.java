@@ -62,7 +62,7 @@ public class Runner {
         }
     }
 
-    record Result(String kind, String text, String error, BitSet ran, boolean machine) {}
+    record Result(String kind, String text, String error, BitSet ran, int machine) {}
 
     static Map<String, byte[]> compile(String blob, StringBuilder errors) {
         List<Source> sources = new ArrayList<>();

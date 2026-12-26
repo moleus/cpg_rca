@@ -30,7 +30,7 @@ ToIntFunction IntFunction BooleanSupplier IntPredicate ObjIntConsumer""".split()
        "java.util.concurrent.atomic": ["AtomicInteger", "AtomicReference"],
        "java.io": """Serializable Externalizable ObjectInput ObjectOutput ObjectInputStream ObjectOutputStream ByteArrayInputStream ByteArrayOutputStream IOException""".split()}
 WHERE = {n: p for p, ns in JDK.items() for n in ns}
-PRODUCTIONS, WRAPPERS = [], []
+PRODUCTIONS, WRAPPERS, SPELLINGS = [], [], []
 
 
 def production(weight=1.0, types=None, expr=False, tag=""):
@@ -140,6 +140,9 @@ class Gen:
                 self.productions = [q for q in self.productions if q[0] != x[1:]] + [q[:2] + (q[2] * 12,) + q[3:] for q in PRODUCTIONS if q[0] == x[1:]]
         self.wrappers = [w for w in WRAPPERS if w[4] not in self.off and w[0] not in self.off and (r.random() < swarm or w[0] in ("w_plain", "w_if"))]
         self.wrappers = [w[:2] + (w[2] * r.choice([0.3, 1, 1, 3]),) + w[3:] for w in self.wrappers]
+        for x in self.off:
+            if x[0] == "+":
+                self.wrappers = [q for q in self.wrappers if q[0] != x[1:]] + [q[:2] + (q[2] * 12,) + q[3:] for q in WRAPPERS if q[0] == x[1:]]
         self.nested = r.choice([0, 0, 0.2])
         self.used, self.extra, self.places = set(), [], {}
 
@@ -3091,6 +3094,8 @@ def program(seed, off=()):
             if need:
                 lines += ["import %s.*;" % q] if g.style["java.util"] else ["import %s.%s;" % (q, n) for n in need]
         body = dress(g, body)
+        for spell in SPELLINGS:
+            body = spell(g, body)
         body = narrow(g, t, body, [u.text() for u in tops.values() if u is not t], [u.text() for u in tops.values() if u is not t and u.package == t.package])
         if g.chance(0.15):                                  # some static methods come through import static
             for q, m in sorted(set(re.findall(r"\b([A-Z]\w*)\.([a-z]\w*)\(", body))):
@@ -3104,6 +3109,10 @@ def program(seed, off=()):
         body = watch(body)
         text = "package %s;\n\n%s%s\n" % (t.package, "".join(x + "\n" for x in lines), body)
         files["%s/%s.java" % (t.package.replace(".", "/"), t.name)] = indent(text)
+    if SPELLINGS:                                          # the order of the files is the order in which the graph reads them
+        order = list(files)
+        g.r.shuffle(order)
+        files = {p: files[p] for p in order}
     return files, g.used
 
 

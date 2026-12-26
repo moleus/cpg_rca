@@ -12,7 +12,8 @@ public final class P {
 
     private static int active, way, base, baseWay, how;
     private static long steps, limit;
-    private static boolean hit, stopped, machine;
+    private static boolean hit, stopped;
+    private static int machine;
     private static final java.util.Set<String> MACHINE = java.util.Set.of("ArithmeticException", "NullPointerException", "ArrayIndexOutOfBoundsException", "ClassCastException",
             "NegativeArraySizeException", "ArrayStoreException");
     private static BitSet ran = new BitSet();
@@ -25,17 +26,20 @@ public final class P {
         way = markWay;
         limit = most;
         steps = 0;
-        hit = stopped = machine = false;
+        hit = stopped = false;
+        machine = 0;
         ran = new BitSet();
     }
 
     /** An exception was caught. Does the machine or the library throw it, not a throw statement of the program? */
     public static void caught(Throwable e) {
         StackTraceElement[] at = e.getStackTrace();
-        machine |= MACHINE.contains(e.getClass().getSimpleName()) || at.length > 0 && at[0].getModuleName() != null && at[0].getModuleName().startsWith("java.");
+        if (MACHINE.contains(e.getClass().getSimpleName()) || at.length > 0 && at[0].getModuleName() != null && at[0].getModuleName().startsWith("java.")) {
+            machine++;
+        }
     }
 
-    public static boolean machine() {
+    public static int machine() {
         return machine;
     }
 

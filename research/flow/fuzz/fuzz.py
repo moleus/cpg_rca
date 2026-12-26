@@ -27,6 +27,7 @@ sys.path[:0] = [str(HERE), str(FLOW), str(FLOW.parent / "scale")]
 
 import flowfacts
 import gen
+import more                                                             # noqa: F401  more constructs for gen
 import javafacts
 import prune
 import shrink
@@ -75,15 +76,18 @@ class Program:
     def __init__(self, probed):
         self.probed = probed
         self.plain = {p: gen.plain(s) for p, s in probed.items()}
-        self.snap = Snapshot([(p, javafacts.parse(s.encode())) for p, s in self.plain.items()])
+        read = [javafacts.parse(s.encode()) for s in self.plain.values()]
+        self.snap = Snapshot(list(zip(self.plain, read)))
         self.snap.build(False)
-        self.graph = FlowGraph(self.snap, [flowfacts.parse(s.encode()) for s in self.plain.values()])
+        # safe() is what the measured pipeline calls: it gives no facts for a file without methods (program 671)
+        self.graph = FlowGraph(self.snap, [flowfacts.safe(s.encode(), len(a[3])) if hasattr(flowfacts, "safe") else flowfacts.parse(s.encode()) for s, a in zip(self.plain.values(), read)])
         self.main = next(p for p, s in self.plain.items() if "void main(String[] args)" in s)[:-5].replace("/", ".")
         self.owner, self.log = {}, None
         for m in sorted(range(self.snap.n), key=lambda m: (self.snap.m(m)[M_START], -self.snap.m(m)[M_END])):
             for line in range(self.snap.m(m)[M_START], self.snap.m(m)[M_END] + 1):
                 self.owner[self.snap.path(m), line] = m
         self.marks, self.enters, self.at = defaultdict(list), {}, {}
+        bodies = set()                                  # methods with a probe of their own, the others are field initializers
         for p, s in probed.items():
             for i, line in enumerate(s.split("\n"), 1):
                 m = self.owner.get((p, i))
@@ -93,8 +97,11 @@ class Program:
                 for k in ENTER.findall(line):
                     if m is not None:
                         self.enters[int(k)] = m
+                if "zz.P.enter(" in line and m is not None:
+                    bodies.add(m)
                 if "// LOG" in line:
                     self.log = m, i
+        self.observable = bodies              # only a method with a probe of its own can be known not to have run, as with a log line
 
     def name(self, m):
         return self.snap.type_facts(self.snap.m_type[m])[0] + "." + self.snap.m(m)[M_NAME] if not isinstance(m, tuple) else "%s:%d" % m
@@ -135,6 +142,8 @@ def judge(q, plan, answer, seed):
     groups = [owner[ks[0]] for ks in plan]
     got = q.slice()
     out["text"], kinds, lost, extra = base, Counter(), [], Counter()
+    decoys = [m for m in range(q.snap.n) if q.name(m).startswith("Decoy")]       # called for nothing: a slice with one of them is too large
+    out["decoys"], out["extra_decoys"] = len(decoys), sorted(q.name(m) for m in decoys if m in got)
     sets = [(who, {q.enters[int(k)] for k in ks.split(",") if k and int(k) in q.enters}) for who, ks in (x.split("=") for x in ran.split(";") if x)]
     alive = set().union(*[x for _, x in sets])
     for g, x in zip(groups, found.split(";")):
@@ -157,7 +166,7 @@ def judge(q, plan, answer, seed):
     q.dead, checks, kept = [], 0, []
     groups_kept, groups_idle, groups_never = Counter(), Counter(), Counter()
     for who, live in sets:
-        rest = [m for m in range(q.snap.n) if m not in live]
+        rest = [m for m in range(q.snap.n) if m not in live and m in q.observable]
         logged = set(r.sample(range(q.snap.n), max(1, q.snap.n // 10)))
         for how, absent in (("none", ()), ("tenth", [m for m in rest if m in logged]), ("all", rest)):
             left = prune.possible(q.graph, [main], absent)
@@ -180,9 +189,15 @@ def errors_of(q, row):
     """The errors of a program as shrink.py takes them, one for every method."""
     out = [{"what": "lost", "mark": x["mark"], "from": x["from"], "method": x["method"]} for x in row.get("lost", ()) if x["kind"] in CLAIMED and not x.get("far")]
     for x in row.get("dead", ()):
-        if x["absent"] == "none":
-            out.append({"what": "dead", "id": x["id"], "from": list(map(int, x["run"].split(":"))), "method": x["method"]})
-    return list({(x["what"], x["method"]): x for x in out}.values())
+        out.append({"what": "dead", "id": x["id"], "from": list(map(int, x["run"].split(":"))), "method": x["method"],
+                    "absent": "none" if x["absent"] == "none" else "all"})         # what a tenth removes, all absent lines remove too
+    out += [{"what": "extra", "method": x, "from": [-1, 0]} for x in row.get("extra_decoys", ())[:1]]
+    best = {}
+    for x in out:                                                   # an error that needs no absent line says more
+        k = x["what"], x["method"]
+        if k not in best or x.get("absent") == "none":
+            best[k] = x
+    return list(best.values())
 
 
 def shrink_all(rows, server, seconds, out, each=120):
@@ -236,6 +251,8 @@ def run(first, last, opts):
         total["programs with errors"] += any(x["kind"] in CLAIMED for x in row.get("lost", ()))
         total["pruned by mistake"] += bool(row.get("dead"))
         total["prune checks"] += row.get("prune_checks", 0)
+        total["decoys"] += row.get("decoys", 0)
+        total["decoys in slice"] += len(row.get("extra_decoys", ()))
         for k, v in row.get("extra", {}).items():
             total["no influence, " + k] += v
         for word in ("kept", "idle", "never"):
@@ -269,7 +286,7 @@ def replay(path, opts):
             row = {"seed": x["seed"], "lost": sorted({y["method"] + "@" + y["at"] for y in row["lost"] if y["kind"] in CLAIMED}), "dead": sorted({y["method"] + "@" + y["at"] for y in row["dead"]}),
                    "slice": sorted(map(q.name, q.slice())), "possible": sorted(map(q.name, prune.possible(q.graph, [main_], ()))), "kinds": row["kinds"]}
         except Exception:
-            row = {"seed": x["seed"], "crash": traceback.format_exc()[-600:]}
+            row = {"seed": x["seed"], "crash": traceback.format_exc()[-600:], "status": "CRASH", "why": traceback.format_exc()[-600:]}
         out.write(json.dumps(row) + "\n")
 
 
@@ -279,6 +296,7 @@ def summary(folder, which=""):
     status, kinds, lost, extra, why = Counter(), Counter(), Counter(), Counter(), Counter()
     groups, sizes, bad, dead, checks = {w: Counter() for w in ("kept", "idle", "never")}, Counter(), 0, 0, 0
     dead_checks, kept = 0, [0, 0, 0]
+    decoys, decoys_in, decoy_programs = 0, 0, 0
     for f in sorted(Path(folder).rglob("*.jsonl")):
         m = re.fullmatch(r"(\d+)-\d+\.jsonl", f.name)
         if not m or which and int(m.group(1)) % 2 != (which == "odd"):
@@ -291,6 +309,9 @@ def summary(folder, which=""):
                 why[row["status"] + " " + re.sub(r"\d+", "", row.get("why", "").strip().split("\n")[-1 if row["status"] == "CRASH" else 0].split(": ", 1)[-1])[:80]] += 1
                 continue
             kinds.update(row["kinds"])
+            decoys += row.get("decoys", 0)
+            decoys_in += len(row.get("extra_decoys", ()))
+            decoy_programs += bool(row.get("extra_decoys"))
             lost.update(x["kind"] for x in row["lost"])
             bad += any(x["kind"] in CLAIMED for x in row["lost"])
             dead += bool(row["dead"])
@@ -307,6 +328,7 @@ def summary(folder, which=""):
     print("programs with a lost value or throw:", bound(bad, status["OK"]))
     print("programs where pruning removed a method that ran:", bound(dead, status["OK"]))
     print("checks of a method that ran, removed:", bound(dead_checks, checks))
+    print("methods that have no way to the line, in the slice:", bound(decoys_in, decoys), "; programs:", bound(decoy_programs, status["OK"]))
     print("methods without influence in the slice: ran %.1f %% of %d, did not run %.1f %% of %d" % (
         100 * extra["ran in slice"] / max(extra["ran"], 1), extra["ran"], 100 * extra["other in slice"] / max(extra["other"], 1), extra["other"]))
     print("kept methods that did not run: no absent lines %.1f %%, a tenth of the methods has a line %.1f %%, every method %.1f %%" % tuple(100 * (1 - sizes["ran"] / max(k, 1)) for k in kept))
