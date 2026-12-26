@@ -1,0 +1,45 @@
+name: Temporary, fuzz of the Java graph
+
+on:
+  push:
+    branches: ['tmp/java-graph-fuzz*']
+    paths: [research/flow/fuzz/CI]
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research
+            cleansrc
+      - run: mv cleansrc clean
+      - uses: actions/checkout@v4
+        with:
+          ref: f956a61d074e16085dc261aff830538ee76e5d23
+          path: old
+          sparse-checkout: research
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: '21'
+      - run: pip install -q -r clean/src/javagraph/requirements.txt scipy
+      - run: bash research/flow/fuzz/ci.sh ${{ matrix.machine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fuzz-${{ matrix.machine }}
+          path: out
+          retention-days: 14
