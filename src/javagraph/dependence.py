@@ -1,8 +1,8 @@
 """What every value depends on, over method borders. A node of the walk is a tuple, its first item is the kind. Dependences._of_<kind> finds its edges.
 
   VARIABLE place up        value of a local variable or parameter        FIELD place            content of a field
-  CHANGE m k up            change k of method m                          PASSED m i up          the arguments of a call that changes one of them
-  CALL m i up              result of call i                              CONDITION m k up       a condition that decides whether code runs
+  CHANGE m k up            change k of method m                          CONDITION m k up       a condition that decides whether code runs
+  CALL m i up              result of call i                              LOADS t                the places that load a class
   RESULT m                 what the method returns                       EXCEPTION m            project exceptions that leave it
   FAILED m i up            call i ended with a project exception         FAILURE m              anything thrown inside the method
   CAUGHT m i up            anything thrown by call i, inside a try       BEFORE m k up          what stands before a line and can end with an exception
@@ -11,7 +11,7 @@
   OBJECTS m i              receiver and arguments of a library call      ELEMENTS m i           receiver of a library call that walks over it
   FILLED m k               what the method puts into its parameter k     RUNNER m k             who runs the code passed as parameter k
   RUN_THERE m i            the code runs where call i is made            START m line whole     the observed line; not whole: only its conditions
-  LOADS t                  the places that load a class                  LIBRARY name           results of the objects that a library got earlier
+  LIBRARY name             results of the objects that a library got earlier
   GROUP_RESULT g           results of a group that a library runs        GROUP_EXCEPTION g      project exceptions from a group
   GROUP_RUN g              why a method of the group runs                GROUP_ARGUMENT g k     what it gets as parameter k
   BUNDLE_RESULT b          results of a bundle, see library.Groups       BUNDLE_EXCEPTION b     its project exceptions
@@ -41,7 +41,7 @@ from .java import CALLS_NOTHING
 from .syntax import CONSTRUCTOR
 from .types import INHERITED_CONTENT, FieldPlace, VariablePlace
 
-VARIABLE, FIELD, CHANGE, PASSED, CALL, CONDITION = "variable", "field", "change", "passed", "call", "condition"
+VARIABLE, FIELD, CHANGE, CALL, CONDITION = "variable", "field", "change", "call", "condition"
 RESULT, EXCEPTION, FAILED, FAILURE, CAUGHT, BEFORE = "result", "exception", "failed", "failure", "caught", "before"
 RUN, LOAD, SITE, ARGUMENT, OBJECTS, ELEMENTS, FILLED, RUNNER, RUN_THERE, START = (
     "run", "load", "site", "argument", "objects", "elements", "filled", "runner", "run_there", "start")
@@ -233,7 +233,9 @@ class Dependences:
         """The object is an argument of calls that change it."""
         uses = self.graph.changes.uses[number]
         for m, i, parameters in self.graph.changes.filled_by(uses):
-            out.add(step, PASSED, m, i, up)
+            call = self.project.values[m].calls[i]
+            self._add_sources(out, m, call.sources if len(self.targets.of(m, i)) > 1 else sum(call.args, ()), step, up)
+            self._add_conditions(out, m, call.conditions, step, up)
             for t, k in parameters:
                 out.add(step, FILLED, t, k)
         for wider in uses.wider:
@@ -364,12 +366,12 @@ class Dependences:
                 out.add(0, FAILURE, m)
 
     def _of_exception(self, out, m):
-        values = self.project.values[m]
+        values, up = self.project.values[m], self._up_from_inside(m)
         out.reach(0, m)
         for value in values.throws:
-            self._add_value(out, m, value, 0, False)
+            self._add_value(out, m, value, 0, up)
         for i in values.calls:
-            self._add_failure(out, m, i, 0, False)
+            self._add_failure(out, m, i, 0, up)
         for t in self.graph.calls.implicit.get(m, ()):      # field initializers and the constructor of the superclass run inside
             if self.graph.raises(t):
                 out.add(0, EXCEPTION, t)
@@ -379,10 +381,14 @@ class Dependences:
         values = self.project.values[m]
         out.add(0, EXCEPTION, m)
         for value in values.can_throw:
-            self._add_value(out, m, value, 0, False)
+            self._add_value(out, m, value, 0, self._up_from_inside(m))
         for i in values.calls:
             if i not in values.swallowed_calls:
                 self._add_target_failures(out, m, i, TO_CALL)
+
+    def _up_from_inside(self, m):
+        """`up` for a method entered through its result. Without parameters it means nothing, and one node is enough instead of two equal ones."""
+        return not self.project.values[m].params
 
     # ---------- values ----------
     def _of_variable(self, out, place, up):
@@ -468,11 +474,6 @@ class Dependences:
         self._add_value(out, m, change, 0, up)
         self._add_earlier(out, m, change.line, 0, up)
 
-    def _of_passed(self, out, m, i, up):
-        call = self.project.values[m].calls[i]
-        self._add_sources(out, m, call.sources if len(self.targets.of(m, i)) > 1 else sum(call.args, ()), 0, up)
-        self._add_conditions(out, m, call.conditions, 0, up)
-
     def _of_filled(self, out, m, k):
         changes, name = self.graph.changes, self.graph.changes.parameter(m, k)
         out.reach(0, m)
@@ -526,7 +527,7 @@ class Dependences:
         return (TO_CALL if compares_keys else TO_LIBRARY) + spread(len(methods), 0.25)
 
     def _of_result(self, out, m):
-        returns = self.project.values[m].returns
+        returns, up = self.project.values[m].returns, self._up_from_inside(m)
         if self.project.extends_library[self.project.method_type[m]]:
             for value in returns:                           # the caller is a library, it calls the object that it gets
                 for source in value.sources:
@@ -535,10 +536,10 @@ class Dependences:
                         out.add(TO_LIBRARY, RESULT, x)
                         out.add(TO_LIBRARY + TO_EXCEPTION, EXCEPTION, x)
         for value in returns:
-            self._add_earlier(out, m, value.line, 0, False)
+            self._add_earlier(out, m, value.line, 0, up)
             if value.sources != (THIS,) or value.conditions:
                 out.reach(0, m)
-            self._add_value(out, m, value, 0, False)
+            self._add_value(out, m, value, 0, up)
 
     def _class_returned(self, m, source):
         is_name = source[0] in ("call", "local") or source[0] == "field" and source[1] == THIS
