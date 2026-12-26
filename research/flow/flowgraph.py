@@ -1863,7 +1863,13 @@ class FlowGraph(JdkTyping):
             if got is None:
                 got = self.getter(t)
             if got:
-                out |= got
+                for p in got:
+                    if p[0] != "P":
+                        out.add(p)
+                    elif c is not None and c.roots:                  # the method returns this parameter: a second name of the argument
+                        r = c.roots[min(p[1], len(c.roots) - 1)]
+                        if r:
+                            out |= self.holders(mid, r, seen)
         if (not ts or (mid, root[1]) in self.open) and c is not None:       # a library call can return a part of its receiver or an argument
             for r in (c.root,) + c.roots:
                 if r:
@@ -1891,9 +1897,13 @@ class FlowGraph(JdkTyping):
         return self.getters[t]
 
     def returned_fields(self, t):
-        out = set()
+        out, params = set(), self.facts(t).params
         for r in sorted(self.facts(t).returned, key=repr):        # the arm of ?: that is returned, whatever decides it
-            out |= {p for p in self.holders(t, r) if p[0] == "F"}
+            for p in self.holders(t, r):
+                if p[0] == "F":
+                    out.add(p)
+                elif p[0] == "L" and p[1] == t and p[2] in params:
+                    out.add(("P", params.index(p[2])))
         for d in self.facts(t).returns:
             for a in d.atoms:
                 if a[0] == "f":
