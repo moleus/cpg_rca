@@ -1,0 +1,1 @@
+{"feature": "the use of a field of a class whose static initializer throws", "comment": "the first use of a class initializes it (JLS 12.4.2): what decides the throw decides whether the statements after the use run"}

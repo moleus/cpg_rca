@@ -287,6 +287,8 @@ class Dependences:
 
     def _add_earlier(self, out, m, line, step, up):
         """A call that can throw decides whether what stands after it happens: the calls above the line, and all calls of a loop around it."""
+        own = self.project.method_type[m]                   # so does a class whose first use fails, a field of it is a use (JLS 12.4.2)
+        self._add_loads(out, {t: x for t in self.graph.classes_loaded[m] if (x := self._raising_load(t))}, own, step + TO_EARLIER)
         lines, _ = self._earlier_lines(m)
         if lines:
             loops = self.project.values[m].loops

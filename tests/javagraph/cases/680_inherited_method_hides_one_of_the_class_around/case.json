@@ -1,0 +1,1 @@
+{"feature": "add() in the initializer of an anonymous ArrayList, the class around has add() too", "comment": "the inherited method of the library class hides the method around (JLS 15.12.1), so the call is no recursion and run() gives the element"}

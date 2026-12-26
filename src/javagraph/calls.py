@@ -94,6 +94,9 @@ class Calls:
                 if project.extends_library[t] and not self.overloads.suits(m, call, found):
                     break                           # the library parent has one more method with this name
                 return self._choose(m, i, call, t, found)
+            if project.extends_library[t] and self._library_has(t, name):    # an inherited method hides the classes around (JLS 15.12.1)
+                self._enter_library(m, i, t)
+                return self._fitting_or_none(m, call, self.in_subclasses(t, name, arity))
         found = self._static_imports(project.method_file[m], name, arity)
         if found:
             return self.overloads.fitting(m, call, found)
@@ -102,6 +105,9 @@ class Calls:
                 self._enter_library(m, i, t)
                 return self._fitting_or_none(m, call, self.in_subclasses(t, name, arity))
         return []
+
+    def _library_has(self, t, name):
+        return any(p.full and self.types.jdk.jdk.methods(p.full, name) for p in self.names.library_parents(t))
 
     def _static_imports(self, file, name, arity):
         members, wildcard = self.project.static_imports[file]
