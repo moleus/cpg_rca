@@ -536,10 +536,9 @@ class MethodReader(Expressions):
         return self.jump(node, conditions)
 
     def jump(self, node, conditions):
-        if not self.lambda_depth:
-            has_label = node.type in ("break_statement", "continue_statement")
-            self.jumps.append(Jump(node.type, label_of(node) if has_label else None, conditions))
-        return not self.lambda_depth, ()
+        has_label = node.type in ("break_statement", "continue_statement")
+        self.jumps.append(Jump(node.type, label_of(node) if has_label else None, conditions))
+        return True, ()
 
     def on_label(self, node, conditions):
         out = self.visit(node.named_children[-1], conditions)
@@ -685,7 +684,9 @@ class MethodReader(Expressions):
             inside = (self.condition(frozenset([runs])), *inside)
         self.lambda_depth += 1
         self.lambdas.append((set(), merge(conditions, inside)))
+        first_jump = len(self.jumps)
         self.visit(body, merge(conditions, inside))
+        del self.jumps[first_jump:]                             # a jump of the body does not leave the code around the lambda
         returned, _ = self.lambdas.pop()
         self.returned_by[node.id] = frozenset(returned) if body.type == "block" else self.sources(body)
         self.value_shapes[node.id] = ("lambda", ("unknown",) if body.type == "block" else self.shape(body))
