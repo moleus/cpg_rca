@@ -1,0 +1,1 @@
+{"feature": "List.of with objects of two classes that implement one interface", "comment": "the elements are of the common interface: what their result prints is followed, and a method of another class with the same name is not"}

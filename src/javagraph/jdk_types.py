@@ -150,11 +150,21 @@ class JdkTypes:
                 self._bind(result, Typed(*args[0][:2], scope), variables, values)
         elif param.name in variables:
             found = TypeRef(BOXED.get(name, name), args)
-            values[base] = found if values.get(base, found).name == found.name else UNKNOWN_TYPE
+            old = values.get(base, found)
+            values[base] = found if old.name == found.name else self._shared_supertype(old.name, found.name, scope)
         elif array and param.name[:-2] in variables and name.endswith("[]"):
             values.setdefault(base, TypeRef(name[:-2], args))
         elif param.args:
             self._bind_arguments(param, given, variables, values)
+
+    def _shared_supertype(self, one, other, scope):
+        """Arguments of two project classes for one type variable: their only nearest common supertype, as in List.of(new Plan(), new Task())."""
+        a, b = self.names.class_named(one, scope), self.names.class_named(other, scope)
+        if a < 0 or b < 0:
+            return UNKNOWN_TYPE
+        common = [t for t in self.project.ancestors[a] if t in self.project.ancestors[b]]
+        nearest = [t for t in common if not any(u != t and t in self.project.ancestors[u] for u in common)]
+        return TypeRef(f"#{nearest[0]}") if len(nearest) == 1 else UNKNOWN_TYPE
 
     def _bind_arguments(self, param, given, variables, values):
         """List<T> is given an ArrayList<Item>."""

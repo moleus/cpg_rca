@@ -293,12 +293,19 @@ class Dependences:
         """A call that can throw decides whether what stands after it happens: the calls above the line, and all calls of a loop around it."""
         own = self.project.method_type[m]                   # so does a class whose first use fails, a field of it is a use (JLS 12.4.2)
         self._add_loads(out, {t: x for t in self.graph.classes_loaded[m] if (x := self._raising_load(t))}, own, step + TO_EARLIER)
+        self._add_language_failures(out, m, step)
         lines, _ = self._earlier_lines(m)
         if lines:
             loops = self.project.values[m].loops
             k = bisect_left(lines, max([line, *(last + 1 for first, last in loops if first <= line <= last)]))
             if k:
                 out.add(step, BEFORE, m, k, up)
+
+    def _add_language_failures(self, out, m, step):
+        """toString of a concatenation and iterator of a for-each loop can end with an exception as a call does."""
+        bundle = self.library.run_by_language.get(m, 0)
+        if self.graph.raising_groups[bundle]:
+            out.add(step + TO_EXCEPTION, BUNDLE_EXCEPTION, bundle)
 
     def _earlier_lines(self, m):
         if m not in self._earlier:
@@ -376,6 +383,7 @@ class Dependences:
     def _of_exception(self, out, m):
         values = self.project.values[m]
         out.reach(0, m)
+        self._add_language_failures(out, m, 0)
         for value in values.throws:
             self._add_value(out, m, value, 0, False)
         for i in values.calls:

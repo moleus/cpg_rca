@@ -1,0 +1,1 @@
+{"feature": "iterator() of the project throws, a for-each loop calls it", "comment": "the loop calls iterator() without a written call: what decides its throw decides whether the statements after the loop run"}

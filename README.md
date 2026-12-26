@@ -240,6 +240,9 @@ Limits:
 - Two objects of one class, the order of writes to a field, and values of keys are not told apart. Calls into other services are not followed.
 - Of the exceptions that Java throws without a `throw` of the project, those of library calls, of arithmetic and of a write into a field lead into their `catch`. A read or a call
   through null is not followed: a change whose only effect is that such a read fails can be missed.
+- A call that can throw is followed to the statements on the lines after it, not to another statement on the same line.
+- When the class of an object cannot be told, every method with the name is taken: `new TreeSet<>(list).first()`, some generic methods of the JDK, reflection by
+  the name of a method.
 - Missing code has no line. The tool then lists the methods that could have changed a field on the way and do not, without a way in words.
 
 Tests: `pip install pytest`, then `python -m pytest tests/javagraph`. The programs in `tests/javagraph/cases` show one feature of Java each; copy a directory there to add one.
