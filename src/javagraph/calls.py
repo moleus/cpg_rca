@@ -33,6 +33,7 @@ class Calls:
         self._jdk_types = set()                     # library types that are in the table of the JDK
         self._on_library_object = []                # (method, call, library type)
         self._declared, self._versions, self._library_bodies, self._foreign, self._of_library, self._parent_names = {}, {}, {}, {}, {}, {}
+        self._inherited = {}
         for m in range(len(project.methods)):
             self._resolve(m)
         self._guess_supertypes()
@@ -108,7 +109,10 @@ class Calls:
 
     def _library_has(self, t, name):
         """An instance method: a static method of an interface such as List.of is not inherited (JLS 8.4.8)."""
-        return any(not x.is_static for p in self.names.library_parents(t) if p.full for x in self.types.jdk.jdk.methods(p.full, name))
+        key = t, name
+        if key not in self._inherited:
+            self._inherited[key] = any(not x.is_static for p in self.names.library_parents(t) if p.full for x in self.types.jdk.jdk.methods(p.full, name))
+        return self._inherited[key]
 
     def _static_imports(self, file, name, arity):
         members, wildcard = self.project.static_imports[file]

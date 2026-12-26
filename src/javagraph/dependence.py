@@ -11,6 +11,7 @@
   OBJECTS m i              receiver and arguments of a library call      ELEMENTS m i           receiver of a library call that walks over it
   FILLED m k               what the method puts into its parameter k     RUNNER m k             who runs the code passed as parameter k
   RUN_THERE m i            the code runs where call i is made            START m line whole     the observed line; not whole: only its conditions
+  FAILED_LOAD m            a class that the method uses failed to load
   LOADS t                  the places that load a class                  LIBRARY name           results of the objects that a library got earlier
   GROUP_RESULT g           results of a group that a library runs        GROUP_EXCEPTION g      project exceptions from a group
   GROUP_RUN g              why a method of the group runs                GROUP_ARGUMENT g k     what it gets as parameter k
@@ -48,6 +49,7 @@ VARIABLE, FIELD, CHANGE, PASSED, CALL, CONDITION = "variable", "field", "change"
 RESULT, EXCEPTION, FAILED, FAILURE, CAUGHT, BEFORE = "result", "exception", "failed", "failure", "caught", "before"
 RUN, LOAD, SITE, ARGUMENT, OBJECTS, ELEMENTS, FILLED, RUNNER, RUN_THERE, START = (
     "run", "load", "site", "argument", "objects", "elements", "filled", "runner", "run_there", "start")
+FAILED_LOAD = "failed_load"
 GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY = "group_result", "group_exception", "group_run", "group_argument", "library"
 LOADS, BUNDLE_RESULT, BUNDLE_EXCEPTION, BUNDLE_FAILURES = "loads", "bundle_result", "bundle_exception", "bundle_failures"
 SITES, ARGUMENTS, LIBRARY_OBJECTS = "sites", "arguments", "library_objects"
@@ -109,7 +111,7 @@ class Dependences:
         self.nodes, self._edges = self.number_of.listed, {} if keep_edges else None
         self._bundles, self._sizes, self._costs = {}, {}, {}
         self._earlier = {}          # method -> (lines, {line: what can end with an exception there})
-        self._raising_loads, self._loads_of_group = {}, {}
+        self._raising_loads, self._loads_of_group, self._used_loads = {}, {}, {}
         self._has_records = any(t.kind == "record" for t in self.project.types)
 
     def edges(self, n):
@@ -291,8 +293,8 @@ class Dependences:
 
     def _add_earlier(self, out, m, line, step, up):
         """A call that can throw decides whether what stands after it happens: the calls above the line, and all calls of a loop around it."""
-        own = self.project.method_type[m]                   # so does a class whose first use fails, a field of it is a use (JLS 12.4.2)
-        self._add_loads(out, {t: x for t in self.graph.classes_loaded[m] if (x := self._raising_load(t))}, own, step + TO_EARLIER)
+        if self._raising_used(m):                           # so does a class whose first use fails, a field of it is a use (JLS 12.4.2)
+            out.add(step + TO_EARLIER, FAILED_LOAD, m)
         self._add_language_failures(out, m, step)
         lines, _ = self._earlier_lines(m)
         if lines:
@@ -300,6 +302,16 @@ class Dependences:
             k = bisect_left(lines, max([line, *(last + 1 for first, last in loops if first <= line <= last)]))
             if k:
                 out.add(step, BEFORE, m, k, up)
+
+    def _raising_used(self, m):
+        """{class: methods} for the classes that the method uses and whose loading throws"""
+        if m not in self._used_loads:
+            own = self.project.method_type[m]
+            self._used_loads[m] = {t: x for t in self.graph.classes_loaded[m] if t != own and (x := self._raising_load(t))}
+        return self._used_loads[m]
+
+    def _of_failed_load(self, out, m):
+        self._add_loads(out, self._raising_used(m), -1, 0)
 
     def _add_language_failures(self, out, m, step):
         """toString of a concatenation and iterator of a for-each loop can end with an exception as a call does."""
