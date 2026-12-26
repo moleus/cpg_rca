@@ -1,6 +1,6 @@
-A trial of the speed with other weights, two questions; the answers are not judged (2026-12-26)
+All questions of the 711 bugs, real names (2026-12-26)
 texts=51975365718
 pattern=texts-*
-shards=1
-limit=2
+shards=40
+limit=
 models=Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/qwen2.5-coder-7b-instruct-q4_0.gguf

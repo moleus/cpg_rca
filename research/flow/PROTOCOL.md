@@ -430,11 +430,12 @@ Result, `BETWEEN_LOGS_RESULT.txt`. Log lines in 10 % of the methods, 711 bugs, c
 One expectation was wrong: a way between two log lines holds the cause in 430 of 711 bugs (540 with 30 %), with 272 methods to choose from. On Apache it was 5 %, because there a report shows few lines and not the log of the run.
 So the idea of the plan narrows the search when the log is complete, but it loses four causes of ten, and closeness to a line is a weak order: the distance back from the failure along values and conditions is much better.
 
-## Rules for an open model as the reader (2026-12-26, 22:12 MSK), before its answers were judged
+## Rules for an open model as the reader (2026-12-26, 22:09 MSK), before its answers were judged
 
 Why. claude-haiku-5-5 is a closed model: others cannot repeat the result, and the gain of the graph after the reading could belong to one model. Qwen2.5-Coder-7B-Instruct, 4-bit weights, llama.cpp b13722 on a common machine
 without a graphics card, temperature 0, the form of the answer is fixed by a schema (five numbers of 1 to 20). The same 704 questions of `reading.py` with the real names. Trial of the speed: run 51990297729, three questions, 10 to 15 minutes
 each; its answers were not looked at. The file of the weights (`q4_k_m` or `q4_0`) is chosen only by the speed.
 O1. Primary: the list of the graph is better than the list without it, both read by this model, first 5, exact McNemar and sign flips by project, both p < 0.05.
 O2. Reading the list of the graph is better than its own order, 246. A small old model can fail here; then the statement about reading holds only for a model of the strength of Haiku.
+The speed: `q4_k_m` 666 and 898 seconds for the first two questions, `q4_0` 524 and 707 (run 51994880237, another processor). `q4_0` is taken. All 704 questions in 40 parts.
 
