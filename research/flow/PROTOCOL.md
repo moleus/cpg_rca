@@ -200,7 +200,7 @@ models bit for bit as before the two new columns (run 51886959252). No rank of a
 of the evening had 23.8 per 1000. Pruning removed a method that ran in 3 of 33,057 programs, before in 24 %. Exceptions of the machine itself (null, index, cast) are not promised: lost 440 of 18,016.
 The programs have at most 15 classes, so errors that depend on the size of a project do not show here.
 
-## The recount is divided (2026-12-26, 08:20 MSK)
+## The recount is divided (2026-12-26, 07:57 MSK)
 
 Run 51888216311 was stopped before any training; no ranks were computed or seen. On the frozen graph one bug of a late version of Hive takes about 8 minutes and 10 GB, a part of 108 bugs would
 need 14 hours, and the limit of a job is 6. The tables of the run are not used. The projects that fit are computed now with the same code. For Hive, Flink and Hadoop the code is made faster first.
