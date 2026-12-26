@@ -297,3 +297,12 @@ finished 5 of 7 slow files, all equal; for the two versions of `UAX29URLEmailTok
 A first form of the correction gave other facts in 24 of 3,600 files (a list of choices was one entry shorter); this check found it, and it was not used for any table.
 Solr is one of the 72 test projects. Only the time of its parsing was looked at; no rank and no label was opened, and no rule of the graph was changed.
 The tables of the other projects stay as they are, because the facts are the same. The clean version `src/javagraph` did not have this problem.
+
+## The evaluation is written before the training (2026-12-26, 18:05 MSK)
+
+`recount_eval.py`, tried only on the old rank files of run 51682105169 and the labels of two projects. No rank of the new tables exists yet. Points that the rules above left open are fixed here:
+- Expectations 1-4, the bugs without a stack trace, E1 and E2 are judged in the run `same-pool` (bits 3), as the first rule says. The run `wide-pool` (bits 19) is a description.
+- "Two or more calls away": the distance of the nearest true method over calls (`distance` of the label, `g_any`) is at least 2; a bug without a way counts as far. The bugs with a way are printed apart.
+- "No stack trace and a known log line": the label has no frame and at least one method that wrote a line of the report.
+- A bug without a rank is not found. By project: 200,000 random sign flips of the difference in found bugs, two-sided.
+- Expectation 1 compares two gains from different graphs; it has no test, only the rule "larger than +88".
