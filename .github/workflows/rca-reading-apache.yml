@@ -1,0 +1,105 @@
+name: RCA lists for a reader, Apache
+
+on:
+  push:
+    branches:
+      - research/rca-dataflow-2026-12-25
+    paths:
+      - research/flow/READING_APACHE
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  TABLES: 51916729419
+  RANKS: 51978424040
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      projects: ${{ steps.plan.outputs.projects }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - id: plan
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
+          import json
+          p = json.load(open("research/scale/projects.json"))
+          keys = {k.rsplit("-", 1)[0] for k in open("research/flow/HELDOUT.txt").read().split()}
+          print("projects=" + json.dumps([n for part in ("sealed", "fresh") for n, c in p[part].items() if set(c["keys"]) & keys]))
+          PY
+
+  texts:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        name: ${{ fromJson(needs.plan.outputs.projects) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/jira
+          key: jira-v1-${{ matrix.name }}
+      - run: |
+          run=$TABLES
+          [ '${{ matrix.name }}' != solr ] || run=51958595675
+          [ '${{ matrix.name }}' != drill ] || run=51974355246
+          gh run download "$run" -R "$GITHUB_REPOSITORY" -p 'tables-*-${{ matrix.name }}-[0-9]*' -D data
+          gh run download "$RANKS" -R "$GITHUB_REPOSITORY" -n ranks-same-pool -D ranks
+          python research/flow/reading_apache.py input '${{ matrix.name }}' ranks data work 'texts-${{ matrix.name }}.jsonl.gz'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: texts-${{ matrix.name }}
+          path: texts-*.jsonl.gz
+          retention-days: 60
+
+  coca:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - run: |
+          gh run download "$TABLES" -R "$GITHUB_REPOSITORY" -p 'tables-dev-*' -D data
+          for t in cassandra hbase hadoop zookeeper; do python research/scale/train.py --data data --test $t --variants flat full flow --out out/$t --save-top 60; done
+          set -o pipefail
+          python research/flow/coca_eval.py data out | tee out/coca.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coca
+          path: |
+            out/coca.txt
+            out/*/top-*.jsonl
+            out/*/ranks-*.csv
+          retention-days: 60

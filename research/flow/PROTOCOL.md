@@ -397,3 +397,18 @@ The columns `v_*` have 4 % of the gain of the trees of `flow`, the older graph c
 What follows. The repair made the graph right for calls and data, but on reports of Apache, where the whole stack trace is known and no complete log exists, an exact graph ranks no better than a rough one. The
 advantage of the exact graph is shown only where one line and the log lines of the run are known, because there it also removes what did not run: Defects4J, 190 -> 246 (250 in the clean version).
 
+## Rules for reading on Apache and for the bugs of COCA (2026-12-26, 20:32 MSK), before any question and before any model for COCA
+
+Reading. `reading_apache.py`, the same model and the same form of the question as on Defects4J: 4,535 hard bugs of 72 projects, the first 20 methods of a list with their code, five answers. Instead of the test the model gets the
+lines of the log and the stack trace of the report without its prose, and the code of the first three methods of the project that they show. No name of the project or number of the report.
+Lists: `text` = `flat`, `graph` = `full`, run 51978424040, `same-pool`. `full` and not `flow`, because the exact dependences added nothing and `full` is simpler. The coverage was known when this was written: the cause is
+among the first 20 in 1,595 bugs of `flat` and in 1,719 of `full`, so the lists differ by 124 bugs and a gain is expected; the question is whether it stays after the reading. About 3,300 questions; only lists with the cause are asked.
+A1. Primary, first 5, exact McNemar and sign flips by project, both p < 0.05: the list of the graph is better than the list without it, both read by the model.
+A2. Reading the list of the graph is better than its own order (1,015 in the first 5), same tests.
+A3. Description: does the model remember. Share of right answers by the year of the report. 300 of the bugs were reported in 2025 and 2026. If the share falls strongly for them, the results on old public bugs are too high.
+The questions wait for the owner, because they use the limit of the account. The texts are prepared before.
+
+COCA. The method that the group runs for comparison (ICSE 2025) reports 106 bugs of MapReduce, HDFS, HBase, Cassandra and ZooKeeper from the DBugSet study. Its labels and its answers are not public, so no test by bug is possible.
+`coca_eval.py`: 51 of the 106 bugs have lines of a log or a stack that our tables read and 1 to 10 corrected methods. Every system is ranked by models trained on the other development services; the seen methods stay in the list.
+Measured: the place of a corrected class and of every corrected class. COCA names a component (a class, a resource or an idea) and is judged by its authors; the sets differ too. So the numbers stand side by side and prove nothing about who is better.
+
