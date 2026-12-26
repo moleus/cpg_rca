@@ -33,12 +33,12 @@ class Walk:
 
     def _first_nodes(self):
         """[(cost, node)]"""
-        project, id_of, out = self.graph.project, self.dependences.id_of, []
+        project, number_of, out = self.graph.project, self.dependences.number_of, []
         for s in self.starts:
-            out.append((s.cost, id_of((START, s.method, s.line, s.is_whole))))
+            out.append((s.cost, number_of[START, s.method, s.line, s.is_whole]))
             if not s.line:          # it may be another method with this name
                 same = project.own_methods[project.method_type[s.method]][project.methods[s.method].name]
-                out += [(s.cost + 1, id_of((START, m, 0, s.is_whole))) for m in same if m != s.method and not project.methods[m].is_initializer]
+                out += [(s.cost + 1, number_of[START, m, 0, s.is_whole]) for m in same if m != s.method and not project.methods[m].is_initializer]
         return out
 
     def _run(self, first, only):

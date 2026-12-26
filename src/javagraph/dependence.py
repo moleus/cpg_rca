@@ -75,15 +75,28 @@ def method_of(node):
     return -1 if node[0] in WITHOUT_METHOD else node[1].method if node[0] == VARIABLE else node[1]
 
 
+class Numbers(dict):
+    """node -> its number; a new node gets the next one."""
+
+    def __init__(self):
+        super().__init__()
+        self.nodes = []             # number -> node
+
+    def __missing__(self, node):
+        n = self[node] = len(self.nodes)
+        self.nodes.append(node)
+        return n
+
+
 class Edges:
     """Nodes a node depends on and the methods that take part in it, by the cost of the step. One of them can be in the lists twice."""
-    __slots__ = ("nodes", "methods", "_id_of")
+    __slots__ = ("nodes", "methods", "_number_of")
 
-    def __init__(self, id_of):
-        self.nodes, self.methods, self._id_of = {}, {}, id_of
+    def __init__(self, number_of):
+        self.nodes, self.methods, self._number_of = {}, {}, number_of
 
     def add(self, step, *node):
-        n = self._id_of(node)
+        n = self._number_of[node]
         if step in self.nodes:
             self.nodes[step].append(n)
         else:
@@ -102,30 +115,23 @@ class Dependences:
         keep_edges: for several walks; the edges take more memory than the graph."""
         self.graph, self.project, self.targets, self.library = graph, graph.project, graph.targets, graph.library
         self.stack_callers, self.ignored_callers = stack_callers or {}, ignored_callers
-        self.nodes = []             # number -> node
-        self._ids, self._edges = {}, {} if keep_edges else None
+        self.number_of = Numbers()
+        self.nodes, self._edges = self.number_of.nodes, {} if keep_edges else None
         self._bundles, self._sizes = {}, {}
         self._earlier = {}          # method -> (lines, {line: what can end with an exception there})
         self._raising_loads, self._loads_of_group = {}, {}
         self._has_records = any(t.kind == "record" for t in self.project.types)
 
-    def id_of(self, node):
-        n = self._ids.get(node)
-        if n is None:
-            n = self._ids[node] = len(self.nodes)
-            self.nodes.append(node)
-        return n
-
     def edges(self, n):
         """([(cost, nodes)], [(cost, methods)])"""
         if self._edges and n in self._edges:
             return self._edges[n]
-        out, node = Edges(self.id_of), self.nodes[n]
+        out, node = Edges(self.number_of), self.nodes[n]
         getattr(self, "_of_" + node[0])(out, *node[1:])
-        found = tuple(out.nodes.items()), tuple(out.methods.items())
-        if self._edges is not None:
-            self._edges[n] = found
-        return found
+        if self._edges is None:
+            return out.nodes.items(), out.methods.items()
+        self._edges[n] = tuple(out.nodes.items()), tuple(out.methods.items())
+        return self._edges[n]
 
     # ---------- parts of an edge list ----------
     def _add_sources(self, out, m, sources, step, up):
