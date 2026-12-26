@@ -322,3 +322,17 @@ H1. Primary: `graph` read by the model is better than `text` read by the model.
 H2. Reading helps: `graph` read by the model is better than the order of the ranker, 246.
 Everything else is a description. One run, no change of the question after the first answer on these bugs; the question is tried on bugs outside the 711 (the cause is in the method that reported the failure).
 Limits known before: the model may remember projects of Defects4J, this helps both lists; the log lines are simulated.
+
+## Eleven more defects, corrected in the clean version (2026-12-26, 18:45 MSK)
+
+Random programs with constructs that the generator did not write before (`research/rca-fuzz-2026-12-26`, `RULES.md`). The extended generator finds the four defects 668, 669, 671, 672 of the frozen graph again.
+In the clean version it found 11 new defects, programs 673-683, 685, 686 of `tests/javagraph/cases`; 8 of them lost a true cause, 3 only added methods. The frozen graph loses the cause in 8 of these 14
+programs (673, 674, 678-681, 683, 686) and has a method too many in 4 (675-677, 685). Corrected on `feature/java-source-graph`, c94d9a7.
+Last round, seeds 2,100,000,000 - 2,115,999,999, used for no correction, run 51960423755, code e982b2e, 25,441 programs; I added the numbers up again from the files:
+lost dependences 0 of 143,682 by value and 0 of 4,709 by a thrown exception; 0 programs with an executed method removed; 96 of 23,866 methods without any way to the line are in the slice.
+At most 0.012 % of programs of this generator have a loss (95 %). Exceptions of the machine itself (null, index, cast) are not promised: 337 of 11,931 lost.
+Not covered: rankings, log reading, the walk limited to the methods that stay, and the constructs listed in `RULES.md`.
+
+Rule, written before the run. The distances changed in 15 of the 20 reference bugs, so the numbers and the model of the clean version belong to an older graph. The experiment on 711 bugs is repeated once on the
+new graph with the same settings and seeds. Its numbers and its model replace the ones of 360d909, whatever they are. Expected: no proven difference from 214 / 239 / 283, as after the earlier corrections.
+The frozen graph, the Apache tables and the lists for the reader stay as they are.
