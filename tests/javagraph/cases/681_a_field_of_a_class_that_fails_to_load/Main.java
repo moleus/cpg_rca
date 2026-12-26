@@ -3,6 +3,13 @@ public class Main {
 
     public static void main(String[] args) {
         new Source().spare(1);
+        try {
+            show();
+        } catch (ExceptionInInitializerError e) {
+        }
+    }
+
+    static void show() {
         int unused = Holder.other;
         LOG.info("loaded"); // LOG
     }
