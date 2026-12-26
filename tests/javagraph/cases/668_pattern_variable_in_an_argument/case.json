@@ -1,0 +1,1 @@
+{"feature": "a variable of a pattern inside an argument", "comment": "before the pattern declares b, b.own is not a field of an unknown object: a field own of another class does not matter"}

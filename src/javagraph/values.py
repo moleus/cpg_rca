@@ -619,13 +619,13 @@ class MethodReader(Expressions):
                 self.number(arg)
         first = [self.sources(x) for x in args]
         receiver_sources = self.sources(receiver) if receiver is not None else NOTHING
+        values = []
         for j, arg in enumerate(args):
             if arg.type == "lambda_expression":
                 self.lambda_argument(node, i, j, arg, receiver, receiver_sources.union(*first[:j], *first[j + 1:]), conditions)
             else:
-                self.visit(arg, conditions)
-        # A lambda has its sources now, and a pattern its variables.
-        values = [x | self.returned_by.get(a.id, NOTHING) | (NOTHING if a.type == "lambda_expression" else self.sources(a)) for x, a in zip(first, args)]
+                self.visit(arg, conditions)                     # declares the variables of patterns: before that `b` would be a field
+            values.append((first[j] if arg.type == "lambda_expression" else self.sources(arg)) | self.returned_by.get(arg.id, NOTHING))
         self.give_to_references(args, values, receiver_sources)
         if node.id in self.tree.class_index:
             self.capture(node)

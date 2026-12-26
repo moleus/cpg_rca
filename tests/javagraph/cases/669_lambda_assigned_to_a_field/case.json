@@ -1,0 +1,1 @@
+{"feature": "a lambda that an assignment puts into a field", "comment": "the method that calls the field decides whether the body of the lambda runs"}
