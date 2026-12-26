@@ -185,3 +185,11 @@ the list to choose from shorter (1140 -> 847 methods, medians, 722 -> 569 with 3
 order of the methods and no longer the ways of the graph.
 Not proven, as expected. Three or more steps away: 25 -> 41, p = 0.004, by project p = 0.06; the best method without a graph finds 34. Failing line in the code of the project, 136 bugs:
 17 -> 27, p = 0.03, by project p = 0.09. The kind of the way and normal runs do not help significantly in the first 5.
+
+## Start of the Apache recount (2026-12-26, 06:20 MSK)
+
+Before the start: the finished part of the full check (736 of 818 bugs, 9 of 10 packs): path 735, along the calls that happened 726 of 728, one real call lost, the cause stays after the pruning in all 736,
+median kept 706 with 10 % and 507 with 30 % of log lines. Executed methods removed by mistake 64 and 56, against 19 and 13 before the corrections: all in Mockito-1, 3, 19 (and one in Mockito-20). There the
+class that calls `MockHandler.handle` is not among the packed sources; the wider rule of the older graph kept these methods by accident. This is the assumption "all sources are there", not a rule of Java.
+The tables and the training run once: four expectations of the recount, the 345 bugs without a stack trace, and E1 and E2 of `papers/RANKER_RULES.md`. The code of the older rankers gives the same tables and
+models bit for bit as before the two new columns (run 51886959252). No rank of an Apache bug was opened.

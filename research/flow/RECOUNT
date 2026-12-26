@@ -1,1 +1,1 @@
-redo=zookeeper:0:1:4:1 hive:0:12:1:1 camel:0:4:1:1
+All tables on the frozen graph, then the training, once (2026-12-26)
