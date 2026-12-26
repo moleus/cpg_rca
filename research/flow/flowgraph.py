@@ -1024,7 +1024,7 @@ class FlowGraph(JdkTyping):
             return True
         if p[0] == "F":
             t, x = p[1]
-            name, at, mid = self.s.type_facts(t)[5][x], t, -1
+            name, at, mid = self.s.type_facts(t)[5].get(x, ""), t, -1
         elif p[0] == "L":
             name, _, at = self.typed(p[1], "=" + p[2])
             mid = p[1]
@@ -1277,7 +1277,7 @@ class FlowGraph(JdkTyping):
                         for name, ids in self.s.type_methods[t].items():
                             if name[0] != "<":
                                 out.update(dict.fromkeys(m for m in ids if not self.s.m(m)[M_FLAGS] & F_STATIC and (
-                                    self.s.m_local[m] in self.parsed[self.s.m_file[m]][5] or not self.unknown_up(self.s.m_type[m]) or not self.is_new(m)) and self.can_override(m)))
+                                    self.s.m_local[m] in self.parsed[self.s.m_file[m]][5] or not self.is_new(m) or not self.unknown_up(self.s.m_type[m]) and self.overrides_library(m)) and self.can_override(m)))
             self.entry_memo[tid] = list(out)
         return self.entry_memo[tid]
 
@@ -1387,11 +1387,19 @@ class FlowGraph(JdkTyping):
     def find_place(self, mid, recv, name):
         tid = self.s.m_type[mid]
         if recv != "":
-            t = self.type_of(mid, recv)
-            t = self.own_field(t, name) if t >= 0 else -1
+            if recv == "^":                                       # super.x: the lookup starts at the parent
+                owner = next((u for u in self.s._supers(tid) if self.s.type_facts(u)[1] != "interface"), -1)
+                t = self.own_field(owner, name) if owner >= 0 else self.library_field(tid, name)
+            else:
+                owner = self.type_of(mid, recv)
+                t = self.own_field(owner, name) if owner >= 0 else -1
+            if t < 0 and owner >= 0:
+                t = self.library_field(owner, name)
             return ("F", (t, name)) if t >= 0 else None
         while tid >= 0:
             t = self.own_field(tid, name)
+            if t < 0:
+                t = self.library_field(tid, name)                 # inherited members come before those of the outer class
             if t >= 0:
                 return ("F", (t, name))
             m = self.encl.get(tid)
@@ -1403,6 +1411,17 @@ class FlowGraph(JdkTyping):
             tid = self.s.outer(tid)
         owner = self.imported_field(self.s.m_file[mid], name)
         return ("F", (owner, name)) if owner >= 0 else None
+
+    def library_field(self, tid, name):
+        """A field that a parent in the JDK declares: the objects of the project class under that parent keep it. -1 when there is none."""
+        for u in self.line(tid):
+            for up in self.s.type_facts(u)[2]:
+                if self.s.resolve_type(up, u) < 0:
+                    full = self.jdk_full(up, u)
+                    f = jdk.table().field(full, name) if full else None
+                    if f and not f[2]:
+                        return u
+        return -1
 
     def imported_field(self, fi, name):
         """Class of a field that import static brings into the file, -1 when there is none."""
@@ -1597,6 +1616,8 @@ class FlowGraph(JdkTyping):
                 if rest == "length" and self.typed(mid, inner, depth + 1)[0].endswith("[]"):
                     return "int", (), tid
             p = self.place(mid, inner, rest)
+            if p and p[0] == "F" and p[1][1] not in s.type_facts(p[1][0])[5]:
+                p = None                                        # a field of a library parent: the table of the JDK has its type
             if p and p[0] == "F":
                 t, x = p[1]
                 fi, ti = s.types[t]
@@ -1863,7 +1884,13 @@ class FlowGraph(JdkTyping):
             if got is None:
                 got = self.getter(t)
             if got:
-                out |= got
+                for p in got:
+                    if p[0] != "P":
+                        out.add(p)
+                    elif c is not None and c.roots:                  # the method returns this parameter: a second name of the argument
+                        r = c.roots[min(p[1], len(c.roots) - 1)]
+                        if r:
+                            out |= self.holders(mid, r, seen)
         if (not ts or (mid, root[1]) in self.open) and c is not None:       # a library call can return a part of its receiver or an argument
             for r in (c.root,) + c.roots:
                 if r:
@@ -1891,9 +1918,13 @@ class FlowGraph(JdkTyping):
         return self.getters[t]
 
     def returned_fields(self, t):
-        out = set()
+        out, params = set(), self.facts(t).params
         for r in sorted(self.facts(t).returned, key=repr):        # the arm of ?: that is returned, whatever decides it
-            out |= {p for p in self.holders(t, r) if p[0] == "F"}
+            for p in self.holders(t, r):
+                if p[0] == "F":
+                    out.add(p)
+                elif p[0] == "L" and p[1] == t and p[2] in params:
+                    out.add(("P", params.index(p[2])))
         for d in self.facts(t).returns:
             for a in d.atoms:
                 if a[0] == "f":
@@ -2314,6 +2345,9 @@ class FlowGraph(JdkTyping):
         """Inside a try: a library or an operator anywhere below can throw what the catch takes (JLS 11.1.1)."""
         self.go_X(cost, mid)
         F = self.facts(mid)
+        for d in F.risky:                                   # the operands of what can throw: the index of a store, the object of a field
+            self.atoms(mid, d.atoms, cost, False)
+            self.conditions(mid, d.ctrl, cost, False)
         for i in F.calls:
             if i not in F.swallowed[0]:
                 for t in self.targets(mid, i):

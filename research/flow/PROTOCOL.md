@@ -157,3 +157,19 @@ the finished graph, with the rules R1, R2 and the four expectations of the recou
 Note, 2026-12-26 00:40 MSK. The clean version of the code (branch feature/java-source-graph) was compared with the old one on the experiment itself, on the graph after the corrections of the evening
 (7b42350) and before `bench.entered`: with 10 % of log lines 194 -> 251 (old code on the same commit 250), without logs 168 -> 222 (216), with 30 % 235 -> 292 (288), run 51839680572. So a ranking on an
 unfinished graph has been seen, against the sentence above. 260 was measured on e859814. The rules for the final graph stay as they are; the final figures replace 260 and 251 both, whatever they are.
+
+# Final runs on the frozen graph: written before the graph is frozen (2026-12-26, 03:20 MSK)
+
+The graph is frozen at the commit that holds the three rules from recorded data (D02, D08, D16) and the answer to the open question of the pruning (427 methods kept against 374 on the quick bugs).
+After it only an error that stops a run may be corrected; a correction that changes the output of the graph makes all runs below start again, and this is written here.
+
+1. Check, not an experiment: 818 bugs of Defects4J and the packed Apache bugs, `bench.py`, one known line; random programs; the comparison with `javac`.
+2. The experiment with one known line, 711 bugs: rules R1 and R2 as they are, cause in the first 5, McNemar and by project p < 0.05. The figures replace 194 -> 260 and 194 -> 251.
+3. The methods from papers: P1 and P2 as in `papers/RULES.md` on `research/rca-papers-2026-12-25`, with the count for equal scores in random order beside the worst place.
+4. The Apache recount: the four registered expectations and the 345 bugs without a stack trace, once.
+Expected to be unproven also on the final graph: causes three or more steps away, and failing lines in the code of the project (136 bugs), where a plain breadth-first slice was as good as the
+trained order. A change of the ranker for the second case may be proposed from Defects4J, and it is judged only on the Apache bugs of point 4, with its own rule written before.
+All figures are reported whatever they are, together with those of the earlier graphs.
+
+The graph is frozen at f956a61 (2026-12-26, 04:00 MSK). All 478 programs: 555 causes, 11 lost (six named limits, two forgotten updates, an own logger, the limit of the distance, an error of the
+grammar), 529 unrelated methods, 10 taken. Known and left: about 270 library calls of the 34 bugs take a project method of another overload (more targets, no loss).

@@ -1,0 +1,1 @@
+{"feature": "the object of a call decides which override runs", "comment": "the log line runs because state holds a Busy; the reason why a method runs has the conditions of the call but not its object (Jsoup TokeniserState)"}
