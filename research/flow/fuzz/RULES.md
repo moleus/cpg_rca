@@ -26,3 +26,8 @@ Written before the first result.
    overload in the probed form (seed 71000388). The probe of a constructor stands after `super(...)`, so a constructor whose parent throws looks as if it did not run (seed
    71000445, only with absent lines).
    Since 2026-12-26 a probe gives a boxed value back for a boxed argument, so the first of the two alarms no longer happens.
+10. Since the second round of 2026-12-26 (`more.py`): a method counts as not run only when it has a probe of its own; a field initializer has none that runs before it can fail,
+    and it writes no log line, so it is never an absent method. Exceptions of the machine are counted, not flagged: one more of them in a changed run than in the run it
+    started from makes the dependence `caught`. The frozen code is read with `flowfacts.safe`, as its pipeline reads it (program 671).
+11. A class whose name starts with `Decoy` is called for nothing and has no way to the log line: a slice with one of its methods is too large. Counted apart.
+
