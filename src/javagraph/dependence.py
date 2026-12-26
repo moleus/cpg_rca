@@ -552,8 +552,9 @@ class Dependences:
         for g in groups:
             out.add(0, GROUP_RUN, g)
         loaders = {x: count for x, count in self.graph.loaders.get(m, {}).items() if x[0] not in self.ignored_callers}
+        step = TO_RUN + spread(sum(loaders.values()))
         for x in loaders:
-            out.add(TO_RUN + spread(sum(loaders.values())), LOAD, *x)
+            out.add(step, LOAD, *x)
 
     def _of_load(self, out, m, conditions):
         out.reach(0, m)
