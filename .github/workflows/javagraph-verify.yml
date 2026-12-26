@@ -1,0 +1,33 @@
+name: Temporary, original and new code
+
+on:
+  push:
+    paths: [.github/verify/FILES]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  files:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: f956a61d074e16085dc261aff830538ee76e5d23
+          path: old
+          sparse-checkout: research
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r benchmarks/defects4j/requirements.txt scipy
+      - run: gh run download 51759794931 -R moleus/cpg_rca -p 'fixtures-d4j-*' -D packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          python .github/verify/variant.py old/research once/research sums empty up once
+          set +e
+          for p in 0 1 2 3 4 5 6 7 8 9; do python .github/verify/cmp_files.py once/research 100000 packs/fixtures-d4j-$p/*.zip > out$p.txt 2>&1 & [ $((p % 4)) = 3 ] && wait; done; wait
+          tail -n 40 out*.txt | cut -c1-1500

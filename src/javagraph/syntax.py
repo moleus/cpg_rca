@@ -12,7 +12,7 @@ import tree_sitter_java
 from tree_sitter import Language, Parser, Query, QueryCursor
 
 JAVA = Language(tree_sitter_java.language())
-CONSTRUCTOR, STATIC_BLOCK, ANONYMOUS_BODY = "<init>", "<clinit>", "<anonymous>"
+CONSTRUCTOR, STATIC_BLOCK, ANONYMOUS_BODY, COMPONENTS = "<init>", "<clinit>", "<anonymous>", "<components>"
 
 TYPE_KINDS = {"class_declaration": "class", "interface_declaration": "interface", "enum_declaration": "enum",
               "record_declaration": "record", "annotation_type_declaration": "annotation"}
@@ -22,7 +22,10 @@ LITERAL_VALUES = ("decimal_integer_literal", "string_literal", "true", "false", 
 
 LEVELS = {"trace", "debug", "info", "warn", "warning", "error", "fatal", "severe", "fine", "finer", "finest", "log", "logp",
           "exception", "audit", "logInfo", "logWarn", "logError", "logDebug", "logTrace"}
-LOGGER = re.compile(r"(?i)^(_|s_|m_)?(static)?(perf|audit|state|event|my|class|request|console)?_?(log|logger)\w*$")
+# The word has to end after "log": login is not a logger.
+LOGGER = re.compile(r"^(?i:(_|s_|m_)?(static)?(perf|audit|state|event|my|class|request|console)?_?)"
+                    r"(LOG(GER|GING|S)?(?![A-Za-z])|[Ll]og(ger|ging|s)?(?![a-z]))\w*$")
+QUIET_ANNOTATIONS = ("SuppressWarnings", "Deprecated")      # nobody calls a method because of these
 LEAVES_METHOD = {"return_statement", "throw_statement", "assert_statement", "object_creation_expression", "explicit_constructor_invocation", "array_access",
                  "cast_expression"}
 LOGGER_CALLS = ("getLog", "getLogger", "atInfo", "atWarn", "atError")
@@ -31,7 +34,7 @@ WORD = re.compile(r"[A-Za-z][A-Za-z0-9]*")
 CAMEL = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
 STOP_WORDS = set("the a an of to in is for and or be on by with not no this that it as at from was are if can will new null true "
                  "false int long string void return get set java org apache com util".split())
-IMPORT = re.compile(r"import (static )?([\w.]+?)( ?\. ?\*)? ?;")
+IMPORT = re.compile(r"import (static )?([\w.$]+?)( ?\. ?\*)? ?;")
 
 CLASS_NAME = re.compile(r"([a-z]\w*\.)+[A-Z][\w$]*")
 MEMBER_NAME = re.compile(r"[a-z_$][\w$]*")
@@ -59,16 +62,23 @@ class TypeDecl(NamedTuple):
     kind: str               # class, interface, enum, record, annotation, anonymous
     supers: list            # names of the superclass and the interfaces
     super_args: list        # the type arguments of each of them
-    type_params: dict       # type variable -> its bounds
+    type_params: dict       # type variable -> names of its bounds
+    bound_args: dict        # type variable -> TypeRef of its first bound, when that has type arguments
     start: int
     end: int
     fields: dict            # name -> TypeRef
+    private_fields: set
+    extends_class: bool     # the first of the supers is a class; an interface can only be meant in `new X() {...}`
     outer: int              # index of the class around it in the file, -1 for a top-level class
     method: int             # index of the method it is declared in, -1 for a member of a class
 
 
+NO_TYPE_REF = TypeRef("")
+
+
 class CallSite(NamedTuple):
-    name: str               # CONSTRUCTOR for `new`, this(...) and super(...), ANONYMOUS_BODY for the class body after `new X()`
+    name: str               # CONSTRUCTOR for `new`, this(...) and super(...), ANONYMOUS_BODY for the class body after `new X()`,
+                            # COMPONENTS for the accessors that a record pattern runs
     arity: int              # -1 for a method reference
     line: int
     target: object = None   # "this" or "super" of a constructor call, index of the class of an anonymous body
@@ -87,15 +97,20 @@ class MethodDecl(NamedTuple):
     params: tuple           # types of the parameters
     returns: TypeRef
     type_params: dict
+    bound_args: dict
     start: int
     end: int
     is_static: bool
     is_abstract: bool
     is_public: bool
+    is_private: bool
+    is_package: bool        # no access modifier
     is_override: bool       # marked @Override
+    is_annotated: bool      # an annotation can name the method for a framework
+    is_varargs: bool
     is_constructor: bool    # a constructor or an instance initializer block
     is_initializer: bool    # a static or instance block, or the values of a field declaration
-    is_field: bool          # the values of a field declaration
+    is_field: bool          # no method in the text: the values of a field declaration, an implied member of a record
     returns_null: bool
     calls: tuple            # CallSite
     reads: tuple            # (owner, field), the owner as BodyReader.owner_of describes it
@@ -105,17 +120,21 @@ class MethodDecl(NamedTuple):
     words: tuple            # hashed words of the names and texts in the body
 
 
+NO_FLAGS = dict.fromkeys((name for name in MethodDecl._fields if name.startswith("is_")), False)
+
+
 class SourceFile(NamedTuple):
     package: str
     imports: list
     types: list             # TypeDecl
     methods: list           # MethodDecl
     named_classes: set      # X.class and "a.b.X": reflection can create them
-    named_methods: set      # texts that can be the name of a method, when the file looks methods up by name
+    named_methods: set      # texts that can be the name of a method
+    looks_up_methods: bool  # calls something like getMethod(name)
     annotation_classes: dict    # index of a class -> classes that annotations inside it name
 
 
-EMPTY_FILE = SourceFile("", [], [], [], set(), set(), {})
+EMPTY_FILE = SourceFile("", [], [], [], set(), set(), False, {})
 
 
 # ---------- words ----------
@@ -144,6 +163,24 @@ def text_of(node):
 
 def line_of(node):
     return node.start_point[0] + 1
+
+
+def end_line(node):
+    return node.end_point[0] + 1
+
+
+def without_comments(node):
+    return [c for c in node.named_children if c.type not in COMMENTS]
+
+
+def inner(node):
+    """The code inside parentheses; a comment can stand before it."""
+    return without_comments(node)[0]
+
+
+def simple_class_name(name):
+    """The name in the text: Outer$1Step is Step."""
+    return name.rsplit("$", 1)[-1].lstrip("0123456789")
 
 
 def base_type(node):
@@ -178,14 +215,23 @@ def type_args(node):
 
 def type_params(node):
     """Type variables that a class or a method declares, with their bounds: <T extends Foo<T> & Bar> gives {'T': ('Foo', 'Bar')}."""
-    out = {}
-    for child in node.children:
-        if child.type == "type_parameters":
-            for param in child.named_children:
-                names = [x for x in param.named_children if x.type in ("type_identifier", "identifier")]
-                bound = next((x for x in param.named_children if x.type == "type_bound"), None)
-                if names:
-                    out[text_of(names[0])] = tuple(map(base_type, bound.named_children)) if bound and bound.named_children else ("Object",)
+    return {name: tuple(map(base_type, bounds)) or ("Object",) for name, bounds in written_bounds(node)}
+
+
+def bound_args(node):
+    """{type variable: TypeRef of its first bound} for the generic bounds."""
+    first = {name: TypeRef(base_type(bounds[0]), type_args(bounds[0])) for name, bounds in written_bounds(node) if bounds}
+    return {name: bound for name, bound in first.items() if bound.args}
+
+
+def written_bounds(node):
+    """[(type variable, nodes of its bounds)]"""
+    out = []
+    for param in (p for child in node.children if child.type == "type_parameters" for p in child.named_children):
+        name = next((x for x in param.named_children if x.type in ("type_identifier", "identifier")), None)
+        bound = next((x for x in param.named_children if x.type == "type_bound"), None)
+        if name is not None:
+            out.append((text_of(name), bound.named_children if bound is not None else []))
     return out
 
 
@@ -228,9 +274,24 @@ def super_types(node):
 
 
 def modifiers(node):
-    text = b" ".join(c.text for c in node.children if c.type == "modifiers")
-    return dict(is_static=bool(re.search(rb"\bstatic\b", text)), is_abstract=bool(re.search(rb"\babstract\b", text)),
-                is_public=bool(re.search(rb"\bpublic\b", text)), is_override=b"@Override" in text)
+    """Keywords and annotations of a declaration. The keywords are nodes: the text of an annotation can hold the same words."""
+    holder = next((c for c in node.children if c.type == "modifiers"), None)
+    marks = holder.children if holder is not None else []
+    words = {c.type for c in marks}
+    annotations = [text_of(c.child_by_field_name("name")).split(".")[-1] for c in marks if c.type in ("annotation", "marker_annotation")]
+    return dict(is_static="static" in words, is_abstract="abstract" in words, is_public="public" in words, is_private="private" in words,
+                is_package=not words & {"public", "protected", "private"}, is_override=holder is not None and b"@Override" in holder.text,
+                is_annotated=any(name not in QUIET_ANNOTATIONS for name in annotations))
+
+
+def is_varargs(node):
+    params = node.child_by_field_name("parameters")
+    return params is not None and any(x.type == "spread_parameter" for x in params.named_children)
+
+
+def components(record):
+    """Nodes of the components of a record."""
+    return [x for x in record.child_by_field_name("parameters").named_children if x.type in ("formal_parameter", "spread_parameter")]
 
 
 def has_constructor(enum_body):
@@ -274,7 +335,7 @@ def message_parts(node, out):
         message_parts(node.child_by_field_name("left"), out)
         message_parts(node.child_by_field_name("right"), out)
     elif kind == "parenthesized_expression" and node.named_children:
-        message_parts(node.named_children[0], out)
+        message_parts(inner(node), out)
     elif kind == "method_invocation":
         built_message(node, out)
     elif kind == "object_creation_expression" and base_type(node.child_by_field_name("type")).startswith("StringBu"):
@@ -341,6 +402,7 @@ class SyntaxTree:
         self.logger_calls = set()   # node ids of calls like log(x): a log statement or a method of the class
         self.class_index = {}       # node id of a class declaration, or of a `new` or an enum constant with a body -> index of the class
         self._constants = {}        # node id -> text of a string constant
+        self.shared = {}            # equal values of the methods are kept once
         self.root = Parser(JAVA).parse(data).root_node
         for node in self.root.named_children:
             if node.type == "package_declaration":
@@ -356,15 +418,39 @@ class SyntaxTree:
         return SourceFile(self.package, self.imports, self.types, self.methods, *self.named_by_constants())
 
     def declare_type(self, node, outer, method=-1):
-        name = text_of(node.child_by_field_name("name"))
-        supers = super_types(node)
-        fields = {n: TypeRef(t) for n, t, _ in parameters(node)} if node.type == "record_declaration" else {}
+        is_record, supers = node.type == "record_declaration", super_types(node)
+        fields = {n: TypeRef(t) for n, t, _ in parameters(node)} if is_record else {}
         index = self.class_index[node.id] = len(self.types)
-        self.types.append(TypeDecl(self.types[outer].name + "$" + name if outer >= 0 else name, TYPE_KINDS[node.type], [base_type(x) for x in supers],
-                                   [type_args(x) for x in supers], type_params(node), line_of(node), node.end_point[0] + 1, fields, outer, method))
+        self.types.append(TypeDecl(
+            self.full_class_name(text_of(node.child_by_field_name("name")), outer, method), TYPE_KINDS[node.type], [base_type(x) for x in supers],
+            [type_args(x) for x in supers], type_params(node), bound_args(node), line_of(node), end_line(node), fields, set(),
+            node.child_by_field_name("superclass") is not None, outer, method))
         body = node.child_by_field_name("body")
         if body is not None:
             self.declare_members(body, index)
+            if is_record:
+                self.declare_implied_members(node, body, index)
+
+    def full_class_name(self, name, outer, method):
+        """Two methods can declare a class with one name, so the compiler numbers the local classes: Outer$1Step, Outer$2Step."""
+        if outer < 0:
+            return name
+        prefix = self.types[outer].name + "$"
+        if method < 0:
+            return prefix + name
+        others = [t.name[len(prefix):] for t in self.types if t.kind != "anonymous" and t.name.startswith(prefix)]
+        return f"{prefix}{1 + sum(x != name and x.lstrip('0123456789') == name for x in others)}{name}"
+
+    def declare_implied_members(self, record, body, index):
+        """The accessors and the constructor that a record has without a text of their own."""
+        own, params = [m for m in self.methods if m is not None and m.owner == index], parameters(record)
+        for node, (name, kind, _) in zip(components(record), params):
+            if not any(m.name == name and not m.params for m in own):
+                self.add_method(node, [], index, name, returns=TypeRef(kind), is_public=True, is_field=True)
+        is_compact = any(m.type == "compact_constructor_declaration" for m in body.named_children)
+        if not is_compact and not any(m.name == CONSTRUCTOR and m.params == tuple(kind for _, kind, _ in params) for m in own):
+            self.add_method(record.child_by_field_name("parameters"), [], index, CONSTRUCTOR, params, is_constructor=True, is_field=True,
+                            is_varargs=is_varargs(record))
 
     def declare_anonymous(self, node, body, base, base_args, outer, method=-1):
         """The class of `new Base() {...}` or of an enum constant with a body. They are numbered within the named class around them."""
@@ -374,7 +460,8 @@ class SyntaxTree:
         prefix = self.types[named].name + "$"
         number = 1 + sum(t.kind == "anonymous" and t.name.startswith(prefix) for t in self.types)
         index = self.class_index[node.id] = len(self.types)
-        self.types.append(TypeDecl(f"{prefix}{number}", "anonymous", [base], base_args, {}, line_of(body), body.end_point[0] + 1, {}, outer, method))
+        self.types.append(TypeDecl(f"{prefix}{number}", "anonymous", [base], base_args, {}, {}, line_of(body), end_line(body), {}, set(),
+                                   node.type != "enum_constant", outer, method))
         self.declare_members(body, index)
 
     def declare_members(self, body, index):
@@ -401,22 +488,24 @@ class SyntaxTree:
                 self.declare_enum_constant(node, body, index)
 
     def declare_fields(self, node, index):
-        kind = node.child_by_field_name("type")
-        args = type_args(kind) if node.type == "field_declaration" else ()
+        kind, decl = node.child_by_field_name("type"), self.types[index]
+        args, is_private = type_args(kind), modifiers(node)["is_private"]
         for d in node.children_by_field_name("declarator"):
-            value = d.child_by_field_name("value")
-            named = self.class_name(value) if value is not None and node.type == "field_declaration" and not args else None
-            self.types[index].fields[text_of(d.child_by_field_name("name"))] = TypeRef(base_type(kind) + array_suffix(d), (TypeRef(named),) if named else args)
+            name, value = text_of(d.child_by_field_name("name")), d.child_by_field_name("value")
+            named = self.class_name(value) if value is not None and not args else None
+            decl.fields[name] = TypeRef(base_type(kind) + array_suffix(d), (TypeRef(named),) if named else args)
+            if is_private:
+                decl.private_fields.add(name)
 
     def declare_field_values(self, node, index):
         values = [d.child_by_field_name("value") for d in node.children_by_field_name("declarator")]
         values = [v for v in values if v is not None and v.type not in LITERAL_VALUES]
         if values:
-            is_static = modifiers(node)["is_static"]
+            is_static = node.type == "constant_declaration" or modifiers(node)["is_static"]         # a field of an interface is static
             self.add_method(node, values, index, STATIC_BLOCK if is_static else CONSTRUCTOR, is_static=is_static, is_initializer=True, is_field=True)
 
     def declare_enum_constant(self, node, enum_body, index):
-        own = self.types[index].name.split("$")[-1]
+        own = simple_class_name(self.types[index].name)
         self.types[index].fields[text_of(node.child_by_field_name("name"))] = TypeRef(own)
         if node.child_by_field_name("arguments") is not None or b"(" in enum_body.text and has_constructor(enum_body):
             self.add_method(node, [node], index, STATIC_BLOCK, is_static=True, is_initializer=True, is_field=True)
@@ -428,14 +517,15 @@ class SyntaxTree:
         kind, body, flags = node.child_by_field_name("type"), node.child_by_field_name("body"), modifiers(node)
         flags["is_abstract"] |= body is None
         self.add_method(node, [body] if body is not None else [], index, text_of(node.child_by_field_name("name")), parameters(node),
-                        TypeRef(base_type(kind) + array_suffix(node), type_args(kind)), **flags)
+                        TypeRef(base_type(kind) + array_suffix(node), type_args(kind)), is_varargs=is_varargs(node), **flags)
 
     def declare_constructor(self, node, index):
         body = node.child_by_field_name("body")
-        self.add_method(node, [body] if body is not None else [], index, CONSTRUCTOR, parameters(node), is_constructor=True, **modifiers(node))
+        header = node.parent.parent if node.type == "compact_constructor_declaration" else node         # a compact one has the parameters of the record
+        self.add_method(node, [body] if body is not None else [], index, CONSTRUCTOR, parameters(header), is_constructor=True, is_varargs=is_varargs(header),
+                        **modifiers(node))
 
-    def add_method(self, node, bodies, owner, name, params=(), returns=TypeRef(""), is_static=False, is_abstract=False, is_public=False,
-                   is_override=False, is_constructor=False, is_initializer=False, is_field=False):
+    def add_method(self, node, bodies, owner, name, params=(), returns=NO_TYPE_REF, **flags):
         slot = len(self.methods)
         self.methods.append(None)           # the classes declared inside the method come after it
         self.bodies.append((node, bodies))
@@ -443,9 +533,9 @@ class SyntaxTree:
         for b in bodies:
             read.visit(b)
         self.methods[slot] = MethodDecl(
-            owner, name, tuple(p[1] for p in params), returns, type_params(node), line_of(node), node.end_point[0] + 1,
-            is_static, is_abstract, is_public, is_override, is_constructor, is_initializer, is_field, read.returns_null,
-            tuple(read.calls), tuple(read.reads), tuple(read.writes), tuple(read.logs), read.throws, tuple(sorted(read.words)))
+            owner, name, tuple(p[1] for p in params), returns, type_params(node), bound_args(node), line_of(node), end_line(node),
+            returns_null=read.returns_null, calls=tuple(read.calls), reads=tuple(read.reads), writes=tuple(read.writes), logs=tuple(read.logs),
+            throws=read.throws, words=tuple(sorted(read.words)), **NO_FLAGS | flags)
 
     def constant_text(self, node):
         """Text of a string constant, written in one piece or as a sum; None for other expressions."""
@@ -465,7 +555,7 @@ class SyntaxTree:
         return text if text and CLASS_NAME.fullmatch(text) else None
 
     def named_by_constants(self):
-        """(classes named by a literal, names of methods in texts, {class: classes named in annotations inside it})."""
+        """The last four fields of SourceFile."""
         found = QueryCursor(CONSTANTS).captures(self.root)
         literals = [(n, base_type(n.named_children[0])) for n in found.get("class", ()) if n.named_children]
         texts = {self.constant_text(n) for n in found.get("text", ())} - {None, ""}
@@ -475,7 +565,10 @@ class SyntaxTree:
             if inside_annotation(n):
                 in_annotations.setdefault(self.class_around(n), set()).add(name)
         return ({name for _, name in literals} | {t for t in texts if CLASS_NAME.fullmatch(t)},
-                {t for t in texts if MEMBER_NAME.fullmatch(t)} if looks_up else set(), in_annotations)
+                {t for t in texts if MEMBER_NAME.fullmatch(t)}, looks_up, in_annotations)
+
+    def enum_name(self, constant):
+        return simple_class_name(self.types[self.class_around(constant.parent)].name)
 
     def class_around(self, node):
         while node is not None:
@@ -549,8 +642,21 @@ class BodyReader:
         self.locals[text_of(node.child_by_field_name("name"))] = base_type(node.child_by_field_name("type"))
 
     def on_resource(self, node):
+        """try (...) calls close() on it, nobody writes that call."""
         if node.child_by_field_name("name") is not None:
             self.on_loop_variable(node)
+        self.visit_all(node.named_children)
+        self.add_call(node, "close", 0, line_of(node))
+        return True
+
+    def on_pattern(self, node):
+        parts = [c for c in without_comments(node) if c.type != "modifiers"]
+        if len(parts) == 2 and parts[1].type == "identifier":
+            self.locals[text_of(parts[1])] = "" if text_of(parts[0]) == "var" else base_type(parts[0])
+
+    def on_record_pattern(self, node):
+        """It takes the record apart with the accessors, nobody writes these calls."""
+        self.add_call(node, COMPONENTS, 0, line_of(node))
 
     def on_instanceof(self, node):
         name = node.child_by_field_name("name")
@@ -623,6 +729,8 @@ class BodyReader:
     def on_method_reference(self, node):
         parts = node.named_children
         if parts:
+            if parts[0].type != "super":
+                self.visit(parts[0])
             name = text_of(parts[-1]) if len(parts) > 1 else CONSTRUCTOR
             self.add_call(node, name, -1, line_of(node))
             self.words.update(tokens(name))
@@ -662,16 +770,16 @@ class BodyReader:
                 return "T:" + self.locals[name] if self.locals[name] else "!"
             return "?" + name
         if kind == "field_access":
-            inner, name = node.child_by_field_name("object"), text_of(node.child_by_field_name("field"))
-            if inner.type == "this":
+            holder, name = node.child_by_field_name("object"), text_of(node.child_by_field_name("field"))
+            if holder.type == "this":
                 return "?" + name
             text = text_of(node)
-            is_type = inner.type in ("identifier", "field_access") and name[:1].isupper() and re.fullmatch(r"[\w.]+", text)
+            is_type = holder.type in ("identifier", "field_access") and (name[:1].isupper() or name[:1] == "$") and re.fullmatch(r"[\w.$]+", text)
             return "T:" + text if is_type else "!"
         if kind in ("object_creation_expression", "cast_expression"):
             return "T:" + base_type(node.child_by_field_name("type"))
         if kind == "parenthesized_expression" and node.named_children:
-            return self.owner_of(node.named_children[0])
+            return self.owner_of(inner(node))
         if kind == "array_access":
             array = self.owner_of(node.child_by_field_name("array"))
             return array[:-2] if array.endswith("[]") else "!"
@@ -708,6 +816,8 @@ class BodyReader:
         while node.type == "array_access":
             self.visit(node.child_by_field_name("index"))
             node = node.child_by_field_name("array")
+            if node.type not in ("identifier", "field_access", "array_access"):         # a()[0] = x calls a
+                self.visit(node)
         if node.type == "field_access" and node.child_by_field_name("object").type not in ("this", "super", "identifier"):
             self.visit(node.child_by_field_name("object"))
         field = self.field_named(node)
@@ -719,6 +829,7 @@ class BodyReader:
 HANDLERS = {
     **dict.fromkeys(COMMENTS, BodyReader.on_comment), **dict.fromkeys(TYPE_KINDS, BodyReader.on_type),
     "local_variable_declaration": BodyReader.on_local_variable, "enhanced_for_statement": BodyReader.on_loop_variable, "resource": BodyReader.on_resource,
+    "type_pattern": BodyReader.on_pattern, "record_pattern_component": BodyReader.on_pattern, "record_pattern": BodyReader.on_record_pattern,
     "instanceof_expression": BodyReader.on_instanceof, "catch_formal_parameter": BodyReader.on_catch_parameter, "lambda_expression": BodyReader.on_lambda,
     "method_invocation": BodyReader.on_call, "object_creation_expression": BodyReader.on_creation, "enum_constant": BodyReader.on_enum_constant,
     "explicit_constructor_invocation": BodyReader.on_constructor_call, "method_reference": BodyReader.on_method_reference,
