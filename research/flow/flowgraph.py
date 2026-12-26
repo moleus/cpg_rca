@@ -1277,7 +1277,7 @@ class FlowGraph(JdkTyping):
                         for name, ids in self.s.type_methods[t].items():
                             if name[0] != "<":
                                 out.update(dict.fromkeys(m for m in ids if not self.s.m(m)[M_FLAGS] & F_STATIC and (
-                                    self.s.m_local[m] in self.parsed[self.s.m_file[m]][5] or not self.unknown_up(self.s.m_type[m]) or not self.is_new(m)) and self.can_override(m)))
+                                    self.s.m_local[m] in self.parsed[self.s.m_file[m]][5] or not self.is_new(m) or not self.unknown_up(self.s.m_type[m]) and self.overrides_library(m)) and self.can_override(m)))
             self.entry_memo[tid] = list(out)
         return self.entry_memo[tid]
 
