@@ -1,9 +1,9 @@
 """Walk back from the observed lines: which methods could have influenced them, and how far they are."""
 
-import heapq
+from heapq import heapify, heappop, heappush
 from typing import NamedTuple
 
-from .dependence import FIELD, START, spread
+from .dependence import FIELD, START, method_of, spread
 
 LIMIT = 40.0                # farther methods are not looked for
 TO_FORGOTTEN = 2.5
@@ -28,7 +28,7 @@ class Walk:
         self.cost = {}
         self.best = {}              # node -> cost
         self.origin = {}            # node -> the node before it on the way from the start
-        self._run(self._first_nodes(), only)
+        self._run(self._first_nodes(), None if only is None else {*only, -1})
 
     def _first_nodes(self):
         """[(cost, node)]"""
@@ -41,32 +41,30 @@ class Walk:
         return out
 
     def _run(self, first, only):
-        best, origin, cost, edges, method_of = self.best, self.origin, self.cost, self.dependences.edges, self.dependences.method_of
-        heap, count = [], 0
-        for c, node in first:
-            if c < best.get(node, INFINITY):
-                best[node], origin[node] = c, None
-                heapq.heappush(heap, (c, count, node))
-                count += 1
+        best, origin, cost, edges, nodes = self.best, self.origin, self.cost, self.dependences.edges, self.dependences.nodes
+        heap = []
+        for c, n in first:
+            if c < best.get(n, INFINITY):
+                best[n], origin[n] = c, None
+                heappush(heap, (c, n))
         while heap:
-            at, _, node = heapq.heappop(heap)
+            at, node = heappop(heap)
             if at > LIMIT:
                 break
             if at > best[node]:
                 continue
-            nodes, methods = edges(node)
+            next_nodes, methods = edges(node)
             for step, ms in methods:
                 c = at + step
                 for m in ms if c <= LIMIT else ():
                     if c < cost.get(m, INFINITY) and (only is None or m in only):
                         cost[m] = c
-            for step, ns in nodes:
+            for step, ns in next_nodes:
                 c = at + step
-                for n in ns:
-                    if c < best.get(n, INFINITY) and (only is None or method_of[n] < 0 or method_of[n] in only):
+                for n in ns if c <= LIMIT else ():
+                    if c < best.get(n, INFINITY) and (only is None or method_of(nodes[n]) in only):
                         best[n], origin[n] = c, node
-                        heapq.heappush(heap, (c, count, n))
-                        count += 1
+                        heappush(heap, (c, n))
 
     def forgotten(self):
         """The only trace of code that nobody wrote: methods that could have changed a field on the way but do not, and methods that ran before the
@@ -89,21 +87,21 @@ class Walk:
             for i, call in values[s.method].calls.items():
                 if not s.line or call.line <= s.line or s.is_log:
                     front += [(s.cost + TO_FORGOTTEN, t) for t in targets.of(s.method, i)]
-        heapq.heapify(front)
+        heapify(front)
         while front:
-            c, m = heapq.heappop(front)
+            c, m = heappop(front)
             if c < out.get(m, INFINITY) and c < FORGOTTEN_LIMIT:
                 out[m] = c
                 for i in values[m].calls:
                     ts = targets.of(m, i)
                     for t in ts:
-                        heapq.heappush(front, (c + 1 + spread(len(ts)), t))
+                        heappush(front, (c + 1 + spread(len(ts)), t))
         return out
 
     def path(self, methods):
         """Nodes from the start to the nearest node of one of the methods, [] when the walk did not reach them."""
-        nodes, method_of = self.dependences.nodes, self.dependences.method_of
-        ends = [n for n in self.best if method_of[n] in methods]
+        nodes = self.dependences.nodes
+        ends = [n for n in self.best if method_of(nodes[n]) in methods]
         out = []
         node = min(ends, key=self.best.get) if ends else None
         while node is not None:

@@ -32,6 +32,7 @@ class Names:
     def __init__(self, project):
         self.project, self.jdk = project, table()
         self._imported = {name for exact, _ in project.imports for name in exact.values()}
+        self._variables = {name for decl in (*project.types, *project.methods) for name in decl.type_params}
         self._jdk_names, self._library_parents = {}, {}
         self.library_supers = [self._library_supers(t) for t in range(len(project.types))]
 
@@ -66,13 +67,15 @@ class Names:
 
     def bounds(self, name, scope, m=-1):
         """Names of the bounds of a type variable, None for other names."""
-        decl = self._declaring(name.rstrip("[]"), scope, m, "type_params")
-        return decl.type_params[name.rstrip("[]")] if decl else None
+        variable = name.rstrip("[]")
+        decl = self._declaring(variable, scope, m, "type_params") if variable in self._variables else None
+        return decl.type_params[variable] if decl else None
 
     def bound_args(self, name, scope, m=-1):
         """The bound of a type variable as a TypeRef when it has type arguments, else None."""
-        decl = self._declaring(name.rstrip("[]"), scope, m, "bound_args")
-        return decl.bound_args[name.rstrip("[]")] if decl else None
+        variable = name.rstrip("[]")
+        decl = self._declaring(variable, scope, m, "bound_args") if variable in self._variables else None
+        return decl.bound_args[variable] if decl else None
 
     def _declaring(self, variable, scope, m, table_name):
         """The method or the class around that has the variable in its table."""

@@ -4,6 +4,7 @@ python -m src.javagraph --repo SOURCES --log FILE [--at TEXT] [--entry Class.met
 """
 
 import argparse
+import gc
 import json
 import sys
 from pathlib import Path
@@ -82,6 +83,7 @@ class Analysis:
 
 def main():
     args = arguments()
+    gc.disable()                # nearly all objects live to the end, the search for unused ones only takes time
     found = Analysis(args.repo, args.log, args.at, args.entry)
     project, rows = found.project, found.rows(args.top)
     observed = [(s.method, s.line or project.methods[s.method].start) for s in found.observed.starts if s.cost == 0]

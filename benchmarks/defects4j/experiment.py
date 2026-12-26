@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-from src.javagraph.dependence import Dependences
+from src.javagraph.dependence import Dependences, method_of
 from src.javagraph.pruning import Pruning
 from src.javagraph.ranking import TRAINED, Candidates, scores, train, training_rows
 from src.javagraph.walk import Walk
@@ -64,8 +64,7 @@ def kept_methods(bug, pruning, share):
 
 def steps_to_cause(walk, truth):
     """Steps from method to method on the way to the cause, 99 without a way."""
-    method_of, id_of = walk.dependences.method_of, walk.dependences.id_of
-    methods = [m for m in (method_of[id_of(node)] for node in walk.path(truth)) if m >= 0]
+    methods = [m for m in map(method_of, walk.path(truth)) if m >= 0]
     return sum(a != b for a, b in zip(methods, methods[1:])) if methods else 99
 
 

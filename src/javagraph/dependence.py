@@ -52,25 +52,30 @@ def spread(count, weight=0.5):
     return weight * round(math.log2(count) * 2 ** 38) / 2 ** 38 if count else 0
 
 
-def method_of_node(node):
+def method_of(node):
     """-1 for a node that stays although some methods are left out of a walk."""
     return -1 if node[0] in WITHOUT_METHOD else node[1].method if node[0] == VARIABLE else node[1]
 
 
 class Edges:
-    """Nodes a node depends on and the methods that take part in it, by the cost of the step."""
+    """Nodes a node depends on and the methods that take part in it, by the cost of the step. One of them can be in the lists twice."""
+    __slots__ = ("nodes", "methods", "_id_of")
 
     def __init__(self, id_of):
         self.nodes, self.methods, self._id_of = {}, {}, id_of
 
     def add(self, step, *node):
-        self.nodes.setdefault(step, {})[self._id_of(node)] = None
+        n = self._id_of(node)
+        if step in self.nodes:
+            self.nodes[step].append(n)
+        else:
+            self.nodes[step] = [n]
 
     def reach(self, step, method):
-        self.methods.setdefault(step, {})[method] = None
-
-    def frozen(self):
-        return [(step, tuple(ids)) for step, ids in self.nodes.items()], [(step, tuple(ms)) for step, ms in self.methods.items()]
+        if step in self.methods:
+            self.methods[step].append(method)
+        else:
+            self.methods[step] = [method]
 
 
 class Dependences:
@@ -79,7 +84,6 @@ class Dependences:
         self.graph, self.project, self.targets, self.library = graph, graph.project, graph.targets, graph.library
         self.stack_callers, self.ignored_callers = stack_callers or {}, ignored_callers
         self.nodes = []             # number -> node
-        self.method_of = []         # number -> method of the node
         self._ids, self._edges = {}, {}
         self._bundles, self._sizes = {}, {}
         self._earlier = {}          # method -> (lines, {line: what can end with an exception there})
@@ -93,7 +97,6 @@ class Dependences:
         if n is None:
             n = self._ids[node] = len(self.nodes)
             self.nodes.append(node)
-            self.method_of.append(method_of_node(node))
         return n
 
     def edges(self, n):
@@ -102,7 +105,7 @@ class Dependences:
         if found is None:
             out, node = Edges(self.id_of), self.nodes[n]
             self._BY_KIND[node[0]](self, out, *node[1:])
-            found = self._edges[n] = out.frozen()
+            found = self._edges[n] = tuple(out.nodes.items()), tuple(out.methods.items())
         return found
 
     def change(self, m, k):

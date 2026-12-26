@@ -1,7 +1,7 @@
 """Tells in words how the walk came from the observed line to a method."""
 
 from .dependence import (ARGUMENT, BEFORE, CALL, CAUGHT, CHANGE, CONDITION, ELEMENTS, EXCEPTION, FAILED, FAILURE, FIELD, FILLED, GROUP_EXCEPTION, GROUP_RESULT,
-                         GROUP_RUN, LIBRARY, LOAD, OBJECTS, RESULT, RUN_THERE, RUNNER, SITE, START, VARIABLE, method_of_node)
+                         GROUP_RUN, LIBRARY, LOAD, OBJECTS, RESULT, RUN_THERE, RUNNER, SITE, START, VARIABLE, method_of)
 from .syntax import CONSTRUCTOR, STATIC_BLOCK
 
 
@@ -25,7 +25,7 @@ class Explainer:
             phrase = self._PHRASES[node[0]](self, *node[1:]) if node[0] in self._PHRASES and not is_named_next else None
             if phrase and phrase not in out:
                 out.append(phrase)
-            if method_of_node(node) == m:
+            if method_of(node) == m:
                 break
         return out
 
