@@ -50,8 +50,12 @@ for name in sys.argv[3:]:
     new, old = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
     of_place, passed = collections.defaultdict(list), collections.defaultdict(list)
     for pl, ns in g.changes.writes.items(): of_place[pl] += [g.changes.every[n] for n in ns]
-    for pl, us in g.changes.uses_of.items():
-        for u in us: of_place[pl] += [g.changes.every[n] for n in u.changes]; passed[pl] += u.passed
+    def flat(u, got):
+        got |= u.own
+        for q in u.parts: flat(q, got)
+        return got
+    for u in g.changes.uses:
+        for pl in flat(u, set()): of_place[pl] += [g.changes.every[n] for n in u.changes]; passed[pl] += u.passed
     for pl, cs in of_place.items():
         for c in cs: new[tuple(pl)[:2] + (pl.kind,)][c.method, c.effect != "written", len(set(c.sources)), c.conditions, c.line, c.effect == "may change"] += 1
     for kind, table in (("field", o.writers), ("variable", o.changed)):

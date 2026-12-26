@@ -18,10 +18,9 @@
   BUNDLE_EXCEPTION b       exceptions of these groups                    SITES b                the calls of a bundle
   ARGUMENTS b k            argument k of its calls of the project        LIBRARY_OBJECTS b      what its library calls get
   TARGET_RESULTS g         results of the methods that a call enters     TARGET_FAILURES g      FAILURE of those that can fail
-  CHANGES u up owner       changes of an object, see changes.Uses        PASSED_ON u up         calls that get the object and change it
-  CALLED_ON u              calls on the object                           CALLED_FIELD place     calls on the object in the field
-  FUNCTION_SITES s         the calls that run a set of functions,        FUNCTION_ARGUMENTS s k argument k of these calls
-                           see flows.Functions                           FUNCTION_ELEMENTS s    what a library walks over to feed the functions
+  CHANGES u up is_field    changes of an object, see changes.Uses        PASSED_ON u up         calls that get the object and change it
+  CALLED_ON u              calls on the object                           FUNCTION_SITES s       the calls that run a set of functions, see flows.Functions
+  FUNCTION_ARGUMENTS s k   argument k of these calls                     FUNCTION_ELEMENTS s    what a library walks over to feed the functions
 
 Kinds without a method stand for a list that many nodes share.
 
@@ -47,17 +46,16 @@ RUN, LOAD, SITE, ARGUMENT, OBJECTS, ELEMENTS, FILLED, RUNNER, RUN_THERE, START =
 GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY = "group result", "group exception", "group run", "group argument", "library"
 BUNDLE_RESULT, BUNDLE_EXCEPTION, SITES, ARGUMENTS, LIBRARY_OBJECTS = "bundle result", "bundle exception", "sites", "arguments", "library objects"
 TARGET_RESULTS, TARGET_FAILURES = "target results", "target failures"
-CHANGES, PASSED_ON, CALLED_ON, CALLED_FIELD = "changes", "passed on", "called on", "called field"
+CHANGES, PASSED_ON, CALLED_ON = "changes", "passed on", "called on"
 LAMBDA, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS = "lambda", "function sites", "function arguments", "function elements"
 WITHOUT_METHOD = {FIELD, GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY, BUNDLE_RESULT, BUNDLE_EXCEPTION, SITES, ARGUMENTS, LIBRARY_OBJECTS,
-                  TARGET_RESULTS, TARGET_FAILURES, CHANGES, PASSED_ON, CALLED_ON, CALLED_FIELD, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS}
+                  TARGET_RESULTS, TARGET_FAILURES, CHANGES, PASSED_ON, CALLED_ON, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS}
 
 # Cost of one step back. The larger the cost, the weaker the connection.
 TO_CALL = TO_CALLER = TO_FIELD = TO_RUN = TO_TEXT = TO_FILLED = 1.0
 TO_CONDITION, TO_EXCEPTION, TO_EARLIER, TO_LIBRARY = 0.5, 1.5, 2.0, 2.0
 KEY_METHODS = ("equals", "hashCode", "compareTo", "compare")
 LAST_LINE = 10 ** 9
-NO_FIELD, ANY_FIELD = -2, -1        # instead of the class that declares the changed field
 
 
 @lru_cache(None)
@@ -103,7 +101,6 @@ class Dependences:
         self._bundles, self._sizes = {}, {}
         self._earlier = {}          # method -> (lines, {line: what can end with an exception there})
         self._raising_loads, self._raising_loads_of_group = {}, {}
-        self._constants = {}        # number of Uses -> classes for whose fields some of the changes are constants
         self._has_records = any(t.kind == "record" for t in self.project.types)
 
     def id_of(self, node):
@@ -186,55 +183,51 @@ class Dependences:
 
     def _add_changes(self, out, place, step, up, only_content=False):
         changes, is_field = self.graph.changes, isinstance(place, FieldPlace)
-        writes, every_use, up = () if only_content else changes.writes.get(place, ()), changes.uses_of.get(place, ()), up or is_field
-        first = step + spread(1 + len(writes) + sum(len(uses.changes) for uses in every_use), 0.25)
+        writes, up = () if only_content else changes.writes.get(place, ()), up or is_field
+        first = step + spread(1 + len(writes) + changes.content_changes[place], 0.25)
         for number in writes:
-            self._add_change(out, number, first, up, place.owner if is_field else NO_FIELD)
-        for uses in every_use:
-            own = place.owner if is_field and place.owner in self._constant_in(uses) else ANY_FIELD if is_field else NO_FIELD
-            is_shared, filled_by = len(uses.places) > 1, changes.filled_by(uses)
-            if is_shared and (uses.changes or filled_by):
-                out.add(first, CHANGES, uses.number, up, own)
-            elif not is_shared:
-                self._of_changes(out, uses.number, up, own, first)
-            if is_shared and filled_by:
-                out.add(step + TO_FILLED, PASSED_ON, uses.number, up)
-            elif not is_shared:
+            self._add_change(out, number, first, up, is_field and changes.constant_class(number) != place.owner)
+        for number in changes.constants_elsewhere.get(place, ()):
+            out.add(first + TO_RUN, RUN, changes.every[number].method)
+        for uses in changes.uses_of.get(place, ()):
+            if uses.is_of_one_place():
+                self._of_changes(out, uses.number, up, is_field, first)
                 self._of_passed_on(out, uses.number, up, step + TO_FILLED)
+                continue
+            if uses.is_changed or uses.is_passed:
+                out.add(first, CHANGES, uses.number, up, is_field)
+            if uses.is_passed:
+                out.add(step + TO_FILLED, PASSED_ON, uses.number, up)
 
-    def _add_change(self, out, number, step, up, owner):
-        """owner: class of the changed field, NO_FIELD for a variable."""
+    def _add_change(self, out, number, step, up, is_run_needed):
+        """is_run_needed: the value of a field also depends on whether the change ran."""
         change = self.graph.changes.every[number]
         at = step + (TO_LIBRARY if change.effect == MAY_CHANGE else 0)
         out.add(at, CHANGE, change.method, number, up)
-        if owner != NO_FIELD and self._constant_class(change) != owner:
+        if is_run_needed:
             out.add(at + TO_RUN, RUN, change.method)
 
-    def _constant_class(self, change):
-        """The class whose static initializer writes a literal, NO_FIELD for other changes. Whenever the class is loaded, its field has the same value."""
-        decl = self.project.methods[change.method]
-        is_constant = decl.is_initializer and decl.is_static and not change.sources and not change.conditions
-        return self.project.method_type[change.method] if is_constant else NO_FIELD
-
-    def _constant_in(self, uses):
-        if uses.number not in self._constants:
-            every = self.graph.changes.every
-            self._constants[uses.number] = {self._constant_class(every[number]) for number in uses.changes} - {NO_FIELD}
-        return self._constants[uses.number]
-
-    def _of_changes(self, out, number, up, owner, step=0):
+    def _of_changes(self, out, number, up, is_field, step=0):
         changes = self.graph.changes
-        for change in changes.uses[number].changes:
-            self._add_change(out, change, step, up, owner)
-        for m, _, _ in changes.filled_by(changes.uses[number]):
+        uses = changes.uses[number]
+        for change in uses.changes:
+            self._add_change(out, change, step, up, is_field and changes.constant_class(change) < 0)
+        for m, _, _ in changes.filled_by(uses):
             out.reach(step, m)
+        for wider in uses.wider:
+            if wider.is_changed or wider.is_passed:
+                out.add(step, CHANGES, wider.number, up, is_field)
 
     def _of_passed_on(self, out, number, up, step=0):
         """The object is an argument of calls that change it."""
-        for m, i, parameters in self.graph.changes.filled_by(self.graph.changes.uses[number]):
+        uses = self.graph.changes.uses[number]
+        for m, i, parameters in self.graph.changes.filled_by(uses):
             out.add(step, PASSED, m, i, up)
             for t, k in parameters:
                 out.add(step, FILLED, t, k)
+        for wider in uses.wider:
+            if wider.is_passed:
+                out.add(step, PASSED_ON, wider.number, up)
 
     # ---------- exceptions ----------
     def _add_failure(self, out, m, i, step, up):
@@ -643,19 +636,17 @@ class Dependences:
                 kept |= self.graph.changes.holders(m, call.receiver_holder)
         for place in sorted(p for p in kept if isinstance(p, FieldPlace)):
             out.add(TO_FIELD, FIELD, place)
-            out.add(TO_FIELD, CALLED_FIELD, place)
-
-    def _of_called_field(self, out, place):
-        """The code runs where the object in the field is called."""
-        every_use = self.graph.changes.uses_of.get(place, ())
-        count = sum(len(uses.called_on) for uses in every_use)
-        for uses in every_use:
-            if uses.called_on:
-                out.add(spread(count), CALLED_ON, uses.number)
+            for uses in self.graph.changes.uses_of.get(place, ()):
+                if uses.is_called:                          # the code runs where the object in the field is called
+                    out.add(TO_FIELD + spread(self.graph.changes.calls_on[place]), CALLED_ON, uses.number)
 
     def _of_called_on(self, out, number):
-        for site in self.graph.changes.uses[number].called_on:
+        uses = self.graph.changes.uses[number]
+        for site in uses.called_on:
             out.add(0, RUN_THERE, *site)
+        for wider in uses.wider:
+            if wider.is_called:
+                out.add(0, CALLED_ON, wider.number)
 
     def _of_run_there(self, out, m, i):
         out.reach(0, m)
@@ -693,5 +684,5 @@ class Dependences:
         RUN_THERE: _of_run_there, START: _of_start, GROUP_RESULT: _of_group, GROUP_EXCEPTION: _of_group_exception, GROUP_RUN: _of_group_run,
         GROUP_ARGUMENT: _of_group_argument, LIBRARY: _of_library, BUNDLE_RESULT: _of_bundle, BUNDLE_EXCEPTION: _of_bundle_exception, SITES: _of_sites,
         ARGUMENTS: _of_arguments, LIBRARY_OBJECTS: _of_library_objects, TARGET_RESULTS: _of_target_results, TARGET_FAILURES: _of_target_failures,
-        CHANGES: _of_changes, PASSED_ON: _of_passed_on, CALLED_ON: _of_called_on, CALLED_FIELD: _of_called_field, LAMBDA: _of_lambda,
+        CHANGES: _of_changes, PASSED_ON: _of_passed_on, CALLED_ON: _of_called_on, LAMBDA: _of_lambda,
         FUNCTION_SITES: _of_function_sites, FUNCTION_ARGUMENTS: _of_function_arguments, FUNCTION_ELEMENTS: _of_function_elements}
