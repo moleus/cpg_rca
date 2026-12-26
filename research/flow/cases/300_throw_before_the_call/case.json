@@ -1,0 +1,1 @@
+{"feature": "exceptions: an earlier call in the caller", "comment": "JLS 11.3: when guard() throws, work() does not run and the log line is absent"}

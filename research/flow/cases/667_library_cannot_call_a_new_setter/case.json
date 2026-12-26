@@ -1,0 +1,1 @@
+{"feature": "for-each over a list that holds objects with a setter nobody calls, the class marks its overrides", "comment": "setLabel overrides nothing of Cloneable or Object, a library cannot call it."}

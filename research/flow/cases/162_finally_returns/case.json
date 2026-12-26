@@ -1,0 +1,1 @@
+{"feature": "return in finally replaces the result", "comment": "the value of finally wins"}

@@ -1,0 +1,1 @@
+{"feature": "exceptions of operators", "comment": "JLS 15.17.2: the division throws ArithmeticException, no call is involved"}

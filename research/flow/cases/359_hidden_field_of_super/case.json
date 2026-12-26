@@ -1,0 +1,1 @@
+{"feature": "field hiding", "comment": "JLS 8.3: super.part is the field of the parent, not the hidden one of this class"}

@@ -1,0 +1,1 @@
+{"feature": "a call that looks like a log statement", "comment": "the pattern for loggers matches every name that starts with log"}

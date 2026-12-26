@@ -1,0 +1,1 @@
+{"feature": "log line in a constructor after an instance initializer", "comment": "the initializer prepares a static that the constructor logs"}

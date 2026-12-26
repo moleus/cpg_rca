@@ -1,0 +1,1 @@
+{"feature": "x = value instanceof Item item ? item.size : 0", "comment": "the right side is read before the pattern declares item, so the name is looked up outside, and there is another one with this name; return and arguments are read in the right order (617, 629)"}

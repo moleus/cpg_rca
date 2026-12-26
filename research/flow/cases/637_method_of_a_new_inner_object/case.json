@@ -1,0 +1,1 @@
+{"feature": "x.new Inner().read()", "comment": "two classes have an inner class of this name, the object before new chooses. prune.possible also removes Usage.Inner.read, although it ran"}

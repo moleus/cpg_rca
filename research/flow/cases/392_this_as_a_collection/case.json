@@ -1,0 +1,1 @@
+{"feature": "the object itself as a value", "comment": "String.join(\",\", this) reads the content that the object inherits from ArrayList"}

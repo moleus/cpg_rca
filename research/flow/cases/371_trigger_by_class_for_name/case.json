@@ -1,0 +1,1 @@
+{"feature": "when a static block runs", "comment": "JLS 12.4.1 and Class.forName: the condition of the reflective load decides"}

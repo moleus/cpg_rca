@@ -1,0 +1,1 @@
+{"feature": "type variable bound by an argument of a library type", "comment": "both(a, b) is a Map[], not an Object[]: the only method with the name takes it"}

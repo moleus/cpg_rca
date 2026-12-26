@@ -103,7 +103,7 @@ def study(loader, r, fixed):
     silent = {m: c for m, c in graph.silent().items() if m in readable}
     wide = {m: min(cost.get(m, FAR), silent.get(m, FAR)) for m in cost.keys() | silent.keys()}
     out = {"key": r["key"], "project": r["project"], "n": len(readable), "truth": [snap.type_facts(snap.m_type[t])[0] + "." + snap.m(t)[M_NAME] for t in truth],
-           "starts": len(starts), "frames": len(known), "seconds": round(time.time() - t0, 2), "full": graph.exhausted,
+           "starts": len(starts), "frames": len(known), "seconds": round(time.time() - t0, 2), "full": graph.exhausted, "beyond_limit": graph.cut,
            "flow": places(cost, truth, seen, len(readable)), "flow_size": len(cost),
            "wide": places(wide, truth, seen, 0), "wide_size": len(wide),
            "sizes": [sum(1 for v in cost.values() if v <= x) for x in (1, 2, 3, 4, 6, 8, 12)]}

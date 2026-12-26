@@ -1,0 +1,1 @@
+{"feature": "a package method overrides a method of a library of the same package", "comment": "lib/ is compiled, the graph has no text of it"}

@@ -1,0 +1,1 @@
+{"feature": "text of elements of a list inside a map", "comment": "AbstractMap.toString calls toString of the values, which call it on their elements"}

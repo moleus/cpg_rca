@@ -1,0 +1,1 @@
+{"feature": "List.remove(int) returns the element", "comment": "not a boolean: the overload with Object runs"}

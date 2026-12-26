@@ -1,0 +1,1 @@
+{"feature": "lambda kept in a local variable and called later", "comment": "the log line is inside the lambda, the value comes from accept"}

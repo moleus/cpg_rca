@@ -1,1 +1,1 @@
-redo=camel:3:4:4:4
+redo=zookeeper:0:1:4:1 hive:0:12:1:1 camel:0:4:1:1

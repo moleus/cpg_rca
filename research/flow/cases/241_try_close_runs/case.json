@@ -1,0 +1,1 @@
+{"feature": "close() as a call of the language", "comment": "the log line is inside close(), a condition decides whether the resource is opened"}

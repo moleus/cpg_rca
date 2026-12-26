@@ -1,0 +1,1 @@
+{"feature": "import static with an instance method of the same name", "comment": "only static members are imported, so merge(30L) is merge(Object), although merge(long) fits better"}

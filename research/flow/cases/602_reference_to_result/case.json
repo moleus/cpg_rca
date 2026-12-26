@@ -1,0 +1,1 @@
+{"feature": "call before :: of a method reference", "comment": "the object of the reference is the result of a call"}

@@ -1,0 +1,1 @@
+{"feature": "a library method throws inside a called method", "comment": "the called method has no throw statement; its library call throws and the caller catches"}

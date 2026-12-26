@@ -1,0 +1,1 @@
+{"feature": "throw statement of a lambda", "comment": "the method that runs the lambda lets the exception through, so the code after its call does not run"}

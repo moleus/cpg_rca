@@ -1,0 +1,1 @@
+{"feature": "ternary that runs a method with a side effect", "comment": "the condition decides whether the field is written"}

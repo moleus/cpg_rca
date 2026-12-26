@@ -1,0 +1,1 @@
+{"feature": "|| in an if with a method that writes a field", "comment": "the left operand decides whether the right one runs"}

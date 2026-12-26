@@ -1,0 +1,1 @@
+{"feature": "project Comparator given to Collections.sort", "comment": "compare decides the order of the elements, so it changes the list"}

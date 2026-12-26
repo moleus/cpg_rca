@@ -1,0 +1,1 @@
+{"feature": "first read of an interface field runs its initializer", "comment": "the log line is in the initializer, a condition decides the read"}

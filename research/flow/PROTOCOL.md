@@ -27,6 +27,10 @@ Note, 18:10 MSK. In run 51792636498 nine tables (parts of Hive and Flink, both d
 machine. These tables are computed again with the same graph, one or two processes on a machine; the finished ones are kept. The training starts only when `complete.py` finds every
 development service and the test bugs. No ranks were computed or seen.
 
+Note, 21:52 MSK. The recount (runs 51792636498, 51804232579, 51809546504) was stopped before any training: no ranks were computed or seen. 132 new programs showed 29 defects of the
+graph (`research/rca-constructs-2026-12-25`), among them conditions of `&&`, `||` and `?:`. The recount starts again, once, when the correctness checks are finished; the expectations
+above stay as they are.
+
 # Rules written before the last-stage run (2026-12-25, 15:21 MSK)
 
 Question: does the repaired graph find the cause when it is used as intended, first to remove what did not run, then to order the rest. `last.py`, 818 bugs of Defects4J.
@@ -139,3 +143,33 @@ The text of the whole failing method alone gives 83 -> 168, so about half of the
 Not registered. Within 8,000 tokens 297 -> 346, p = 7e-6, but by project p = 0.09. Cause three or more steps away: 35 -> 54, p = 0.003, by project p = 0.04; the best method without a
 graph finds 43 there, so this proves nothing yet. Failing line in the code of the project: 18 -> 26, p = 0.1; with 30 % of log lines 22 -> 34, p = 0.02, by project p = 0.02.
 The kind of the way (`c`) adds nothing (260 -> 258). Normal runs add little to the graph (260 -> 265); without the graph they give 211.
+
+# Full check after the corrections of the evening, and the entry points of the pruning (2026-12-25, 23:10 MSK)
+
+Run 51825700455, 818 bugs, one known line, compared with run 51807357914 on the same bugs. Nothing is lost: path 815, along the calls that happened 806 of 810, one real call lost.
+Executed methods removed by mistake 17 and 13. But the pruning keeps more methods: median 774 -> 927 with log lines in 10 % of the methods, 549 -> 656 with 30 %.
+Cause, found on Collections-4, Math-24, Chart-8, Closure-62. (1) Every method of the test class was an entry point, also its other tests; one of them writes and reads an object, and then every
+serializable class counts as created. The framework runs only the failing test, so `bench.entered` leaves the other tests out unless a method calls them. (2) The list of methods that a library
+may call on an object had private methods and the hooks of serialization in it; this is corrected in the graph.
+This changes the input of every method that uses pruning, with and without the graph. It was decided on the number of kept methods; no ranking was looked at. Rankings are computed again once, on
+the finished graph, with the rules R1, R2 and the four expectations of the recount as they are.
+
+Note, 2026-12-26 00:40 MSK. The clean version of the code (branch feature/java-source-graph) was compared with the old one on the experiment itself, on the graph after the corrections of the evening
+(7b42350) and before `bench.entered`: with 10 % of log lines 194 -> 251 (old code on the same commit 250), without logs 168 -> 222 (216), with 30 % 235 -> 292 (288), run 51839680572. So a ranking on an
+unfinished graph has been seen, against the sentence above. 260 was measured on e859814. The rules for the final graph stay as they are; the final figures replace 260 and 251 both, whatever they are.
+
+# Final runs on the frozen graph: written before the graph is frozen (2026-12-26, 03:20 MSK)
+
+The graph is frozen at the commit that holds the three rules from recorded data (D02, D08, D16) and the answer to the open question of the pruning (427 methods kept against 374 on the quick bugs).
+After it only an error that stops a run may be corrected; a correction that changes the output of the graph makes all runs below start again, and this is written here.
+
+1. Check, not an experiment: 818 bugs of Defects4J and the packed Apache bugs, `bench.py`, one known line; random programs; the comparison with `javac`.
+2. The experiment with one known line, 711 bugs: rules R1 and R2 as they are, cause in the first 5, McNemar and by project p < 0.05. The figures replace 194 -> 260 and 194 -> 251.
+3. The methods from papers: P1 and P2 as in `papers/RULES.md` on `research/rca-papers-2026-12-25`, with the count for equal scores in random order beside the worst place.
+4. The Apache recount: the four registered expectations and the 345 bugs without a stack trace, once.
+Expected to be unproven also on the final graph: causes three or more steps away, and failing lines in the code of the project (136 bugs), where a plain breadth-first slice was as good as the
+trained order. A change of the ranker for the second case may be proposed from Defects4J, and it is judged only on the Apache bugs of point 4, with its own rule written before.
+All figures are reported whatever they are, together with those of the earlier graphs.
+
+The graph is frozen at f956a61 (2026-12-26, 04:00 MSK). All 478 programs: 555 causes, 11 lost (six named limits, two forgotten updates, an own logger, the limit of the distance, an error of the
+grammar), 529 unrelated methods, 10 taken. Known and left: about 270 library calls of the 34 bugs take a project method of another overload (more targets, no loss).

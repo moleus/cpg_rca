@@ -1,0 +1,1 @@
+{"feature": "new HashMap<>(map).entrySet().iterator().next().getValue().label()", "comment": "the type is a placeholder like _1 of the table of the JDK that nothing has replaced; the graph takes it for a library type, so the call has no target. prune.possible also removes Item.label, although it ran"}

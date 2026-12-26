@@ -1,0 +1,1 @@
+{"feature": "a call on a map with two arguments does not enter the method with one array parameter", "comment": "T[] is not varargs."}

@@ -1,0 +1,1 @@
+{"feature": "members of a class", "comment": "JLS 8.2: a private method of the superclass is not a member, the call goes to the outer class"}

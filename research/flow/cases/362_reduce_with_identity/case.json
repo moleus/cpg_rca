@@ -1,0 +1,1 @@
+{"feature": "result type of a library method", "comment": "reduce(zero, f) gives the element, not a stream"}

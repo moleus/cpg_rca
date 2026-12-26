@@ -1,0 +1,1 @@
+{"feature": "import of a class nested two levels deep", "comment": "import app.model.Shop.Shelf.Item names app.model.Shop$Shelf$Item"}

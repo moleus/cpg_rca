@@ -1,0 +1,1 @@
+{"feature": "type of a lambda parameter", "comment": "one is a Boolean, not a Bus: Alarm.ring(boolean) of a class with a library parent takes it"}

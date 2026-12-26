@@ -1,0 +1,1 @@
+{"feature": "a library type from COMMON holds a project object", "comment": "Thread t = new Worker(); t.start() runs Worker.run"}

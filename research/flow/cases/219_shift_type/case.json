@@ -1,0 +1,1 @@
+{"feature": "type of a shift expression", "comment": "int shifted by a long is int"}

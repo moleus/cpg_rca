@@ -1,0 +1,1 @@
+{"feature": "implicit methods of an enum", "comment": "JLS 8.9.3: values() returns the constants; seven classes have a method label"}

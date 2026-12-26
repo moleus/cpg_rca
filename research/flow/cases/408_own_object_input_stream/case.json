@@ -1,0 +1,1 @@
+{"feature": "hooks of serialization behind a project class", "comment": "Loader extends ObjectInputStream, its readObject is the one of the library"}
