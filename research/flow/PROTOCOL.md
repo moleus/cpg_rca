@@ -232,7 +232,8 @@ rows were calculated a second time from the rank files with separate code, same 
 - Not proven: causes three or more steps away with 10 % of log lines, 41 against 30 of BM25.
 - Against us: the failing line is in the code of the project (136 bugs) and there are no logs: the plain backward slice finds 26, our ranker 11 (p 0.0007, by project 0.008). The registered variant with the
   place in the slice (E1, E2) tests a repair on Apache.
-- `last.py` subtracts the failing tests twice in the column of normal runs. It touches only the variants with `n` (the 436 above), the corrected number is being computed.
+- `last.py` subtracts the failing tests twice in the column of normal runs. It touches only the variants with `n` (the 436 above). Corrected (run 51891118920): 442
+  instead of 436, +26 -20, p 0.46, so the error hid nothing and gave nothing; against PRFL (Ochiai) 442 to 339, +138 -35, p 1e-15, by project 0.0001. The variant without the graph was not computed again.
 
 ## The rest of the tables runs on the faster code (2026-12-26, 10:19 MSK)
 
