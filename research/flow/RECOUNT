@@ -1,2 +1,2 @@
-The table of Solr again, after the correction of the time for long sums of strings; no training (2026-12-26)
-redo=solr:0:3:2:1 solr:1:3:2:1 solr:2:3:2:1
+The two parts of HBase that are slow, again with the correction of the time for long sums of strings; no training (2026-12-26)
+redo=hbase:4:6:3:1 hbase:5:6:3:1

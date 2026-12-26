@@ -14,11 +14,13 @@ permissions:
 jobs:
   # research/flow/RECOUNT: "redo=NAME:SHARD:SHARDS:PROCESSES:MACHINES ..." computes only these tables again, without training;
   # "runs=ID ..." trains on the tables of these runs; neither of them: all tables, then training.
+  # "without=ID/ARTIFACT ..." leaves these tables of the runs out, because another run has them.
   plan:
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       runs: ${{ steps.plan.outputs.runs }}
+      without: ${{ steps.plan.outputs.without }}
       train: ${{ steps.plan.outputs.train }}
     steps:
       - uses: actions/checkout@v4
@@ -48,6 +50,7 @@ jobs:
                       for n in part for i in range(shards.get(n, 1))]
           print("matrix=" + json.dumps(jobs))
           print("runs=" + conf.get("runs", ""))
+          print("without=" + conf.get("without", ""))
           print("train=" + ("no" if conf.get("redo") else "yes"))
           PY
 
@@ -120,6 +123,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           for r in ${{ needs.plan.outputs.runs || github.run_id }}; do gh run download $r -R "$GITHUB_REPOSITORY" -p 'tables-*' -D data/$r; done
+          for x in ${{ needs.plan.outputs.without }}; do rm -r "data/$x"; done
           python research/scale/complete.py data research/flow/HELDOUT.txt
       - run: python research/scale/train.py --data data --test heldout --variants simple flat full flow flatflow flowqueue --out out --beyond --save-top 60 ${{ matrix.extra }}
       - name: The registered questions
