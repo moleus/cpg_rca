@@ -1,0 +1,1 @@
+{"feature": "a parameter is wrapped by a library object before a field keeps it", "comment": "the field does not hold the parameter itself (commons-compress CpioArchiveOutputStream)"}

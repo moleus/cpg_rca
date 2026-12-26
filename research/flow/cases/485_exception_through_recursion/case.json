@@ -1,0 +1,1 @@
+{"feature": "exception that leaves two methods that call each other", "comment": "visit and children call each other, check throws; the answer to does children raise is remembered while the question about visit is still open"}

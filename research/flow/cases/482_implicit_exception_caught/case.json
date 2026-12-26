@@ -1,0 +1,1 @@
+{"feature": "exception of the language: division by zero is caught", "comment": "no throw statement and no call that throws; the caught exception depends on the operands"}

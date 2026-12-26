@@ -1,0 +1,1 @@
+{"feature": "a callback writes into the object that the library gives it", "comment": "formatTo returns nothing, its result is what it writes into the formatter; the same with writeObject and writeExternal (JFreeChart AbstractObjectList)"}

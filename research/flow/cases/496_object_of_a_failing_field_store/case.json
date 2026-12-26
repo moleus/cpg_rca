@@ -1,0 +1,1 @@
+{"feature": "exception of the language: the object of a field store", "comment": "no throw statement; the store fails when the object is null"}

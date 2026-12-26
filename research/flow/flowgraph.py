@@ -2314,6 +2314,9 @@ class FlowGraph(JdkTyping):
         """Inside a try: a library or an operator anywhere below can throw what the catch takes (JLS 11.1.1)."""
         self.go_X(cost, mid)
         F = self.facts(mid)
+        for d in F.risky:                                   # the operands of what can throw: the index of a store, the object of a field
+            self.atoms(mid, d.atoms, cost, False)
+            self.conditions(mid, d.ctrl, cost, False)
         for i in F.calls:
             if i not in F.swallowed[0]:
                 for t in self.targets(mid, i):

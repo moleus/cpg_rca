@@ -1,0 +1,1 @@
+{"feature": "Long.TYPE is a Class and not a long", "comment": "the argument gets the type of the box; in a class with a library parent a method that does not take the arguments is taken for one of the library, so the call has no target (jackson reportOverflowLong)"}

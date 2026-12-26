@@ -455,7 +455,10 @@ class Method:
         whole = left.parent if left.type == "identifier" and left.parent.type == "assignment_expression" else None
         inside = left.type == "array_access"
         if left.type == "field_access":
-            atoms = atoms | self.uses(left.child_by_field_name("object"))
+            o = left.child_by_field_name("object")
+            atoms = atoms | self.uses(o)
+            if o.type not in ("this", "super"):                      # o.f = x fails when o is null
+                self.risky.append(Def(self.uses(o), ctrl, line))
         while left.type in ("array_access", "parenthesized_expression"):
             if left.type == "array_access":
                 atoms = atoms | self.uses(left.child_by_field_name("index"))
