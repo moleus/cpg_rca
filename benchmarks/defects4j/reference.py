@@ -12,7 +12,7 @@ from src.javagraph.dependence import Dependences
 from src.javagraph.pruning import Pruning
 from src.javagraph.walk import Walk
 
-from .experiment import kept_methods
+from .experiment import kept_methods, walk_inside
 from .packs import Bug, Packs, in_processes
 
 FILE = Path(__file__).with_name("REFERENCE.json")
@@ -29,13 +29,15 @@ def output(packs, name):
     label = lambda m: f"{project.path(m)}:{project.methods[m].start}:{project.methods[m].name}"
     costs = lambda found: short([label(m), round(c, 4)] for m, c in found.items())
     calls = [[label(m), i, sorted(map(label, ts))] for m, targets in enumerate(graph.targets.of_method) for i, ts in enumerate(targets) if ts]
-    walk = Walk(Dependences(graph, ignored_callers=bug.other_tests), bug.starts)
+    dependences = Dependences(graph, ignored_callers=bug.other_tests, keep_edges=True)
+    walk = Walk(dependences, bug.starts)
     out = {"methods": len(project.methods), "calls": len(calls), "calls_sha": short(calls), "reached": len(walk.cost), "cost_sha": costs(walk.cost),
            "forgotten_sha": costs(walk.forgotten)}
     pruning = Pruning(graph)
     for share in SHARES:
         kept = kept_methods(bug, pruning, share)
         out[f"kept{share}"], out[f"kept{share}_sha"] = len(kept), short(map(label, kept))
+        out[f"inside{share}_sha"] = costs(walk_inside(bug, dependences, kept).cost)
     return name, out
 
 

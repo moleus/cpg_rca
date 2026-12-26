@@ -1,8 +1,8 @@
 """What every value depends on, over method borders. A node of the walk is a tuple, its first item is the kind. Dependences._of_<kind> finds its edges.
 
   VARIABLE place up        value of a local variable or parameter        FIELD place            content of a field
-  CHANGE m k up            change k of method m                          CONDITION m k up       a condition that decides whether code runs
-  CALL m i up              result of call i                              LOADS t                the places that load a class
+  CHANGE m k up            change k of method m                          PASSED m i up          the arguments of a call that changes one of them
+  CALL m i up              result of call i                              CONDITION m k up       a condition that decides whether code runs
   RESULT m                 what the method returns                       EXCEPTION m            project exceptions that leave it
   FAILED m i up            call i ended with a project exception         FAILURE m              anything thrown inside the method
   CAUGHT m i up            anything thrown by call i, inside a try       BEFORE m k up          what stands before a line and can end with an exception
@@ -11,7 +11,7 @@
   OBJECTS m i              receiver and arguments of a library call      ELEMENTS m i           receiver of a library call that walks over it
   FILLED m k               what the method puts into its parameter k     RUNNER m k             who runs the code passed as parameter k
   RUN_THERE m i            the code runs where call i is made            START m line whole     the observed line; not whole: only its conditions
-  LIBRARY name             results of the objects that a library got earlier
+  LOADS t                  the places that load a class                  LIBRARY name           results of the objects that a library got earlier
   GROUP_RESULT g           results of a group that a library runs        GROUP_EXCEPTION g      project exceptions from a group
   GROUP_RUN g              why a method of the group runs                GROUP_ARGUMENT g k     what it gets as parameter k
   BUNDLE_RESULT b          results of a bundle, see library.Groups       BUNDLE_EXCEPTION b     its project exceptions
@@ -24,7 +24,8 @@
   FUNCTION_ELEMENTS s      what a library walks over to feed the functions
   FAMILY_SITES f, FAMILY_ARGUMENTS f k, FAMILY_ELEMENTS f: the same for all sets that hold a lambda
 
-Kinds without a method stand for a list that many nodes share.
+Kinds without a method stand for a list that many nodes share. A walk that leaves out methods still goes through them, so what a method reads never stands in
+such a list, only a node of the method.
 
 `up` is False inside a method entered through its result: its parameters then do not lead to all callers, the call itself has the arguments.
 """
@@ -41,7 +42,7 @@ from .java import CALLS_NOTHING
 from .syntax import CONSTRUCTOR
 from .types import INHERITED_CONTENT, FieldPlace, VariablePlace
 
-VARIABLE, FIELD, CHANGE, CALL, CONDITION = "variable", "field", "change", "call", "condition"
+VARIABLE, FIELD, CHANGE, PASSED, CALL, CONDITION = "variable", "field", "change", "passed", "call", "condition"
 RESULT, EXCEPTION, FAILED, FAILURE, CAUGHT, BEFORE = "result", "exception", "failed", "failure", "caught", "before"
 RUN, LOAD, SITE, ARGUMENT, OBJECTS, ELEMENTS, FILLED, RUNNER, RUN_THERE, START = (
     "run", "load", "site", "argument", "objects", "elements", "filled", "runner", "run_there", "start")
@@ -233,9 +234,7 @@ class Dependences:
         """The object is an argument of calls that change it."""
         uses = self.graph.changes.uses[number]
         for m, i, parameters in self.graph.changes.filled_by(uses):
-            call = self.project.values[m].calls[i]
-            self._add_sources(out, m, call.sources if len(self.targets.of(m, i)) > 1 else sum(call.args, ()), step, up)
-            self._add_conditions(out, m, call.conditions, step, up)
+            out.add(step, PASSED, m, i, up)
             for t, k in parameters:
                 out.add(step, FILLED, t, k)
         for wider in uses.wider:
@@ -473,6 +472,11 @@ class Dependences:
         out.reach(0, m)
         self._add_value(out, m, change, 0, up)
         self._add_earlier(out, m, change.line, 0, up)
+
+    def _of_passed(self, out, m, i, up):
+        call = self.project.values[m].calls[i]
+        self._add_sources(out, m, call.sources if len(self.targets.of(m, i)) > 1 else sum(call.args, ()), 0, up)
+        self._add_conditions(out, m, call.conditions, 0, up)
 
     def _of_filled(self, out, m, k):
         changes, name = self.graph.changes, self.graph.changes.parameter(m, k)

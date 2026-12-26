@@ -62,6 +62,12 @@ def kept_methods(bug, pruning, share):
     return pruning.may_have_run(bug.roots, absent | bug.not_run, present) & bug.candidates
 
 
+def walk_inside(bug, dependences, kept):
+    """The walk without the removed methods. A constructor that nobody wrote is no candidate, the tests are none either, but both stay."""
+    initializers = {m for ms in bug.graph.calls.implicit.values() for m in ms}
+    return Walk(dependences, bug.starts, only=kept | {bug.failing} | bug.tests | initializers)
+
+
 def steps_to_cause(walk, truth):
     """Steps from method to method on the way to the cause, 99 without a way."""
     methods = [m for m in map(method_of, walk.path(truth)) if m >= 0]
@@ -76,11 +82,10 @@ def table(bug, message):
     out = {"text": candidates.text(message, bug.starts), "form": candidates.form(bug.starts, {bug.failing}),
            "failing_method": candidates.named_in_failing_method(bug.failing, source_of[project.method_file[bug.failing]]),
            "distance_all": candidates.distances(everywhere), "in_all": np.ones(len(methods), bool)}
-    initializers = {m for ms in graph.calls.implicit.values() for m in ms}
     for share in SHARES:
         present, absent = log_lines(bug, share)
         kept = kept_methods(bug, pruning, share)
-        inside = Walk(dependences, bug.starts, only=kept | {bug.failing} | bug.tests | initializers)
+        inside = walk_inside(bug, dependences, kept)
         out |= {f"distance_{share}": candidates.distances(inside), f"logs_{share}": candidates.near_logs(present),
                 f"calls_to_logs_{share}": candidates.calls_to_logs(pruning, kept, present),
                 f"in_kept_{share}": np.array([m in kept for m in methods]), f"in_no_absent_{share}": np.array([m not in absent for m in methods])}
