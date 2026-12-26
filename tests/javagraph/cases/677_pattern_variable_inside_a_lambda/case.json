@@ -1,0 +1,1 @@
+{"feature": "a variable that the body of a lambda declares by a pattern", "comment": "next.own is a field of a Task, not a field own of an unknown object: a field own of another class does not matter"}

@@ -42,6 +42,24 @@ CAN_CHANGE_SOMETHING = {"method_invocation", "object_creation_expression", "assi
 PRIMITIVE_TYPES = ("integral_type", "floating_point_type", "boolean_type")
 
 
+def declared_names(node):
+    """Names of the variables that this node declares."""
+    kind = node.type
+    if kind in ("variable_declarator", "instanceof_expression", "enhanced_for_statement", "catch_formal_parameter", "resource"):
+        name = node.child_by_field_name("name")
+        return [text_of(name)] if name is not None else []
+    if kind in ("type_pattern", "record_pattern_component") and node.named_children and node.named_children[-1].type == "identifier":
+        return [text_of(node.named_children[-1])]
+    return []
+
+
+def reads_own_variable(source):
+    """Is a variable of the lambda, renamed to ~name, a part of this source?"""
+    if source[:1] == ("local",):
+        return source[1].startswith("~")
+    return any(isinstance(x, tuple) and reads_own_variable(x) for x in source)
+
+
 def lambda_params(node):
     """[(name node, type node or None)]"""
     params = node.child_by_field_name("parameters")
@@ -254,11 +272,11 @@ class Expressions:
         while stack:
             x = stack.pop()
             if x is not None and x.type != "class_body":
-                if x.type == "variable_declarator":
-                    names.append(text_of(x.child_by_field_name("name")))
+                names += declared_names(x)
                 stack.extend(x.named_children)
         self.scope.update((name, "~" + name) for name in names)
-        out = self.sources(body)
+        # What is read through them, such as a field of a pattern variable, is read by the body itself; its result carries it (returned_by).
+        out = frozenset(x for x in self.sources(body) if not reads_own_variable(x))
         self.scope = outer
         if node.id in self.function_of:
             out |= self.returned_by.get(node.id, NOTHING) | {("function", self.function_of[node.id])}
