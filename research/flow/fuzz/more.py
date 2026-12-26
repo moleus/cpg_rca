@@ -630,6 +630,78 @@ def placed(g, c, T, d):
     return called(g, c, T, d, body)
 
 
+# ---------- functions kept in constants: tables of strategies ----------
+@production(1.5)
+def strategies(g, c, T, d):
+    def body(k):
+        word, boxed = g.tn(T), g.tn(T, True)
+        h = unit(g)
+        fn = "Function<%s, %s>" % (boxed, boxed)
+        for x in ("left", "right"):
+            method(g, h, x, "%s x" % word, T, True, ["return %s;" % g.mark(g.combine(T, "x", value(g, T)), T)])
+        decoy(g, k, T, ["apply"])
+        v = g.name(k)
+        k.out.append("%s %s = %s;" % (word, v, g.gen(k, T, d)))
+        way = g.r.choice(["field_map", "enum", "constructors", "composed", "field_lambda", "inner", "switch_function", "listeners", "nested"])
+        t = unit(g, "enum" if way == "enum" else "class")
+        pick = g.r.choice(["a", "b"])
+        if way == "field_map":
+            t.members.append('public static final Map<String, %s> TABLE = Map.of("a", %s::left, "b", x -> %s.right(x));' % (fn, h.name, h.name))
+            return '%s.TABLE.get("%s").apply(%s)' % (t.name, pick, v)
+        if way == "enum":
+            t.constants = ["ONE(%s::left)" % h.name, "TWO(x -> %s.right(x))" % h.name]
+            t.members.append("private final %s code;" % fn)
+            ctor(g, t, "%s code" % fn, ["this.code = code;"], mods="")
+            method(g, t, "run", "%s x" % word, T, False, ["return code.apply(x);"])
+            x = g.name(k)
+            k.out.append("%s %s = %s ? %s.ONE : %s.TWO;" % (t.name, x, g.cond(k, d), t.name, t.name))
+            return "%s.run(%s)" % (x, v)
+        if way == "constructors":
+            base = unit(g, "interface")
+            base.members.append("%s apply();" % word)
+            for o in (t, unit(g)):
+                o.impls.append(base.name)
+                o.members.append("private final %s part = %s;" % (word, value(g, T)))
+                method(g, o, "apply", "", T, False, ["return part;"], mods="@Override\npublic ")
+            x = g.name(k)
+            k.out.append('Map<String, Supplier<%s>> %s = new HashMap<>();\n%s.put("a", %s::new);\n%s.put("b", () -> new %s());' % (
+                base.name, x, x, t.name, x, g.extra[-1].name))
+            return '%s.get("%s").get().apply()' % (x, pick)
+        if way == "composed":
+            x = g.name(k)
+            a = "((%s) %s::left)" % (fn, h.name)
+            k.out.append("%s %s = %s.%s(%s::right);" % (fn, x, a, g.r.choice(["andThen", "compose"]), h.name))
+            return "%s.apply(%s)" % (x, v)
+        if way == "field_lambda":
+            t.members.append("private final %s code = x -> {\nzz.P.step();\nreturn %s.left(x);\n};" % (fn, h.name))
+            method(g, t, "run", "%s x" % word, T, False, ["return code.apply(x);"])
+            return "new %s().run(%s)" % (t.name, v)
+        if way == "inner":
+            t.members.append("private %s total = %s;" % (word, value(g, T)))
+            t.members.append("class Step implements Runnable {\npublic void run() { zz.P.enter(%d);\ntotal = %s.left(total);\n}\n}" % (g.number(), h.name))
+            method(g, t, "drive", "%s x" % word, T, False, ["total = x;", "Runnable step = new Step();", "step.run();", "return total;"])
+            return "new %s().drive(%s)" % (t.name, v)
+        if way == "switch_function":
+            method(g, t, "choose", "int which", None, True, ['return switch (which) {\ncase 0 -> %s::left;\ndefault -> x -> %s.right(x);\n};' % (h.name, h.name)])
+            t.members[-1].head = "public static %s choose(int which)" % fn
+            return "%s.choose(%s).apply(%s)" % (t.name, value(g, "int"), v)
+        if way == "listeners":
+            t.members.append("private final List<Consumer<List<%s>>> listeners = new ArrayList<>();" % boxed)
+            method(g, t, "add", "Consumer<List<%s>> one" % boxed, None, False, ["listeners.add(one);"])
+            method(g, t, "fire", "List<%s> to" % boxed, None, False, ["for (var one : listeners) {\none.accept(to);\n}"])
+            x, got = g.name(k), g.name(k)
+            k.out.append("%s %s = new %s();\nList<%s> %s = new ArrayList<>();" % (t.name, x, t.name, boxed, got))
+            k.out.append("%s.add(to -> to.add(%s.left(%s)));\n%s.add(to -> {\nif (to.size() > 5) {\nreturn;\n}\nto.add(%s.right(%s));\n});\n%s.fire(%s);" % (
+                x, h.name, v, x, h.name, v, x, got))
+            return "%s.get(%s)" % (got, g.r.choice("01"))
+        x, got = g.name(k), g.name(k)
+        k.out.append("%s[] %s = {%s};" % (boxed, got, value(g, T)))
+        k.out.append("Runnable %s = () -> {\nRunnable inner = () -> {\nif (%s) {\nreturn;\n}\n%s[0] = %s.left(%s);\n};\ninner.run();\n};\n%s.run();" % (
+            x, g.mark("false", "boolean"), got, h.name, v, x))
+        return "%s[0]" % got
+    return called(g, c, T, d, body)
+
+
 # ---------- code kept as an object and run by somebody else (669) ----------
 @wrapper(2.5)
 def w_stored(g, c, h, S, body, d):
@@ -649,7 +721,7 @@ def w_stored(g, c, h, S, body, d):
         body(k, h)
         code = "{\nzz.P.step();\n%s\n}" % "\n".join(k.out)
         made, iface = ("%s -> %s" % (y, code), "Consumer<%s>" % g.tn(E, True)) if way == "consumer" else ("() -> " + code, "Runnable")
-    run = ".accept(%s)" % value(g, E) if way == "consumer" else ".run()"
+    called = lambda: ".accept(%s)" % value(g, E) if way == "consumer" else ".run()"      # every call has a mark of its own
     if way == "reference":
         x = g.name(c)
         holder = unit(g)
@@ -667,7 +739,7 @@ def w_stored(g, c, h, S, body, d):
             c.out.append("%s %s = new %s();" % (t.name, obj, t.name))
         on = t.name if static else obj
         method(g, t, "keep", "%s code" % iface, None, static, [g.r.choice(["step = code;", "%s = code;" % (t.name + ".step" if static else "this.step"), "step = other = code;"])])
-        method(g, t, "go", "", None, static, ["if (%s) {\nstep%s;\n}" % (guard, run)])
+        method(g, t, "go", "", None, static, ["if (%s) {\nstep%s;\n}" % (guard, called())])
         if store == "chain":
             method(g, t, "later", "", None, static, ["go();"])
         if g.chance(0.5):                  # the assignment stands in the method that has the code, or the code goes to it as an argument
@@ -683,14 +755,14 @@ def w_stored(g, c, h, S, body, d):
             ctor(g, t, "%s step" % iface, ["this.step = step;"])
         else:
             method(g, t, "setStep", "%s step" % iface, t_ret(t), False, ["this.step = step;", "return this;"])
-        method(g, t, "go", "", None, False, ["if (%s) {\nstep%s;\n}" % (guard, run)])
+        method(g, t, "go", "", None, False, ["if (%s) {\nstep%s;\n}" % (guard, called())])
         c.out.append("%s %s = %s;" % (t.name, obj, "new %s(%s)" % (t.name, made) if store == "constructor" else "new %s().setStep(%s)" % (t.name, made)))
         c.out.append(obj + ".go();")
         return
     if store == "record":
         R = unit(g, "record")
         R.params = "(%s step)" % iface
-        method(g, t, "go", "%s held" % R.name, None, True, ["if (%s) {\nheld.step()%s;\n}" % (guard, run)])
+        method(g, t, "go", "%s held" % R.name, None, True, ["if (%s) {\nheld.step()%s;\n}" % (guard, called())])
         c.out.append("%s.go(new %s(%s));" % (t.name, R.name, made))
         return
     if store == "array":
@@ -713,16 +785,87 @@ def w_stored(g, c, h, S, body, d):
     else:
         c.out.append("%s %s = switch (%s) {\ncase 0 -> %s;\ndefault -> %s;\n};" % (iface, obj, g.mark("0", "int"), made, none))
         got = obj
-    method(g, t, "go", "%s step" % iface, None, True, ["step%s;" % run])
+    method(g, t, "go", "%s step" % iface, None, True, ["step%s;" % called()])
     if g.chance(0.5):
         c.out.append("%s.go(%s);" % (t.name, got))
     else:
-        c.out.append("%s%s;" % (got, run))
+        c.out.append("%s%s;" % (got, called()))
 
 
 def t_ret(t):
     """The type of a method that returns its object."""
     return ("o", t)
+
+
+# ---------- the code stands where the language or the JDK runs it ----------
+@wrapper(2)
+def w_hidden(g, c, h, S, body, d):
+    if g.full() or S is None or (not scalar(S) and S[0] == "o" and S[1].local):
+        return body(c, h)
+    t = unit(g)
+    way = g.r.choice(["constructor", "static_block", "instance_block", "text", "equals", "compare", "close", "iterator", "lazy_holder"])
+    lines = []
+    k = Context(t, way == "static_block", [("target", S, True)] if way != "static_block" else [], lines, ["target", "other", "x", "y"], False)
+    x = g.name(c)
+    if way == "static_block":
+        t.members.append("public static %s target;" % g.tn(S))
+        body(k, t.name + ".target")
+        lines[:0] = ["zz.P.enter(%d);" % g.number()]
+        t.members.append("static {\n%s\n}" % "\n".join(lines))
+        method(g, t, "touch", "", None, True, [])
+        holder = unit(g)
+        method(g, holder, "start", "%s from" % g.tn(S), None, True, ["%s.target = from;\n%s.touch();" % (t.name, t.name)])
+        # the field must be written without loading the class: the value waits in another one
+        t.members[0] = "public static %s target = %s.kept;" % (g.tn(S), holder.name)
+        holder.members.insert(0, "public static %s kept;" % g.tn(S))
+        holder.members.pop()
+        c.out.append("%s.kept = %s;\n%s.touch();" % (holder.name, h, t.name))
+        return
+    t.members.append("private final %s target;" % g.tn(S))
+    body(k, "target")
+    text = "\n".join(lines)
+    if way == "constructor":
+        ctor(g, t, "%s target" % g.tn(S), ["this.target = target;"] + lines)
+        c.out.append("%s %s = new %s(%s);" % (t.name, x, t.name, h))
+        return
+    ctor(g, t, "%s target" % g.tn(S), ["this.target = target;"])
+    if way == "instance_block":
+        sub = unit(g)
+        sub.sup = t.name
+        t.members.pop()
+        t.members[0] = "protected %s target = %s.kept;" % (g.tn(S), sub.name)
+        sub.members.append("public static %s kept;" % g.tn(S))
+        t.members.append("{ zz.P.enter(%d);\n%s\n}" % (g.number(), text))
+        c.out.append("%s.kept = %s;\nnew %s();" % (sub.name, h, t.name))
+        return
+    if way == "text":
+        method(g, t, "toString", "", "String", False, lines + ['return "t";'], mods="@Override\npublic ")
+        c.out.append('Object %s = new %s(%s);\nString %s = "" + %s;' % (x, t.name, h, g.name(c), x))
+    elif way == "equals":
+        method(g, t, "equals", "Object other", "boolean", False, lines + ["return other == this;"], mods="@Override\npublic ")
+        method(g, t, "hashCode", "", "int", False, ["return 1;"], mods="@Override\npublic ")
+        c.out.append("List<%s> %s = new ArrayList<>();\n%s.add(new %s(%s));\n%s.contains(%s.get(0));" % (t.name, x, x, t.name, h, x, x))
+    elif way == "compare":
+        t.impls.append("Comparable<%s>" % t.name)
+        method(g, t, "compareTo", "%s other" % t.name, "int", False, lines + ["return 0;"], mods="@Override\npublic ")
+        c.out.append("TreeSet<%s> %s = new TreeSet<>();\n%s.add(new %s(%s));" % (t.name, x, x, t.name, h))
+    elif way == "close":
+        t.impls.append("AutoCloseable")
+        method(g, t, "close", "", None, False, lines, mods="@Override\npublic ")
+        c.out.append("try (%s %s = new %s(%s)) {\nzz.P.step();\n}" % (t.name, x, t.name, h))
+    elif way == "iterator":
+        t.impls.append("Iterable<String>")
+        method(g, t, "iterator", "", None, False, lines + ["return List.<String>of().iterator();"], mods="@Override\npublic ")
+        t.members[-1].head = "@Override\npublic Iterator<String> iterator()"
+        c.out.append("for (String %s : new %s(%s)) {\nzz.P.step();\n}" % (x, t.name, h))
+    else:
+        method(g, t, "show", "", None, False, lines)
+        lazy = unit(g)
+        lazy.members.append("public static %s kept;" % g.tn(S))
+        lazy.members.append("static class Holder {\nstatic final %s ONE = new %s(%s.kept);\n}" % (t.name, t.name, lazy.name))
+        method(g, lazy, "get", "", None, True, ["return Holder.ONE;"])
+        lazy.members[-1].head = "public static %s get()" % t.name
+        c.out.append("%s.kept = %s;\n%s.get().show();" % (lazy.name, h, lazy.name))
 
 
 # ---------- a method that is called for its result and called again (672) ----------
