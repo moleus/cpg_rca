@@ -221,7 +221,7 @@ def run(first, last, opts):
         try:
             q = Program(files)
             row.update(check(q, server, seed), used=sorted(used))
-            if kept and row["status"] == "OK" and total["OK"] < 1500:
+            if kept and row["status"] == "OK" and total["OK"] < int(opts.get("keepmost", 1500)):
                 kept.write(json.dumps({"seed": seed, "off": off, "files": files, "plan": q.answer[0], "answer": q.answer[1]}) + "\n")
             row["errors"] = errors_of(q, row)
             if row["errors"]:
@@ -262,6 +262,9 @@ def replay(path, opts):
         try:
             q = Program(x["files"])
             row = judge(q, x["plan"], x["answer"], x["seed"])
+            if "full" in opts:                             # the row that summary reads, for the rates of another graph on the same programs
+                out.write(json.dumps({**row, "seed": x["seed"]}) + "\n")
+                continue
             main_ = next(m for m in range(q.snap.n) if q.snap.m(m)[M_NAME] == "main")
             row = {"seed": x["seed"], "lost": sorted({y["method"] + "@" + y["at"] for y in row["lost"] if y["kind"] in CLAIMED}), "dead": sorted({y["method"] + "@" + y["at"] for y in row["dead"]}),
                    "slice": sorted(map(q.name, q.slice())), "possible": sorted(map(q.name, prune.possible(q.graph, [main_], ()))), "kinds": row["kinds"]}
