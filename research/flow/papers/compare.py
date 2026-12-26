@@ -63,8 +63,32 @@ def against(ranks, ours, other, names, first=5):
     return text, *map(float, re.search(r"McNemar p (\S+), by project p (\S+)", text).groups())
 
 
+def short(ranks):
+    """One line for every method: its best variant by the count that is better for it, the worst place or the expected one."""
+    parts = zip(("hard bugs", "cause three or more steps away", "failing line in the code of the project"), (part for _, part in last.PARTS))
+    for title, part in parts:
+        for pool, ours in OURS.items():
+            if ours not in ranks:
+                continue
+            names = [n for n, r in ranks[ours].items() if part(r)]
+            place = lambda k: "/".join(map(str, found(ranks[k], names)[:5]))
+            print(f"\n{title}, {pool}, {len(names)} bugs   first 1/3/5/10/20 (worst place), first 1/3/5/10 (random order), our wins and losses at 5, p of McNemar, p by project\n  {ours:28s} {place(ours)}")
+            if TEXT.get(pool) in ranks:
+                print(f"  {TEXT[pool]:28s} {place(TEXT[pool])}   our ranker without the graph")
+            family = defaultdict(list)
+            for k in ranks:
+                method = re.sub("-(line|logs|near|files|queue|wider|table).*", "", k)
+                if k.split(".")[0] == pool and not re.search(r"\.ts[a-z]*(-corrected)?$|distance", k) and all(n in ranks[k] for n in names):
+                    family[method].append(k)
+            best = {m: max(ks, key=lambda k: expected(ranks[k], names)[2]) for m, ks in family.items()}
+            for m, k in sorted(best.items(), key=lambda x: -expected(ranks[x[1]], names)[2]):
+                up, down, pm, pp = in_random_order(ranks, ours, k, names)
+                print(f"  {k:28s} {place(k):22s} {'/'.join(f'{x:.0f}' for x in expected(ranks[k], names)):18s} +{up:.0f} -{down:.0f}  {pm:.2g}  {pp:.2g}")
+
+
 def main(folder):
     ranks = read(folder)
+    short(ranks)
     for title, part in last.PARTS:
         print("\n" + title)
         for pool, ours in OURS.items():
