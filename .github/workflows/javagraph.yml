@@ -34,4 +34,4 @@ jobs:
         env:
           JCG: jcg
       - name: Prove the marks of the conformance programs by execution
-        run: python tests/javagraph/prove_cases.py | tail -1
+        run: python tests/javagraph/prove_cases.py > proof.txt || { grep -A5 FAIL proof.txt; tail -1 proof.txt; exit 1; }
