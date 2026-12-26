@@ -1,5 +1,4 @@
-# faster construction as well: what is left
-apache-hive 1 HIVE-25117
-apache-flink 1 FLINK-15443
-apache-hive 0 HIVE-25117 HIVE-29457
-apache-flink 0 FLINK-15443 FLINK-38750
+# the latest bugs, sets of fields as numbers
+apache-flink 0 FLINK-38750
+apache-hive 0 HIVE-29457
+apache-flink 1 FLINK-38750
