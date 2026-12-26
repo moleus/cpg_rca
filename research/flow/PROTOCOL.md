@@ -181,7 +181,7 @@ R1 confirmed. No other logs: 172 -> 216, +61 -17, McNemar p = 6e-7, by project p
 R2 confirmed. The same log lines in 10 % of the methods: 190 -> 246, +79 -23, p = 2e-8, by project p = 0.007. With 30 %: 234 -> 286, p = 1.5e-6, by project p = 0.002.
 Within 8,000 tokens with 10 % of log lines: 295 -> 346, p = 1e-6, by project p = 0.023.
 These figures replace 194 -> 260 and 194 -> 251. The corrections of the graph did not make the order better: 260, 251, 246 with 10 %, 292, 292, 286 with 30 %, 216, 222, 216 without logs. They made
-the list to choose from shorter (1140 -> 847 methods on average, 722 -> 569 with 30 %) and moved causes nearer (335 -> 282 bugs with the cause three or more steps away). What limits the result now is the
+the list to choose from shorter (1140 -> 847 methods, medians, 722 -> 569 with 30 %) and moved causes nearer (335 -> 282 bugs with the cause three or more steps away). What limits the result now is the
 order of the methods and no longer the ways of the graph.
 Not proven, as expected. Three or more steps away: 25 -> 41, p = 0.004, by project p = 0.06; the best method without a graph finds 34. Failing line in the code of the project, 136 bugs:
 17 -> 27, p = 0.03, by project p = 0.09. The kind of the way and normal runs do not help significantly in the first 5.
