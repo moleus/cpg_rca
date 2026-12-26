@@ -171,5 +171,5 @@ Expected to be unproven also on the final graph: causes three or more steps away
 trained order. A change of the ranker for the second case may be proposed from Defects4J, and it is judged only on the Apache bugs of point 4, with its own rule written before.
 All figures are reported whatever they are, together with those of the earlier graphs.
 
-The graph is frozen at f956a61 (2026-12-26, 04:00 MSK). All 478 programs: 555 causes, 11 lost (six named limits, two forgotten updates, an own logger, the limit of the distance, an error of the
+The graph is frozen at f956a61 (2026-12-26, 04:00 MSK). All 496 programs: 555 causes, 11 lost (six named limits, two forgotten updates, an own logger, the limit of the distance, an error of the
 grammar), 529 unrelated methods, 10 taken. Known and left: about 270 library calls of the 34 bugs take a project method of another overload (more targets, no loss).

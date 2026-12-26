@@ -44,7 +44,7 @@ jobs:
                       only = ",".join(str(j) for j in range(int(processes)) if j % int(machines) == m)
                       jobs.append({"part": part[n], "name": n, "shard": int(i), "shards": int(of), "jobs": int(processes), "only": only, "flags": flags(n), "piece": f"-{m}"})
           elif not conf.get("runs"):
-              jobs = [{"part": part[n], "name": n, "shard": i, "shards": shards.get(n, 1), "jobs": 2 if n in large else 4, "only": "", "flags": flags(n), "piece": ""}
+              jobs = [{"part": part[n], "name": n, "shard": i, "shards": shards.get(n, 1), "jobs": 1 if n in large else 3, "only": "", "flags": flags(n), "piece": ""}
                       for n in part for i in range(shards.get(n, 1))]
           print("matrix=" + json.dumps(jobs))
           print("runs=" + conf.get("runs", ""))
