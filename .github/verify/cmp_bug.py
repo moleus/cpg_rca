@@ -56,6 +56,10 @@ for name in sys.argv[3:]:
         return got
     for u in g.changes.uses:
         for pl in flat(u, set()): of_place[pl] += [g.changes.every[n] for n in u.changes]; passed[pl] += u.passed
+    for m, v in enumerate(p.values):
+        for z in v.stores:
+            pl = [q for q in [(m, z.holder[1], "variable")] if q in of_place] if z.holder[0] == "local" and z.holder[1] not in v.params else ()
+            for q in pl: of_place[q].remove(next(c for c in of_place[q] if c.method == m and c.line == z.line and c.sources == z.sources and c.conditions == z.conditions and c.effect == "changed"))
     for pl, cs in of_place.items():
         for c in cs: new[tuple(pl)[:2] + (pl.kind,)][c.method, c.effect != "written", len(set(c.sources)), c.conditions, c.line, c.effect == "may change"] += 1
     for kind, table in (("field", o.writers), ("variable", o.changed)):

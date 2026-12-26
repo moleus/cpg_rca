@@ -6,4 +6,5 @@ LOG
 for r in 1 2; do timeout 900 /usr/bin/time -f "command %e s wall, %U s user, %M KB" python -m src.javagraph --repo /tmp/kafka --log /tmp/kafka.log --top 3 | tail -8 | cut -c1-200; done
 mv .github/verify/profile.py /tmp/steps.py
 timeout 900 python /tmp/steps.py /tmp/kafka /tmp/kafka.log
-for s in walk; do echo "=== $s"; timeout 900 python /tmp/steps.py /tmp/kafka /tmp/kafka.log "$s" 2>&1 | grep -A60 "Ordered by" | cut -c1-150 | head -40; done
+python .github/verify/command_steps.py /tmp/kafka
+nproc; lscpu | grep 'Model name'

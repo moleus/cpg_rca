@@ -124,10 +124,9 @@ class Changes:
         for w in values.writes:
             self._add([self.writes[place] for place in self.types.places(m, ("field", w.owner, w.name))], m, w.sources, w.conditions, w.line, WRITTEN)
         for s in values.stores:
-            places, itself = self.holders(m, s.holder), VariablePlace(m, s.holder[1])
-            if itself in places and s.holder[1] not in values.params:           # a local variable has the store as an assignment
-                places = self._without(places, itself)
-            self._add([self._uses(places).changes], m, s.sources, s.conditions, s.line, CHANGED)
+            self._add([self._uses(self.holders(m, s.holder)).changes], m, s.sources, s.conditions, s.line, CHANGED)
+            if s.holder[0] == "local" and s.holder[1] not in values.params:
+                self.content_changes[VariablePlace(m, s.holder[1])] -= 1        # a local variable has the store as an assignment, once is enough
         for i, call in values.calls.items():
             self._read_call(m, i, call)
 
@@ -188,10 +187,6 @@ class Changes:
         if found not in self._made_of:
             self._made_of[found] = found, frozenset(own).difference(*parts), list(parts)
         return self._made_of[found][0]
-
-    def _without(self, places, itself):
-        _, own, parts = self._made_of[places]
-        return self._set_of(places - {itself}) if any(itself in part for part in parts) else self._set_of(own - {itself}, parts)
 
     def _find_holders(self, name):
         out, seen, front = set(), {name}, [name]

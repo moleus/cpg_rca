@@ -19,8 +19,9 @@
   LIBRARY_OBJECTS b        what its library calls get                    TARGET_RESULTS g       results of the methods that a call enters
   TARGET_FAILURES g        FAILURE of those that can fail                TARGET_LOADS g t       exceptions from loading their classes, but not t
   CHANGES u up is_field    changes of an object, see changes.Uses        PASSED_ON u up         calls that get the object and change it
-  CALLED_ON u              calls on the object                           FUNCTION_SITES s       the calls that run a set of functions, see flows
-  FUNCTION_ARGUMENTS s k   argument k of these calls                     FUNCTION_ELEMENTS s    what a library walks over to feed the functions
+  CALLED_ON u              calls on the object                           CALLED_FIELD place     the same for the object in a field
+  FUNCTION_SITES s         calls that run a set of functions, see flows  FUNCTION_ARGUMENTS s k argument k of these calls
+  FUNCTION_ELEMENTS s      what a library walks over to feed the functions
   FAMILY_SITES f, FAMILY_ARGUMENTS f k, FAMILY_ELEMENTS f: the same for all sets that hold a lambda
 
 Kinds without a method stand for a list that many nodes share.
@@ -48,13 +49,13 @@ GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY = "group_resul
 LOADS, BUNDLE_RESULT, BUNDLE_EXCEPTION = "loads", "bundle_result", "bundle_exception"
 SITES, ARGUMENTS, LIBRARY_OBJECTS = "sites", "arguments", "library_objects"
 TARGET_RESULTS, TARGET_FAILURES, TARGET_LOADS = "target_results", "target_failures", "target_loads"
-CHANGES, PASSED_ON, CALLED_ON = "changes", "passed_on", "called_on"
+CHANGES, PASSED_ON, CALLED_ON, CALLED_FIELD = "changes", "passed_on", "called_on", "called_field"
 FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS = "function_sites", "function_arguments", "function_elements"
 FAMILY_SITES, FAMILY_ARGUMENTS, FAMILY_ELEMENTS = "family_sites", "family_arguments", "family_elements"
 WITHOUT_METHOD = {
     FIELD, LOADS, GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY, BUNDLE_RESULT, BUNDLE_EXCEPTION, SITES, ARGUMENTS, LIBRARY_OBJECTS,
-    TARGET_RESULTS, TARGET_FAILURES, TARGET_LOADS, CHANGES, PASSED_ON, CALLED_ON, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS, FAMILY_SITES,
-    FAMILY_ARGUMENTS, FAMILY_ELEMENTS}
+    TARGET_RESULTS, TARGET_FAILURES, TARGET_LOADS, CHANGES, PASSED_ON, CALLED_ON, CALLED_FIELD, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS,
+    FAMILY_SITES, FAMILY_ARGUMENTS, FAMILY_ELEMENTS}
 
 # Cost of one step back. The larger the cost, the weaker the connection.
 TO_CALL = TO_CALLER = TO_FIELD = TO_RUN = TO_TEXT = TO_FILLED = 1.0
@@ -668,9 +669,13 @@ class Dependences:
                 kept |= self.graph.changes.holders(m, call.receiver_holder)
         for place in sorted(p for p in kept if isinstance(p, FieldPlace)):
             out.add(TO_FIELD, FIELD, place)
-            for uses in self.graph.changes.uses_of.get(place, ()):
-                if uses.is_called:                          # the code runs where the object in the field is called
-                    out.add(TO_FIELD + spread(self.graph.changes.calls_on[place]), CALLED_ON, uses.number)
+            out.add(TO_FIELD, CALLED_FIELD, place)
+
+    def _of_called_field(self, out, place):
+        """The code runs where the object in the field is called."""
+        for uses in self.graph.changes.uses_of.get(place, ()):
+            if uses.is_called:
+                out.add(spread(self.graph.changes.calls_on[place]), CALLED_ON, uses.number)
 
     def _of_called_on(self, out, number):
         uses = self.graph.changes.uses[number]
