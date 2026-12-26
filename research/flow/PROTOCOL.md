@@ -412,3 +412,10 @@ COCA. The method that the group runs for comparison (ICSE 2025) reports 106 bugs
 `coca_eval.py`: 51 of the 106 bugs have lines of a log or a stack that our tables read and 1 to 10 corrected methods. Every system is ranked by models trained on the other development services; the seen methods stay in the list.
 Measured: the place of a corrected class and of every corrected class. COCA names a component (a class, a resource or an idea) and is judged by its authors; the sets differ too. So the numbers stand side by side and prove nothing about who is better.
 
+## The bugs of COCA (run 51983103392, 2026-12-26, 21:27 MSK), `COCA_RESULT.txt`
+
+51 of the 106 bugs, every system ranked by models of the other development services. A corrected class is first / among 3 / among 5 in 21 / 32 / 35 with the graph (`flow`: 41, 63, 69 %), without the graph the same 21 / 32 / 35.
+Every corrected class: 13 / 22 / 29 with, 13 / 24 / 27 without. The paper gives for its components 47 / 77 / 92 % of 106 bugs, for GPT-4o without its method 30 / 55 / 75 %.
+The bugs, the labels and the judge are different, so this is no test; but our ranker alone stands lower, not higher, and here the graph adds nothing. COCA reads code and the whole report with a large model, our ranker does not read.
+The texts for the reading on Apache are ready: 1,855 bugs, 3,314 questions, 1,595 lists without and 1,719 with the graph have the cause, as in the ranks of run 51978424040. No question was asked.
+
