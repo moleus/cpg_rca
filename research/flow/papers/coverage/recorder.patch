@@ -1,0 +1,94 @@
+--- a/research/runtime/agent/Agent.java
++++ b/research/runtime/agent/Agent.java
+@@ -111,6 +111,8 @@
+             boolean annotated = m.visibleAnnotations != null
+                     && m.visibleAnnotations.stream().anyMatch(a -> a.desc.equals("Lorg/junit/Test;"));
+             boolean junit3 = m.name.startsWith("test") && m.desc.equals("()V") && (m.access & Opcodes.ACC_PUBLIC) != 0;
++            boolean before = m.desc.equals("()V") && (m.name.equals("setUp") || m.visibleAnnotations != null
++                    && m.visibleAnnotations.stream().anyMatch(a -> a.desc.equals("Lorg/junit/Before;") || a.desc.equals("Lorg/junit/BeforeClass;")));
+             String id = cn.name.replace('/', '.') + "." + m.name;
+             InsnList head = new InsnList();
+             if (skip.contains(id) && m.desc.endsWith(")V")) {
+@@ -123,7 +125,8 @@
+                 m.instructions.add(head);
+                 return;
+             }
+-            if (annotated || junit3) {
++            if (before) m.instructions.insert(call("before", "()V"));
++            else if (annotated || junit3) {
+                 head.add(call("testStart", "()V"));
+                 if (trace) {
+                     for (AbstractInsnNode n : m.instructions.toArray()) {
+--- a/research/runtime/agent/Rt.java
++++ b/research/runtime/agent/Rt.java
+@@ -34,6 +34,9 @@
+     static final int[] CONTROL = new int[N];
+     static int controlTests;
+     static volatile boolean hit;
++    static final ArrayList<int[]> ROWS = new ArrayList<>();       // methods of one test; the first number is the test
++    static int row;
++    static boolean waiting;
+ 
+     public static void configure(boolean traceMode, java.util.Set<String> targets) {
+         TARGETS.addAll(targets);
+@@ -153,6 +156,13 @@
+ 
+     static void flush() {
+         synchronized (CURRENT) {
++            if (row > 0) {
++                int[] r = new int[CURRENT.size() + 1];
++                r[0] = row;
++                for (int i = 0; i < CURRENT.size(); i++) r[i + 1] = CURRENT.get(i);
++                ROWS.add(r);
++                row = 0;
++            }
+             if (hit) {
+                 for (int id : CURRENT) CONTROL[id]++;
+                 controlTests++;
+@@ -170,16 +180,33 @@
+         if (--testDepth == 0 && trace) frozen = true;
+     }
+ 
+-    public static void testStart() {
++    /** The preparation of a test belongs to the test that follows it. */
++    public static void before() {
++        if (waiting) return;
+         flush();
++        waiting = true;
+         synchronized (STATES) {
+             epoch++;
++        }
++    }
++
++    public static void testStart() {
++        if (!waiting) flush();
++        waiting = false;
++        synchronized (STATES) {
++            epoch++;
+             started++;
++            row = started;
+         }
+         TL.get().depth = 0;
+     }
+ 
+     public static void skipped(String name) {
++        if (!waiting) flush();
++        synchronized (CURRENT) {
++            CURRENT.clear();
++        }
++        waiting = false;
+         SKIPPED.computeIfAbsent(name, k -> new LongAdder()).increment();
+     }
+ 
+@@ -207,6 +234,11 @@
+                     w.println("CT\t" + controlTests);
+                     for (int i = 0; i < ids; i++) if (CONTROL[i] > 0) w.println("C\t" + i + "\t" + CONTROL[i]);
+                 }
++                for (int[] r : ROWS) {
++                    StringBuilder b = new StringBuilder("V\t").append(r[0]).append('\t');
++                    for (int i = 1; i < r.length; i++) b.append(i > 1 ? "," : "").append(r[i]);
++                    w.println(b);
++                }
+                 if (trace) {
+                     w.println("QE\t" + seq + "\t" + frozen);
+                     for (int i = 0; i < ids; i++)

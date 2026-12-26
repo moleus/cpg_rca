@@ -121,7 +121,7 @@ jobs:
         run: |
           for r in ${{ needs.plan.outputs.runs || github.run_id }}; do gh run download $r -R "$GITHUB_REPOSITORY" -p 'tables-*' -D data/$r; done
           python research/scale/complete.py data research/flow/HELDOUT.txt
-      - run: python research/scale/train.py --data data --test heldout --variants simple flat full flow flatflow --out out --beyond --save-top 60 ${{ matrix.extra }}
+      - run: python research/scale/train.py --data data --test heldout --variants simple flat full flow flatflow flowqueue --out out --beyond --save-top 60 ${{ matrix.extra }}
       - uses: actions/upload-artifact@v4
         with:
           name: ranks-${{ matrix.name }}

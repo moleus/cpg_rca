@@ -33,6 +33,8 @@ PARAMS = dict(objective="lambdarank", learning_rate=0.05, num_leaves=31, min_dat
               bagging_freq=1, lambda_l2=5.0, lambdarank_truncation_level=20, label_gain=[0, 1], max_bin=127, verbose=-1, deterministic=True,
               force_row_wise=True)
 ROUNDS, SEEDS, SAMPLE, MAX_TRUTH = 400, 3, 500, 10
+QUEUE = ("v_queue", "v_level")                                                     # only flowqueue and turnqueue use them
+NEARER = ("v_near", "v_forgotten", "v_place", "v_any") + QUEUE                    # in flowqueue a method cannot gain by being farther
 RELATIVE = ("e_", "f_bm", "t_bm", "g_near", "f_past", "t_past", "f_hist_together", "g_rwr")
 
 
@@ -153,9 +155,9 @@ def columns(variant, available):
         parts = names.split("+")
         keep = tuple(x.lower() + "_" for x in parts) + ("c_",)
         moved = tuple(x.lower() + "_" for x in parts if x.isupper())
-        return [c for c in available if c.startswith(keep) and c not in GROUPS.get(extra, ())], moved or None
+        return [c for c in available if c.startswith(keep) and c not in QUEUE and c not in GROUPS.get(extra, ())], moved or None
     f = [c for c in available if c.startswith(("f_", "c_"))]
-    v = [c for c in available if c.startswith("v_")]
+    v = [c for c in available if c.startswith("v_") and c not in QUEUE]
     g = [c for c in available if c.startswith("g_")]
     t = [c for c in available if c.startswith("t_")]
     base, _, extra = variant.partition("-")
@@ -166,6 +168,8 @@ def columns(variant, available):
         cols = f + g
     elif base == "flow":
         cols = f + g + v
+    elif base == "flowqueue":
+        cols = f + g + v + list(QUEUE)
     elif base == "flatflow":
         cols = f + v
     elif base in ("shuffled", "shufflefile"):
@@ -262,10 +266,11 @@ def main():
             continue
         cols, shuffle = columns(v, available)
         x = np.concatenate([design(c, cols, shuffle, i) for i, (_, _, c, _) in enumerate(fit)])
-        ds = lgb.Dataset(x, y, group=group, weight=weight, params={k: q for k, q in params.items() if not callable(q)}, free_raw_data=True).construct()
-        del x
-        models[v] = (cols, shuffle, [lgb.train(params | {"seed": s, "bagging_seed": s, "feature_fraction_seed": s}, ds, a.rounds) for s in range(a.seeds)])
         names = [n for c in cols for n in ([c, c + "~"] if c.startswith(RELATIVE) else [c])]
+        own = params | ({"monotone_constraints": [-(n in NEARER) for n in names]} if v == "flowqueue" else {})
+        ds = lgb.Dataset(x, y, group=group, weight=weight, params={k: q for k, q in own.items() if not callable(q)}, free_raw_data=True).construct()
+        del x
+        models[v] = (cols, shuffle, [lgb.train(own | {"seed": s, "bagging_seed": s, "feature_fraction_seed": s}, ds, a.rounds) for s in range(a.seeds)])
         gain = sum(m.feature_importance("gain") for m in models[v][2])
         with (a.out / f"gain-{a.test}-{v}.csv").open("w") as h:
             for n, g in sorted(zip(names, gain / gain.sum()), key=lambda z: -z[1]):
@@ -298,6 +303,9 @@ def main():
             if "flat" in scores and "flow" in scores and len(yy):
                 w.writerow([project, key, "turnflow", rank_of(-np.minimum(2 * place("flow"), 2 * place("flat") + 1), yy)])
                 w.writerow([project, key, "near", rank_of(-c["v_any"], yy)])
+            if "flow" in scores and "v_queue" in c and len(yy):
+                order = np.searchsorted(np.sort(c["v_queue"]), c["v_queue"], side="right") - 1          # methods outside the slice share the last place
+                w.writerow([project, key, "turnqueue", rank_of(-np.minimum(2 * place("flow"), 2 * order + 1), yy)])
             if a.save_scores and len(yy):
                 kept.append(pa.table({"case": pa.array([key] * len(yy)).dictionary_encode(), "method": c["method"], "file": c["file"], "hit": yy, "calls": c["g_any"]} | scores))
         if kept:
