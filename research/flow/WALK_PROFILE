@@ -1,7 +1,6 @@
-# frozen code: where time and memory go, and the exact output
+# walks that skip what was already read at the same or lower cost: the output must equal the frozen code
 apache-hive 1 HIVE-25117
-apache-flink 1 FLINK-15443
-apache-hadoop 1 HDFS-16544
-apache-hive 0 HIVE-9386 HIVE-18925 HIVE-23729
-apache-flink 0 FLINK-9458 FLINK-16550
-apache-hadoop 0 HADOOP-11201 HDFS-15219
+apache-hadoop 1 HDFS-15219
+apache-hive 0 HIVE-9386 HIVE-18925 HIVE-23729 HIVE-25117
+apache-flink 0 FLINK-9458 FLINK-15443 FLINK-16550
+apache-hadoop 0 HADOOP-11201 HDFS-15219 HDFS-16544

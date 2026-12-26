@@ -16,10 +16,12 @@ out, profiled, packs, names = Path(sys.argv[1]), sys.argv[2] == "1", sys.argv[3:
 
 
 def peak():
-    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // (1024 if sys.platform == "linux" else 1024 ** 2)
 
 
 def now():
+    if sys.platform != "linux":
+        return 0
     return int(next(x for x in open("/proc/self/status") if x.startswith("VmRSS")).split()[1]) // 1024
 
 
@@ -30,8 +32,8 @@ def digest(x):
 def step(name, record, work):
     profile, t = cProfile.Profile() if profiled else None, time.time()
     got = profile.runcall(work) if profile else work()
-    record[name] = round(time.time() - t, 1), now(), peak()
-    print(f"  {name}: {record[name][0]} s, now {record[name][1]} MB, peak {record[name][2]} MB", flush=True)
+    record["time"][name] = spent = round(time.time() - t, 1), now(), peak()
+    print(f"  {name}: {spent[0]} s, now {spent[1]} MB, peak {spent[2]} MB", flush=True)
     if profile:
         pstats.Stats(profile).sort_stats("tottime").print_stats(16)
     return got
@@ -51,7 +53,7 @@ def counted(cls):
 
 
 def study(store, name):
-    record = {}
+    record = {"time": {}}
     b = store.bug(name)
     facts = step("parse", record, lambda: [store.facts(s) for _, s in b["files"]])
 
@@ -61,6 +63,12 @@ def study(store, name):
         return snap
     snap = step("snapshot", record, build)
     graph = step("graph", record, lambda: flowgraph.FlowGraph(snap, [f[1] for f in facts]))
+    if profiled:
+        tables = {n: v for n, v in vars(graph).items() if isinstance(v, (dict, list)) and len(v) > 1000 and n != "parsed"}
+        sized = lambda v: sum(len(x) for x in (v.values() if isinstance(v, dict) else v) if hasattr(x, "__len__"))
+        print("  tables (keys, entries):", sorted(((n, len(v), sized(v)) for n, v in tables.items()), key=lambda x: -x[1] - x[2])[:24], flush=True)
+        lists = [ts for v in snap.targets_of.values() for ts in v if ts]
+        print("  targets:", len(lists), "calls,", sum(map(len, lists)), "entries,", len({id(ts) for ts in lists}), "lists,", len({tuple(ts) for ts in lists}), "different", flush=True)
     import features
     case = features.Case(snap, [s for _, s in b["files"]], features.FileCache(), b["observed"], "", None)
     starts, known = flowgraph.starts_of(case.frames(), case.emitters())
