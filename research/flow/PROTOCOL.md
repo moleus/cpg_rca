@@ -381,3 +381,19 @@ Groups, not registered (`reader/GROUPS.txt`), first 5, real names / neutral name
 - the failing line is code of the project, 136 bugs: ranker with the graph 27, read without the graph 40 / 34, read with it 49 / 45 (by project 0.31 / 0.047, so not proven).
 In all groups the model finds almost every cause that is in the list. The limit is now the list: the first 20 have the cause in 379 of 711 bugs, the first 50 in 482, the first 100 in 564.
 
+## Result of the recount on Apache (run 51978424040, 2026-12-26, 20:25 MSK), one training, one evaluation
+
+4,535 hard bugs of 72 projects, cause in the first 10, run `same-pool`. Full tables: `RECOUNT_RESULT.txt`.
+1. `full` against `flat`: 1290 -> 1359, +69, McNemar 0.001, by project 0.012. The gain is proven, but it is not larger than the +88 before the repair. The expectation is refuted. (`wide-pool`: 1265 -> 1371, +106.)
+2. Primary, refuted. `flow` against `full`: 1359 -> 1366, +72 -65, p 0.61. The distances along data and control dependences add nothing to the simple walk over calls and data.
+3. Refuted. `turnflow` against `turn`: 1382 -> 1383.
+4. Refuted. Causes two or more calls away, `flow` against `flat`: 918 -> 891 of 3,753, p 0.12.
+5. Not shown. No stack trace and a known log line: 124 -> 132 of 345, p 0.31.
+E1 refuted: `flowqueue` 1362 against 1366. E2 refuted, and the change is harmful: `turnqueue` 1182 against 1366. The ranker stays as it is.
+`wide-pool` gives the same answers to 2-5, E1 and E2.
+Not registered: `flow` against `flat` 1290 -> 1366 (+256 -180, McNemar 3e-4, by project 0.004). All of the gain comes from causes one call away, 372 -> 475 of 782; for 1,564 bugs there is no way over calls at all.
+The columns `v_*` have 4 % of the gain of the trees of `flow`, the older graph columns 34 %.
+
+What follows. The repair made the graph right for calls and data, but on reports of Apache, where the whole stack trace is known and no complete log exists, an exact graph ranks no better than a rough one. The
+advantage of the exact graph is shown only where one line and the log lines of the run are known, because there it also removes what did not run: Defects4J, 190 -> 246 (250 in the clean version).
+

@@ -1,0 +1,87 @@
+same-pool (judged)
+test bugs 4535 of 4535 projects 72 not hard or not eligible 0
+
+Registered, cause in the first 10
+1. full against flat: 1290 -> 1359 of 4535, +252 -183, McNemar p 0.0011, by project p 0.012, projects better 31 worse 18
+   larger than the +88 before the repair: False
+2. PRIMARY flow against full: 1359 -> 1366 of 4535, +72 -65, McNemar p 0.61, by project p 0.63, projects better 17 worse 14
+   holds: False
+3. turnflow against turn: 1382 -> 1383 of 4535, +48 -47, McNemar p 1, by project p 1, projects better 16 worse 16
+   holds: False
+4. two or more calls away: flow against flat: 918 -> 891 of 3753, +130 -157, McNemar p 0.12, by project p 0.24, projects better 21 worse 29
+   holds: False
+5. no stack trace, a known log line: flow against flat: 124 -> 132 of 345, +28 -20, McNemar p 0.31, by project p 0.28, projects better 13 worse 7
+   holds: False
+E1. flowqueue against flow: 1366 -> 1362 of 4535, +61 -65, McNemar p 0.79, by project p 0.76, projects better 15 worse 17
+E2. turnqueue against flow: 1366 -> 1182 of 4535, +34 -218, McNemar p 4.8e-34, by project p 5e-06, projects better 3 worse 45
+   turnqueue: McNemar with Holm 9.5e-34, holds: False
+   flowqueue: McNemar with Holm 0.79, holds: False
+
+Description, not registered
+flow against flat, first 1: 384 -> 420 of 4535, +168 -132, McNemar p 0.043, by project p 0.061, projects better 25 worse 22
+flow against flat, first 5: 953 -> 1010 of 4535, +250 -193, McNemar p 0.0077, by project p 0.028, projects better 30 worse 20
+flow against flat, first 10: 1290 -> 1366 of 4535, +256 -180, McNemar p 0.00032, by project p 0.0043, projects better 33 worse 19
+two or more calls away and there is a way: flow against flat: 468 -> 451 of 2189, +93 -110, McNemar p 0.26, by project p 0.31, projects better 17 worse 25
+one call away: flow against flat: 372 -> 475 of 782, +126 -23, McNemar p 2.1e-18, by project p 5e-06, projects better 40 worse 2
+two or more calls away: full against flat: 918 -> 880 of 3753, +124 -162, McNemar p 0.029, by project p 0.065, projects better 16 worse 32
+turnflow     first 1, 5, 10, 20:  420 1046 1383 1714
+turn         first 1, 5, 10, 20:  431 1055 1382 1723
+flow         first 1, 5, 10, 20:  420 1010 1366 1702
+flowqueue    first 1, 5, 10, 20:  435 1008 1362 1722
+full         first 1, 5, 10, 20:  431 1015 1359 1719
+flatflow     first 1, 5, 10, 20:  413  992 1335 1673
+flat         first 1, 5, 10, 20:  384  953 1290 1595
+turnqueue    first 1, 5, 10, 20:  420  902 1182 1534
+bm25         first 1, 5, 10, 20:  150  384  595  882
+stack+bm25   first 1, 5, 10, 20:  150  384  595  882
+walkdata     first 1, 5, 10, 20:  154  402  585  779
+bm25file     first 1, 5, 10, 20:  165  386  542  732
+stack+near   first 1, 5, 10, 20:  113  340  510  759
+walk         first 1, 5, 10, 20:  122  328  464  626
+stack+walk   first 1, 5, 10, 20:  122  328  464  626
+near         first 1, 5, 10, 20:   50  217  333  492
+stack        first 1, 5, 10, 20:    0    0    0    2
+
+wide-pool (description)
+test bugs 4535 of 4535 projects 72 not hard or not eligible 0
+
+Registered, cause in the first 10
+1. full against flat: 1265 -> 1371 of 4535, +255 -149, McNemar p 1.5e-07, by project p 1e-05, projects better 43 worse 11
+   larger than the +88 before the repair: True
+2. PRIMARY flow against full: 1371 -> 1362 of 4535, +61 -70, McNemar p 0.48, by project p 0.4, projects better 11 worse 16
+   holds: False
+3. turnflow against turn: 1373 -> 1372 of 4535, +45 -46, McNemar p 1, by project p 1, projects better 11 worse 11
+   holds: False
+4. two or more calls away: flow against flat: 909 -> 887 of 3753, +125 -147, McNemar p 0.2, by project p 0.17, projects better 21 worse 23
+   holds: False
+5. no stack trace, a known log line: flow against flat: 126 -> 127 of 345, +23 -22, McNemar p 1, by project p 1, projects better 9 worse 7
+   holds: False
+E1. flowqueue against flow: 1362 -> 1351 of 4535, +53 -64, McNemar p 0.36, by project p 0.32, projects better 10 worse 18
+E2. turnqueue against flow: 1362 -> 1179 of 4535, +35 -218, McNemar p 1.7e-33, by project p 5e-06, projects better 5 worse 41
+   turnqueue: McNemar with Holm 3.5e-33, holds: False
+   flowqueue: McNemar with Holm 0.36, holds: False
+
+Description, not registered
+flow against flat, first 1: 383 -> 421 of 4535, +166 -128, McNemar p 0.031, by project p 0.092, projects better 21 worse 18
+flow against flat, first 5: 969 -> 1002 of 4535, +222 -189, McNemar p 0.11, by project p 0.22, projects better 27 worse 16
+flow against flat, first 10: 1265 -> 1362 of 4535, +256 -159, McNemar p 2.2e-06, by project p 1.5e-05, projects better 39 worse 11
+two or more calls away and there is a way: flow against flat: 459 -> 448 of 2189, +91 -102, McNemar p 0.47, by project p 0.44, projects better 17 worse 21
+one call away: flow against flat: 356 -> 475 of 782, +131 -12, McNemar p 1.9e-26, by project p 5e-06, projects better 40 worse 0
+two or more calls away: full against flat: 909 -> 895 of 3753, +121 -135, McNemar p 0.42, by project p 0.44, projects better 22 worse 20
+turn         first 1, 5, 10, 20:  434 1044 1373 1708
+turnflow     first 1, 5, 10, 20:  421 1043 1372 1720
+full         first 1, 5, 10, 20:  434 1019 1371 1714
+flow         first 1, 5, 10, 20:  421 1002 1362 1712
+flowqueue    first 1, 5, 10, 20:  441 1025 1351 1721
+flatflow     first 1, 5, 10, 20:  404  990 1315 1648
+flat         first 1, 5, 10, 20:  383  969 1265 1620
+turnqueue    first 1, 5, 10, 20:  421  892 1179 1523
+bm25         first 1, 5, 10, 20:  150  384  595  882
+stack+bm25   first 1, 5, 10, 20:  150  384  595  882
+walkdata     first 1, 5, 10, 20:  154  402  585  779
+bm25file     first 1, 5, 10, 20:  165  386  541  731
+stack+near   first 1, 5, 10, 20:  113  340  510  759
+walk         first 1, 5, 10, 20:  122  328  464  626
+stack+walk   first 1, 5, 10, 20:  122  328  464  626
+near         first 1, 5, 10, 20:   44  169  265  378
+stack        first 1, 5, 10, 20:    0    0    0    2
