@@ -101,11 +101,11 @@ class Changes:
             self.every.append(Change(*change))
 
     def _uses(self, places):
-        """Uses of a set that _set_of made."""
+        """Uses of a set of places."""
         waiting = [places]
         while waiting:
             found = waiting[-1]
-            _, own, parts = self._made_of[found]
+            _, own, parts = self._made_of.get(found, (found, found, ()))
             missing = [part for part in parts if part not in self._uses_of_set]
             if missing:
                 waiting += missing
@@ -176,14 +176,20 @@ class Changes:
             steps[name] = self._step(*name)
             return iter([x for x in steps[name][1] if x not in known])
         for group in connected_groups([(m, holder)], following) if (m, holder) not in known else ():
-            parts = dict.fromkeys(known[x] for name in group for x in steps[name][1] if x in known)
-            found = self._set_of({place for name in group for place in steps[name][0]}, parts)
-            known.update(dict.fromkeys(group, found))
+            own, parts = set(), {}
+            for name in group:
+                places, others = steps[name]
+                if len(places) > 1:                         # all that a call can return
+                    parts[self._set_of(places)] = None
+                else:
+                    own.update(places)
+                parts.update((known[x], None) for x in others if x in known)
+            known.update(dict.fromkeys(group, self._set_of(own, parts)))
         return known[m, holder]
 
     def _set_of(self, own, parts=()):
         """The set of the places and of the narrower sets; equal sets are one object."""
-        found = frozenset(own).union(*parts)
+        found = frozenset(own).union(*parts) if parts else frozenset(own)
         if found not in self._made_of:
             self._made_of[found] = found, frozenset(own).difference(*parts), list(parts)
         return self._made_of[found][0]
@@ -232,9 +238,10 @@ class Changes:
         found = self._returned_by_targets.get(targets)
         if found is None:
             every = [self._returned_by(t) for t in targets]
-            found = frozenset().union(*(fields for fields, _ in every)), frozenset().union(*(parameters for _, parameters in every))
-            if self._unsolved is None:
-                self._returned_by_targets[targets] = found
+            fields, parameters = dict.fromkeys(fields for fields, _ in every), frozenset().union(*(parameters for _, parameters in every))
+            if self._unsolved is not None:
+                return frozenset().union(*fields), parameters
+            found = self._returned_by_targets[targets] = self._set_of((), fields), parameters
         return found
 
     def _returned_by(self, m):
