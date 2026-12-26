@@ -56,6 +56,7 @@ class Slice:
         self.other = {"full": 1, "thin": None, "wider": LEVEL + 1}[kind]
         self.best, self.heap, self.cost, self.order, self.left = {}, [], {}, {}, {}
         self.number, self.done, self.callers, self.before = itertools.count(), {}, {}, {}
+        self.shared, self.own = {}, {}
 
     def run(self, starts, known=None, budget=float("inf")):
         """starts, known: as in FlowGraph.slice, (method, line, whole line or only its conditions, ...) and the caller of a method that a stack names. Every start has distance 0.
@@ -106,6 +107,21 @@ class Slice:
         if g not in self.callers:
             self.callers[g] = [x for x in self.g.group_callers[g] if x[0] not in self.barred and (self.only is None or x[0] in self.only)]
         return self.callers[g]
+
+    def among(self, what, ts, d, test, act):
+        """act on the targets of a call that pass the test. Thousands of calls can share one long list of targets, so a list is read once for a distance. Is there any?"""
+        k = self.g.group_ids.get(tuple(ts)) if len(ts) > 4 else None
+        if k is None:
+            found = [t for t in ts if test(t)]
+        else:
+            found = self.shared.get((what, k))
+            if found is None:
+                found = self.shared[what, k] = [t for t in ts if test(t)]
+            if not found or self.again(what, k, d):
+                return bool(found)
+        for t in found:
+            act(t)
+        return bool(found)
 
     def touch(self, mid, d):
         if (self.only is None or mid in self.only) and d < self.cost.get(mid, float("inf")):
@@ -175,9 +191,7 @@ class Slice:
                     if c and self.other:                                        # an exception can start anywhere below, in an operator or in a library
                         self.use(mid, c.recv.union(*c.args), d + self.other - 1, up)
                         self.control(mid, c.ctrl, d, up)
-                        for t in g.targets(mid, i):
-                            if g.can_fail(t):
-                                self.push(("Z", t), d + self.other)
+                        self.among("Z", g.targets(mid, i), d, g.can_fail, lambda t: self.push(("Z", t), d + self.other))
                         for k in g.lib.get((mid, i), ()):
                             self.push(("V", k), d + self.other)
             elif a[0] in "si":
@@ -249,8 +263,7 @@ class Slice:
                 self.use(mid, c.recv, d, up)                                    # the method returns the object it was called on
             elif self.other:
                 self.use(mid, c.recv, d + self.other, up)                       # which method runs depends on the object
-        for t in ts:
-            self.push(("R", t), d + 1)
+        self.among("R", ts, d, lambda t: True, lambda t: self.push(("R", t), d + 1))
         for k in g.lib.get((mid, i), ()):
             self.push(("G", k), d + 2)
         if (mid, i) in g.enters:
@@ -262,14 +275,13 @@ class Slice:
             return
         g = self.g
         ts, c = g.targets(mid, i), g.facts(mid).calls.get(i)
-        found = [("X", t) for t in ts if g.raises(t)] + [("W", k) for k in g.run_raising(mid, i)]
-        for node in found:
-            self.push(node, d + 1)
+        found = self.among("X", ts, d, g.raises, lambda t: self.push(("X", t), d + 1))
+        for k in g.run_raising(mid, i):
+            self.push(("W", k), d + 1)
+            found = True
         if not self.other:
             return
-        for t in ts:
-            if g.s.m_type[t] != g.s.m_type[mid]:
-                self.initializers(g.s.m_type[t], d)
+        self.among("class", ts, d, lambda t: True, lambda t: g.s.m_type[t] == g.s.m_type[mid] or self.initializers(g.s.m_type[t], d))
         if self.thin:
             d += self.other
         if c and (not ts or (mid, i) in g.open):                                # code without a source can always throw: what it is given decides
@@ -323,13 +335,16 @@ class Slice:
                     self.use(m, a, d, True)
 
     def go_P(self, d, g, k, last):
-        for m, i in self.group_sites(g):
-            if self.g.targets(m, i) and (m, i) not in self.g.open:
-                self.given([(m, i)], k, last, d)
-            elif not self.again("through", m, i, d) and i in self.g.facts(m).calls:       # a library calls back with something of what it got
-                c = self.g.facts(m).calls[i]
-                self.touch(m, d)
-                self.use(m, c.recv.union(*c.args), d, True)
+        if g not in self.own:
+            self.own[g] = [x for x in self.group_sites(g) if self.g.targets(*x) and x not in self.g.open]
+        self.given(self.own[g], k, last, d)
+        if not self.again("through", g, d):
+            own = set(self.own[g])
+            for m, i in self.group_sites(g):
+                c = self.g.facts(m).calls.get(i)
+                if c and (m, i) not in own:                                    # a library calls back with something of what it got
+                    self.touch(m, d)
+                    self.use(m, c.recv.union(*c.args), d, True)
 
     def go_F(self, d, field):
         """Statements that write a field, or change the object in it."""
@@ -352,10 +367,8 @@ class Slice:
             if self.only is not None and m not in self.only:
                 continue
             ts = g.targets(m, i)
-            fillers = [t for t in ts if g.fills(t, k)]
-            for t in fillers:
-                self.push(("M", t, k), d if self.thin else d + 1)
-            if fillers and not (self.thin and not self.other):
+            filled = self.among(("M", k), ts, d, lambda t: g.fills(t, k), lambda t: self.push(("M", t, k), d if self.thin else d + 1))
+            if filled and not (self.thin and not self.other):
                 c, step = g.facts(m).calls[i], d + self.other if self.thin else d
                 self.touch(m, step)
                 self.use(m, (c.recv if len(ts) > 1 else frozenset()).union(*c.args), step, up or heap)
@@ -430,9 +443,8 @@ class Slice:
             self.use(mid, x.atoms, d, False)
             self.control(mid, x.ctrl, d, False)
         for i in F.calls:
-            for t in self.g.targets(mid, i) if i not in F.swallowed[0] else ():
-                if self.g.can_fail(t):
-                    self.push(("Z", t), d + 1)
+            if i not in F.swallowed[0]:
+                self.among("Z", self.g.targets(mid, i), d + 1 - self.other, self.g.can_fail, lambda t: self.push(("Z", t), d + 1))
 
     def go_G(self, d, g):
         for m in self.g.groups[g]:
