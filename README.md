@@ -189,7 +189,7 @@ python3 -m eval.compare coverage/old/coverage.json coverage/new/coverage.json   
 `src/javagraph` takes a directory with Java sources and a log file, and lists the methods that most probably caused the failure. For every method it tells the way through
 the code from the failing line. It needs no compilation, no Joern and no network. It is independent of the pipeline above.
 
-It needs Python 3.12. On macOS LightGBM also needs OpenMP: `brew install libomp`.
+It needs Python 3.12. On macOS LightGBM also needs OpenMP: `brew install libomp`. Clone with `--depth 1`: the whole history with all branches is larger than 800 MB.
 
 ```bash
 pip install -r src/javagraph/requirements.txt
