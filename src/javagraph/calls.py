@@ -124,13 +124,14 @@ class Calls:
         self.library_calls.append((m, i, library))
         if call.receiver[0] == "super":
             return []                               # super.m() runs no override; what the parent calls is in the entries of the class
-        methods, full = self.foreign(library, name, arity), self.names.jdk_name(found.name, found.scope)
+        full = self.names.jdk_name(found.name, found.scope)
         if full:
             self._jdk_types.add(library)
-            methods = [x for x in methods if self.types.jdk.overrides(x, full)]
+            methods = [x for x in self.foreign(library, name, arity) if self.types.jdk.overrides(x, full)]
         else:
-            self.asked[library].add((name, arity))
+            self.asked[library].add((name, arity))              # before foreign(), which looks at it
             self._on_library_object.append((m, i, library))
+            methods = self.foreign(library, name, arity)
         return self.overloads.fitting_in_each_class(m, call, methods)
 
     def _enter_library(self, m, i, t):
