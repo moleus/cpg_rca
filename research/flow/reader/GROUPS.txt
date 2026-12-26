@@ -1,0 +1,48 @@
+
+names as they are; cause three or more steps away, 282 bugs
+  text       first 1, 3, 5, 20: 10 20 25 80
+  read text  first 1, 3, 5, 20: 61 73 75 81
+  graph      first 1, 3, 5, 20: 12 21 41 98
+  read graph first 1, 3, 5, 20: 73 87 91 98
+  read graph against read text, first 5: +30 -14, McNemar p 0.023, by project p 0.02
+  read graph against graph, first 5: +52 -2, McNemar p 1.6e-13, by project p 0.00049
+
+names as they are; failing line in the code of the project, 136 bugs
+  text       first 1, 3, 5, 20: 1 10 17 42
+  read text  first 1, 3, 5, 20: 28 37 40 42
+  graph      first 1, 3, 5, 20: 3 19 27 53
+  read graph first 1, 3, 5, 20: 32 43 49 53
+  read graph against read text, first 5: +15 -6, McNemar p 0.078, by project p 0.31
+  read graph against graph, first 5: +22 -0, McNemar p 4.8e-07, by project p 0.002
+
+names as they are; failing line in the test, 575 bugs
+  text       first 1, 3, 5, 20: 91 148 173 282
+  read text  first 1, 3, 5, 20: 238 271 275 283
+  graph      first 1, 3, 5, 20: 117 171 219 326
+  read graph first 1, 3, 5, 20: 277 310 318 326
+  read graph against read text, first 5: +67 -24, McNemar p 7.3e-06, by project p 0.012
+  read graph against graph, first 5: +102 -3, McNemar p 9.5e-27, by project p 3.1e-05
+
+neutral names; cause three or more steps away, 282 bugs
+  text       first 1, 3, 5, 20: 10 20 25 80
+  read text  first 1, 3, 5, 20: 57 67 70 81
+  graph      first 1, 3, 5, 20: 12 21 41 98
+  read graph first 1, 3, 5, 20: 63 80 85 98
+  read graph against read text, first 5: +28 -13, McNemar p 0.028, by project p 0.039
+  read graph against graph, first 5: +47 -3, McNemar p 3.7e-11, by project p 0.0015
+
+neutral names; failing line in the code of the project, 136 bugs
+  text       first 1, 3, 5, 20: 1 10 17 42
+  read text  first 1, 3, 5, 20: 23 27 34 42
+  graph      first 1, 3, 5, 20: 3 19 27 53
+  read graph first 1, 3, 5, 20: 29 37 45 53
+  read graph against read text, first 5: +17 -6, McNemar p 0.035, by project p 0.047
+  read graph against graph, first 5: +18 -0, McNemar p 7.6e-06, by project p 0.0039
+
+neutral names; failing line in the test, 575 bugs
+  text       first 1, 3, 5, 20: 91 148 173 282
+  read text  first 1, 3, 5, 20: 231 264 269 283
+  graph      first 1, 3, 5, 20: 117 171 219 326
+  read graph first 1, 3, 5, 20: 261 301 311 326
+  read graph against read text, first 5: +67 -25, McNemar p 1.4e-05, by project p 0.024
+  read graph against graph, first 5: +97 -5, McNemar p 3.5e-23, by project p 6.1e-05

@@ -370,3 +370,14 @@ packages by `library`; variables, fields, literals and the words of comments sta
 C1. The list of the graph read with neutral names is better than the order of the ranker (246), first 5, McNemar and by project p < 0.05. If not, H2 is withdrawn.
 C2. The list of the graph is better than the list without it, both read with neutral names, first 5, McNemar and by project p < 0.05. If not, H1 is reported only together with this result.
 
+## Result of the control with neutral names (2026-12-26, 20:19 MSK)
+
+The same 704 questions, `reader/answers-neutral.jsonl`. 711 bugs, cause among the first 1 / 3 / 5: list without the graph read 254 / 291 / 303, list with the graph read 290 / 338 / 356.
+C1 holds: 246 -> 356, +115 -5, McNemar 3e-28, by project 3e-5. C2 holds: 303 -> 356, +84 -31, McNemar 8e-7, by project 0.011. So the names give little, 367 against 356; reading the code gives the rest.
+What the control does not exclude: variables, literals and comments are the ones of the public code, so a model that knows this code by heart can still recognize a method. Only bugs younger than the model exclude it.
+
+Groups, not registered (`reader/GROUPS.txt`), first 5, real names / neutral names:
+- the cause is three or more steps away, 282 bugs: ranker with the graph 41, read without the graph 75 / 70, read with it 91 / 85 (graph against no graph by project 0.02 / 0.04);
+- the failing line is code of the project, 136 bugs: ranker with the graph 27, read without the graph 40 / 34, read with it 49 / 45 (by project 0.31 / 0.047, so not proven).
+In all groups the model finds almost every cause that is in the list. The limit is now the list: the first 20 have the cause in 379 of 711 bugs, the first 50 in 482, the first 100 in 564.
+
