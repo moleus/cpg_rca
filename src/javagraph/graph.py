@@ -160,13 +160,16 @@ class Graph:
         return m in self._failing
 
     def can_raise(self, m, i):
-        """Can one of the methods that the call enters end with an exception of the project?"""
+        """Can the call end with an exception of the project?"""
         g = self.target_group.get((m, i))
-        return any(map(self.raises, self.targets.of(m, i))) if g is None else g in self._raising[1]
+        entered = any(map(self.raises, self.targets.of(m, i))) if g is None else g in self._raising[1]
+        return entered or bool(self.raising_groups[self.bundle(m, i)])
 
-    def groups_run(self, m, i):
-        """Groups of methods that a library can run during the call."""
-        return self.groups.of_bundle[self.library.run_by_call.get((m, i), 0)]
+    @cached_property
+    def raising_groups(self):
+        """bundle -> its groups that can end with an exception of the project"""
+        return [[g for g in groups if g in self._raising[1]] for groups in self.groups.of_bundle]
 
-    def raising_groups(self, m, i):
-        return [g for g in self.groups_run(m, i) if g in self._raising[1]]
+    def bundle(self, m, i):
+        """Bundle of the groups that a library can run during the call."""
+        return self.library.run_by_call.get((m, i), 0)

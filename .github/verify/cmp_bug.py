@@ -31,7 +31,7 @@ for name in sys.argv[3:]:
     n = 0
     bundle = lambda b: g.groups.of_bundle[b]
     for k in set(o.lib) | set(g.library.run_by_call):
-        a = gs(o.groups, o.lib.get(k, ())); c = gs(g.groups.methods, g.groups_run(*k))
+        a = gs(o.groups, o.lib.get(k, ())); c = gs(g.groups.methods, g.groups.of_bundle[g.bundle(*k)])
         if a != c:
             n += 1
             if n < 6:
