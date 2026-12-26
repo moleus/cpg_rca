@@ -365,12 +365,12 @@ class Dependences:
                 out.add(0, FAILURE, m)
 
     def _of_exception(self, out, m):
-        values, up = self.project.values[m], self._up_from_inside(m)
+        values = self.project.values[m]
         out.reach(0, m)
         for value in values.throws:
-            self._add_value(out, m, value, 0, up)
+            self._add_value(out, m, value, 0, False)
         for i in values.calls:
-            self._add_failure(out, m, i, 0, up)
+            self._add_failure(out, m, i, 0, False)
         for t in self.graph.calls.implicit.get(m, ()):      # field initializers and the constructor of the superclass run inside
             if self.graph.raises(t):
                 out.add(0, EXCEPTION, t)
@@ -380,14 +380,10 @@ class Dependences:
         values = self.project.values[m]
         out.add(0, EXCEPTION, m)
         for value in values.can_throw:
-            self._add_value(out, m, value, 0, self._up_from_inside(m))
+            self._add_value(out, m, value, 0, False)
         for i in values.calls:
             if i not in values.swallowed_calls:
                 self._add_target_failures(out, m, i, TO_CALL)
-
-    def _up_from_inside(self, m):
-        """`up` for a method entered through its result. Without parameters it means nothing, and one node is enough instead of two equal ones."""
-        return not self.project.values[m].params
 
     # ---------- values ----------
     def _of_variable(self, out, place, up):
@@ -531,7 +527,7 @@ class Dependences:
         return (TO_CALL if compares_keys else TO_LIBRARY) + spread(len(methods), 0.25)
 
     def _of_result(self, out, m):
-        returns, up = self.project.values[m].returns, self._up_from_inside(m)
+        returns = self.project.values[m].returns
         if self.project.extends_library[self.project.method_type[m]]:
             for value in returns:                           # the caller is a library, it calls the object that it gets
                 for source in value.sources:
@@ -540,10 +536,10 @@ class Dependences:
                         out.add(TO_LIBRARY, RESULT, x)
                         out.add(TO_LIBRARY + TO_EXCEPTION, EXCEPTION, x)
         for value in returns:
-            self._add_earlier(out, m, value.line, 0, up)
+            self._add_earlier(out, m, value.line, 0, False)
             if value.sources != (THIS,) or value.conditions:
                 out.reach(0, m)
-            self._add_value(out, m, value, 0, up)
+            self._add_value(out, m, value, 0, False)
 
     def _class_returned(self, m, source):
         is_name = source[0] in ("call", "local") or source[0] == "field" and source[1] == THIS
