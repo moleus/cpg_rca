@@ -191,7 +191,8 @@ class Changes:
         """The set of the places and of the narrower sets; equal sets are one object."""
         found = frozenset(own).union(*parts) if parts else frozenset(own)
         if found not in self._made_of:
-            self._made_of[found] = found, frozenset(own).difference(*parts), list(parts)
+            is_wider = all(len(part) < len(found) for part in parts)
+            self._made_of[found] = (found, frozenset(own).difference(*parts), list(parts)) if is_wider else (found, found, ())
         return self._made_of[found][0]
 
     def _find_holders(self, name):
