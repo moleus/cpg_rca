@@ -80,7 +80,7 @@ bugs, no bug without a result. The tables are in `RESULT.txt`.
 - P1 holds: 246 of 711 in the first 5 against 94 to 159, best variant 171 (`bluir-logs`). P2 holds: 436 against 277 to 339. No verdict changes when equal scores stand in random order.
 - P2 says nothing about the graph: our ranker without the graph has 436 as well. The registered expectation for P2 was wrong.
 - The earlier graph (a9cd958, our tables of e859814) had 260 and 437; P1 and P2 held there too.
-- Causes three or more steps away, 282 bugs, 10 % of the methods write a line: 41 against 30 at most, not shown (by project p >= 0.17). These groups were a description, not a claim.
+- Causes three or more steps away, 282 bugs, 10 % of the methods write a line: 41 against 30 for the best text method, not shown (by project p 0.18 to 0.28 for the text methods, 0.14 for SBEST). These groups were a description, not a claim.
 - Failing line in the code of the project, 136 bugs: 27, a plain breadth-first slice on the same pruned graph 32, not shown to differ (p = 0.36).
 - Check against PRFL, 341 of its 357 bugs: Ochiai 87/153/184 against 73/172/215, with PRFL 105/171/205 against 104/195/244. The journal paper of the same authors (table 10) has 72/161/205 for these five projects.
   First 1 is not lower, first 5 is about 6 points lower. Up to 16 bugs of this are the withdrawn ones, the rest is not explained. No tolerance was set before.
