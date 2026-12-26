@@ -54,15 +54,18 @@ class Pruning:
         return [*self.graph.calls.implicit.get(m, ()), *(t for i in first for t in self.graph.targets.of(m, i))]
 
     def callees(self, m):
-        """(methods that the method calls, groups of methods that the library or the language can run in it)"""
+        """(methods that the method calls, bundles of groups that a call with many targets, the library or the language can run in it)"""
         if m not in self._callees:
             library, direct = self.graph.library, set(self.graph.calls.implicit.get(m, ()))
-            for targets, site in zip(self.graph.targets.of_method[m], self.project.methods[m].calls):
-                if site.name != ANONYMOUS_BODY:     # the class is created here, its methods run when somebody calls them
+            bundles = {library.run_by_language[m], *(library.run_by_call[m, i] for i in self.project.values[m].calls)}
+            for i, (targets, site) in enumerate(zip(self.graph.targets.of_method[m], self.project.methods[m].calls)):
+                if site.name == ANONYMOUS_BODY:     # the class is created here, its methods run when somebody calls them
+                    continue
+                if (m, i) in self.graph.target_group:
+                    bundles.add(self.graph.groups.bundle([self.graph.target_group[m, i]]))
+                else:
                     direct.update(targets)
-            bundles = [library.run_by_language[m], *(library.run_by_call[m, i] for i in self.project.values[m].calls)]
-            groups = {g for b in bundles for g in library.groups.of_bundle[b]}
-            self._callees[m] = direct, groups
+            self._callees[m] = direct, bundles
         return self._callees[m]
 
     def may_have_run(self, roots, absent, present=()):
@@ -77,7 +80,7 @@ class Run:
         self.pruning, self.graph, self.project = pruning, pruning.graph, pruning.project
         self.excluded = set(absent) - set(present)
         self.kept, self.created, self.loaded, self.halted = set(), set(), set(), set()
-        self.files, self.groups = set(), set()          # already looked at
+        self.files, self.bundles, self.groups = set(), set(), set()     # already looked at
         self.waiting = defaultdict(list)                # class -> its methods that somebody calls while no object of the class exists
         self.front = [*roots, *present]
         for m in set(self.front):
@@ -106,11 +109,14 @@ class Run:
             self.waiting[home].append(m)
             return
         self.kept.add(m)
-        direct, groups = pruning.callees(m)
+        direct, bundles = pruning.callees(m)
         self.front += direct - self.kept
-        for g in groups - self.groups:
-            self.groups.add(g)
-            self.front += self.graph.groups.methods[g]
+        for b in bundles - self.bundles:
+            self.bundles.add(b)
+            for g in self.graph.groups.of_bundle[b]:
+                if g not in self.groups:
+                    self.groups.add(g)
+                    self.front += self.graph.groups.methods[g]
         if self.project.methods[m].name == CONSTRUCTOR:
             self.create(home)
         made = self.graph.types.classes_created(m)

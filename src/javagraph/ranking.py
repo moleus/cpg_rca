@@ -95,19 +95,20 @@ class Candidates:
 
     def calls_to_logs(self, pruning, kept, present):
         """Number of calls between the method and the nearest log line of the run: from the line down, from the line up. Only through methods that stay."""
-        down, up = defaultdict(set), defaultdict(set)
+        down, up, groups, bundles = defaultdict(set), defaultdict(set), self.graph.groups, set()
+
+        def link(node, below):
+            down[node].update(below)
+            for x in below:
+                up[x].add(node)
         for m in kept:
-            direct, groups = pruning.callees(m)
-            for t in direct & kept:
-                down[m].add(t)
-                up[t].add(m)
-            for g in groups:
-                down[m].add(("group", g))
-                up["group", g].add(m)
-        for g in [node for node in up if isinstance(node, tuple)]:
-            for t in kept.intersection(self.graph.groups.methods[g[1]]):
-                down[g].add(t)
-                up[t].add(g)
+            direct, own_bundles = pruning.callees(m)
+            bundles |= own_bundles
+            link(m, [*(direct & kept), *(("bundle", b) for b in own_bundles)])
+        for b in bundles:
+            link(("bundle", b), [("group", g) for g in groups.of_bundle[b]])
+        for g in {g for b in bundles for g in groups.of_bundle[b]}:
+            link(("group", g), kept.intersection(groups.methods[g]))
         below, above = (steps_from(present, links) for links in (down, up))
         return np.array([[below.get(m, FAR_FROM_LOG), above.get(m, FAR_FROM_LOG)] for m in self.methods], np.float32)
 
@@ -135,7 +136,7 @@ class Candidates:
 
 
 def steps_from(starts, links):
-    """{node: number of calls}; a group of methods is not a step of its own."""
+    """{node: number of calls}; a group or a bundle of them is not a step of its own."""
     found, front = dict.fromkeys(starts, 0), list(starts)
     for step in range(1, MAX_CALLS_TO_LOG + 1):
         later = []

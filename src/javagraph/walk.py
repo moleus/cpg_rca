@@ -91,7 +91,7 @@ class Walk:
         return {m: c for m, c in out.items() if c <= LIMIT and c < self.cost.get(m, INFINITY)}
 
     def _called_near_starts(self):
-        values, graph, out, front, seen = self.graph.project.values, self.graph, {}, [], set()
+        values, graph, out, front, seen, nearest = self.graph.project.values, self.graph, {}, [], set(), {}
         for s in self.starts:
             for i, call in values[s.method].calls.items():
                 if not s.line or call.line <= s.line or s.is_log:
@@ -108,8 +108,11 @@ class Walk:
                     if group is not None:
                         seen.add(group)
                     targets = graph.targets.of(m, i)
-                    for t in targets:
-                        heappush(front, (c + 1 + spread(len(targets)), t))
+                    step = c + 1 + spread(len(targets))
+                    for t in targets if step < FORGOTTEN_LIMIT else ():
+                        if step < nearest.get(t, INFINITY):
+                            nearest[t] = step
+                            heappush(front, (step, t))
         return out
 
     @cached_property

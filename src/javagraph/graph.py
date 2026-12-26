@@ -31,7 +31,7 @@ class Graph:
         self.callers = defaultdict(list)            # method -> [(method, call)], call is -1 for what a constructor runs without a written call
         self.target_group = {}                      # call with many targets -> the group of them
         self._index_callers()
-        self.changes = Changes(self.types, self.targets)
+        self.changes = Changes(self.types, self.targets, self.groups, self.target_group)
         self.classes_loaded = []                    # method -> classes that it can load
         self.loaders = defaultdict(Counter)         # class -> {(method, conditions): number of places that load it}
         self.loaded_with = {x: t for t in range(len(project.types)) for x in self.initializers(t)}      # method that runs when a class is loaded -> the class
@@ -46,6 +46,7 @@ class Graph:
             for i, ts in enumerate(targets):
                 if len(ts) > MAX_LISTED_TARGETS:
                     self.target_group[m, i] = g = self.groups.id_of(ts)
+                    targets[i] = self.groups.methods[g]     # equal lists of thousands of methods are kept once
                     self.groups.add_call((m, i), self.groups.bundle([g]))
                 else:
                     for t in ts:
@@ -110,13 +111,15 @@ class Graph:
     def _raising(self):
         """(methods that can end with an exception of the project, groups of methods run by a library that passes it on: Method.invoke, forEach)"""
         front = [m for m, v in enumerate(self.project.values) if any(k not in v.swallowed_throws for k in range(len(v.throws)))]
-        groups = set()
+        groups, bundles = set(), set()
 
         def through_libraries(m):
             for g in self.groups.of_method.get(m, ()):
-                if g not in groups:
-                    groups.add(g)
-                    yield from (u for u, i in self.groups.callers(g) if i not in self.project.values[u].swallowed_calls)
+                new = [b for b in self.groups.bundles_of[g] if b not in bundles] if g not in groups else ()
+                groups.add(g)
+                bundles.update(new)
+                for b in new:
+                    yield from (u for u, i in self.groups.bundles[b] if i not in self.project.values[u].swallowed_calls)
         return self._passed_on(front, through_libraries), groups
 
     @cached_property

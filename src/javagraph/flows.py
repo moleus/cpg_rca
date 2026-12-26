@@ -152,7 +152,26 @@ def held_by_library_objects(flows, classes_handed):
 
 
 def members(bits):
-    return [k for k, bit in enumerate(reversed(bin(bits)[2:])) if bit == "1"]
+    """Numbers of the bits that are set."""
+    digits, out = bin(bits)[:1:-1], []
+    k = digits.find("1")
+    while k >= 0:
+        out.append(k)
+        k = digits.find("1", k + 1)
+    return out
+
+
+class Numbers(dict):
+    """thing -> its number; a new one gets the next number."""
+
+    def __init__(self):
+        super().__init__()
+        self.listed = []            # number -> thing
+
+    def __missing__(self, thing):
+        n = self[thing] = len(self.listed)
+        self.listed.append(thing)
+        return n
 
 
 class Functions:
@@ -174,6 +193,7 @@ class Functions:
             for place, function in self._put(m, values):
                 self._bits[place] |= 1 << self._number.setdefault(function, len(self._number))
         self._functions = list(self._number)
+        self._run_by_call = {}                  # (set, targets of a call) -> methods that the call enters
         if self._functions:
             flows.spread(self._bits)
             for m, values in enumerate(self.project.values):
@@ -183,7 +203,7 @@ class Functions:
         families = {}
         self.family_of = {f: families.setdefault(tuple(sets), len(families)) for f, sets in self._sets_of.items()}      # lambda -> family
         self.families = [(sum(len(self.calls[x]) for x in sets), sets) for sets in families]    # family -> (number of calls, sets)
-        del self._bits, self._number, self._functions, self._sets, self._sets_of, self.flows
+        del self._bits, self._number, self._functions, self._sets, self._sets_of, self._run_by_call, self.flows
 
     def _put(self, m, values):
         """(place, function) for every place that the method puts a function into. A function is a lambda (method, number) or a tuple of methods."""
@@ -218,9 +238,12 @@ class Functions:
         if call.receiver_holder and can_run and not self._is_container(self.types.type_of(m, call.receiver).name):
             held = self._held(m, [call.receiver_holder])
             if held:
-                _, run = self._add_call(held, m, i)
-                if run:
-                    self.targets.of_method[m][i] = list(dict.fromkeys([*targets, *run]))
+                number, run = self._add_call(held, m, i)
+                if run:                         # thousands of calls get the same thousands of methods, they share the list
+                    key = number, tuple(targets)
+                    if key not in self._run_by_call:
+                        self._run_by_call[key] = list(dict.fromkeys([*targets, *run]))
+                    self.targets.of_method[m][i] = self._run_by_call[key]
         if is_library:                          # list.forEach(show): the library runs the lambda with what it walks over
             held = self._held(m, call.arg_holders)
             if held:

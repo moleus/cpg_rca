@@ -18,6 +18,7 @@
   SITES b                  the calls of a bundle                         ARGUMENTS b k          argument k of its calls of the project
   LIBRARY_OBJECTS b        what its library calls get                    TARGET_RESULTS g       results of the methods that a call enters
   TARGET_FAILURES g        FAILURE of those that can fail                TARGET_LOADS g t       exceptions from loading their classes, but not t
+  TARGETS_FILLED g k       FILLED of those that fill their parameter k   BUNDLE_FAILURES b      TARGET_FAILURES of the groups of a bundle
   CHANGES u up is_field    changes of an object, see changes.Uses        PASSED_ON u up         calls that get the object and change it
   CALLED_ON u              calls on the object                           CALLED_FIELD place     the same for the object in a field
   FUNCTION_SITES s         calls that run a set of functions, see flows  FUNCTION_ARGUMENTS s k argument k of these calls
@@ -37,6 +38,7 @@ from functools import lru_cache
 
 from .changes import MAY_CHANGE
 from .expressions import SUPER, THIS
+from .flows import Numbers
 from .graph import Graph
 from .java import CALLS_NOTHING
 from .syntax import CONSTRUCTOR
@@ -47,16 +49,16 @@ RESULT, EXCEPTION, FAILED, FAILURE, CAUGHT, BEFORE = "result", "exception", "fai
 RUN, LOAD, SITE, ARGUMENT, OBJECTS, ELEMENTS, FILLED, RUNNER, RUN_THERE, START = (
     "run", "load", "site", "argument", "objects", "elements", "filled", "runner", "run_there", "start")
 GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY = "group_result", "group_exception", "group_run", "group_argument", "library"
-LOADS, BUNDLE_RESULT, BUNDLE_EXCEPTION = "loads", "bundle_result", "bundle_exception"
+LOADS, BUNDLE_RESULT, BUNDLE_EXCEPTION, BUNDLE_FAILURES = "loads", "bundle_result", "bundle_exception", "bundle_failures"
 SITES, ARGUMENTS, LIBRARY_OBJECTS = "sites", "arguments", "library_objects"
-TARGET_RESULTS, TARGET_FAILURES, TARGET_LOADS = "target_results", "target_failures", "target_loads"
+TARGET_RESULTS, TARGET_FAILURES, TARGET_LOADS, TARGETS_FILLED = "target_results", "target_failures", "target_loads", "targets_filled"
 CHANGES, PASSED_ON, CALLED_ON, CALLED_FIELD = "changes", "passed_on", "called_on", "called_field"
 FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS = "function_sites", "function_arguments", "function_elements"
 FAMILY_SITES, FAMILY_ARGUMENTS, FAMILY_ELEMENTS = "family_sites", "family_arguments", "family_elements"
 WITHOUT_METHOD = {
-    FIELD, LOADS, GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY, BUNDLE_RESULT, BUNDLE_EXCEPTION, SITES, ARGUMENTS, LIBRARY_OBJECTS,
-    TARGET_RESULTS, TARGET_FAILURES, TARGET_LOADS, CHANGES, PASSED_ON, CALLED_ON, CALLED_FIELD, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS,
-    FAMILY_SITES, FAMILY_ARGUMENTS, FAMILY_ELEMENTS}
+    FIELD, LOADS, GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY, BUNDLE_RESULT, BUNDLE_EXCEPTION, BUNDLE_FAILURES, SITES, ARGUMENTS,
+    LIBRARY_OBJECTS, TARGET_RESULTS, TARGET_FAILURES, TARGET_LOADS, TARGETS_FILLED, CHANGES, PASSED_ON, CALLED_ON, CALLED_FIELD, FUNCTION_SITES,
+    FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS, FAMILY_SITES, FAMILY_ARGUMENTS, FAMILY_ELEMENTS}
 
 # Cost of one step back. The larger the cost, the weaker the connection.
 TO_CALL = TO_CALLER = TO_FIELD = TO_RUN = TO_TEXT = TO_FILLED = 1.0
@@ -74,19 +76,6 @@ def spread(count, weight=0.5):
 def method_of(node):
     """-1 for a node that stays although some methods are left out of a walk."""
     return -1 if node[0] in WITHOUT_METHOD else node[1].method if node[0] == VARIABLE else node[1]
-
-
-class Numbers(dict):
-    """node -> its number; a new node gets the next one."""
-
-    def __init__(self):
-        super().__init__()
-        self.nodes = []             # number -> node
-
-    def __missing__(self, node):
-        n = self[node] = len(self.nodes)
-        self.nodes.append(node)
-        return n
 
 
 class Edges:
@@ -116,9 +105,9 @@ class Dependences:
         keep_edges: for several walks; the edges take more memory than the graph."""
         self.graph, self.project, self.targets, self.library = graph, graph.project, graph.targets, graph.library
         self.stack_callers, self.ignored_callers = stack_callers or {}, ignored_callers
-        self.number_of = Numbers()
-        self.nodes, self._edges = self.number_of.nodes, {} if keep_edges else None
-        self._bundles, self._sizes = {}, {}
+        self.number_of = Numbers()                      # of nodes
+        self.nodes, self._edges = self.number_of.listed, {} if keep_edges else None
+        self._bundles, self._sizes, self._costs = {}, {}, {}
         self._earlier = {}          # method -> (lines, {line: what can end with an exception there})
         self._raising_loads, self._loads_of_group = {}, {}
         self._has_records = any(t.kind == "record" for t in self.project.types)
@@ -233,13 +222,23 @@ class Dependences:
     def _of_passed_on(self, out, number, up, step=0):
         """The object is an argument of calls that change it."""
         uses = self.graph.changes.uses[number]
-        for m, i, parameters in self.graph.changes.filled_by(uses):
+        for m, i, k in self.graph.changes.filled_by(uses):
             out.add(step, PASSED, m, i, up)
-            for t, k in parameters:
-                out.add(step, FILLED, t, k)
+            if (m, i) in self.graph.target_group:
+                out.add(step, TARGETS_FILLED, self.graph.target_group[m, i], k)
+            else:
+                self._add_filled(out, self.graph.changes.fillers(self.targets.of(m, i), k), k, step)
         for wider in uses.wider:
             if wider.is_passed:
                 out.add(step, PASSED_ON, wider.number, up)
+
+    def _of_targets_filled(self, out, g, k):
+        self._add_filled(out, self.graph.changes.fillers(self.graph.groups.methods[g], k, g), k, 0)
+
+    @staticmethod
+    def _add_filled(out, methods, k, step):
+        for t in methods:
+            out.add(step, FILLED, t, k)
 
     # ---------- exceptions ----------
     def _add_failure(self, out, m, i, step, up):
@@ -347,8 +346,12 @@ class Dependences:
             return
         self._add_value(out, m, call, TO_EXCEPTION, up)
         self._add_target_failures(out, m, i, TO_EXCEPTION)
-        for g in self.graph.groups.of_bundle[self.graph.bundle(m, i)]:
-            out.add(TO_EXCEPTION, TARGET_FAILURES, g)
+        if self.graph.bundle(m, i):
+            out.add(TO_EXCEPTION, BUNDLE_FAILURES, self.graph.bundle(m, i))
+
+    def _of_bundle_failures(self, out, b):
+        for g in self.graph.groups.of_bundle[b]:
+            out.add(0, TARGET_FAILURES, g)
 
     def _add_target_failures(self, out, m, i, step):
         """Failures inside the methods that the call enters."""
@@ -522,9 +525,11 @@ class Dependences:
             out.add(self._cost_of_group(g), GROUP_RESULT, g)
 
     def _cost_of_group(self, g):
-        methods = self.graph.groups.methods[g]
-        compares_keys = all(self.project.methods[m].name in KEY_METHODS for m in methods)
-        return (TO_CALL if compares_keys else TO_LIBRARY) + spread(len(methods), 0.25)
+        if g not in self._costs:
+            methods = self.graph.groups.methods[g]
+            compares_keys = all(self.project.methods[m].name in KEY_METHODS for m in methods)
+            self._costs[g] = (TO_CALL if compares_keys else TO_LIBRARY) + spread(len(methods), 0.25)
+        return self._costs[g]
 
     def _of_result(self, out, m):
         returns = self.project.values[m].returns
@@ -673,7 +678,7 @@ class Dependences:
                 for t in self.targets.of(m, i) if holder == code else ():
                     out.add(TO_CALL, RUNNER, t, j)
             if call.receiver_holder and self.targets.is_library(m, i):      # put into a library container
-                kept |= self.graph.changes.holders(m, call.receiver_holder)
+                kept.update(self.graph.changes.listed(self.graph.changes.holders(m, call.receiver_holder)))
         for place in sorted(p for p in kept if isinstance(p, FieldPlace)):
             out.add(TO_FIELD, FIELD, place)
             out.add(TO_FIELD, CALLED_FIELD, place)

@@ -33,24 +33,24 @@ class Groups:
         key = tuple(methods)
         if not key:
             return -1
-        if key not in self._ids:
-            self._ids[key] = len(self.methods)
+        g = self._ids.setdefault(key, len(self.methods))        # looked up once: the hash of a tuple reads all its methods
+        if g == len(self.methods):
             self.methods.append(key)
             self.bundles_of.append([])
             for m in dict.fromkeys(key):
-                self.of_method[m].append(self._ids[key])
-        return self._ids[key]
+                self.of_method[m].append(g)
+        return g
 
     def bundle(self, groups, more=()):
         """Number of the bundle for calls that can run these groups, -1 is an empty one, and more, which are distinct and not empty."""
         groups = (*(g for g in dict.fromkeys(groups) if g >= 0 and g not in more), *more)
-        if groups not in self._bundle_ids:
-            self._bundle_ids[groups] = len(self.bundles)
+        b = self._bundle_ids.setdefault(groups, len(self.bundles))
+        if b == len(self.bundles):
             self.bundles.append([])
             self.of_bundle.append(groups)
             for g in groups:
-                self.bundles_of[g].append(self._bundle_ids[groups])
-        return self._bundle_ids[groups]
+                self.bundles_of[g].append(b)
+        return b
 
     def add_call(self, call, bundle):
         self.bundles[bundle].append(call)
