@@ -34,7 +34,7 @@ jobs:
           conf = dict(x.strip().split("=", 1) for x in open("research/flow/RECOUNT") if "=" in x)
           part = {n: k for k in ("dev", "sealed", "fresh") for n in p[k]}
           flags = lambda n: "" if part[n] == "dev" else "--cases research/flow/HELDOUT.txt"
-          shards = {"hive": 12, "hadoop": 10, "flink": 12, "hbase": 6, "kafka": 4, "cassandra": 6, "camel": 4, "ignite": 4, "geode": 3, "iotdb": 3, "ofbiz": 2, "jackrabbit": 2}
+          shards = {"hive": 12, "hadoop": 10, "flink": 12, "hbase": 6, "kafka": 8, "cassandra": 8, "camel": 4, "ignite": 4, "geode": 3, "iotdb": 3, "ofbiz": 2, "jackrabbit": 2}
           large = ("hive", "hadoop", "flink", "camel", "ignite", "geode", "iotdb")
           jobs = []
           if conf.get("redo"):
