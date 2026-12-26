@@ -306,3 +306,19 @@ The tables of the other projects stay as they are, because the facts are the sam
 - "No stack trace and a known log line": the label has no frame and at least one method that wrote a line of the report.
 - A bug without a rank is not found. By project: 200,000 random sign flips of the difference in found bugs, two-sided.
 - Expectation 1 compares two gains from different graphs; it has no test, only the rule "larger than +88".
+
+## Rules written before a language model reads the lists (2026-12-26, 18:35 MSK)
+
+Why. On the frozen graph the cause is among the first 5 in 246 of 711 hard bugs and among the first 20 in 379; corrections of the graph no longer change the order. A small model that reads the code can
+use what the ranker does not see. On Apache the same idea gave 776 -> 814 of 1,923 with lists of the older graph and full stack traces. It was not tried with one known line and the repaired graph.
+
+What the model gets. `reading.py`, claude-haiku-5-5, one question for each bug and list, no tools, no name of the project or the bug: the message of the failure, the method that reported it with the line
+marked, and the first 20 methods of the list with their code (2,500 letters each), in the order of the list. It names five. The rest keeps the order of the list.
+Lists: `text` = `lines10.tsup`, `graph` = `logs10.tsupgl`, the two rankers of R2 with the same log lines, from the tables of run 51873863960. Their places must be equal to the ones of that run, byte for byte.
+A bug whose list does not have the cause is not asked about, because no answer can find it: 324 + 379 = 703 questions. An answer with fewer than five numbers is counted as it is.
+
+Judgement, 711 bugs, cause in the first 5, exact McNemar and sign flips by project, both p < 0.05:
+H1. Primary: `graph` read by the model is better than `text` read by the model.
+H2. Reading helps: `graph` read by the model is better than the order of the ranker, 246.
+Everything else is a description. One run, no change of the question after the first answer on these bugs; the question is tried on bugs outside the 711 (the cause is in the method that reported the failure).
+Limits known before: the model may remember projects of Defects4J, this helps both lists; the log lines are simulated.

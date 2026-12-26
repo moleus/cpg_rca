@@ -1,0 +1,75 @@
+name: RCA lists for a reader
+
+on:
+  push:
+    branches:
+      - research/rca-dataflow-2026-12-25
+    paths:
+      - research/flow/READING
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  TABLES: 51873863960
+
+jobs:
+  lists:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy lightgbm==4.6.0
+      - run: |
+          gh run download $TABLES -R "$GITHUB_REPOSITORY" -p 'table-*' -D tables
+          export LAST_TOP=20
+          python research/flow/last.py rank tables ranks lines10 tsup & python research/flow/last.py rank tables ranks logs10 tsupgl; wait
+      - name: The places are the ones of the final experiment
+        run: |
+          gh run download $TABLES -R "$GITHUB_REPOSITORY" -p 'last-lo*' -p 'last-li*' -D before
+          for v in lines10.tsup logs10.tsupgl; do cmp ranks/$v.csv "$(find before -name $v.csv)" && echo "same $v"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lists
+          path: ranks
+
+  texts:
+    needs: lists
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        pack: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy
+      - run: |
+          gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n 'fixtures-d4j-${{ matrix.pack }}' -D packs
+          gh run download $TABLES -R "$GITHUB_REPOSITORY" -n 'table-${{ matrix.pack }}' -D tables
+          gh run download ${{ github.run_id }} -R "$GITHUB_REPOSITORY" -n lists -D ranks
+          i=0
+          for run in 51654410774 51666407002 51674342629; do i=$((i+1)); gh run download $run -R "$GITHUB_REPOSITORY" -p 'records-*' -D records/$i; done
+          mkdir -p state
+          BENCH_VIEW=line BENCH_STATE=state RECORDS=records python research/flow/reading.py input ranks tables texts-${{ matrix.pack }}.jsonl.gz packs/*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: texts-${{ matrix.pack }}
+          path: texts-*.jsonl.gz

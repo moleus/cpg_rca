@@ -237,26 +237,29 @@ def rank(folder, out, pool, variant):
         fit = set(np.flatnonzero(y)) | near(-z["t"][inside].sum(1)) | set(rng.permutation(len(y))[:200]) if y.any() else set()
         if fit and "g" in variant:
             fit |= near(z["g_" + pool][inside][:, :2].min(1))
-        bugs.append((f.stem, X, y, sorted(int(i) for i in fit), int(z["hard"]), z["size"][inside], [int(z[k]) for k in ("far", "field", "production", "other")]))
+        bugs.append((f.stem, X, y, sorted(int(i) for i in fit), int(z["hard"]), z["size"][inside], [int(z[k]) for k in ("far", "field", "production", "other")], inside))
     params = dict(objective="lambdarank", learning_rate=0.05, num_leaves=31, min_data_in_leaf=50, feature_fraction=0.6, bagging_fraction=0.8, bagging_freq=1,
                   lambda_l2=5.0, lambdarank_truncation_level=20, label_gain=[0, 1], verbose=-1, deterministic=True, force_row_wise=True)
-    places, read = {}, {}
+    places, read, tops, keep = {}, {}, {}, int(os.environ.get("LAST_TOP", 0))         # LAST_TOP: how many first methods of every list to write down
     project = lambda name: name.rsplit("-", 1)[0]
     for held in sorted({project(b[0]) for b in bugs}):
         train = [b for b in bugs if project(b[0]) != held and b[3]]
         data = lambda: lgb.Dataset(np.vstack([b[1][b[3]] for b in train]), np.concatenate([b[2][b[3]] for b in train]), group=[len(b[3]) for b in train])
         models = [lgb.train(dict(params, seed=s), data(), 200) for s in (1, 2, 3)]
-        for name, X, y, _, hard, size, _ in bugs:
+        for name, X, y, _, hard, size, _, inside in bugs:
             if project(name) == held:
+                score = sum(m.predict(X, raw_score=True) for m in models)
+                tops[name] = [int(i) for i in inside[np.argsort(-score, kind="stable")[:keep]]]
                 if not y.any():
                     places[name] = read[name] = 0
                     continue
-                score = sum(m.predict(X, raw_score=True) for m in models)
                 before = score >= score[y > 0].max()
                 places[name], read[name] = int(before.sum()), int(size[before].sum())
     Path(out).mkdir(parents=True, exist_ok=True)
     with open(Path(out) / f"{pool}.{variant}.csv", "w") as h:
         csv.writer(h).writerows([[b[0], b[4], len(b[2]), places[b[0]], read[b[0]], *b[6]] for b in bugs])
+    if keep:
+        (Path(out) / f"{pool}.{variant}.tops.json").write_text(json.dumps(tops))
     r = list(places.values())
     print(pool, variant, len(r), [sum(0 < x <= q for x in r) for q in (1, 3, 5, 10)])
 
