@@ -220,3 +220,16 @@ Defects4J, all 818 bugs.
 - Pruning with log lines in 10 % and 30 % of the methods: the cause stays in 818 of 818; of 3,681 methods 706 and 504 stay (medians); removed although they ran: 64 and 56 of 219,914, all in Mockito,
   where the class that makes the call is not among the packed sources.
 Apache, 138 of 168 packed bugs: a path to the cause in 138 of 138. The other 30 (Flink, a quarter of Hive) did not fit into the time limit and follow with the faster walks.
+
+## Methods from papers on the frozen graph (2026-12-26, 09:17 MSK)
+
+711 hard bugs of Defects4J, one known line, the cause among the first 5; every method with its best variant. Details: `papers/RESULT.txt` and `papers/RULES.md` on `research/rca-papers-2026-12-25`; the main
+rows were calculated a second time from the rank files with separate code, same numbers.
+- Log lines in 10 % of the methods: ours with the graph 246, without the graph 190, BLUiR 171, INQUEST (search only) 168, thin slice 160, BM25 158, backward slice 150, Pathidea 142, BugLocator 138.
+  Ours against each: McNemar at most 3e-9, by project at most 0.02. P1 holds.
+- The whole failing test and the runs of all tests are known: ours 436, PRFL 339, DStar 279 (312 with equal scores in random order), Ochiai 277 (309). P2 holds, but the graph adds nothing there: 436
+  without it as well. Our PRFL and Ochiai are about 6 points below the numbers of the PRFL paper on its own bugs, 171/205 against 195/244 for the first 3/5 of 341; the reason is not fully found.
+- Not proven: causes three or more steps away with 10 % of log lines, 41 against 30 of BM25.
+- Against us: the failing line is in the code of the project (136 bugs) and there are no logs: the plain backward slice finds 26, our ranker 11 (p 0.0007, by project 0.008). The registered variant with the
+  place in the slice (E1, E2) tests a repair on Apache.
+- `last.py` subtracts the failing tests twice in the column of normal runs. It touches only the variants with `n` (the 436 above), the corrected number is being computed.
