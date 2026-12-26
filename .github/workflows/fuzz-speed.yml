@@ -1,0 +1,39 @@
+name: Temporary, speed of the Java graph after the corrections
+
+on:
+  push:
+    branches: [tmp/java-graph-fuzz-speed]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  graph:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {pack: flink, bugs: FLINK-38750}
+          - {pack: hive, bugs: HIVE-29457}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: f956a61d074e16085dc261aff830538ee76e5d23
+          path: old
+          sparse-checkout: research
+      - uses: actions/checkout@v4
+        with:
+          ref: d89a8afcfef9ec57104d4c18f1a3878559a7bfaf
+          path: before
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r benchmarks/defects4j/requirements.txt scipy
+      - run: gh run download 51759794931 -R moleus/cpg_rca -n 'fixtures-apache-${{ matrix.pack }}' -D packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: bash .github/verify/measure.sh both '${{ matrix.bugs }}'
