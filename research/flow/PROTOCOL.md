@@ -251,3 +251,22 @@ As the rule says, the tables of run 51914646449 are thrown away. No table was tr
 2. It is accepted if on every packed bug that the frozen code finishes the costs, the silent methods and the distances (`v_near`, `v_forgotten`, `v_any`, `v_place`, `v_level`) are bit for bit equal. The order
    of methods with one distance (`v_queue`, used only by E1 and E2) may differ; the number of such bugs and the largest shift are reported.
 3. One training on all tables, after the check has ended.
+
+## The clean version `src/javagraph` and three more defects of the frozen graph (2026-12-26, 12:57 MSK)
+
+The branch `feature/java-source-graph` holds the same method written again as a package, without the experiments. One run of the final experiment on 818 bugs of Defects4J: run 51922474866, commit 360d909.
+Its rules, features and seeds are the ones of run 51873863960. 711 hard bugs, one known line, the cause among the first 5:
+- Only the failing line: 172 without the graph, 214 with it (frozen code 216). Log lines in 10 % of the methods: 190 and 239 (frozen 246). In 30 %: 234 and 283 (frozen 286).
+  With the graph against without it: McNemar 1e-6, 2e-6, 1e-5, by project 0.005, 0.011, 0.014. So the result does not depend on one version of the code.
+- Clean against frozen, both with the graph: +13 -15, +8 -15, +11 -14, p 0.85, 0.21, 0.69. In one of 12 comparisons the clean version is worse with p < 0.05: the first place with only the failing line,
+  112 against 120, +1 -9, p 0.02 without a correction for the number of comparisons. The corrections below make the graph more exact, but they do not improve the ranking.
+- Not proven, as before: the failing line in the code of the project (136 bugs), 17 against 24 at 10 % (p 0.14), 24 against 31 at 30 % (p 0.19).
+- Text, shape, labels and pruned sets are equal in all 818 bugs; distances differ in 633. Every difference is explained by a correction: with all of them the frozen code gives the output of the clean one.
+
+Defects of the frozen graph found by this comparison, besides 668, 669 and the double count of `a = b = c`:
+1. Program 672: a method that is first reached by its result and later by its callers does not pass on the callers. The true cause is lost; checked on f956a61 and on 3fcf2c6. 21 bugs of Defects4J have
+   other distances because of it.
+2. Program 671: `flowfacts.safe` returns empty facts for a file without methods, so the type arguments of its fields are lost. `check_cases.py` calls `parse` directly and does not show it. 10 bugs.
+3. The sum of equal costs depends on the order of the additions in the last bit: 11 bugs, and Chart-12 together with the first defect.
+
+The tables of the Apache recount stay on the frozen rules (3fcf2c6). None of the corrections is put into them: the rule of 03:20 MSK is one frozen graph and one training.
