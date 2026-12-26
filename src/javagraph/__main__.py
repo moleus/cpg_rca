@@ -73,7 +73,7 @@ class Analysis:
         self.ranked = sorted(((score, m) for score, m in found if m not in self.failing), key=lambda x: (-x[0], x[1]))
 
     def rows(self, top):
-        project, forgotten, out = self.project, self.walk.forgotten(), []
+        project, forgotten, out = self.project, self.walk.forgotten, []
         for score, m in self.ranked[:top]:
             decl = project.methods[m]
             out.append({"method": self.explainer.name(m), "file": project.path(m), "line": decl.start, "end": decl.end, "score": round(score, 3),

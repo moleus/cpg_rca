@@ -115,7 +115,7 @@ class Candidates:
     def distances(self, walk):
         """Distance from the failure: of the method, as forgotten code, by its result, by its exception; and the share of methods that are nearer."""
         out = np.full((len(self.methods), 5), LIMIT)
-        for column, costs in enumerate((walk.cost, walk.forgotten())):
+        for column, costs in enumerate((walk.cost, walk.forgotten)):
             for m, c in costs.items():
                 if m in self.row:
                     out[self.row[m], column] = c

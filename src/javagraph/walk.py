@@ -1,5 +1,6 @@
 """Walk back from the observed lines: which methods could have influenced them, and how far they are."""
 
+from functools import cached_property
 from heapq import heapify, heappop, heappush
 from typing import NamedTuple
 
@@ -66,6 +67,7 @@ class Walk:
                         best[n], origin[n] = c, node
                         heappush(heap, (c, n))
 
+    @cached_property
     def forgotten(self):
         """The only trace of code that nobody wrote: methods that could have changed a field on the way but do not, and methods that ran before the
         observed line and did not fail. After a log line also the calls that follow it: "deleting old files" comes before the deletion. {method: cost}"""
@@ -82,20 +84,25 @@ class Walk:
         return {m: c for m, c in out.items() if c <= LIMIT and c < self.cost.get(m, INFINITY)}
 
     def _called_near_starts(self):
-        values, targets, out, front = self.graph.project.values, self.graph.targets, {}, []
+        values, graph, out, front, seen = self.graph.project.values, self.graph, {}, [], set()
         for s in self.starts:
             for i, call in values[s.method].calls.items():
                 if not s.line or call.line <= s.line or s.is_log:
-                    front += [(s.cost + TO_FORGOTTEN, t) for t in targets.of(s.method, i)]
+                    front += [(s.cost + TO_FORGOTTEN, t) for t in graph.targets.of(s.method, i)]
         heapify(front)
         while front:
             c, m = heappop(front)
             if c < out.get(m, INFINITY) and c < FORGOTTEN_LIMIT:
                 out[m] = c
                 for i in values[m].calls:
-                    ts = targets.of(m, i)
-                    for t in ts:
-                        heappush(front, (c + 1 + spread(len(ts)), t))
+                    group = graph.target_group.get((m, i))
+                    if group in seen:               # an earlier call with the same targets is not farther
+                        continue
+                    if group is not None:
+                        seen.add(group)
+                    targets = graph.targets.of(m, i)
+                    for t in targets:
+                        heappush(front, (c + 1 + spread(len(targets)), t))
         return out
 
     def path(self, methods):

@@ -81,4 +81,4 @@ def test_walk_reaches_the_causes_only(folder):
     forgotten = FORGOTTEN.get(folder.name, set())
     assert lost == forgotten | LOST.get(folder.name, set())
     assert taken == TAKEN_BY_MISTAKE.get(folder.name, set())
-    assert forgotten <= {project.label(m) for m in walk.forgotten()}
+    assert forgotten <= {project.label(m) for m in walk.forgotten}

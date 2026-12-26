@@ -31,7 +31,7 @@ def output(packs, name):
     calls = [[label(m), i, sorted(map(label, ts))] for m, targets in enumerate(graph.targets.of_method) for i, ts in enumerate(targets) if ts]
     walk = Walk(Dependences(graph, ignored_callers=bug.other_tests), bug.starts)
     out = {"methods": len(project.methods), "calls": len(calls), "calls_sha": short(calls), "reached": len(walk.cost), "cost_sha": costs(walk.cost),
-           "forgotten_sha": costs(walk.forgotten())}
+           "forgotten_sha": costs(walk.forgotten)}
     pruning = Pruning(graph)
     for share in SHARES:
         kept = kept_methods(bug, pruning, share)
