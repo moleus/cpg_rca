@@ -270,3 +270,10 @@ Defects of the frozen graph found by this comparison, besides 668, 669 and the d
 3. The sum of equal costs depends on the order of the additions in the last bit: 11 bugs, and Chart-12 together with the first defect.
 
 The tables of the Apache recount stay on the frozen rules (3fcf2c6). None of the corrections is put into them: the rule of 03:20 MSK is one frozen graph and one training.
+
+Time and memory of the clean version, commit d89a8af against 6b412e3, both in turn on one machine (run 51940120056); the targets of calls, costs, silent methods, kept methods, the walk inside them and the
+distances to log lines are byte for byte equal on the 8 bugs. Seconds for the graph and the walk, peak memory up to the end of the walk and the silent methods:
+FLINK-38750 454 -> 78, 153 -> 90, 8.8 -> 2.9 GB; HIVE-29457 80 -> 39, 85 -> 60, 4.6 -> 2.7 GB; HDFS-16544 51 -> 35, 56 -> 48, 3.7 -> 2.7 GB; small projects do not change.
+The reason was the length of the lists of targets: a list was hashed again for each of its methods, and FLINK-38750 has 19,400 calls with 2,356 targets each. The experiment on 711 bugs was not repeated: the
+output is the same on these 8 bugs and on the 20 bugs of `REFERENCE.json` (run 51944820061); the feature tables of all 818 bugs were not calculated again.
+The check of equal output 51910116406: the frozen code did not finish FLINK-18073 in 150 minutes, so this bug has no answer to compare with, and the job stopped before the four bugs after it.
