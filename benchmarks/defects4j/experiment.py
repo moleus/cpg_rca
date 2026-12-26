@@ -70,7 +70,7 @@ def steps_to_cause(walk, truth):
 
 def table(bug, message):
     graph, project, candidates = bug.graph, bug.project, Candidates(bug.graph, bug.candidates)
-    dependences, pruning = Dependences(graph, ignored_callers=bug.other_tests), Pruning(graph)
+    dependences, pruning = Dependences(graph, ignored_callers=bug.other_tests, keep_edges=True), Pruning(graph)
     methods, everywhere = candidates.methods, Walk(dependences, bug.starts)
     source_of = {f: bug.source(f) for f in {project.method_file[m] for m in [*methods, bug.failing]}}
     out = {"text": candidates.text(message, bug.starts), "form": candidates.form(bug.starts, {bug.failing}),

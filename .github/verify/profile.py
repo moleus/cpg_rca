@@ -28,7 +28,7 @@ never = [m for m in range(len(project.methods)) if not g.callers.get(m) and not 
 kept = step("may_have_run", lambda: pr.may_have_run(never, ()))
 index = logs.LogIndex(project)
 records = logs.read_records(open(log)); obs = logs.observe(index, logs.find_failure(records, None))
-d = Dependences(g, obs.stack_callers)
+d = Dependences(g, obs.stack_callers, keep_edges=True)
 w = step("walk", lambda: Walk(d, obs.starts)); print("nodes", len(d.nodes), "edges", sum(len(ns) for e in d._edges.values() for _, ns in e[0]), "methods", len(w.cost))
 step("walk again", lambda: Walk(d, obs.starts, only=set(range(len(project.methods)))))
 print("peak", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss >> 10, "children", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss >> 10)

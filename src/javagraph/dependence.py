@@ -93,12 +93,13 @@ class Edges:
 
 
 class Dependences:
-    def __init__(self, graph: Graph, stack_callers=None, ignored_callers=()):
-        """stack_callers: {method: (caller, line, name of the called method)} from a stack trace. ignored_callers: methods that did not start the run."""
+    def __init__(self, graph: Graph, stack_callers=None, ignored_callers=(), keep_edges=False):
+        """stack_callers: {method: (caller, line, name of the called method)} from a stack trace. ignored_callers: methods that did not start the run.
+        keep_edges: for several walks; the edges take more memory than the graph."""
         self.graph, self.project, self.targets, self.library = graph, graph.project, graph.targets, graph.library
         self.stack_callers, self.ignored_callers = stack_callers or {}, ignored_callers
         self.nodes = []             # number -> node
-        self._ids, self._edges = {}, {}
+        self._ids, self._edges = {}, {} if keep_edges else None
         self._bundles, self._sizes = {}, {}
         self._earlier = {}          # method -> (lines, {line: what can end with an exception there})
         self._raising_loads, self._raising_loads_of_group = {}, {}
@@ -114,11 +115,13 @@ class Dependences:
 
     def edges(self, n):
         """([(cost, nodes)], [(cost, methods)])"""
-        found = self._edges.get(n)
-        if found is None:
-            out, node = Edges(self.id_of), self.nodes[n]
-            self._BY_KIND[node[0]](self, out, *node[1:])
-            found = self._edges[n] = tuple(out.nodes.items()), tuple(out.methods.items())
+        if self._edges and n in self._edges:
+            return self._edges[n]
+        out, node = Edges(self.id_of), self.nodes[n]
+        self._BY_KIND[node[0]](self, out, *node[1:])
+        found = tuple(out.nodes.items()), tuple(out.methods.items())
+        if self._edges is not None:
+            self._edges[n] = found
         return found
 
     # ---------- parts of an edge list ----------
