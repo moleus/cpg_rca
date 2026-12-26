@@ -189,6 +189,8 @@ python3 -m eval.compare coverage/old/coverage.json coverage/new/coverage.json   
 `src/javagraph` takes a directory with Java sources and a log file, and lists the methods that most probably caused the failure. For every method it tells the way through
 the code from the failing line. It needs no compilation, no Joern and no network. It is independent of the pipeline above.
 
+It needs Python 3.12. On macOS LightGBM also needs OpenMP: `brew install libomp`.
+
 ```bash
 pip install -r src/javagraph/requirements.txt
 python -m src.javagraph --repo examples/shop/src --log examples/shop/log.txt --entry shop.Main.main
@@ -199,13 +201,13 @@ Failure, line 5 of the log: shop.Sender - Timeout, order B-4 is not delivered af
 Written by Sender.deliver (shop/Sender.java:23)
 12 methods in 6 files, 9 can have run
 
-  1  Main.main  shop/Main.java:11  score 0.69
+  1  Main.main  shop/Main.java:11  score -0.31
      Sender.deliver (Sender.java:23) <- parameter order (Sender.java:17) <- argument 1 given in Main.main (Main.java:21)
-  2  Network.send  shop/Network.java:10  score -1.22
+  2  Network.send  shop/Network.java:10  score -0.87
      Sender.deliver (Sender.java:23) <- condition (Sender.java:22) <- variable sent (Sender.java:20) <- result of Network.send (Network.java:10)
-  3  Settings.load  shop/Settings.java:13  score -1.37
+  3  Settings.load  shop/Settings.java:13  score -1.54
      Sender.deliver (Sender.java:23) <- variable limit (Sender.java:19) <- result of Settings.timeout (Settings.java:22) <- field Settings.timeout <- written in Settings.load (Settings.java:18)
-  4  Statistics.add  shop/Statistics.java:12  score -1.53
+  4  Statistics.add  shop/Statistics.java:12  score -1.55
      could have changed a field on the way, but does not
 ```
 
@@ -238,5 +240,5 @@ Limits:
 - Two objects of one class, the order of writes to a field, and values of keys are not told apart. Calls into other services are not followed.
 - Missing code has no line. The tool then lists the methods that could have changed a field on the way and do not, without a way in words.
 
-Tests: `python -m pytest tests/javagraph`. The programs in `tests/javagraph/cases` show one feature of Java each; copy a directory there to add one.
+Tests: `pip install pytest`, then `python -m pytest tests/javagraph`. The programs in `tests/javagraph/cases` show one feature of Java each; copy a directory there to add one.
 The experiment on 818 real bugs and its result: [benchmarks/defects4j](benchmarks/defects4j/README.md).
