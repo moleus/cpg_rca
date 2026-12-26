@@ -1024,7 +1024,7 @@ class FlowGraph(JdkTyping):
             return True
         if p[0] == "F":
             t, x = p[1]
-            name, at, mid = self.s.type_facts(t)[5][x], t, -1
+            name, at, mid = self.s.type_facts(t)[5].get(x, ""), t, -1
         elif p[0] == "L":
             name, _, at = self.typed(p[1], "=" + p[2])
             mid = p[1]
@@ -1387,11 +1387,19 @@ class FlowGraph(JdkTyping):
     def find_place(self, mid, recv, name):
         tid = self.s.m_type[mid]
         if recv != "":
-            t = self.type_of(mid, recv)
-            t = self.own_field(t, name) if t >= 0 else -1
+            if recv == "^":                                       # super.x: the lookup starts at the parent
+                owner = next((u for u in self.s._supers(tid) if self.s.type_facts(u)[1] != "interface"), -1)
+                t = self.own_field(owner, name) if owner >= 0 else self.library_field(tid, name)
+            else:
+                owner = self.type_of(mid, recv)
+                t = self.own_field(owner, name) if owner >= 0 else -1
+            if t < 0 and owner >= 0:
+                t = self.library_field(owner, name)
             return ("F", (t, name)) if t >= 0 else None
         while tid >= 0:
             t = self.own_field(tid, name)
+            if t < 0:
+                t = self.library_field(tid, name)                 # inherited members come before those of the outer class
             if t >= 0:
                 return ("F", (t, name))
             m = self.encl.get(tid)
@@ -1403,6 +1411,17 @@ class FlowGraph(JdkTyping):
             tid = self.s.outer(tid)
         owner = self.imported_field(self.s.m_file[mid], name)
         return ("F", (owner, name)) if owner >= 0 else None
+
+    def library_field(self, tid, name):
+        """A field that a parent in the JDK declares: the objects of the project class under that parent keep it. -1 when there is none."""
+        for u in self.line(tid):
+            for up in self.s.type_facts(u)[2]:
+                if self.s.resolve_type(up, u) < 0:
+                    full = self.jdk_full(up, u)
+                    f = jdk.table().field(full, name) if full else None
+                    if f and not f[2]:
+                        return u
+        return -1
 
     def imported_field(self, fi, name):
         """Class of a field that import static brings into the file, -1 when there is none."""
@@ -1597,6 +1616,8 @@ class FlowGraph(JdkTyping):
                 if rest == "length" and self.typed(mid, inner, depth + 1)[0].endswith("[]"):
                     return "int", (), tid
             p = self.place(mid, inner, rest)
+            if p and p[0] == "F" and p[1][1] not in s.type_facts(p[1][0])[5]:
+                p = None                                        # a field of a library parent: the table of the JDK has its type
             if p and p[0] == "F":
                 t, x = p[1]
                 fi, ti = s.types[t]
