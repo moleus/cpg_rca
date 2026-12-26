@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 1
       matrix:
         include:
           - {pack: hadoop, bug: HADOOP-11201, frozen: 'yes'}
