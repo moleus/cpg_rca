@@ -38,7 +38,8 @@ The expected sizes are guesses from Defects4J and not a calculation. The 136 bug
 - Starts are those of the flow columns (`flowgraph.starts_of`), all at distance 0, no barred methods. Of a stack frame that is not the top one only its conditions are read, and a caller that the stack names is
   the only caller of that method, as in the walk of `flow`.
 - The slice follows every dependence that the frozen graph f956a61 follows, each as one step. On the 496 conformance programs and on the 20 quick bugs of Defects4J it reaches the same methods as the walk
-  of the graph without its limits. Inside the pruned set Jsoup-24 and Lang-64 have one method less; in Jsoup-24 its only way leads through a call in a method that did not run, Lang-64 was not looked at.
+  of the graph without its limits. Inside the pruned set Jsoup-24 and Lang-64 have one method less; in both its only way leads through a call
+  in a method outside this set (in Lang-64 `StrTokenizer.checkTokenized`), and the slice reads nothing from such a method.
 - The search stops after 60,000 nodes, the budget of the flow columns. There is no limit of the distance. No start: 99, as in the other distances.
 - The columns do not change the pool, and the other rankers do not see them.
 - `turnqueue` counts places among the candidates. Methods outside the slice share the last place, the worst one among equals. Like `turnflow` it has no row for a bug without a candidate; such a bug is not found.
