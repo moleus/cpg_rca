@@ -1,0 +1,1 @@
+{"feature": "field declared in a parent class of a library", "comment": "both methods of the project use the inherited field, its declaration is not among the sources (jackson _currToken in FromXmlParser)"}

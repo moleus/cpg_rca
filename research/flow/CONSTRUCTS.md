@@ -163,9 +163,11 @@ The programs 400-408 come from the proof work: each showed a cause that the grap
 
 Besides the three below: a lambda kept in a variable is followed to calls on a variable, a field or an interface of the project that hold it, and to library methods that get it. A switch has one condition for all its arms: every label and guard belongs to it. A call without a source can always end with an exception: what it is given decides, and a catch clause depends on everything that can fail inside its try.
 
+Added from data dependences recorded in real runs (programs 480-498): the operands of a failing store decide the catch; a method that returns its parameter gives a second name of the argument; a field that a parent in the JDK declares belongs to the objects of the project class under it.
+
 Not modelled:
 
-- A field access on null (`Broker.instance().level = 7`) is not an operator that can throw: only a method call, a division, an array access and a cast are (random program 4000949).
+- Reading a field through null is not an operator that can throw: a method call, a field store, a division, an array access and a cast are.
 - A call on a project class whose name looks like a logger is a log statement, not a call (program 388).
 - The walk stops at a cost of 40; `beyond_limit` in the record says how many places it left (program 389). Anonymous classes are numbered over the outer class, javac numbers them per class.
 - A class that cannot be initialized decides the uses that go through a call or a creation, not a plain read of a static field from outside.

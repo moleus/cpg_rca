@@ -1,0 +1,1 @@
+{"feature": "the comparator of a sort decides the new content", "comment": "sort changes its argument, the change has the arguments of the call but not the call itself (JXPath createNodeFactoryArray)"}
