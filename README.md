@@ -193,7 +193,7 @@ It needs Python 3.12. On macOS LightGBM also needs OpenMP: `brew install libomp`
 
 ```bash
 pip install -r src/javagraph/requirements.txt
-python -m src.javagraph --repo examples/shop/src --log examples/shop/log.txt --entry shop.Main.main
+python -m src.javagraph --repo examples/shop/src --log examples/shop/log.txt --entry shop.Main.main --top 4
 ```
 
 ```
@@ -201,14 +201,14 @@ Failure, line 5 of the log: shop.Sender - Timeout, order B-4 is not delivered af
 Written by Sender.deliver (shop/Sender.java:23)
 12 methods in 6 files, 9 can have run
 
-  1  Main.main  shop/Main.java:11  score -0.31
+  1  Main.main  shop/Main.java:11  score -0.46
      Sender.deliver (Sender.java:23) <- parameter order (Sender.java:17) <- argument 1 given in Main.main (Main.java:21)
-  2  Network.send  shop/Network.java:10  score -0.87
+  2  Network.send  shop/Network.java:10  score -0.70
      Sender.deliver (Sender.java:23) <- condition (Sender.java:22) <- variable sent (Sender.java:20) <- result of Network.send (Network.java:10)
-  3  Settings.load  shop/Settings.java:13  score -1.54
+  3  Settings.load  shop/Settings.java:13  score -1.34
      Sender.deliver (Sender.java:23) <- variable limit (Sender.java:19) <- result of Settings.timeout (Settings.java:22) <- field Settings.timeout <- written in Settings.load (Settings.java:18)
-  4  Statistics.add  shop/Statistics.java:12  score -1.55
-     could have changed a field on the way, but does not
+  4  new Sender  shop/Sender.java:11  score -1.44
+     Sender.deliver (Sender.java:23) <- variable limit (Sender.java:19) <- call of timeout (Sender.java:19) <- field Sender.settings <- written in new Sender (Sender.java:12)
 ```
 
 The cause is `Settings.load`: it reads seconds and the code takes them for milliseconds. `RemoteSettings.refresh` writes the same field, but it is not in the list, because its log

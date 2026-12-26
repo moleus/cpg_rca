@@ -16,26 +16,28 @@ Every project is judged by a model that was trained on the other 16.
 
 ## Result
 
-Run 51922474866 (commit 360d909), 711 bugs, cause among the first 5 methods of the list:
+Run 51969385180 (commit 18e4d67), 711 bugs, cause among the first 5 methods of the list:
 
 | Evidence | without the graph | with the graph | only one of the two finds it | McNemar p | by project p |
 |---|---|---|---|---|---|
-| no log lines but the failing one | 172 | 214 | +59 -17 | 1e-6 | 0.005 |
-| log lines in 10 % of the methods | 190 | 239 | +77 -28 | 2e-6 | 0.011 |
-| log lines in 30 % of the methods | 234 | 283 | +85 -36 | 1e-5 | 0.014 |
+| no log lines but the failing one | 172 | 210 | +62 -24 | 5e-5 | 0.008 |
+| log lines in 10 % of the methods | 190 | 250 | +88 -28 | 2e-8 | 0.011 |
+| log lines in 30 % of the methods | 234 | 286 | +87 -35 | 3e-6 | 0.007 |
 
 The same, cause among the first 1 / 3 / 5 / 10 methods:
 
 | Evidence | without the graph | with the graph |
 |---|---|---|
-| no log lines but the failing one | 83 / 139 / 172 / 224 | 112 / 190 / 214 / 268 |
-| log lines in 10 % of the methods | 92 / 158 / 190 / 252 | 122 / 196 / 239 / 310 |
-| log lines in 30 % of the methods | 97 / 185 / 234 / 310 | 123 / 227 / 283 / 359 |
+| no log lines but the failing one | 83 / 139 / 172 / 224 | 116 / 184 / 210 / 266 |
+| log lines in 10 % of the methods | 92 / 158 / 190 / 252 | 131 / 195 / 250 / 316 |
+| log lines in 30 % of the methods | 97 / 185 / 234 / 310 | 122 / 227 / 286 / 368 |
 
 Median number of methods to choose from, with log lines in 10 % of the methods: 3806 in the project, 847 after pruning.
 
-Where the gain is not proven: when the failing line is code of the project and not of the test (136 bugs), 17 -> 24 at 10 % (p = 0.14) and 24 -> 31 at 30 % (p = 0.19). This is the
-case closest to the log of a service. When the list is cut at 8000 tokens of code instead of 5 methods, the gain is not stable over the projects at 30 % (366 -> 406, by project p = 0.09).
+Where the gain is not proven: when the failing line is code of the project and not of the test (136 bugs), 17 -> 26 at 10 % (McNemar p = 0.049, by project p = 0.17) and 24 -> 29 at 30 % (p = 0.4). This is the
+case closest to the log of a service. When the list is cut at 8000 tokens of code instead of 5 methods, the gain is not stable over the projects at 30 % (366 -> 410, by project p = 0.08).
+
+The first run on this package (51922474866, commit 360d909) gave 214, 239 and 283 with the graph. After it 11 defects of the graph were corrected; the differences between the two runs are not proven (p = 0.6, 0.05, 0.7).
 
 The model in `src/javagraph/model.txt` is trained on all 818 bugs with log lines in 10 % of the methods: `python -m benchmarks.defects4j.experiment model tables`.
 
