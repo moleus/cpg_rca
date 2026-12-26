@@ -5,6 +5,8 @@ reading.py input TOPS TABLES OUT.jsonl.gz FIXTURES.zip ...    texts of the metho
 reading.py ask INPUT.jsonl.gz OUT.jsonl [LIMIT]                 one question for each bug and list that has the cause; answers are added, finished ones are skipped
 reading.py report INPUT.jsonl.gz ANSWERS.jsonl RANKS            the registered comparison
 reading.py show INPUT.jsonl.gz BUG LIST                         one question
+
+MASK=1: names of classes and methods of the project are replaced by neutral ones, the same in the whole question. A model that knows the project by heart cannot use this then.
 """
 
 import concurrent.futures
@@ -85,6 +87,47 @@ def question(r, name):
     return f"{TASK}\n\nMessage:\n{r['message']}\n\nReported by {r['reporter']}:\n{r['report']}\n\nCandidates:\n" + "\n\n".join(parts)
 
 
+KEPT = ("java.lang", "java.lang.reflect", "java.lang.annotation", "java.util", "java.util.function", "java.util.concurrent", "java.util.concurrent.atomic", "java.util.regex", "java.util.stream", "java.util.zip",
+        "java.io", "java.nio", "java.nio.charset", "java.nio.file", "java.math", "java.net", "java.text", "java.time", "java.sql")
+WORDS = {"if", "for", "while", "switch", "catch", "synchronized", "return", "super", "this", "new", "throw", "assert", "else", "do", "try", "case"}
+TESTS = {"Test", "Assert", "TestCase", "ComparisonFailure", "AssertionFailedError", "assertEquals", "assertTrue", "assertFalse", "assertNull", "assertNotNull", "assertSame", "assertNotSame", "assertArrayEquals",
+         "assertThat", "assertThrows", "fail"}
+NOT_CODE = re.compile(r'"(?:\\.|[^"\\\n])*"|/\*.*?\*/|//[^\n]*', re.S)
+
+
+def library_names():
+    """Names of the usual classes of the JDK, of their methods and of the test library: they stay as they are."""
+    import jdk
+    table = jdk.Table()
+    out = set(TESTS)
+    for package in KEPT:
+        for simple in table.names.get(package, ()):
+            out |= set(simple.split("$")) | {x if isinstance(x, str) else x[0] for x in table.get(f"{package}.{simple}")[4]}
+    return out
+
+
+def masked(text, r, library):
+    """The question with neutral names: Type1, Type2 for classes, method1, method2 for methods that are not in the JDK. Variables, fields, literals and comments stay, but a replaced name is replaced there too."""
+    labels = [v[0] for v in r["methods"].values()] + [r["reporter"]]
+    code = " ".join(labels) + NOT_CODE.sub(" ", " ".join([r["report"]] + [r["methods"][str(i)][1] for k in LISTS for i in r["lists"][k]]))
+    types = {x for x in re.findall(r"\b[A-Z]\w*", code) if re.search("[a-z]", x)} | {x for x in re.findall(r"\b(?:[a-z]\w*\.)+([A-Z]\w*[a-z]\w*)", r["message"])}
+    methods = set(re.findall(r"\b([a-z_]\w*)\s*\(", code)) - WORDS
+    names = (types | methods) - library
+    new, count = {}, {"Type": 0, "method": 0}
+
+    def name(m):
+        x = m[0]
+        if x not in names:
+            return x
+        if x not in new:
+            kind = "Type" if x in types else "method"
+            count[kind] += 1
+            new[x] = f"{kind}{count[kind]}"
+        return new[x]
+    text = re.sub(r"\b(?:org|com|net|io)(?:\.[a-z]\w*)+(?=\.)", lambda m: m[0] if m[0].startswith("org.junit") else "library", text)
+    return re.sub(r"\b[A-Za-z_]\w*", name, text)
+
+
 def call(text):
     cmd = ["claude", "-p", "--model", MODEL, "--output-format", "json", "--tools", "", "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
            "--system-prompt", SYSTEM]
@@ -99,11 +142,11 @@ def ask(path, out, limit=10 ** 9):
     done = {(a["case"], a["list"]) for a in map(json.loads, out.open())} if out.exists() else set()
     todo = [(r, k) for r in rows_of(path) for k in LISTS if (r["case"], k) not in done and set(r["truth"]) & set(r["lists"][k])][:int(limit)]
     print(len(todo), "questions", flush=True)
-    failed = 0
+    failed, library = 0, library_names() if os.environ.get("MASK") else None
 
     def one(job):
         r, k = job
-        d = call(question(r, k))
+        d = call(masked(question(r, k), r, library) if library else question(r, k))
         found = re.search(r'"ids"\s*:\s*\[([\d,\s]*)\]', d["result"])
         ids = [int(i) for i in re.findall(r"\d+", found[1])] if found else []
         return {"case": r["case"], "list": k, "ids": ids, "text": "" if ids else d["result"][:500], "cost": d["total_cost_usd"], "models": list(d.get("modelUsage", {})), "usage": d.get("usage", {})}
@@ -152,6 +195,7 @@ if __name__ == "__main__":
     if what == "input":
         texts(args[0], args[1], args[2], args[3:])
     elif what == "show":
-        print(question(next(r for r in rows_of(args[0]) if r["case"] == args[1]), args[2]))
+        row = next(r for r in rows_of(args[0]) if r["case"] == args[1])
+        print(masked(question(row, args[2]), row, library_names()) if os.environ.get("MASK") else question(row, args[2]))
     else:
         {"ask": ask, "report": report}[what](*args)

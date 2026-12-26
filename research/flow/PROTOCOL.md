@@ -352,3 +352,21 @@ The first start of the training (run 51973869828) stopped at `complete.py`: 25 o
 a line `<#if inputType?starts_with("Nullable")>` is read as a call without a name, and `FlowGraph` stopped with an IndexError for the whole version of the project, `c.name[0]`. Now such a call runs no function.
 A call with a name is treated as before, so the other tables do not change. All seven development services and the other 71 test projects are complete.
 The table of Drill of run 51916729419 is left out and the one of the new run is used, because one project must come from one version of the code.
+
+## Result of the reading experiment (2026-12-26, 19:55 MSK)
+
+704 answers of claude-haiku-5-5 (703 were expected; one list has the cause among equal scores). The places of both lists are byte for byte the ones of run 51873863960. 711 bugs, cause among the first 1 / 3 / 5:
+- list without the graph 92 / 158 / 190, read by the model 266 / 308 / 315;
+- list with the graph 120 / 190 / 246, read by the model 309 / 353 / 367.
+H1 holds: 315 -> 367, +82 -30, McNemar 9e-7, by project 0.010. H2 holds: 246 -> 367, +124 -3, McNemar 4e-33, by project 2e-5.
+The gain of the graph comes from the lists: the cause is among the first 20 in 379 bugs with the graph and in 325 without it, and the model finds almost all of them (97 % in the first 5 in both lists).
+
+Doubt. The first answer is right in 309 of 379 questions, more than expected of a small model. No leak was found in the questions: true and other methods do not differ in length, in words such as bug or fix, in
+being cut; the answers follow the place of the cause. The name of the true method stands in the failing test in 165 of the 379 (right in 154), not in 214 (right in 155). But Defects4J is old and public, and the
+model may know its corrections by heart. H1 compares two lists read by the same model, so it depends less on this; H2 can be too high because of it.
+
+Control, rules written before its first answer. The same 704 questions, `MASK=1`: names of classes and methods that are not in the usual packages of the JDK are replaced by Type1, method1, the same name everywhere in one question, and
+packages by `library`; variables, fields, literals and the words of comments stay, so a project can still be guessed from them. Names also carry meaning, so the control can lose for an honest reason too: it gives a lower bound of what the model does by reading.
+C1. The list of the graph read with neutral names is better than the order of the ranker (246), first 5, McNemar and by project p < 0.05. If not, H2 is withdrawn.
+C2. The list of the graph is better than the list without it, both read with neutral names, first 5, McNemar and by project p < 0.05. If not, H1 is reported only together with this result.
+
