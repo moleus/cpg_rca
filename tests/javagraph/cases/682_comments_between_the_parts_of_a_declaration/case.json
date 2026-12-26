@@ -1,0 +1,1 @@
+{"feature": "comments inside the declaration of a varargs parameter", "comment": "a comment can stand between any two parts of the program and changes nothing: merge takes the arguments"}

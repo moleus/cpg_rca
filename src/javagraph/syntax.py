@@ -32,6 +32,15 @@ LOGGER_CALLS = ("getLog", "getLogger", "atInfo", "atWarn", "atError")
 
 WORD = re.compile(r"[A-Za-z][A-Za-z0-9]*")
 CAMEL = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+")
+# Strings are matched too: `//` inside one is no comment.
+COMMENT_OR_STRING = re.compile(rb'''("""(?:\\.|[^\\])*?"""|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+')|//[^\n]*|/\*.*?\*/''', re.S)
+
+
+def blank_comments(data):
+    """The source with spaces in the place of comments: they are not a part of the program, and in the tree they can stand between any two nodes."""
+    return COMMENT_OR_STRING.sub(lambda m: m.group(1) or re.sub(rb"[^\n]", b" ", m.group()), data)
+
+
 STOP_WORDS = set("the a an of to in is for and or be on by with not no this that it as at from was are if can will new null true "
                  "false int long string void return get set java org apache com util".split())
 IMPORT = re.compile(r"import (static )?([\w.$]+?)( ?\. ?\*)? ?;")
@@ -403,7 +412,7 @@ class SyntaxTree:
         self.class_index = {}       # node id of a class declaration, or of a `new` or an enum constant with a body -> index of the class
         self._constants = {}        # node id -> text of a string constant
         self.shared = {}            # equal values of the methods are kept once
-        self.root = Parser(JAVA).parse(data).root_node
+        self.root = Parser(JAVA).parse(blank_comments(data)).root_node
         for node in self.root.named_children:
             if node.type == "package_declaration":
                 self.package = text_of(node.named_children[-1])
