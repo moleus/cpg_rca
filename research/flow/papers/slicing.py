@@ -352,14 +352,17 @@ class Slice:
     def changes(self, place, direct, d, up):
         g = self.g
         heap = place[0] == "F"
-        for m, atoms, ctrl, inside, line, *weak in direct:
+        for change in direct:
+            m, atoms, ctrl, inside, line, *weak = change
             if weak and self.thin and not self.other:
                 continue
-            step = d + self.other if weak and self.thin else d
-            self.touch(m, step)
-            self.use(m, atoms, step, up or heap, () if inside or not self.thin else self.object_of(m, atoms))
-            self.control(m, ctrl, step, up or heap)
-            self.preceding(m, line, step, up or heap)
+            step, part = d + self.other if weak and self.thin else d, ("change", id(change), up or heap)
+            if self.read.get(part, float("inf")) > d:                           # one change can belong to thousands of fields
+                self.touch(m, step)
+                self.use(m, atoms, step, up or heap, () if inside or not self.thin else self.object_of(m, atoms))
+                self.control(m, ctrl, step, up or heap)
+                self.preceding(m, line, step, up or heap)
+                self.read[part] = d
             if heap and self.other and not g.constant_of_own_class(m, place[1][0], atoms, ctrl):
                 self.push(("E", m), step)
         for m, i, k in g.passed.get(place, ()):

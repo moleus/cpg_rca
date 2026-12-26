@@ -2027,6 +2027,22 @@ class FlowGraph(JdkTyping):
     def find_raising(self, hidden=False):
         out, entered = [], defaultdict(list)       # entered: method -> methods that pass its exceptions on
         lists_of, callers_of, passed = defaultdict(list), {}, set()       # the same for calls, once for a list of targets
+        tuples_of = defaultdict(list)              # group -> what runs it: a method, or a tuple of groups that many calls have
+        if not hidden:
+            for mid, groups in self.hidden.items():
+                for g in groups:
+                    tuples_of[g].append(mid)
+            for mid, targets in self.s.targets_of.items():
+                for i, ts in enumerate(targets):
+                    if len(ts) > 4 and i not in self.facts(mid).calls:       # a call that the parser of the facts did not take
+                        tuples_of[self.group(ts)].append(mid)
+            for groups in self.same.values():
+                callers_of[id(groups)] = []
+                for g in groups:
+                    tuples_of[g].append((id(groups),))
+            for (mid, i), groups in self.lib.items():
+                if i not in self.facts(mid).swallowed[0]:
+                    callers_of[id(groups)].append(mid)
         for mid in range(self.s.n):
             F = self.facts(mid)
             calls, throws = F.swallowed
@@ -2053,7 +2069,12 @@ class FlowGraph(JdkTyping):
             for g in () if hidden else self.member_of.get(m, ()):     # a library that runs the method passes its exception on:
                 if g not in groups:                                   # Method.invoke, forEach
                     groups.add(g)
-                    through = through + [c for c, i in self.group_callers[g] if i not in self.facts(c).swallowed[0]]
+                    for x in tuples_of[g]:
+                        if isinstance(x, int):
+                            through.append(x)
+                        elif x[0] not in passed:
+                            passed.add(x[0])
+                            through += callers_of[x[0]]
             for c in through:
                 if c not in found:
                     found.add(c)
@@ -2073,6 +2094,7 @@ class FlowGraph(JdkTyping):
         self.at, self.starts = None, starts
         self.cut = 0                                   # places left unwalked because they are farther than the limit
         self.site_memo = {}                            # method -> sites(); it does not depend on the cost, only on what this walk was given
+        self.split = {}                                # group -> its calls: all, those of the project, the others
         self.some_raise = {}                           # list of targets -> can one of them end with an exception
         self.read = {}                                 # part of the graph -> the lowest cost at which it was read to the end
         for mid, line, whole, cost in starts:
@@ -2501,10 +2523,13 @@ class FlowGraph(JdkTyping):
             self.read[part] = step
 
     def go_P(self, cost, g, k):
-        sites = [x for x in self.group_callers[g] if x[0] not in self.barred]
-        own = [(c, i) for c, i in sites if self.targets(c, i) and (c, i) not in self.open]     # calls of the project: by position
+        if g not in self.split:
+            sites = [x for x in self.group_callers[g] if x[0] not in self.barred]
+            own = [(c, i) for c, i in sites if self.targets(c, i) and (c, i) not in self.open]     # calls of the project: by position
+            self.split[g] = sites, own, set(sites) - set(own)
+        sites, own, others = self.split[g]
         self.given(own, k, cost)
-        for c, i in set(sites) - set(own):
+        for c, i in others:
             step = cost + STEP["caller"] + 0.5 * math.log2(len(sites))
             part = "through", c, i
             if self.was_read(part, step):
@@ -2524,15 +2549,19 @@ class FlowGraph(JdkTyping):
 
     def changes(self, place, direct, cost, up):
         extra = 0.25 * math.log2(1 + len(direct))
-        for m, atoms, ctrl, _, line, *weak in direct:
+        up = up if place[0] == "L" else True
+        for change in direct:
+            m, atoms, ctrl, _, line, *weak = change
             step = cost + extra + (STEP["library"] if weak else 0)         # a change that only may happen is farther
-            self.touch(m, step)
-            self.atoms(m, atoms, step, up if place[0] == "L" else True)
-            self.conditions(m, ctrl, step, up if place[0] == "L" else True)
-            self.preceding(m, line, step, up if place[0] == "L" else True)
+            part = "change", id(change), up                                # one change can belong to thousands of fields
+            if not self.was_read(part, step):
+                self.touch(m, step)
+                self.atoms(m, atoms, step, up)
+                self.conditions(m, ctrl, step, up)
+                self.preceding(m, line, step, up)
+                self.read[part] = step
             if place[0] == "F" and not self.constant_of_own_class(m, place[1][0], atoms, ctrl):
                 self.push(("E", m), step + STEP["run"])
-        up = up if place[0] == "L" else True
         for m, i, k in self.passed.get(place, ()):
             part = "fills", m, i, k, up
             if self.was_read(part, cost) and self.was_read(("touch", m, i, k), cost + extra):
