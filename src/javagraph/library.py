@@ -41,9 +41,9 @@ class Groups:
                 self.of_method[m].append(self._ids[key])
         return self._ids[key]
 
-    def bundle(self, groups):
-        """Number of the bundle for calls that can run these groups, -1 is an empty one."""
-        groups = tuple(g for g in dict.fromkeys(groups) if g >= 0)
+    def bundle(self, groups, more=()):
+        """Number of the bundle for calls that can run these groups, -1 is an empty one, and more, which are distinct and not empty."""
+        groups = (*(g for g in dict.fromkeys(groups) if g >= 0 and g not in more), *more)
         if groups not in self._bundle_ids:
             self._bundle_ids[groups] = len(self.bundles)
             self.bundles.append([])
@@ -73,7 +73,7 @@ class Library:
         self._annotated = self._annotation_classes()
         self._on_objects, self._entries, self._elements, self._implied, self._single = {}, {}, {}, {}, {}
         self._object_group, self._entry_groups, self._library_objects = {}, {}, {}
-        self._bundle_of_held, self._group_by_name = {}, {}
+        self._entries_of_held, self._bundle_of_held, self._group_by_name = {}, {}, {}
         self._known_methods = None
         self._marks_overrides = [any(self.project.methods[m].is_override for m in self.project.methods_of(t)) for t in range(len(self.project.types))]
         self.serializable = [t for t, names in enumerate(self.names.library_supers) if names & {"Serializable", "Externalizable"}]
@@ -240,7 +240,7 @@ class Library:
         """Group of the methods that a ("text", object) or ("elements", object) source runs, -1 when there are none."""
         key = (m, source)
         if key not in self._implied:
-            self._implied[key] = self.groups.id_of(self._texts(m, source[1]) if source[0] == "text" else self._elements_of(m, source[1]))
+            self._implied[key] = self.groups.id_of(self._texts(m, source[1])) if source[0] == "text" else self._elements_of(m, source[1])
         return self._implied[key]
 
     def _texts(self, m, shape):
@@ -267,14 +267,14 @@ class Library:
         return out
 
     def _elements_of(self, m, shape):
-        """Methods that a for-each loop over the object runs."""
+        """Group of the methods that a for-each loop over the object runs, -1 when there are none."""
         name, _, scope = self.types.type_of(m, shape)
         if not name or name.endswith("[]"):
-            return []
+            return -1
         held = self._held_by(m, shape)
         key = (name, scope, tuple(held))                    # many loops go over the same type
         if key not in self._elements:
-            self._elements[key] = list(dict.fromkeys(self._find_elements(self.names.class_named(name, scope, m), name, scope, held)))
+            self._elements[key] = self.groups.id_of(dict.fromkeys(self._find_elements(self.names.class_named(name, scope, m), name, scope, held)))
         return self._elements[key]
 
     def _find_elements(self, t, name, scope, held):
@@ -324,9 +324,11 @@ class Library:
 
     def _bundle_of(self, groups, held):
         """Bundle of the groups and of the entries of the classes that the library object holds. Many calls have the same list of such classes."""
+        if id(held) not in self._entries_of_held:
+            self._entries_of_held[id(held)] = dict.fromkeys(g for g in map(self._entry_group, held) if g >= 0)
         key = tuple(groups), id(held)
         if key not in self._bundle_of_held:
-            self._bundle_of_held[key] = self.groups.bundle([*groups, *map(self._entry_group, held)])
+            self._bundle_of_held[key] = self.groups.bundle(groups, self._entries_of_held[id(held)])
         return self._bundle_of_held[key]
 
     def _run_during(self, m, i, call):
