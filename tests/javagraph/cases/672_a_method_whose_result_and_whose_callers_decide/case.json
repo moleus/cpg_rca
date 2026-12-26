@@ -1,0 +1,1 @@
+{"feature": "a method that is reached by its result first and by its callers later", "comment": "the result of open gives the logged value; the object that the other caller gives decides whether open comes to the log line"}
