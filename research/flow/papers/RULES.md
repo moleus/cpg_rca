@@ -71,3 +71,17 @@ because the published methods are not trained and our ranker is.
    The same count is printed for the bugs of these projects with the numbers that existed then (version 1.x). The bugs are not exactly the same (some were withdrawn).
 4. Ochiai from the new table of tests must agree with Ochiai from the old records.
 A bug without a result is named and left out of the comparison of this method.
+
+## Result on the frozen graph f956a61 (2026-12-26)
+
+Runs: published methods 51891090637, PRFL and SBEST 51876482157 (parts 0 to 4) and 51891118920 (5 to 9), our tables 51873863960, `ran.*` and distances 51888346813, methods of every test 51848667249. 818 of 818
+bugs, no bug without a result. The tables are in `RESULT.txt`.
+
+- P1 holds: 246 of 711 in the first 5 against 94 to 159, best variant 171 (`bluir-logs`). P2 holds: 436 against 277 to 339. No verdict changes when equal scores stand in random order.
+- P2 says nothing about the graph: our ranker without the graph has 436 as well. The registered expectation for P2 was wrong.
+- The earlier graph (a9cd958, our tables of e859814) had 260 and 437; P1 and P2 held there too.
+- Causes three or more steps away, 282 bugs, 10 % of the methods write a line: 41 against 30 at most, not shown (by project p >= 0.17). These groups were a description, not a claim.
+- Failing line in the code of the project, 136 bugs: 27, a plain breadth-first slice on the same pruned graph 32, not shown to differ (p = 0.36).
+- Check against PRFL, 341 of its 357 bugs: Ochiai 87/153/184 against 73/172/215, with PRFL 105/171/205 against 104/195/244. The journal paper of the same authors (table 10) has 72/161/205 for these five projects.
+  First 1 is not lower, first 5 is about 6 points lower. Up to 16 bugs of this are the withdrawn ones, the rest is not explained. No tolerance was set before.
+- `last.py` takes the failing tests off the number of normal runs twice, see `corrected` in `run.py`. On the earlier graph the right share gives 430 instead of 437 (`ran.tsugn`) and 263 instead of 265 (`logs10.tsupgln`).
