@@ -107,7 +107,8 @@ class Calls:
         return []
 
     def _library_has(self, t, name):
-        return any(p.full and self.types.jdk.jdk.methods(p.full, name) for p in self.names.library_parents(t))
+        """An instance method: a static method of an interface such as List.of is not inherited (JLS 8.4.8)."""
+        return any(not x.is_static for p in self.names.library_parents(t) if p.full for x in self.types.jdk.jdk.methods(p.full, name))
 
     def _static_imports(self, file, name, arity):
         members, wildcard = self.project.static_imports[file]

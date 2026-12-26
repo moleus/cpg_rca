@@ -1,0 +1,1 @@
+{"feature": "of() in the initializer of an anonymous ArrayList, the class around has a static of()", "comment": "List.of is not inherited (JLS 8.4.8), so the call is the method around"}
