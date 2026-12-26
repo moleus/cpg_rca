@@ -71,3 +71,9 @@ A new error needs a minimal program that is proven by execution. An error of the
 8. Check: the result was lost when a process pool of Python hung; every bug is a process of its own now.
 9. Check: `super.put(x)` and a condition on a line of its own had no element.
 10. Check: a class of the tests of Closure is loaded from another place and is not recorded; when such a method is in the stack trace, its calls count as possible.
+
+## Causes
+
+`causes.py RESULT.json ...` groups every lost pair and mutant by cause. Its rules were written by hand after the results, so they hold for these results only.
+`programs/D01` to `D16` are minimal programs, one for each cause that a program can show; `programs/check.sh PYTHON [FLOW_DIR]` proves their marks by execution and then asks the graph.
+A probe that corrects the cause in a copy of the graph confirmed D01 (Jsoup-8, 16, 33), D13 (Compress-1), D14 (JxPath-12) and D15 (Jsoup-8) on the real mutants. The first reading of Jsoup-8 was wrong: it has D01 and D15 one after the other. Causes without a probe are read from the code.
