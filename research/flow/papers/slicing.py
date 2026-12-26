@@ -17,14 +17,16 @@ Differences:
   (section 4.1).
 - A base pointer that the same statement also uses as a value is taken as a base pointer. The index of an array is taken as a value. An array and its elements are one place.
 - full goes back from a called method only to the call that it came from (S. Horwitz, T. Reps, D. Binkley, 1990), as FlowGraph does; thin is context-insensitive (section 5.2).
-- full has the dependences on calls that could have ended with an exception, thin does not.
+- full has the dependences on what could have ended with an exception before (calls, operators, class initializers), thin does not.
+- full follows every dependence that the walk of FlowGraph follows, each as one step. What only may happen (a library may change what it is given) is an explanation in thin.
 - In section 6.1 the authors chose by hand which control dependences a reader follows. Nobody can do this for 818 bugs, thin and wider stand in for it.
 """
 
 import heapq
 import itertools
 
-from javafacts import F_CLINIT, M_FLAGS, M_NAME
+from flowgraph import ENDLESS, QUIET, THIS
+from javafacts import F_CLINIT, M_FLAGS, M_NAME, M_PARAMS
 
 LEVEL = 10 ** 6                       # one explanation is more than any number of steps
 LOOKUP = {"get", "elementAt", "charAt", "remove", "getOrDefault", "getProperty"}
@@ -53,12 +55,14 @@ class Slice:
         self.g, self.thin, self.only, self.barred = graph, kind != "full", only, barred
         self.other = {"full": 1, "thin": None, "wider": LEVEL + 1}[kind]
         self.best, self.heap, self.cost, self.order, self.left = {}, [], {}, {}, {}
-        self.number, self.done, self.callers = itertools.count(), {}, {}
+        self.number, self.done, self.callers, self.before = itertools.count(), {}, {}, {}
 
-    def run(self, starts):
-        """starts: [(method, line, ...)]. Returns {method: distance}."""
-        for mid, line, *_ in starts:
-            self.seed(mid, line)
+    def run(self, starts, known=None, budget=float("inf")):
+        """starts, known: as in FlowGraph.slice, (method, line, whole line or only its conditions, ...) and the caller of a method that a stack names. Every start has distance 0.
+        budget: the search stops after so many nodes. Returns {method: distance}."""
+        self.g.known, self.g.barred, self.g.real, self.budget = known or {}, self.barred, None, budget
+        for mid, line, *rest in starts:
+            self.seed(mid, line, not rest or rest[0])
             s = self.g.s
             for other in s.type_methods[s.m_type[mid]].get(s.m(mid)[M_NAME], ()) if not line else ():      # it may be another method with this name
                 if other != mid and not s.m(other)[M_FLAGS] & F_CLINIT:
@@ -73,9 +77,10 @@ class Slice:
         return self.cost
 
     def search(self):
-        while self.heap:
+        while self.heap and self.budget > 0:
             d, _, node = heapq.heappop(self.heap)
             if d == self.best[node]:
+                self.budget -= 1
                 getattr(self, "go_" + node[0])(d, *node[1:])
 
     def queue(self):
@@ -96,6 +101,8 @@ class Slice:
 
     def group_sites(self, g):
         """Calls that can run a method of the group."""
+        if self.only is None and not self.barred:
+            return self.g.group_callers[g]                      # no second list of the calls of a large project
         if g not in self.callers:
             self.callers[g] = [x for x in self.g.group_callers[g] if x[0] not in self.barred and (self.only is None or x[0] in self.only)]
         return self.callers[g]
@@ -110,17 +117,36 @@ class Slice:
         size = min((s.end - s.start for s in spots), default=0)
         return [s for s in spots if not line or s.end - s.start == size]
 
-    def seed(self, mid, line):
-        F = self.g.facts(mid)
+    def seed(self, mid, line, whole=True):
         self.touch(mid, 0)
         for s in self.spots(mid, line):
-            self.use(mid, s.atoms, 0, True)
+            if whole:
+                self.use(mid, s.atoms, 0, True)
             self.control(mid, s.ctrl, 0, True)
+        self.preceding(mid, line or ENDLESS, 0, True)
         if self.other:
-            for i, c in F.calls.items():
-                if not line or c.line < line:
-                    self.raised(mid, i, self.other - 1, True)
             self.push(("E", mid), 0)
+
+    def preceding(self, mid, line, d, up):
+        """The statement at distance d runs only when nothing before it in the method, or in a loop around it, ends with an exception."""
+        if not self.other or self.only is not None and mid not in self.only:
+            return
+        F, d = self.g.facts(mid), d + self.other - 1
+        line = max([line] + [last + 1 for first, last in F.loops if first <= line <= last])
+        seen = self.before.setdefault(mid, [])
+        done = max((x for x, at in seen if at <= d), default=0)
+        if line <= done:
+            return
+        seen[:] = [(x, at) for x, at in seen if x > line or at < d] + [(line, d)]
+        for i, c in F.calls.items():
+            if done <= c.line < line:
+                self.raised(mid, i, d, up)
+                if c.name != "<init>":
+                    self.use(mid, c.recv, d, up)
+        for x in F.risky:
+            if done <= x.line < line:
+                self.use(mid, x.atoms, d, up)
+                self.control(mid, x.ctrl, d + 1 - self.other, up)
 
     # ---------- one statement ----------
     def use(self, mid, atoms, d, up, left=()):
@@ -136,23 +162,59 @@ class Slice:
             if a[0] == "v":
                 self.push(("L", mid, a[1], up), d + step)
             elif a[0] == "f":
-                p = g.place(mid, a[1], a[2])
-                if p:
+                for p in g.places(mid, a[1], a[2]):
                     self.push(("F", p[1]) if p[0] == "F" else ("L", p[1], p[2], True), d + step)
             elif a[0] == "c":
                 self.call(mid, a[1], d + step - 1, up)
             elif a[0] == "x":
                 for i in a[1]:
                     self.raised(mid, i, d + step - 1, up)
-                    if i in g.facts(mid).calls and (not g.targets(mid, i) or (mid, i) in g.open):
+                    c = g.facts(mid).calls.get(i)
+                    if c and self.thin and (not g.targets(mid, i) or (mid, i) in g.open):
                         self.call(mid, i, d + step - 1, up)
+                    if c and self.other:                                        # an exception can start anywhere below, in an operator or in a library
+                        self.use(mid, c.recv.union(*c.args), d + self.other - 1, up)
+                        self.control(mid, c.ctrl, d, up)
+                        for t in g.targets(mid, i) + [m for k in g.lib.get((mid, i), ()) if g.can_fail_in(k) for m in g.groups[k]]:
+                            if g.can_fail(t):
+                                self.push(("Z", t), d + self.other)
             elif a[0] in "si":
                 k = g.implied(mid, a)
+                if a[0] == "s":
+                    self.components(mid, a[1], d + step)
                 if k >= 0:
                     self.push(("G", k), d + step + (a[0] == "s"))              # text is made by the library, elements by the loop itself
             elif a[0] == "l" and self.other:
                 for t in g.targets(mid, a[1]):
                     self.push(("U", t, a[2]), d + self.other)
+            elif a[0] == "d" and self.other:                                    # the code of a lambda runs when somebody calls it
+                self.entered_from(g.invocations.get((mid, a[1]), ()), d)
+
+    def components(self, mid, shape, d):
+        """The library reads every field of a record and of the records in it."""
+        g = self.g
+        name, args, at = g.typed(mid, shape)
+        todo = [u for n in [name] + [a[0] for a in args] if n and at >= 0 for t in [g.named(n, at, mid)] if t >= 0 for u in g.tree(t)]
+        seen = set()
+        while todo:
+            u = todo.pop()
+            if u not in seen and g.s.type_facts(u)[1] == "record":
+                for field, written in g.s.type_facts(u)[5].items():
+                    self.push(("F", (u, field)), d + 1)
+                    t = g.named(written, u) if written else -1
+                    todo += g.tree(t) if t >= 0 else []
+            seen.add(u)
+
+    def kept_by_parent(self, mid, i, c, d):
+        """A new object, or a library method called on this, gives what inherited library methods put into the object."""
+        g = self.g
+        if c.name == "<init>":
+            tid = g.type_of(mid, c.where) if c.where not in ("", "^") else -1
+        else:
+            tid = g.s.m_type[mid] if g.on_this(mid, i, c) else -1
+        for u in g.line(tid) if tid >= 0 else ():
+            if (u, THIS) in g.writers or ("F", (u, THIS)) in g.passed:
+                self.push(("F", (u, THIS)), d + 1)
 
     def control(self, mid, ctrl, d, up):
         if self.other:
@@ -168,6 +230,10 @@ class Slice:
         if c is None:
             return
         ts = g.targets(mid, i)
+        self.kept_by_parent(mid, i, c, d)
+        if c.name not in QUIET and (not ts or (mid, i) in g.open):
+            for x in c.shapes + (c.where,):
+                self.components(mid, x, d)
         if not self.thin:
             self.use(mid, c.recv.union(*c.args), d, up)
         else:
@@ -193,31 +259,56 @@ class Slice:
         if self.again("raised", mid, i, up, d):
             return
         g = self.g
-        ts = [t for t in g.targets(mid, i) if g.raises(t)]
-        for t in ts:
+        ts, c = g.targets(mid, i), g.facts(mid).calls.get(i)
+        found = [t for t in ts if g.raises(t)] + [m for k in g.run_raising(mid, i) for m in g.groups[k] if g.raises(m)]
+        for t in found:
             self.push(("X", t), d + 1)
-        if ts and not self.thin:
-            c = g.facts(mid).calls[i]
+        if not self.other:
+            return
+        for t in ts:
+            if g.s.m_type[t] != g.s.m_type[mid]:
+                self.initializers(g.s.m_type[t], d)
+        if self.thin:
+            d += self.other
+        if c and (not ts or (mid, i) in g.open):                                # code without a source can always throw: what it is given decides
+            self.call(mid, i, d, up)
+        if c and (found or not ts or (mid, i) in g.open):
             self.use(mid, c.recv.union(*c.args), d, up)
             self.control(mid, c.ctrl, d, up)
+
+    def initializers(self, tid, d):
+        """A class whose initialization throws is never usable."""
+        for u in self.g.line(tid):
+            for m in self.g.initializers(u):
+                if self.g.raises(m):
+                    self.push(("X", m), d + self.other)
 
     # ---------- statements at distance d ----------
     def go_L(self, d, mid, name, up):
         """Definitions of a variable; for a parameter the arguments of the calls."""
-        F = self.g.facts(mid)
+        g, F = self.g, self.g.facts(mid)
         for x in F.defs.get(name, ()):
+            self.preceding(mid, x.line, d, up)
             self.touch(mid, d)
             self.use(mid, x.atoms, d, up)
             self.control(mid, x.ctrl, d, up)
         self.changes(("L", mid, name), self.g.changed.get((mid, name), ()), d, up)
+        if (mid, name) in g.lambda_params:
+            f, k = g.lambda_params[mid, name]
+            self.given(g.invocations.get((mid, f), ()), k, False, d)
+            for m, atoms in g.walked.get((mid, f), ()):                         # the library gives the lambda what it walks over
+                self.touch(m, d + 1)
+                self.use(m, atoms, d + 1, True)
         if (up or self.thin) and name in F.params:
-            k, last = F.params.index(name), F.params[-1] == name
-            self.given([x for x in self.g.callers.get(mid, ()) if x[0] not in self.barred], k, last, d)
-            for g in self.g.member_of.get(mid, ()):
-                self.push(("P", g, k, last), d)
+            k = F.params.index(name)
+            last = k == len(F.params) - 1 and g.s.m(mid)[M_PARAMS][k].endswith("[]")
+            sites, groups = g.find_sites(mid)
+            self.given(sites, k, last, d)
+            for group in groups:
+                self.push(("P", group, k, last), d)
 
     def given(self, sites, k, last, d):
-        """What these calls pass as parameter k. The last parameter can take several arguments."""
+        """What these calls pass as parameter k. last: the parameter takes all arguments that follow."""
         for m, i in sites:
             if self.again("argument", m, i, k, last, d):
                 continue
@@ -228,7 +319,13 @@ class Slice:
                     self.use(m, a, d, True)
 
     def go_P(self, d, g, k, last):
-        self.given(self.group_sites(g), k, last, d)
+        for m, i in self.group_sites(g):
+            if self.g.targets(m, i) and (m, i) not in self.g.open:
+                self.given([(m, i)], k, last, d)
+            elif not self.again("through", m, i, d) and i in self.g.facts(m).calls:       # a library calls back with something of what it got
+                c = self.g.facts(m).calls[i]
+                self.touch(m, d)
+                self.use(m, c.recv.union(*c.args), d, True)
 
     def go_F(self, d, field):
         """Statements that write a field, or change the object in it."""
@@ -237,25 +334,28 @@ class Slice:
     def changes(self, place, direct, d, up):
         g = self.g
         heap = place[0] == "F"
-        for m, atoms, ctrl, *inside in direct:
-            self.touch(m, d)
-            self.use(m, atoms, d, up or heap, () if inside or not self.thin else self.object_of(m, atoms))
-            self.control(m, ctrl, d, up or heap)
-            if heap and self.other:
-                self.push(("E", m), d)
+        for m, atoms, ctrl, inside, line, *weak in direct:
+            if weak and self.thin and not self.other:
+                continue
+            step = d + self.other if weak and self.thin else d
+            self.touch(m, step)
+            self.use(m, atoms, step, up or heap, () if inside or not self.thin else self.object_of(m, atoms))
+            self.control(m, ctrl, step, up or heap)
+            self.preceding(m, line, step, up or heap)
+            if heap and self.other and not g.constant_of_own_class(m, place[1][0], atoms, ctrl):
+                self.push(("E", m), step)
         for m, i, k in g.passed.get(place, ()):
             if self.only is not None and m not in self.only:
                 continue
             for t in g.targets(m, i):
                 if g.fills(t, k):
-                    if self.thin:
-                        self.push(("M", t, k), d)
+                    self.push(("M", t, k), d if self.thin else d + 1)
+                    if self.thin and not self.other:
                         continue
-                    c = g.facts(m).calls[i]
-                    self.touch(m, d)
-                    self.push(("M", t, k), d + 1)
-                    self.use(m, frozenset().union(*c.args), d, up or heap)
-                    self.control(m, c.ctrl, d, up or heap)
+                    c, step = g.facts(m).calls[i], d + self.other if self.thin else d
+                    self.touch(m, step)
+                    self.use(m, (c.recv if len(g.targets(m, i)) > 1 else frozenset()).union(*c.args), step, up or heap)
+                    self.control(m, c.ctrl, step, up or heap)
 
     def object_of(self, mid, atoms):
         """Base pointers on the left side of the writes a.b = c that have these atoms."""
@@ -268,11 +368,15 @@ class Slice:
     def go_M(self, d, mid, k):
         """Statements that put something into the object passed as parameter k."""
         g, ps = self.g, self.g.facts(mid).params
+        if not self.thin:
+            self.touch(mid, d)
         if ps:
             p = ps[min(k, len(ps) - 1)]
             self.changes(("L", mid, p), g.changed.get((mid, p), ()), d, False)
             for f in g.kept(mid, p):
-                self.changes(("F", f), [w for w in g.writers[f] if len(w) > 3], d + 1, True)
+                if self.thin and self.other:
+                    self.touch(mid, d + self.other)                             # the method keeps the object in a field
+                self.changes(("F", f), [w for w in g.writers[f] if w[3]], d + 1, True)
 
     def go_R(self, d, mid):
         """The return statements of a method."""
@@ -280,6 +384,7 @@ class Slice:
         for x in g.facts(mid).returns:
             if x.atoms != frozenset([("t",)]) or x.ctrl:
                 self.touch(mid, d)
+            self.preceding(mid, x.line, d, False)
             self.use(mid, x.atoms, d, False)
             self.control(mid, x.ctrl, d, False)
             if g.outside(g.s.m_type[mid]):                                     # the library gets the object and calls it
@@ -298,6 +403,21 @@ class Slice:
             self.control(mid, x.ctrl, d, False)
         for i in F.calls:
             self.raised(mid, i, d, False)
+        for t in self.g.implicit.get(mid, ()):                                 # field initializers and the constructor of the superclass
+            if self.g.raises(t):
+                self.push(("X", t), d + 1)
+
+    def go_Z(self, d, mid):
+        """Inside a try: what a library or an operator anywhere below throws comes to the catch."""
+        self.go_X(d, mid)
+        F = self.g.facts(mid)
+        for x in F.risky:
+            self.use(mid, x.atoms, d, False)
+            self.control(mid, x.ctrl, d, False)
+        for i in F.calls:
+            for t in self.g.targets(mid, i) if i not in F.swallowed[0] else ():
+                if self.g.can_fail(t):
+                    self.push(("Z", t), d + 1)
 
     def go_G(self, d, g):
         for m in self.g.groups[g]:
@@ -314,13 +434,19 @@ class Slice:
     def go_E(self, d, mid):
         """The method runs because somebody calls it. d is the distance of its own statement."""
         g = self.g
-        sites = [x for x in g.callers.get(mid, ()) if x[0] not in self.barred]
-        groups = g.member_of.get(mid, ())
+        if not g.s.m(mid)[M_FLAGS] & F_CLINIT:
+            self.initializers(g.s.m_type[mid], d)
+        sites, groups = g.find_sites(mid)
         if not sites and not groups and mid in g.entered:
             sites = [x for x in g.outer_calls[g.entered[mid]] if x[0] not in self.barred]
         self.entered_from(sites, d)
         for k in groups:
             self.push(("K", k), d)
+        for m, ctrl in g.loaders.get(mid, ()):                                 # the first use of a class runs its initializer
+            if m not in self.barred:
+                self.touch(m, d + self.other)
+                self.control(m, ctrl, d + self.other, True)
+                self.push(("E", m), d + self.other)
 
     def go_K(self, d, g):
         self.entered_from(self.group_sites(g), d)
@@ -329,11 +455,18 @@ class Slice:
         for m, i in sites:
             if self.again("site", m, i, d):
                 continue
-            c = self.g.facts(m).calls.get(i)
-            self.touch(m, d + self.other)
+            c, step = self.g.facts(m).calls.get(i), d + self.other
+            self.touch(m, step)
             if c:
-                self.control(m, c.ctrl, d + self.other, True)
-            self.push(("E", m), d + self.other)
+                self.control(m, c.ctrl, step, True)
+                self.preceding(m, c.line, step, True)
+                if len(self.g.targets(m, i)) > 1:                              # the class of the object chooses the method
+                    self.use(m, c.recv, step, True)
+            elif i < 0 and m in self.g.hidden_at:                              # a call that the language makes
+                ctrl, line = self.g.hidden_at[m]
+                self.control(m, ctrl, step, True)
+                self.preceding(m, line, step, True)
+            self.push(("E", m), step)
 
     def go_U(self, d, mid, k):
         """The object passed as parameter k is code: who runs it."""

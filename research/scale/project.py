@@ -36,11 +36,13 @@ import flowgraph
 import javafacts
 import observe
 from javafacts import F_ABSTRACT, F_FIELD, M_END, M_FLAGS, M_NAME, M_START, VOCAB, tokens
+from papers.slicing import Slice
 from snapshot import Snapshot, production
 
 HERE = Path(__file__).parent
 JIRA = "https://issues.apache.org/jira/rest/api/2/search?"
 MAX_TRUTH = 10
+WALK_NODES = 60000
 
 
 def git(repo, *args, **kw):
@@ -302,12 +304,13 @@ def save_graph(path, case, truth):
 
 
 def value_flow(snap, case, flows, bits):
-    """Columns v_*: distance of every method along the dependences of the observed lines. The nearest 300 methods join the pool as bit 16."""
+    """Columns v_*: distance of every method along the dependences of the observed lines. The nearest 300 methods join the pool as bit 16.
+    v_queue and v_level: place and distance in the plain breadth-first slice from the same lines (papers/slicing.py); they do not change the pool."""
     starts, known = flowgraph.starts_of(*case.seen)
-    near, forgotten, place = (np.full(case.n, 99, np.float32) for _ in range(3))
+    near, forgotten, place, queue, level = (np.full(case.n, 99, np.float32) for _ in range(5))
     if starts:
         graph = flowgraph.FlowGraph(snap, flows)
-        cost = graph.slice(starts, known, limit=14.0, budget=60000)
+        cost = graph.slice(starts, known, limit=14.0, budget=WALK_NODES)
         for m, c in cost.items():
             near[m] = c
         for m, c in graph.silent().items():
@@ -317,7 +320,20 @@ def value_flow(snap, case, flows, bits):
             place[m] = math.log1p(i)
         for c, m in order[:300]:
             bits[m] |= 16
-    return {"v_near": near, "v_forgotten": forgotten, "v_place": place, "v_any": np.minimum(near, forgotten)}
+        graph.best = graph.link = graph.heap = None              # the slice takes the memory of the finished walk
+        t0, before = time.time(), peak()
+        search = Slice(graph)
+        steps = search.run(starts, known, WALK_NODES)
+        places = search.queue()
+        queue[:], level[:] = math.log2(len(places)) + 1, max(steps.values()) + 1
+        for m, i in places.items():
+            queue[m], level[m] = math.log2(1 + i), steps[m]
+        print("slice", len(places), "of", case.n, "methods,", len(search.best), "nodes,", round(time.time() - t0, 2), "s, peak of the process", before, "->", peak(), "MB", flush=True)
+    return {"v_near": near, "v_forgotten": forgotten, "v_place": place, "v_any": np.minimum(near, forgotten), "v_queue": queue, "v_level": level}
+
+
+def peak():
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss >> 10
 
 
 def run(name, worker, cases, repo, history, past, evolved, changes, out, graphs, flow):
@@ -400,7 +416,7 @@ def run(name, worker, cases, repo, history, past, evolved, changes, out, graphs,
             print("FAILED", c["key"], file=sys.stderr)
             traceback.print_exc()
         if number % 20 == 0:
-            print(name, worker, number, len(cases), c["key"], round(time.time() - t0, 1), "s", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss >> 10, "MB", flush=True)
+            print(name, worker, number, len(cases), c["key"], round(time.time() - t0, 1), "s", peak(), "MB", flush=True)
     if writer:
         writer.close()
     print("worker", worker, "done", tables, "failures", failures, flush=True)

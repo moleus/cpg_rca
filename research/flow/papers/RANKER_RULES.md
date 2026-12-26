@@ -32,3 +32,13 @@ E2. `turnqueue` better than `flow`: expected 0 to +150 bugs, less certain. The f
 the first 10; where the text names the cause the slice only takes places away.
 If both hold, C1 is taken, because it keeps one list; C2 only if it is better than C1 by the same tests. If neither holds, the ranker stays as it is.
 The expected sizes are guesses from Defects4J and not a calculation. The 136 bugs are used up for this question: a gain on them after the change proves nothing.
+
+## How the two columns are computed, fixed before the first table was made (2026-12-26)
+
+- Starts are those of the flow columns (`flowgraph.starts_of`), all at distance 0, no barred methods. Of a stack frame that is not the top one only its conditions are read, and a caller that the stack names is
+  the only caller of that method, as in the walk of `flow`.
+- The slice follows every dependence that the frozen graph f956a61 follows, each as one step. On the 496 conformance programs and on the 20 quick bugs of Defects4J it reaches the same methods as the walk
+  of the graph without its limits. Inside the pruned set Jsoup-24 and Lang-64 have one method less; in Jsoup-24 its only way leads through a call in a method that did not run, Lang-64 was not looked at.
+- The search stops after 60,000 nodes, the budget of the flow columns. There is no limit of the distance. No start: 99, as in the other distances.
+- The columns do not change the pool, and the other rankers do not see them.
+- `turnqueue` counts places among the candidates. Methods outside the slice share the last place, the worst one among equals. Like `turnflow` it has no row for a bug without a candidate; such a bug is not found.

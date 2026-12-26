@@ -1,0 +1,60 @@
+name: RCA two changes of the ranker, check
+
+on:
+  push:
+    branches:
+      - research/rca-papers-2026-12-25
+    paths:
+      - research/flow/papers/QUEUE_CHECK
+
+permissions:
+  contents: read
+
+env:
+  PYTHONHASHSEED: '0'
+  PYTHONUNBUFFERED: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OLD: f2bfd73
+
+jobs:
+  # The present columns and rankers with the code before the change and with the code after it, on bugs of two development projects.
+  same:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - run: python research/scale/test_train.py
+      - uses: actions/cache@v4
+        with:
+          path: work/jira
+          key: jira-v1-queue-check
+      - run: |
+          mkdir old
+          git archive "$OLD" research/scale research/flow | tar -x -C old
+          for p in "zookeeper 40 4" "kafka 24 2"; do
+            set -- $p
+            for side in old new; do
+              top=$([ $side = old ] && echo old/ || echo '')
+              /usr/bin/time -f "$side $1 %e s, largest process %M KB" python ${top}research/scale/project.py --name $1 --limit $2 --jobs $3 --work work --out $side-tables --flow > $side-$1.log 2>&1 || { tail -40 $side-$1.log; exit 1; }
+              grep -E "FAILED|failures|largest process" $side-$1.log
+            done
+            grep "^slice" new-$1.log
+          done
+      - run: python research/flow/papers/same_tables.py tables old-tables new-tables
+      - run: |
+          for pool in 3 19; do
+            python old/research/scale/train.py --data old-tables --test zookeeper --variants simple flat full flow flatflow --out old-$pool --beyond --save-top 60 --pool $pool
+            python research/scale/train.py --data new-tables --test zookeeper --variants simple flat full flow flatflow flowqueue --out new-$pool --beyond --save-top 60 --pool $pool
+            python research/flow/papers/same_tables.py models old-$pool new-$pool
+          done
