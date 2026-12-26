@@ -18,4 +18,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q -r benchmarks/defects4j/requirements.txt
-      - run: bash .github/verify/profile.sh
+      - uses: actions/checkout@v4
+        with:
+          ref: 391c1dbdf583612f2aed8facb8e4fcc5a748b546
+          path: before
+      - run: gh run download 51759794931 -R moleus/cpg_rca -n fixtures-apache-flink -D packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: bash .github/verify/two.sh

@@ -263,11 +263,13 @@ class Changes:
         self._unsolved, self._front = {}, {}
         self._add_unsolved(called)
         while self._front:
-            self._solving, _ = self._front.popitem()
-            found = self._find_returned(self._solving)
-            if found != self._returned[self._solving]:
-                self._returned[self._solving] = found
-                self._front.update(dict.fromkeys(self._unsolved[self._solving]))
+            front, self._front = self._front, {}
+            for self._solving in front:
+                self._front.pop(self._solving, None)        # it sees what has grown in this round already
+                found = self._find_returned(self._solving)
+                if found != self._returned[self._solving]:
+                    self._returned[self._solving] = found
+                    self._front.update(dict.fromkeys(self._unsolved[self._solving]))
         self._unsolved = None
 
     def _find_returned(self, called):
