@@ -1,0 +1,29 @@
+name: Temporary, random programs
+
+on:
+  push:
+    paths: [.github/verify/RANDOM]
+
+permissions:
+  contents: read
+
+jobs:
+  random:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: f956a61d074e16085dc261aff830538ee76e5d23
+          path: old
+          sparse-checkout: research
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: '21'
+      - run: pip install -q -r src/javagraph/requirements.txt scipy
+      - run: bash .github/verify/random.sh
