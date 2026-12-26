@@ -31,18 +31,7 @@ jobs:
       - run: gh run download 51759794931 -R moleus/cpg_rca -n 'fixtures-d4j-${{ matrix.pack }}' -D packs
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: |
-          previous=frozen
-          for v in "frozen:" "sums:sums" "empty:sums empty" "up:sums empty up" "once:sums empty up once"; do
-            name=${v%%:*}
-            python .github/verify/variant.py old/research code-$name/research ${v#*:}
-            mkdir -p state-$name
-            /usr/bin/time -f "$name %U s %M KB" env BENCH_STATE=$PWD/state-$name python .github/verify/tables.py code-$name/research tables-$name packs/*.zip
-            rm -rf state-$name
-            echo "=== $previous -> $name"
-            python .github/verify/compare_old.py tables-$previous tables-$name
-            previous=$name
-          done
+      - run: bash .github/verify/variants.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
