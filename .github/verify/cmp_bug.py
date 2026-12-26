@@ -48,8 +48,12 @@ for name in sys.argv[3:]:
     failed += n
     print("  language", n, "implicit", {k: v for k, v in o.implicit.items() if v} == {k: v for k, v in g.calls.implicit.items() if v}, "enters", o.enters == g.library.enters, "inner", {k: sorted(v) for k, v in o.inner.items()} == {k: sorted(v) for k, v in g.library.callbacks.items()})
     new, old = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
-    for pl, cs in g.changes.of_place.items():
-        for c in cs: new[tuple(pl)[:2] + (pl.kind,)][c.method, c.is_content, len(set(c.sources)), c.conditions, c.line, c.is_possible] += 1
+    of_place, passed = collections.defaultdict(list), collections.defaultdict(list)
+    for pl, ns in g.changes.writes.items(): of_place[pl] += [g.changes.every[n] for n in ns]
+    for pl, us in g.changes.uses_of.items():
+        for u in us: of_place[pl] += [g.changes.every[n] for n in u.changes]; passed[pl] += u.passed
+    for pl, cs in of_place.items():
+        for c in cs: new[tuple(pl)[:2] + (pl.kind,)][c.method, c.effect != "written", len(set(c.sources)), c.conditions, c.line, c.effect == "may change"] += 1
     for kind, table in (("field", o.writers), ("variable", o.changed)):
         for pl, cs in table.items():
             for c in cs:
@@ -57,7 +61,7 @@ for name in sys.argv[3:]:
                 old[pl + (kind,)][c[0], bool(c[3]), len({(z[0], choice[int(z[1][1:])]) if z[0] == "s" and z[1][:1] == "|" else z for z in c[1]}), c[2], c[4], len(c) > 5] += 1
     d = [k for k in set(old) | set(new) if old[k] != new[k]]; failed += len(d)
     print("  changes that differ", len(d), [(k, [(lab(z[0]), z[1:]) for z in old[k] - new[k]], [(lab(z[0]), z[1:]) for z in new[k] - old[k]]) for k in d[:4]])
-    pa = {k: sorted(v) for k, v in o.passed.items() if v}; pb = {(("F", tuple(k)[:2]) if k.kind == "field" else ("L",) + tuple(k)[:2]): sorted(v) for k, v in g.changes.passed.items() if v}
+    pa = {k: sorted(v) for k, v in o.passed.items() if v}; pb = {(("F", tuple(k)[:2]) if k.kind == "field" else ("L",) + tuple(k)[:2]): sorted(v) for k, v in passed.items() if v}
     print("  passed differ", sum(pa.get(k) != pb.get(k) for k in set(pa) | set(pb)))
     o.raises(0); o.can_fail(0); o.filling = o.find_filling()
     print("  raises", len(o.raising ^ g._raising[0]), "fail", len(o.failing ^ g._failing), "fills", len((o.filling or set()) ^ g.changes._filled),

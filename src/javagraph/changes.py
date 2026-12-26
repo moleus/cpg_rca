@@ -11,23 +11,38 @@ from .syntax import CONSTRUCTOR
 from .types import INHERITED_CONTENT, FieldPlace, VariablePlace
 
 
+WRITTEN, CHANGED = "written", "changed"     # another object is put into the field; the content of the object is changed
+MAY_CHANGE = "may change"                   # code without a source gets the object; nothing says that it changes it
+
+
 class Change(NamedTuple):
-    """A place where the value of a variable or a field is changed."""
+    """A place in the code where the value of a variable or a field is changed."""
     method: int
     sources: tuple
     conditions: tuple
     line: int
-    is_content: bool        # the content of the object is changed, not the reference to it
-    is_possible: bool = False       # code without a source gets the object; nothing says that it changes it
+    effect: str
+
+
+class Uses:
+    """What the project does with an object that a set of places holds. Thousands of calls use the same sets."""
+    __slots__ = ("number", "places", "changes", "passed", "called_on")
+
+    def __init__(self, number, places):
+        self.number, self.places = number, places
+        self.changes = []           # numbers of the changes of the content of the object
+        self.passed = []            # [(method, call, argument)]: the object is an argument there
+        self.called_on = []         # [(method, call)] on the object
 
 
 class Changes:
     def __init__(self, types, targets):
         self.types, self.targets, self.project = types, targets, types.project
-        self.of_place = defaultdict(list)           # place -> [Change]
-        self.passed = defaultdict(list)             # place -> [(method, call, argument)]: the object is an argument there
-        self.called_on = defaultdict(list)          # field -> [(method, call)] on the object in the field
-        self._holders, self._returned = {}, {}
+        self.every = []                             # number -> Change
+        self.writes = defaultdict(list)             # field -> numbers of its assignments
+        self.uses = []                              # number -> Uses
+        self.uses_of = defaultdict(list)            # place -> Uses of the sets with it
+        self._uses_of_set, self._uses_of_holder, self._holders, self._returned, self._filled_by = {}, {}, {}, {}, {}
         self._unsolved = None                       # methods whose answers in _returned are not finished
         self._put = defaultdict(list)               # field -> [(method, holders of the object that is put there)]
         for m, values in enumerate(self.project.values):
@@ -38,62 +53,77 @@ class Changes:
         for m, values in enumerate(self.project.values):
             self._read_method(m, values)
         self._holders.clear()                       # large, and rarely needed again
+        self._uses_of_holder.clear()
+
+    def is_changed(self, place):
+        return place in self.writes or any(uses.changes or uses.passed for uses in self.uses_of.get(place, ()))
+
+    def is_content_changed(self, place):
+        return any(uses.changes for uses in self.uses_of.get(place, ()))
 
     # ---------- changes ----------
+    def _add(self, changed, *change):
+        """changed: lists that get the number of the new change."""
+        for numbers in changed:
+            numbers.append(len(self.every))
+        if changed:
+            self.every.append(Change(*change))
+
+    def _uses_of_places(self, places):
+        places = frozenset(places)
+        if places not in self._uses_of_set:
+            uses = self._uses_of_set[places] = Uses(len(self.uses), places)
+            self.uses.append(uses)
+            for place in places:
+                self.uses_of[place].append(uses)
+        return self._uses_of_set[places]
+
+    def _uses(self, m, holder):
+        """Uses of the object in the variable, field or call."""
+        key = (m, holder)
+        if key not in self._uses_of_holder:
+            self._uses_of_holder[key] = self._uses_of_places(self.holders(m, holder))
+        return self._uses_of_holder[key]
+
     def _read_method(self, m, values):
         for w in values.writes:
-            change = Change(m, w.sources, w.conditions, w.line, False)
-            for place in self.types.places(m, ("field", w.owner, w.name)):
-                self.of_place[place].append(change)
+            self._add([self.writes[place] for place in self.types.places(m, ("field", w.owner, w.name))], m, w.sources, w.conditions, w.line, WRITTEN)
         for s in values.stores:
-            change, itself = Change(m, s.sources, s.conditions, s.line, True), VariablePlace(m, s.holder[1])
-            for place in self.holders(m, s.holder):
-                if place != itself or s.holder[1] in values.params:     # another local variable has the store as an assignment
-                    self.of_place[place].append(change)
+            uses, itself = self._uses(m, s.holder), VariablePlace(m, s.holder[1])
+            if itself in uses.places and s.holder[1] not in values.params:      # a local variable has the store as an assignment
+                uses = self._uses_of_places(uses.places - {itself})
+            self._add([uses.changes], m, s.sources, s.conditions, s.line, CHANGED)
         for i, call in values.calls.items():
             self._read_call(m, i, call)
 
     def _read_call(self, m, i, call):
-        receivers = self.holders(m, call.receiver_holder) if call.receiver_holder else ()
-        for place in receivers:
-            if isinstance(place, FieldPlace):
-                self.called_on[place].append((m, i))
+        receiver = self._uses(m, call.receiver_holder) if call.receiver_holder else None
+        arguments = [(k, self._uses(m, holder)) for k, holder in enumerate(call.arg_holders) if holder]
+        if receiver:
+            receiver.called_on.append((m, i))
         if self.targets.of(m, i):
-            for k, place in self._held_arguments(m, call):
-                self.passed[place].append((m, i, k))
+            for k, uses in arguments:
+                uses.passed.append((m, i, k))
         if not self.targets.is_library(m, i):
             return
-        names_change = call.name.startswith(CHANGES_RECEIVER)
-        change = Change(m, sum(call.args, ()), call.conditions, call.line, True)
+        add = lambda uses, sources, effect: self._add([x.changes for x in uses], m, sources, call.conditions, call.line, effect)
+        names_change, calls_nothing = call.name.startswith(CHANGES_RECEIVER), call.name in CALLS_NOTHING
+        is_changed = receiver and (call.is_statement or names_change)
+        if is_changed:
+            add([receiver], sum(call.args, ()), CHANGED)
         if self.is_on_this(m, i, call) and (names_change or call.name == CONSTRUCTOR):
-            self.of_place[FieldPlace(self.project.method_type[m], INHERITED_CONTENT)].append(change)
-        if call.is_statement or names_change:
-            for place in receivers:
-                self.of_place[place].append(change)
+            add([self._uses_of_places([FieldPlace(self.project.method_type[m], INHERITED_CONTENT)])], sum(call.args, ()), CHANGED)
         if call.name in FILLS_ARGUMENT:
-            change = change._replace(sources=call.sources)
-            for _, place in self._held_arguments(m, call):
-                self.of_place[place].append(change)
-        if call.name not in CALLS_NOTHING:
-            self._add_possible_changes(m, i, call, () if call.is_statement or names_change else receivers)
-
-    def _add_possible_changes(self, m, i, call, receivers):
-        """Code without a source can change what it is given, whatever its name is."""
-        change = Change(m, (("call", i),), call.conditions, call.line, True, True)
-        if receivers and self._is_changeable(m, call.receiver):
-            for place in receivers:
-                self.of_place[place].append(change)
-        for holder, shape in zip(call.arg_holders, call.arg_shapes) if call.name not in FILLS_ARGUMENT else ():
-            if holder and self._is_changeable(m, shape):
-                for place in self.holders(m, holder):
-                    self.of_place[place].append(change)
+            add([uses for _, uses in arguments], call.sources, CHANGED)
+            arguments = []
+        # Code without a source can change what it is given, whatever its name is.
+        add([uses for k, uses in arguments if not calls_nothing and self._is_changeable(m, call.arg_shapes[k])], (("call", i),), MAY_CHANGE)
+        if receiver and not is_changed and not calls_nothing and self._is_changeable(m, call.receiver):
+            add([receiver], (("call", i),), MAY_CHANGE)
 
     def _is_changeable(self, m, shape):
         name = simple(self.types.type_of(m, shape).name)
         return name not in WIDER and name not in FINAL and name not in IMMUTABLE
-
-    def _held_arguments(self, m, call):
-        return [(k, place) for k, holder in enumerate(call.arg_holders) if holder for place in self.holders(m, holder)]
 
     def is_on_this(self, m, i, call):
         """A call of an inherited library method on the object itself."""
@@ -197,29 +227,35 @@ class Changes:
         params = self.project.values[m].params
         return params[min(k, len(params) - 1)] if params else None
 
-    def fills(self, m, k):
-        """Does the method put something into the object passed as parameter k?"""
-        return (m, self.parameter(m, k)) in self._filled
+    def filled_by(self, uses):
+        """[(method, call, [(called method, k)])]: calls that get the object as an argument and put something into it, as parameter k."""
+        if uses.number not in self._filled_by:
+            found = ((m, i, [(t, k) for t in self.targets.of(m, i) if (t, self.parameter(t, k)) in self._filled]) for m, i, k in uses.passed)
+            self._filled_by[uses.number] = [x for x in found if x[2]]
+        return self._filled_by[uses.number]
 
     @cached_property
     def _filled(self):
         """(method, parameter) that put something into the object, themselves or through a method that they pass it to."""
-        front, givers = [], defaultdict(list)               # givers: parameter -> parameters passed into it
+        found, givers = set(), defaultdict(list)            # givers: parameter -> Uses of the objects that are passed into it
         for m, values in enumerate(self.project.values):
-            for name in values.params:
-                place = VariablePlace(m, name)
-                if place in self.of_place or self.keeps(m, name):
-                    front.append((m, name))
-                for u, i, k in self.passed.get(place, ()):
-                    for t in self.targets.of(u, i):
-                        givers[t, self.parameter(t, k)].append((m, name))
-        found = set(front)
+            found.update((m, name) for name in values.params if self._is_filled_here(m, name))
+        for uses in self.uses:
+            for parameter in {(t, self.parameter(t, k)) for m, i, k in uses.passed for t in self.targets.of(m, i)}:
+                givers[parameter].append(uses)
+        front, done = list(found), set()
         while front:
-            for x in givers.get(front.pop(), ()):
-                if x not in found:
-                    found.add(x)
-                    front.append(x)
+            for uses in givers.get(front.pop(), ()):
+                if uses.number not in done:
+                    done.add(uses.number)
+                    new = {(p.method, p.name) for p in uses.places if isinstance(p, VariablePlace) and p.name in self.project.values[p.method].params} - found
+                    found |= new
+                    front += new
         return found
+
+    def _is_filled_here(self, m, name):
+        place = VariablePlace(m, name)
+        return place in self.writes or self.is_content_changed(place) or bool(self.keeps(m, name))
 
     def keeps(self, m, name):
         """Fields that keep the object of a parameter and whose content is changed through the field."""
@@ -230,4 +266,4 @@ class Changes:
                 return holder == parameter
             return holder[1] in values.calls and parameter in values.calls[holder[1]].arg_holders and not self.targets.of(m, holder[1])
         places = [self.types.place(m, ("field", owner, field)) for owner, field, holders in values.kept if any(map(is_parameter, holders))]
-        return [p for p in places if isinstance(p, FieldPlace) and any(c.is_content for c in self.of_place.get(p, ()))]
+        return [p for p in places if isinstance(p, FieldPlace) and self.is_content_changed(p)]

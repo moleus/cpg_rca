@@ -12,7 +12,7 @@ from .names import Names
 from .syntax import CONSTRUCTOR, STATIC_BLOCK
 from .types import FieldPlace, Targets, Types
 
-MAX_LISTED_TARGETS = 4          # a call with more targets is kept as a group
+MAX_LISTED_TARGETS = 4          # more targets of a call are a group: calls on an object of unknown type have hundreds, and many calls have the same ones
 
 
 class Graph:
@@ -28,6 +28,7 @@ class Graph:
         self.library.read_calls()
         self.groups = self.library.groups
         self.callers = defaultdict(list)            # method -> [(method, call)], call is -1 for what a constructor runs without a written call
+        self.target_group = {}                      # call with many targets -> the group of them
         self._index_callers()
         self.changes = Changes(self.types, self.targets)
         self.classes_loaded = []                    # method -> classes that it can load
@@ -42,7 +43,8 @@ class Graph:
         for m, targets in enumerate(self.targets.of_method):
             for i, ts in enumerate(targets):
                 if len(ts) > MAX_LISTED_TARGETS:
-                    self.groups.add_call((m, i), [self.groups.id_of(ts)])
+                    self.target_group[m, i] = g = self.groups.id_of(ts)
+                    self.groups.add_call((m, i), [g])
                 else:
                     for t in ts:
                         self.callers[t].append((m, i))
@@ -119,20 +121,23 @@ class Graph:
     @cached_property
     def _failing(self):
         """Methods inside which anything can end with an exception: a throw, an operator, a method without a source."""
-        values = self.project.values
+        values, entered = self.project.values, defaultdict(list)
         front = [m for m, v in enumerate(values) if v.can_throw or any(k not in v.swallowed_throws for k in range(len(v.throws)))
                  or any(i not in v.swallowed_calls and not self.targets.of(m, i) for i in v.calls)]
-        return self._passed_on(front, lambda m: ())
+        for (m, i), g in self.target_group.items():
+            if i not in values[m].swallowed_calls:
+                entered[g].append(m)
+        return self._passed_on(front, lambda m: (u for g in self.groups.of_method.get(m, ()) for u in entered.pop(g, ())))
 
     @cached_property
     def _passes_exceptions_to(self):
-        """method -> methods that call it and catch nothing"""
+        """method -> methods that call it and catch nothing, without the calls with many targets"""
         out = defaultdict(list)
         for m, values in enumerate(self.project.values):
             for t in self.calls.implicit.get(m, ()):
                 out[t].append(m)
             for i in values.calls:
-                if i not in values.swallowed_calls:
+                if i not in values.swallowed_calls and (m, i) not in self.target_group:
                     for t in self.targets.of(m, i):
                         out[t].append(m)
         return out
@@ -152,6 +157,11 @@ class Graph:
 
     def can_fail(self, m):
         return m in self._failing
+
+    def can_raise(self, m, i):
+        """Can one of the methods that the call enters end with an exception of the project?"""
+        g = self.target_group.get((m, i))
+        return any(map(self.raises, self.targets.of(m, i))) if g is None else g in self._raising[1]
 
     def groups_run(self, m, i):
         """Groups of methods that a library can run during the call."""

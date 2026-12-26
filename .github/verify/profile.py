@@ -1,6 +1,6 @@
 """Temporary: time and memory of every step. python profile.py REPO LOG [STEP to profile]"""
-import cProfile, gc, os, pstats, resource, sys, time
-sys.path.insert(0, os.getcwd())
+import cProfile, collections, gc, os, pstats, resource, sys, time
+sys.path.insert(0, os.getcwd()); gc.disable()
 from pathlib import Path
 from src.javagraph import graph as G, reading, logs
 from src.javagraph.dependence import Dependences
@@ -32,3 +32,9 @@ d = Dependences(g, obs.stack_callers)
 w = step("walk", lambda: Walk(d, obs.starts)); print("nodes", len(d.nodes), "edges", sum(len(ns) for e in d._edges.values() for _, ns in e[0]), "methods", len(w.cost))
 step("walk again", lambda: Walk(d, obs.starts, only=set(range(len(project.methods)))))
 print("peak", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss >> 10, "children", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss >> 10)
+kinds, pairs = collections.Counter(n[0] for n in d.nodes), collections.Counter()
+for n, x in d._edges.items():
+    for _, ns in x[0]:
+        for y in ns: pairs[d.nodes[n][0], d.nodes[y][0]] += 1
+print(kinds.most_common(12)); print(pairs.most_common(14))
+print("uses", len(g.changes.uses), "places", sum(len(u.places) for u in g.changes.uses), "changes", len(g.changes.every), "in uses", sum(len(u.changes) for u in g.changes.uses))

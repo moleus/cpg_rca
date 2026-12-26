@@ -10,12 +10,18 @@
   SITE m i                 the call that enters a method                 ARGUMENT m i j n       arguments j to n - 1 of that call
   OBJECTS m i              receiver and arguments of a library call      ELEMENTS m i           receiver of a library call that walks over it
   FILLED m k               what the method puts into its parameter k     RUNNER m k             who runs the code passed as parameter k
-  RUN_THERE m i            the code runs where call i is made            START m line whole     the observed line; not whole: only its conditions
+  RUN_THERE m i            the code runs where call i is made            LAMBDA m f             why lambda f of the method runs
+  START m line whole       the observed line; not whole: only its conditions
   GROUP_RESULT g           methods of a group, run by a library          LIBRARY name           the same for objects the library got earlier
   GROUP_EXCEPTION g        project exceptions from a group               GROUP_RUN g            why a method of the group runs
   GROUP_ARGUMENT g k       what it gets as parameter k                   BUNDLE_RESULT b        the groups of a bundle, see library.Groups
   SITES b                  the calls of a bundle                         ARGUMENTS b k          argument k of its calls of the project
-  LIBRARY_OBJECTS b        what its library calls get                    FUNCTION_SITES s       the calls that run a set of functions, see flows.Functions
+  LIBRARY_OBJECTS b        what its library calls get                    TARGET_RESULTS g       results of the methods that a call enters
+  TARGET_FAILURES g        FAILURE of those that can fail                CHANGES u up owner     changes of an object, see changes.Uses
+  PASSED_ON u up           calls that get the object and change it       FUNCTION_SITES s       the calls that run a set of functions, see flows.Functions
+  FUNCTION_ARGUMENTS s k   argument k of these calls                     FUNCTION_ELEMENTS s    what a library walks over to feed the functions
+
+Kinds without a method stand for a list that many nodes share.
 
 `up` is False inside a method entered through its result: its parameters then do not lead to all callers, the call itself has the arguments.
 """
@@ -25,6 +31,7 @@ from bisect import bisect_left
 from collections import defaultdict
 from functools import lru_cache
 
+from .changes import MAY_CHANGE
 from .expressions import SUPER, THIS
 from .graph import Graph
 from .java import CALLS_NOTHING
@@ -36,14 +43,18 @@ RESULT, EXCEPTION, FAILED, FAILURE, CAUGHT, BEFORE = "result", "exception", "fai
 RUN, LOAD, SITE, ARGUMENT, OBJECTS, ELEMENTS, FILLED, RUNNER, RUN_THERE, START = (
     "run", "load", "site", "argument", "objects", "elements", "filled", "runner", "run there", "start")
 GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY = "group result", "group exception", "group run", "group argument", "library"
-BUNDLE_RESULT, SITES, ARGUMENTS, LIBRARY_OBJECTS, FUNCTION_SITES = "bundle result", "sites", "arguments", "library objects", "function sites"
-WITHOUT_METHOD = {FIELD, GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY, BUNDLE_RESULT, SITES, ARGUMENTS, LIBRARY_OBJECTS, FUNCTION_SITES}
+BUNDLE_RESULT, SITES, ARGUMENTS, LIBRARY_OBJECTS = "bundle result", "sites", "arguments", "library objects"
+TARGET_RESULTS, TARGET_FAILURES, CHANGES, PASSED_ON = "target results", "target failures", "changes", "passed on"
+LAMBDA, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS = "lambda", "function sites", "function arguments", "function elements"
+WITHOUT_METHOD = {FIELD, GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY, BUNDLE_RESULT, SITES, ARGUMENTS, LIBRARY_OBJECTS, TARGET_RESULTS,
+                  TARGET_FAILURES, CHANGES, PASSED_ON, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS}
 
 # Cost of one step back. The larger the cost, the weaker the connection.
 TO_CALL = TO_CALLER = TO_FIELD = TO_RUN = TO_TEXT = TO_FILLED = 1.0
 TO_CONDITION, TO_EXCEPTION, TO_EARLIER, TO_LIBRARY = 0.5, 1.5, 2.0, 2.0
 KEY_METHODS = ("equals", "hashCode", "compareTo", "compare")
 LAST_LINE = 10 ** 9
+NO_FIELD, ANY_FIELD = -2, -1        # instead of the class that declares the changed field
 
 
 @lru_cache(None)
@@ -87,9 +98,8 @@ class Dependences:
         self._ids, self._edges = {}, {}
         self._bundles, self._sizes = {}, {}
         self._earlier = {}          # method -> (lines, {line: what can end with an exception there})
-        self._raising_loads = {}    # class -> methods run by its loading that throw
-        self._changes = defaultdict(dict)       # method -> {number of a change: change}
-        self._change_ids = {}
+        self._raising_loads, self._raising_loads_of_group = {}, {}
+        self._constants = {}        # number of Uses -> classes for whose fields some of the changes are constants
         self._has_records = any(t.kind == "record" for t in self.project.types)
 
     def id_of(self, node):
@@ -107,9 +117,6 @@ class Dependences:
             self._BY_KIND[node[0]](self, out, *node[1:])
             found = self._edges[n] = tuple(out.nodes.items()), tuple(out.methods.items())
         return found
-
-    def change(self, m, k):
-        return self._changes[m][k]
 
     # ---------- parts of an edge list ----------
     def _add_sources(self, out, m, sources, step, up):
@@ -155,12 +162,12 @@ class Dependences:
                     component = names.class_named(kind.name, t) if kind.name else -1
                     front += project.descendants(component) if component >= 0 else ()
 
-    def _add_function_sites(self, out, m, f, step):
-        """The calls that run lambda f of the method."""
+    def _of_lambda(self, out, m, f):
         functions = self.graph.functions
         sets = functions.sets_of.get((m, f), ())
+        count = sum(len(functions.calls[held]) for held in sets)
         for held in sets:
-            out.add(step + TO_RUN + spread(sum(len(functions.calls[x]) for x in sets)), FUNCTION_SITES, held)
+            out.add(spread(count), FUNCTION_SITES, held)
 
     def _add_conditions(self, out, m, conditions, step, up):
         for k in conditions:
@@ -171,58 +178,88 @@ class Dependences:
         self._add_sources(out, m, value.sources, step, up)
         self._add_conditions(out, m, value.conditions, step, up)
 
-    def _add_changes(self, out, place, changes, step, up):
-        is_field = isinstance(place, FieldPlace)
-        up, first = up or is_field, step + spread(1 + len(changes), 0.25)
-        for change in changes:
-            at = first + (TO_LIBRARY if change.is_possible else 0)
-            out.add(at, CHANGE, change.method, self._number(change), up)
-            if is_field and not self._is_constant(change, place.owner):
-                out.add(at + TO_RUN, RUN, change.method)
-        for m, i, k in self.graph.changes.passed.get(place, ()):
-            filled = [t for t in self.targets.of(m, i) if self.graph.changes.fills(t, k)]
-            for t in filled:
-                out.add(step + TO_FILLED, FILLED, t, k)
-            if filled:
-                out.reach(first, m)
-                out.add(step + TO_FILLED, PASSED, m, i, up)
+    def _add_changes(self, out, place, step, up, only_content=False):
+        changes, is_field = self.graph.changes, isinstance(place, FieldPlace)
+        writes, every_use, up = () if only_content else changes.writes.get(place, ()), changes.uses_of.get(place, ()), up or is_field
+        first = step + spread(1 + len(writes) + sum(len(uses.changes) for uses in every_use), 0.25)
+        for number in writes:
+            self._add_change(out, number, first, up, place.owner if is_field else NO_FIELD)
+        for uses in every_use:
+            own = place.owner if is_field and place.owner in self._constant_in(uses) else ANY_FIELD if is_field else NO_FIELD
+            is_shared, filled_by = len(uses.places) > 1, changes.filled_by(uses)
+            if is_shared and (uses.changes or filled_by):
+                out.add(first, CHANGES, uses.number, up, own)
+            elif not is_shared:
+                self._of_changes(out, uses.number, up, own, first)
+            if is_shared and filled_by:
+                out.add(step + TO_FILLED, PASSED_ON, uses.number, up)
+            elif not is_shared:
+                self._of_passed_on(out, uses.number, up, step + TO_FILLED)
 
-    def _number(self, change):
-        """The same change is found from every place that holds the object."""
-        key = id(change)
-        if key not in self._change_ids:
-            own = self._changes[change.method]
-            self._change_ids[key] = len(own)
-            own[len(own)] = change
-        return self._change_ids[key]
+    def _add_change(self, out, number, step, up, owner):
+        """owner: class of the changed field, NO_FIELD for a variable."""
+        change = self.graph.changes.every[number]
+        at = step + (TO_LIBRARY if change.effect == MAY_CHANGE else 0)
+        out.add(at, CHANGE, change.method, number, up)
+        if owner != NO_FIELD and self._constant_class(change) != owner:
+            out.add(at + TO_RUN, RUN, change.method)
 
-    def _is_constant(self, change, owner):
-        """A static initializer writes a literal into a field of its own class: whenever the class is loaded, the value is the same."""
+    def _constant_class(self, change):
+        """The class whose static initializer writes a literal, NO_FIELD for other changes. Whenever the class is loaded, its field has the same value."""
         decl = self.project.methods[change.method]
-        return decl.is_initializer and decl.is_static and not change.sources and not change.conditions and self.project.method_type[change.method] == owner
+        is_constant = decl.is_initializer and decl.is_static and not change.sources and not change.conditions
+        return self.project.method_type[change.method] if is_constant else NO_FIELD
+
+    def _constant_in(self, uses):
+        if uses.number not in self._constants:
+            every = self.graph.changes.every
+            self._constants[uses.number] = {self._constant_class(every[number]) for number in uses.changes} - {NO_FIELD}
+        return self._constants[uses.number]
+
+    def _of_changes(self, out, number, up, owner, step=0):
+        changes = self.graph.changes
+        for change in changes.uses[number].changes:
+            self._add_change(out, change, step, up, owner)
+        for m, _, _ in changes.filled_by(changes.uses[number]):
+            out.reach(step, m)
+
+    def _of_passed_on(self, out, number, up, step=0):
+        """The object is an argument of calls that change it."""
+        for m, i, parameters in self.graph.changes.filled_by(self.graph.changes.uses[number]):
+            out.add(step, PASSED, m, i, up)
+            for t, k in parameters:
+                out.add(step, FILLED, t, k)
 
     # ---------- exceptions ----------
     def _add_failure(self, out, m, i, step, up):
         """The call may have ended with an exception."""
-        project, graph = self.project, self.graph
-        targets = self.targets.of(m, i)
-        for t in {project.method_type[t]: None for t in targets}:
-            if t != project.method_type[m]:                 # the first use of a class: its loading may have thrown
-                self._add_loading(out, t, step + TO_EARLIER)
-        if any(map(graph.raises, targets)) or graph.raising_groups(m, i):
+        for t, raising in self._raising_loads_of_call(m, i):
+            if t != self.project.method_type[m]:            # the first use of a class: its loading may have thrown
+                for x in raising:
+                    out.add(step + TO_EARLIER, EXCEPTION, x)
+        if self.graph.can_raise(m, i) or self.graph.raising_groups(m, i):
             out.add(step + TO_EXCEPTION, FAILED, m, i, up)
-        call = project.values[m].calls.get(i)
+        call = self.project.values[m].calls.get(i)
         if call and self.targets.is_library(m, i):          # code without a source can always throw: what it is given decides
             out.add(step + TO_EXCEPTION, CALL, m, i, up)
             self._add_conditions(out, m, call.conditions, step + TO_EXCEPTION, up)
 
-    def _add_loading(self, out, t, step):
-        """A class whose loading throws is never usable: what decides the throw decides every use."""
+    def _raising_load(self, t):
+        """Methods run by the loading of the class that throw. Such a class is never usable: what decides the throw decides every use."""
         if t not in self._raising_loads:
             graph = self.graph
             self._raising_loads[t] = [m for u in self.project.ancestors[t] for m in graph.initializers(u) if graph.raises(m)]
-        for m in self._raising_loads[t]:
-            out.add(step, EXCEPTION, m)
+        return self._raising_loads[t]
+
+    def _raising_loads_of_call(self, m, i):
+        """[(class, methods)] for the classes whose methods the call enters"""
+        g, method_type = self.graph.target_group.get((m, i)), self.project.method_type
+        if g in self._raising_loads_of_group:
+            return self._raising_loads_of_group[g]
+        found = [(t, raising) for t in {method_type[t]: None for t in self.targets.of(m, i)} if (raising := self._raising_load(t))]
+        if g is not None:
+            self._raising_loads_of_group[g] = found
+        return found
 
     def _add_earlier(self, out, m, line, step, up):
         """A call that can throw decides whether what stands after it happens: the calls above the line, and all calls of a loop around it."""
@@ -257,29 +294,46 @@ class Dependences:
             out.add(0, BEFORE, m, k - 1, up)
 
     def _of_failed(self, out, m, i, up):
-        for t in self.targets.of(m, i):
-            if self.graph.raises(t):
-                out.add(0, EXCEPTION, t)
+        if (m, i) in self.graph.target_group:
+            out.add(0, GROUP_EXCEPTION, self.graph.target_group[m, i])
+        else:
+            self._of_exceptions(out, self.targets.of(m, i))
         for g in self.graph.raising_groups(m, i):
             out.add(self._cost_of_group(g), GROUP_EXCEPTION, g)
         self._add_value(out, m, self.project.values[m].calls[i], 0, up)
 
     def _of_group_exception(self, out, g):
-        for m in self.graph.groups.methods[g]:
+        self._of_exceptions(out, self.graph.groups.methods[g])
+
+    def _of_exceptions(self, out, methods):
+        for m in methods:
             if self.graph.raises(m):
                 out.add(0, EXCEPTION, m)
 
     def _of_caught(self, out, m, i, up):
         """The exception can start anywhere below: in an operator, in a library."""
         self._add_failure(out, m, i, 0, up)
-        call, graph = self.project.values[m].calls.get(i), self.graph
+        call = self.project.values[m].calls.get(i)
         if call is None:
             return
         self._add_value(out, m, call, TO_EXCEPTION, up)
-        run = [g for g in graph.groups_run(m, i) if any(map(graph.can_fail, graph.groups.methods[g]))]
-        for t in (*self.targets.of(m, i), *(t for g in run for t in graph.groups.methods[g])):
-            if graph.can_fail(t):
-                out.add(TO_EXCEPTION, FAILURE, t)
+        self._add_target_failures(out, m, i, TO_EXCEPTION)
+        for g in self.graph.groups_run(m, i):
+            out.add(TO_EXCEPTION, TARGET_FAILURES, g)
+
+    def _add_target_failures(self, out, m, i, step):
+        """Failures inside the methods that the call enters."""
+        if (m, i) in self.graph.target_group:
+            out.add(step, TARGET_FAILURES, self.graph.target_group[m, i])
+            return
+        for t in self.targets.of(m, i):
+            if self.graph.can_fail(t):
+                out.add(step, FAILURE, t)
+
+    def _of_target_failures(self, out, g):
+        for m in self.graph.groups.methods[g]:
+            if self.graph.can_fail(m):
+                out.add(0, FAILURE, m)
 
     def _of_exception(self, out, m):
         values = self.project.values[m]
@@ -299,9 +353,8 @@ class Dependences:
         for value in values.can_throw:
             self._add_value(out, m, value, 0, False)
         for i in values.calls:
-            for t in self.targets.of(m, i) if i not in values.swallowed_calls else ():
-                if self.graph.can_fail(t):
-                    out.add(TO_CALL, FAILURE, t)
+            if i not in values.swallowed_calls:
+                self._add_target_failures(out, m, i, TO_CALL)
 
     # ---------- values ----------
     def _of_variable(self, out, place, up):
@@ -311,7 +364,7 @@ class Dependences:
             out.reach(0, m)
             self._add_value(out, m, a, 0, up)
             self._add_earlier(out, m, a.line, 0, up)
-        self._add_changes(out, place, self.graph.changes.of_place.get(place, ()), 0, up)
+        self._add_changes(out, place, 0, up)
         if (m, name) in self.graph.functions.parameters:
             self._add_lambda_arguments(out, m, *self.graph.functions.parameters[m, name])
         if up and name in values.params:
@@ -327,9 +380,16 @@ class Dependences:
         sets = functions.sets_of.get((m, f), ())
         count = sum(len(functions.calls[held]) for held in sets)
         for held in sets:
-            self._add_arguments(out, functions.calls[held], k, TO_CALLER + spread(count))
-            for site in functions.walked.get(held, ()):
-                out.add(TO_LIBRARY, ELEMENTS, *site)
+            out.add(TO_CALLER + spread(count), FUNCTION_ARGUMENTS, held, k)
+            if held in functions.walked:
+                out.add(TO_LIBRARY, FUNCTION_ELEMENTS, held)
+
+    def _of_function_arguments(self, out, held, k):
+        self._add_arguments(out, self.graph.functions.calls[held], k, 0)
+
+    def _of_function_elements(self, out, held):
+        for site in self.graph.functions.walked[held]:
+            out.add(0, ELEMENTS, *site)
 
     def _add_arguments(self, out, sites, k, step, takes_rest=False):
         for m, i in sites:
@@ -367,10 +427,10 @@ class Dependences:
         self._add_sources(out, m, self.project.values[m].calls[i].sources, 0, True)
 
     def _of_field(self, out, place):
-        self._add_changes(out, place, self.graph.changes.of_place.get(place, ()), 0, True)
+        self._add_changes(out, place, 0, True)
 
-    def _of_change(self, out, m, k, up):
-        change = self._changes[m][k]
+    def _of_change(self, out, m, number, up):
+        change = self.graph.changes.every[number]
         out.reach(0, m)
         self._add_value(out, m, change, 0, up)
         self._add_earlier(out, m, change.line, 0, up)
@@ -386,9 +446,9 @@ class Dependences:
         if name is None:
             return
         place = VariablePlace(m, name)
-        self._add_changes(out, place, changes.of_place.get(place, ()), 0, False)
+        self._add_changes(out, place, 0, False)
         for field in changes.keeps(m, name):
-            self._add_changes(out, field, [c for c in changes.of_place[field] if c.is_content], TO_FIELD, True)
+            self._add_changes(out, field, TO_FIELD, True, only_content=True)
 
     # ---------- calls ----------
     def _of_call(self, out, m, i, up):
@@ -401,8 +461,11 @@ class Dependences:
             for shape in (*call.arg_shapes, call.receiver):
                 self._add_components(out, m, shape, 0)
         targets = self.targets.of(m, i)
-        for t in targets:
-            out.add(TO_CALL + spread(len(targets)), RESULT, t)
+        if (m, i) in self.graph.target_group:
+            out.add(TO_CALL + spread(len(targets)), TARGET_RESULTS, self.graph.target_group[m, i])
+        else:
+            for t in targets:
+                out.add(TO_CALL + spread(len(targets)), RESULT, t)
         if (m, i) in library.enters:
             out.add(TO_LIBRARY + 1, LIBRARY, library.enters[m, i])
         if library.run_by_call.get((m, i)):
@@ -417,7 +480,7 @@ class Dependences:
             t = self.project.method_type[m]
         for u in self.project.ancestors[t] if t >= 0 else ():
             place = FieldPlace(u, INHERITED_CONTENT)
-            if place in changes.of_place or place in changes.passed:
+            if changes.is_changed(place):
                 out.add(TO_FIELD, FIELD, place)
 
     def _of_bundle(self, out, b):
@@ -453,6 +516,10 @@ class Dependences:
             out.add(0, RESULT, m)
             out.add(TO_EXCEPTION, EXCEPTION, m)
 
+    def _of_target_results(self, out, g):
+        for m in self.graph.groups.methods[g]:
+            out.add(0, RESULT, m)
+
     def _of_library(self, out, name):
         methods = self.library.callbacks[name]
         for m in methods:
@@ -464,7 +531,8 @@ class Dependences:
 
     def _of_run(self, out, m):
         if not self.project.methods[m].is_initializer:
-            self._add_loading(out, self.project.method_type[m], TO_EARLIER)
+            for x in self._raising_load(self.project.method_type[m]):
+                out.add(TO_EARLIER, EXCEPTION, x)
         sites, groups = self._sites(m)
         library = self.library.library_of.get(m)
         if not sites and not groups and library:
@@ -564,7 +632,7 @@ class Dependences:
                 kept |= self.graph.changes.holders(m, call.receiver_holder)
         for place in sorted(p for p in kept if isinstance(p, FieldPlace)):
             out.add(TO_FIELD, FIELD, place)                 # the code runs where the object in the field is called
-            sites = self.graph.changes.called_on.get(place, ())
+            sites = [x for uses in self.graph.changes.uses_of.get(place, ()) for x in uses.called_on]
             for site in sites:
                 out.add(TO_FIELD + spread(len(sites)), RUN_THERE, *site)
 
@@ -595,7 +663,7 @@ class Dependences:
         "call": lambda self, out, m, source, step, up: out.add(step, CALL, m, source[1], up),
         "elements": lambda self, out, m, source, step, up: self._add_implied(out, m, source, step + TO_CALL),
         "thrown": lambda self, out, m, source, step, up: [out.add(step, CAUGHT, m, i, up) for i in source[1]],
-        "inside": lambda self, out, m, source, step, up: self._add_function_sites(out, m, source[1], step),
+        "inside": lambda self, out, m, source, step, up: out.add(step + TO_RUN, LAMBDA, m, source[1]),
         "runs": lambda self, out, m, source, step, up: [out.add(step + TO_CALL, RUNNER, t, source[2]) for t in self.targets.of(m, source[1])]}
     _BY_KIND = {
         VARIABLE: _of_variable, FIELD: _of_field, CHANGE: _of_change, PASSED: _of_passed, CALL: _of_call, CONDITION: _of_condition, RESULT: _of_result,
@@ -603,4 +671,6 @@ class Dependences:
         SITE: _of_site, ARGUMENT: _of_argument, OBJECTS: _of_objects, ELEMENTS: _of_elements, FILLED: _of_filled, RUNNER: _of_runner,
         RUN_THERE: _of_run_there, START: _of_start, GROUP_RESULT: _of_group, GROUP_EXCEPTION: _of_group_exception, GROUP_RUN: _of_group_run,
         GROUP_ARGUMENT: _of_group_argument, LIBRARY: _of_library, BUNDLE_RESULT: _of_bundle, SITES: _of_sites, ARGUMENTS: _of_arguments,
-        LIBRARY_OBJECTS: _of_library_objects, FUNCTION_SITES: _of_function_sites}
+        LIBRARY_OBJECTS: _of_library_objects, TARGET_RESULTS: _of_target_results, TARGET_FAILURES: _of_target_failures, CHANGES: _of_changes,
+        PASSED_ON: _of_passed_on, LAMBDA: _of_lambda, FUNCTION_SITES: _of_function_sites, FUNCTION_ARGUMENTS: _of_function_arguments,
+        FUNCTION_ELEMENTS: _of_function_elements}

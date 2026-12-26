@@ -29,10 +29,9 @@ class Explainer:
                 break
         return out
 
-    def _change(self, m, k, up):
-        change = self.walk.dependences.change(m, k)
-        word = "may change" if change.is_possible else "changed" if change.is_content else "written"
-        return f"{word} in {self.name(m)} ({self.at(m, change.line)})"
+    def _change(self, m, number, up):
+        change = self.walk.graph.changes.every[number]
+        return f"{change.effect} in {self.name(m)} ({self.at(m, change.line)})"
 
     def _start(self, m, line, whole):
         return f"{self.name(m)} ({self.at(m, line)})"
