@@ -30,6 +30,13 @@ if what in ("starts", "old"):
         cost = step("walk", lambda: graph.slice(starts, {k: (a, n, c) for k, a, n, c in known}, budget=10 ** 9))
         silent = step("silent", graph.silent)
         print("nodes", len(graph.best), "methods reached", len(cost), "of", snap.n)
+        if (folder / "new").exists():
+            ours = pickle.load(open(folder / "new", "rb"))[1]
+            bad = [m for m in cost if cost[m] <= 40 and abs(cost[m] - ours.get(m, 99)) > 1e-9][:4]
+            json.dump(bad, open(folder / "differ.json", "w")); lab = lambda m: snap.path(m).rsplit("/", 1)[-1] + ":" + str(snap.m(m)[2]) + ":" + str(snap.m(m)[1])
+            for m in bad:
+                ns = [n for n in graph.best if n[0] not in "FHGKP" and n[1] == m]
+                print("OLD", m, lab(m), snap.m(m)[:5], cost[m], "ours", ours.get(m)); [print("      ", n, round(graph.best[n], 3), lab(n[1]) if n[0] not in "FHGKP" else "") for n in (graph.why(min(ns, key=lambda n: graph.best[n])) if ns else ())]
         dump(f"old-{Path(code).parts[-2]}", [hash(tuple(tuple(sorted(t)) for t in snap.targets_of.get(m, []))) for m in range(snap.n)], cost, silent)
 elif what == "new":
     sys.path.insert(0, os.getcwd())
@@ -48,6 +55,9 @@ elif what == "new":
     starts = [Start(m, line, cost, whole, log) for m, line, whole, cost, log in starts]
     w = step("walk", lambda: Walk(Dependences(graph, {k: (a, n, c) for k, a, n, c in known}), starts)); silent = step("silent", lambda: w.forgotten)
     print("nodes", len(w.dependences.nodes), "methods reached", len(w.cost), "of", len(p.methods), "in", len(files), "files")
+    if (folder / "differ.json").exists():
+        for m in json.load(open(folder / "differ.json")):
+            print("NEW", m, p.label(m), p.path(m), p.methods[m].start, w.cost.get(m)); [print("      ", n, round(w._best[w.dependences.number_of[n]], 3), p.label(n[1]) if isinstance(n[1], int) and n[0] in ("call", "result", "run", "site", "change", "passed", "before", "failed", "exception", "failure", "argument", "caught", "filled", "condition") else "") for n in w.path({m})]
     dump("new", [hash(tuple(tuple(sorted(t)) for t in ts)) for ts in graph.targets.of_method], w.cost, silent)
 else:
     new = pickle.load(open(folder / "new", "rb"))
