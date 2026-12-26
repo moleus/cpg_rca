@@ -15,6 +15,7 @@ from .types import INHERITED_CONTENT, FieldPlace, VariablePlace
 WRITTEN, CHANGED = "written", "changed"     # another object is put into the field; the content of the object is changed
 MAY_CHANGE = "may change"                   # code without a source gets the object; nothing says that it changes it
 NOTHING_RETURNED = frozenset(), frozenset()
+union = frozenset().union
 
 
 class Change(NamedTuple):
@@ -54,7 +55,7 @@ class Changes:
         self.constants_elsewhere = defaultdict(list)    # field -> changes with a literal in the static initializer of another class
         self._holders, self._made_of, self._uses_of_set = {}, {}, {}
         self._returned, self._returned_by_targets, self._filled_by = {}, {}, {}
-        self._unsolved = None                       # methods whose answers in _returned are not finished
+        self._unsolved = None                       # while answers in _returned are not final: whose answer -> who used it
         self._put = defaultdict(list)               # field -> [(method, holders of the object that is put there)]
         for m, values in enumerate(self.project.values):
             for owner, name, holders in values.kept:
@@ -236,36 +237,44 @@ class Changes:
         targets = tuple(self.targets.of(m, i))
         if len(targets) == 1:
             return self._returned_by(targets[0])
-        found = self._returned_by_targets.get(targets)
-        if found is None:
-            every = [self._returned_by(t) for t in targets]
-            fields, parameters = dict.fromkeys(fields for fields, _ in every), frozenset().union(*(parameters for _, parameters in every))
-            if self._unsolved is not None:
-                return frozenset().union(*fields), parameters
-            found = self._returned_by_targets[targets] = self._set_of((), fields), parameters
-        return found
-
-    def _returned_by(self, m):
-        """(fields, numbers of parameters) whose object the method can return. Methods that call one another are solved together."""
         if self._unsolved is not None:
-            if m not in self._returned:
-                self._returned[m] = NOTHING_RETURNED
-                self._unsolved.add(m)
-            return self._returned[m]
-        if m not in self._returned:
-            self._returned[m], self._unsolved = NOTHING_RETURNED, {m}
-            grew = True
-            while grew:
-                grew = False
-                for x in list(self._unsolved):
-                    count, found = len(self._unsolved), self._find_returned(x)
-                    grew |= found != self._returned[x] or len(self._unsolved) != count
-                    self._returned[x] = found
-            self._unsolved = None
-        return self._returned[m]
+            return self._returned_by(targets)
+        if targets not in self._returned_by_targets:
+            every = [self._returned_by(t) for t in targets]
+            self._returned_by_targets[targets] = self._set_of((), dict.fromkeys(fields for fields, _ in every)), union(*(parameters for _, parameters in every))
+        return self._returned_by_targets[targets]
 
-    def _find_returned(self, m):
-        places, values = set(), self.project.values[m]
+    def _returned_by(self, called):
+        """(fields, numbers of parameters) whose object can be returned by the method, or by one of a tuple of methods."""
+        if called not in self._returned:
+            if self._unsolved is None:
+                self._solve(called)
+            else:
+                self._add_unsolved(called)
+        if self._unsolved is not None and called in self._unsolved:
+            self._unsolved[called].add(self._solving)
+        return self._returned[called]
+
+    def _add_unsolved(self, called):
+        self._returned[called], self._unsolved[called], self._front[called] = NOTHING_RETURNED, set(), None
+
+    def _solve(self, called):
+        """Methods that call one another are solved together: an answer that grows is given again to all who used it."""
+        self._unsolved, self._front = {}, {}
+        self._add_unsolved(called)
+        while self._front:
+            self._solving, _ = self._front.popitem()
+            found = self._find_returned(self._solving)
+            if found != self._returned[self._solving]:
+                self._returned[self._solving] = found
+                self._front.update(dict.fromkeys(self._unsolved[self._solving]))
+        self._unsolved = None
+
+    def _find_returned(self, called):
+        if isinstance(called, tuple):
+            every = [self._returned_by(t) for t in called]
+            return union(*(fields for fields, _ in every)), union(*(parameters for _, parameters in every))
+        m, places, values = called, set(), self.project.values[called]
         for holder in values.returned:                      # the arm of ?: that is returned, whatever decides it
             places |= self.holders(m, holder)
         parameters = frozenset(values.params.index(p.name) for p in places if isinstance(p, VariablePlace) and p.method == m and p.name in values.params)

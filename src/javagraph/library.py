@@ -41,8 +41,8 @@ class Groups:
                 self.of_method[m].append(self._ids[key])
         return self._ids[key]
 
-    def add_call(self, call, groups):
-        """The call can run these groups, -1 is an empty one. Returns the bundle."""
+    def bundle(self, groups):
+        """Number of the bundle for calls that can run these groups, -1 is an empty one."""
         groups = tuple(g for g in dict.fromkeys(groups) if g >= 0)
         if groups not in self._bundle_ids:
             self._bundle_ids[groups] = len(self.bundles)
@@ -50,9 +50,11 @@ class Groups:
             self.of_bundle.append(groups)
             for g in groups:
                 self.bundles_of[g].append(self._bundle_ids[groups])
-        b = self._bundle_ids[groups]
-        self.bundles[b].append(call)
-        return b
+        return self._bundle_ids[groups]
+
+    def add_call(self, call, bundle):
+        self.bundles[bundle].append(call)
+        return bundle
 
     def callers(self, g):
         return [call for b in self.bundles_of[g] for call in self.bundles[b]]
@@ -71,6 +73,7 @@ class Library:
         self._annotated = self._annotation_classes()
         self._on_objects, self._entries, self._elements, self._implied, self._single = {}, {}, {}, {}, {}
         self._object_group, self._entry_groups, self._library_objects = {}, {}, {}
+        self._bundle_of_held, self._group_by_name = {}, {}
         self._known_methods = None
         self._marks_overrides = [any(self.project.methods[m].is_override for m in self.project.methods_of(t)) for t in range(len(self.project.types))]
         self.serializable = [t for t, names in enumerate(self.names.library_supers) if names & {"Serializable", "Externalizable"}]
@@ -302,9 +305,9 @@ class Library:
                 conditions.update(dict.fromkeys(around))    # what decides the place decides whether the language makes the call
                 last = max(last, line)
         self.language_calls[m] = tuple(conditions), last
-        self.run_by_language[m] = self.groups.add_call((m, -1), found)
+        self.run_by_language[m] = self.groups.add_call((m, -1), self.groups.bundle(found))
         for i, call in values.calls.items():
-            self.run_by_call[m, i] = self.groups.add_call((m, i), self._run_during(m, i, call))
+            self.run_by_call[m, i] = self.groups.add_call((m, i), self._bundle_of(*self._run_during(m, i, call)))
 
     @staticmethod
     def _values_with_places(values):
@@ -319,11 +322,18 @@ class Library:
         for sources in values.conditions:
             yield sources, (), 0
 
+    def _bundle_of(self, groups, held):
+        """Bundle of the groups and of the entries of the classes that the library object holds. Many calls have the same list of such classes."""
+        key = tuple(groups), id(held)
+        if key not in self._bundle_of_held:
+            self._bundle_of_held[key] = self.groups.bundle([*groups, *map(self._entry_group, held)])
+        return self._bundle_of_held[key]
+
     def _run_during(self, m, i, call):
-        """Groups that the library can run during the call."""
+        """(groups that the library can run during the call, classes whose objects the library object holds)"""
         out = [self._entry_group(t) for t in self.calls.inherited_bodies.get((m, i), ())]
         if not self.targets.is_library(m, i):
-            return out
+            return out, ()
         name, has_no_target, is_super = self.project.methods[m].calls[i].name, not self.targets.of(m, i), call.receiver[0] == "super"
         out += self._reflection(m, name, call)
         if has_no_target:
@@ -334,19 +344,28 @@ class Library:
             out += self._touched(m, name, call.receiver, is_receiver=True)
         if is_super or call.receiver == THIS and (m, i) in self.targets.open:       # the library parent calls what its child overrides
             out.append(self._entry_group(self.project.method_type[m]))
-        out += [self._entry_group(t) for t in self.held.get((m, i), ())]
         if name not in USES_CLASS_NAME:
             named = (self._named_class(m, shape) for shape in call.arg_shapes)
             out += [self.groups.id_of(self.project.own_methods[t].get(CONSTRUCTOR, ())) for t in named if t >= 0]
-        return out
+        return out, self.held.get((m, i), ())
+
+    def _run_by_name(self, name, with_all):
+        """Group of what newInstance runs, with_all: also constructors with parameters; or invoke, with_all: also constructors."""
+        if (name, with_all) not in self._group_by_name:
+            made = self._constructors_by_name
+            if name == "newInstance":
+                found = made if with_all else [m for m in made if not self.project.methods[m].params]
+            else:
+                found = dict.fromkeys(self._methods_by_name + made if with_all else self._methods_by_name)
+            self._group_by_name[name, with_all] = self.groups.id_of(found)
+        return self._group_by_name[name, with_all]
 
     def _reflection(self, m, name, call):
         if name == "newInstance":
-            return [self.groups.id_of([x for x in self._constructors_by_name if call.args or not self.project.methods[x].params])]
+            return [self._run_by_name(name, bool(call.args))]
         receiver = self.types.type_of(m, call.receiver) if name in INVOKERS or name in STREAM_METHODS else None
         if name in INVOKERS and simple(receiver.name) in ("Method", "MethodHandle"):
-            made = self._constructors_by_name if receiver.name.endswith("MethodHandle") else []
-            return [self.groups.id_of(dict.fromkeys(self._methods_by_name + made))]
+            return [self._run_by_name("invoke", receiver.name.endswith("MethodHandle"))]
         if name in STREAM_METHODS:
             t = self.names.class_of(receiver, m)
             kinds = self.names.library_supers[t] if t >= 0 else {simple(receiver.name)}

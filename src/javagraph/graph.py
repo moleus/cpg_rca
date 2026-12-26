@@ -46,7 +46,7 @@ class Graph:
             for i, ts in enumerate(targets):
                 if len(ts) > MAX_LISTED_TARGETS:
                     self.target_group[m, i] = g = self.groups.id_of(ts)
-                    self.groups.add_call((m, i), [g])
+                    self.groups.add_call((m, i), self.groups.bundle([g]))
                 else:
                     for t in ts:
                         self.callers[t].append((m, i))
