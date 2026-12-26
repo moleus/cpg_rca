@@ -42,15 +42,17 @@ jobs:
       - run: |
           mkdir old
           git archive "$OLD" research/scale research/flow | tar -x -C old
-          for p in "zookeeper 40 4" "kafka 24 2"; do
-            set -- $p
-            for side in old new; do
-              top=$([ $side = old ] && echo old/ || echo '')
-              /usr/bin/time -f "$side $1 %e s, largest process %M KB" python ${top}research/scale/project.py --name $1 --limit $2 --jobs $3 --work work --out $side-tables --flow > $side-$1.log 2>&1 || { tail -40 $side-$1.log; exit 1; }
-              grep -E "FAILED|failures|largest process" $side-$1.log
-            done
-            grep "^slice" new-$1.log
+          cat > both.sh <<'X'
+          # both.sh PROJECT BUGS PROCESSES: tables with the code before and after the change
+          for side in old new; do
+            top=$([ $side = old ] && echo old/ || echo '')
+            /usr/bin/time -f "$side $1 %e s, largest process %M KB" python ${top}research/scale/project.py --name $1 --limit $2 --jobs $3 --work work --out $side-tables --flow > $side-$1.log 2>&1 || { tail -40 $side-$1.log; exit 1; }
+            grep -E "FAILED|failures|largest process" $side-$1.log
           done
+          grep "^slice" new-$1.log
+          X
+      - run: bash both.sh zookeeper 40 4
+      - run: bash both.sh cassandra 24 4
       - run: python research/flow/papers/same_tables.py tables old-tables new-tables
       - run: |
           for pool in 3 19; do
@@ -58,3 +60,5 @@ jobs:
             python research/scale/train.py --data new-tables --test zookeeper --variants simple flat full flow flatflow flowqueue --out new-$pool --beyond --save-top 60 --pool $pool
             python research/flow/papers/same_tables.py models old-$pool new-$pool
           done
+      - name: Time and memory of the slice on a large project
+        run: bash both.sh kafka 4 2

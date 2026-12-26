@@ -88,7 +88,7 @@ class Slice:
         return {m: i for i, m in enumerate(sorted(self.cost, key=lambda m: (self.cost[m], self.order[m])))}
 
     def push(self, node, d):
-        if (self.only is None or node[0] in "FGHKP" or node[1] in self.only) and d < self.best.get(node, float("inf")):
+        if (self.only is None or node[0] in "FGHKPVW" or node[1] in self.only) and d < self.best.get(node, float("inf")):
             self.best[node] = d
             heapq.heappush(self.heap, (d, next(self.number), node))
 
@@ -175,9 +175,11 @@ class Slice:
                     if c and self.other:                                        # an exception can start anywhere below, in an operator or in a library
                         self.use(mid, c.recv.union(*c.args), d + self.other - 1, up)
                         self.control(mid, c.ctrl, d, up)
-                        for t in g.targets(mid, i) + [m for k in g.lib.get((mid, i), ()) if g.can_fail_in(k) for m in g.groups[k]]:
+                        for t in g.targets(mid, i):
                             if g.can_fail(t):
                                 self.push(("Z", t), d + self.other)
+                        for k in g.lib.get((mid, i), ()):
+                            self.push(("V", k), d + self.other)
             elif a[0] in "si":
                 k = g.implied(mid, a)
                 if a[0] == "s":
@@ -260,9 +262,9 @@ class Slice:
             return
         g = self.g
         ts, c = g.targets(mid, i), g.facts(mid).calls.get(i)
-        found = [t for t in ts if g.raises(t)] + [m for k in g.run_raising(mid, i) for m in g.groups[k] if g.raises(m)]
-        for t in found:
-            self.push(("X", t), d + 1)
+        found = [("X", t) for t in ts if g.raises(t)] + [("W", k) for k in g.run_raising(mid, i)]
+        for node in found:
+            self.push(node, d + 1)
         if not self.other:
             return
         for t in ts:
@@ -278,6 +280,8 @@ class Slice:
 
     def initializers(self, tid, d):
         """A class whose initialization throws is never usable."""
+        if self.again("class", tid, d):
+            return
         for u in self.g.line(tid):
             for m in self.g.initializers(u):
                 if self.g.raises(m):
@@ -347,15 +351,15 @@ class Slice:
         for m, i, k in g.passed.get(place, ()):
             if self.only is not None and m not in self.only:
                 continue
-            for t in g.targets(m, i):
-                if g.fills(t, k):
-                    self.push(("M", t, k), d if self.thin else d + 1)
-                    if self.thin and not self.other:
-                        continue
-                    c, step = g.facts(m).calls[i], d + self.other if self.thin else d
-                    self.touch(m, step)
-                    self.use(m, (c.recv if len(g.targets(m, i)) > 1 else frozenset()).union(*c.args), step, up or heap)
-                    self.control(m, c.ctrl, step, up or heap)
+            ts = g.targets(m, i)
+            fillers = [t for t in ts if g.fills(t, k)]
+            for t in fillers:
+                self.push(("M", t, k), d if self.thin else d + 1)
+            if fillers and not (self.thin and not self.other):
+                c, step = g.facts(m).calls[i], d + self.other if self.thin else d
+                self.touch(m, step)
+                self.use(m, (c.recv if len(ts) > 1 else frozenset()).union(*c.args), step, up or heap)
+                self.control(m, c.ctrl, step, up or heap)
 
     def object_of(self, mid, atoms):
         """Base pointers on the left side of the writes a.b = c that have these atoms."""
@@ -406,6 +410,17 @@ class Slice:
         for t in self.g.implicit.get(mid, ()):                                 # field initializers and the constructor of the superclass
             if self.g.raises(t):
                 self.push(("X", t), d + 1)
+
+    def go_W(self, d, g):
+        """Methods that a library runs and that end with an exception. A group is one node: thousands of calls can share thousands of methods."""
+        for m in self.g.groups[g]:
+            if self.g.raises(m):
+                self.push(("X", m), d)
+
+    def go_V(self, d, g):
+        for m in self.g.groups[g]:
+            if self.g.can_fail(m):
+                self.push(("Z", m), d)
 
     def go_Z(self, d, mid):
         """Inside a try: what a library or an operator anywhere below throws comes to the catch."""
