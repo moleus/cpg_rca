@@ -87,14 +87,19 @@ for name in sys.argv[3:]:
             q = [q for q in o.best if q[0] not in "FHGKP" and q[1] == m]
             if q: print("       OLD", [(r, round(o.best[r], 2)) for r in o.why(min(q, key=lambda r: o.best[r]))][-8:])
             print("       NEW", [(r, round(w._best[dep.number_of[r]], 2)) for r in w.path({m})][-8:])
+    def ends(what, w):
+        global failed
+        a = {({"R": "result", "X": "exception"}[k[0]], k[1]): v for k, v in o.best.items() if k[0] in "RX" and v <= 40}; c = {n: v for n, v in w.reached() if n[0] in ("result", "exception")}
+        d = [k for k in a.keys() | c.keys() if abs(a.get(k, 99) - c.get(k, 99)) > 1e-6]; failed += len(d)
+        print("  ends", what, len(a), len(c), "differ", len(d), [(k[0], lab(k[1]), a.get(k), c.get(k)) for k in d[:3]])
     t = time.process_time(); c = dict(o.slice(x.starts, x.known, barred=x.barred)); t1 = time.process_time(); w = Walk(dep, b.starts); t2 = time.process_time()
     print("  walk seconds old %.2f new %.2f" % (t1 - t, t2 - t1), "nodes", len(o.best), sum(1 for _ in w.reached()), "exhausted", o.exhausted)
-    compare("cost", c, w.cost); compare("forgotten", o.silent(), w.forgotten, False)
+    compare("cost", c, w.cost); compare("forgotten", o.silent(), w.forgotten, False); ends("everywhere", w)
     pr = Pruning(g); initializers = {m for ms in g.calls.implicit.values() for m in ms}
     print("  roots", set(x.roots) ^ set(b.roots), "not run", x.others ^ b.not_run, "good", len(x.good ^ b.candidates), "starts", [tuple(q)[:2] for q in x.starts], b.starts)
     for share in (10, 30):
         ka, kb = bench.pruned(x, share), e.kept_methods(b, pr, share); failed += len(ka ^ kb)
         print("  kept", share, len(ka), len(kb), [lab(m) for m in ka - kb][:5], [lab(m) for m in kb - ka][:5])
         c = dict(o.slice(x.starts, x.known, barred=x.barred, only=ka | x.seen | x.tests | x.parts)); w = Walk(dep, b.starts, only=kb | {b.failing} | b.tests | initializers)
-        compare(f"cost inside {share}", c, w.cost)
+        compare(f"cost inside {share}", c, w.cost); compare(f"forgotten inside {share}", o.silent(), w.forgotten, False); ends(f"inside {share}", w)
 print("FAILED" if failed else "same", failed)

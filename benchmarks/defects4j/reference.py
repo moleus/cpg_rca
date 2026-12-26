@@ -10,6 +10,7 @@ from pathlib import Path
 
 from src.javagraph.dependence import Dependences
 from src.javagraph.pruning import Pruning
+from src.javagraph.ranking import Candidates
 from src.javagraph.walk import Walk
 
 from .experiment import kept_methods, walk_inside
@@ -27,17 +28,18 @@ def output(packs, name):
     bug = Bug(packs, name)
     project, graph = bug.project, bug.graph
     label = lambda m: f"{project.path(m)}:{project.methods[m].start}:{project.methods[m].name}"
-    costs = lambda found: short([label(m), round(c, 4)] for m, c in found.items())
+    candidates = Candidates(graph, bug.candidates)
+    distances = lambda walk: hashlib.sha1(candidates.distances(walk).round(4).tobytes()).hexdigest()[:16]
     calls = [[label(m), i, sorted(map(label, ts))] for m, targets in enumerate(graph.targets.of_method) for i, ts in enumerate(targets) if ts]
     dependences = Dependences(graph, ignored_callers=bug.other_tests, keep_edges=True)
     walk = Walk(dependences, bug.starts)
-    out = {"methods": len(project.methods), "calls": len(calls), "calls_sha": short(calls), "reached": len(walk.cost), "cost_sha": costs(walk.cost),
-           "forgotten_sha": costs(walk.forgotten)}
+    out = {"methods": len(project.methods), "calls": len(calls), "calls_sha": short(calls), "reached": len(walk.cost),
+           "distances_sha": distances(walk)}
     pruning = Pruning(graph)
     for share in SHARES:
         kept = kept_methods(bug, pruning, share)
         out[f"kept{share}"], out[f"kept{share}_sha"] = len(kept), short(map(label, kept))
-        out[f"inside{share}_sha"] = costs(walk_inside(bug, dependences, kept).cost)
+        out[f"distances{share}_sha"] = distances(walk_inside(bug, dependences, kept))
     return name, out
 
 

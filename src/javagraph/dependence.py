@@ -378,7 +378,7 @@ class Dependences:
     def _of_failure(self, out, m):
         """Inside a try: a library or an operator anywhere below can throw what the catch takes (JLS 11.1.1)."""
         values = self.project.values[m]
-        out.add(0, EXCEPTION, m)
+        self._of_exception(out, m)
         for value in values.can_throw:
             self._add_value(out, m, value, 0, False)
         for i in values.calls:
