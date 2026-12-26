@@ -57,11 +57,12 @@ jobs:
           for code in base/research/flow research/flow; do
             echo "== $code"; BENCH_STATE=$(mktemp -d) BENCH_JOBS=3 BENCH_VIEW= python -I /tmp/quick.py $PWD/$code
           done
-      - name: Golden output, then save the new one
+      - name: Golden output against the graph before the last rules, then save the new one
         run: |
-          mkdir -p out
-          BENCH_STATE=$(mktemp -d) python research/flow/golden.py check research/flow/GOLDEN.json packs/*/*.zip || true
+          mkdir -p out before && git archive e8e0bc2 research/flow research/scale | tar x -C before
+          BENCH_STATE=$(mktemp -d) python before/research/flow/golden.py save out/GOLDEN.before.json packs/*/*.zip
           BENCH_STATE=$(mktemp -d) python research/flow/golden.py save out/GOLDEN.json packs/*/*.zip
+          python -c "import json; a,b=[json.load(open('out/GOLDEN.'+n+'json')) for n in ('before.','')]; print(*[f'{x}: '+', '.join(f'{k} {a[x][k]} -> {v}' for k,v in b[x].items() if a[x][k]!=v) for x in b if a[x]!=b[x]], sep=chr(10))" | tee out/golden-diff.txt
       - uses: actions/upload-artifact@v4
         with:
           name: gate
