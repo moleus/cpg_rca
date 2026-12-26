@@ -238,6 +238,8 @@ Limits:
 - With `--entry` of a request, code that ran before the request (start-up, configuration) is removed too. Use `main`, or leave the option out, when the cause can be there.
 - The model learned on projects with hundreds of methods. In a project with ten methods the order says little, the ways still hold.
 - Two objects of one class, the order of writes to a field, and values of keys are not told apart. Calls into other services are not followed.
+- Of the exceptions that Java throws without a `throw` of the project, those of library calls, of arithmetic and of a write into a field lead into their `catch`. A read or a call
+  through null is not followed: a change whose only effect is that such a read fails can be missed.
 - Missing code has no line. The tool then lists the methods that could have changed a field on the way and do not, without a way in words.
 
 Tests: `pip install pytest`, then `python -m pytest tests/javagraph`. The programs in `tests/javagraph/cases` show one feature of Java each; copy a directory there to add one.
