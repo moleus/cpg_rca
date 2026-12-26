@@ -206,3 +206,7 @@ Run 51888216311 was stopped before any training; no ranks were computed or seen.
 need 14 hours, and the limit of a job is 6. The tables of the run are not used. The projects that fit are computed now with the same code. For Hive, Flink and Hadoop the code is made faster first.
 Rule: a faster version is used only if every column of the tables stays bit for bit equal to the frozen code on packed bugs of the seven development services; otherwise the frozen code runs in smaller
 parts. The training still runs once, on all tables.
+
+Two defects of the frozen graph, found after the freeze and checked on f956a61, 08:25 MSK, before any rank of the recount. Program 669: a lambda that an assignment puts into a field
+(`step = () -> show();`) is counted as two functions, the method that calls `step.run()` is lost. Program 668: `f(x instanceof B b ? b.own : 0)` reads `b` as a field, one method too many. Also a write in
+`a = b = c` counts twice, the cost of the writer is 0.15 too high. The registered runs keep the frozen graph; the clean version on `feature/java-source-graph` has the corrections.
