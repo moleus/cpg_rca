@@ -1,0 +1,51 @@
+name: Temporary, variants of the original code
+
+on:
+  push:
+    paths: [.github/verify/VARIANTS]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  variants:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        pack: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: f956a61d074e16085dc261aff830538ee76e5d23
+          path: old
+          sparse-checkout: research
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r benchmarks/defects4j/requirements.txt scipy
+      - run: gh run download 51759794931 -R moleus/cpg_rca -n 'fixtures-d4j-${{ matrix.pack }}' -D packs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          previous=frozen
+          for v in "frozen:" "sums:sums" "empty:sums empty" "up:sums empty up" "once:sums empty up once"; do
+            name=${v%%:*}
+            python .github/verify/variant.py old/research code-$name/research ${v#*:}
+            mkdir -p state-$name
+            /usr/bin/time -f "$name %U s %M KB" env BENCH_STATE=$PWD/state-$name python .github/verify/tables.py code-$name/research tables-$name packs/*.zip
+            rm -rf state-$name
+            echo "=== $previous -> $name"
+            python .github/verify/compare_old.py tables-$previous tables-$name
+            previous=$name
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: variants-${{ matrix.pack }}
+          path: tables-*
+          retention-days: 10
