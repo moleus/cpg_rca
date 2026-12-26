@@ -276,4 +276,13 @@ distances to log lines are byte for byte equal on the 8 bugs. Seconds for the gr
 FLINK-38750 454 -> 78, 153 -> 90, 8.8 -> 2.9 GB; HIVE-29457 80 -> 39, 85 -> 60, 4.6 -> 2.7 GB; HDFS-16544 51 -> 35, 56 -> 48, 3.7 -> 2.7 GB; small projects do not change.
 The reason was the length of the lists of targets: a list was hashed again for each of its methods, and FLINK-38750 has 19,400 calls with 2,356 targets each. The experiment on 711 bugs was not repeated: the
 output is the same on these 8 bugs and on the 20 bugs of `REFERENCE.json` (run 51944820061); the feature tables of all 818 bugs were not calculated again.
-The check of equal output 51910116406: the frozen code did not finish FLINK-18073 in 150 minutes, so this bug has no answer to compare with, and the job stopped before the four bugs after it.
+
+## The check of the faster code has ended (run 51910116406, 2026-12-26, 16:25 MSK, before any training)
+
+Rule 2 of 10:39 MSK is met, so the tables of 3fcf2c6 are accepted.
+- Apache: 156 of 168 packed bugs were compared, all bugs of ZooKeeper, Cassandra, HBase, Kafka, Hadoop and Hive (24 each) and 12 of 24 of Flink. Costs, silent methods and all distances are bit for bit equal in 156 of 156.
+  The 20 bugs of Defects4J are equal too.
+- Another order of methods with one distance (`v_queue`): 1 bug of 156, KAFKA-13877, 2 of 17,371 methods, at most 4 places.
+- Not compared: the 12 largest bugs of Flink (18073, 21748, 23240, 24381, 26039, 27368, 29114, 30803, 32592, 34353, 36227, 38750). The frozen code did not finish FLINK-18073 in 150 minutes, and the other jobs reached the limit of
+  340 minutes. For late versions of Flink the equality is therefore assumed from the 12 smaller ones, not shown.
+- Graph and walks of the 156 bugs together: 16.0 hours before, 1.6 hours after; the largest peak 15.1 GB before, 5.3 GB after.
