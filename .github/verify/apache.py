@@ -33,7 +33,7 @@ if what in ("starts", "old"):
         if (folder / "new").exists():
             ours = pickle.load(open(folder / "new", "rb"))[1]
             bad = [m for m in cost if cost[m] <= 40 and abs(cost[m] - ours.get(m, 99)) > 1e-9][:4]
-            json.dump(bad, open(folder / "differ.json", "w")); lab = lambda m: snap.path(m).rsplit("/", 1)[-1] + ":" + str(snap.m(m)[2]) + ":" + str(snap.m(m)[1])
+            json.dump(bad, open(folder / "differ.json", "w")); lab = lambda m: snap.path(m).rsplit("/", 1)[-1] + ":" + str(snap.m(m)[4]) + ":" + str(snap.m(m)[1])
             for m in bad:
                 ns = [n for n in graph.best if n[0] not in "FHGKP" and n[1] == m]
                 print("OLD", m, lab(m), snap.m(m)[:5], cost[m], "ours", ours.get(m)); [print("      ", n, round(graph.best[n], 3), lab(n[1]) if n[0] not in "FHGKP" else "") for n in (graph.why(min(ns, key=lambda n: graph.best[n])) if ns else ())]
