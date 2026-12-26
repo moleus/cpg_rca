@@ -61,8 +61,8 @@ def judge(entry, sources, total):
     pruning = Pruning(graph)
 
     def callees(m):
-        direct, groups = pruning.callees(m)
-        return direct.union(*[graph.groups.methods[g] for g in groups])
+        direct, bundles = pruning.callees(m)
+        return direct.union(*[graph.groups.methods[g] for b in bundles for g in graph.groups.of_bundle[b]])
     owner = lambda m: project.full_names[project.method_type[m]].replace(".", "/").replace("$", "/")
     roots = [m for m, d in enumerate(project.methods) if (project.full_names[project.method_type[m]] == entry and d.name == "main" if entry else d.is_public)]
     ran, classes = pruning.may_have_run(roots, ()), {name.replace(".", "/").replace("$", "/") for name in project.full_names}
