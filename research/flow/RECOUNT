@@ -1,2 +1,2 @@
-The two parts of HBase that are slow, again with the correction of the time for long sums of strings; no training (2026-12-26)
-redo=hbase:4:6:3:1 hbase:5:6:3:1
+One training on all tables: run 51916729419 and the table of Solr from run 51958595675 (2026-12-26)
+runs=51916729419 51958595675
