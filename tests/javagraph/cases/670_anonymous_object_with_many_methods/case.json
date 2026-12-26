@@ -1,0 +1,1 @@
+{"feature": "an anonymous object with many methods is created inside a try", "comment": "its methods can fail, but the creation does not run them"}

@@ -15,6 +15,7 @@ jobs:
       matrix:
         include:
           - {pack: hadoop, bug: HADOOP-11201, frozen: 'yes'}
+          - {pack: hive, bug: HIVE-9386, frozen: 'yes'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4

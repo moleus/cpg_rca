@@ -4,3 +4,4 @@ python .github/verify/apache.py starts all/research $P $2 $D
 python .github/verify/apache.py new . $P $2 $D
 python .github/verify/apache.py old all/research $P $2 $D
 python .github/verify/apache.py new . $P $2 $D
+python .github/verify/apache.py compare . $P $2 $D

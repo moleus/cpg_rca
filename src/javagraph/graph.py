@@ -126,7 +126,7 @@ class Graph:
         front = [m for m, v in enumerate(values) if v.can_throw or any(k not in v.swallowed_throws for k in range(len(v.throws)))
                  or any(i not in v.swallowed_calls and not self.targets.of(m, i) for i in v.calls)]
         for (m, i), g in self.target_group.items():
-            if i not in values[m].swallowed_calls:
+            if i in values[m].calls and i not in values[m].swallowed_calls:         # creating an anonymous object does not run its methods
                 entered[g].append(m)
         return self._passed_on(front, lambda m: (u for g in self.groups.of_method.get(m, ()) for u in entered.pop(g, ())))
 
