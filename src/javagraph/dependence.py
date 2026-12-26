@@ -187,7 +187,7 @@ class Dependences:
         writes, up = () if only_content else changes.writes.get(place, ()), up or is_field
         first = step + spread(1 + len(writes) + changes.content_changes[place], 0.25)
         for number in writes:
-            self._add_change(out, number, first, up, is_field and changes.constant_class(number) != place.owner)
+            self._add_change(out, number, first, up, changes.constant_class(number) != place.owner if is_field else self._is_captured_change(number))
         for number in changes.constants_elsewhere.get(place, ()):
             out.add(first + TO_RUN, RUN, changes.every[number].method)
         for uses in changes.uses_of.get(place, ()):
@@ -199,6 +199,10 @@ class Dependences:
                 out.add(first, CHANGES, uses.number, up, is_field)
             if uses.is_passed:
                 out.add(step + TO_FILLED, PASSED_ON, uses.number, up)
+
+    def _is_captured_change(self, number):
+        """A method of a local or anonymous class changes a variable or an object of the method around: whether it ran matters as well."""
+        return self.project.declared_in[self.project.method_type[self.graph.changes.every[number].method]] >= 0
 
     def _add_change(self, out, number, step, up, is_run_needed):
         """is_run_needed: the value of a field also depends on whether the change ran."""
@@ -212,7 +216,7 @@ class Dependences:
         changes = self.graph.changes
         uses = changes.uses[number]
         for change in uses.changes:
-            self._add_change(out, change, step, up, is_field and changes.constant_class(change) < 0)
+            self._add_change(out, change, step, up, changes.constant_class(change) < 0 if is_field else self._is_captured_change(change))
         for m, _, _ in changes.filled_by(uses):
             out.reach(step, m)
         for wider in uses.wider:

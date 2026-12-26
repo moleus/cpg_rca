@@ -1,0 +1,1 @@
+{"feature": "a method of an anonymous class changes an object of the method around", "comment": "the change happens only if the method runs: who calls it decides"}
