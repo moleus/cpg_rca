@@ -167,7 +167,8 @@ def tokens(text):
 
 # ---------- small readers of syntax nodes ----------
 def text_of(node):
-    return node.text.decode("utf8", "replace")
+    """Source text. In a file that is not quite Java, such as a template, the parser adds nodes without text: they get a name that nothing else has."""
+    return node.text.decode("utf8", "replace") or "?"
 
 
 def line_of(node):

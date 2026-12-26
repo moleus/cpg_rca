@@ -100,7 +100,7 @@ class Names:
         if not name or name[-1] == "]" or name[0] in "#λ" or scope < 0:
             return None
         head = name.split(".")[0]
-        if head != name and head[0].islower():
+        if head != name and head[:1].islower():
             return self.jdk.binary_name(name)
         if self.project.resolve(head, scope) >= 0:
             return None
