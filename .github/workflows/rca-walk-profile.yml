@@ -1,0 +1,65 @@
+name: Time and memory of the walk on large projects
+
+on:
+  push:
+    branches:
+      - research/rca-dataflow-2026-12-25
+      - research/rca-speed-2026-12-26
+    paths:
+      - research/flow/WALK_PROFILE
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  # research/flow/WALK_PROFILE: one job per line, "PACK PROFILE(0/1) BUG ..."
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/flow
+      - id: plan
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_OUTPUT"
+          import json
+          rows = [x.split() for x in open("research/flow/WALK_PROFILE") if x.strip() and x[0] != "#"]
+          print("matrix=" + json.dumps([{"n": i, "pack": r[0], "profile": r[1], "bugs": " ".join(r[2:])} for i, r in enumerate(rows)]))
+          PY
+
+  walk:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/scale
+            research/flow
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r research/scale/requirements.txt
+      - name: More swap
+        run: sudo fallocate -l 12G /mnt/more-swap && sudo chmod 600 /mnt/more-swap && sudo mkswap /mnt/more-swap && sudo swapon /mnt/more-swap || true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONHASHSEED: '0'
+        run: |
+          gh run download 51759794931 -R "$GITHUB_REPOSITORY" -n 'fixtures-${{ matrix.pack }}' -D packs
+          mkdir -p out state
+          BENCH_STATE=$PWD/state python research/flow/profile_walk.py out/walk-${{ matrix.n }}.json ${{ matrix.profile }} packs/*.zip -- ${{ matrix.bugs }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: walk-${{ matrix.n }}
+          path: out
+          retention-days: 30
