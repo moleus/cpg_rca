@@ -241,3 +241,13 @@ Run 51899753988 finished 49 of 107 parts on the frozen code; these tables are ke
 list that was already read to the end at the same or lower cost, stores equal lists once and keeps sets of fields as numbers. So far equal bit for bit: 62 of 62 packed bugs of an earlier step and
 56 of 56 of the final code, all quick bugs of Defects4J, all 494 programs. The check goes on with the other packed bugs (run 51910116406): one difference, and these tables are thrown away.
 Late bugs of Flink need hours on the frozen code, so some of them cannot be compared; their number is written here when the check ends.
+
+## One difference, all tables start again on one version (2026-12-26, 10:39 MSK)
+
+The check found a difference on KAFKA-13877: 2 of 17,371 methods stand up to 4 places away in the plain breadth-first slice (`v_queue`), among methods of one distance. Costs, silent methods and distances
+are equal. The cause: `go_U` goes through a Python set, whose order depends on how the set was filled; the faster code fills it in another way. With another hash seed the frozen code gives other orders too.
+As the rule says, the tables of run 51914646449 are thrown away. No table was trained on and no rank was seen. New rule, written before any rank:
+1. All tables of all projects come from one version of the code, the faster one (3fcf2c6), also the 49 parts that the frozen code had finished.
+2. It is accepted if on every packed bug that the frozen code finishes the costs, the silent methods and the distances (`v_near`, `v_forgotten`, `v_any`, `v_place`, `v_level`) are bit for bit equal. The order
+   of methods with one distance (`v_queue`, used only by E1 and E2) may differ; the number of such bugs and the largest shift are reported.
+3. One training on all tables, after the check has ended.
