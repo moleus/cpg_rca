@@ -71,7 +71,7 @@ def main(folder):
             if ours not in ranks:
                 print("no ranks of", ours)
                 continue
-            for k in [ours] + [TEXT[pool]] * (TEXT.get(pool) in ranks):
+            for k in [ours] + [k for k in (TEXT.get(pool),) if k in ranks]:
                 print(f"  {k:26s} {'/'.join(map(str, found(ranks[k], [n for n, r in ranks[k].items() if part(r)])))}" + "   the ranker without the graph" * (k != ours))
             for k in sorted(ranks):
                 if k.split(".")[0] == pool and k.split(".")[1][0] != "t" or k.split(".")[0] == pool and re.match(r"thin", k.split(".")[1]):
