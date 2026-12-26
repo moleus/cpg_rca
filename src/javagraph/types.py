@@ -406,6 +406,8 @@ class Types:
             return self._here(m, RESULTS_BY_NAME[call.name])
         receiver = self.type_of(m, call.receiver, depth)
         t = self.names.class_of(receiver, m)
+        if t >= 0 and self.project.types[t].kind == "enum" and (call.name, len(call.args)) in (("values", 0), ("valueOf", 1)):
+            return Typed(f"#{t}[]" if call.name == "values" else f"#{t}", (), t)        # every enum has them without a text (JLS 8.9.3)
         parent = self.names.library_type(t, call.name) if t >= 0 else receiver
         full = self.names.jdk_name(parent.name, parent.scope)
         found = self.jdk.result(m, call, full, parent, depth) if full else None

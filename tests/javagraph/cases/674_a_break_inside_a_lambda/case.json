@@ -1,0 +1,1 @@
+{"feature": "break in a loop inside the body of a lambda", "comment": "the break decides whether the next pass of the loop runs"}

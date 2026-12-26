@@ -419,7 +419,7 @@ class SyntaxTree:
 
     def declare_type(self, node, outer, method=-1):
         is_record, supers = node.type == "record_declaration", super_types(node)
-        fields = {n: TypeRef(t) for n, t, _ in parameters(node)} if is_record else {}
+        fields = {n: TypeRef(t, a) for n, t, a in parameters(node)} if is_record else {}
         index = self.class_index[node.id] = len(self.types)
         self.types.append(TypeDecl(
             self.full_class_name(text_of(node.child_by_field_name("name")), outer, method), TYPE_KINDS[node.type], [base_type(x) for x in supers],
@@ -444,9 +444,9 @@ class SyntaxTree:
     def declare_implied_members(self, record, body, index):
         """The accessors and the constructor that a record has without a text of their own."""
         own, params = [m for m in self.methods if m is not None and m.owner == index], parameters(record)
-        for node, (name, kind, _) in zip(components(record), params):
+        for node, (name, kind, args) in zip(components(record), params):
             if not any(m.name == name and not m.params for m in own):
-                self.add_method(node, [], index, name, returns=TypeRef(kind), is_public=True, is_field=True)
+                self.add_method(node, [], index, name, returns=TypeRef(kind, args), is_public=True, is_field=True)
         is_compact = any(m.type == "compact_constructor_declaration" for m in body.named_children)
         if not is_compact and not any(m.name == CONSTRUCTOR and m.params == tuple(kind for _, kind, _ in params) for m in own):
             self.add_method(record.child_by_field_name("parameters"), [], index, CONSTRUCTOR, params, is_constructor=True, is_field=True,

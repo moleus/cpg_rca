@@ -1,0 +1,1 @@
+{"feature": "values() and valueOf() of an enum", "comment": "every enum has both methods without a text (JLS 8.9.3): their result is a constant of the enum, a field of another class does not matter"}

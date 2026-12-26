@@ -1,0 +1,1 @@
+{"feature": "type arguments inside the type arguments of a record component", "comment": "rows().get(0).get(0) is an Item: the method of another class with the same name does not run"}

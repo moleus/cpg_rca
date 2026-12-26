@@ -1,0 +1,1 @@
+{"feature": "return inside the body of a lambda", "comment": "a lambda body is a method body: the return decides whether the statements after it run"}
