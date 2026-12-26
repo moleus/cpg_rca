@@ -157,7 +157,8 @@ def members(bits):
 
 class Functions:
     """Functions in variables, fields and collections. A call on an object that holds a function runs it with the arguments of the call.
-    Thousands of functions share the calls that run them, so the calls are kept once for every set of functions."""
+    Thousands of functions share the calls that run them, so the calls are kept once for every set of functions, and the sets that hold a lambda, a family,
+    once for all lambdas that are in the same sets."""
 
     def __init__(self, flows):
         self.flows, self.types, self.targets, self.project = flows, flows.types, flows.targets, flows.project
@@ -165,11 +166,10 @@ class Functions:
         for m, values in enumerate(self.project.values):
             for f, names in enumerate(values.functions):
                 self.parameters.update({(m, name): (f, k) for k, name in enumerate(names)})
-        self.sets_of = defaultdict(list)        # lambda (method, number) -> sets that hold it
-        self.calls = defaultdict(list)          # set -> [(method, call)] that can run its functions
-        self.walked = defaultdict(list)         # set -> [(method, call)] of a library that walks over the receiver and gives its elements to the functions
-        self._number, self._methods = {}, {}    # function -> its number; set -> project methods among its functions
-        self._bits = defaultdict(int)           # place -> set
+        self.calls = []                         # set -> [(method, call)] that can run its functions
+        self.walked = []                        # set -> [(method, call)] of a library that walks over the receiver and gives its elements to the functions
+        self._sets, self._sets_of = {}, defaultdict(list)       # functions as bits -> (set, project methods among them); lambda (method, number) -> sets
+        self._number, self._bits = {}, defaultdict(int)         # function -> its bit; place -> functions as bits
         for m, values in enumerate(self.project.values):
             for place, function in self._put(m, values):
                 self._bits[place] |= 1 << self._number.setdefault(function, len(self._number))
@@ -180,7 +180,10 @@ class Functions:
                 for i, call in values.calls.items():
                     if call.name not in RUNS_NO_FUNCTION and call.name[0] != "<":
                         self._read_call(m, i, call)
-        del self._bits, self._number, self._functions, self._methods, self.flows
+        families = {}
+        self.family_of = {f: families.setdefault(tuple(sets), len(families)) for f, sets in self._sets_of.items()}      # lambda -> family
+        self.families = [(sum(len(self.calls[x]) for x in sets), sets) for sets in families]    # family -> (number of calls, sets)
+        del self._bits, self._number, self._functions, self._sets, self._sets_of, self.flows
 
     def _put(self, m, values):
         """(place, function) for every place that the method puts a function into. A function is a lambda (method, number) or a tuple of methods."""
@@ -215,14 +218,14 @@ class Functions:
         if call.receiver_holder and can_run and not self._is_container(self.types.type_of(m, call.receiver).name):
             held = self._held(m, [call.receiver_holder])
             if held:
-                run = self._add_call(held, m, i)
+                _, run = self._add_call(held, m, i)
                 if run:
                     self.targets.of_method[m][i] = list(dict.fromkeys([*targets, *run]))
         if is_library:                          # list.forEach(show): the library runs the lambda with what it walks over
             held = self._held(m, call.arg_holders)
             if held:
-                self._add_call(held, m, i)
-                self.walked[held].append((m, i))
+                number, _ = self._add_call(held, m, i)
+                self.walked[number].append((m, i))
 
     def _held(self, m, holders):
         held = 0
@@ -231,15 +234,17 @@ class Functions:
         return held
 
     def _add_call(self, held, m, i):
-        """Returns the project methods among the functions."""
-        if held not in self._methods:
+        """(number of the set, project methods among the functions)"""
+        if held not in self._sets:
             functions = [self._functions[k] for k in members(held)]
             for f in functions:
                 if f[0] != "methods":
-                    self.sets_of[f].append(held)
-            self._methods[held] = list(dict.fromkeys(t for f in functions if f[0] == "methods" for t in f[1]))
-        self.calls[held].append((m, i))
-        return self._methods[held]
+                    self._sets_of[f].append(len(self.calls))
+            self._sets[held] = len(self.calls), list(dict.fromkeys(t for f in functions if f[0] == "methods" for t in f[1]))
+            self.calls.append([])
+            self.walked.append([])
+        self.calls[self._sets[held][0]].append((m, i))
+        return self._sets[held]
 
     def _is_container(self, name):
         """A library type that keeps objects: a call on it is not a call of a function that it keeps."""

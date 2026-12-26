@@ -10,17 +10,18 @@
   SITE m i                 the call that enters a method                 ARGUMENT m i j n       arguments j to n - 1 of that call
   OBJECTS m i              receiver and arguments of a library call      ELEMENTS m i           receiver of a library call that walks over it
   FILLED m k               what the method puts into its parameter k     RUNNER m k             who runs the code passed as parameter k
-  RUN_THERE m i            the code runs where call i is made            LAMBDA m f             why lambda f of the method runs
-  START m line whole       the observed line; not whole: only its conditions
+  RUN_THERE m i            the code runs where call i is made            START m line whole     the observed line; not whole: only its conditions
   GROUP_RESULT g           methods of a group, run by a library          LIBRARY name           the same for objects the library got earlier
   GROUP_EXCEPTION g        project exceptions from a group               GROUP_RUN g            why a method of the group runs
   GROUP_ARGUMENT g k       what it gets as parameter k                   BUNDLE_RESULT b        results of the groups of a bundle, see library.Groups
   BUNDLE_EXCEPTION b       exceptions of these groups                    SITES b                the calls of a bundle
   ARGUMENTS b k            argument k of its calls of the project        LIBRARY_OBJECTS b      what its library calls get
   TARGET_RESULTS g         results of the methods that a call enters     TARGET_FAILURES g      FAILURE of those that can fail
-  CHANGES u up is_field    changes of an object, see changes.Uses        PASSED_ON u up         calls that get the object and change it
-  CALLED_ON u              calls on the object                           FUNCTION_SITES s       the calls that run a set of functions, see flows.Functions
+  TARGET_LOADS g           exceptions from the loading of their classes  CHANGES u up is_field  changes of an object, see changes.Uses
+  PASSED_ON u up           calls that get the object and change it       CALLED_ON u            calls on the object
+  FUNCTION_SITES s         the calls that run a set of functions, see flows.Functions
   FUNCTION_ARGUMENTS s k   argument k of these calls                     FUNCTION_ELEMENTS s    what a library walks over to feed the functions
+  FAMILY_SITES f, FAMILY_ARGUMENTS f k, FAMILY_ELEMENTS f                the same for all sets that hold a lambda
 
 Kinds without a method stand for a list that many nodes share.
 
@@ -45,11 +46,13 @@ RUN, LOAD, SITE, ARGUMENT, OBJECTS, ELEMENTS, FILLED, RUNNER, RUN_THERE, START =
     "run", "load", "site", "argument", "objects", "elements", "filled", "runner", "run there", "start")
 GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY = "group result", "group exception", "group run", "group argument", "library"
 BUNDLE_RESULT, BUNDLE_EXCEPTION, SITES, ARGUMENTS, LIBRARY_OBJECTS = "bundle result", "bundle exception", "sites", "arguments", "library objects"
-TARGET_RESULTS, TARGET_FAILURES = "target results", "target failures"
+TARGET_RESULTS, TARGET_FAILURES, TARGET_LOADS = "target results", "target failures", "target loads"
 CHANGES, PASSED_ON, CALLED_ON = "changes", "passed on", "called on"
-LAMBDA, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS = "lambda", "function sites", "function arguments", "function elements"
+FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS = "function sites", "function arguments", "function elements"
+FAMILY_SITES, FAMILY_ARGUMENTS, FAMILY_ELEMENTS = "family sites", "family arguments", "family elements"
 WITHOUT_METHOD = {FIELD, GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY, BUNDLE_RESULT, BUNDLE_EXCEPTION, SITES, ARGUMENTS, LIBRARY_OBJECTS,
-                  TARGET_RESULTS, TARGET_FAILURES, CHANGES, PASSED_ON, CALLED_ON, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS}
+                  TARGET_RESULTS, TARGET_FAILURES, TARGET_LOADS, CHANGES, PASSED_ON, CALLED_ON, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS,
+                  FAMILY_SITES, FAMILY_ARGUMENTS, FAMILY_ELEMENTS}
 
 # Cost of one step back. The larger the cost, the weaker the connection.
 TO_CALL = TO_CALLER = TO_FIELD = TO_RUN = TO_TEXT = TO_FILLED = 1.0
@@ -100,7 +103,7 @@ class Dependences:
         self._ids, self._edges = {}, {} if keep_edges else None
         self._bundles, self._sizes = {}, {}
         self._earlier = {}          # method -> (lines, {line: what can end with an exception there})
-        self._raising_loads, self._raising_loads_of_group = {}, {}
+        self._raising_loads, self._loads_of_group = {}, {}
         self._has_records = any(t.kind == "record" for t in self.project.types)
 
     def id_of(self, node):
@@ -165,12 +168,11 @@ class Dependences:
                     component = names.class_named(kind.name, t) if kind.name else -1
                     front += project.descendants(component) if component >= 0 else ()
 
-    def _of_lambda(self, out, m, f):
-        functions = self.graph.functions
-        sets = functions.sets_of.get((m, f), ())
-        count = sum(len(functions.calls[held]) for held in sets)
-        for held in sets:
-            out.add(spread(count), FUNCTION_SITES, held)
+    def _add_lambda(self, out, m, f, step):
+        """Why lambda f of the method runs."""
+        family = self.graph.functions.family_of.get((m, f))
+        if family is not None:
+            out.add(step, FAMILY_SITES, family)
 
     def _add_conditions(self, out, m, conditions, step, up):
         for k in conditions:
@@ -232,8 +234,12 @@ class Dependences:
     # ---------- exceptions ----------
     def _add_failure(self, out, m, i, step, up):
         """The call may have ended with an exception."""
-        for t, raising in self._raising_loads_of_call(m, i):
-            if t != self.project.method_type[m]:            # the first use of a class: its loading may have thrown
+        loads, group, own = self._raising_loads_of_call(m, i), self.graph.target_group.get((m, i)), self.project.method_type[m]
+        if loads and group is not None and own not in loads:
+            out.add(step + TO_EARLIER, TARGET_LOADS, group)
+            loads = {}
+        for t, raising in loads.items():
+            if t != own:                                    # the first use of a class: its loading may have thrown
                 for x in raising:
                     out.add(step + TO_EARLIER, EXCEPTION, x)
         if self.graph.can_raise(m, i):
@@ -251,14 +257,22 @@ class Dependences:
         return self._raising_loads[t]
 
     def _raising_loads_of_call(self, m, i):
-        """[(class, methods)] for the classes whose methods the call enters"""
-        g, method_type = self.graph.target_group.get((m, i)), self.project.method_type
-        if g in self._raising_loads_of_group:
-            return self._raising_loads_of_group[g]
-        found = [(t, raising) for t in {method_type[t]: None for t in self.targets.of(m, i)} if (raising := self._raising_load(t))]
-        if g is not None:
-            self._raising_loads_of_group[g] = found
-        return found
+        """{class: methods} for the classes whose methods the call enters"""
+        g = self.graph.target_group.get((m, i))
+        return self._raising_loads_of(self.targets.of(m, i)) if g is None else self._raising_loads_of_group(g)
+
+    def _raising_loads_of_group(self, g):
+        if g not in self._loads_of_group:
+            self._loads_of_group[g] = self._raising_loads_of(self.graph.groups.methods[g])
+        return self._loads_of_group[g]
+
+    def _raising_loads_of(self, methods):
+        return {t: raising for t in {self.project.method_type[t]: None for t in methods} if (raising := self._raising_load(t))}
+
+    def _of_target_loads(self, out, g):
+        for raising in self._raising_loads_of_group(g).values():
+            for x in raising:
+                out.add(0, EXCEPTION, x)
 
     def _add_earlier(self, out, m, line, step, up):
         """A call that can throw decides whether what stands after it happens: the calls above the line, and all calls of a loop around it."""
@@ -369,7 +383,11 @@ class Dependences:
             self._add_earlier(out, m, a.line, 0, up)
         self._add_changes(out, place, 0, up)
         if (m, name) in self.graph.functions.parameters:
-            self._add_lambda_arguments(out, m, *self.graph.functions.parameters[m, name])
+            f, k = self.graph.functions.parameters[m, name]
+            family = self.graph.functions.family_of.get((m, f))
+            if family is not None:
+                out.add(TO_CALLER, FAMILY_ARGUMENTS, family, k)
+                out.add(TO_LIBRARY, FAMILY_ELEMENTS, family)
         if up and name in values.params:
             k = values.params.index(name)
             sites, groups = self._sites(m)
@@ -378,17 +396,18 @@ class Dependences:
             for g in groups:
                 out.add(0, GROUP_ARGUMENT, g, k)
 
-    def _add_lambda_arguments(self, out, m, f, k):
-        functions = self.graph.functions
-        sets = functions.sets_of.get((m, f), ())
-        count = sum(len(functions.calls[held]) for held in sets)
+    def _of_family_arguments(self, out, family, k):
+        count, sets = self.graph.functions.families[family]
         for held in sets:
-            out.add(TO_CALLER + spread(count), FUNCTION_ARGUMENTS, held, k)
-            if held in functions.walked:
-                out.add(TO_LIBRARY, FUNCTION_ELEMENTS, held)
+            out.add(spread(count), FUNCTION_ARGUMENTS, held, k)
 
     def _of_function_arguments(self, out, held, k):
         self._add_arguments(out, self.graph.functions.calls[held], k, 0)
+
+    def _of_family_elements(self, out, family):
+        for held in self.graph.functions.families[family][1]:
+            if self.graph.functions.walked[held]:
+                out.add(0, FUNCTION_ELEMENTS, held)
 
     def _of_function_elements(self, out, held):
         for site in self.graph.functions.walked[held]:
@@ -564,6 +583,11 @@ class Dependences:
             for site in sites:
                 out.add(0, SITE, *site)
 
+    def _of_family_sites(self, out, family):
+        count, sets = self.graph.functions.families[family]
+        for held in sets:
+            out.add(spread(count), FUNCTION_SITES, held)
+
     def _of_function_sites(self, out, held):
         for site in self.graph.functions.calls[held]:
             out.add(0, SITE, *site)
@@ -675,7 +699,7 @@ class Dependences:
         "call": lambda self, out, m, source, step, up: out.add(step, CALL, m, source[1], up),
         "elements": lambda self, out, m, source, step, up: self._add_implied(out, m, source, step + TO_CALL),
         "thrown": lambda self, out, m, source, step, up: [out.add(step, CAUGHT, m, i, up) for i in source[1]],
-        "inside": lambda self, out, m, source, step, up: out.add(step + TO_RUN, LAMBDA, m, source[1]),
+        "inside": lambda self, out, m, source, step, up: self._add_lambda(out, m, source[1], step + TO_RUN),
         "runs": lambda self, out, m, source, step, up: [out.add(step + TO_CALL, RUNNER, t, source[2]) for t in self.targets.of(m, source[1])]}
     _BY_KIND = {
         VARIABLE: _of_variable, FIELD: _of_field, CHANGE: _of_change, PASSED: _of_passed, CALL: _of_call, CONDITION: _of_condition, RESULT: _of_result,
@@ -683,6 +707,7 @@ class Dependences:
         SITE: _of_site, ARGUMENT: _of_argument, OBJECTS: _of_objects, ELEMENTS: _of_elements, FILLED: _of_filled, RUNNER: _of_runner,
         RUN_THERE: _of_run_there, START: _of_start, GROUP_RESULT: _of_group, GROUP_EXCEPTION: _of_group_exception, GROUP_RUN: _of_group_run,
         GROUP_ARGUMENT: _of_group_argument, LIBRARY: _of_library, BUNDLE_RESULT: _of_bundle, BUNDLE_EXCEPTION: _of_bundle_exception, SITES: _of_sites,
-        ARGUMENTS: _of_arguments, LIBRARY_OBJECTS: _of_library_objects, TARGET_RESULTS: _of_target_results, TARGET_FAILURES: _of_target_failures,
-        CHANGES: _of_changes, PASSED_ON: _of_passed_on, CALLED_ON: _of_called_on, LAMBDA: _of_lambda,
-        FUNCTION_SITES: _of_function_sites, FUNCTION_ARGUMENTS: _of_function_arguments, FUNCTION_ELEMENTS: _of_function_elements}
+        ARGUMENTS: _of_arguments, LIBRARY_OBJECTS: _of_library_objects, TARGET_RESULTS: _of_target_results, TARGET_FAILURES: _of_target_failures, TARGET_LOADS: _of_target_loads,
+        CHANGES: _of_changes, PASSED_ON: _of_passed_on, CALLED_ON: _of_called_on,
+        FUNCTION_SITES: _of_function_sites, FUNCTION_ARGUMENTS: _of_function_arguments, FUNCTION_ELEMENTS: _of_function_elements,
+        FAMILY_SITES: _of_family_sites, FAMILY_ARGUMENTS: _of_family_arguments, FAMILY_ELEMENTS: _of_family_elements}
