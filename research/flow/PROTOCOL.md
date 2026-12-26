@@ -336,3 +336,12 @@ Not covered: rankings, log reading, the walk limited to the methods that stay, a
 Rule, written before the run. The distances changed in 15 of the 20 reference bugs, so the numbers and the model of the clean version belong to an older graph. The experiment on 711 bugs is repeated once on the
 new graph with the same settings and seeds. Its numbers and its model replace the ones of 360d909, whatever they are. Expected: no proven difference from 214 / 239 / 283, as after the earlier corrections.
 The frozen graph, the Apache tables and the lists for the reader stay as they are.
+
+## Result of the repeated experiment of the clean version (run 51969385180, commit 18e4d67, 2026-12-26, 19:25 MSK)
+
+711 hard bugs, one known line, the cause among the first 5, without -> with the graph: only the failing line 172 -> 210 (+62 -24, McNemar 5e-5, by project 0.008); log lines in 10 % of the methods 190 -> 250
+(+88 -28, 2e-8, 0.011); in 30 % 234 -> 286 (+87 -35, 3e-6, 0.007). The rows without the graph are the same as before.
+Against the first run of the clean version: 214 -> 210 (p 0.6), 239 -> 250 (+19 -8, p 0.052), 283 -> 286 (p 0.7). Against the frozen graph with 10 %: 246 -> 250 (p 0.6). As expected, no proven difference
+in the first 5. The first place with 10 % went from 122 to 131 (p 0.06) and is above the frozen graph, 120 (+14 -3, p 0.013, one of several comparisons, not registered).
+The cause is three or more steps away (294 bugs), 10 %: 25 -> 49, +32 -8, McNemar 2e-4, by project 0.037; before 25 -> 43, by project 0.047. The failing line is code of the project (136 bugs), 10 %: 17 -> 26,
+McNemar 0.049, by project 0.17: still not proven.
