@@ -69,7 +69,7 @@ def texts(tops, tables, out, zips):
         return [{"case": name, "message": "\n".join(json.load(gzip.open(messages[name], "rt"))["messages"])[:1500], "reporter": label(here), "report": source(x, here, REPORTER, line),
                  "lists": {k: v[name][:SIZE] for k, v in lists.items()}, "truth": [int(i) for i in np.flatnonzero(z["y"])],
                  "methods": {str(i): [label(ms[i]), source(x, ms[i], LETTERS)] for i in shown}}]
-    rows = bench.split(sorted(n for n in store.bugs if n in npz), os.cpu_count(), work)
+    rows = [r for rs in bench.split(sorted(n for n in store.bugs if n in npz), os.cpu_count(), work) for r in rs]
     with gzip.open(out, "wt") as h:
         h.writelines(json.dumps(r) + "\n" for r in sorted(rows, key=lambda r: r["case"]))
     print(len(rows), "bugs")
