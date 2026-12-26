@@ -1,0 +1,1 @@
+{"feature": "key::run where key holds a lambda, given to a method as an argument", "comment": "the reference is a function that runs the lambda: who calls it decides whether the lambda runs"}

@@ -151,7 +151,7 @@ class Expressions:
             return None
         if node.type in ("identifier", "field_access"):
             return self.variable_or_field(node)
-        if node.type in ("method_invocation", "object_creation_expression") and node.id in self.tree.call_index:
+        if node.type in ("method_invocation", "object_creation_expression", "method_reference") and node.id in self.tree.call_index:
             return ("call", self.tree.call_index[node.id])
         return None
 

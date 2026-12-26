@@ -1,0 +1,1 @@
+{"feature": "key::accept where key holds a lambda, given to forEach", "comment": "the reference is a function that runs the lambda: who gives it to the library decides whether the lambda runs"}
