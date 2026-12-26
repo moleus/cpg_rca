@@ -341,6 +341,7 @@ def run(name, worker, cases, repo, history, past, evolved, changes, out, graphs,
     writer, tables = None, 0
     report = (out / f"labels-{name}-{worker}.jsonl").open("w")
     failures = 0
+    gc.disable()                # the graph has hundreds of millions of objects and no garbage while it is built; collected once per bug
     for number, c in enumerate(cases):
         t0 = time.time()
         snap = case = None      # two snapshots of a large project do not fit into the memory

@@ -56,6 +56,8 @@ class Slice:
         self.other = {"full": 1, "thin": None, "wider": LEVEL + 1}[kind]
         self.best, self.heap, self.cost, self.order, self.left = {}, [], {}, {}, {}
         self.number, self.done, self.callers, self.before = itertools.count(), {}, {}, {}
+        self.some_raise = {}                           # shared list of targets -> can one of them end with an exception
+        self.read = {}                                 # shared list -> the smallest distance at which it was read to the end
 
     def run(self, starts, known=None, budget=float("inf")):
         """starts, known: as in FlowGraph.slice, (method, line, whole line or only its conditions, ...) and the caller of a method that a stack names. Every start has distance 0.
@@ -98,6 +100,12 @@ class Slice:
             return True
         self.done[what[:-1]] = what[-1]
         return False
+
+    def each(self, kind, ts, d):
+        """The items of a list that many statements share, nothing when it was already read to the end at this distance or nearer: a second time changes nothing."""
+        if self.read.get((kind, id(ts)), float("inf")) > d:
+            yield from ts
+            self.read[kind, id(ts)] = d
 
     def group_sites(self, g):
         """Calls that can run a method of the group."""
@@ -175,10 +183,10 @@ class Slice:
                     if c and self.other:                                        # an exception can start anywhere below, in an operator or in a library
                         self.use(mid, c.recv.union(*c.args), d + self.other - 1, up)
                         self.control(mid, c.ctrl, d, up)
-                        for t in g.targets(mid, i):
+                        for t in self.each("Z", g.targets(mid, i), d):
                             if g.can_fail(t):
                                 self.push(("Z", t), d + self.other)
-                        for k in g.lib.get((mid, i), ()):
+                        for k in self.each("V", g.lib.get((mid, i), ()), d):
                             self.push(("V", k), d + self.other)
             elif a[0] in "si":
                 k = g.implied(mid, a)
@@ -249,9 +257,9 @@ class Slice:
                 self.use(mid, c.recv, d, up)                                    # the method returns the object it was called on
             elif self.other:
                 self.use(mid, c.recv, d + self.other, up)                       # which method runs depends on the object
-        for t in ts:
+        for t in self.each("R", ts, d):
             self.push(("R", t), d + 1)
-        for k in g.lib.get((mid, i), ()):
+        for k in self.each("G", g.lib.get((mid, i), ()), d):
             self.push(("G", k), d + 2)
         if (mid, i) in g.enters:
             self.push(("H", g.enters[mid, i]), d + 2)
@@ -262,12 +270,18 @@ class Slice:
             return
         g = self.g
         ts, c = g.targets(mid, i), g.facts(mid).calls.get(i)
-        found = [("X", t) for t in ts if g.raises(t)] + [("W", k) for k in g.run_raising(mid, i)]
-        for node in found:
-            self.push(node, d + 1)
+        if id(ts) not in self.some_raise:
+            self.some_raise[id(ts)] = any(g.raises(t) for t in ts)
+        groups = g.run_raising(mid, i)
+        found = self.some_raise[id(ts)] or groups
+        for t in self.each("X", ts, d) if self.some_raise[id(ts)] else ():
+            if g.raises(t):
+                self.push(("X", t), d + 1)
+        for k in self.each("W", groups, d):
+            self.push(("W", k), d + 1)
         if not self.other:
             return
-        for t in ts:
+        for t in self.each(g.s.m_type[mid], ts, d):
             if g.s.m_type[t] != g.s.m_type[mid]:
                 self.initializers(g.s.m_type[t], d)
         if self.thin:
@@ -338,18 +352,24 @@ class Slice:
     def changes(self, place, direct, d, up):
         g = self.g
         heap = place[0] == "F"
-        for m, atoms, ctrl, inside, line, *weak in direct:
+        for change in direct:
+            m, atoms, ctrl, inside, line, *weak = change
             if weak and self.thin and not self.other:
                 continue
-            step = d + self.other if weak and self.thin else d
-            self.touch(m, step)
-            self.use(m, atoms, step, up or heap, () if inside or not self.thin else self.object_of(m, atoms))
-            self.control(m, ctrl, step, up or heap)
-            self.preceding(m, line, step, up or heap)
+            step, part = d + self.other if weak and self.thin else d, ("change", id(change), up or heap)
+            if self.read.get(part, float("inf")) > d:                           # one change can belong to thousands of fields
+                self.touch(m, step)
+                self.use(m, atoms, step, up or heap, () if inside or not self.thin else self.object_of(m, atoms))
+                self.control(m, ctrl, step, up or heap)
+                self.preceding(m, line, step, up or heap)
+                self.read[part] = d
             if heap and self.other and not g.constant_of_own_class(m, place[1][0], atoms, ctrl):
                 self.push(("E", m), step)
         for m, i, k in g.passed.get(place, ()):
             if self.only is not None and m not in self.only:
+                continue
+            part = "fills", m, i, k, up or heap
+            if self.read.get(part, float("inf")) <= d:
                 continue
             ts = g.targets(m, i)
             fillers = [t for t in ts if g.fills(t, k)]
@@ -360,6 +380,7 @@ class Slice:
                 self.touch(m, step)
                 self.use(m, (c.recv if len(ts) > 1 else frozenset()).union(*c.args), step, up or heap)
                 self.control(m, c.ctrl, step, up or heap)
+            self.read[part] = d
 
     def object_of(self, mid, atoms):
         """Base pointers on the left side of the writes a.b = c that have these atoms."""
@@ -380,7 +401,9 @@ class Slice:
             for f in g.kept(mid, p):
                 if self.thin and self.other:
                     self.touch(mid, d + self.other)                             # the method keeps the object in a field
-                self.changes(("F", f), [w for w in g.writers[f] if w[3]], d + 1, True)
+                if self.read.get(("inside", f), float("inf")) > d:
+                    self.changes(("F", f), [w for w in g.writers[f] if w[3]], d + 1, True)
+                    self.read["inside", f] = d
 
     def go_R(self, d, mid):
         """The return statements of a method."""
@@ -430,7 +453,7 @@ class Slice:
             self.use(mid, x.atoms, d, False)
             self.control(mid, x.ctrl, d, False)
         for i in F.calls:
-            for t in self.g.targets(mid, i) if i not in F.swallowed[0] else ():
+            for t in self.each("inner Z", self.g.targets(mid, i), d) if i not in F.swallowed[0] else ():
                 if self.g.can_fail(t):
                     self.push(("Z", t), d + 1)
 
@@ -496,7 +519,7 @@ class Slice:
                 self.control(mid, c.ctrl, d, True)
             for j, r in enumerate(c.roots):
                 if r == p:
-                    for t in g.targets(mid, i):
+                    for t in self.each(("U", j), g.targets(mid, i), d):
                         self.push(("U", t, j), d + self.other)
         kept = {g.place(mid, w.recv, w.name) for w in F.writes if p in w.atoms}
         for i, c in F.calls.items():
@@ -505,7 +528,7 @@ class Slice:
         for f in kept:
             if f and f[0] == "F":
                 self.push(("F", f[1]), d + 1)
-                for m, i in g.invoked.get(f[1], ()):
+                for m, i in self.each("invoked", g.invoked.get(f[1], ()), d):
                     self.touch(m, d + self.other)
                     self.control(m, g.facts(m).calls[i].ctrl, d + self.other, True)
                     self.push(("E", m), d + self.other)
