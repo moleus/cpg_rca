@@ -4,12 +4,19 @@ import json
 import sys
 from pathlib import Path
 
+import pyarrow as pa
+import pyarrow.parquet as pq
+
 from train import owner
 
 data, held = Path(sys.argv[1]), set(Path(sys.argv[2]).read_text().split())
 dev = json.loads((Path(__file__).parent / "projects.json").read_text())["dev"]
 keys = {}
 for f in data.rglob("labels-*.jsonl"):
+    try:
+        pq.ParquetFile(f.with_name(f.name.replace("labels-", "features-").replace(".jsonl", ".parquet")))
+    except (OSError, pa.ArrowInvalid):         # the job was stopped: its labels are there, its table is not finished
+        continue
     keys.setdefault(owner(f), set()).update(json.loads(line)["key"] for line in f.open())
 wanted = {}
 for f in data.rglob("counts-*.json"):

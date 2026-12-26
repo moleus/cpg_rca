@@ -233,3 +233,10 @@ rows were calculated a second time from the rank files with separate code, same 
 - Against us: the failing line is in the code of the project (136 bugs) and there are no logs: the plain backward slice finds 26, our ranker 11 (p 0.0007, by project 0.008). The registered variant with the
   place in the slice (E1, E2) tests a repair on Apache.
 - `last.py` subtracts the failing tests twice in the column of normal runs. It touches only the variants with `n` (the 436 above), the corrected number is being computed.
+
+## The rest of the tables runs on the faster code (2026-12-26, 10:19 MSK)
+
+Run 51899753988 finished 49 of 107 parts on the frozen code; these tables are kept. The other parts, Hive, Flink and Hadoop run on `research/rca-speed-2026-12-26` (3fcf2c6). The faster code skips a shared
+list that was already read to the end at the same or lower cost, stores equal lists once and keeps sets of fields as numbers. So far equal bit for bit: 62 of 62 packed bugs of an earlier step and
+56 of 56 of the final code, all quick bugs of Defects4J, all 494 programs. The check goes on with the other packed bugs (run 51910116406): one difference, and these tables are thrown away.
+Late bugs of Flink need hours on the frozen code, so some of them cannot be compared; their number is written here when the check ends.
