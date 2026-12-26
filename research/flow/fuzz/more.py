@@ -727,10 +727,24 @@ def w_stored(g, c, h, S, body, d):
         holder = unit(g)
         c.out.append("Runnable %s = %s;" % (x, made))
         made = "%s::run" % x
-    store = g.r.choice(["assigned", "assigned", "static", "constructor", "setter", "array", "list", "map", "record", "returned", "ternary", "switch", "chain"])
+    store = g.r.choice(["assigned", "assigned", "direct", "direct", "late_local", "static", "constructor", "setter", "array", "list", "map", "record", "returned", "ternary", "switch", "chain"])
     guard = g.mark("true", "boolean")
     obj = g.name(c)
     none = "%s -> { }" % g.name(c) if way == "consumer" else "() -> { }"
+    if store == "direct":                  # an assignment puts the code into the field, without a method that takes it
+        static = g.chance(0.4)
+        t.members.append("public %s%s step;" % ("static " if static else "", iface))
+        if not static:
+            c.out.append("%s %s = new %s();" % (t.name, obj, t.name))
+        on = t.name if static else obj
+        method(g, t, "go", "", None, static, ["if (%s) {\nstep%s;\n}" % (guard, called())])
+        c.out.append("%s.step = %s;\n%s.go();" % (on, made, on))
+        return
+    if store == "late_local":
+        c.out.append("%s %s;\n%s = %s;" % (iface, obj, obj, made))
+        method(g, t, "go", "%s step" % iface, None, True, ["step%s;" % called()])
+        c.out.append("%s.go(%s);" % (t.name, obj))
+        return
     if store in ("assigned", "static", "chain"):
         static = store == "static"
         t.members.append("private %s%s step;" % ("static " if static else "", iface))
@@ -877,21 +891,28 @@ def w_rounds(g, c, h, S, body, d):
     gate.members.append("public final boolean ok;")
     ctor(g, gate, "boolean ok", ["this.ok = ok;"])
     t.members.append("public static int last;")
+    method(g, gate, "check", "", None, False, ['if (!ok) {\nthrow new IllegalStateException("shut");\n}'])
     make = g.r.choice(["fresh", "fresh", "stored"])
-    method(g, gate, "fresh", "", None, True, ["return new %s(%s);" % (gate.name, g.mark("true", "boolean"))])
+    shut = unit(g)                  # another class of the gate: the class of the object decides, not a field of it
+    shut.sup = gate.name
+    ctor(g, shut, "", ["super(true);"])
+    method(g, shut, "check", "", None, False, ['throw new IllegalStateException("shut");'], mods="@Override\npublic ")
+    method(g, gate, "fresh", "", None, True, ["return %s ? new %s(%s) : new %s();" % (g.mark("true", "boolean"), gate.name, g.mark("true", "boolean"), shut.name)])
     gate.members[-1].head = "public static %s fresh()" % gate.name
     method(g, gate, "spare", "", None, True, ["return new %s(%s);" % (gate.name, g.mark("true", "boolean"))])
     gate.members[-1].head = "public static %s spare()" % gate.name
-    depth = g.r.choice([0, 1, 2, 3])
+    depth = g.r.choice([0, 1, 3, 4, 5, 6])
     names = ["open"] + ["level%d" % i for i in range(depth)]
     for i, x in enumerate(names):
         lines = []
         if x == "open":
-            lines.append('if (!door.ok) {\nthrow new IllegalStateException("shut");\n}')
+            lines.append(g.r.choice(['if (!door.ok) {\nthrow new IllegalStateException("shut");\n}', "door.check();", "%s.need(door.ok);" % gate.name]))
         if i < depth:
             lines.append("%s(target);" % names[i + 1])
         else:
             k = Context(t, True, [("target", S, True)], lines, ["target", "door"], False)
+            # the line is read by the result of open, which is a shorter way to open than its callers
+            lines.append("if (last > %s) {\nreturn%s;\n}" % (g.mark("50", "int"), " 0" if x == "open" else ""))
             body(k, "target")
             lines = k.out
         if x == "open":
@@ -899,8 +920,20 @@ def w_rounds(g, c, h, S, body, d):
             method(g, t, x, "%s door, %s target" % (gate.name, g.tn(S)), "int", True, lines)
         else:
             method(g, t, x, "%s target" % g.tn(S), None, True, lines)
-    method(g, t, "again", "%s target" % g.tn(S), None, True, ["open(%s.%s(), target);" % (gate.name, "fresh")])
+    plain = g.chance(0.4)           # the check gets a flag that only the callers know, not an object with a field
+    if plain:
+        yes = "yes%d" % g.number()
+        method(g, gate, yes, "", "boolean", True, ["return %s;" % g.mark("true", "boolean")])
+        m = next(x for x in t.members if isinstance(x, gen.Method) and " open(" in x.head)
+        m.head = m.head.replace("(%s door, " % gate.name, "(boolean door, ")
+        m.lines[0] = 'if (!door) {\nthrow new IllegalStateException("shut");\n}' if g.chance(0.5) else "%s.need(door);" % gate.name
+        method(g, gate, "need", "boolean flag", None, True, ['if (!flag) {\nthrow new IllegalStateException("shut");\n}'])
+    else:
+        method(g, gate, "need", "boolean flag", None, True, ['if (!flag) {\nthrow new IllegalStateException("shut");\n}'])
+    method(g, t, "again", "%s target" % g.tn(S), None, True, ["open(%s.%s(), target);" % (gate.name, yes if plain else "fresh")])
     before = g.r.choice(["%s.fresh()", "new %s(true)", "%s.spare()"]) % gate.name
+    if plain:
+        before = g.r.choice(["true", "%s.%s()" % (gate.name, yes)])
     calls = ["%s.last = %s.open(%s, %s);" % (t.name, t.name, before, h),
              "try {\n%s.again(%s);\n} catch (IllegalStateException refused) {\nzz.P.step();\n}" % (t.name, h)]
     if g.chance(0.2):
