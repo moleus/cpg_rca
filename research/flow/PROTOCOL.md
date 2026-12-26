@@ -214,7 +214,7 @@ Two defects of the frozen graph, found after the freeze and checked on f956a61, 
 ## Full check of the frozen graph (run 51873863925, finished 2026-12-26, 08:42 MSK)
 
 Defects4J, all 818 bugs.
-- Real calls that the graph has: 355,556 of 355,557.
+- Real calls that the graph has: 355,417 of 355,557; 139 of the other 140 are gaps of the recorder (it left out the method in between; rules written after the fact), 1 is not explained.
 - A path from the failure to the cause: 817 of 818; the one more is code that somebody forgot to write (Compress-44).
 - A path along methods and calls that really ran: 808 of 810 (broken: Mockito-2, Compress-44).
 - Pruning with log lines in 10 % and 30 % of the methods: the cause stays in 818 of 818; of 3,681 methods 706 and 504 stay (medians); removed although they ran: 64 and 56 of 219,914, all in Mockito,
