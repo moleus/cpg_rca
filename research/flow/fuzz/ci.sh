@@ -5,6 +5,10 @@
 set -e
 . research/flow/fuzz/CI
 M=$1
+if [ "${MODE:-run}" = gate ]; then                  # machines 0 and 1 compare both graphs, 2 and 3 run the frozen one
+  MODE=run FROZEN=1 KEEP=1500
+  if [ $M -ge 2 ]; then MODE=frozen FROZEN=0; fi
+fi
 F=$PWD/research/flow/fuzz
 mkdir -p out out/frozen keep classes
 export FUZZ_CLASSES=$PWD/classes JAVAGRAPH_ROOT=$PWD/clean
