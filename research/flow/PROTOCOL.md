@@ -193,3 +193,9 @@ median kept 706 with 10 % and 507 with 30 % of log lines. Executed methods remov
 class that calls `MockHandler.handle` is not among the packed sources; the wider rule of the older graph kept these methods by accident. This is the assumption "all sources are there", not a rule of Java.
 The tables and the training run once: four expectations of the recount, the 345 bugs without a stack trace, and E1 and E2 of `papers/RANKER_RULES.md`. The code of the older rankers gives the same tables and
 models bit for bit as before the two new columns (run 51886959252). No rank of an Apache bug was opened.
+
+## Random programs on the frozen graph (run 51874638788, 2026-12-26)
+
+33,057 new programs, none of them used for a correction. Dependences that the graph promises (a changed value or thrown exception changes the log line): lost 6 of 186,320, 0.03 per 1000; the merged graph
+of the evening had 23.8 per 1000. Pruning removed a method that ran in 3 of 33,057 programs, before in 24 %. Exceptions of the machine itself (null, index, cast) are not promised: lost 440 of 18,016.
+The programs have at most 15 classes, so errors that depend on the size of a project do not show here.
