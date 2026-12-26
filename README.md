@@ -215,11 +215,12 @@ line is absent.
 How it works:
 
 1. Read every file: classes, methods, calls, log statements (`syntax.py`), and what each value inside a method is made of (`values.py`).
-2. Find the targets of every call by the rules of Java: types, overloads, overrides (`project.py`, `types.py`, `calls.py`), and what a library or the language can call by itself,
-   such as listeners, `toString`, `equals` (`library.py`).
+2. Find the targets of every call by the rules of Java: types, overloads, overrides (`project.py`, `types.py`, `calls.py`, `overloads.py`). The types of the JDK come from the table
+   `jdk.zip` (`jdk.py`, `jdk_types.py`), written by `jdk_table.py`. Then what a library or the language can call by itself, such as listeners, `toString`, `equals`
+   (`library.py`), which function a call on an object runs (`flows.py`), and who changes the content of a variable or a field, also by a second name of the object (`changes.py`).
 3. Find the log statement that wrote the failing line, and the methods whose log line is present or absent (`logs.py`).
 4. Remove the methods that cannot have run: every run of the method writes a log line and the line is absent, or nothing that ran can enter the method (`pruning.py`).
-5. Walk back from the failing line along values, conditions, calls and fields (`dependence.py`, `walk.py`).
+5. Walk back from the failing line along values, conditions, exceptions, calls and fields (`dependence.py`, `walk.py`).
 6. Order the methods that are left with a model trained on known bugs (`ranking.py`), and print the way in words (`explain.py`).
 
 | Option | Meaning |
