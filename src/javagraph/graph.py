@@ -33,7 +33,8 @@ class Graph:
         self._index_callers()
         self.changes = Changes(self.types, self.targets)
         self.classes_loaded = []                    # method -> classes that it can load
-        self.loaders = defaultdict(Counter)         # method that runs when a class is loaded -> {(method, conditions): number of places that load it}
+        self.loaders = defaultdict(Counter)         # class -> {(method, conditions): number of places that load it}
+        self.loaded_with = {x: t for t in range(len(project.types)) for x in self.initializers(t)}      # method that runs when a class is loaded -> the class
         for m in range(len(project.methods)):
             self._index_loads(m)
 
@@ -68,8 +69,7 @@ class Graph:
         for t, conditions in uses:
             for u in ancestors[t]:
                 if u not in own:
-                    for x in self.initializers(u):
-                        self.loaders[x][m, conditions] += 1
+                    self.loaders[u][m, conditions] += 1
 
     def _loads(self, m):
         """(class or -1, conditions) for every place of the method that uses a class."""

@@ -11,17 +11,17 @@
   OBJECTS m i              receiver and arguments of a library call      ELEMENTS m i           receiver of a library call that walks over it
   FILLED m k               what the method puts into its parameter k     RUNNER m k             who runs the code passed as parameter k
   RUN_THERE m i            the code runs where call i is made            START m line whole     the observed line; not whole: only its conditions
-  GROUP_RESULT g           methods of a group, run by a library          LIBRARY name           the same for objects the library got earlier
-  GROUP_EXCEPTION g        project exceptions from a group               GROUP_RUN g            why a method of the group runs
-  GROUP_ARGUMENT g k       what it gets as parameter k                   BUNDLE_RESULT b        results of the groups of a bundle, see library.Groups
-  BUNDLE_EXCEPTION b       exceptions of these groups                    SITES b                the calls of a bundle
-  ARGUMENTS b k            argument k of its calls of the project        LIBRARY_OBJECTS b      what its library calls get
-  TARGET_RESULTS g         results of the methods that a call enters     TARGET_FAILURES g      FAILURE of those that can fail
-  TARGET_LOADS g           exceptions from the loading of their classes  CHANGES u up is_field  changes of an object, see changes.Uses
-  PASSED_ON u up           calls that get the object and change it       CALLED_ON u            calls on the object
-  FUNCTION_SITES s         the calls that run a set of functions, see flows.Functions
+  LOADS t                  the places that load a class                  LIBRARY name           results of the objects that a library got earlier
+  GROUP_RESULT g           results of a group that a library runs        GROUP_EXCEPTION g      project exceptions from a group
+  GROUP_RUN g              why a method of the group runs                GROUP_ARGUMENT g k     what it gets as parameter k
+  BUNDLE_RESULT b          results of a bundle, see library.Groups       BUNDLE_EXCEPTION b     its project exceptions
+  SITES b                  the calls of a bundle                         ARGUMENTS b k          argument k of its calls of the project
+  LIBRARY_OBJECTS b        what its library calls get                    TARGET_RESULTS g       results of the methods that a call enters
+  TARGET_FAILURES g        FAILURE of those that can fail                TARGET_LOADS g t       exceptions from loading their classes, but not t
+  CHANGES u up is_field    changes of an object, see changes.Uses        PASSED_ON u up         calls that get the object and change it
+  CALLED_ON u              calls on the object                           FUNCTION_SITES s       the calls that run a set of functions, see flows
   FUNCTION_ARGUMENTS s k   argument k of these calls                     FUNCTION_ELEMENTS s    what a library walks over to feed the functions
-  FAMILY_SITES f, FAMILY_ARGUMENTS f k, FAMILY_ELEMENTS f                the same for all sets that hold a lambda
+  FAMILY_SITES f, FAMILY_ARGUMENTS f k, FAMILY_ELEMENTS f: the same for all sets that hold a lambda
 
 Kinds without a method stand for a list that many nodes share.
 
@@ -45,14 +45,16 @@ RESULT, EXCEPTION, FAILED, FAILURE, CAUGHT, BEFORE = "result", "exception", "fai
 RUN, LOAD, SITE, ARGUMENT, OBJECTS, ELEMENTS, FILLED, RUNNER, RUN_THERE, START = (
     "run", "load", "site", "argument", "objects", "elements", "filled", "runner", "run_there", "start")
 GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY = "group_result", "group_exception", "group_run", "group_argument", "library"
-BUNDLE_RESULT, BUNDLE_EXCEPTION, SITES, ARGUMENTS, LIBRARY_OBJECTS = "bundle_result", "bundle_exception", "sites", "arguments", "library_objects"
+LOADS, BUNDLE_RESULT, BUNDLE_EXCEPTION = "loads", "bundle_result", "bundle_exception"
+SITES, ARGUMENTS, LIBRARY_OBJECTS = "sites", "arguments", "library_objects"
 TARGET_RESULTS, TARGET_FAILURES, TARGET_LOADS = "target_results", "target_failures", "target_loads"
 CHANGES, PASSED_ON, CALLED_ON = "changes", "passed_on", "called_on"
 FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS = "function_sites", "function_arguments", "function_elements"
 FAMILY_SITES, FAMILY_ARGUMENTS, FAMILY_ELEMENTS = "family_sites", "family_arguments", "family_elements"
-WITHOUT_METHOD = {FIELD, GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY, BUNDLE_RESULT, BUNDLE_EXCEPTION, SITES, ARGUMENTS, LIBRARY_OBJECTS,
-                  TARGET_RESULTS, TARGET_FAILURES, TARGET_LOADS, CHANGES, PASSED_ON, CALLED_ON, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS,
-                  FAMILY_SITES, FAMILY_ARGUMENTS, FAMILY_ELEMENTS}
+WITHOUT_METHOD = {
+    FIELD, LOADS, GROUP_RESULT, GROUP_EXCEPTION, GROUP_RUN, GROUP_ARGUMENT, LIBRARY, BUNDLE_RESULT, BUNDLE_EXCEPTION, SITES, ARGUMENTS, LIBRARY_OBJECTS,
+    TARGET_RESULTS, TARGET_FAILURES, TARGET_LOADS, CHANGES, PASSED_ON, CALLED_ON, FUNCTION_SITES, FUNCTION_ARGUMENTS, FUNCTION_ELEMENTS, FAMILY_SITES,
+    FAMILY_ARGUMENTS, FAMILY_ELEMENTS}
 
 # Cost of one step back. The larger the cost, the weaker the connection.
 TO_CALL = TO_CALLER = TO_FIELD = TO_RUN = TO_TEXT = TO_FILLED = 1.0
@@ -235,13 +237,10 @@ class Dependences:
     def _add_failure(self, out, m, i, step, up):
         """The call may have ended with an exception."""
         loads, group, own = self._raising_loads_of_call(m, i), self.graph.target_group.get((m, i)), self.project.method_type[m]
-        if loads and group is not None and own not in loads:
-            out.add(step + TO_EARLIER, TARGET_LOADS, group)
-            loads = {}
-        for t, raising in loads.items():
-            if t != own:                                    # the first use of a class: its loading may have thrown
-                for x in raising:
-                    out.add(step + TO_EARLIER, EXCEPTION, x)
+        if loads and group is not None:                     # the first use of a class: its loading may have thrown
+            out.add(step + TO_EARLIER, TARGET_LOADS, group, own if own in loads else -1)
+        elif loads:
+            self._add_loads(out, loads, own, step + TO_EARLIER)
         if self.graph.can_raise(m, i):
             out.add(step + TO_EXCEPTION, FAILED, m, i, up)
         call = self.project.values[m].calls.get(i)
@@ -269,10 +268,15 @@ class Dependences:
     def _raising_loads_of(self, methods):
         return {t: raising for t in {self.project.method_type[t]: None for t in methods} if (raising := self._raising_load(t))}
 
-    def _of_target_loads(self, out, g):
-        for raising in self._raising_loads_of_group(g).values():
-            for x in raising:
-                out.add(0, EXCEPTION, x)
+    def _of_target_loads(self, out, g, own):
+        self._add_loads(out, self._raising_loads_of_group(g), own, 0)
+
+    @staticmethod
+    def _add_loads(out, loads, own, step):
+        """own: the class around the call, it is loaded already."""
+        for t, raising in loads.items():
+            for x in raising if t != own else ():
+                out.add(step, EXCEPTION, x)
 
     def _add_earlier(self, out, m, line, step, up):
         """A call that can throw decides whether what stands after it happens: the calls above the line, and all calls of a loop around it."""
@@ -563,8 +567,12 @@ class Dependences:
             out.add(TO_RUN + spread(len(sites)), SITE, *site)
         for g in groups:
             out.add(0, GROUP_RUN, g)
-        loaders = {x: count for x, count in self.graph.loaders.get(m, {}).items() if x[0] not in self.ignored_callers}
-        step = TO_RUN + spread(sum(loaders.values()))
+        if m in self.graph.loaded_with:
+            out.add(TO_RUN, LOADS, self.graph.loaded_with[m])
+
+    def _of_loads(self, out, t):
+        loaders = {x: count for x, count in self.graph.loaders.get(t, {}).items() if x[0] not in self.ignored_callers}
+        step = spread(sum(loaders.values()))
         for x in loaders:
             out.add(step, LOAD, *x)
 

@@ -70,7 +70,7 @@ for name in sys.argv[3:]:
     o.raises(0); o.can_fail(0); o.filling = o.find_filling()
     print("  raises", len(o.raising ^ g._raising[0]), "fail", len(o.failing ^ g._failing), "fills", len((o.filling or set()) ^ g.changes._filled),
           "raising groups", gs(o.groups, o.raising_groups) == gs(g.groups.methods, g._raising[1]),
-          "loaders", sum(collections.Counter(o.loaders.get(m, ())) != g.loaders.get(m, collections.Counter()) for m in range(s.n)))
+          "loaders", sum(collections.Counter(o.loaders.get(m, ())) != g.loaders.get(g.loaded_with.get(m), collections.Counter()) for m in range(s.n)))
     dep = Dependences(g, ignored_callers=b.other_tests)
     def compare(what, oldc, newc, why=True):
         global failed
