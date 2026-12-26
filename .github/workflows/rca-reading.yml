@@ -32,7 +32,8 @@ jobs:
       - run: |
           gh run download $TABLES -R "$GITHUB_REPOSITORY" -p 'table-*' -D tables
           export LAST_TOP=20
-          python research/flow/last.py rank tables ranks lines10 tsup & python research/flow/last.py rank tables ranks logs10 tsupgl; wait
+          python research/flow/last.py rank tables ranks lines10 tsup                 # one after the other: two at once wait for the same cores
+          python research/flow/last.py rank tables ranks logs10 tsupgl
       - name: The places are the ones of the final experiment
         run: |
           gh run download $TABLES -R "$GITHUB_REPOSITORY" -p 'last-lo*' -p 'last-li*' -D before
