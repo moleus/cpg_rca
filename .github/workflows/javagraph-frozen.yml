@@ -1,0 +1,24 @@
+name: Temporary, frozen code on Kafka
+on:
+  push:
+    paths: [.github/verify/FROZEN]
+permissions:
+  contents: read
+jobs:
+  frozen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: f956a61d074e16085dc261aff830538ee76e5d23
+          path: old
+          sparse-checkout: research
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r src/javagraph/requirements.txt
+      - run: |
+          git clone -q --depth 1 --branch 3.9.0 https://github.com/apache/kafka.git /tmp/kafka
+          timeout 4800 python .github/verify/frozen_kafka.py old/research /tmp/kafka
