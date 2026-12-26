@@ -1,7 +1,7 @@
-do=rank
-tests=
+do=prfl
+tests=51848667249
 ranks=51876482157
 ranked=51873863960
-packs=[0,1,2,3,4,5,6,7,8,9]
-parallel=4
-run=12
+packs=[5,6,7,8,9]
+parallel=1
+run=13
