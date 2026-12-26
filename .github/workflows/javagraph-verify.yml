@@ -11,7 +11,11 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -26,4 +30,4 @@ jobs:
       - run: gh run download 51759794931 -R moleus/cpg_rca -p 'fixtures-d4j-*' -D packs
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: bash .github/verify/run.sh
+      - run: bash .github/verify/run.sh ${{ matrix.part }}
