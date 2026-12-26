@@ -151,6 +151,7 @@ class Method:
         self.labels = []                                  # atoms of the labels and guards of the switches that are read now
         self.results, self.gathered = {}, []
         self.lambdas, self.types, self.args, self.written = 0, {}, {}, []
+        self.sums = set()                                 # sums that are known to be strings
         self.home, self.block = {}, None                   # variable -> block of its declaration; the block that is read now
         self.scope, self.scopes, self.yields = {}, {}, {}   # name in this place -> its variable; the same at the place of an inner class; lambda -> shape
         params = ()
@@ -238,6 +239,8 @@ class Method:
         if n is None or n.type == "this":
             return ""
         t = n.type
+        if t == "binary_expression" and n.id in self.sums:
+            return "T:String"
         if t == "string_literal" or t == "binary_expression":
             if class_name(n):
                 self.written.append(("String", ((class_name(n), ()),)))
@@ -295,8 +298,11 @@ class Method:
             if text(n.child_by_field_name("operator")) in SHIFTS:
                 a = self.recv(n.child_by_field_name("left"))
                 return "!" if a == "!" else "%%%d:%s%s" % (len(a), a, a)
+            noted = len(self.written), len(self.choices)
             a, b = self.recv(n.child_by_field_name("left")), self.recv(n.child_by_field_name("right"))
             if "T:String" in (a, b):
+                if noted == (len(self.written), len(self.choices)):       # a long sum is asked for at each of its parts; one that notes something is read each time
+                    self.sums.add(n.id)
                 return "T:String"
             return "!" if "!" in (a, b) else a if a == b else "%%%d:%s%s" % (len(a), a, b)
         if t == "lambda_expression":
@@ -983,14 +989,20 @@ def generic_supers(node):
     return out
 
 
+SUMS = {}                                      # node of a sum -> its text, for the file that is being read
+
+
 def joined(n):
     """Text of a string constant, written in one piece or as a sum."""
     if n.type == "string_literal":
         return text(n)[1:-1]
-    if n.type == "binary_expression" and n.child_by_field_name("operator").type == "+":
-        a, b = joined(n.child_by_field_name("left")), joined(n.child_by_field_name("right"))
-        return a + b if a is not None and b is not None else None
-    return None
+    if n.type != "binary_expression" or n.child_by_field_name("operator").type != "+":
+        return None
+    if n.id not in SUMS:                       # a sum of thousands of strings is asked for at each of its parts
+        b = joined(n.child_by_field_name("right"))
+        a = joined(n.child_by_field_name("left")) if b is not None else None
+        SUMS[n.id] = a + b if a is not None else None
+    return SUMS[n.id]
 
 
 def class_name(n):
@@ -1020,4 +1032,5 @@ def parse(data, f=None):
     """(facts of every method in the order of javafacts.parse, {class index: enclosing method index}, type arguments of fields, of results)."""
     f = f or javafacts.parse_file(data)
     root = f.root
+    SUMS.clear()
     return ([Method(node, bodies, body, f).facts for node, bodies, body in f.nodes], dict(f.enclosing)) + members(f, root)

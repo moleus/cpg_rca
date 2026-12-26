@@ -286,3 +286,14 @@ Rule 2 of 10:39 MSK is met, so the tables of 3fcf2c6 are accepted.
 - Not compared: the 12 largest bugs of Flink (18073, 21748, 23240, 24381, 26039, 27368, 29114, 30803, 32592, 34353, 36227, 38750). The frozen code did not finish FLINK-18073 in 150 minutes, and the other jobs reached the limit of
   340 minutes. For late versions of Flink the equality is therefore assumed from the 12 smaller ones, not shown.
 - Graph and walks of the 156 bugs together: 16.0 hours before, 1.6 hours after; the largest peak 15.1 GB before, 5.3 GB after.
+
+## The table of Solr is calculated again (2026-12-26, 17:06 MSK, before any training)
+
+In run 51916729419 the job of Solr did not end in 350 minutes. The reason is not the size of the graph: versions of Solr contain scanners written by JFlex (`UAX29URLEmailTokenizerImpl.java`, 4,411 lines;
+`HTMLStripCharFilter.java`, 31,821 lines) with sums of thousands of strings, and `flowfacts` read the whole sum again at each of its parts. Two processes stood still for 2.5 hours twice.
+The correction remembers the text of a sum and that a sum is a string; no rule changes. The first file needs 0.9 seconds instead of more than 115, the second 8.5 seconds.
+Check of the facts of every method, old and new code, 7,200 random files of other projects: 7,192 of 7,192 equal, the other 8 were too slow for the old code in 8 seconds. With 115 seconds the old code
+finished 5 of 7 slow files, all equal; for the two versions of `UAX29URLEmailTokenizerImpl` there is nothing to compare with.
+A first form of the correction gave other facts in 24 of 3,600 files (a list of choices was one entry shorter); this check found it, and it was not used for any table.
+Solr is one of the 72 test projects. Only the time of its parsing was looked at; no rank and no label was opened, and no rule of the graph was changed.
+The tables of the other projects stay as they are, because the facts are the same. The clean version `src/javagraph` did not have this problem.
