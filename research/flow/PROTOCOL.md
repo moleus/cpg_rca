@@ -419,3 +419,14 @@ Every corrected class: 13 / 22 / 29 with, 13 / 24 / 27 without. The paper gives 
 The bugs, the labels and the judge are different, so this is no test; but our ranker alone stands lower, not higher, and here the graph adds nothing. COCA reads code and the whole report with a large model, our ranker does not read.
 The texts for the reading on Apache are ready: 1,855 bugs, 3,314 questions, 1,595 lists without and 1,719 with the graph have the cause, as in the ranks of run 51978424040. No question was asked.
 
+## The rules of the group's plan on the same 711 bugs, written before the numbers (2026-12-26, 21:29 MSK)
+
+The plan of the group says: the part of the graph that the log lines reach is the space of possible causes; the cause lies on a way between log lines; methods are ordered by closeness to the lines. On Apache this was
+compared before, on Defects4J with one known line not. `between_logs.py`, the tables of run 51873863960, log lines in 10 and 30 % of the methods, our graph after the pruning. Worst place among equal distances.
+A description of simple rules against the trained ranker; expected: a way between two lines misses most causes, closeness alone is far below the ranker.
+
+Result, `BETWEEN_LOGS_RESULT.txt`. Log lines in 10 % of the methods, 711 bugs, cause among the first 5: ranker with the graph 246; nearest to a log line 41; on a way between two log lines 38, ordered by the distance from the failure
+72; only the distance back from the failing line, without training, 171. The ranker against each: McNemar at most 8e-12, by project at most 3e-5. With 30 %: 51, 43, 120, 175.
+One expectation was wrong: a way between two log lines holds the cause in 430 of 711 bugs (540 with 30 %), with 272 methods to choose from. On Apache it was 5 %, because there a report shows few lines and not the log of the run.
+So the idea of the plan narrows the search when the log is complete, but it loses four causes of ten, and closeness to a line is a weak order: the distance back from the failure along values and conditions is much better.
+

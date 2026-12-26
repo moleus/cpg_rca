@@ -1,0 +1,15 @@
+711 bugs; cause among the first 1, 5, 20; methods that the rule takes (median); the cause is among them
+ranker with the graph                                           120  246  379 
+ranker without the graph                                         92  190  324 
+reached from the log lines, nearest first, 10 %                  16   41  115   615  592
+between two log lines, shortest way first, 10 %                  16   38   86   272  430
+between two log lines, nearest to the failure first, 10 %        30   72  120   272  430
+only the distance back from the failing line, 10 %               53  171  282   828  707
+reached from the log lines, nearest first, 30 %                  16   51  130   506  654
+between two log lines, shortest way first, 30 %                  16   43  114   263  540
+between two log lines, nearest to the failure first, 30 %        42  120  208   263  540
+only the distance back from the failing line, 30 %               55  175  292   549  705
+ranker with the graph against: reached from the log lines, nearest first, 10 %, first 5: +212 -7, McNemar p 1.1e-53, by project p 1.5e-05
+ranker with the graph against: between two log lines, shortest way first, 10 %, first 5: +216 -8, McNemar p 1.1e-53, by project p 1.5e-05
+ranker with the graph against: between two log lines, nearest to the failure first, 10 %, first 5: +191 -17, McNemar p 2e-38, by project p 1.5e-05
+ranker with the graph against: only the distance back from the failing line, 10 %, first 5: +100 -25, McNemar p 8.1e-12, by project p 3.1e-05
