@@ -9,6 +9,7 @@ The questions are asked by: reading.py ask INPUTS ANSWERS.jsonl
 import csv
 import gzip
 import json
+import os
 import subprocess
 import sys
 import types
@@ -143,7 +144,8 @@ def report(inputs, answers, ranks, labels):
               f"{100 * sum(places['graph'][c] <= 5 for c in names) / max(1, len(names)):.0f} %")
 
 
-SINCE, PUBLISHED = "2020-01-01", "2024-11-13"        # the last change of the file with the weights of Qwen2.5-Coder-7B-Instruct: 2024-11-12
+SINCE = "2020-01-01"
+PUBLISHED = os.environ.get("PUBLISHED", "2024-11-13")        # the day after the last change of the weights: Qwen2.5-Coder-7B-Instruct 2024-11-13, gpt-oss-20b 2025-08-06
 
 
 def unseen(inputs, answers, ranks, labels):

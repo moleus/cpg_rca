@@ -500,3 +500,16 @@ Not excluded in any case: the model can know the text of the methods without the
 
 gpt-oss-20b, weights published in August 2025 in 4 bits by the authors, 12.1 GB, a mixture of experts: the common machine has 16 GB of memory. Three questions of Defects4J, only the time and the form of the answer are looked at.
 Rules for a full run are written after the trial and before its first question.
+
+## Result of the trial and rules for the stronger open model (08:57 MSK), before any judged question
+
+Trial (run 52061294556): three questions of 7,437 to 10,378 tokens in 684, 1,047 and 720 seconds, five numbers each time, 129 to 297 tokens written. The answers were not compared with the causes.
+Model: gpt-oss-20b, file gpt-oss-20b-MXFP4.gguf (sha256 27cd6c43...), llama.cpp b13722, reasoning effort low, temperature 0, at most 3,000 written tokens, the same form of the answer. An answer without numbers counts as the own order of the list.
+The weights of the authors were last changed on 2025-08-04; the file is a later conversion of them.
+Question: is it the weak reader or the reports of Apache? The open model of 7B did not improve the lists of Apache (266 -> 258 of 1,223).
+G1. Primary: the same 839 questions, 1,223 bugs of Apache from 2020 on: reading the list of the graph against its own order (266), first 5, McNemar and by project, both p < 0.05.
+G2. The list of the graph against the list without it, both read by this model, first 5, both p < 0.05. The own orders differ already (229 against 266), so G2 only says whether the advantage stays.
+G3. Control that this model can read at all: the 704 questions of Defects4J, the list of the graph read against its own order (246), and against the list without the graph, first 5, both p < 0.05 for each.
+If G3 holds and G1 fails, a stronger reader of this size does not help on these reports. If both fail, nothing is said about the reports.
+G4. Description, memory: bugs reported from 2025-08-06 on (219, 81 with the cause in the list of the graph) against the bugs from 2020 to that day, difference of the gains with a 95 % interval. Low power.
+Order: Apache first, then Defects4J. One setting of the model, no second try with another effort.

@@ -26,12 +26,12 @@ THINK = os.environ.get("THINK")
 
 
 def call(text):
-    body = {"messages": [{"role": "system", "content": reading.SYSTEM}, {"role": "user", "content": text}], "temperature": 0, "seed": 1, "max_tokens": 6000 if THINK else 80,
+    body = {"messages": [{"role": "system", "content": reading.SYSTEM}, {"role": "user", "content": text}], "temperature": 0, "seed": 1, "max_tokens": 3000 if THINK else 80,
             "response_format": {"type": "json_schema", "json_schema": {"name": "answer", "schema": FORM, "strict": True}}}
     if THINK:
         body["chat_template_kwargs"] = {"reasoning_effort": THINK}
     r = urllib.request.Request("http://127.0.0.1:8080/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"})
-    with urllib.request.urlopen(r, timeout=3600) as h:
+    with urllib.request.urlopen(r, timeout=7200) as h:
         return json.load(h)
 
 
