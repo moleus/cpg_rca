@@ -447,7 +447,7 @@ O2 confirmed: 246 in the own order of the list -> 287 after the reading, +79 -38
 So the gain of the graph after the reading does not belong to one closed model. The open model is much weaker than Haiku on the same lists: 287 against 367 (+7 -87).
 Not registered. When the cause is in both lists (294 bugs), the graph list gives 227 and the other 231 (Haiku 288 and 287): the graph helps by bringing the cause into the first 20, not by an easier list.
 Groups, not registered: cause three or more steps away (282) 47 -> 59, by project 0.20, not proven; failing line in the code of the project (136) 21 -> 30, by project 0.30, not proven, and there the reading does not improve the own order of the graph (27 -> 30).
-Not excluded, as before: the model can know the public code of Defects4J; neutral names were not asked with this model.
+Not excluded, as before: the model can know the public code of Defects4J. Neutral names were asked later (M1, M2): the gain of O2 is absent with them.
 
 ## Rules for the bugs that are newer than the open model (2026-12-27, 03:14 MSK), before any question
 
@@ -513,3 +513,11 @@ G3. Control that this model can read at all: the 704 questions of Defects4J, the
 If G3 holds and G1 fails, a stronger reader of this size does not help on these reports. If both fail, nothing is said about the reports.
 G4. Description, memory: bugs reported from 2025-08-06 on (219, 81 with the cause in the list of the graph) against the bugs from 2020 to that day, difference of the gains with a 95 % interval. Low power.
 Order: Apache first, then Defects4J. One setting of the model, no second try with another effort.
+
+## Result of neutral names with the open model (run 52061333842, 2026-12-27, judged 12:42 MSK), `reader/RESULT_OPEN_NEUTRAL.txt`, `reader/GROUPS_OPEN_NEUTRAL.txt`
+
+Qwen2.5-Coder-7B-Instruct, `q4_0`, `MASK=1`: 704 of 704 questions answered, five numbers each, 59 hours of one machine in total. 711 bugs, first 5.
+M1 refuted: 246 in the own order of the list -> 247 after the reading, +50 -49. The gain of O2 (246 -> 287) needs the names of Defects4J. As written before, memory and the loss of the meaning of the names cannot be told apart, so O2 is reported only together with this result.
+M2 confirmed: without the graph 206, with the graph 247, +91 -50, McNemar 7e-4, by project 0.015. The advantage of the graph list does not need the names. But 247 is what the list of the graph gives without any reading.
+Not registered. The same list with real and with neutral names: without the graph 246 -> 206 (by project 1e-4), with it 287 -> 247 (0.009). Haiku lost much less on the same change: 315 -> 303 and 367 -> 356. First 3 with neutral names: 190 -> 219, by project 0.019.
+What follows. A gain by reading that does not need names is shown on Defects4J only for Haiku (C1). For the 7B model it is shown only with the real names of Defects4J, and on Apache, where the names are real too, it is absent.
