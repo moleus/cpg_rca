@@ -1,9 +1,9 @@
-Apache bugs reported from 2020 on, a stronger open model (2026-12-27)
-texts=51983103392
+The 711 bugs of Defects4J, a stronger open model, rule G3 (2026-12-27)
+texts=51975365718
 pattern=texts-*
-shards=100
+shards=80
 limit=
-only=research/flow/reader/apache-2020.txt
+only=
 mask=
 think=low
 models=ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf
