@@ -1,9 +1,9 @@
-The 711 bugs of Defects4J, a stronger open model, rule G3 (2026-12-27)
+The 711 bugs of Defects4J with neutral names, a stronger open model, rules N1 to N3 (2026-12-27)
 texts=51975365718
 pattern=texts-*
 shards=80
 limit=
 only=
-mask=
+mask=1
 think=low
 models=ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf
