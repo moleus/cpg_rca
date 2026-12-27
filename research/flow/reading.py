@@ -6,6 +6,8 @@ reading.py ask INPUT.jsonl.gz OUT.jsonl [LIMIT]                 one question for
 reading.py report INPUT.jsonl.gz ANSWERS.jsonl RANKS            the registered comparison
 reading.py show INPUT.jsonl.gz BUG LIST                         one question
 
+LIST_LENGTH=60: input takes that many first methods of a list instead of 20, for reading_long.py
+
 MASK=1: names of classes and methods of the project are replaced by neutral ones, the same in the whole question. A model that knows the project by heart cannot use this then.
 """
 
@@ -50,6 +52,7 @@ def texts(tops, tables, out, zips):
     from javafacts import M_NAME, M_PARAMS, M_START
     assert bench.VIEW == "line"
     sys.setrecursionlimit(20000)
+    length = int(os.environ.get("LIST_LENGTH", SIZE))
     store = bench.Store(zips, 10 ** 9)
     store.fresh()
     lists = {k: json.loads(next(Path(tops).rglob(v + ".tops.json")).read_text()) for k, v in LISTS.items()}
@@ -66,10 +69,10 @@ def texts(tops, tables, out, zips):
         ms = sorted(x.good)
         assert len(ms) == len(z["y"]) and {ms[i] for i in np.flatnonzero(z["y"])} == x.truth & x.good, name
         here, line = x.starts[0][:2]
-        shown = sorted({i for v in lists.values() for i in v[name][:SIZE]})
+        shown = sorted({i for v in lists.values() for i in v[name][:length]})
         label = lambda m: f"{x.label(m)}({', '.join(p[1] if isinstance(p, (tuple, list)) else str(p) for p in x.snap.m(m)[M_PARAMS])})"
         return [{"case": name, "message": "\n".join(json.load(gzip.open(messages[name], "rt"))["messages"])[:1500], "reporter": label(here), "report": source(x, here, REPORTER, line),
-                 "lists": {k: v[name][:SIZE] for k, v in lists.items()}, "truth": [int(i) for i in np.flatnonzero(z["y"])],
+                 "lists": {k: v[name][:length] for k, v in lists.items()}, "truth": [int(i) for i in np.flatnonzero(z["y"])],
                  "methods": {str(i): [label(ms[i]), source(x, ms[i], LETTERS)] for i in shown}}]
     rows = [r for rs in bench.split(sorted(n for n in store.bugs if n in npz), os.cpu_count(), work) for r in rs]
     with gzip.open(out, "wt") as h:

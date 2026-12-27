@@ -568,3 +568,14 @@ Not registered, the same list with real and with neutral names: without the grap
 So the names of Defects4J may have hidden a part of the advantage of the graph; this is a hypothesis. Memory and the meaning of the names cannot be told apart here.
 Not registered, causes three or more steps away, 282 bugs: 49 without the graph, 64 with it, by project 0.21, not proven. Failing line in the code of the project, 136 bugs: 23 and 28, not proven.
 Not excluded: the model can know the text of the methods without their names.
+
+## Rules for a longer list (2026-12-28, 02:15 MSK), before any question
+
+Why: the cause is in the first 20 of the list of the graph for 379 bugs of 711, in the first 60 for 507 (without the graph 324 and 443). These numbers were known before; no answer about the methods 21 to 60 exists.
+How: `reading_long.py`, gpt-oss-20b, reasoning effort low, neutral names, everything as in N1. The model reads the methods 1 to 20, 21 to 40 and 41 to 60 in separate questions and names five of each. A last question holds the named ones, at most 15, in the order of the list, and its five numbers are the answer.
+The answers for the methods 1 to 20 are the ones of N1, they are not asked again. An answer without numbers counts as the own order. Bugs without the cause in the first 60 are not asked, they cannot come into the first 5.
+L1. Primary, only the list of the graph: the first 60 read in parts against the first 20 read (300), first 5, McNemar and by project, both p < 0.05.
+If L1 holds, the same questions are asked for the list without the graph, and L2 is judged: with the graph against without it, both read in parts, first 5, both p < 0.05.
+If L1 fails, the list without the graph is not asked, and no other length or size of a part is tried with this model on these bugs.
+Description only: first 1 and first 3; how many bugs with the cause at 1 to 20 are lost and how many with the cause at 21 to 60 are won; causes three or more steps away.
+It is the same data as before, so a success is a result about the way of reading on Defects4J and not about new bugs.

@@ -29,11 +29,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q tree-sitter==0.25.2 tree-sitter-java==0.23.5 numpy scipy lightgbm==4.6.0
-      # research/flow/READING: "lists=RUN" takes the lists of that run
+      # research/flow/READING: "lists=RUN" takes the lists of that run, "length=N" the first N methods instead of 20
       - run: |
           if grep -q '^lists=' research/flow/READING; then exit 0; fi
           gh run download $TABLES -R "$GITHUB_REPOSITORY" -p 'table-*' -D tables
-          export LAST_TOP=20
+          length=$(sed -n 's/^length=//p' research/flow/READING)
+          export LAST_TOP=${length:-20}
           python research/flow/last.py rank tables ranks lines10 tsup                 # one after the other: two at once wait for the same cores
           python research/flow/last.py rank tables ranks logs10 tsupgl
       - name: The places are the ones of the final experiment
@@ -72,6 +73,8 @@ jobs:
           i=0
           for run in 51654410774 51666407002 51674342629; do i=$((i+1)); gh run download $run -R "$GITHUB_REPOSITORY" -p 'records-*' -D records/$i; done
           mkdir -p state
+          length=$(sed -n 's/^length=//p' research/flow/READING)
+          export LIST_LENGTH=${length:-20}
           BENCH_VIEW=line BENCH_STATE=state RECORDS=records python research/flow/reading.py input ranks tables texts-${{ matrix.pack }}.jsonl.gz packs/*.zip
       - uses: actions/upload-artifact@v4
         with:

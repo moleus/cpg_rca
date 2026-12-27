@@ -35,6 +35,14 @@ def call(text):
         return json.load(h)
 
 
+def answer(r, k, library):
+    asked = reading.question(r, k)
+    d = call(reading.masked(asked, r, library) if library else asked)
+    text = d["choices"][0]["message"]["content"] or ""
+    found = re.search(r'"ids"\s*:\s*\[([\d,\s]*)\]', text)
+    return [int(i) for i in re.findall(r"\d+", found[1])] if found else [], text, d
+
+
 def main():
     inputs, out, model, shard, shards, *limit = sys.argv[1:]
     only = set(Path(os.environ["ONLY"]).read_text().split()) if os.environ.get("ONLY") else None
@@ -45,11 +53,7 @@ def main():
     with Path(out).open("a") as h:
         for r, k in jobs:
             t0 = time.time()
-            asked = reading.question(r, k)
-            d = call(reading.masked(asked, r, library) if library else asked)
-            text = d["choices"][0]["message"]["content"] or ""
-            found = re.search(r'"ids"\s*:\s*\[([\d,\s]*)\]', text)
-            ids = [int(i) for i in re.findall(r"\d+", found[1])] if found else []
+            ids, text, d = answer(r, k, library)
             h.write(json.dumps({"case": r["case"], "list": k, "ids": ids, "text": "" if ids else text[:300], "models": [model], "tokens": d["usage"]["prompt_tokens"], "written": d["usage"]["completion_tokens"], "seconds": round(time.time() - t0, 1)}) + "\n")
             h.flush()
             print(r["case"], k, d["usage"]["prompt_tokens"], "tokens,", d["usage"]["completion_tokens"], "written,", len(ids), "numbers,", round(time.time() - t0, 1), "s", flush=True)
