@@ -69,9 +69,10 @@ def report(inputs, answers, first, ranks, k):
     known = {a["case"]: a["ids"] for a in map(json.loads, open(first)) if a["list"] == k}
     own = {r[0]: int(r[3]) or 10 ** 6 for r in csv.reader(next(Path(ranks).rglob(reading.LISTS[k] + ".csv")).open())}
     places = {"own": {}, "short": {}, "long": {}}
-    bad = 0
+    bad = held = 0
     for r in reading.rows_of(inputs):
         n, whole = r["case"], r["lists"][k]
+        held += bool(set(r["truth"]) & set(whole))
         place = lambda order: 1 + min(order.index(t) for t in r["truth"] if t in order)
         places["own"][n] = own[n]
         ps = parts(r, k)
@@ -88,7 +89,7 @@ def report(inputs, answers, first, ranks, k):
         order = list(dict.fromkeys(best + last_list + whole))
         places["long"][n] = place(order)
     names = sorted(places["own"])
-    print(f"{len(names)} bugs, list {k}, {sum(own[n] <= max(len(r['lists'][k]) for r in reading.rows_of(inputs)) for n in names)} with the cause in the long list, {bad} last answers with fewer than five numbers")
+    print(f"{len(names)} bugs, list {k}, {held} with the cause in the long list, {bad} last answers with fewer than five numbers")
     for x, v in places.items():
         print(f"{x:6s} first 1, 3, 5, 10, 20:", *[sum(v[n] <= q for n in names) for q in (1, 3, 5, 10, 20)])
     for title, a, b in (("PRIMARY the long list read in parts against the first twenty read", "long", "short"), ("the long list read in parts against the own order", "long", "own")):
