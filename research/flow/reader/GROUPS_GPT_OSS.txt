@@ -1,0 +1,45 @@
+704 answers, 704 different questions, different numbers in an answer: {5: 692, 4: 4, 2: 2, 3: 4, 1: 2}
+machine hours 64.8 longest question, s 1158.7
+questions expected 704 missing 0
+gain of G3a by project: [(12, 'Closure'), (9, 'Jsoup'), (9, 'Cli'), (6, 'JacksonDatabind'), (6, 'JacksonCore'), (5, 'Mockito'), (5, 'Compress'), (5, 'Chart'), (4, 'Time'), (4, 'Lang'), (3, 'Csv'), (3, 'Collections'), (2, 'Gson'), (1, 'Math'), (1, 'JxPath'), (0, 'JacksonXml'), (0, 'Codec')]
+
+cause three or more steps away, 282 bugs
+  text       first 1, 3, 5, 20: 10 20 25 80
+  read text  first 1, 3, 5, 20: 35 52 68 81
+  graph      first 1, 3, 5, 20: 12 21 41 98
+  read graph first 1, 3, 5, 20: 40 57 70 98
+  read graph against read text, first 5: +26 -24, McNemar p 0.89, by project p 0.87
+  read graph against graph, first 5: +35 -6, McNemar p 4.9e-06, by project p 0.00098
+
+failing line in the code of the project, 136 bugs
+  text       first 1, 3, 5, 20: 1 10 17 42
+  read text  first 1, 3, 5, 20: 11 27 34 42
+  graph      first 1, 3, 5, 20: 3 19 27 53
+  read graph first 1, 3, 5, 20: 20 30 34 53
+  read graph against read text, first 5: +13 -13, McNemar p 1, by project p 1
+  read graph against graph, first 5: +12 -5, McNemar p 0.14, by project p 0.27
+
+failing line in the test, 575 bugs
+  text       first 1, 3, 5, 20: 91 148 173 282
+  read text  first 1, 3, 5, 20: 188 240 261 283
+  graph      first 1, 3, 5, 20: 117 171 219 326
+  read graph first 1, 3, 5, 20: 206 265 287 326
+  read graph against read text, first 5: +65 -39, McNemar p 0.014, by project p 0.089
+  read graph against graph, first 5: +81 -13, McNemar p 3.6e-13, by project p 6.1e-05
+
+read text, first 1: 7B 136, 20B 199 +80 -17, McNemar p 6e-11, by project p 0.0026
+read text, first 3: 7B 204, 20B 267 +75 -12, McNemar p 2.7e-12, by project p 0.00012
+read text, first 5: 7B 246, 20B 295 +61 -12, McNemar p 4.8e-09, by project p 0.00063
+read graph, first 1: 7B 160, 20B 226 +86 -20, McNemar p 6.2e-11, by project p 0.00012
+read graph, first 3: 7B 254, 20B 295 +61 -20, McNemar p 5.7e-06, by project p 0.00024
+read graph, first 5: 7B 287, 20B 321 +55 -21, McNemar p 0.00012, by project p 0.023
+read text, first 1: Haiku 266, 20B 199 +10 -77, McNemar p 5.9e-14, by project p 0.00018
+read text, first 3: Haiku 308, 20B 267 +4 -45, McNemar p 8.2e-10, by project p 0.00024
+read text, first 5: Haiku 315, 20B 295 +5 -25, McNemar p 0.00032, by project p 0.0039
+read graph, first 1: Haiku 309, 20B 226 +10 -93, McNemar p 5.2e-18, by project p 0.00056
+read graph, first 3: Haiku 353, 20B 295 +5 -63, McNemar p 7.7e-14, by project p 0.00049
+read graph, first 5: Haiku 367, 20B 321 +3 -49, McNemar p 1e-11, by project p 0.00012
+
+cause in the first 20 of both lists: 294 bugs, first 5 without and with the graph: {'7B': [231, 227], '20B': [273, 255], 'Haiku': [287, 288]}
+cause in the first 20 of one list only: {'text': (30, '20B first 5:', 21), 'graph': (85, '20B first 5:', 66)}
+20B on the bugs with the cause in both lists, with the graph against without, first 5: +12 -30, McNemar p 0.0079, by project p 0.032  own orders, first 5: [185, 216]

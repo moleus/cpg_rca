@@ -533,3 +533,26 @@ Not registered, the list without the graph also gains by the reading: 229 -> 270
 Not registered, this model against the 7B model on the same lists of the graph: 258 -> 295, +75 -38, by project 4e-4. So the weak reader was a part of the reason why U1 failed, not only the reports.
 `reading_apache.py unseen` now prints the comparison over all bugs from 2020 on too; the lines printed before did not change.
 G3, the control on Defects4J, runs since 18:05 (run 52127303919). The sentence after G3 is applied when it is judged.
+
+## Result of the stronger open model on Defects4J, G3 (run 52127303919, 2026-12-27, judged 22:28 MSK, written 22:29), `reader/RESULT_GPT_OSS.txt`, `reader/GROUPS_GPT_OSS.txt`
+
+gpt-oss-20b, reasoning effort low, real names: 704 of 704 questions answered, 692 with five different numbers, 65 hours of one machine in total. 711 bugs, first 5.
+G3 not confirmed as a whole, one of its two conditions fails.
+Condition 1 holds: the list of the graph 246 in its own order -> 321 after the reading, +93 -18, McNemar 2e-13, by project 6e-5. 15 of 17 projects are better, none is worse.
+Condition 2 fails by project: both read, without the graph 295, with it 321, +78 -52, McNemar 0.028, by project 0.078.
+The registered sentence: G1 and G3 both fail, so nothing is said about the reports of Apache. In particular "a stronger reader does not help there" does not follow.
+Not registered, the same comparison as condition 2 for first 1 and first 3: 199 -> 226 (by project 0.0098), 267 -> 295 (0.035). They do not replace the registered one.
+Not registered, against the other readers on the list of the graph, first 5: 7B 287, this model 321 (by project 0.023), Haiku 367 (Haiku is better, by project 1e-4).
+Not registered, why the advantage of the graph is smaller here. The cause is in the first 20 of both lists for 294 bugs: this model finds 273 of them in the list without the graph and 255 in the list with it, +12 -30, McNemar 0.0079, by project 0.032.
+Haiku finds 287 and 288, the 7B model 231 and 227. So the graph brings the cause into the list more often (379 against 325), but this model reads that list worse. Why is not known.
+Causes three or more steps away, 282 bugs: 68 without the graph, 70 with it, no difference.
+Memory is not excluded: the names are real and Defects4J is public since 2014. The 7B model lost its whole gain with neutral names.
+
+## Rules for neutral names with gpt-oss-20b (22:29 MSK), before any question
+
+The same 704 questions, `MASK=1`, the same weights and settings as in G3. One run, no second setting.
+N1. Primary: reading the list of the graph with neutral names against its own order (246), first 5, McNemar and by project, both p < 0.05. If it holds, the gain of an open model by reading does not need the names of Defects4J.
+If it fails, memory and the loss of the meaning of the names cannot be told apart, and condition 1 of G3 is reported only together with this result.
+N2. The list of the graph against the list without it, both read with neutral names, first 5, both p < 0.05.
+N3. Repeats the finding on the 294 bugs with the cause in both lists: with the graph fewer than without it, first 5, both p < 0.05. It is the same model on the same bugs, so N3 shows only that the finding does not depend on the names.
+Not excluded in any case: the model can know the text of the methods without their names.
