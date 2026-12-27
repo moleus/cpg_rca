@@ -480,7 +480,7 @@ F1. Primary: all 1,223 bugs of Apache from 2020 on, list of the graph, the sum a
 F2. The same bugs: the sum with the list of the graph against the sum with the list without it, first 5, both p < 0.05.
 F3. Description: the same rule on Defects4J with the answers of the open model and of Haiku against the reading alone. A strong reader may lose by it.
 
-## Result of adding the two orders (2026-12-27, judged 08:14 MSK), `reader/RESULT_SUM.txt`
+## Result of adding the two orders (2026-12-27, judged 08:12 MSK), `reader/RESULT_SUM.txt`
 
 1,223 bugs of Apache from 2020 on, first 5, open model.
 F1 not confirmed: the list of the graph 266 in its own order, 282 by the sum, +32 -16, McNemar 0.029, by project 0.16.
