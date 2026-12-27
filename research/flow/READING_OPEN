@@ -1,9 +1,9 @@
-All questions of the 711 bugs with neutral names, the same model as with the real names (2026-12-27)
-texts=51975365718
+Apache bugs reported from 2020 on, a stronger open model (2026-12-27)
+texts=51983103392
 pattern=texts-*
-shards=40
+shards=100
 limit=
-only=
-mask=1
-think=
-models=Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/qwen2.5-coder-7b-instruct-q4_0.gguf
+only=research/flow/reader/apache-2020.txt
+mask=
+think=low
+models=ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf
