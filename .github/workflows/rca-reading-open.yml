@@ -19,7 +19,7 @@ defaults:
     shell: bash
 
 jobs:
-  # research/flow/READING_OPEN: texts=RUN, pattern=ARTIFACTS, shards=N, limit=N or empty, models=REPOSITORY/FILE ...
+  # research/flow/READING_OPEN: texts=RUN, pattern=ARTIFACTS, shards=N, limit=N or empty, only=FILE WITH BUGS or empty, models=REPOSITORY/FILE ...
   plan:
     runs-on: ubuntu-24.04
     outputs:
@@ -27,6 +27,7 @@ jobs:
       texts: ${{ steps.plan.outputs.texts }}
       pattern: ${{ steps.plan.outputs.pattern }}
       limit: ${{ steps.plan.outputs.limit }}
+      only: ${{ steps.plan.outputs.only }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,7 +39,7 @@ jobs:
           c = dict(x.strip().split("=", 1) for x in open("research/flow/READING_OPEN") if "=" in x)
           n = int(c["shards"])
           print("matrix=" + json.dumps([{"model": m, "file": m.split("/")[-1], "shard": i, "shards": n} for m in c["models"].split() for i in range(n)]))
-          for k in ("texts", "pattern", "limit"):
+          for k in ("texts", "pattern", "limit", "only"):
               print(f"{k}={c.get(k, '')}")
           PY
 
@@ -71,7 +72,7 @@ jobs:
           server=$(find tool -name llama-server -type f | head -1)
           LD_LIBRARY_PATH=$(dirname "$server") "$server" -m model.gguf -c 28672 -t 4 -np 1 --port 8080 > server.txt 2>&1 &
           for i in $(seq 120); do curl -sf http://127.0.0.1:8080/health > /dev/null && break; sleep 2; done
-          python research/flow/reading_open.py texts 'answers-${{ matrix.shard }}.jsonl' '${{ matrix.file }}' ${{ matrix.shard }} ${{ matrix.shards }} ${{ needs.plan.outputs.limit }} || { tail -30 server.txt; exit 1; }
+          ONLY='${{ needs.plan.outputs.only }}' python research/flow/reading_open.py texts 'answers-${{ matrix.shard }}.jsonl' '${{ matrix.file }}' ${{ matrix.shard }} ${{ matrix.shards }} ${{ needs.plan.outputs.limit }} || { tail -30 server.txt; exit 1; }
           tail -5 server.txt
       - uses: actions/upload-artifact@v4
         if: always()

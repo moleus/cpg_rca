@@ -1,0 +1,29 @@
+
+open model, names as they are; cause three or more steps away, 282 bugs
+  text       first 1, 3, 5, 20: 10 20 25 80
+  read text  first 1, 3, 5, 20: 15 34 47 81
+  graph      first 1, 3, 5, 20: 12 21 41 98
+  read graph first 1, 3, 5, 20: 19 43 59 98
+  read graph against read text, first 5: +28 -16, McNemar p 0.096, by project p 0.2
+  read graph against graph, first 5: +31 -13, McNemar p 0.0096, by project p 0.014
+
+open model, names as they are; failing line in the code of the project, 136 bugs
+  text       first 1, 3, 5, 20: 1 10 17 42
+  read text  first 1, 3, 5, 20: 1 13 21 42
+  graph      first 1, 3, 5, 20: 3 19 27 53
+  read graph first 1, 3, 5, 20: 4 20 30 53
+  read graph against read text, first 5: +18 -9, McNemar p 0.12, by project p 0.3
+  read graph against graph, first 5: +14 -11, McNemar p 0.69, by project p 0.74
+
+open model, names as they are; failing line in the test, 575 bugs
+  text       first 1, 3, 5, 20: 91 148 173 282
+  read text  first 1, 3, 5, 20: 135 191 225 283
+  graph      first 1, 3, 5, 20: 117 171 219 326
+  read graph first 1, 3, 5, 20: 156 234 257 326
+  read graph against read text, first 5: +70 -38, McNemar p 0.0027, by project p 0.058
+  read graph against graph, first 5: +65 -27, McNemar p 9.3e-05, by project p 0.0025
+
+open model against Haiku, the same list
+  read text, first 5: +5 -74, McNemar p 8e-17, by project p 6.1e-05
+  read graph, first 5: +7 -87, McNemar p 1.1e-18, by project p 7.6e-05
+cause in both lists: 294 {'read text': 231, 'read graph': 227} {'read text': 287, 'read graph': 288}

@@ -439,3 +439,24 @@ O1. Primary: the list of the graph is better than the list without it, both read
 O2. Reading the list of the graph is better than its own order, 246. A small old model can fail here; then the statement about reading holds only for a model of the strength of Haiku.
 The speed: `q4_k_m` 666 and 898 seconds for the first two questions, `q4_0` 524 and 707 (run 51994880237, another processor). `q4_0` is taken. All 704 questions in 40 parts.
 
+## Result of the open model (run 51997540199, 2026-12-27, judged 03:12 MSK), `reader/RESULT_OPEN.txt`, `reader/GROUPS_OPEN.txt`
+
+Qwen2.5-Coder-7B-Instruct, `q4_0`: 704 of 704 questions answered, 40 parts, 64 hours of one machine in total. 711 bugs, first 5.
+O1 confirmed: without the graph 246, with the graph 287, +88 -47, McNemar 5e-4, by project 0.036. (First 1: 136 -> 160, by project 0.042; first 3: 204 -> 254, by project 0.0098.)
+O2 confirmed: 246 in the own order of the list -> 287 after the reading, +79 -38, McNemar 2e-4, by project 0.0026.
+So the gain of the graph after the reading does not belong to one closed model. The open model is much weaker than Haiku on the same lists: 287 against 367 (+7 -87).
+Not registered. When the cause is in both lists (294 bugs), the graph list gives 227 and the other 231 (Haiku 288 and 287): the graph helps by bringing the cause into the first 20, not by an easier list.
+Groups, not registered: cause three or more steps away (282) 47 -> 59, by project 0.20, not proven; failing line in the code of the project (136) 21 -> 30, by project 0.30, not proven, and there the reading does not improve the own order of the graph (27 -> 30).
+Not excluded, as before: the model can know the public code of Defects4J; neutral names were not asked with this model.
+
+## Rules for the bugs that are newer than the open model (2026-12-27, 03:14 MSK), before any question
+
+Why. A model that read the public code and its corrections could remember the answer. Neutral names did not change the result of Haiku, but they do not exclude it. The weights of Qwen2.5-Coder-7B-Instruct were published on 2024-09-17
+and the file that is used here was last changed on 2024-11-12, so no correction of a bug reported from 2024-11-13 on can be in them.
+Bugs: the test bugs of Apache reported from 2020 on, 1,223; 319 of them after the publication. Both lists and the texts of run 51983103392, the same open model and settings as on Defects4J. Only lists with the cause are asked: 839 questions,
+224 of them on the new bugs. No answer to an Apache question exists now. The ranks before the reading were known: new bugs, first 5, 60 without and 71 with the graph.
+U1. Primary: on the new bugs, reading the list of the graph is better than its own order, first 5, McNemar and by project, both p < 0.05. Only 117 lists have the cause, so a real gain of about 10 bugs can stay unproven.
+U2. Memory: the gain of the reading (share of the lists with the cause where it is in the first 5, after minus before) on the new bugs against the bugs from 2020 to the publication, difference with a 95 % interval over bugs.
+Memory is supported if the interval lies below zero. An interval around zero does not prove that there is no memory, its width says how much stays possible.
+U3. Description: graph against no graph after the reading, in both groups. This is not A1: A1 needs all 1,855 bugs.
+The questions to Haiku on Apache still wait for the owner; nothing here uses the account.

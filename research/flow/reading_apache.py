@@ -2,6 +2,7 @@
 
 reading_apache.py input NAME TOPS LABELS WORK OUT.jsonl.gz      texts of the methods of both lists for one project
 reading_apache.py report INPUTS ANSWERS.jsonl RANKS.csv LABELS   the registered comparison (LABELS: labels.jsonl.gz of the training)
+reading_apache.py unseen INPUTS ANSWERS.jsonl RANKS.csv LABELS    the bugs reported after the open model was published against the bugs of the years before
 The questions are asked by: reading.py ask INPUTS ANSWERS.jsonl
 """
 
@@ -92,10 +93,9 @@ def texts(name, tops, labels, work, out):
     print("written", len(wanted), flush=True)
 
 
-def report(inputs, answers, ranks, labels):
-    import recount_eval
+def placed(inputs, answers, ranks, labels, since=""):
     held = set((HERE / "HELDOUT.txt").read_text().split())
-    info = {r["key"]: r for r in map(json.loads, gzip.open(labels, "rt")) if r["key"] in held}
+    info = {r["key"]: r for r in map(json.loads, gzip.open(labels, "rt")) if r["key"] in held and r["created"] >= since}
     rows = {r["case"]: r for r in reading.rows_of(inputs)}
     said = {(a["case"], a["list"]): a["ids"] for a in map(json.loads, open(answers))}
     first = defaultdict(dict)
@@ -116,6 +116,12 @@ def report(inputs, answers, ranks, labels):
             mine = [order[i - 1] for i in ids] + [m for j, m in enumerate(order) if j + 1 not in ids]
             places["read " + k][key] = 1 + min(mine.index(t) for t in true if t in mine)
             asked[k].append(key)
+    return info, places, asked
+
+
+def report(inputs, answers, ranks, labels):
+    import recount_eval
+    info, places, asked = placed(inputs, answers, ranks, labels)
     cases, project = sorted(info), {k: r["project"] for k, r in info.items()}
     show = lambda title, a, b, names, q: print(recount_eval.line(f"{title}, first {q}", recount_eval.compare(places, a, b, names, project, q), len(names)))
     for k, v in places.items():
@@ -137,5 +143,32 @@ def report(inputs, answers, ranks, labels):
               f"{100 * sum(places['graph'][c] <= 5 for c in names) / max(1, len(names)):.0f} %")
 
 
+SINCE, PUBLISHED = "2020-01-01", "2024-11-13"        # the last change of the file with the weights of Qwen2.5-Coder-7B-Instruct: 2024-11-12
+
+
+def unseen(inputs, answers, ranks, labels):
+    import numpy as np
+    import recount_eval
+    info, places, asked = placed(inputs, answers, ranks, labels, SINCE)
+    project = {k: r["project"] for k, r in info.items()}
+    new = {k for k, r in info.items() if r["created"] >= PUBLISHED}
+    show = lambda title, a, b, names, q: print(recount_eval.line(f"{title}, first {q}", recount_eval.compare(places, a, b, names, project, q), len(names)))
+    groups = {"reported after the publication": sorted(new), "reported before it, from 2020": sorted(set(info) - new)}
+    gain = {}
+    for title, names in groups.items():
+        print(f"\n{title}: {len(names)} bugs of {len({project[c] for c in names})} projects")
+        for k, v in places.items():
+            print(f"  {k:11s} first 1, 3, 5, 10, 20:", *[sum(v[c] <= q for c in names) for q in (1, 3, 5, 10, 20)])
+        for q in (5, 1):
+            show("  reading the list of the graph against its own order", "read graph", "graph", names, q)
+            show("  the list of the graph against the list without it, both read", "read graph", "read text", names, q)
+        gain[title] = np.array([(places["read graph"][c] <= 5) - (places["graph"][c] <= 5) for c in names if c in set(asked["graph"])], float)
+    rng = np.random.default_rng(1)
+    a, b = gain.values()
+    d = [rng.choice(a, len(a)).mean() - rng.choice(b, len(b)).mean() for _ in range(20000)]
+    print(f"\ngain of the reading where the cause is in the list of the graph, first 5: after {100 * a.mean():.1f} points ({len(a)} questions), before {100 * b.mean():.1f} ({len(b)}), "
+          f"difference {100 * (a.mean() - b.mean()):.1f}, 95 % interval {100 * np.quantile(d, .025):.1f} to {100 * np.quantile(d, .975):.1f}")
+
+
 if __name__ == "__main__":
-    {"input": texts, "report": report}[sys.argv[1]](*sys.argv[2:])
+    {"input": texts, "report": report, "unseen": unseen}[sys.argv[1]](*sys.argv[2:])

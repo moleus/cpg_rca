@@ -1,9 +1,11 @@
 """The questions of reading.py for an open model that runs on this machine, so that everybody can repeat the experiment without an account.
 
 reading_open.py INPUTS OUT.jsonl MODEL SHARD SHARDS [LIMIT]     llama-server must listen on port 8080; the answers have the form of reading.py ask
+ONLY=FILE: only the bugs named in the file
 """
 
 import json
+import os
 import re
 import sys
 import time
@@ -28,7 +30,9 @@ def call(text):
 
 def main():
     inputs, out, model, shard, shards, *limit = sys.argv[1:]
-    jobs = [(r, k) for r in sorted(reading.rows_of(inputs), key=lambda r: r["case"]) for k in reading.LISTS if set(r["truth"]) & set(r["lists"][k])]
+    only = set(Path(os.environ["ONLY"]).read_text().split()) if os.environ.get("ONLY") else None
+    rows = [r for r in reading.rows_of(inputs) if only is None or r["case"] in only]
+    jobs = [(r, k) for r in sorted(rows, key=lambda r: r["case"]) for k in reading.LISTS if set(r["truth"]) & set(r["lists"][k])]
     jobs = jobs[int(shard)::int(shards)][:int(limit[0]) if limit else None]
     with Path(out).open("a") as h:
         for r, k in jobs:
