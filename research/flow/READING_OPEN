@@ -1,9 +1,11 @@
-The 711 bugs of Defects4J with neutral names, a stronger open model, rules N1 to N3 (2026-12-27)
-texts=51975365718
+The first 60 methods of the list with the graph, read in parts of 20, neutral names, rules L1 and L2 (2026-12-28)
+texts=52186665358
 pattern=texts-*
-shards=80
+shards=120
 limit=
 only=
 mask=1
 think=low
+long=graph
+first=research/flow/reader/answers-gpt-oss-neutral.jsonl
 models=ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf
