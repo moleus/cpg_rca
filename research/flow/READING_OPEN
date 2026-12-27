@@ -1,7 +1,9 @@
-Apache bugs reported from 2020 on, before and after the publication of the model (2026-12-27)
-texts=51983103392
+A trial of the speed with a stronger model, three questions; the answers are not judged (2026-12-27)
+texts=51975365718
 pattern=texts-*
-shards=60
-limit=
-only=research/flow/reader/apache-2020.txt
-models=Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/qwen2.5-coder-7b-instruct-q4_0.gguf
+shards=1
+limit=3
+only=
+mask=
+think=low
+models=ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf

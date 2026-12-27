@@ -461,7 +461,7 @@ Memory is supported if the interval lies below zero. An interval around zero doe
 U3. Description: graph against no graph after the reading, in both groups. This is not A1: A1 needs all 1,855 bugs.
 The questions to Haiku on Apache still wait for the owner; nothing here uses the account.
 
-## Result for the bugs that are newer than the open model (run 52030031819, 2026-12-27, judged 08:12 MSK), `reader/RESULT_UNSEEN.txt`
+## Result for the bugs that are newer than the open model (run 52030031819, 2026-12-27, judged 08:10 MSK), `reader/RESULT_UNSEEN.txt`
 
 839 of 839 questions answered, 60 parts, 78 hours of one machine in total. First 5.
 U1 refuted: on the 319 new bugs the reading of the list of the graph gives 73 against 71 in its own order, +20 -18, McNemar 0.87, by project 0.88. On the 904 older bugs it is 185 against 195, +49 -59, by project 0.52.
@@ -479,3 +479,24 @@ One rule without parameters: the sum of the place in the own order and the place
 F1. Primary: all 1,223 bugs of Apache from 2020 on, list of the graph, the sum against the own order, first 5, McNemar and by project, both p < 0.05.
 F2. The same bugs: the sum with the list of the graph against the sum with the list without it, first 5, both p < 0.05.
 F3. Description: the same rule on Defects4J with the answers of the open model and of Haiku against the reading alone. A strong reader may lose by it.
+
+## Result of adding the two orders (2026-12-27, judged 08:14 MSK), `reader/RESULT_SUM.txt`
+
+1,223 bugs of Apache from 2020 on, first 5, open model.
+F1 not confirmed: the list of the graph 266 in its own order, 282 by the sum, +32 -16, McNemar 0.029, by project 0.16.
+F2 confirmed: by the sum 256 without the graph, 282 with it, +66 -40, McNemar 0.015, by project 0.018. This is weak news: the own orders already differ on these bugs, 229 against 266 (+75 -38, by project 0.0086), and that was
+known before the rule. F2 only says that the reader does not take this advantage away. The primary comparison of all 4,535 test bugs stays as it was judged.
+F3: on Defects4J the sum is not better than the reading alone, open model 287 -> 279 (by project 0.47), Haiku 367 -> 309 (worse, by project 6e-5). A strong reader must be used alone. The sum is not used further.
+
+## Rules for neutral names with the open model (08:12 MSK), before any question
+
+Why. The gain of O2 on Defects4J (246 -> 287) is absent on Apache (266 -> 258). Defects4J is public since 2014, the model can know its corrections. The control of Haiku (C1, C2) is repeated: the same 704 questions, `MASK=1`, the same weights.
+M1. Primary: reading the list of the graph with neutral names against its own order (246), first 5, McNemar and by project, both p < 0.05. If it holds, the gain does not need the names of Defects4J.
+If it fails, memory and the loss of the meaning of the names cannot be told apart, and O2 is reported only together with this result.
+M2. The list of the graph against the list without it, both read with neutral names, first 5, both p < 0.05.
+Not excluded in any case: the model can know the text of the methods without their names.
+
+## Trial of a stronger open model (08:12 MSK), its answers are not judged
+
+gpt-oss-20b, weights published in August 2025 in 4 bits by the authors, 12.1 GB, a mixture of experts: the common machine has 16 GB of memory. Three questions of Defects4J, only the time and the form of the answer are looked at.
+Rules for a full run are written after the trial and before its first question.
