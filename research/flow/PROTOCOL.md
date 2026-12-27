@@ -460,3 +460,22 @@ U2. Memory: the gain of the reading (share of the lists with the cause where it 
 Memory is supported if the interval lies below zero. An interval around zero does not prove that there is no memory, its width says how much stays possible.
 U3. Description: graph against no graph after the reading, in both groups. This is not A1: A1 needs all 1,855 bugs.
 The questions to Haiku on Apache still wait for the owner; nothing here uses the account.
+
+## Result for the bugs that are newer than the open model (run 52030031819, 2026-12-27, judged 08:12 MSK), `reader/RESULT_UNSEEN.txt`
+
+839 of 839 questions answered, 60 parts, 78 hours of one machine in total. First 5.
+U1 refuted: on the 319 new bugs the reading of the list of the graph gives 73 against 71 in its own order, +20 -18, McNemar 0.87, by project 0.88. On the 904 older bugs it is 185 against 195, +49 -59, by project 0.52.
+So on the reports of Apache this open model does not improve the first five of the list at all, in no group of years. The gain of O2 on Defects4J does not carry over.
+U2: gain of the reading where the cause is in the list +1.7 points on the new bugs, -3.1 on the older ones, difference +4.8, 95 % interval -7.4 to 16.8. Memory is not supported; a loss of up to 7 points on new bugs is not excluded.
+U3, description: graph against no graph after the reading, new bugs 70 -> 73, +22 -19, by project 0.75; older bugs 165 -> 185, +55 -35, McNemar 0.045, by project 0.079. Not proven.
+Not registered: the first place improves in both groups, new 29 -> 40 (+14 -3, by project 0.017), older 81 -> 100 (+38 -19, by project 0.0086).
+Not registered, a possible reason: on Defects4J the open model also gave nothing where the failing line is in the code of the project (27 -> 30 of 136), its gain came from failures inside a test (219 -> 257 of 575).
+Haiku gained in both (27 -> 49, 219 -> 318). The test shows what was expected, a report of Apache usually does not. This is a guess from groups, not a tested cause. It also does not say whether the gain on Defects4J is memory of Defects4J.
+
+## Rule for adding the two orders (2026-12-27, 08:11 MSK), before it is computed on any answers
+
+Why. On Apache the open model raises causes from places 6 to 20 (69 of 174) and drops others from the first five (77 of 266). The own order and the reading may hold different knowledge.
+One rule without parameters: the sum of the place in the own order and the place after the reading, the smaller the better, equal sums by the place after the reading. No other rule is tried on these answers.
+F1. Primary: all 1,223 bugs of Apache from 2020 on, list of the graph, the sum against the own order, first 5, McNemar and by project, both p < 0.05.
+F2. The same bugs: the sum with the list of the graph against the sum with the list without it, first 5, both p < 0.05.
+F3. Description: the same rule on Defects4J with the answers of the open model and of Haiku against the reading alone. A strong reader may lose by it.
