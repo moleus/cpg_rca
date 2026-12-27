@@ -1,0 +1,17 @@
+711 bugs; answers with fewer than five numbers: {'text': 7, 'graph': 26}
+text        first 1, 3, 5, 10, 20: 92 158 190 252 324
+read text   first 1, 3, 5, 10, 20: 169 232 256 284 325
+graph       first 1, 3, 5, 10, 20: 120 190 246 315 379
+read graph  first 1, 3, 5, 10, 20: 193 267 300 338 379
+PRIMARY the list of the graph against the list without it, both read, first 5: +84 -40, McNemar p 9.6e-05, by project p 0.018
+PRIMARY the list of the graph against the list without it, both read, first 1: +62 -38, McNemar p 0.021, by project p 0.039
+PRIMARY the list of the graph against the list without it, both read, first 3: +82 -47, McNemar p 0.0026, by project p 0.023
+reading the list of the graph against its own order, first 5: +79 -25, McNemar p 1.1e-07, by project p 7.6e-05
+reading the list of the graph against its own order, first 1: +96 -23, McNemar p 8.5e-12, by project p 3.1e-05
+reading the list of the graph against its own order, first 3: +103 -26, McNemar p 4.9e-12, by project p 3.1e-05
+reading the list without the graph against its own order, first 5: +83 -17, McNemar p 1.3e-11, by project p 1.5e-05
+reading the list without the graph against its own order, first 1: +95 -18, McNemar p 8e-14, by project p 6.1e-05
+reading the list without the graph against its own order, first 3: +97 -23, McNemar p 5.3e-12, by project p 9.2e-05
+no reading: the graph against no graph, first 5: +79 -23, McNemar p 2.3e-08, by project p 0.0068
+no reading: the graph against no graph, first 1: +52 -24, McNemar p 0.0018, by project p 0.036
+no reading: the graph against no graph, first 3: +58 -26, McNemar p 0.00063, by project p 0.036

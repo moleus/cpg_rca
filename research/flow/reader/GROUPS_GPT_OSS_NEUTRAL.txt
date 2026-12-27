@@ -1,0 +1,70 @@
+704 answers, 704 different questions, different numbers in an answer: {5: 681, 1: 4, 4: 11, 2: 4, 3: 3, 0: 1}
+machine hours 62.3 longest question, s 1124.7
+questions expected 704 missing 0
+gain of G3a by project: [(11, 'Jsoup'), (6, 'Cli'), (4, 'Lang'), (4, 'JacksonDatabind'), (4, 'JacksonCore'), (4, 'Compress'), (3, 'Time'), (3, 'Mockito'), (3, 'Math'), (3, 'Closure'), (3, 'Chart'), (2, 'Csv'), (2, 'Collections'), (1, 'JxPath'), (1, 'JacksonXml'), (1, 'Gson'), (-1, 'Codec')]
+
+cause three or more steps away, 282 bugs
+  text       first 1, 3, 5, 20: 10 20 25 80
+  read text  first 1, 3, 5, 20: 29 43 49 81
+  graph      first 1, 3, 5, 20: 12 21 41 98
+  read graph first 1, 3, 5, 20: 30 56 64 98
+  read graph against read text, first 5: +26 -11, McNemar p 0.02, by project p 0.21
+  read graph against graph, first 5: +31 -8, McNemar p 0.00029, by project p 0.02
+
+failing line in the code of the project, 136 bugs
+  text       first 1, 3, 5, 20: 1 10 17 42
+  read text  first 1, 3, 5, 20: 8 18 23 42
+  graph      first 1, 3, 5, 20: 3 19 27 53
+  read graph first 1, 3, 5, 20: 11 23 28 53
+  read graph against read text, first 5: +14 -9, McNemar p 0.4, by project p 0.41
+  read graph against graph, first 5: +8 -7, McNemar p 1, by project p 1
+
+failing line in the test, 575 bugs
+  text       first 1, 3, 5, 20: 91 148 173 282
+  read text  first 1, 3, 5, 20: 161 214 233 283
+  graph      first 1, 3, 5, 20: 117 171 219 326
+  read graph first 1, 3, 5, 20: 182 244 272 326
+  read graph against read text, first 5: +70 -31, McNemar p 0.00013, by project p 0.021
+  read graph against graph, first 5: +71 -18, McNemar p 1.3e-08, by project p 0.00018
+
+read text, first 1: 7B 109, 20B 169 +80 -20, McNemar p 1.1e-09, by project p 0.00049
+read text, first 3: 7B 181, 20B 232 +77 -26, McNemar p 4.9e-07, by project p 0.0019
+read text, first 5: 7B 206, 20B 256 +72 -22, McNemar p 2.3e-07, by project p 0.00037
+read graph, first 1: 7B 133, 20B 193 +84 -24, McNemar p 5.5e-09, by project p 6.1e-05
+read graph, first 3: 7B 219, 20B 267 +81 -33, McNemar p 8e-06, by project p 0.0015
+read graph, first 5: 7B 247, 20B 300 +76 -23, McNemar p 8.5e-08, by project p 0.00061
+read text, first 1: Haiku 254, 20B 169 +11 -96, McNemar p 4.3e-18, by project p 3.1e-05
+read text, first 3: Haiku 291, 20B 232 +4 -63, McNemar p 1.1e-14, by project p 0.00031
+read text, first 5: Haiku 303, 20B 256 +6 -53, McNemar p 1.8e-10, by project p 0.00049
+read graph, first 1: Haiku 290, 20B 193 +16 -113, McNemar p 3.6e-19, by project p 3.1e-05
+read graph, first 3: Haiku 338, 20B 267 +12 -83, McNemar p 3.2e-14, by project p 0.00011
+read graph, first 5: Haiku 356, 20B 300 +8 -64, McNemar p 5.8e-12, by project p 3.1e-05
+
+cause in the first 20 of both lists: 294 bugs, first 5 without and with the graph: {'7B': [196, 204], '20B': [241, 244], 'Haiku': [277, 283]}
+cause in the first 20 of one list only: {'text': (30, '20B first 5:', 15), 'graph': (85, '20B first 5:', 56)}
+20B on the bugs with the cause in both lists, with the graph against without, first 5: +28 -25, McNemar p 0.78, by project p 0.74  own orders, first 5: [185, 216]
+
+20B, the same list with real names against neutral names
+  read text, first 1: real 199, neutral 169 +20 -50, McNemar p 0.00044, by project p 0.0078
+  read text, first 3: real 267, neutral 232 +11 -46, McNemar p 3.3e-06, by project p 0.00027
+  read text, first 5: real 295, neutral 256 +8 -47, McNemar p 8.1e-08, by project p 0.0015
+  read graph, first 1: real 226, neutral 193 +23 -56, McNemar p 0.00026, by project p 0.00073
+  read graph, first 3: real 295, neutral 267 +22 -50, McNemar p 0.0013, by project p 0.00024
+  read graph, first 5: real 321, neutral 300 +20 -41, McNemar p 0.0099, by project p 0.04
+
+both read with neutral names, with the graph against without; read against own order
+  read graph 193 against read text 169, first 1: +62 -38, McNemar p 0.021, by project p 0.039
+  read graph 267 against read text 232, first 3: +82 -47, McNemar p 0.0026, by project p 0.023
+  read graph 300 against read text 256, first 5: +84 -40, McNemar p 9.6e-05, by project p 0.018
+  read graph 193 against graph 120, first 1: +96 -23, McNemar p 8.5e-12, by project p 3.1e-05
+  read graph 267 against graph 190, first 3: +103 -26, McNemar p 4.9e-12, by project p 3.1e-05
+  read graph 300 against graph 246, first 5: +79 -25, McNemar p 1.1e-07, by project p 7.6e-05
+  read text 169 against text 92, first 1: +95 -18, McNemar p 8e-14, by project p 6.1e-05
+  read text 232 against text 158, first 3: +97 -23, McNemar p 5.3e-12, by project p 9.2e-05
+  read text 256 against text 190, first 5: +83 -17, McNemar p 1.3e-11, by project p 1.5e-05
+
+the advantage of the graph with neutral against real names
+all 711, first 5: advantage of the graph, neutral minus real: +18, by bug p 0.094, by project p 0.19
+cause in both lists, 294, first 5: advantage of the graph, neutral minus real: +21, by bug p 0.017, by project p 0.072
+294 bugs, first 5, without and with the graph: real [273, 255] neutral [241, 244]
+points lost with neutral names, first 5, without and with the graph: 20B [39, 21] Haiku [12, 11]

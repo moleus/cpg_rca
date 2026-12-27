@@ -556,3 +556,15 @@ If it fails, memory and the loss of the meaning of the names cannot be told apar
 N2. The list of the graph against the list without it, both read with neutral names, first 5, both p < 0.05.
 N3. Repeats the finding on the 294 bugs with the cause in both lists: with the graph fewer than without it, first 5, both p < 0.05. It is the same model on the same bugs, so N3 shows only that the finding does not depend on the names.
 Not excluded in any case: the model can know the text of the methods without their names.
+
+## Result of neutral names with gpt-oss-20b, N1 to N3 (run 52159927166, judged 2026-12-28 02:12 MSK, written 02:13), `reader/RESULT_GPT_OSS_NEUTRAL.txt`, `reader/GROUPS_GPT_OSS_NEUTRAL.txt`
+
+gpt-oss-20b, reasoning effort low, `MASK=1`: 704 of 704 questions answered, 681 with five different numbers, 62 hours of one machine in total. 711 bugs, first 5.
+N1 confirmed: the list of the graph 246 in its own order -> 300 after the reading, +79 -25, McNemar 1e-7, by project 8e-5. 16 of 17 projects are better, one is worse by one bug. The gain of an open model by reading does not need the names of Defects4J.
+N2 confirmed: both read, without the graph 256, with it 300, +84 -40, McNemar 1e-4, by project 0.018.
+N3 not confirmed: on the 294 bugs with the cause in both lists 241 without the graph and 244 with it, +28 -25, McNemar 0.78, by project 0.74. The finding that this model reads the list of the graph worse does not hold with neutral names.
+N2 does not repair G3: condition 2 of G3 was registered for the real names and failed there (295 against 321, by project 0.078). Both results are reported.
+Not registered, the same list with real and with neutral names: without the graph 295 -> 256 (by project 0.0015), with it 321 -> 300 (0.04). The names are worth 39 bugs without the graph and 21 with it, but this difference of 18 is not proven (by bug 0.094, by project 0.19). Haiku lost 12 and 11.
+So the names of Defects4J may have hidden a part of the advantage of the graph; this is a hypothesis. Memory and the meaning of the names cannot be told apart here.
+Not registered, causes three or more steps away, 282 bugs: 49 without the graph, 64 with it, by project 0.21, not proven. Failing line in the code of the project, 136 bugs: 23 and 28, not proven.
+Not excluded: the model can know the text of the methods without their names.
