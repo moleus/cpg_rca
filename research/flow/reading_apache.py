@@ -155,18 +155,19 @@ def unseen(inputs, answers, ranks, labels):
     project = {k: r["project"] for k, r in info.items()}
     new = {k for k, r in info.items() if r["created"] >= PUBLISHED}
     show = lambda title, a, b, names, q: print(recount_eval.line(f"{title}, first {q}", recount_eval.compare(places, a, b, names, project, q), len(names)))
-    groups = {"reported after the publication": sorted(new), "reported before it, from 2020": sorted(set(info) - new)}
+    groups = {"all reported from 2020": sorted(info), "reported after the publication": sorted(new), "reported before it, from 2020": sorted(set(info) - new)}
     gain = {}
     for title, names in groups.items():
         print(f"\n{title}: {len(names)} bugs of {len({project[c] for c in names})} projects")
         for k, v in places.items():
             print(f"  {k:11s} first 1, 3, 5, 10, 20:", *[sum(v[c] <= q for c in names) for q in (1, 3, 5, 10, 20)])
-        for q in (5, 1):
+        for q in (5, 3, 1):
             show("  reading the list of the graph against its own order", "read graph", "graph", names, q)
             show("  the list of the graph against the list without it, both read", "read graph", "read text", names, q)
+            show("  reading the list without the graph against its own order", "read text", "text", names, q)
         gain[title] = np.array([(places["read graph"][c] <= 5) - (places["graph"][c] <= 5) for c in names if c in set(asked["graph"])], float)
     rng = np.random.default_rng(1)
-    a, b = gain.values()
+    _, a, b = gain.values()
     d = [rng.choice(a, len(a)).mean() - rng.choice(b, len(b)).mean() for _ in range(20000)]
     print(f"\ngain of the reading where the cause is in the list of the graph, first 5: after {100 * a.mean():.1f} points ({len(a)} questions), before {100 * b.mean():.1f} ({len(b)}), "
           f"difference {100 * (a.mean() - b.mean()):.1f}, 95 % interval {100 * np.quantile(d, .025):.1f} to {100 * np.quantile(d, .975):.1f}")

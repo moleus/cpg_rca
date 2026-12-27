@@ -1,0 +1,47 @@
+
+all reported from 2020: 1223 bugs of 46 projects
+  text        first 1, 3, 5, 10, 20: 102 177 229 327 399
+  read text   first 1, 3, 5, 10, 20: 158 226 270 341 399
+  graph       first 1, 3, 5, 10, 20: 110 214 266 355 440
+  read graph  first 1, 3, 5, 10, 20: 170 255 295 371 440
+  reading the list of the graph against its own order, first 5: 266 -> 295 of 1223, +71 -42, McNemar p 0.0081, by project p 0.082, projects better 16 worse 7
+  the list of the graph against the list without it, both read, first 5: 270 -> 295 of 1223, +64 -39, McNemar p 0.018, by project p 0.019, projects better 15 worse 4
+  reading the list without the graph against its own order, first 5: 229 -> 270 of 1223, +74 -33, McNemar p 9.2e-05, by project p 1.5e-05, projects better 21 worse 1
+  reading the list of the graph against its own order, first 3: 214 -> 255 of 1223, +91 -50, McNemar p 0.0007, by project p 0.023, projects better 19 worse 5
+  the list of the graph against the list without it, both read, first 3: 226 -> 255 of 1223, +66 -37, McNemar p 0.0055, by project p 0.004, projects better 17 worse 5
+  reading the list without the graph against its own order, first 3: 177 -> 226 of 1223, +95 -46, McNemar p 4.5e-05, by project p 0.00066, projects better 19 worse 3
+  reading the list of the graph against its own order, first 1: 110 -> 170 of 1223, +96 -36, McNemar p 1.7e-07, by project p 0.00047, projects better 22 worse 3
+  the list of the graph against the list without it, both read, first 1: 158 -> 170 of 1223, +46 -34, McNemar p 0.22, by project p 0.17, projects better 13 worse 6
+  reading the list without the graph against its own order, first 1: 102 -> 158 of 1223, +83 -27, McNemar p 8.3e-08, by project p 0.00017, projects better 20 worse 3
+
+reported after the publication: 219 bugs of 21 projects
+  text        first 1, 3, 5, 10, 20: 18 32 43 67 74
+  read text   first 1, 3, 5, 10, 20: 34 48 53 69 74
+  graph       first 1, 3, 5, 10, 20: 23 40 54 66 81
+  read graph  first 1, 3, 5, 10, 20: 31 51 60 71 81
+  reading the list of the graph against its own order, first 5: 54 -> 60 of 219, +14 -8, McNemar p 0.29, by project p 0.5, projects better 8 worse 4
+  the list of the graph against the list without it, both read, first 5: 53 -> 60 of 219, +12 -5, McNemar p 0.14, by project p 0.26, projects better 7 worse 3
+  reading the list without the graph against its own order, first 5: 43 -> 53 of 219, +17 -7, McNemar p 0.064, by project p 0.0078, projects better 8 worse 0
+  reading the list of the graph against its own order, first 3: 40 -> 51 of 219, +20 -9, McNemar p 0.061, by project p 0.18, projects better 10 worse 4
+  the list of the graph against the list without it, both read, first 3: 48 -> 51 of 219, +10 -7, McNemar p 0.63, by project p 0.56, projects better 6 worse 2
+  reading the list without the graph against its own order, first 3: 32 -> 48 of 219, +24 -8, McNemar p 0.007, by project p 0.054, projects better 7 worse 1
+  reading the list of the graph against its own order, first 1: 23 -> 31 of 219, +18 -10, McNemar p 0.18, by project p 0.11, projects better 9 worse 3
+  the list of the graph against the list without it, both read, first 1: 34 -> 31 of 219, +5 -8, McNemar p 0.58, by project p 0.51, projects better 3 worse 6
+  reading the list without the graph against its own order, first 1: 18 -> 34 of 219, +18 -2, McNemar p 0.0004, by project p 0.0078, projects better 8 worse 0
+
+reported before it, from 2020: 1004 bugs of 46 projects
+  text        first 1, 3, 5, 10, 20: 84 145 186 260 325
+  read text   first 1, 3, 5, 10, 20: 124 178 217 272 325
+  graph       first 1, 3, 5, 10, 20: 87 174 212 289 359
+  read graph  first 1, 3, 5, 10, 20: 139 204 235 300 359
+  reading the list of the graph against its own order, first 5: 212 -> 235 of 1004, +57 -34, McNemar p 0.021, by project p 0.081, projects better 14 worse 5
+  the list of the graph against the list without it, both read, first 5: 217 -> 235 of 1004, +52 -34, McNemar p 0.066, by project p 0.044, projects better 12 worse 4
+  reading the list without the graph against its own order, first 5: 186 -> 217 of 1004, +57 -26, McNemar p 0.00088, by project p 0.00018, projects better 19 worse 3
+  reading the list of the graph against its own order, first 3: 174 -> 204 of 1004, +71 -41, McNemar p 0.0059, by project p 0.03, projects better 17 worse 4
+  the list of the graph against the list without it, both read, first 3: 178 -> 204 of 1004, +56 -30, McNemar p 0.0067, by project p 0.0036, projects better 17 worse 4
+  reading the list without the graph against its own order, first 3: 145 -> 178 of 1004, +71 -38, McNemar p 0.002, by project p 0.002, projects better 20 worse 3
+  reading the list of the graph against its own order, first 1: 87 -> 139 of 1004, +78 -26, McNemar p 3.3e-07, by project p 0.00052, projects better 18 worse 2
+  the list of the graph against the list without it, both read, first 1: 124 -> 139 of 1004, +41 -26, McNemar p 0.086, by project p 0.072, projects better 13 worse 5
+  reading the list without the graph against its own order, first 1: 84 -> 124 of 1004, +65 -25, McNemar p 3e-05, by project p 0.00099, projects better 19 worse 3
+
+gain of the reading where the cause is in the list of the graph, first 5: after 7.4 points (81 questions), before 6.4 (359), difference 1.0, 95 % interval -11.1 to 13.4

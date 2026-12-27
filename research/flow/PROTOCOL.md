@@ -521,3 +521,15 @@ M1 refuted: 246 in the own order of the list -> 247 after the reading, +50 -49. 
 M2 confirmed: without the graph 206, with the graph 247, +91 -50, McNemar 7e-4, by project 0.015. The advantage of the graph list does not need the names. But 247 is what the list of the graph gives without any reading.
 Not registered. The same list with real and with neutral names: without the graph 246 -> 206 (by project 1e-4), with it 287 -> 247 (0.009). Haiku lost much less on the same change: 315 -> 303 and 367 -> 356. First 3 with neutral names: 190 -> 219, by project 0.019.
 What follows. A gain by reading that does not need names is shown on Defects4J only for Haiku (C1). For the 7B model it is shown only with the real names of Defects4J, and on Apache, where the names are real too, it is absent.
+
+## Result of the stronger open model on Apache (run 52089631131, 2026-12-27, judged 18:05 MSK, written 18:08), `reader/RESULT_UNSEEN_GPT_OSS.txt`
+
+gpt-oss-20b, reasoning effort low: 839 of 839 questions answered, 831 with five different numbers, 89 hours of one machine in total. 1,223 bugs of Apache from 2020 on, first 5.
+G1 not confirmed: the list of the graph 266 in its own order -> 295 after the reading, +71 -42, McNemar 0.0081, but by project 0.082. The rule asked for both. 14 of the 29 bugs gained belong to one project, Camel; 16 projects are better, 7 worse.
+G2 confirmed: both read, without the graph 270, with it 295, +64 -39, McNemar 0.018, by project 0.019. The own orders differed already (229 against 266), so the reader keeps the advantage and does not create it.
+G4, description: 219 bugs reported from 2025-08-06 on 54 -> 60, +14 -8, by project 0.50, not proven alone. Gain where the cause is in the list +7.4 points on them, +6.4 on the older ones, difference +1.0, 95 % interval -11.1 to 13.4. No sign of memory, the interval is wide.
+Not registered, first 1 and first 3 of the same comparison as G1: 110 -> 170, +96 -36, by project 5e-4; 214 -> 255, +91 -50, by project 0.023. The first place is a hypothesis for new bugs, not a confirmed result: it was looked at after G1 failed.
+Not registered, the list without the graph also gains by the reading: 229 -> 270, by project 1e-5. For the first place alone the graph against no graph is not proven after the reading: 158 -> 170, by project 0.17.
+Not registered, this model against the 7B model on the same lists of the graph: 258 -> 295, +75 -38, by project 4e-4. So the weak reader was a part of the reason why U1 failed, not only the reports.
+`reading_apache.py unseen` now prints the comparison over all bugs from 2020 on too; the lines printed before did not change.
+G3, the control on Defects4J, runs since 18:05 (run 52127303919). The sentence after G3 is applied when it is judged.
