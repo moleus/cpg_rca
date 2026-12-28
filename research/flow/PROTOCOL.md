@@ -602,3 +602,9 @@ B3. Reading the list of the graph against its own order (321), first 1, both p <
 G1 stays not confirmed whatever comes out here. The two groups are not added into one test.
 Memory: all these bugs are older than the weights, so B1 and B3 alone do not exclude it. The bugs reported after the weights showed the same gain in points (7.4 against 6.4), with a wide interval. If B1 holds, the control is the same questions with neutral names.
 Description only: the gain by years of the report and by project, the list without the graph read against its own order.
+
+## The run for B1 to B3 was interrupted (2026-12-28, written 12:37 MSK), no result was looked at
+
+Run 52232651208 was cancelled at 12:33 MSK because the machines were needed for other work, not because of its answers. 667 of the 2,475 answers exist, only their number was read.
+The cancelled parts are asked again later in the same run, with the same commit, model and settings. The rules B1 to B3 do not change and are judged only when all questions are answered.
+A question answered in both attempts keeps the answer of the first attempt.
