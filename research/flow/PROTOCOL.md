@@ -590,3 +590,15 @@ Description, where the bugs go. The parts name the cause for 395 bugs (at most 1
 Of the 379 bugs with the cause at 1 to 20 the last question leaves 275 in the first 5, 25 fewer than the reading of the first 20 alone. Of the 128 bugs with the cause at 21 to 60 the parts name 84 and the last question keeps 40.
 So the weak step is the choice of five among the named methods: it loses 80 bugs. This is a finding on the same bugs and not a rule for a new run on them.
 Description, causes three or more steps away, 282 bugs: 64 -> 62, no gain. The own order gives 41.
+
+## Rules for the older bugs of Apache with gpt-oss-20b (2026-12-28, 08:34 MSK), before any question
+
+Why: on the 1,223 bugs from 2020 on the gain by reading was proven by bugs and not by project (G1, 266 -> 295, 0.0081 and 0.082), and the gain of the first place (110 -> 170) was seen only after that. Both need other bugs.
+Bugs: the 3,312 bugs of the 72 test projects reported before 2020-01-01 (68 projects). 1,383 of them have the cause in a list, 2,475 questions, `reader/apache-before-2020.txt`. No model has read them. Known before: the own orders, first 5 724 without the graph and 749 with it, first 1 282 and 321.
+Model and settings as in G1: gpt-oss-20b, reasoning effort low, real names, one run. Command: `reading_apache.py older`.
+B1. Primary: reading the list of the graph against its own order (749), first 5, McNemar and by project, both p < 0.05.
+B2. The list of the graph against the list without it, both read, first 5, both p < 0.05. The own orders differ by 25 bugs only (by project 0.26), so B2 can fail without any fault of the reader.
+B3. Reading the list of the graph against its own order (321), first 1, both p < 0.05. This is the hypothesis from the bugs from 2020 on.
+G1 stays not confirmed whatever comes out here. The two groups are not added into one test.
+Memory: all these bugs are older than the weights, so B1 and B3 alone do not exclude it. The bugs reported after the weights showed the same gain in points (7.4 against 6.4), with a wide interval. If B1 holds, the control is the same questions with neutral names.
+Description only: the gain by years of the report and by project, the list without the graph read against its own order.

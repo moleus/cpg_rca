@@ -3,6 +3,7 @@
 reading_apache.py input NAME TOPS LABELS WORK OUT.jsonl.gz      texts of the methods of both lists for one project
 reading_apache.py report INPUTS ANSWERS.jsonl RANKS.csv LABELS   the registered comparison (LABELS: labels.jsonl.gz of the training)
 reading_apache.py unseen INPUTS ANSWERS.jsonl RANKS.csv LABELS    the bugs reported after the open model was published against the bugs of the years before
+reading_apache.py older INPUTS ANSWERS.jsonl RANKS.csv LABELS     the bugs reported before SINCE, rules B1 to B3
 The questions are asked by: reading.py ask INPUTS ANSWERS.jsonl
 """
 
@@ -94,9 +95,9 @@ def texts(name, tops, labels, work, out):
     print("written", len(wanted), flush=True)
 
 
-def placed(inputs, answers, ranks, labels, since=""):
+def placed(inputs, answers, ranks, labels, since="", until="9999"):
     held = set((HERE / "HELDOUT.txt").read_text().split())
-    info = {r["key"]: r for r in map(json.loads, gzip.open(labels, "rt")) if r["key"] in held and r["created"] >= since}
+    info = {r["key"]: r for r in map(json.loads, gzip.open(labels, "rt")) if r["key"] in held and since <= r["created"] < until}
     rows = {r["case"]: r for r in reading.rows_of(inputs)}
     said = {(a["case"], a["list"]): a["ids"] for a in map(json.loads, open(answers))}
     first = defaultdict(dict)
@@ -173,5 +174,28 @@ def unseen(inputs, answers, ranks, labels):
           f"difference {100 * (a.mean() - b.mean()):.1f}, 95 % interval {100 * np.quantile(d, .025):.1f} to {100 * np.quantile(d, .975):.1f}")
 
 
+def older(inputs, answers, ranks, labels):
+    import recount_eval
+    info, places, asked = placed(inputs, answers, ranks, labels, until=SINCE)
+    cases, project = sorted(info), {k: r["project"] for k, r in info.items()}
+    show = lambda title, a, b, q, names=cases: print(recount_eval.line(f"{title}, first {q}", recount_eval.compare(places, a, b, names, project, q), len(names)))
+    print(f"reported before {SINCE}: {len(cases)} bugs of {len(set(project.values()))} projects, questions:", {k: len(v) for k, v in asked.items()})
+    for k, v in places.items():
+        print(f"  {k:11s} first 1, 3, 5, 10, 20:", *[sum(v[c] <= q for c in cases) for q in (1, 3, 5, 10, 20)])
+    print("\nRegistered")
+    show("B1. PRIMARY reading the list of the graph against its own order", "read graph", "graph", 5)
+    show("B2. the list of the graph against the list without it, both read", "read graph", "read text", 5)
+    show("B3. reading the list of the graph against its own order", "read graph", "graph", 1)
+    print("\nDescription")
+    show("both read", "read graph", "read text", 1)
+    show("reading the list without the graph against its own order", "read text", "text", 5)
+    for low, high in ((2000, 2009), (2010, 2014), (2015, 2019)):
+        show(f"reported {low}-{high}, reading the list of the graph against its own order", "read graph", "graph", 5, [c for c in cases if low <= int(info[c]["created"][:4]) <= high])
+    gains = defaultdict(int)
+    for c in cases:
+        gains[project[c]] += (places["read graph"][c] <= 5) - (places["graph"][c] <= 5)
+    print("gain of B1 by project:", *[f"{k} {v:+d}" for k, v in sorted(gains.items(), key=lambda x: -x[1]) if v])
+
+
 if __name__ == "__main__":
-    {"input": texts, "report": report, "unseen": unseen}[sys.argv[1]](*sys.argv[2:])
+    {"input": texts, "report": report, "unseen": unseen, "older": older}[sys.argv[1]](*sys.argv[2:])
