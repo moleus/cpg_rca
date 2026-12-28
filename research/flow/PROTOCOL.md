@@ -579,3 +579,14 @@ If L1 holds, the same questions are asked for the list without the graph, and L2
 If L1 fails, the list without the graph is not asked, and no other length or size of a part is tried with this model on these bugs.
 Description only: first 1 and first 3; how many bugs with the cause at 1 to 20 are lost and how many with the cause at 21 to 60 are won; causes three or more steps away.
 It is the same data as before, so a success is a result about the way of reading on Defects4J and not about new bugs.
+
+## Result for the longer list, L1 (run 52187955150, judged 2026-12-28 08:31 MSK, written 08:32), `reader/RESULT_GPT_OSS_LONG.txt`
+
+gpt-oss-20b, reasoning effort low, neutral names, the first 60 methods of the list of the graph in parts of 20: 1478 questions about 459 bugs, all answered, 1447 with five different numbers, 107 hours of one machine in total. The other 48 bugs with the cause in the list have at most 20 methods, their answer is the one of N1. 711 bugs, first 5.
+L1 not confirmed: the first 20 read 300, the first 60 read in parts 315, +40 -25, McNemar 0.082, by project 0.22. 9 of 17 projects are better, 6 are worse.
+As registered, the list without the graph is not asked, L2 is not judged, and no other length or size of a part is tried with this model on these bugs.
+Description, first 1: 193 -> 209 (McNemar 0.085, by project 0.017); first 3: 267 -> 285 (0.047, by project 0.061). Neither passes both tests.
+Description, where the bugs go. The parts name the cause for 395 bugs (at most 15 methods are left of 60), the last question keeps 315 of them in the first 5.
+Of the 379 bugs with the cause at 1 to 20 the last question leaves 275 in the first 5, 25 fewer than the reading of the first 20 alone. Of the 128 bugs with the cause at 21 to 60 the parts name 84 and the last question keeps 40.
+So the weak step is the choice of five among the named methods: it loses 80 bugs. This is a finding on the same bugs and not a rule for a new run on them.
+Description, causes three or more steps away, 282 bugs: 64 -> 62, no gain. The own order gives 41.

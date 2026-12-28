@@ -69,7 +69,7 @@ def report(inputs, answers, first, ranks, k):
     known = {a["case"]: a["ids"] for a in map(json.loads, open(first)) if a["list"] == k}
     own = {r[0]: int(r[3]) or 10 ** 6 for r in csv.reader(next(Path(ranks).rglob(reading.LISTS[k] + ".csv")).open())}
     places = {"own": {}, "short": {}, "long": {}}
-    bad = held = 0
+    kept, bad, held = set(), 0, 0
     for r in reading.rows_of(inputs):
         n, whole = r["case"], r["lists"][k]
         held += bool(set(r["truth"]) & set(whole))
@@ -84,6 +84,8 @@ def report(inputs, answers, first, ranks, k):
             continue
         got = [known[n] if i == 0 and n in known else said[n, i + 1] for i in range(len(ps))]
         last_list = final(r, k, got)["lists"][k]
+        if set(r["truth"]) & set(last_list):
+            kept.add(n)
         best = named(last_list, said[n, "final"]) if len(ps) > 1 else front
         bad += len(best) < 5
         order = list(dict.fromkeys(best + last_list + whole))
@@ -92,11 +94,13 @@ def report(inputs, answers, first, ranks, k):
     print(f"{len(names)} bugs, list {k}, {held} with the cause in the long list, {bad} last answers with fewer than five numbers")
     for x, v in places.items():
         print(f"{x:6s} first 1, 3, 5, 10, 20:", *[sum(v[n] <= q for n in names) for q in (1, 3, 5, 10, 20)])
-    for title, a, b in (("PRIMARY the long list read in parts against the first twenty read", "long", "short"), ("the long list read in parts against the own order", "long", "own")):
+    for title, a, b in (("the long list read in parts against the first twenty read", "long", "short"), ("the long list read in parts against the own order", "long", "own")):
         for q in (5, 1, 3):
-            print(f"{title}, first {q}:", last.compare(places, a, b, names, lambda p: p <= q))
-    for title, ns in (("cause among the first twenty", [n for n in names if own[n] <= SIZE]), ("cause further down", [n for n in names if own[n] > SIZE])):
-        print(f"{title}, {len(ns)} bugs, first 5: first twenty read {sum(places['short'][n] <= 5 for n in ns)}, long list read in parts {sum(places['long'][n] <= 5 for n in ns)}")
+            print(f"{'PRIMARY ' if (b, q) == ('short', 5) else ''}{title}, first {q}:", last.compare(places, a, b, names, lambda p: p <= q))
+    for lo in range(1, max(len(r["lists"][k]) for r in reading.rows_of(inputs)), SIZE):
+        ns = [n for n in names if lo <= own[n] < lo + SIZE]
+        five = {x: sum(places[x][n] <= 5 for n in ns) for x in ("short", "long")}
+        print(f"cause at {lo}-{lo + SIZE - 1} of the own order: {len(ns)} bugs, named in a part {len(kept & set(ns))}, first 5 after the last question {five['long']}, first twenty read {five['short']}")
     return places
 
 
