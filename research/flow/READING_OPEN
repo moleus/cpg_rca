@@ -1,11 +1,9 @@
-The first 60 methods of the list with the graph, read in parts of 20, neutral names, rules L1 and L2 (2026-12-28)
-texts=52186665358
+Apache bugs reported before 2020, rules B1 to B3 (2026-12-28)
+texts=51983103392
 pattern=texts-*
 shards=120
 limit=
-only=
-mask=1
+only=research/flow/reader/apache-before-2020.txt
+mask=
 think=low
-long=graph
-first=research/flow/reader/answers-gpt-oss-neutral.jsonl
 models=ggml-org/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf
