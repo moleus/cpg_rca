@@ -1,0 +1,9 @@
+{
+  "name": "rca-f/1", "task": "pre-fix Java method localization",
+  "split_at": "2024-01-01T00:00:00Z",
+  "seed": 170119, "replicates": 10000,
+  "k": [1,5,10], "primary_k": 10, "pool_size": 20,
+  "bm25_k1": 1.2, "bm25_b": 0.75, "name_copies": 3,
+  "incoming_weight": 0.65, "near_min_terms": 8, "near_jaccard": 0.9,
+  "min_projects_for_interval": 2, "few_projects_warning_below": 10
+}

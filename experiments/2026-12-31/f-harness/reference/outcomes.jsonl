@@ -1,0 +1,11 @@
+{"case_id":"clay","family":"alpha","graph_rank":1,"kind":"outcome","split":"test","status":"covered","targets":["Sensor.java::alpha.Sensor#indigoMetric()"],"text_rank":1,"v":1}
+{"case_id":"dune","family":"gamma","graph_rank":1,"kind":"outcome","split":"test","status":"covered","targets":["Sensor.java::gamma.Sensor#marbleIcon()"],"text_rank":1,"v":1}
+{"case_id":"echo","family":"alpha","graph_rank":2,"kind":"outcome","split":"test","status":"covered","targets":["Sensor.java::alpha.Sensor#amberSettle()"],"text_rank":13,"v":1}
+{"case_id":"fern","family":"beta","graph_rank":11,"kind":"outcome","split":"test","status":"covered","targets":["Sensor.java::beta.Sensor#violetBurstSeal()"],"text_rank":10,"v":1}
+{"case_id":"lake","family":"gamma","graph_rank":1,"kind":"outcome","split":"test","status":"covered","targets":["Sensor.java::gamma.Sensor#coralChecksum()","Sensor.java::gamma.Sensor#hiddenGuard()"],"text_rank":1,"v":1}
+{"case_id":"moss","family":"alpha","graph_rank":null,"kind":"outcome","split":"test","status":"missing_labels","targets":[],"text_rank":null,"v":1}
+{"case_id":"oak","family":"beta","graph_rank":null,"kind":"outcome","split":"test","status":"absent_in_source","targets":[],"text_rank":null,"v":1}
+{"case_id":"open","family":"primer","graph_rank":1,"kind":"outcome","split":"dev","status":"covered","targets":["Sensor.java::primer.Sensor#decodeHeader()"],"text_rank":1,"v":1}
+{"case_id":"pond","family":"beta","graph_rank":1,"kind":"outcome","split":"test","status":"covered","targets":["Sensor.java::beta.Sensor#bronzeTimestamp()"],"text_rank":1,"v":1}
+{"case_id":"reef","family":"alpha","graph_rank":null,"kind":"outcome","split":"test","status":"no_cause","targets":[],"text_rank":null,"v":1}
+{"case_id":"wind","family":"gamma","graph_rank":null,"kind":"outcome","split":"test","status":"outside_pool","targets":["Sensor.java::gamma.Sensor#mechanism()"],"text_rank":null,"v":1}
