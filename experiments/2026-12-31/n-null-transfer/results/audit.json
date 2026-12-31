@@ -1,0 +1,27 @@
+{
+  "reports": 8,
+  "question_mentions_fix_or_patch": 0,
+  "exact_added_line": 1,
+  "matching_lines_already_present_in_production": 1,
+  "matching_lines": 1,
+  "explicit_closing_reference": 8,
+  "days_to_earliest_fix": [
+    0.694,
+    8.035,
+    565.233
+  ],
+  "hours_since_latest_ancestor": [
+    8.149,
+    1022.791,
+    2939.363
+  ],
+  "descriptive_M5_without_overlap": {
+    "n": 7,
+    "T_D_G": [
+      4,
+      5,
+      4
+    ],
+    "null_mean": 3.543859649122807
+  }
+}

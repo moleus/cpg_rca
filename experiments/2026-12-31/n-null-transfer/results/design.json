@@ -1,0 +1,530 @@
+{
+  "paired": {
+    "rows": [
+      {
+        "icc": 0.0,
+        "projects": 2,
+        "test": "nominal",
+        "iid_cutoff": 9,
+        "iid_actual_size": 0.0107421875,
+        "calibrated_cutoff": 9,
+        "calibrated_size": 0.0107421875,
+        "calibrated_power": 0.06366462912410499
+      },
+      {
+        "icc": 0.0,
+        "projects": 2,
+        "test": "first_Holm_gate",
+        "iid_cutoff": 10,
+        "iid_actual_size": 0.0009765625,
+        "calibrated_cutoff": 10,
+        "calibrated_size": 0.0009765625,
+        "calibrated_power": 0.009094947017729282
+      },
+      {
+        "icc": 0.0,
+        "projects": 8,
+        "test": "nominal",
+        "iid_cutoff": 26,
+        "iid_actual_size": 0.04034523387599612,
+        "calibrated_cutoff": 26,
+        "calibrated_size": 0.04034523387599612,
+        "calibrated_power": 0.4405735962941616
+      },
+      {
+        "icc": 0.0,
+        "projects": 8,
+        "test": "first_Holm_gate",
+        "iid_cutoff": 28,
+        "iid_actual_size": 0.00829450168748734,
+        "calibrated_cutoff": 28,
+        "calibrated_size": 0.00829450168748734,
+        "calibrated_power": 0.20860573582992908
+      },
+      {
+        "icc": 0.0,
+        "projects": 24,
+        "test": "nominal",
+        "iid_cutoff": 70,
+        "iid_actual_size": 0.041203739663762944,
+        "calibrated_cutoff": 70,
+        "calibrated_size": 0.041203739663762944,
+        "calibrated_power": 0.8500524440390287
+      },
+      {
+        "icc": 0.0,
+        "projects": 24,
+        "test": "first_Holm_gate",
+        "iid_cutoff": 74,
+        "iid_actual_size": 0.006688163364118318,
+        "calibrated_cutoff": 74,
+        "calibrated_size": 0.006688163364118318,
+        "calibrated_power": 0.6140558678958712
+      },
+      {
+        "icc": 0.0,
+        "projects": 64,
+        "test": "nominal",
+        "iid_cutoff": 176,
+        "iid_actual_size": 0.041471620249918247,
+        "calibrated_cutoff": 176,
+        "calibrated_size": 0.041471620249918247,
+        "calibrated_power": 0.9974550219157139
+      },
+      {
+        "icc": 0.0,
+        "projects": 64,
+        "test": "first_Holm_gate",
+        "iid_cutoff": 182,
+        "iid_actual_size": 0.008046881885133536,
+        "calibrated_cutoff": 182,
+        "calibrated_size": 0.008046881885133536,
+        "calibrated_power": 0.9830563570965197
+      },
+      {
+        "icc": 0.1,
+        "projects": 2,
+        "test": "nominal",
+        "iid_cutoff": 9,
+        "iid_actual_size": 0.027755737304687556,
+        "calibrated_cutoff": 9,
+        "calibrated_size": 0.027755737304687556,
+        "calibrated_power": 0.10513210554645937
+      },
+      {
+        "icc": 0.1,
+        "projects": 2,
+        "test": "first_Holm_gate",
+        "iid_cutoff": 10,
+        "iid_actual_size": 0.0044097900390625095,
+        "calibrated_cutoff": 10,
+        "calibrated_size": 0.0044097900390625095,
+        "calibrated_power": 0.023329026302816632
+      },
+      {
+        "icc": 0.1,
+        "projects": 8,
+        "test": "nominal",
+        "iid_cutoff": 26,
+        "iid_actual_size": 0.07084081059406866,
+        "calibrated_cutoff": 27,
+        "calibrated_size": 0.04069993555821566,
+        "calibrated_power": 0.34684950881313575
+      },
+      {
+        "icc": 0.1,
+        "projects": 8,
+        "test": "first_Holm_gate",
+        "iid_cutoff": 28,
+        "iid_actual_size": 0.02175210130237401,
+        "calibrated_cutoff": 30,
+        "calibrated_size": 0.00488988728561778,
+        "calibrated_power": 0.10545258967225882
+      },
+      {
+        "icc": 0.1,
+        "projects": 24,
+        "test": "nominal",
+        "iid_cutoff": 70,
+        "iid_actual_size": 0.07135530287908053,
+        "calibrated_cutoff": 72,
+        "calibrated_size": 0.0378171278257198,
+        "calibrated_power": 0.7137635390959272
+      },
+      {
+        "icc": 0.1,
+        "projects": 24,
+        "test": "first_Holm_gate",
+        "iid_cutoff": 74,
+        "iid_actual_size": 0.018365548373052452,
+        "calibrated_cutoff": 76,
+        "calibrated_size": 0.008142767694948823,
+        "calibrated_power": 0.47289869144918295
+      },
+      {
+        "icc": 0.1,
+        "projects": 64,
+        "test": "nominal",
+        "iid_cutoff": 176,
+        "iid_actual_size": 0.07151879380910774,
+        "calibrated_cutoff": 178,
+        "calibrated_size": 0.049063170634760934,
+        "calibrated_power": 0.985083490050278
+      },
+      {
+        "icc": 0.1,
+        "projects": 64,
+        "test": "first_Holm_gate",
+        "iid_cutoff": 182,
+        "iid_actual_size": 0.021006403096473843,
+        "calibrated_cutoff": 186,
+        "calibrated_size": 0.007897712150336671,
+        "calibrated_power": 0.9204466225413777
+      },
+      {
+        "icc": 0.3,
+        "projects": 2,
+        "test": "nominal",
+        "iid_cutoff": 9,
+        "iid_actual_size": 0.07464885711669912,
+        "calibrated_cutoff": 10,
+        "calibrated_size": 0.02291202545166012,
+        "calibrated_power": 0.07023872534747962
+      },
+      {
+        "icc": 0.3,
+        "projects": 2,
+        "test": "first_Holm_gate",
+        "iid_cutoff": 10,
+        "iid_actual_size": 0.02291202545166012,
+        "calibrated_cutoff": 11,
+        "calibrated_size": 0.0,
+        "calibrated_power": 0.0
+      },
+      {
+        "icc": 0.3,
+        "projects": 8,
+        "test": "nominal",
+        "iid_cutoff": 26,
+        "iid_actual_size": 0.1225659118397788,
+        "calibrated_cutoff": 29,
+        "calibrated_size": 0.03444291434201172,
+        "calibrated_power": 0.22709037283598202
+      },
+      {
+        "icc": 0.3,
+        "projects": 8,
+        "test": "first_Holm_gate",
+        "iid_cutoff": 28,
+        "iid_actual_size": 0.05511172278754638,
+        "calibrated_cutoff": 32,
+        "calibrated_size": 0.006005581971434927,
+        "calibrated_power": 0.07261817244053625
+      },
+      {
+        "icc": 0.3,
+        "projects": 24,
+        "test": "nominal",
+        "iid_cutoff": 70,
+        "iid_actual_size": 0.12179722985943656,
+        "calibrated_cutoff": 74,
+        "calibrated_size": 0.048263104809320036,
+        "calibrated_power": 0.5808949212561583
+      },
+      {
+        "icc": 0.3,
+        "projects": 24,
+        "test": "first_Holm_gate",
+        "iid_cutoff": 74,
+        "iid_actual_size": 0.048263104809320036,
+        "calibrated_cutoff": 80,
+        "calibrated_size": 0.007837069853968504,
+        "calibrated_power": 0.2881404404001029
+      },
+      {
+        "icc": 0.3,
+        "projects": 64,
+        "test": "nominal",
+        "iid_cutoff": 176,
+        "iid_actual_size": 0.12157975400321366,
+        "calibrated_cutoff": 183,
+        "calibrated_size": 0.04492049475160172,
+        "calibrated_power": 0.9121063880152336
+      },
+      {
+        "icc": 0.3,
+        "projects": 64,
+        "test": "first_Holm_gate",
+        "iid_cutoff": 182,
+        "iid_actual_size": 0.05255945537232494,
+        "calibrated_cutoff": 193,
+        "calibrated_size": 0.007019894566682303,
+        "calibrated_power": 0.7220269054138962
+      },
+      {
+        "icc": 0.6,
+        "projects": 2,
+        "test": "nominal",
+        "iid_cutoff": 9,
+        "iid_actual_size": 0.15444214876033074,
+        "calibrated_cutoff": 11,
+        "calibrated_size": 0.0,
+        "calibrated_power": 0.0
+      },
+      {
+        "icc": 0.6,
+        "projects": 2,
+        "test": "first_Holm_gate",
+        "iid_cutoff": 10,
+        "iid_actual_size": 0.08729338842975214,
+        "calibrated_cutoff": 11,
+        "calibrated_size": 0.0,
+        "calibrated_power": 0.0
+      },
+      {
+        "icc": 0.6,
+        "projects": 8,
+        "test": "nominal",
+        "iid_cutoff": 26,
+        "iid_actual_size": 0.176598279838805,
+        "calibrated_cutoff": 31,
+        "calibrated_size": 0.03514865438201688,
+        "calibrated_power": 0.16892147267430696
+      },
+      {
+        "icc": 0.6,
+        "projects": 8,
+        "test": "first_Holm_gate",
+        "iid_cutoff": 28,
+        "iid_actual_size": 0.10193026405998623,
+        "calibrated_cutoff": 35,
+        "calibrated_size": 0.004947969196492019,
+        "calibrated_power": 0.04004894647650319
+      },
+      {
+        "icc": 0.6,
+        "projects": 24,
+        "test": "nominal",
+        "iid_cutoff": 70,
+        "iid_actual_size": 0.17483551019265853,
+        "calibrated_cutoff": 78,
+        "calibrated_size": 0.04150924661377174,
+        "calibrated_power": 0.4061529403613509
+      },
+      {
+        "icc": 0.6,
+        "projects": 24,
+        "test": "first_Holm_gate",
+        "iid_cutoff": 74,
+        "iid_actual_size": 0.09135538799194812,
+        "calibrated_cutoff": 85,
+        "calibrated_size": 0.007174527624417301,
+        "calibrated_power": 0.16730993548118198
+      },
+      {
+        "icc": 0.6,
+        "projects": 64,
+        "test": "nominal",
+        "iid_cutoff": 176,
+        "iid_actual_size": 0.1741703779093896,
+        "calibrated_cutoff": 188,
+        "calibrated_size": 0.04772911391788966,
+        "calibrated_power": 0.7837518627576641
+      },
+      {
+        "icc": 0.6,
+        "projects": 64,
+        "test": "first_Holm_gate",
+        "iid_cutoff": 182,
+        "iid_actual_size": 0.09646124396478828,
+        "calibrated_cutoff": 200,
+        "calibrated_size": 0.00813836242858154,
+        "calibrated_power": 0.5166087311181091
+      }
+    ],
+    "first_80": {
+      "nominal_0.0": {
+        "projects": 23,
+        "bugs": 575,
+        "null_size": 0.04640796049109433,
+        "power": 0.8496437958684083,
+        "wins": 67
+      },
+      "first_Holm_gate_0.0": {
+        "projects": 35,
+        "bugs": 875,
+        "null_size": 0.007662118690989814,
+        "power": 0.8207843517642728,
+        "wins": 104
+      },
+      "nominal_0.1": {
+        "projects": 29,
+        "bugs": 725,
+        "null_size": 0.04593873497938563,
+        "power": 0.8129990871333814,
+        "wins": 85
+      },
+      "first_Holm_gate_0.1": {
+        "projects": 48,
+        "bugs": 1200,
+        "null_size": 0.0069301075508274475,
+        "power": 0.8014313055626525,
+        "wins": 143
+      },
+      "nominal_0.3": {
+        "projects": 43,
+        "bugs": 1075,
+        "null_size": 0.04892619773585155,
+        "power": 0.8007432881613112,
+        "wins": 126
+      },
+      "first_Holm_gate_0.3": {
+        "projects": 73,
+        "bugs": 1825,
+        "null_size": 0.008090763089438647,
+        "power": 0.8019755320044643,
+        "wins": 217
+      },
+      "nominal_0.6": {
+        "projects": 67,
+        "bugs": 1675,
+        "null_size": 0.04854620280063602,
+        "power": 0.8023945538725329,
+        "wins": 196
+      },
+      "first_Holm_gate_0.6": {
+        "projects": 115,
+        "bugs": 2875,
+        "null_size": 0.008162464061017593,
+        "power": 0.8112248105416564,
+        "wins": 341
+      }
+    }
+  },
+  "switch_demo": [
+    {
+      "projects": 2,
+      "copies_per_project": 1,
+      "probability": 0.5,
+      "iid_snapshots_nominal": 4.966562744691394e-28,
+      "iid_snapshots_first_Holm_gate": 3.1587434223585507e-47,
+      "whole_project_nominal": 4.966562744691394e-28,
+      "whole_project_first_Holm_gate": 3.1587434223585507e-47
+    },
+    {
+      "projects": 2,
+      "copies_per_project": 1,
+      "probability": 0.625,
+      "iid_snapshots_nominal": 7.7602542885803035e-28,
+      "iid_snapshots_first_Holm_gate": 4.935536597435235e-47,
+      "whole_project_nominal": 7.7602542885803035e-28,
+      "whole_project_first_Holm_gate": 4.935536597435235e-47
+    },
+    {
+      "projects": 2,
+      "copies_per_project": 25,
+      "probability": 0.5,
+      "iid_snapshots_nominal": 0.25,
+      "iid_snapshots_first_Holm_gate": 0.25,
+      "whole_project_nominal": 4.966562744691394e-28,
+      "whole_project_first_Holm_gate": 3.1587434223585507e-47
+    },
+    {
+      "projects": 2,
+      "copies_per_project": 25,
+      "probability": 0.625,
+      "iid_snapshots_nominal": 0.390625,
+      "iid_snapshots_first_Holm_gate": 0.390625,
+      "whole_project_nominal": 7.7602542885803035e-28,
+      "whole_project_first_Holm_gate": 4.935536597435235e-47
+    },
+    {
+      "projects": 8,
+      "copies_per_project": 1,
+      "probability": 0.5,
+      "iid_snapshots_nominal": 0.03284460125602157,
+      "iid_snapshots_first_Holm_gate": 0.003104808752448889,
+      "whole_project_nominal": 0.03284460125602157,
+      "whole_project_first_Holm_gate": 0.003104808752448889
+    },
+    {
+      "projects": 8,
+      "copies_per_project": 1,
+      "probability": 0.625,
+      "iid_snapshots_nominal": 0.12677467312740703,
+      "iid_snapshots_first_Holm_gate": 0.018500437807015317,
+      "whole_project_nominal": 0.12677467312740703,
+      "whole_project_first_Holm_gate": 0.018500437807015317
+    },
+    {
+      "projects": 8,
+      "copies_per_project": 25,
+      "probability": 0.5,
+      "iid_snapshots_nominal": 0.36328124999999994,
+      "iid_snapshots_first_Holm_gate": 0.36324801195228035,
+      "whole_project_nominal": 0.03284460125602157,
+      "whole_project_first_Holm_gate": 0.003104808752448889
+    },
+    {
+      "projects": 8,
+      "copies_per_project": 25,
+      "probability": 0.625,
+      "iid_snapshots_nominal": 0.6513670086860656,
+      "iid_snapshots_first_Holm_gate": 0.6513242160182746,
+      "whole_project_nominal": 0.12677467312740703,
+      "whole_project_first_Holm_gate": 0.018500437807015317
+    },
+    {
+      "projects": 24,
+      "copies_per_project": 1,
+      "probability": 0.5,
+      "iid_snapshots_nominal": 0.03197810109616084,
+      "iid_snapshots_first_Holm_gate": 0.004297393874200416,
+      "whole_project_nominal": 0.03197810109616084,
+      "whole_project_first_Holm_gate": 0.004297393874200416
+    },
+    {
+      "projects": 24,
+      "copies_per_project": 1,
+      "probability": 0.625,
+      "iid_snapshots_nominal": 0.26603135886264245,
+      "iid_snapshots_first_Holm_gate": 0.0733506674212289,
+      "whole_project_nominal": 0.26603135886264245,
+      "whole_project_first_Holm_gate": 0.0733506674212289
+    },
+    {
+      "projects": 24,
+      "copies_per_project": 25,
+      "probability": 0.5,
+      "iid_snapshots_nominal": 0.41926550646770777,
+      "iid_snapshots_first_Holm_gate": 0.2714623138461679,
+      "whole_project_nominal": 0.03197810109616084,
+      "whole_project_first_Holm_gate": 0.004297393874200416
+    },
+    {
+      "projects": 24,
+      "copies_per_project": 25,
+      "probability": 0.625,
+      "iid_snapshots_nominal": 0.8537169327379083,
+      "iid_snapshots_first_Holm_gate": 0.7401667280377783,
+      "whole_project_nominal": 0.26603135886264245,
+      "whole_project_first_Holm_gate": 0.0733506674212289
+    },
+    {
+      "projects": 64,
+      "copies_per_project": 1,
+      "probability": 0.5,
+      "iid_snapshots_nominal": 0.038762496936165194,
+      "iid_snapshots_first_Holm_gate": 0.005370041491595369,
+      "whole_project_nominal": 0.038762496936165194,
+      "whole_project_first_Holm_gate": 0.005370041491595369
+    },
+    {
+      "projects": 64,
+      "copies_per_project": 1,
+      "probability": 0.625,
+      "iid_snapshots_nominal": 0.5943513843928281,
+      "iid_snapshots_first_Holm_gate": 0.2772910148017844,
+      "whole_project_nominal": 0.5943513843928281,
+      "whole_project_first_Holm_gate": 0.2772910148017844
+    },
+    {
+      "projects": 64,
+      "copies_per_project": 25,
+      "probability": 0.5,
+      "iid_snapshots_nominal": 0.3539911108543519,
+      "iid_snapshots_first_Holm_gate": 0.3104785265491315,
+      "whole_project_nominal": 0.038762496936165194,
+      "whole_project_first_Holm_gate": 0.005370041491595369
+    },
+    {
+      "projects": 64,
+      "copies_per_project": 25,
+      "probability": 0.625,
+      "iid_snapshots_nominal": 0.9518841871388652,
+      "iid_snapshots_first_Holm_gate": 0.9365593835827465,
+      "whole_project_nominal": 0.5943513843928281,
+      "whole_project_first_Holm_gate": 0.2772910148017844
+    }
+  ]
+}

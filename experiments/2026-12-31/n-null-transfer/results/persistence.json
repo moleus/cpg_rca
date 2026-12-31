@@ -1,0 +1,44 @@
+{
+  "post_hoc": true,
+  "Jaccard": {
+    "jhy/jsoup": {
+      "pairs": 5,
+      "min_observed": 0.45663384903891235,
+      "max_observed": 0.9684705882352941,
+      "intersections": 17766,
+      "unions": 23632,
+      "observed": 0.7517772511848341,
+      "mean_null": 0.017564397385042025,
+      "min_null": 0.015442404006677797,
+      "max_null": 0.019245933957614588
+    },
+    "ben-manes/caffeine": {
+      "pairs": 1,
+      "min_observed": 0.48810772997551594,
+      "max_observed": 0.48810772997551594,
+      "intersections": 2791,
+      "unions": 5718,
+      "observed": 0.48810772997551594,
+      "mean_null": 0.007707342134093569,
+      "min_null": 0.005197873597164796,
+      "max_null": 0.010090218423551758
+    }
+  },
+  "M5_T_D_G_for_discordant_D_G_Top10": [
+    [
+      4,
+      1,
+      14
+    ],
+    [
+      6,
+      6,
+      17
+    ],
+    [
+      103,
+      35,
+      9
+    ]
+  ]
+}
