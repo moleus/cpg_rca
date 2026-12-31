@@ -1,0 +1,4488 @@
+{
+  "seed": 20261231,
+  "n_per_world": 1024,
+  "candidates": 96,
+  "k": 10,
+  "worlds": {
+    "mixed": {
+      "n": 1024,
+      "with_rival": 1023,
+      "arms": {
+        "text": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 4.629,
+          "beats_rival": 781
+        },
+        "distance": {
+          "top1": 20,
+          "top10": 44,
+          "mrr": 0.070202,
+          "mean_scans": 597.977,
+          "mean_expansions": 403.425,
+          "mean_hubs": 9.98,
+          "beats_rival": 167
+        },
+        "class": {
+          "top1": 159,
+          "top10": 459,
+          "mrr": 0.246813,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 4.618,
+          "beats_rival": 816
+        },
+        "specific": {
+          "top1": 179,
+          "top10": 506,
+          "mrr": 0.274496,
+          "mean_scans": 597.977,
+          "mean_expansions": 72.748,
+          "mean_hubs": 1.7,
+          "beats_rival": 807
+        },
+        "no_type": {
+          "top1": 18,
+          "top10": 120,
+          "mrr": 0.07203,
+          "mean_scans": 597.977,
+          "mean_expansions": 149.19,
+          "mean_hubs": 9.505,
+          "beats_rival": 415
+        },
+        "no_direction": {
+          "top1": 194,
+          "top10": 511,
+          "mrr": 0.2865,
+          "mean_scans": 597.977,
+          "mean_expansions": 146.391,
+          "mean_hubs": 0.551,
+          "beats_rival": 848
+        },
+        "no_fanout": {
+          "top1": 169,
+          "top10": 487,
+          "mrr": 0.267421,
+          "mean_scans": 597.977,
+          "mean_expansions": 72.748,
+          "mean_hubs": 1.487,
+          "beats_rival": 809
+        },
+        "no_fanin": {
+          "top1": 202,
+          "top10": 529,
+          "mrr": 0.308111,
+          "mean_scans": 597.977,
+          "mean_expansions": 72.748,
+          "mean_hubs": 4.04,
+          "beats_rival": 778
+        },
+        "no_uncertainty": {
+          "top1": 165,
+          "top10": 455,
+          "mrr": 0.261872,
+          "mean_scans": 597.977,
+          "mean_expansions": 72.748,
+          "mean_hubs": 1.034,
+          "beats_rival": 801
+        }
+      },
+      "specific_vs": {
+        "text": {
+          "n": 1024,
+          "wins": 247,
+          "losses": 228,
+          "both": 259,
+          "neither": 290,
+          "delta_pp": 1.855,
+          "mc95_pp": [
+            -2.317,
+            6.028
+          ]
+        },
+        "distance": {
+          "n": 1024,
+          "wins": 493,
+          "losses": 31,
+          "both": 13,
+          "neither": 487,
+          "delta_pp": 45.117,
+          "mc95_pp": [
+            41.715,
+            48.519
+          ]
+        },
+        "class": {
+          "n": 1024,
+          "wins": 273,
+          "losses": 226,
+          "both": 233,
+          "neither": 292,
+          "delta_pp": 4.59,
+          "mc95_pp": [
+            0.321,
+            8.858
+          ]
+        },
+        "no_type": {
+          "n": 1024,
+          "wins": 425,
+          "losses": 39,
+          "both": 81,
+          "neither": 479,
+          "delta_pp": 37.695,
+          "mc95_pp": [
+            34.278,
+            41.113
+          ]
+        },
+        "no_direction": {
+          "n": 1024,
+          "wins": 96,
+          "losses": 101,
+          "both": 410,
+          "neither": 417,
+          "delta_pp": -0.488,
+          "mc95_pp": [
+            -3.176,
+            2.199
+          ]
+        },
+        "no_fanout": {
+          "n": 1024,
+          "wins": 34,
+          "losses": 15,
+          "both": 472,
+          "neither": 503,
+          "delta_pp": 1.855,
+          "mc95_pp": [
+            0.52,
+            3.191
+          ]
+        },
+        "no_fanin": {
+          "n": 1024,
+          "wins": 59,
+          "losses": 82,
+          "both": 447,
+          "neither": 436,
+          "delta_pp": -2.246,
+          "mc95_pp": [
+            -4.516,
+            0.024
+          ]
+        },
+        "no_uncertainty": {
+          "n": 1024,
+          "wins": 79,
+          "losses": 28,
+          "both": 427,
+          "neither": 490,
+          "delta_pp": 4.98,
+          "mc95_pp": [
+            3.023,
+            6.938
+          ]
+        }
+      },
+      "by_target_degree": {
+        "hub": {
+          "text": {
+            "n": 184,
+            "wins": 20,
+            "losses": 60,
+            "both": 32,
+            "neither": 72,
+            "delta_pp": -21.739,
+            "mc95_pp": [
+              -30.759,
+              -12.72
+            ]
+          },
+          "distance": {
+            "n": 184,
+            "wins": 40,
+            "losses": 31,
+            "both": 12,
+            "neither": 101,
+            "delta_pp": 4.891,
+            "mc95_pp": [
+              -4.081,
+              13.864
+            ]
+          },
+          "class": {
+            "n": 184,
+            "wins": 31,
+            "losses": 52,
+            "both": 21,
+            "neither": 80,
+            "delta_pp": -11.413,
+            "mc95_pp": [
+              -21.003,
+              -1.824
+            ]
+          },
+          "no_type": {
+            "n": 184,
+            "wins": 40,
+            "losses": 24,
+            "both": 12,
+            "neither": 108,
+            "delta_pp": 8.696,
+            "mc95_pp": [
+              0.244,
+              17.147
+            ]
+          },
+          "no_direction": {
+            "n": 184,
+            "wins": 38,
+            "losses": 6,
+            "both": 14,
+            "neither": 126,
+            "delta_pp": 17.391,
+            "mc95_pp": [
+              10.769,
+              24.013
+            ]
+          },
+          "no_fanout": {
+            "n": 184,
+            "wins": 10,
+            "losses": 2,
+            "both": 42,
+            "neither": 130,
+            "delta_pp": 4.348,
+            "mc95_pp": [
+              0.702,
+              7.994
+            ]
+          },
+          "no_fanin": {
+            "n": 184,
+            "wins": 2,
+            "losses": 49,
+            "both": 50,
+            "neither": 83,
+            "delta_pp": -25.543,
+            "mc95_pp": [
+              -32.213,
+              -18.874
+            ]
+          },
+          "no_uncertainty": {
+            "n": 184,
+            "wins": 29,
+            "losses": 0,
+            "both": 23,
+            "neither": 132,
+            "delta_pp": 15.761,
+            "mc95_pp": [
+              10.482,
+              21.04
+            ]
+          }
+        },
+        "nonhub": {
+          "text": {
+            "n": 840,
+            "wins": 227,
+            "losses": 168,
+            "both": 227,
+            "neither": 218,
+            "delta_pp": 7.024,
+            "mc95_pp": [
+              2.408,
+              11.64
+            ]
+          },
+          "distance": {
+            "n": 840,
+            "wins": 453,
+            "losses": 0,
+            "both": 1,
+            "neither": 386,
+            "delta_pp": 53.929,
+            "mc95_pp": [
+              50.556,
+              57.301
+            ]
+          },
+          "class": {
+            "n": 840,
+            "wins": 242,
+            "losses": 174,
+            "both": 212,
+            "neither": 212,
+            "delta_pp": 8.095,
+            "mc95_pp": [
+              3.365,
+              12.826
+            ]
+          },
+          "no_type": {
+            "n": 840,
+            "wins": 385,
+            "losses": 15,
+            "both": 69,
+            "neither": 371,
+            "delta_pp": 44.048,
+            "mc95_pp": [
+              40.453,
+              47.642
+            ]
+          },
+          "no_direction": {
+            "n": 840,
+            "wins": 58,
+            "losses": 95,
+            "both": 396,
+            "neither": 291,
+            "delta_pp": -4.405,
+            "mc95_pp": [
+              -7.277,
+              -1.532
+            ]
+          },
+          "no_fanout": {
+            "n": 840,
+            "wins": 24,
+            "losses": 13,
+            "both": 430,
+            "neither": 373,
+            "delta_pp": 1.31,
+            "mc95_pp": [
+              -0.108,
+              2.727
+            ]
+          },
+          "no_fanin": {
+            "n": 840,
+            "wins": 57,
+            "losses": 33,
+            "both": 397,
+            "neither": 353,
+            "delta_pp": 2.857,
+            "mc95_pp": [
+              0.651,
+              5.064
+            ]
+          },
+          "no_uncertainty": {
+            "n": 840,
+            "wins": 50,
+            "losses": 28,
+            "both": 404,
+            "neither": 358,
+            "delta_pp": 2.619,
+            "mc95_pp": [
+              0.565,
+              4.673
+            ]
+          }
+        }
+      }
+    },
+    "wrong_edges": {
+      "n": 1024,
+      "with_rival": 1023,
+      "arms": {
+        "text": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 4.629,
+          "beats_rival": 781
+        },
+        "distance": {
+          "top1": 20,
+          "top10": 44,
+          "mrr": 0.070202,
+          "mean_scans": 597.977,
+          "mean_expansions": 403.425,
+          "mean_hubs": 9.98,
+          "beats_rival": 167
+        },
+        "class": {
+          "top1": 159,
+          "top10": 459,
+          "mrr": 0.246813,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 4.618,
+          "beats_rival": 816
+        },
+        "specific": {
+          "top1": 18,
+          "top10": 109,
+          "mrr": 0.071762,
+          "mean_scans": 597.977,
+          "mean_expansions": 84.717,
+          "mean_hubs": 9.641,
+          "beats_rival": 358
+        },
+        "no_type": {
+          "top1": 18,
+          "top10": 120,
+          "mrr": 0.07203,
+          "mean_scans": 597.977,
+          "mean_expansions": 149.19,
+          "mean_hubs": 9.505,
+          "beats_rival": 415
+        },
+        "no_direction": {
+          "top1": 18,
+          "top10": 40,
+          "mrr": 0.068335,
+          "mean_scans": 597.977,
+          "mean_expansions": 269.104,
+          "mean_hubs": 9.979,
+          "beats_rival": 248
+        },
+        "no_fanout": {
+          "top1": 164,
+          "top10": 464,
+          "mrr": 0.25717,
+          "mean_scans": 597.977,
+          "mean_expansions": 84.717,
+          "mean_hubs": 1.616,
+          "beats_rival": 676
+        },
+        "no_fanin": {
+          "top1": 20,
+          "top10": 46,
+          "mrr": 0.072684,
+          "mean_scans": 597.977,
+          "mean_expansions": 84.717,
+          "mean_hubs": 9.98,
+          "beats_rival": 166
+        },
+        "no_uncertainty": {
+          "top1": 18,
+          "top10": 129,
+          "mrr": 0.071873,
+          "mean_scans": 597.977,
+          "mean_expansions": 84.717,
+          "mean_hubs": 9.493,
+          "beats_rival": 412
+        }
+      },
+      "specific_vs": {
+        "text": {
+          "n": 1024,
+          "wins": 33,
+          "losses": 411,
+          "both": 76,
+          "neither": 504,
+          "delta_pp": -36.914,
+          "mc95_pp": [
+            -40.256,
+            -33.573
+          ]
+        },
+        "distance": {
+          "n": 1024,
+          "wins": 70,
+          "losses": 5,
+          "both": 39,
+          "neither": 910,
+          "delta_pp": 6.348,
+          "mc95_pp": [
+            4.735,
+            7.96
+          ]
+        },
+        "class": {
+          "n": 1024,
+          "wins": 46,
+          "losses": 396,
+          "both": 63,
+          "neither": 519,
+          "delta_pp": -34.18,
+          "mc95_pp": [
+            -37.618,
+            -30.741
+          ]
+        },
+        "no_type": {
+          "n": 1024,
+          "wins": 6,
+          "losses": 17,
+          "both": 103,
+          "neither": 898,
+          "delta_pp": -1.074,
+          "mc95_pp": [
+            -1.99,
+            -0.158
+          ]
+        },
+        "no_direction": {
+          "n": 1024,
+          "wins": 69,
+          "losses": 0,
+          "both": 40,
+          "neither": 915,
+          "delta_pp": 6.738,
+          "mc95_pp": [
+            5.202,
+            8.274
+          ]
+        },
+        "no_fanout": {
+          "n": 1024,
+          "wins": 35,
+          "losses": 390,
+          "both": 74,
+          "neither": 525,
+          "delta_pp": -34.668,
+          "mc95_pp": [
+            -37.995,
+            -31.34
+          ]
+        },
+        "no_fanin": {
+          "n": 1024,
+          "wins": 69,
+          "losses": 6,
+          "both": 40,
+          "neither": 909,
+          "delta_pp": 6.152,
+          "mc95_pp": [
+            4.537,
+            7.767
+          ]
+        },
+        "no_uncertainty": {
+          "n": 1024,
+          "wins": 4,
+          "losses": 24,
+          "both": 105,
+          "neither": 891,
+          "delta_pp": -1.953,
+          "mc95_pp": [
+            -2.959,
+            -0.947
+          ]
+        }
+      },
+      "by_target_degree": {
+        "hub": {
+          "text": {
+            "n": 184,
+            "wins": 15,
+            "losses": 69,
+            "both": 23,
+            "neither": 77,
+            "delta_pp": -29.348,
+            "mc95_pp": [
+              -38.166,
+              -20.53
+            ]
+          },
+          "distance": {
+            "n": 184,
+            "wins": 0,
+            "losses": 5,
+            "both": 38,
+            "neither": 141,
+            "delta_pp": -2.717,
+            "mc95_pp": [
+              -5.073,
+              -0.362
+            ]
+          },
+          "class": {
+            "n": 184,
+            "wins": 21,
+            "losses": 56,
+            "both": 17,
+            "neither": 90,
+            "delta_pp": -19.022,
+            "mc95_pp": [
+              -27.98,
+              -10.063
+            ]
+          },
+          "no_type": {
+            "n": 184,
+            "wins": 2,
+            "losses": 0,
+            "both": 36,
+            "neither": 146,
+            "delta_pp": 1.087,
+            "mc95_pp": [
+              -0.415,
+              2.589
+            ]
+          },
+          "no_direction": {
+            "n": 184,
+            "wins": 0,
+            "losses": 0,
+            "both": 38,
+            "neither": 146,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanout": {
+            "n": 184,
+            "wins": 35,
+            "losses": 26,
+            "both": 3,
+            "neither": 120,
+            "delta_pp": 4.891,
+            "mc95_pp": [
+              -3.421,
+              13.203
+            ]
+          },
+          "no_fanin": {
+            "n": 184,
+            "wins": 0,
+            "losses": 5,
+            "both": 38,
+            "neither": 141,
+            "delta_pp": -2.717,
+            "mc95_pp": [
+              -5.073,
+              -0.362
+            ]
+          },
+          "no_uncertainty": {
+            "n": 184,
+            "wins": 1,
+            "losses": 0,
+            "both": 37,
+            "neither": 146,
+            "delta_pp": 0.543,
+            "mc95_pp": [
+              -0.522,
+              1.609
+            ]
+          }
+        },
+        "nonhub": {
+          "text": {
+            "n": 840,
+            "wins": 18,
+            "losses": 342,
+            "both": 53,
+            "neither": 427,
+            "delta_pp": -38.571,
+            "mc95_pp": [
+              -42.151,
+              -34.992
+            ]
+          },
+          "distance": {
+            "n": 840,
+            "wins": 70,
+            "losses": 0,
+            "both": 1,
+            "neither": 769,
+            "delta_pp": 8.333,
+            "mc95_pp": [
+              6.463,
+              10.204
+            ]
+          },
+          "class": {
+            "n": 840,
+            "wins": 25,
+            "losses": 340,
+            "both": 46,
+            "neither": 429,
+            "delta_pp": -37.5,
+            "mc95_pp": [
+              -41.168,
+              -33.832
+            ]
+          },
+          "no_type": {
+            "n": 840,
+            "wins": 4,
+            "losses": 17,
+            "both": 67,
+            "neither": 752,
+            "delta_pp": -1.548,
+            "mc95_pp": [
+              -2.612,
+              -0.483
+            ]
+          },
+          "no_direction": {
+            "n": 840,
+            "wins": 69,
+            "losses": 0,
+            "both": 2,
+            "neither": 769,
+            "delta_pp": 8.214,
+            "mc95_pp": [
+              6.356,
+              10.072
+            ]
+          },
+          "no_fanout": {
+            "n": 840,
+            "wins": 0,
+            "losses": 364,
+            "both": 71,
+            "neither": 405,
+            "delta_pp": -43.333,
+            "mc95_pp": [
+              -46.686,
+              -39.98
+            ]
+          },
+          "no_fanin": {
+            "n": 840,
+            "wins": 69,
+            "losses": 1,
+            "both": 2,
+            "neither": 768,
+            "delta_pp": 8.095,
+            "mc95_pp": [
+              6.22,
+              9.97
+            ]
+          },
+          "no_uncertainty": {
+            "n": 840,
+            "wins": 3,
+            "losses": 24,
+            "both": 68,
+            "neither": 745,
+            "delta_pp": -2.5,
+            "mc95_pp": [
+              -3.701,
+              -1.299
+            ]
+          }
+        }
+      }
+    },
+    "null_graph": {
+      "n": 1024,
+      "with_rival": 1023,
+      "arms": {
+        "text": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 4.728,
+          "beats_rival": 777
+        },
+        "distance": {
+          "top1": 55,
+          "top10": 128,
+          "mrr": 0.114595,
+          "mean_scans": 598.883,
+          "mean_expansions": 404.1,
+          "mean_hubs": 9.984,
+          "beats_rival": 237
+        },
+        "class": {
+          "top1": 159,
+          "top10": 459,
+          "mrr": 0.246813,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 4.688,
+          "beats_rival": 812
+        },
+        "specific": {
+          "top1": 44,
+          "top10": 132,
+          "mrr": 0.09045,
+          "mean_scans": 598.883,
+          "mean_expansions": 72.918,
+          "mean_hubs": 1.657,
+          "beats_rival": 567
+        },
+        "no_type": {
+          "top1": 53,
+          "top10": 129,
+          "mrr": 0.09465,
+          "mean_scans": 598.883,
+          "mean_expansions": 150.07,
+          "mean_hubs": 9.545,
+          "beats_rival": 264
+        },
+        "no_direction": {
+          "top1": 46,
+          "top10": 140,
+          "mrr": 0.088961,
+          "mean_scans": 598.883,
+          "mean_expansions": 146.496,
+          "mean_hubs": 0.539,
+          "beats_rival": 576
+        },
+        "no_fanout": {
+          "top1": 42,
+          "top10": 136,
+          "mrr": 0.091619,
+          "mean_scans": 598.883,
+          "mean_expansions": 72.918,
+          "mean_hubs": 1.436,
+          "beats_rival": 575
+        },
+        "no_fanin": {
+          "top1": 56,
+          "top10": 166,
+          "mrr": 0.107078,
+          "mean_scans": 598.883,
+          "mean_expansions": 72.918,
+          "mean_hubs": 3.958,
+          "beats_rival": 539
+        },
+        "no_uncertainty": {
+          "top1": 44,
+          "top10": 135,
+          "mrr": 0.093667,
+          "mean_scans": 598.883,
+          "mean_expansions": 72.918,
+          "mean_hubs": 1.033,
+          "beats_rival": 566
+        }
+      },
+      "specific_vs": {
+        "text": {
+          "n": 1024,
+          "wins": 63,
+          "losses": 418,
+          "both": 69,
+          "neither": 474,
+          "delta_pp": -34.668,
+          "mc95_pp": [
+            -38.291,
+            -31.045
+          ]
+        },
+        "distance": {
+          "n": 1024,
+          "wins": 123,
+          "losses": 119,
+          "both": 9,
+          "neither": 773,
+          "delta_pp": 0.391,
+          "mc95_pp": [
+            -2.588,
+            3.37
+          ]
+        },
+        "class": {
+          "n": 1024,
+          "wins": 67,
+          "losses": 394,
+          "both": 65,
+          "neither": 498,
+          "delta_pp": -31.934,
+          "mc95_pp": [
+            -35.55,
+            -28.317
+          ]
+        },
+        "no_type": {
+          "n": 1024,
+          "wins": 112,
+          "losses": 109,
+          "both": 20,
+          "neither": 783,
+          "delta_pp": 0.293,
+          "mc95_pp": [
+            -2.554,
+            3.14
+          ]
+        },
+        "no_direction": {
+          "n": 1024,
+          "wins": 48,
+          "losses": 56,
+          "both": 84,
+          "neither": 836,
+          "delta_pp": -0.781,
+          "mc95_pp": [
+            -2.734,
+            1.171
+          ]
+        },
+        "no_fanout": {
+          "n": 1024,
+          "wins": 11,
+          "losses": 15,
+          "both": 121,
+          "neither": 877,
+          "delta_pp": -0.391,
+          "mc95_pp": [
+            -1.367,
+            0.586
+          ]
+        },
+        "no_fanin": {
+          "n": 1024,
+          "wins": 25,
+          "losses": 59,
+          "both": 107,
+          "neither": 833,
+          "delta_pp": -3.32,
+          "mc95_pp": [
+            -5.064,
+            -1.577
+          ]
+        },
+        "no_uncertainty": {
+          "n": 1024,
+          "wins": 24,
+          "losses": 27,
+          "both": 108,
+          "neither": 865,
+          "delta_pp": -0.293,
+          "mc95_pp": [
+            -1.66,
+            1.074
+          ]
+        }
+      },
+      "by_target_degree": {
+        "hub": {
+          "text": {
+            "n": 472,
+            "wins": 13,
+            "losses": 222,
+            "both": 15,
+            "neither": 222,
+            "delta_pp": -44.28,
+            "mc95_pp": [
+              -49.241,
+              -39.318
+            ]
+          },
+          "distance": {
+            "n": 472,
+            "wins": 20,
+            "losses": 119,
+            "both": 8,
+            "neither": 325,
+            "delta_pp": -20.975,
+            "mc95_pp": [
+              -25.495,
+              -16.454
+            ]
+          },
+          "class": {
+            "n": 472,
+            "wins": 16,
+            "losses": 197,
+            "both": 12,
+            "neither": 247,
+            "delta_pp": -38.347,
+            "mc95_pp": [
+              -43.329,
+              -33.366
+            ]
+          },
+          "no_type": {
+            "n": 472,
+            "wins": 20,
+            "losses": 102,
+            "both": 8,
+            "neither": 342,
+            "delta_pp": -17.373,
+            "mc95_pp": [
+              -21.688,
+              -13.058
+            ]
+          },
+          "no_direction": {
+            "n": 472,
+            "wins": 23,
+            "losses": 6,
+            "both": 5,
+            "neither": 438,
+            "delta_pp": 3.602,
+            "mc95_pp": [
+              1.387,
+              5.817
+            ]
+          },
+          "no_fanout": {
+            "n": 472,
+            "wins": 5,
+            "losses": 1,
+            "both": 23,
+            "neither": 443,
+            "delta_pp": 0.847,
+            "mc95_pp": [
+              -0.168,
+              1.863
+            ]
+          },
+          "no_fanin": {
+            "n": 472,
+            "wins": 1,
+            "losses": 47,
+            "both": 27,
+            "neither": 397,
+            "delta_pp": -9.746,
+            "mc95_pp": [
+              -12.488,
+              -7.004
+            ]
+          },
+          "no_uncertainty": {
+            "n": 472,
+            "wins": 12,
+            "losses": 1,
+            "both": 16,
+            "neither": 443,
+            "delta_pp": 2.331,
+            "mc95_pp": [
+              0.847,
+              3.814
+            ]
+          }
+        },
+        "nonhub": {
+          "text": {
+            "n": 552,
+            "wins": 50,
+            "losses": 196,
+            "both": 54,
+            "neither": 252,
+            "delta_pp": -26.449,
+            "mc95_pp": [
+              -31.567,
+              -21.331
+            ]
+          },
+          "distance": {
+            "n": 552,
+            "wins": 103,
+            "losses": 0,
+            "both": 1,
+            "neither": 448,
+            "delta_pp": 18.659,
+            "mc95_pp": [
+              15.406,
+              21.912
+            ]
+          },
+          "class": {
+            "n": 552,
+            "wins": 51,
+            "losses": 197,
+            "both": 53,
+            "neither": 251,
+            "delta_pp": -26.449,
+            "mc95_pp": [
+              -31.592,
+              -21.307
+            ]
+          },
+          "no_type": {
+            "n": 552,
+            "wins": 92,
+            "losses": 7,
+            "both": 12,
+            "neither": 441,
+            "delta_pp": 15.399,
+            "mc95_pp": [
+              12.104,
+              18.693
+            ]
+          },
+          "no_direction": {
+            "n": 552,
+            "wins": 25,
+            "losses": 50,
+            "both": 79,
+            "neither": 398,
+            "delta_pp": -4.529,
+            "mc95_pp": [
+              -7.583,
+              -1.474
+            ]
+          },
+          "no_fanout": {
+            "n": 552,
+            "wins": 6,
+            "losses": 14,
+            "both": 98,
+            "neither": 434,
+            "delta_pp": -1.449,
+            "mc95_pp": [
+              -3.034,
+              0.135
+            ]
+          },
+          "no_fanin": {
+            "n": 552,
+            "wins": 24,
+            "losses": 12,
+            "both": 80,
+            "neither": 436,
+            "delta_pp": 2.174,
+            "mc95_pp": [
+              0.049,
+              4.299
+            ]
+          },
+          "no_uncertainty": {
+            "n": 552,
+            "wins": 12,
+            "losses": 26,
+            "both": 92,
+            "neither": 422,
+            "delta_pp": -2.536,
+            "mc95_pp": [
+              -4.717,
+              -0.356
+            ]
+          }
+        }
+      }
+    },
+    "disconnected": {
+      "n": 1024,
+      "with_rival": 1023,
+      "arms": {
+        "text": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 4.629,
+          "beats_rival": 762
+        },
+        "distance": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 574.008,
+          "mean_expansions": 0,
+          "mean_hubs": 4.629,
+          "beats_rival": 762
+        },
+        "class": {
+          "top1": 159,
+          "top10": 459,
+          "mrr": 0.246813,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 4.618,
+          "beats_rival": 807
+        },
+        "specific": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 574.008,
+          "mean_expansions": 0,
+          "mean_hubs": 4.629,
+          "beats_rival": 762
+        },
+        "no_type": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 574.008,
+          "mean_expansions": 0,
+          "mean_hubs": 4.629,
+          "beats_rival": 762
+        },
+        "no_direction": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 574.008,
+          "mean_expansions": 0,
+          "mean_hubs": 4.629,
+          "beats_rival": 762
+        },
+        "no_fanout": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 574.008,
+          "mean_expansions": 0,
+          "mean_hubs": 4.629,
+          "beats_rival": 762
+        },
+        "no_fanin": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 574.008,
+          "mean_expansions": 0,
+          "mean_hubs": 4.629,
+          "beats_rival": 762
+        },
+        "no_uncertainty": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 574.008,
+          "mean_expansions": 0,
+          "mean_hubs": 4.629,
+          "beats_rival": 762
+        }
+      },
+      "specific_vs": {
+        "text": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 487,
+          "neither": 537,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "distance": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 487,
+          "neither": 537,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "class": {
+          "n": 1024,
+          "wins": 204,
+          "losses": 176,
+          "both": 283,
+          "neither": 361,
+          "delta_pp": 2.734,
+          "mc95_pp": [
+            -0.995,
+            6.464
+          ]
+        },
+        "no_type": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 487,
+          "neither": 537,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_direction": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 487,
+          "neither": 537,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanout": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 487,
+          "neither": 537,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanin": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 487,
+          "neither": 537,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_uncertainty": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 487,
+          "neither": 537,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "by_target_degree": {
+        "hub": {
+          "text": {
+            "n": 184,
+            "wins": 0,
+            "losses": 0,
+            "both": 92,
+            "neither": 92,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "distance": {
+            "n": 184,
+            "wins": 0,
+            "losses": 0,
+            "both": 92,
+            "neither": 92,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "class": {
+            "n": 184,
+            "wins": 42,
+            "losses": 23,
+            "both": 50,
+            "neither": 69,
+            "delta_pp": 10.326,
+            "mc95_pp": [
+              1.846,
+              18.807
+            ]
+          },
+          "no_type": {
+            "n": 184,
+            "wins": 0,
+            "losses": 0,
+            "both": 92,
+            "neither": 92,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_direction": {
+            "n": 184,
+            "wins": 0,
+            "losses": 0,
+            "both": 92,
+            "neither": 92,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanout": {
+            "n": 184,
+            "wins": 0,
+            "losses": 0,
+            "both": 92,
+            "neither": 92,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanin": {
+            "n": 184,
+            "wins": 0,
+            "losses": 0,
+            "both": 92,
+            "neither": 92,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_uncertainty": {
+            "n": 184,
+            "wins": 0,
+            "losses": 0,
+            "both": 92,
+            "neither": 92,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "nonhub": {
+          "text": {
+            "n": 840,
+            "wins": 0,
+            "losses": 0,
+            "both": 395,
+            "neither": 445,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "distance": {
+            "n": 840,
+            "wins": 0,
+            "losses": 0,
+            "both": 395,
+            "neither": 445,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "class": {
+            "n": 840,
+            "wins": 162,
+            "losses": 153,
+            "both": 233,
+            "neither": 292,
+            "delta_pp": 1.071,
+            "mc95_pp": [
+              -3.072,
+              5.215
+            ]
+          },
+          "no_type": {
+            "n": 840,
+            "wins": 0,
+            "losses": 0,
+            "both": 395,
+            "neither": 445,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_direction": {
+            "n": 840,
+            "wins": 0,
+            "losses": 0,
+            "both": 395,
+            "neither": 445,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanout": {
+            "n": 840,
+            "wins": 0,
+            "losses": 0,
+            "both": 395,
+            "neither": 445,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanin": {
+            "n": 840,
+            "wins": 0,
+            "losses": 0,
+            "both": 395,
+            "neither": 445,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_uncertainty": {
+            "n": 840,
+            "wins": 0,
+            "losses": 0,
+            "both": 395,
+            "neither": 445,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "flat": {
+      "n": 1024,
+      "with_rival": 0,
+      "arms": {
+        "text": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "distance": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 108,
+          "mean_expansions": 120,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "class": {
+          "top1": 159,
+          "top10": 459,
+          "mrr": 0.246813,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "specific": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 108,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_type": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 108,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_direction": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 108,
+          "mean_expansions": 120,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_fanout": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 108,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_fanin": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 108,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_uncertainty": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 108,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        }
+      },
+      "specific_vs": {
+        "text": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 487,
+          "neither": 537,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "distance": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 487,
+          "neither": 537,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "class": {
+          "n": 1024,
+          "wins": 204,
+          "losses": 176,
+          "both": 283,
+          "neither": 361,
+          "delta_pp": 2.734,
+          "mc95_pp": [
+            -0.995,
+            6.464
+          ]
+        },
+        "no_type": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 487,
+          "neither": 537,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_direction": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 487,
+          "neither": 537,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanout": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 487,
+          "neither": 537,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanin": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 487,
+          "neither": 537,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_uncertainty": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 487,
+          "neither": 537,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "by_target_degree": {
+        "nonhub": {
+          "text": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 487,
+            "neither": 537,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "distance": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 487,
+            "neither": 537,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "class": {
+            "n": 1024,
+            "wins": 204,
+            "losses": 176,
+            "both": 283,
+            "neither": 361,
+            "delta_pp": 2.734,
+            "mc95_pp": [
+              -0.995,
+              6.464
+            ]
+          },
+          "no_type": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 487,
+            "neither": 537,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_direction": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 487,
+            "neither": 537,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanout": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 487,
+            "neither": 537,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanin": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 487,
+            "neither": 537,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_uncertainty": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 487,
+            "neither": 537,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "positive": {
+      "n": 1024,
+      "with_rival": 1024,
+      "arms": {
+        "text": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 8.826,
+          "beats_rival": 752
+        },
+        "distance": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 988,
+          "mean_expansions": 384,
+          "mean_hubs": 8.826,
+          "beats_rival": 752
+        },
+        "class": {
+          "top1": 159,
+          "top10": 459,
+          "mrr": 0.246813,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 8.832,
+          "beats_rival": 788
+        },
+        "specific": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 988,
+          "mean_expansions": 9,
+          "mean_hubs": 2,
+          "beats_rival": 1024
+        },
+        "no_type": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 988,
+          "mean_expansions": 9,
+          "mean_hubs": 2,
+          "beats_rival": 1024
+        },
+        "no_direction": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 988,
+          "mean_expansions": 10,
+          "mean_hubs": 2,
+          "beats_rival": 1024
+        },
+        "no_fanout": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 988,
+          "mean_expansions": 9,
+          "mean_hubs": 2,
+          "beats_rival": 1024
+        },
+        "no_fanin": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 988,
+          "mean_expansions": 9,
+          "mean_hubs": 2,
+          "beats_rival": 1024
+        },
+        "no_uncertainty": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 988,
+          "mean_expansions": 9,
+          "mean_hubs": 2,
+          "beats_rival": 1024
+        }
+      },
+      "specific_vs": {
+        "text": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        },
+        "distance": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        },
+        "class": {
+          "n": 1024,
+          "wins": 565,
+          "losses": 0,
+          "both": 459,
+          "neither": 0,
+          "delta_pp": 55.176,
+          "mc95_pp": [
+            52.128,
+            58.223
+          ]
+        },
+        "no_type": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_direction": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanout": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanin": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_uncertainty": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "by_target_degree": {
+        "nonhub": {
+          "text": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          },
+          "distance": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          },
+          "class": {
+            "n": 1024,
+            "wins": 565,
+            "losses": 0,
+            "both": 459,
+            "neither": 0,
+            "delta_pp": 55.176,
+            "mc95_pp": [
+              52.128,
+              58.223
+            ]
+          },
+          "no_type": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_direction": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanout": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanin": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_uncertainty": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "type": {
+      "n": 1024,
+      "with_rival": 0,
+      "arms": {
+        "text": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "distance": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 108,
+          "mean_expansions": 120,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "class": {
+          "top1": 159,
+          "top10": 459,
+          "mrr": 0.246813,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "specific": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 108,
+          "mean_expansions": 9,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_type": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 108,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_direction": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 108,
+          "mean_expansions": 10,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_fanout": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 108,
+          "mean_expansions": 9,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_fanin": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 108,
+          "mean_expansions": 9,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_uncertainty": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 108,
+          "mean_expansions": 9,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        }
+      },
+      "specific_vs": {
+        "text": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        },
+        "distance": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        },
+        "class": {
+          "n": 1024,
+          "wins": 565,
+          "losses": 0,
+          "both": 459,
+          "neither": 0,
+          "delta_pp": 55.176,
+          "mc95_pp": [
+            52.128,
+            58.223
+          ]
+        },
+        "no_type": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        },
+        "no_direction": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanout": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanin": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_uncertainty": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "by_target_degree": {
+        "nonhub": {
+          "text": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          },
+          "distance": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          },
+          "class": {
+            "n": 1024,
+            "wins": 565,
+            "losses": 0,
+            "both": 459,
+            "neither": 0,
+            "delta_pp": 55.176,
+            "mc95_pp": [
+              52.128,
+              58.223
+            ]
+          },
+          "no_type": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          },
+          "no_direction": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanout": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanin": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_uncertainty": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "direction": {
+      "n": 1024,
+      "with_rival": 0,
+      "arms": {
+        "text": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "distance": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 108,
+          "mean_expansions": 120,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "class": {
+          "top1": 159,
+          "top10": 459,
+          "mrr": 0.246813,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "specific": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 108,
+          "mean_expansions": 9,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_type": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 108,
+          "mean_expansions": 9,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_direction": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 108,
+          "mean_expansions": 120,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_fanout": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 108,
+          "mean_expansions": 9,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_fanin": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 108,
+          "mean_expansions": 9,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_uncertainty": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 108,
+          "mean_expansions": 9,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        }
+      },
+      "specific_vs": {
+        "text": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        },
+        "distance": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        },
+        "class": {
+          "n": 1024,
+          "wins": 565,
+          "losses": 0,
+          "both": 459,
+          "neither": 0,
+          "delta_pp": 55.176,
+          "mc95_pp": [
+            52.128,
+            58.223
+          ]
+        },
+        "no_type": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_direction": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        },
+        "no_fanout": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanin": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_uncertainty": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "by_target_degree": {
+        "nonhub": {
+          "text": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          },
+          "distance": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          },
+          "class": {
+            "n": 1024,
+            "wins": 565,
+            "losses": 0,
+            "both": 459,
+            "neither": 0,
+            "delta_pp": 55.176,
+            "mc95_pp": [
+              52.128,
+              58.223
+            ]
+          },
+          "no_type": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_direction": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          },
+          "no_fanout": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanin": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_uncertainty": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "fanout": {
+      "n": 1024,
+      "with_rival": 0,
+      "arms": {
+        "text": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "distance": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 372,
+          "mean_expansions": 384,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "class": {
+          "top1": 159,
+          "top10": 459,
+          "mrr": 0.246813,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "specific": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 372,
+          "mean_expansions": 372,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_type": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 372,
+          "mean_expansions": 372,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_direction": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 372,
+          "mean_expansions": 384,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_fanout": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 372,
+          "mean_expansions": 372,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_fanin": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 372,
+          "mean_expansions": 372,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_uncertainty": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 372,
+          "mean_expansions": 372,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        }
+      },
+      "specific_vs": {
+        "text": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        },
+        "distance": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        },
+        "class": {
+          "n": 1024,
+          "wins": 565,
+          "losses": 0,
+          "both": 459,
+          "neither": 0,
+          "delta_pp": 55.176,
+          "mc95_pp": [
+            52.128,
+            58.223
+          ]
+        },
+        "no_type": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_direction": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanout": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        },
+        "no_fanin": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_uncertainty": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "by_target_degree": {
+        "nonhub": {
+          "text": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          },
+          "distance": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          },
+          "class": {
+            "n": 1024,
+            "wins": 565,
+            "losses": 0,
+            "both": 459,
+            "neither": 0,
+            "delta_pp": 55.176,
+            "mc95_pp": [
+              52.128,
+              58.223
+            ]
+          },
+          "no_type": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_direction": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanout": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          },
+          "no_fanin": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_uncertainty": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "fanin": {
+      "n": 1024,
+      "with_rival": 1024,
+      "arms": {
+        "text": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 8.826,
+          "beats_rival": 752
+        },
+        "distance": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 724,
+          "mean_expansions": 120,
+          "mean_hubs": 8.826,
+          "beats_rival": 752
+        },
+        "class": {
+          "top1": 159,
+          "top10": 459,
+          "mrr": 0.246813,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 8.832,
+          "beats_rival": 788
+        },
+        "specific": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 724,
+          "mean_expansions": 108,
+          "mean_hubs": 2,
+          "beats_rival": 1024
+        },
+        "no_type": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 724,
+          "mean_expansions": 108,
+          "mean_hubs": 2,
+          "beats_rival": 1024
+        },
+        "no_direction": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 724,
+          "mean_expansions": 120,
+          "mean_hubs": 2,
+          "beats_rival": 1024
+        },
+        "no_fanout": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 724,
+          "mean_expansions": 108,
+          "mean_hubs": 2,
+          "beats_rival": 1024
+        },
+        "no_fanin": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 724,
+          "mean_expansions": 108,
+          "mean_hubs": 8.826,
+          "beats_rival": 752
+        },
+        "no_uncertainty": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 724,
+          "mean_expansions": 108,
+          "mean_hubs": 2,
+          "beats_rival": 1024
+        }
+      },
+      "specific_vs": {
+        "text": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        },
+        "distance": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        },
+        "class": {
+          "n": 1024,
+          "wins": 565,
+          "losses": 0,
+          "both": 459,
+          "neither": 0,
+          "delta_pp": 55.176,
+          "mc95_pp": [
+            52.128,
+            58.223
+          ]
+        },
+        "no_type": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_direction": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanout": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanin": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        },
+        "no_uncertainty": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "by_target_degree": {
+        "nonhub": {
+          "text": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          },
+          "distance": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          },
+          "class": {
+            "n": 1024,
+            "wins": 565,
+            "losses": 0,
+            "both": 459,
+            "neither": 0,
+            "delta_pp": 55.176,
+            "mc95_pp": [
+              52.128,
+              58.223
+            ]
+          },
+          "no_type": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_direction": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanout": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanin": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          },
+          "no_uncertainty": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "n": 1024,
+      "with_rival": 0,
+      "arms": {
+        "text": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "distance": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 108,
+          "mean_expansions": 120,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "class": {
+          "top1": 159,
+          "top10": 459,
+          "mrr": 0.246813,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "specific": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 108,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_type": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 108,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_direction": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 108,
+          "mean_expansions": 120,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_fanout": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 108,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_fanin": {
+          "top1": 469,
+          "top10": 1024,
+          "mrr": 0.643105,
+          "mean_scans": 108,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_uncertainty": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 108,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        }
+      },
+      "specific_vs": {
+        "text": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        },
+        "distance": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        },
+        "class": {
+          "n": 1024,
+          "wins": 565,
+          "losses": 0,
+          "both": 459,
+          "neither": 0,
+          "delta_pp": 55.176,
+          "mc95_pp": [
+            52.128,
+            58.223
+          ]
+        },
+        "no_type": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_direction": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanout": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanin": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 1024,
+          "neither": 0,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_uncertainty": {
+          "n": 1024,
+          "wins": 537,
+          "losses": 0,
+          "both": 487,
+          "neither": 0,
+          "delta_pp": 52.441,
+          "mc95_pp": [
+            49.381,
+            55.502
+          ]
+        }
+      },
+      "by_target_degree": {
+        "nonhub": {
+          "text": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          },
+          "distance": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          },
+          "class": {
+            "n": 1024,
+            "wins": 565,
+            "losses": 0,
+            "both": 459,
+            "neither": 0,
+            "delta_pp": 55.176,
+            "mc95_pp": [
+              52.128,
+              58.223
+            ]
+          },
+          "no_type": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_direction": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanout": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanin": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 1024,
+            "neither": 0,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_uncertainty": {
+            "n": 1024,
+            "wins": 537,
+            "losses": 0,
+            "both": 487,
+            "neither": 0,
+            "delta_pp": 52.441,
+            "mc95_pp": [
+              49.381,
+              55.502
+            ]
+          }
+        }
+      }
+    },
+    "hub_cause": {
+      "n": 1024,
+      "with_rival": 1024,
+      "arms": {
+        "text": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 1.174,
+          "beats_rival": 771
+        },
+        "distance": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 164,
+          "mean_expansions": 120,
+          "mean_hubs": 1.174,
+          "beats_rival": 771
+        },
+        "class": {
+          "top1": 159,
+          "top10": 459,
+          "mrr": 0.246813,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 1.168,
+          "beats_rival": 788
+        },
+        "specific": {
+          "top1": 0,
+          "top10": 0,
+          "mrr": 0.011067,
+          "mean_scans": 164,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 771
+        },
+        "no_type": {
+          "top1": 0,
+          "top10": 0,
+          "mrr": 0.011067,
+          "mean_scans": 164,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 771
+        },
+        "no_direction": {
+          "top1": 0,
+          "top10": 0,
+          "mrr": 0.011067,
+          "mean_scans": 164,
+          "mean_expansions": 120,
+          "mean_hubs": 0,
+          "beats_rival": 771
+        },
+        "no_fanout": {
+          "top1": 0,
+          "top10": 0,
+          "mrr": 0.011067,
+          "mean_scans": 164,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 771
+        },
+        "no_fanin": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 164,
+          "mean_expansions": 108,
+          "mean_hubs": 1.174,
+          "beats_rival": 771
+        },
+        "no_uncertainty": {
+          "top1": 0,
+          "top10": 0,
+          "mrr": 0.011067,
+          "mean_scans": 164,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 771
+        }
+      },
+      "specific_vs": {
+        "text": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 487,
+          "both": 0,
+          "neither": 537,
+          "delta_pp": -47.559,
+          "mc95_pp": [
+            -50.619,
+            -44.498
+          ]
+        },
+        "distance": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 487,
+          "both": 0,
+          "neither": 537,
+          "delta_pp": -47.559,
+          "mc95_pp": [
+            -50.619,
+            -44.498
+          ]
+        },
+        "class": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 459,
+          "both": 0,
+          "neither": 565,
+          "delta_pp": -44.824,
+          "mc95_pp": [
+            -47.872,
+            -41.777
+          ]
+        },
+        "no_type": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 0,
+          "neither": 1024,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_direction": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 0,
+          "neither": 1024,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanout": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 0,
+          "neither": 1024,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanin": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 487,
+          "both": 0,
+          "neither": 537,
+          "delta_pp": -47.559,
+          "mc95_pp": [
+            -50.619,
+            -44.498
+          ]
+        },
+        "no_uncertainty": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 0,
+          "neither": 1024,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "by_target_degree": {
+        "hub": {
+          "text": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 487,
+            "both": 0,
+            "neither": 537,
+            "delta_pp": -47.559,
+            "mc95_pp": [
+              -50.619,
+              -44.498
+            ]
+          },
+          "distance": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 487,
+            "both": 0,
+            "neither": 537,
+            "delta_pp": -47.559,
+            "mc95_pp": [
+              -50.619,
+              -44.498
+            ]
+          },
+          "class": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 459,
+            "both": 0,
+            "neither": 565,
+            "delta_pp": -44.824,
+            "mc95_pp": [
+              -47.872,
+              -41.777
+            ]
+          },
+          "no_type": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 0,
+            "neither": 1024,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_direction": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 0,
+            "neither": 1024,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanout": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 0,
+            "neither": 1024,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanin": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 487,
+            "both": 0,
+            "neither": 537,
+            "delta_pp": -47.559,
+            "mc95_pp": [
+              -50.619,
+              -44.498
+            ]
+          },
+          "no_uncertainty": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 0,
+            "neither": 1024,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "wrong_confidence": {
+      "n": 1024,
+      "with_rival": 0,
+      "arms": {
+        "text": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "distance": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 108,
+          "mean_expansions": 120,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "class": {
+          "top1": 159,
+          "top10": 459,
+          "mrr": 0.246813,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "specific": {
+          "top1": 0,
+          "top10": 0,
+          "mrr": 0.011067,
+          "mean_scans": 108,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_type": {
+          "top1": 0,
+          "top10": 0,
+          "mrr": 0.011067,
+          "mean_scans": 108,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_direction": {
+          "top1": 0,
+          "top10": 0,
+          "mrr": 0.011067,
+          "mean_scans": 108,
+          "mean_expansions": 120,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_fanout": {
+          "top1": 0,
+          "top10": 0,
+          "mrr": 0.011067,
+          "mean_scans": 108,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_fanin": {
+          "top1": 0,
+          "top10": 0,
+          "mrr": 0.011067,
+          "mean_scans": 108,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        },
+        "no_uncertainty": {
+          "top1": 124,
+          "top10": 487,
+          "mrr": 0.234002,
+          "mean_scans": 108,
+          "mean_expansions": 108,
+          "mean_hubs": 0,
+          "beats_rival": 0
+        }
+      },
+      "specific_vs": {
+        "text": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 487,
+          "both": 0,
+          "neither": 537,
+          "delta_pp": -47.559,
+          "mc95_pp": [
+            -50.619,
+            -44.498
+          ]
+        },
+        "distance": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 487,
+          "both": 0,
+          "neither": 537,
+          "delta_pp": -47.559,
+          "mc95_pp": [
+            -50.619,
+            -44.498
+          ]
+        },
+        "class": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 459,
+          "both": 0,
+          "neither": 565,
+          "delta_pp": -44.824,
+          "mc95_pp": [
+            -47.872,
+            -41.777
+          ]
+        },
+        "no_type": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 0,
+          "neither": 1024,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_direction": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 0,
+          "neither": 1024,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanout": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 0,
+          "neither": 1024,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_fanin": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 0,
+          "both": 0,
+          "neither": 1024,
+          "delta_pp": 0,
+          "mc95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "no_uncertainty": {
+          "n": 1024,
+          "wins": 0,
+          "losses": 487,
+          "both": 0,
+          "neither": 537,
+          "delta_pp": -47.559,
+          "mc95_pp": [
+            -50.619,
+            -44.498
+          ]
+        }
+      },
+      "by_target_degree": {
+        "nonhub": {
+          "text": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 487,
+            "both": 0,
+            "neither": 537,
+            "delta_pp": -47.559,
+            "mc95_pp": [
+              -50.619,
+              -44.498
+            ]
+          },
+          "distance": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 487,
+            "both": 0,
+            "neither": 537,
+            "delta_pp": -47.559,
+            "mc95_pp": [
+              -50.619,
+              -44.498
+            ]
+          },
+          "class": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 459,
+            "both": 0,
+            "neither": 565,
+            "delta_pp": -44.824,
+            "mc95_pp": [
+              -47.872,
+              -41.777
+            ]
+          },
+          "no_type": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 0,
+            "neither": 1024,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_direction": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 0,
+            "neither": 1024,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanout": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 0,
+            "neither": 1024,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_fanin": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 0,
+            "both": 0,
+            "neither": 1024,
+            "delta_pp": 0,
+            "mc95_pp": [
+              0.0,
+              0.0
+            ]
+          },
+          "no_uncertainty": {
+            "n": 1024,
+            "wins": 0,
+            "losses": 487,
+            "both": 0,
+            "neither": 537,
+            "delta_pp": -47.559,
+            "mc95_pp": [
+              -50.619,
+              -44.498
+            ]
+          }
+        }
+      }
+    },
+    "null_label": {
+      "n": 1024,
+      "with_rival": 1023,
+      "arms": {
+        "text": {
+          "top1": 6,
+          "top10": 117,
+          "mrr": 0.052069,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 4.629,
+          "beats_rival": 488
+        },
+        "distance": {
+          "top1": 14,
+          "top10": 109,
+          "mrr": 0.054672,
+          "mean_scans": 597.977,
+          "mean_expansions": 403.425,
+          "mean_hubs": 9.98,
+          "beats_rival": 157
+        },
+        "class": {
+          "top1": 5,
+          "top10": 101,
+          "mrr": 0.048921,
+          "mean_scans": 0,
+          "mean_expansions": 0,
+          "mean_hubs": 4.618,
+          "beats_rival": 496
+        },
+        "specific": {
+          "top1": 11,
+          "top10": 102,
+          "mrr": 0.054144,
+          "mean_scans": 597.977,
+          "mean_expansions": 72.748,
+          "mean_hubs": 1.7,
+          "beats_rival": 485
+        },
+        "no_type": {
+          "top1": 12,
+          "top10": 106,
+          "mrr": 0.053314,
+          "mean_scans": 597.977,
+          "mean_expansions": 149.19,
+          "mean_hubs": 9.505,
+          "beats_rival": 249
+        },
+        "no_direction": {
+          "top1": 7,
+          "top10": 102,
+          "mrr": 0.050698,
+          "mean_scans": 597.977,
+          "mean_expansions": 146.391,
+          "mean_hubs": 0.551,
+          "beats_rival": 581
+        },
+        "no_fanout": {
+          "top1": 10,
+          "top10": 108,
+          "mrr": 0.054659,
+          "mean_scans": 597.977,
+          "mean_expansions": 72.748,
+          "mean_hubs": 1.487,
+          "beats_rival": 490
+        },
+        "no_fanin": {
+          "top1": 13,
+          "top10": 117,
+          "mrr": 0.055423,
+          "mean_scans": 597.977,
+          "mean_expansions": 72.748,
+          "mean_hubs": 4.04,
+          "beats_rival": 446
+        },
+        "no_uncertainty": {
+          "top1": 15,
+          "top10": 103,
+          "mrr": 0.057525,
+          "mean_scans": 597.977,
+          "mean_expansions": 72.748,
+          "mean_hubs": 1.034,
+          "beats_rival": 483
+        }
+      },
+      "specific_vs": {
+        "text": {
+          "n": 1024,
+          "wins": 90,
+          "losses": 105,
+          "both": 12,
+          "neither": 817,
+          "delta_pp": -1.465,
+          "mc95_pp": [
+            -4.137,
+            1.208
+          ]
+        },
+        "distance": {
+          "n": 1024,
+          "wins": 101,
+          "losses": 108,
+          "both": 1,
+          "neither": 814,
+          "delta_pp": -0.684,
+          "mc95_pp": [
+            -3.452,
+            2.085
+          ]
+        },
+        "class": {
+          "n": 1024,
+          "wins": 94,
+          "losses": 93,
+          "both": 8,
+          "neither": 829,
+          "delta_pp": 0.098,
+          "mc95_pp": [
+            -2.521,
+            2.716
+          ]
+        },
+        "no_type": {
+          "n": 1024,
+          "wins": 93,
+          "losses": 97,
+          "both": 9,
+          "neither": 825,
+          "delta_pp": -0.391,
+          "mc95_pp": [
+            -3.03,
+            2.249
+          ]
+        },
+        "no_direction": {
+          "n": 1024,
+          "wins": 35,
+          "losses": 35,
+          "both": 67,
+          "neither": 887,
+          "delta_pp": 0,
+          "mc95_pp": [
+            -1.602,
+            1.602
+          ]
+        },
+        "no_fanout": {
+          "n": 1024,
+          "wins": 17,
+          "losses": 23,
+          "both": 85,
+          "neither": 899,
+          "delta_pp": -0.586,
+          "mc95_pp": [
+            -1.797,
+            0.625
+          ]
+        },
+        "no_fanin": {
+          "n": 1024,
+          "wins": 25,
+          "losses": 40,
+          "both": 77,
+          "neither": 882,
+          "delta_pp": -1.465,
+          "mc95_pp": [
+            -3.006,
+            0.076
+          ]
+        },
+        "no_uncertainty": {
+          "n": 1024,
+          "wins": 23,
+          "losses": 24,
+          "both": 79,
+          "neither": 898,
+          "delta_pp": -0.098,
+          "mc95_pp": [
+            -1.41,
+            1.215
+          ]
+        }
+      },
+      "by_target_degree": {
+        "hub": {
+          "text": {
+            "n": 487,
+            "wins": 13,
+            "losses": 59,
+            "both": 2,
+            "neither": 413,
+            "delta_pp": -9.446,
+            "mc95_pp": [
+              -12.759,
+              -6.132
+            ]
+          },
+          "distance": {
+            "n": 487,
+            "wins": 14,
+            "losses": 108,
+            "both": 1,
+            "neither": 364,
+            "delta_pp": -19.302,
+            "mc95_pp": [
+              -23.408,
+              -15.196
+            ]
+          },
+          "class": {
+            "n": 487,
+            "wins": 13,
+            "losses": 44,
+            "both": 2,
+            "neither": 428,
+            "delta_pp": -6.366,
+            "mc95_pp": [
+              -9.354,
+              -3.377
+            ]
+          },
+          "no_type": {
+            "n": 487,
+            "wins": 13,
+            "losses": 95,
+            "both": 2,
+            "neither": 377,
+            "delta_pp": -16.838,
+            "mc95_pp": [
+              -20.748,
+              -12.928
+            ]
+          },
+          "no_direction": {
+            "n": 487,
+            "wins": 12,
+            "losses": 1,
+            "both": 3,
+            "neither": 471,
+            "delta_pp": 2.259,
+            "mc95_pp": [
+              0.82,
+              3.697
+            ]
+          },
+          "no_fanout": {
+            "n": 487,
+            "wins": 3,
+            "losses": 2,
+            "both": 12,
+            "neither": 470,
+            "delta_pp": 0.205,
+            "mc95_pp": [
+              -0.695,
+              1.106
+            ]
+          },
+          "no_fanin": {
+            "n": 487,
+            "wins": 0,
+            "losses": 29,
+            "both": 15,
+            "neither": 443,
+            "delta_pp": -5.955,
+            "mc95_pp": [
+              -8.059,
+              -3.851
+            ]
+          },
+          "no_uncertainty": {
+            "n": 487,
+            "wins": 8,
+            "losses": 1,
+            "both": 7,
+            "neither": 471,
+            "delta_pp": 1.437,
+            "mc95_pp": [
+              0.236,
+              2.639
+            ]
+          }
+        },
+        "nonhub": {
+          "text": {
+            "n": 537,
+            "wins": 77,
+            "losses": 46,
+            "both": 10,
+            "neither": 404,
+            "delta_pp": 5.773,
+            "mc95_pp": [
+              1.751,
+              9.795
+            ]
+          },
+          "distance": {
+            "n": 537,
+            "wins": 87,
+            "losses": 0,
+            "both": 0,
+            "neither": 450,
+            "delta_pp": 16.201,
+            "mc95_pp": [
+              13.082,
+              19.32
+            ]
+          },
+          "class": {
+            "n": 537,
+            "wins": 81,
+            "losses": 49,
+            "both": 6,
+            "neither": 401,
+            "delta_pp": 5.959,
+            "mc95_pp": [
+              1.824,
+              10.094
+            ]
+          },
+          "no_type": {
+            "n": 537,
+            "wins": 80,
+            "losses": 2,
+            "both": 7,
+            "neither": 448,
+            "delta_pp": 14.525,
+            "mc95_pp": [
+              11.454,
+              17.596
+            ]
+          },
+          "no_direction": {
+            "n": 537,
+            "wins": 23,
+            "losses": 34,
+            "both": 64,
+            "neither": 416,
+            "delta_pp": -2.048,
+            "mc95_pp": [
+              -4.801,
+              0.704
+            ]
+          },
+          "no_fanout": {
+            "n": 537,
+            "wins": 14,
+            "losses": 21,
+            "both": 73,
+            "neither": 429,
+            "delta_pp": -1.304,
+            "mc95_pp": [
+              -3.462,
+              0.855
+            ]
+          },
+          "no_fanin": {
+            "n": 537,
+            "wins": 25,
+            "losses": 11,
+            "both": 62,
+            "neither": 439,
+            "delta_pp": 2.607,
+            "mc95_pp": [
+              0.426,
+              4.788
+            ]
+          },
+          "no_uncertainty": {
+            "n": 537,
+            "wins": 15,
+            "losses": 23,
+            "both": 72,
+            "neither": 427,
+            "delta_pp": -1.49,
+            "mc95_pp": [
+              -3.738,
+              0.759
+            ]
+          }
+        }
+      }
+    }
+  }
+}
