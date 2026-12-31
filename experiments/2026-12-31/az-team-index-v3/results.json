@@ -1,0 +1,111 @@
+{
+  "checks_per_pass": {
+    "AC": 13,
+    "AG": 12,
+    "AK": "verified",
+    "AT": "verified"
+  },
+  "dependencies": {
+    "networkx": "3.6.1",
+    "numpy": "2.3.5",
+    "pydot": "4.0.1",
+    "pyparsing": "3.3.2",
+    "tree-sitter": "0.25.2",
+    "tree-sitter-java": "0.23.5"
+  },
+  "patch_order": {
+    "AC": "ok",
+    "AC AK": "ok",
+    "AC AK AN": "ok",
+    "AC AK AN AL": "ok",
+    "AC AK AT": "src/offline/flow.py:233",
+    "AC AN": "ok",
+    "AC AT": "src/offline/flow.py:233",
+    "AG": "ok",
+    "AH": "ok",
+    "AK": "src/offline/flow.py:307",
+    "AL": "ok",
+    "AL AC AK AN": "ok",
+    "AL AT": "builder.py:1",
+    "AN": "ok",
+    "AN AT": "builder.py:176",
+    "AS": "ok",
+    "AT AC": "src/offline/flow.py:232",
+    "AT AL": "ok",
+    "AT AN": "builder.py:176",
+    "AT concat": "ok",
+    "T AC": "src/offline/flow.py:6",
+    "T delta": "ok"
+  },
+  "python": "3.12.14",
+  "relay": {
+    "AC": {
+      "fsm_states": 19,
+      "fsm_transitions": 20,
+      "reachable_methods": 16,
+      "sha256": "b16a7fd0f9c2c6a469268081c6708ddbbc63ec7f96188242d11d33a7b6632322"
+    },
+    "AC AK": {
+      "fsm_states": 19,
+      "fsm_transitions": 20,
+      "reachable_methods": 17,
+      "sha256": "699930aac0ad264e89f1bd209c086a78bd48649bec66905780b73a06d02a81ef"
+    },
+    "AC AK AN 8": {
+      "fsm_states": 23,
+      "fsm_transitions": 22,
+      "reachable_methods": 17,
+      "sha256": "c9259dd1a7e9da2e5c04880ad273d83bc5d1850216fee2495f9a05f136443ba8"
+    },
+    "AC AN 8": {
+      "fsm_states": 23,
+      "fsm_transitions": 22,
+      "reachable_methods": 16,
+      "sha256": "fd010944520484c6001582e33e6fa2c66f667d8d0da889056728683d3377cf05"
+    },
+    "AL": {
+      "fsm_states": 19,
+      "fsm_transitions": 20,
+      "reachable_methods": 12,
+      "sha256": "f936a6f5442d91f1e3a58581dccc2285a3b0a70e379722befb697e04a5ac6fe0"
+    },
+    "AL AC AK AN 8": {
+      "fsm_states": 23,
+      "fsm_transitions": 22,
+      "reachable_methods": 17,
+      "sha256": "c9259dd1a7e9da2e5c04880ad273d83bc5d1850216fee2495f9a05f136443ba8"
+    },
+    "AN 8": {
+      "fsm_states": 22,
+      "fsm_transitions": 21,
+      "reachable_methods": 12,
+      "sha256": "2a547671fe38d27101347918737b9e257a6d78b9238d94f04b174bcf9ecdb202"
+    },
+    "AN off": {
+      "fsm_states": 19,
+      "fsm_transitions": 20,
+      "reachable_methods": 12,
+      "sha256": "f936a6f5442d91f1e3a58581dccc2285a3b0a70e379722befb697e04a5ac6fe0"
+    },
+    "AT off": {
+      "fsm_states": 19,
+      "fsm_transitions": 20,
+      "reachable_methods": 12,
+      "sha256": "f936a6f5442d91f1e3a58581dccc2285a3b0a70e379722befb697e04a5ac6fe0"
+    },
+    "AT on": {
+      "fsm_states": 19,
+      "fsm_transitions": 20,
+      "reachable_methods": 12,
+      "sha256": "f936a6f5442d91f1e3a58581dccc2285a3b0a70e379722befb697e04a5ac6fe0"
+    },
+    "base": {
+      "fsm_states": 19,
+      "fsm_transitions": 20,
+      "reachable_methods": 12,
+      "sha256": "f936a6f5442d91f1e3a58581dccc2285a3b0a70e379722befb697e04a5ac6fe0"
+    }
+  },
+  "relay_repetitions": 2,
+  "relay_roots": 5
+}

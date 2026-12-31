@@ -1,0 +1,1014 @@
+{
+  "source_commits": {
+    "upstream": "a8b8ab1e203583dc11d686ac53a4e0bba29af1c9",
+    "lab": "11497cc85ce5751456bba271dee7a38aa217fef9",
+    "probe": "5d0664810d3e26cb5281b4be20be270b3877c38f",
+    "old": "a420a295b51645721ddcfb84da61d83941045bf5",
+    "late": "33d7729f74f64694450364387996740688355dbb",
+    "fuzz": "82071a0cb47b810766d0cd5b32c1ed5212ff4437",
+    "current": "3f0a4a8fe5ca362a0df15edc44946ff09bd186e4",
+    "V": "458dfedb48ed1dc3666e226ca2a3bc2093f44082",
+    "ranks": "4b5f19ba00faaa4528dde07045dc49c01e317493",
+    "protocol": "ae2a28d18a5cef8551cb1f0cd1a632c2a7f82537"
+  },
+  "version": 3,
+  "status": "interim",
+  "repository": "https://github.com/moleus/cpg_rca",
+  "base": "f8bb418fc3eeb514f4b1dfc1fdce8040470fe3e8",
+  "previous": "AE",
+  "pooled_estimate": null,
+  "records": [
+    {
+      "id": "AC",
+      "branch": "research/rca-2026-12-31-ac-fixed-roots",
+      "commit": "a1e10cbe2edeefa959b68ad527642ea126b542de",
+      "directory": "experiments/2026-12-31/ac-fixed-roots",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-ac-fixed-roots",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/a1e10cbe2edeefa959b68ad527642ea126b542de",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/a1e10cbe2edeefa959b68ad527642ea126b542de/experiments/2026-12-31/ac-fixed-roots/README.md",
+      "evidence": "Синтетика · Java и builder",
+      "related": [
+        "T"
+      ],
+      "artifacts": [
+        "results/parcel.json",
+        "results/relay.json"
+      ],
+      "instructions_line": 62,
+      "sha256": {
+        "ObserveParcel.java": "fd14e1946313794b071c9724e24eafc222341a9ac1f71f8b7cda3945cbc38c04",
+        "ObserveRelay.java": "efa9eb586d876916df1c686e83aa6fb78fda058270f10610391c42e2413e74d7",
+        "README.md": "565db7c05df7fbf86a55e51b251b3cb53e89a9aa23e3b8de5d2798f95ab7b6fb",
+        "SHA256SUMS": "d9c84c9b5145c733d975bf57b29a010d922ca81cac4f65f1682fd7bfaddb56e6",
+        "compare.py": "94ca6f4f2cced1445d44c85996f3770642ce6dd8b9e20949531abde2a98a6f7f",
+        "fixed.patch": "f497bfabf89ba3b5469b33cbe83e775ed773eb207ec619e78c0d1df41bfd9870",
+        "fixture/Relay.java": "45afbc4a9e6df5865c39d1d0f84b76094e21ae8ef46e12578fbc6e54d3b83c0a",
+        "from-t.patch": "df47bfdcc3b0e737d1d1ff20bfc544113355824a03f9f7715d3b6dc8e06ab430",
+        "language.py": "97848ddbdefb46c4eeaf1562005f0be09cbe21a6da999e7334b59812c1ec12c6",
+        "reproduce.py": "e7f273b0048598c90030983683e1b750730d6f3149242548f12cac4eec071501",
+        "results/checks.txt": "39e23521dc926c9303b49e57f2ee019d048899cc9309d7d6e0a88227969e9f52",
+        "results/export.dot": "4f85b8775e8eda01e42d2783a1a7b79fa778e5c485b8cba2fe94f5c66f66a23f",
+        "results/native.tsv": "5aa040cf2d68d211b54f8d8438223a5428555083d5e736158a1b278a53e77457",
+        "results/parcel-fsms.json": "8a34161bf04f79acdf7225be86f818f5cd790efa92591c2256df944b2f84fde1",
+        "results/parcel.json": "db2def78164fa81343d8ad0a274d7e6008a19158681df915c6957253ce782488",
+        "results/parcel.stderr": "8f60bfd5c28aafdfc2e2c0458e6bea53856796ef25ecbb91b0b0425975254760",
+        "results/relay-fsms.json": "363a036b1a65ca4f9e93d9ca523c597f21dff0d266cfc9f03133ae17586f6656",
+        "results/relay.json": "27bba00c524baa6c4c4f93274c15724f1aec163cbb81c85375223e1c177aa33e",
+        "results/relay.stderr": "301208c3bbbcaf2962c1ba440e4b00f383519ce5635f930bac60a63dc33fbe69",
+        "results/timing.json": "0b919b5a6ed86f36d2a2471e2b00cf5625d90bc5cc41517cceebf02bee44b796",
+        "test_ac.py": "0d2eba08acaebe6df0aa2da28d5bc7f8bb0d57848e0cd1bed6abe1e77b0669a0",
+        "test_results.py": "99ad64e0f78e30a3c0cdd6be5fea50e534946a8937f51071be0676d3183af72c",
+        "test_separation.py": "797555b3c9076db6f009757c0e1e2a1fdf4728eedf0369af26c8925bfd9bdadd",
+        "verify_delta.py": "98ec6e1038ef624fe864dc95e72b10c79eca9654edc2cfb53c018aee8b3612f5"
+      }
+    },
+    {
+      "id": "AD",
+      "branch": "research/rca-2026-12-31-ad-real-call-coverage",
+      "commit": "9a836ee63c1b1b822f5ffe0fe64665d1b8534f28",
+      "directory": "experiments/2026-12-31/ad-real-call-coverage",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-ad-real-call-coverage",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/9a836ee63c1b1b822f5ffe0fe64665d1b8534f28",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/9a836ee63c1b1b822f5ffe0fe64665d1b8534f28/experiments/2026-12-31/ad-real-call-coverage/README.md",
+      "evidence": "Релиз · статический анализ",
+      "related": [],
+      "artifacts": [
+        "results/metrics.json",
+        "results/times.json"
+      ],
+      "instructions_line": 53,
+      "sha256": {
+        "Oracle.java": "1bf0931b1d73c37fd53011c5983fd962338b793c0c2aaa5cab61569cafe6ab8a",
+        "README.md": "a014a787898aebf710bce182ee011e2d651df0d462296f94d6631f8fa0eca922",
+        "SHA256SUMS": "ea0df4056f4946dcc9c6451dfaecd56b418a6624ac9352c76061ec4b49b3ec47",
+        "ingest.py": "e729bae456abd996c9e9e39e271d43397873923a3809baae390af7453b6a9e03",
+        "projection.py": "ecb2bc031290d0c67da0d19c2aec9e42df9daa131f1284e2ca812befee52349e",
+        "results/checks.txt": "c2a777d61635fa3d4549042df55544162773f64f28f21fda9fe556a23de9f2e2",
+        "results/metrics.json": "2b390115300eb646478a4a5047cf391420f59adfa139a2ac660dadb8ad02c712",
+        "results/sample.md": "69b6ebfffacad5395676ede99052d8a3f39dfefe6457f99eac86e30c3132a531",
+        "results/times.json": "155375464de1e2231d8b649a51c66d61ad792e3bfc61524c17186cd8a63a96bc",
+        "run.py": "a59aa73b639e6db02a951a03c3b7b9c962990f7c16a136a630c68f1a2a364319",
+        "score.py": "29d8b655f6608e7be96ca17b4321e0bb525ac70bfa30bf68e7c7ce601beb23b1",
+        "test_experiment.py": "f5bb71a2546327f3e2e31a68d1e2134f9a9d9cfe8cb5b5a9e724c9665afafad3",
+        "timed.py": "ad094ffcad4af6ca2f25fb893845831f7dbb0665c17860206f4aef00f0c77b99"
+      }
+    },
+    {
+      "id": "AE",
+      "branch": "research/rca-2026-12-31-ae-team-index-v2",
+      "commit": "bda08444abd14f3e34bda0e0eed9b1a37d49d699",
+      "directory": "experiments/2026-12-31/ae-team-index-v2",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-ae-team-index-v2",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/bda08444abd14f3e34bda0e0eed9b1a37d49d699",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/bda08444abd14f3e34bda0e0eed9b1a37d49d699/experiments/2026-12-31/ae-team-index-v2/README.md",
+      "evidence": "Индекс v2",
+      "related": [],
+      "artifacts": [
+        "manifest.json"
+      ],
+      "instructions_line": null,
+      "sha256": {
+        "README.md": "32c2712c1876626ca3f527c5013e9d193ee795e4ee2b9ce06896156b38bc54c6",
+        "manifest.json": "fa88e3465f7f4d9b18079f35980a54c112cdc86cc8d7554e342d79b4b5c504cf"
+      }
+    },
+    {
+      "id": "AG",
+      "branch": "research/rca-2026-12-31-ag-comparator-patch",
+      "commit": "647fe9ae1f9b72d3c2282ed4c131b3b49dc55a93",
+      "directory": "experiments/2026-12-31/ag-comparator-patch",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-ag-comparator-patch",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/647fe9ae1f9b72d3c2282ed4c131b3b49dc55a93",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/647fe9ae1f9b72d3c2282ed4c131b3b49dc55a93/experiments/2026-12-31/ag-comparator-patch/README.md",
+      "evidence": "Синтетика · CLI",
+      "related": [
+        "G"
+      ],
+      "artifacts": [
+        "verify.py",
+        "compare.patch"
+      ],
+      "instructions_line": 13,
+      "sha256": {
+        "README.md": "3c985a7ae617091d807153ab77819a77e8f383c669636c7d53221d87ac16649b",
+        "compare.patch": "b26dcd0f96980efc25fbb41c4b46a09381ad47fe8df478a1ad07ec40869b6854",
+        "requirements.txt": "25c345af5f6ee91787fc64a966417cc6e2fc77724277ae8e84fb585f9d646a9f",
+        "verify.py": "abfc9e5b826a7d0980193b787befeb2b84d6ac3dfd15d05738c2283422bd8b14"
+      }
+    },
+    {
+      "id": "AH",
+      "branch": "research/rca-2026-12-31-ah-label-mapper",
+      "commit": "3fed99fd8ba45c0dee774f335ad544bf0c77df27",
+      "directory": "experiments/2026-12-31/ah-label-mapper",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-ah-label-mapper",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/3fed99fd8ba45c0dee774f335ad544bf0c77df27",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/3fed99fd8ba45c0dee774f335ad544bf0c77df27/experiments/2026-12-31/ah-label-mapper/README.md",
+      "evidence": "Синтетика и статические правки",
+      "related": [
+        "Q",
+        "AA"
+      ],
+      "artifacts": [
+        "synthetic.json",
+        "static.json"
+      ],
+      "instructions_line": 51,
+      "sha256": {
+        "README.md": "26af6ed9dacc8f84424649c3c4f87d1c98485c18415c422058e78f9538912eb4",
+        "SHA256SUMS": "3220e8e12d1c92f9131c7844d9d8dcf91fa2d4fe3beedc3ad1b35a2712f5eea5",
+        "corpus.py": "75dd0d4204d93a8a55746df0e0528c487d3e8c3460a9a56bacd4040d8fe5d08a",
+        "integration.patch": "b3415b5eb70440cc3430f92e229088c699497aa6495d377bf72413adfe01de00",
+        "java_labels.py": "701f7b5442f7c4a63fdd9861587ca3b90d2a70b4a09f7dd9198b96702916b828",
+        "projection.py": "cff10082ed1d3847b2fd308aec7435ffb4265e4d01f9ccd82ebae303febc6281",
+        "q_static.py": "8650885424f19c74cd39cca9ad5bf70d31e0241181c958e89b557874a909dde6",
+        "requirements.txt": "c651f79054b4fa718e4d5c7783f5ce39ebb829662a556d427f30aab2a161d750",
+        "static.json": "6fdd8199908ab8c750c14792317ae7ff0b94ac34e92368c01549d003def9a64c",
+        "synthetic.json": "efbf786c8e070d2fb36bae9d68bdb0e358c17ea17566c1289c084543db124751",
+        "test_labels.py": "d7779f1aaede05e50b3d1a8366ed77d96008c8e97f796d48561a268304eb84ce"
+      }
+    },
+    {
+      "id": "AJ",
+      "branch": "research/rca-2026-12-31-aj-fsm-context",
+      "commit": "2746e458b9f1a7a4dc51c2da739b23b6e6aee960",
+      "directory": "experiments/2026-12-31/aj-fsm-context",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-aj-fsm-context",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/2746e458b9f1a7a4dc51c2da739b23b6e6aee960",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/2746e458b9f1a7a4dc51c2da739b23b6e6aee960/experiments/2026-12-31/aj-fsm-context/README.md",
+      "evidence": "Синтетика · FLOW",
+      "related": [
+        "G"
+      ],
+      "artifacts": [
+        "results.json"
+      ],
+      "instructions_line": 85,
+      "sha256": {
+        "README.md": "7f2836a3b435fb9ee0ec7030698637a470364f4d9f679d93a1ad6ebe36d644e3",
+        "experiment.py": "d7478292d958bc3909abfd851f8875018402b00d25f25c836eeafd5aa007d141",
+        "model.py": "eb1ceb2d678d73fc102e81f2d6984864cd3b261babf8fa98c0ea186214aeb270",
+        "pinned.py": "89ee1469b2e53fa96a9e25a2c9a5a3825b4f842a02b8a928d37aa411c4bdda0f",
+        "results.json": "71bf9e47b94fce07ace397c6610bcd9f445a92ecabc9279a21c10f7263b67431",
+        "test_context.py": "50f79838f43703b1464cc704b1ec42d102e648372b4ba07c5d5351d3d4eb8891"
+      }
+    },
+    {
+      "id": "AK",
+      "branch": "research/rca-2026-12-31-ak-ac-ad-integration",
+      "commit": "1210d0d7efeb4789a5f687cd5c4dff14a41bbf25",
+      "directory": "experiments/2026-12-31/ak-ac-ad-integration",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-ak-ac-ad-integration",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/1210d0d7efeb4789a5f687cd5c4dff14a41bbf25",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/1210d0d7efeb4789a5f687cd5c4dff14a41bbf25/experiments/2026-12-31/ak-ac-ad-integration/README.md",
+      "evidence": "Релиз · CLI и JVM, контроль Relay",
+      "related": [
+        "AC",
+        "AD"
+      ],
+      "artifacts": [
+        "results/metrics.json",
+        "results/costs.json"
+      ],
+      "instructions_line": 61,
+      "sha256": {
+        "Exercise.java": "3efe766bddaf31e16677e92565f272d90daca20ea0a62240677406bc2db407f8",
+        "LogProbe.java": "d0c69bce5bb031c2c117680847f976581ccaa292786920cb4999a54e10f20742",
+        "Observe.java": "2180d130a5405fe4234d20f97eaa53e424d554de8a9b4a9041358f85f1f39c22",
+        "README.md": "6ca69105094b938fba08ab9070db9202292b299ac6dab636eee4070c7750691e",
+        "SHA256SUMS": "81153a2afa3d5f821141f4a24f5c46f090a80c864a3952e2e37993a37f5304b7",
+        "audit.py": "fbf9f567016c807bacd986c1d20afef82b3d37e06a71668b78954202c27a25b5",
+        "check.sh": "7ae491c6a1557c971a390f3eddbf9aa45c36b95da5186cb731745c58c629b422",
+        "cli.py": "03f61db918bd249503ba8183709e17a8b88d567501ede740abf462e01ed0d864",
+        "controls.sh": "b96a4c34f3ed48cfd636c39e514084a40f1fcb2451324388836b68da7786755a",
+        "hybrid.patch": "030bd56daa8b1670265612952d7370e2e0f8dfc46d384fdc73b41d451a886cf9",
+        "hybrid.py": "687517c52f347333a2fda9d4486d02adaea19e2f54ec0a4b2f30ee2d6fb5eedc",
+        "prepare.py": "c5122e9b30f979d28f82afa02c49038202fbb26e0e5cfbd9d2c579795dff7eba",
+        "regression.py": "6660b911bd5bd33efc36e764c94df2cb0dc5aaf89f45f57c87872579483143cb",
+        "report.py": "00579141a3aa8a18f691c232e657e79500fb1f7e3c8a30c05e9819889a7dbbef",
+        "requirements.txt": "32fa0bdb74de8cc2503e6788d28232cd5df3a1e11a45ee5ff7ac04af02f33538",
+        "results/costs.json": "c0144d33d245570b27153a004f9d7ad7a59954c219b2a89c5346bc8b02f4806a",
+        "results/hashes.json": "9395e77b85ad515b1e465ebc499f54bae6152f7f87e155ee021f0415f8fc8a2d",
+        "results/metrics.json": "a693a2cb201f8d26495f69d8739f92173272c24246ad613f5ddc8ce67b6408cb",
+        "run.sh": "2f7874153eb5e7a18cb59d9bf6e41496726817583e77b12ff0f7e820f5f2a6af",
+        "stages.py": "4b4ca5f9b026bb038cb65890490f7274e4e6a0026202b70f75b603f9c9d1aeec",
+        "verify.py": "567d866bad9e426195bb64112345f57ad80b9b310a8d0e3f52a43034a2868d51",
+        "visibility.py": "51d95869732acc55e917e2a626c14c3cf1d230ad2977a5b5a4d51158ab9a002c"
+      }
+    },
+    {
+      "id": "AL",
+      "branch": "research/rca-2026-12-31-al-dot-ingest-performance",
+      "commit": "47655e1719b3c5c4ddbc962c33f1ccae85c7ddc1",
+      "directory": "experiments/2026-12-31/al-dot-ingest-performance",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-al-dot-ingest-performance",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/47655e1719b3c5c4ddbc962c33f1ccae85c7ddc1",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/47655e1719b3c5c4ddbc962c33f1ccae85c7ddc1/experiments/2026-12-31/al-dot-ingest-performance/README.md",
+      "evidence": "Релиз и синтетика · импорт",
+      "related": [
+        "AD"
+      ],
+      "artifacts": [
+        "results/summary.json",
+        "results/counts.json"
+      ],
+      "instructions_line": 49,
+      "sha256": {
+        "README.md": "7ff22444a224ebeff8288649b8e4fcbbda0d843dc340fc8d8909db291d6e470e",
+        "SHA256SUMS": "226b37a9f89ee19c7914ddd547e71b85528ee088bbd49cf2bebbee7d6c627bc1",
+        "check.py": "5b8f99e823a8c2c4d178517edcf899c5d2dae6d9ba7f5343c5438e718268ea34",
+        "cli_error.py": "cc3b91bd500027076cdb8f03ee5dfd4752269f4468d216ac0d21bfca908db59d",
+        "comment-guard.patch": "7ab51c04691bef3fb00a40fc6ff7df16924e79f560bb4896db60b111481ca8c7",
+        "count.py": "1bbb3e07240eefb8d0bc09e77f6ba5ce87a14326b09fa6ac93bf51fbc8316044",
+        "fixtures.py": "333270600b90b89815fc0b32da121d9c9ce35456a83abb7ce88adf6d102210f6",
+        "measure.py": "1b4eb4e7eae3b6af73fcbfef6eaee244121141e2b5574c1b8450f0cf406cad42",
+        "prepare.py": "8938539558a7efb658807c3b15540a563c5ffc1b76a5ce2f82f5602deac8935d",
+        "results/counts.json": "ae8a67e7f744193f4416a4c5d7fa2ad31a18379a69b40c8fced6ffcf51ea918f",
+        "results/profile-base.json": "edde2398899691edda1f4afa0393008ccbee4177c4abfdf819ed1735a35a909e",
+        "results/profile-patched.json": "c9bd2829b7fbdade20c194a43a4452162554fa49add84fb61a66ef47b583559e",
+        "results/summary.json": "5eaaeb09a652ba87eed1279c0a84989934c0798bb74de40f6375acb33aacbc9d",
+        "run.sh": "44bb9d21cfcf2679db3cd95fd903500cbec8996818d60490658fc1f7583a74b4",
+        "sample_cpu.py": "897e4028e0323955a0f3e593f4e797d4a726033941f51c9e2acfd2b26d59dcbb",
+        "verify.py": "64a10d9ebb3d6034414a397e76cc466f925bebd35159832a91d3dfb61f18eb5b"
+      }
+    },
+    {
+      "id": "AM",
+      "branch": "research/rca-2026-12-31-am-comparator-real-oracle",
+      "commit": "ab3f30b6851f6d6cb396fccec42125b5fa999c3c",
+      "directory": "experiments/2026-12-31/am-comparator-real-oracle",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-am-comparator-real-oracle",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/ab3f30b6851f6d6cb396fccec42125b5fa999c3c",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/ab3f30b6851f6d6cb396fccec42125b5fa999c3c/experiments/2026-12-31/am-comparator-real-oracle/README.md",
+      "evidence": "Известные MRE · JVM и Joern",
+      "related": [
+        "AG",
+        "V"
+      ],
+      "artifacts": [
+        "results.json"
+      ],
+      "instructions_line": 52,
+      "sha256": {
+        "README.md": "fc9552102c69dba732c3945797481580ef2fab608519a4e3dd18c7f36cd6e21c",
+        "graphs.sh": "2dc103f11a59602a4d563b44259513237df121574a08f134b30db99dcdd22595",
+        "measure.py": "8a615256b53c8a360fa2ce379a7f1e7349620c318f87a4aacd13bd7ba5b350a2",
+        "oracle.py": "3705b453f3dd306c8e9f68674b586a28c8bd98e5622df27372f8c7160f4baa61",
+        "own.py": "dbcbc5c698cfe56837030db9e528cfdfb85dc72c3fac9ea25b60f6ffe367447c",
+        "plan.py": "1cfed26a896fe7407b340642d34d20049c47a7ec96750a36bde9ff96ea008d96",
+        "prepare.sh": "848a7d014155f8addcf41f71a8488bcb5bd499c884338f2b68fd4e202d6014fe",
+        "results.json": "5f3d7d8ddb9a15b1621f08d472f12ec5e82bd93efa9121f15be91d88a389349f"
+      }
+    },
+    {
+      "id": "AN",
+      "branch": "research/rca-2026-12-31-an-fsm-stack-prototype",
+      "commit": "7358a24954217ebaa80404146d8a97a16328dfcc",
+      "directory": "experiments/2026-12-31/an-fsm-stack-prototype",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-an-fsm-stack-prototype",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/7358a24954217ebaa80404146d8a97a16328dfcc",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/7358a24954217ebaa80404146d8a97a16328dfcc/experiments/2026-12-31/an-fsm-stack-prototype/README.md",
+      "evidence": "Синтетика · Java, CLI и FLOW",
+      "related": [
+        "T",
+        "AC",
+        "AJ"
+      ],
+      "artifacts": [
+        "results/summary.json",
+        "results/aj.json",
+        "results/java.tsv",
+        "results/repeat.json"
+      ],
+      "instructions_line": 87,
+      "sha256": {
+        "Observe.java": "aa08f2fc8f00e2852165fbfbbc21d61a4dc655d7449873886a95ffdfc774f51d",
+        "README.md": "857645aad4278d3c35b6034499648b81f0211624eaaab0acdbbec9a34dc1e4fa",
+        "SHA256SUMS": "4c9a2c6cd2a3a8fc2ef57a4c4958b4bbf0078dd5e0f79c07b935f419246ea23a",
+        "entry.patch": "7b9fb75e73bf70862915e2553740f36d523b60dcd2a037982afb09ce9921b268",
+        "fixture/Toys.java": "eb84d3fdbba14c5bf77a613f3c4ae0286eb23049f7fcda88f2e5bf82155183f2",
+        "inputs.py": "8f7d0babd1bf437a82e908584d3003f64de511c626f2a2532c46149710b806a3",
+        "language.py": "f763bac78de04607455329f14d29ea50f36d5e21d039a89f4e58209077b067e6",
+        "prepare.py": "00cc5c7ef8df42c5a6a899cc49762196ef0c1022802b06e8a581550c4aa12810",
+        "repeat.py": "e8a650ab8d29a87158c9107faf1d2d229c828ffb8c08f77826de5fc5584019d7",
+        "reproduce.py": "f7610a57902c5c4c2e4966a2cf51d3e5cc7a00a67cd0367f75fe8eb0b2ce34b6",
+        "requirements.txt": "32fa0bdb74de8cc2503e6788d28232cd5df3a1e11a45ee5ff7ac04af02f33538",
+        "results/aj.json": "29943fea532982fa2830be1e16b66e18f2febcd8deff376b5fcd3f421c91cb84",
+        "results/cost-first.json": "c33d60c41deaccd8b848b6d3acdc48fe758805debc5205d60f684def0bbb6c8d",
+        "results/cost.json": "0dd3c30f2d98843a34e8a38d4d163ec54c14c587dac1e24f5ba80b62b6bd020c",
+        "results/java.tsv": "fb35c8c532ac5b4003bdb6e056888d293eca3d90818787359c12859b7cf6a26f",
+        "results/repeat.json": "348a2dfda88e9359e752457511abb5cf68346321a2f9bf37718cf2c34d63b85e",
+        "results/summary.json": "f7df6ba5d9a04b4dd19660ea569a6ea7e224d32ce28289f3ebb2479c234552b5",
+        "stack_checks.py": "238895c2fa4d9464db82da47674f3204ee6cf13fbf3720258143ea368a5940d5",
+        "stack_fsm.py": "13026403aecd677ba6016b83e5002e656abe7b2b1b80fdbba167625fbc2c4366",
+        "worker.py": "2fa5e54b40277e09b2093f22405aebd73fa264326b24ace7590450497e41dc18"
+      }
+    },
+    {
+      "id": "AO",
+      "branch": "research/rca-2026-12-31-ao-label-mapper-recheck",
+      "commit": "e0bda5ad4d1c2ee6316c1121b54241b8d766c739",
+      "directory": "experiments/2026-12-31/ao-label-mapper-recheck",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-ao-label-mapper-recheck",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/e0bda5ad4d1c2ee6316c1121b54241b8d766c739",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/e0bda5ad4d1c2ee6316c1121b54241b8d766c739/experiments/2026-12-31/ao-label-mapper-recheck/README.md",
+      "evidence": "Статические правки · аудит меток",
+      "related": [
+        "AH",
+        "AA",
+        "B",
+        "J",
+        "Q"
+      ],
+      "artifacts": [
+        "results.json"
+      ],
+      "instructions_line": 133,
+      "sha256": {
+        "PROTOCOL.md": "4474b83adda828852464b60927c8618a6c287428718a9bd8fd755741934d80ff",
+        "README.md": "a77251012f1afe3a87d00d5738c663c5303fee96bff613d7fd5e0f7752357164",
+        "SHA256SUMS": "8ed64c3e96bbe18fb8e08b2e9e14eaaed98f5b4130c4ed5d02acdaf6138ff539",
+        "bridge.py": "72969f136e9b7806cbf1542175b45fc324cbee3e14842e79086ba463296bfe8c",
+        "cases.py": "ba6ecac2a06a7d04eb23329ac35077c29597eaf1dc1fdc4424f6102ae604a3e3",
+        "controls.py": "7298c2b3d136d55024e04c3fc04e6e79c494b9ed64d5b091d55b19e75c0b0398",
+        "inputs.py": "4e07c9a71f923ca706e928d39ded9c1c2ebd955ddfffa21a121bad89b1591ca8",
+        "reference.py": "d722be1b4611e18b9906d7f0da45b8608dab0a472044782156f948c27c0c4c4d",
+        "repeat.py": "f048ed83201df7f6fd4300db3da20ce7c538f47625420a94481084ca56a06269",
+        "requirements.txt": "8177b823ac15fe05b28b3fda6bd4b5a78c3d52d9a8ffa420a859eda96113ae51",
+        "results.json": "c6463f263904b09efc7ee2ef9d5b61a70cc60205f8b7082772bebf86cdf5bcf2",
+        "run.py": "cde536527b073b5508940433f8f4f85b2f78c62438c7a44a0e448d06fdb42ca8"
+      }
+    },
+    {
+      "id": "AQ",
+      "branch": "research/rca-2026-12-31-aq-classpath-coverage",
+      "commit": "841b37d38b0f02c9f8f0d7d2a8d9c4b7ce5e3762",
+      "directory": "experiments/2026-12-31/aq-classpath-coverage",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-aq-classpath-coverage",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/841b37d38b0f02c9f8f0d7d2a8d9c4b7ce5e3762",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/841b37d38b0f02c9f8f0d7d2a8d9c4b7ce5e3762/experiments/2026-12-31/aq-classpath-coverage/README.md",
+      "evidence": "Релиз и синтетика · статический анализ",
+      "related": [],
+      "artifacts": [
+        "results/metrics.csv",
+        "results/pairs.csv",
+        "results/metadata.json"
+      ],
+      "instructions_line": 61,
+      "sha256": {
+        "Oracle.java": "9851deaeb1419ee8f81661733cacab064a340b82399ca4046ae5f5b3b7e86542",
+        "README.md": "331734433fa7bdc0a102e81f755e38a63c526a4a3d4d04ed7528ca7e666150b3",
+        "fixture/api/port/Named.java": "6766a9c173145bc04aa56f0f6baef54b8765b479ef92fb6c2077d1bf0c3faa12",
+        "fixture/api/port/Port.java": "59c41f9d42946ca12b8d4011f3796a1e8ee4cb83103dd98d8eb1de45df9c6261",
+        "fixture/app/demo/Entry.java": "f9a339e5bc73d3f6f8256803cc61f90bae7282a68a78334e29809837b3df6be7",
+        "fixture/app/demo/Local.java": "b338ad4684591779b23dd8b4be1ee0e56493bb7ba37c316cb0895f1c4d02db32",
+        "fixture/app/demo/Other.java": "dd1d69c8ebdfe02f002b1527049faaaaec62b3954949ca74257c7e41470b0303",
+        "fixture/app/demo/Primary.java": "7fc2803bae34cb10dd184099ab2738b8234440f4717578318f2b456a55cd721c",
+        "fixture/control/Padding.java": "d3e456fbb982810f8765b15e4304e775bc82ad2d7012598b19081f8ff2e3c3cb",
+        "fixture/driver/Run.java": "f0393867130c8c3a234f9084b8682281517436c737ab64d99a38efabdab21098",
+        "fixture/support/util/Tools.java": "af083d4bcb829a7b1ab39209bf70ba6e88560755b833bfce0c1a24b51f149524",
+        "pom.xml": "79167baee0a8ff8648d811f9a282accf443d2ca5a13a9c67f971f38a6c8fbf26",
+        "results/metadata.json": "9d0b8ff6d00f3bf2b359be2958fac4f024f99cafb99f12e1ef18480880c954eb",
+        "results/metrics.csv": "a37e5c3c3ce70d8bb271dc5c1d736da170a2e094725f154f9edb47fda0a5375a",
+        "results/pairs.csv": "2166a47d127be0b9d409e3e5c7e7b963bbb7355784f4a3ecd85d6761f0a2c958",
+        "results/runs.csv": "e467140137af5e07c7c8e7361ab2d80f676534b4895a3cbec0eae14d7b2174e9",
+        "run.py": "fc2b0ba096ae66b729572f7d2ed7a8384b56b18553d03f009828c57e9887aa14",
+        "score.py": "724c07de3dbef73d449284db89a0c89c0572701ab45396f1bf3e1830abd7a9c4"
+      }
+    },
+    {
+      "id": "AR",
+      "branch": "research/rca-2026-12-31-ar-paired-historical-audit",
+      "commit": "530dfbb16b47e889134b2d63801b543c2fc09a90",
+      "directory": "experiments/2026-12-31/ar-paired-historical-audit",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-ar-paired-historical-audit",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/530dfbb16b47e889134b2d63801b543c2fc09a90",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/530dfbb16b47e889134b2d63801b543c2fc09a90/experiments/2026-12-31/ar-paired-historical-audit/README.md",
+      "evidence": "Исторические ранги · парный пересчёт",
+      "related": [],
+      "artifacts": [
+        "pairs.csv",
+        "joint.csv",
+        "gap.csv",
+        "inputs.json"
+      ],
+      "instructions_line": 63,
+      "sha256": {
+        "PLAN.md": "7173f281a2d4d577cd2d10dfff77bb6ef50a6d66bde4563abc53e1eb7862e7cd",
+        "README.md": "c8e469703bd71211b6103e85863d0f3e1474865ddcd5c6d00effa684aeb9f655",
+        "SHA256SUMS": "25e7b98ca9fb11dc9d58a22660302a68fbcfa7748e4196465cfd5838751ade11",
+        "audit.py": "6e22c86c574a40e07ef0a16a476f76c450c5fcf932676e9281557ebf63e7e90f",
+        "gap.csv": "a3598a4b8c8be92dfe226b52c55eedf817f052b6e837ba7a5c8425f25680a4fd",
+        "inputs.json": "6481de725d02f534ba7af881486aa76b6237451c933b7ecd6d75c1ed7467566c",
+        "joint.csv": "2d0c63a90e81ef5a364146407a96aceec5e6074c37ad437e2c703ae39e10e7b0",
+        "pairs.csv": "74164e6506096affb1ca43750178f460548ffbedd37e9c7c77446d7a53013271",
+        "projects.csv": "86c17088ab7fad15da40daf147273ae85655fc7c8d1b6c00ce3dae6ccd569251",
+        "test_audit.py": "5be6d63e4ab5866429598edfb47e56a5986d9ac38fcae7632522927a0b502b63"
+      }
+    },
+    {
+      "id": "AS",
+      "branch": "research/rca-2026-12-31-as-label-mapper-recall",
+      "commit": "54b286c9096d377864438a04d2b20692364380b2",
+      "directory": "experiments/2026-12-31/as-label-mapper-recall",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-as-label-mapper-recall",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/54b286c9096d377864438a04d2b20692364380b2",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/54b286c9096d377864438a04d2b20692364380b2/experiments/2026-12-31/as-label-mapper-recall/README.md",
+      "evidence": "Синтетика и статические правки",
+      "related": [
+        "AH",
+        "AO",
+        "B",
+        "J",
+        "Q"
+      ],
+      "artifacts": [
+        "results.json"
+      ],
+      "instructions_line": 102,
+      "sha256": {
+        "FROZEN.sha256": "a8ecfb1856b233df2c8a85bca53e099db619f03f5b6e13266d150e5d6aa5038a",
+        "PROTOCOL.md": "0559e4bb91072ddb9f156d22f07b5bdaada6684d275d1cd8ecbbcfa4b014b8a0",
+        "README.md": "81de08ed440231118fac8c8f2d3b04891c486f36ee91624d7d24630800a68a24",
+        "SHA256SUMS": "205d00ad5b29450aea595c1e5a9c6fb19631559d244d7756ad4290a095186623",
+        "holdout.py": "11e4426269e8c839ac25fa1b9d239fb5b4e700f741b43466ddd2dcf0786e4c98",
+        "public.py": "eb2ba2067d0400af2b5b0692501f15905840caf8f746837a020111b9156a8167",
+        "results.json": "cbf1fa80809efdeca42a4a227d7d02f2be9aef1c5e6406e8d8d6ad8f9a399f73",
+        "run.py": "959e772a8c9f7957293f207edd7ab9697d96249d9e60df3a5a845de319c3d434",
+        "sources.py": "23f1fabcb299b681068b29ec77309a9e73e5522ce69fd5ed47cd4e14d707af76",
+        "subset.patch": "492bfdf1276fe7878bd88b3017e5e39956b25bab3adb39d048ced4851c8b0325",
+        "train.py": "292b397af09b073d24e5a40cb0058e6c558bd1eda761584f9c6045492b156a3b"
+      }
+    },
+    {
+      "id": "AT",
+      "branch": "research/rca-2026-12-31-at-log-visibility",
+      "commit": "af0567478e20b8ab882e9cf8a4407af318e911e4",
+      "directory": "experiments/2026-12-31/at-log-visibility",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-at-log-visibility",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/af0567478e20b8ab882e9cf8a4407af318e911e4",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/af0567478e20b8ab882e9cf8a4407af318e911e4/experiments/2026-12-31/at-log-visibility/README.md",
+      "evidence": "Релиз · CLI и JVM, синтетические контроли",
+      "related": [
+        "AC",
+        "AD",
+        "AK"
+      ],
+      "artifacts": [
+        "results/metrics.json",
+        "results/costs.json"
+      ],
+      "instructions_line": 47,
+      "sha256": {
+        "Driver.java": "a8c32edc3a8ae29d297aae0c705df77c0fe0ce32f317091d3ff8d2d27dd748df",
+        "LogProbe.java": "06a36d68cff2adde2bd873f0309add64074aff08988e647df6d38247e60cb0fe",
+        "README.md": "5b9aa68389f7131f34b8b77485b5d0a2388d5f28ed376933db48c39af80dd830",
+        "SHA256SUMS": "42e6deff503fc8e7e5dbdedf8f470b32eac41ca35a099f1064493438fe55cb93",
+        "concat.patch": "0fa51465b6e148ec68e98ab991bf24905b10dd98e487d9fc73c32ce6a695e603",
+        "controls.sh": "900e2fe300039bbd29ee48baa3b97cceb1e0aea7e139a506ce562e0b3021cafd",
+        "fixture/Control.java": "8c5ef2f3c150a4d849ee72a6b96842fc6df004c7ebae768fc834a324e1d6db50",
+        "fixture/Probe.java": "dba163cae783c7fc96d40471be150439a7c0d200e3671920e5f40cd660d6364b",
+        "fixture.sh": "9bdc6682d364b3757e29cf0f79ab12946b581e4a85063c642279e1d269a817e8",
+        "mechanism.py": "2da6323fcd2cb71a788a135f6206b098ce4dced8aef97d68c341760d3988de6b",
+        "prepare.sh": "de7cd73b0b97a8349ba865977a76ef182df76b67d6ba4f04f370471ce2fe8da7",
+        "repeat.py": "c3958f0a63a8e22bccb7880b07e3defceabc34644a375704995e806916ff6578",
+        "report.py": "8b767c8bad332089fb1bebcc19fdb22911a4d06221cbc9c8cfba6adacc4655dc",
+        "results/costs.json": "1c2cbf5ddb8e27ad0ff5f004370dd13316d4327a3e82822e3560bf3ce3ad8595",
+        "results/metrics.json": "405a0f8dfc2dea66472a7d63576d3cdd307f05101ef70cbfd2864e09fef30441",
+        "run.sh": "6a7724afaffd10f926ff017ff1414dd80fcfc7a69a17375fbda4bb24ca31276f",
+        "runtime.py": "909b29a986c2eca54a083d0d5aec1a362fc516cf364428ae0e8479bcb153ee6f",
+        "verify.py": "d5a1f6da432e154920cc0dfeb2cb3c9b9d5ba10d8dada6a76e636d1f4ddfac9f",
+        "visibility.patch": "2722d0a7155b1ae42bfd123dfe39666b19dccc0f88f1f1f2f6c9a3965c922399"
+      }
+    },
+    {
+      "id": "H",
+      "branch": "research/rca-2026-12-31-h-cpg-semantics",
+      "commit": "bb886b7aa730f79e17cef41607927ffea70118df",
+      "directory": "experiments/2026-12-31/h-cpg-semantics",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-h-cpg-semantics",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/bb886b7aa730f79e17cef41607927ffea70118df",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/bb886b7aa730f79e17cef41607927ffea70118df/experiments/2026-12-31/h-cpg-semantics/README.md",
+      "evidence": "Реальный инструмент, синтетика",
+      "related": [],
+      "artifacts": [
+        "results/metrics.json",
+        "results/paired.tsv"
+      ],
+      "sha256": {
+        "README.md": "e0c396905811f1125056cf87d93d436235e486b1738d4baa3d3a35936046a8f5",
+        "results/metrics.json": "b9d0afe06f22d50c7a0e1d55c776d698dfa2f705936fe19ad28952268ce6cc61",
+        "results/paired.tsv": "2108adfc419473aa55891a6114d568d7c98eefb83c342229559ecfffca91fb55"
+      }
+    },
+    {
+      "id": "T",
+      "branch": "research/rca-2026-12-31-t-call-prototype",
+      "commit": "ca2262040aa119410d7d33c56d9c96927edf93a0",
+      "directory": "experiments/2026-12-31/t-call-prototype",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-t-call-prototype",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/ca2262040aa119410d7d33c56d9c96927edf93a0",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/ca2262040aa119410d7d33c56d9c96927edf93a0/experiments/2026-12-31/t-call-prototype/README.md",
+      "evidence": "Реальный инструмент, синтетика",
+      "related": [
+        "H"
+      ],
+      "artifacts": [
+        "results/parcel.json",
+        "results/h-replay.json",
+        "results/old_entrypoint.json",
+        "native.patch"
+      ],
+      "sha256": {
+        "README.md": "e3935b7ca965ecfad619834577997b1540c805ff2c3b030c8a1e3978818b05bb",
+        "native.patch": "e6f30758b621b27014ffedb6c1afd419a7293933fd418b822fa4f23c7fcf9b26",
+        "results/h-replay.json": "10fa68f1000086505a267df1aa0ff0abefcf2036e84713fdcaf30f64388ce17a",
+        "results/old_entrypoint.json": "28077a3c216ad19ca588fa9ce3a92e8702ebea50363429960a8306d8a486a495",
+        "results/parcel.json": "8ae6452d01fc05388fe17bbab66bc800c3d07ce3e8716d6b353f595cd511a0ad"
+      }
+    },
+    {
+      "id": "G",
+      "branch": "research/rca-2026-12-31-g-upstream-audit",
+      "commit": "a086e3c0c83facdc2f270a107d7282e713db3861",
+      "directory": "experiments/2026-12-31/g-upstream-audit",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-g-upstream-audit",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/a086e3c0c83facdc2f270a107d7282e713db3861",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/a086e3c0c83facdc2f270a107d7282e713db3861/experiments/2026-12-31/g-upstream-audit/README.md",
+      "evidence": "Смешанные данные",
+      "related": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F"
+      ],
+      "artifacts": [
+        "results.json"
+      ],
+      "sha256": {
+        "README.md": "b9cf2f698357028b419ccdbb5965775d40123619fcbc40234923c62f9723640c",
+        "results.json": "d5acbbf03a49025218287ffe77673396f37294e810711cf80e42632c7c1dd5b0"
+      }
+    },
+    {
+      "id": "A",
+      "branch": "research/rca-2026-12-31-a-data",
+      "commit": "24508128c615da803a759eb9a8f3ab06d6307cc9",
+      "directory": "experiments/2026-12-31/a-data",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-a-data",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/24508128c615da803a759eb9a8f3ab06d6307cc9",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/24508128c615da803a759eb9a8f3ab06d6307cc9/experiments/2026-12-31/a-data/README.md",
+      "evidence": "Архивные сбои",
+      "related": [],
+      "artifacts": [
+        "results.json",
+        "PROTOCOL.md"
+      ],
+      "sha256": {
+        "PROTOCOL.md": "31af725e604e480e79081e743e58e61d92e1489337358af4ac0bb0f5332a0d0a",
+        "README.md": "fe2361a5ce31e312a4c0a21c8c7ae8b9688f807251f30df291ef4de074c12517",
+        "results.json": "b9b01abf549144c4ceffb8212dd4361052e18d873b5ac5a858db7198ede4df49"
+      }
+    },
+    {
+      "id": "I",
+      "branch": "research/rca-2026-12-31-i-bears",
+      "commit": "8e1e33fcd7d98f0457e6b7e5281b437f76143f49",
+      "directory": "experiments/2026-12-31/i-bears",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-i-bears",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/8e1e33fcd7d98f0457e6b7e5281b437f76143f49",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/8e1e33fcd7d98f0457e6b7e5281b437f76143f49/experiments/2026-12-31/i-bears/README.md",
+      "evidence": "Исторические данные",
+      "related": [],
+      "artifacts": [
+        "results/coverage.json",
+        "results/case.json"
+      ],
+      "sha256": {
+        "README.md": "cd384132936227f5cc8128c6912c6da26ab2bd55e8cfa4c1c354605a690dd80b",
+        "results/case.json": "7d5af3620695fcbd3111ef63d581bbb431620da93b2047dff3f7a691b73d63bb",
+        "results/coverage.json": "e7885b20c97ee8bf36396eac6d9e7380c0a8744273e04195d8f7f27c4ffa7408"
+      }
+    },
+    {
+      "id": "S",
+      "branch": "research/rca-2026-12-31-s-ci-archive",
+      "commit": "15fa701a20ef6d09702d45963336e60e17a121fb",
+      "directory": "experiments/2026-12-31/s-ci-archive",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-s-ci-archive",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/15fa701a20ef6d09702d45963336e60e17a121fb",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/15fa701a20ef6d09702d45963336e60e17a121fb/experiments/2026-12-31/s-ci-archive/README.md",
+      "evidence": "Метаданные",
+      "related": [
+        "I"
+      ],
+      "artifacts": [
+        "results/coverage.json",
+        "PROTOCOL.md"
+      ],
+      "sha256": {
+        "PROTOCOL.md": "e9cdf58bc59f69553bcf07f70b46521a9fedd315ff63a2768795a438c9c4948c",
+        "README.md": "f19c67d105429d7c3c0db734e465a1dbd7b3d2fad24b612065a53eca5ee72643",
+        "results/coverage.json": "1012a9875fe6f95bf5f0bc146db9f4b67f16fbb441fb1b13629f7b5f59f984a9"
+      }
+    },
+    {
+      "id": "Z",
+      "branch": "research/rca-2026-12-31-z-external-bench",
+      "commit": "ab1737753e7e90800ef9a3842e32a16532bcf9a1",
+      "directory": "experiments/2026-12-31/z-external-bench",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-z-external-bench",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/ab1737753e7e90800ef9a3842e32a16532bcf9a1",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/ab1737753e7e90800ef9a3842e32a16532bcf9a1/experiments/2026-12-31/z-external-bench/README.md",
+      "evidence": "Метаданные",
+      "related": [
+        "B",
+        "J"
+      ],
+      "artifacts": [
+        "aggregate.json"
+      ],
+      "sha256": {
+        "README.md": "792c1c76a43da4db1795aecdccc7644da3d6378e89dc2dd47369c610aab45884",
+        "aggregate.json": "1f0458675ef7d03d59e57f6fedc4556ebe3bf3ec51b54c2dfe7816095c9e72b9"
+      }
+    },
+    {
+      "id": "B",
+      "branch": "research/rca-2026-12-31-b-recall",
+      "commit": "b5c2b1388d312e16b798d3a7bc7eb018d737c756",
+      "directory": "experiments/2026-12-31/b-recall",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-b-recall",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/b5c2b1388d312e16b798d3a7bc7eb018d737c756",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/b5c2b1388d312e16b798d3a7bc7eb018d737c756/experiments/2026-12-31/b-recall/README.md",
+      "evidence": "Исторические данные",
+      "related": [],
+      "artifacts": [
+        "results/paired.csv",
+        "results/replication/paired.csv",
+        "PROTOCOL.md"
+      ],
+      "sha256": {
+        "PROTOCOL.md": "f4abcca0b590955926379fb3e6837f2c9035849779ddf14fc92db7a2c07078fe",
+        "README.md": "9a3595f3c35f645f5c10fc81f2484efa17f1de8fb3339bc6a37ba0bdb90739d5",
+        "results/paired.csv": "5d73121d782059642897721e0d5ba13c96e7b145ff77f44287539ee479e3c823",
+        "results/replication/paired.csv": "1f77dee9485f9c9c85b26a09633f9f8aab8abc4c329cd49a72492cfe5e31e60a"
+      }
+    },
+    {
+      "id": "J",
+      "branch": "research/rca-2026-12-31-j-recall-generalization",
+      "commit": "917d77c4f2560f2e05ecb62642ae2f86cfce8710",
+      "directory": "experiments/2026-12-31/j-recall-generalization",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-j-recall-generalization",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/917d77c4f2560f2e05ecb62642ae2f86cfce8710",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/917d77c4f2560f2e05ecb62642ae2f86cfce8710/experiments/2026-12-31/j-recall-generalization/README.md",
+      "evidence": "Исторические данные",
+      "related": [
+        "B"
+      ],
+      "artifacts": [
+        "results/summary.json",
+        "results/paired.csv",
+        "PROTOCOL.md"
+      ],
+      "sha256": {
+        "PROTOCOL.md": "a549e2f66fa3b89e58417f2cb36eee62e9528039056d7b6cbc1a8d4b15a78a47",
+        "README.md": "aefeccb3997e4acc8ef9c41738a8f5aaa7475642ce9df02426a79b3512093530",
+        "results/paired.csv": "5c0e8e99b03056cdb8e4637789f75bc8148fb91307b577dd7136e21f3b19acb7",
+        "results/summary.json": "b6bc1d03e9a5c61bef5520a35770f6081cbce720492b9eed2ebb52ecd0addbf3"
+      }
+    },
+    {
+      "id": "D",
+      "branch": "research/rca-2026-12-31-d-null",
+      "commit": "877aed980468367069ab1e627e43713f18fa8a1c",
+      "directory": "experiments/2026-12-31/d-null",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-d-null",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/877aed980468367069ab1e627e43713f18fa8a1c",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/877aed980468367069ab1e627e43713f18fa8a1c/experiments/2026-12-31/d-null/README.md",
+      "evidence": "Смешанные данные",
+      "related": [],
+      "artifacts": [
+        "results/summary.json",
+        "results/null_hits.json",
+        "PROTOCOL.md"
+      ],
+      "sha256": {
+        "PROTOCOL.md": "192fe771ac37673ddea5e4ea10d86587b02f029cba9d2af2d487a3cc6171da6e",
+        "README.md": "7e1e1c180d19c3b9cb71fce6186b9d7b07d975aa8477eccc7729e5b4196324dc",
+        "results/null_hits.json": "a27079265b9d9259e048dda3edad397b903604615fad4f72749a3751e929cd26",
+        "results/summary.json": "25e64c8a46a258bff9a4c4f3387193ca67fa34743668a5fc6876bc90e29be0ff"
+      }
+    },
+    {
+      "id": "N",
+      "branch": "research/rca-2026-12-31-n-null-transfer",
+      "commit": "0765ea569e57c85799311697af67cb9a792b2899",
+      "directory": "experiments/2026-12-31/n-null-transfer",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-n-null-transfer",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/0765ea569e57c85799311697af67cb9a792b2899",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/0765ea569e57c85799311697af67cb9a792b2899/experiments/2026-12-31/n-null-transfer/README.md",
+      "evidence": "Исторические данные",
+      "related": [
+        "D"
+      ],
+      "artifacts": [
+        "results/real.json",
+        "PROTOCOL.md"
+      ],
+      "sha256": {
+        "PROTOCOL.md": "8cddf44d25cb3d45b39d56292800784ccf596b39a83c9c90b3c3b2f3d8b555df",
+        "README.md": "f5a8eaf1040d7aaa47ee5ae732174ae22629b3484ff67f1e847c3a0ba9081bfd",
+        "results/real.json": "b5bc98fb90248670457828d528681704dcf96a0561508a80134d24e521f83b61"
+      }
+    },
+    {
+      "id": "P",
+      "branch": "research/rca-2026-12-31-p-error-taxonomy",
+      "commit": "fea69e75e5b64e02ed74e917359a3cea8dbd39c5",
+      "directory": "experiments/2026-12-31/p-error-taxonomy",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-p-error-taxonomy",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/fea69e75e5b64e02ed74e917359a3cea8dbd39c5",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/fea69e75e5b64e02ed74e917359a3cea8dbd39c5/experiments/2026-12-31/p-error-taxonomy/README.md",
+      "evidence": "Повторный анализ",
+      "related": [
+        "A",
+        "B",
+        "D"
+      ],
+      "artifacts": [
+        "results/audit.json",
+        "results/cross.csv"
+      ],
+      "sha256": {
+        "README.md": "7d6192071de66c471c06ac46035d7b91fe504075b5791ec4405c0eee641ce184",
+        "results/audit.json": "b499451d57c1344963c72f287c1b575126f19b5167977a2ecb9b5ff963c6dd69",
+        "results/cross.csv": "8674c9dcaf4b5d7fc5c1b532654582d57393ed9ba1003c85f834bad3e8ba3e74"
+      }
+    },
+    {
+      "id": "Q",
+      "branch": "research/rca-2026-12-31-q-ground-truth",
+      "commit": "4397ad99e1c164728deb8ecfb196c275a5873293",
+      "directory": "experiments/2026-12-31/q-ground-truth",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-q-ground-truth",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/4397ad99e1c164728deb8ecfb196c275a5873293",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/4397ad99e1c164728deb8ecfb196c275a5873293/experiments/2026-12-31/q-ground-truth/README.md",
+      "evidence": "Смешанные данные",
+      "related": [
+        "A",
+        "B",
+        "F"
+      ],
+      "artifacts": [
+        "results/extended.json",
+        "results/snapshots.json",
+        "PLAN.md"
+      ],
+      "sha256": {
+        "PLAN.md": "235cd872b69112ef72bd309a1f3250f6d8b2916049ab49667f517b48b9a99586",
+        "README.md": "ffe2cf67ca7132e12478647b02829589176c9d7929cb02352e37133f8267bc24",
+        "results/extended.json": "22f11880fe6eaf0399c1dcc52decf97c6784001b73f4c65498d87e4d4ead579e",
+        "results/snapshots.json": "f43cd3249df0fbb6ed72c87b99184b3d9ffc46bdb0b9d19b94428aabb3c83f74"
+      }
+    },
+    {
+      "id": "AA",
+      "branch": "research/rca-2026-12-31-aa-label-bounds",
+      "commit": "490a8fd5d06afcb60b99b902a7b334e2651c3478",
+      "directory": "experiments/2026-12-31/aa-label-bounds",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-aa-label-bounds",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/490a8fd5d06afcb60b99b902a7b334e2651c3478",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/490a8fd5d06afcb60b99b902a7b334e2651c3478/experiments/2026-12-31/aa-label-bounds/README.md",
+      "evidence": "Повторный анализ",
+      "related": [
+        "B",
+        "J",
+        "D",
+        "Q"
+      ],
+      "artifacts": [
+        "bounds.csv"
+      ],
+      "sha256": {
+        "README.md": "7cb10a2afb07d34e9dd9748f502790533413cdbd365fd5fd9e98ce742d3be9bf",
+        "bounds.csv": "d22afdab7263bede56a4c1143c8705047fb7be2a726d632350bfb13ec3448ded"
+      }
+    },
+    {
+      "id": "AB",
+      "branch": "research/rca-2026-12-31-ab-tail-analysis",
+      "commit": "58a06372b68a2d0ae8e497e734abe0af70ba5cce",
+      "directory": "experiments/2026-12-31/ab-tail-analysis",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-ab-tail-analysis",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/58a06372b68a2d0ae8e497e734abe0af70ba5cce",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/58a06372b68a2d0ae8e497e734abe0af70ba5cce/experiments/2026-12-31/ab-tail-analysis/README.md",
+      "evidence": "Повторный анализ",
+      "related": [
+        "A",
+        "B",
+        "D",
+        "J",
+        "N",
+        "Q"
+      ],
+      "artifacts": [
+        "stats.json"
+      ],
+      "sha256": {
+        "README.md": "36d4a743d7e1cc61806ffa24483a623e508c2a93d3bd4ef5930373232115d937",
+        "stats.json": "02d326b7049b312cb612a7d23f5fe40b3a1ee94fa6bcbbfaa768ae433882a176"
+      }
+    },
+    {
+      "id": "L",
+      "branch": "research/rca-2026-12-31-l-team-index",
+      "commit": "b31217665a013732d96faeb7987e9d8cbe2d4283",
+      "directory": "experiments/2026-12-31/l-team-index",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-l-team-index",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/b31217665a013732d96faeb7987e9d8cbe2d4283",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/b31217665a013732d96faeb7987e9d8cbe2d4283/experiments/2026-12-31/l-team-index/README.md",
+      "evidence": "Повторный анализ",
+      "related": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F"
+      ],
+      "artifacts": [
+        "diagnostics.json",
+        "paired.csv",
+        "manifest.json"
+      ],
+      "sha256": {
+        "README.md": "32887e4f5e8a6e6c06d48c05a3ece54bbcfcff180b4d0307e2bcf2488aef86a0",
+        "diagnostics.json": "6ed4bbc9a3fb43bd2c29017c3d9d7ebd71841afd655dc235bb6ec5fb94adaa6d",
+        "manifest.json": "51b625c778d2c985756f11e0419d980101418d9c5918e2967797139183e2c591",
+        "paired.csv": "6a13e81a96a19ccfb28feea83c129b785b99af225a093ad09cdf7813bd752358"
+      }
+    },
+    {
+      "id": "C",
+      "branch": "research/rca-2026-12-31-c-edges",
+      "commit": "564b5e1d671d164bb40c04622d97ff604a47c172",
+      "directory": "experiments/2026-12-31/c-edges",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-c-edges",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/564b5e1d671d164bb40c04622d97ff604a47c172",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/564b5e1d671d164bb40c04622d97ff604a47c172/experiments/2026-12-31/c-edges/README.md",
+      "evidence": "Синтетика",
+      "related": [],
+      "artifacts": [
+        "reference.json",
+        "PROTOCOL.md"
+      ],
+      "sha256": {
+        "PROTOCOL.md": "3eee96d381ade6881c4105b62510d9fe96cde8d4f2ccfc8bf16aed522ef70b2f",
+        "README.md": "37f4970402a9555e58dcc68bfbbd4f082c5cdebc8f7d59ea3e9958e2c11558be",
+        "reference.json": "89c6a6b2f962adfc957850e1f96640b0a9afe5683802ccb2b0963bd0a59bfa1d"
+      }
+    },
+    {
+      "id": "F",
+      "branch": "research/rca-2026-12-31-f-harness",
+      "commit": "6a14e8b16b9bea7a99238a123b535d9eab0d0650",
+      "directory": "experiments/2026-12-31/f-harness",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-f-harness",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/6a14e8b16b9bea7a99238a123b535d9eab0d0650",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/6a14e8b16b9bea7a99238a123b535d9eab0d0650/experiments/2026-12-31/f-harness/README.md",
+      "evidence": "Синтетика",
+      "related": [],
+      "artifacts": [
+        "schema.json",
+        "reference/summary.json",
+        "PROTOCOL.md"
+      ],
+      "sha256": {
+        "PROTOCOL.md": "d3b5e48caea65955c34e327c18da8efaff3a27e08cd12db968b18a25b92d6330",
+        "README.md": "7f9a921da1f3874519ca63a16d0ae3ced40d3761435efc14664f11552e6e0c01",
+        "reference/summary.json": "3f908c0d3d9d13fe15de210dd6c30cd3bc94c5eb60efa3303673571a2d2383a8",
+        "schema.json": "cbb17d4bc48ef3acca9b74a8de8b522b836fafb05bdf8707432d996542e8f9ff"
+      }
+    },
+    {
+      "id": "M",
+      "branch": "research/rca-2026-12-31-m-baseline",
+      "commit": "6309cc1dd3b645147a88597a12fe092173577c67",
+      "directory": "experiments/2026-12-31/m-baseline",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-m-baseline",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/6309cc1dd3b645147a88597a12fe092173577c67",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/6309cc1dd3b645147a88597a12fe092173577c67/experiments/2026-12-31/m-baseline/README.md",
+      "evidence": "Синтетика",
+      "related": [],
+      "artifacts": [
+        "results.json",
+        "PROTOCOL.md"
+      ],
+      "sha256": {
+        "PROTOCOL.md": "7886b1295ef5f6b6772097791ea69ecaa9d92f5b2398f610871fd9b57308e6bf",
+        "README.md": "1e7e0f63e220ccec85cd3366f7f5d594d9590ebce673d1c36b2f27b52609b238",
+        "results.json": "434d221fcf9a822d8e2ada57cd0c0e973aa78f4cebebacff8ed6ef1a7efe7feb"
+      }
+    },
+    {
+      "id": "O",
+      "branch": "research/rca-2026-12-31-o-resource-budget",
+      "commit": "f50bc2d9147f0ac9aa03f8e7d7cb5db360338355",
+      "directory": "experiments/2026-12-31/o-resource-budget",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-o-resource-budget",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/f50bc2d9147f0ac9aa03f8e7d7cb5db360338355",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/f50bc2d9147f0ac9aa03f8e7d7cb5db360338355/experiments/2026-12-31/o-resource-budget/README.md",
+      "evidence": "Синтетика",
+      "related": [],
+      "artifacts": [
+        "results/build_summary.csv",
+        "results/query_summary.csv"
+      ],
+      "sha256": {
+        "README.md": "7a79949d5c9dab2b2a4d1aba99d2dfa031c9124aff0cb69ffa46516cd5d798ea",
+        "results/build_summary.csv": "91e6d283406c7dc084b3b3e65ea2e60167b5c3c9d575023775fb9c7b2733b849",
+        "results/query_summary.csv": "65860f141502b1464310f51271751957f93d329966eb8be29ee4cd2907f528a4"
+      }
+    },
+    {
+      "id": "R",
+      "branch": "research/rca-2026-12-31-r-selective",
+      "commit": "98b2cca98715a4f12d79de4b7100adc797ef27cc",
+      "directory": "experiments/2026-12-31/r-selective",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-r-selective",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/98b2cca98715a4f12d79de4b7100adc797ef27cc",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/98b2cca98715a4f12d79de4b7100adc797ef27cc/experiments/2026-12-31/r-selective/README.md",
+      "evidence": "Синтетика",
+      "related": [],
+      "artifacts": [
+        "results/test.json",
+        "PROTOCOL.md"
+      ],
+      "sha256": {
+        "PROTOCOL.md": "9f74a0ad371364c840d7f257a627e836c7cc8c790fa238bc907c57c70a1ae1ef",
+        "README.md": "ba125edca8fc8e256d3b4d4baef38b5be53492e6d0b929d47fb4acfa8b4a172b",
+        "results/test.json": "00f40b874127c7a5ff04a63e0562cc226f1bcf37467925ab715263efd6d7a1c9"
+      }
+    },
+    {
+      "id": "X",
+      "branch": "research/rca-2026-12-31-x-test-doc-index",
+      "commit": "648cb0f702ad10f0f70ae379a5097ed270c14cb6",
+      "directory": "experiments/2026-12-31/x-test-doc-index",
+      "branch_url": "https://github.com/moleus/cpg_rca/tree/research/rca-2026-12-31-x-test-doc-index",
+      "commit_url": "https://github.com/moleus/cpg_rca/commit/648cb0f702ad10f0f70ae379a5097ed270c14cb6",
+      "readme_url": "https://github.com/moleus/cpg_rca/blob/648cb0f702ad10f0f70ae379a5097ed270c14cb6/experiments/2026-12-31/x-test-doc-index/README.md",
+      "evidence": "Синтетика",
+      "related": [],
+      "artifacts": [
+        "metrics.csv"
+      ],
+      "sha256": {
+        "README.md": "416e5ed394a580b5e78294e48543f7c2784f4cf1b732ee995b9cdb1f6231ece6",
+        "metrics.csv": "419dc2b297a5d6b0b95653c777a5411c36c2ac83404b76c21f222b8ff06e156b"
+      }
+    }
+  ]
+}
