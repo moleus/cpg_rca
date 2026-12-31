@@ -1,0 +1,171 @@
+{
+  "J": {
+    "discordant_50": 0,
+    "distinct_release_pairs": 19,
+    "edited": 5,
+    "hits": {
+      "BM25": {
+        "10": 20,
+        "50": 24
+      },
+      "CF_anchor_cap": {
+        "10": 22,
+        "50": 24
+      }
+    },
+    "projects": {
+      "AVRO": 18,
+      "DBCP": 1,
+      "IO": 4,
+      "LUCENE": 1,
+      "POOL": 1,
+      "TIKA": 1,
+      "VFS": 2
+    },
+    "proposals": 30,
+    "rows": 28,
+    "shared_misses_50": 4,
+    "targets": 36,
+    "unambiguous_pair_joins": 28
+  },
+  "J_gains": {
+    "attachment_transition": 2,
+    "both_tag_files_match_jars_lf": 2,
+    "both_tag_files_match_jars_lf_and_svn": 2,
+    "cases": 2,
+    "changed_proposed_method": 2,
+    "current_text_changes_any_arm": 0,
+    "current_text_changes_main_pair": 0,
+    "exact_hunk_in_parent_and_fix": 2,
+    "fix_after_open_by_both_clocks_before_resolution": 2,
+    "fix_ancestor_of_new_tag": 2,
+    "fix_before_attachment": 0,
+    "multiple_issue_commits": 0,
+    "no_executable_method_edit": 0,
+    "old_tag_ancestor_of_parent": 0,
+    "rank_replayed_all_arms": 2,
+    "release_method_eligible": 2,
+    "releases_match_directory_and_jar": 2,
+    "same_old_method_bytes": 2,
+    "same_old_method_lines": 2,
+    "target_frame_at_open": 1,
+    "target_named_at_open": 2,
+    "validated_joint_miss_50": 0
+  },
+  "J_history": {
+    "different_at_read": 5,
+    "distinct_maven_headers_verified": 29,
+    "joined": 28
+  },
+  "J_proposal_control": {
+    "attachment_transition": 0,
+    "both_tag_files_match_jars_lf": 0,
+    "both_tag_files_match_jars_lf_and_svn": 1,
+    "cases": 1,
+    "changed_proposed_method": 0,
+    "current_text_changes_any_arm": 0,
+    "current_text_changes_main_pair": 0,
+    "exact_hunk_in_parent_and_fix": 0,
+    "fix_after_open_by_both_clocks_before_resolution": 1,
+    "fix_ancestor_of_new_tag": 1,
+    "fix_before_attachment": 0,
+    "multiple_issue_commits": 0,
+    "no_executable_method_edit": 1,
+    "old_tag_ancestor_of_parent": 0,
+    "rank_replayed_all_arms": 1,
+    "release_method_eligible": 0,
+    "releases_match_directory_and_jar": 1,
+    "same_old_method_bytes": 0,
+    "same_old_method_lines": 0,
+    "target_frame_at_open": 0,
+    "target_named_at_open": 0,
+    "validated_joint_miss_50": 0
+  },
+  "J_sample": {
+    "attachment_transition": 4,
+    "both_tag_files_match_jars_lf": 3,
+    "both_tag_files_match_jars_lf_and_svn": 4,
+    "cases": 4,
+    "changed_proposed_method": 4,
+    "current_text_changes_any_arm": 1,
+    "current_text_changes_main_pair": 1,
+    "exact_hunk_in_parent_and_fix": 4,
+    "fix_after_open_by_both_clocks_before_resolution": 4,
+    "fix_ancestor_of_new_tag": 4,
+    "fix_before_attachment": 0,
+    "multiple_issue_commits": 1,
+    "no_executable_method_edit": 0,
+    "old_tag_ancestor_of_parent": 0,
+    "rank_replayed_all_arms": 4,
+    "release_method_eligible": 4,
+    "releases_match_directory_and_jar": 4,
+    "same_old_method_bytes": 3,
+    "same_old_method_lines": 4,
+    "target_frame_at_open": 1,
+    "target_named_at_open": 2,
+    "validated_joint_miss_50": 1
+  },
+  "N": {
+    "M5_top10": {
+      "D": 6,
+      "G": 5,
+      "T": 4
+    },
+    "draws": 399,
+    "p": 0.495,
+    "projects": {
+      "ben-manes/caffeine": 2,
+      "jhy/jsoup": 6
+    },
+    "rows": 8,
+    "tail": 197,
+    "targets": 13
+  },
+  "N_conditional_sample": {
+    "all_methods_matched": 4,
+    "cases": 4,
+    "clocks_and_ancestry": 4,
+    "current_tag_at_snapshot": 0,
+    "current_text_differs": 1,
+    "direct_parent": 2,
+    "earlier_method_bytes": 6,
+    "edited_methods": 6,
+    "exact_head_in_push": 0,
+    "exact_pre_open_pr_base": 2,
+    "master_push_in_window": 3,
+    "multi_method": 2,
+    "public_commit_and_methods": 2
+  },
+  "evidence_totals": {
+    "J_old_tag_ancestry": {
+      "failed": 4,
+      "passed": 0,
+      "unknown": 24
+    },
+    "J_release_method": {
+      "failed": 0,
+      "passed": 4,
+      "unknown": 24
+    },
+    "N_formal_release": {
+      "failed": 0,
+      "passed": 0,
+      "unknown": 8
+    },
+    "N_git_clock_and_method_conditional": {
+      "failed": 0,
+      "passed": 4,
+      "unknown": 4
+    },
+    "N_public_sha_and_method_conditional": {
+      "failed": 0,
+      "passed": 2,
+      "unknown": 6
+    }
+  },
+  "opening_overlap": {
+    "cross_project_identical": 0,
+    "cross_project_pairs": 333,
+    "reports": 32
+  }
+}
