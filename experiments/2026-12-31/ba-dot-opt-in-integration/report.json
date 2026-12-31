@@ -1,0 +1,248 @@
+{
+  "release": [
+    {
+      "counts": {
+        "edges": 35431,
+        "entrypoints_error": 0,
+        "entrypoints_ok": 30,
+        "entrypoints_total": 30,
+        "nodes": 5020,
+        "templates": 0
+      },
+      "cpu_s": 133.10462,
+      "cpus": [
+        1
+      ],
+      "dot_bytes": 3056467,
+      "dot_sha256": "9a99edcc41021ef4c8ed443825e3440abf72ddfd7888ed8d663407bb99cb785c",
+      "event_count": 0,
+      "exit_code": 0,
+      "files": 64,
+      "label": "control",
+      "peak_kib": 115624,
+      "python": "3.12.14",
+      "tree_sha256": "93ef0f6e6b3c755c36ec7e954d42db25e6e3366e2dd72b73afeb635dcb63e1b5",
+      "versions": [
+        "3.6.1",
+        "4.0.1",
+        "3.3.2"
+      ],
+      "wall_ns": 133395662077
+    },
+    {
+      "counts": {
+        "edges": 35431,
+        "entrypoints_error": 0,
+        "entrypoints_ok": 30,
+        "entrypoints_total": 30,
+        "nodes": 5020,
+        "templates": 0
+      },
+      "cpu_s": 51.120062,
+      "cpus": [
+        1
+      ],
+      "dot_bytes": 3056467,
+      "dot_sha256": "9a99edcc41021ef4c8ed443825e3440abf72ddfd7888ed8d663407bb99cb785c",
+      "event_count": 1,
+      "exit_code": 0,
+      "files": 64,
+      "label": "on1",
+      "peak_kib": 117572,
+      "python": "3.12.14",
+      "tree_sha256": "93ef0f6e6b3c755c36ec7e954d42db25e6e3366e2dd72b73afeb635dcb63e1b5",
+      "versions": [
+        "3.6.1",
+        "4.0.1",
+        "3.3.2"
+      ],
+      "wall_ns": 51236617823
+    },
+    {
+      "counts": {
+        "edges": 35431,
+        "entrypoints_error": 0,
+        "entrypoints_ok": 30,
+        "entrypoints_total": 30,
+        "nodes": 5020,
+        "templates": 0
+      },
+      "cpu_s": 48.101138,
+      "cpus": [
+        1
+      ],
+      "dot_bytes": 3056467,
+      "dot_sha256": "9a99edcc41021ef4c8ed443825e3440abf72ddfd7888ed8d663407bb99cb785c",
+      "event_count": 1,
+      "exit_code": 0,
+      "files": 64,
+      "label": "on2",
+      "peak_kib": 117572,
+      "python": "3.12.14",
+      "tree_sha256": "93ef0f6e6b3c755c36ec7e954d42db25e6e3366e2dd72b73afeb635dcb63e1b5",
+      "versions": [
+        "3.6.1",
+        "4.0.1",
+        "3.3.2"
+      ],
+      "wall_ns": 48246518536
+    },
+    {
+      "counts": {
+        "edges": 35431,
+        "entrypoints_error": 0,
+        "entrypoints_ok": 30,
+        "entrypoints_total": 30,
+        "nodes": 5020,
+        "templates": 0
+      },
+      "cpu_s": 137.179662,
+      "cpus": [
+        1
+      ],
+      "dot_bytes": 3056467,
+      "dot_sha256": "9a99edcc41021ef4c8ed443825e3440abf72ddfd7888ed8d663407bb99cb785c",
+      "event_count": 0,
+      "exit_code": 0,
+      "files": 64,
+      "label": "off",
+      "peak_kib": 115944,
+      "python": "3.12.14",
+      "tree_sha256": "93ef0f6e6b3c755c36ec7e954d42db25e6e3366e2dd72b73afeb635dcb63e1b5",
+      "versions": [
+        "3.6.1",
+        "4.0.1",
+        "3.3.2"
+      ],
+      "wall_ns": 137434366687
+    }
+  ],
+  "sha256": {
+    "ba/builder.py": "61cce1a411d4681deb2b87d635737bfb9e0b1e5cf1ad6cf754e2715904d82ede",
+    "ba/src/offline/dot.py": "b834573a4c7e6b1c8629aa52e4d35b452d0b2d0d234cae5c6035a9846a0580a4",
+    "base/builder.py": "2108760b9fa246796014c720e8dac3f9f6b420a581e366dbc347dd4625a0a0f3",
+    "integration.patch": "f34e0c70d00584cb92fa02e6065ac62f71850a2592759f10b77202f3c2c3f68d"
+  },
+  "small": [
+    {
+      "cli": {
+        "bad_service": "ValueError",
+        "cli_runs": 4,
+        "diagnostic_sha256": "86def96f1a64d4775ee2fc4c06c5fbbc38fc399d870de3410aa29fa85980d417",
+        "exits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "files": 6,
+        "fsm_states": 3,
+        "fsm_transitions": 2,
+        "opt_in": "guard reason=pinned",
+        "pydot_pyparsing": "4.0.1/3.3.2",
+        "receipt": "ok",
+        "tree_sha256": "b8d588e036dfed2b3bac14d0d0e2f54719b87b67709d8b213a73012a21b006a6"
+      },
+      "loader": {
+        "concurrent": {
+          "calls": {
+            "guard": 24,
+            "stock": 24
+          },
+          "graph_sha256": "40c6cfc847b890115c1831cba7a4c26467e05fd28e963ca6de813cb34f895575",
+          "peak_simultaneous": 1,
+          "rounds": 8,
+          "threads": 6
+        },
+        "differential": {
+          "all_pydot_graphs_sha256": "2013679c82bb84240c2ca6832aff2b22a335323c442abd30434d2f953d20f4e8",
+          "outcomes": {
+            "error": 59,
+            "ok": 32
+          },
+          "repetitions": 2,
+          "sha256": "a59ebbe992edcf11a9f4ae14781c5d81c733265500aa6e935cae96e40d791ac3"
+        },
+        "good_and_late_error": {
+          "guard": 2
+        },
+        "injected_events": [
+          "dot_parse backend=pydot reason=setup_TypeError status=ok",
+          "dot_parse backend=pydot reason=whitespace status=ok",
+          "dot_parse backend=guard reason=pinned status=error exception=RuntimeError"
+        ],
+        "versions": "4.0.1/3.3.2"
+      }
+    },
+    {
+      "cli": {
+        "bad_service": "ValueError",
+        "cli_runs": 4,
+        "diagnostic_sha256": "86def96f1a64d4775ee2fc4c06c5fbbc38fc399d870de3410aa29fa85980d417",
+        "exits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "files": 6,
+        "fsm_states": 3,
+        "fsm_transitions": 2,
+        "opt_in": "pydot reason=version",
+        "pydot_pyparsing": "4.0.1/3.1.2",
+        "receipt": "ok",
+        "tree_sha256": "b8d588e036dfed2b3bac14d0d0e2f54719b87b67709d8b213a73012a21b006a6"
+      },
+      "loader": {
+        "concurrent": {
+          "calls": {
+            "stock": 48
+          },
+          "graph_sha256": "40c6cfc847b890115c1831cba7a4c26467e05fd28e963ca6de813cb34f895575",
+          "peak_simultaneous": 1,
+          "rounds": 8,
+          "threads": 6
+        },
+        "good_and_late_error": {
+          "stock": 2
+        },
+        "versions": "4.0.1/3.1.2"
+      }
+    },
+    {
+      "cli": {
+        "bad_service": "ValueError",
+        "cli_runs": 4,
+        "diagnostic_sha256": "55bcc7e0b3068560649ee695c23f195199ff661591dac6bd7ffef69869657fb0",
+        "exits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "files": 6,
+        "fsm_states": 3,
+        "fsm_transitions": 2,
+        "opt_in": "pydot reason=version",
+        "pydot_pyparsing": "4.0.0/3.3.2",
+        "receipt": "ok",
+        "tree_sha256": "b8d588e036dfed2b3bac14d0d0e2f54719b87b67709d8b213a73012a21b006a6"
+      },
+      "loader": {
+        "concurrent": {
+          "calls": {
+            "stock": 48
+          },
+          "graph_sha256": "40c6cfc847b890115c1831cba7a4c26467e05fd28e963ca6de813cb34f895575",
+          "peak_simultaneous": 1,
+          "rounds": 8,
+          "threads": 6
+        },
+        "good_and_late_error": {
+          "stock": 2
+        },
+        "versions": "4.0.0/3.3.2"
+      }
+    }
+  ]
+}

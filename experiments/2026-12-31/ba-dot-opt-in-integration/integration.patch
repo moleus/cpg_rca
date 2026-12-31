@@ -1,0 +1,171 @@
+diff --git a/builder.py b/builder.py
+--- a/builder.py
++++ b/builder.py
+@@ -8,7 +8,7 @@
+
+ import networkx as nx
+-import pydot
+
+ import src.offline.log as cpg_parser
++from src.offline.dot import parse_graphs
+ from src.offline.entrypoint import EntrypointDetector
+ from src.offline.flow import EntrypointFlow
+@@ -22,8 +22,8 @@
+ # --------------------------------------------------------------------------- #
+
+-def load_cpg(dot_path: Path) -> nx.MultiDiGraph:
++def load_cpg(dot_path: Path, *, fast_dot: bool = False) -> nx.MultiDiGraph:
+     """Читает export.dot и строит networkx.MultiDiGraph."""
+     dot_text = dot_path.read_text(encoding="utf-8")
+-    graphs = pydot.graph_from_dot_data(dot_text)
++    graphs = parse_graphs(dot_text, fast_dot=fast_dot)
+     if not graphs:
+         raise ValueError(f"Не удалось распарсить DOT-файл: {dot_path}")
+@@ -268,5 +268,6 @@
+     max_ddg_depth: int = 5,
+     flow_max_depth: int = 5,
+-    flow_max_paths: int = 50
++    flow_max_paths: int = 50,
++    *, fast_dot: bool = False,
+ ) -> dict:
+     """Полный пайплайн обработки одного сервиса: CPG -> Log Trie + FLOW + FSM."""
+@@ -275,5 +276,5 @@
+     output_dir.mkdir(parents=True, exist_ok=True)
+
+-    graph = load_cpg(dot_path)
++    graph = load_cpg(dot_path, fast_dot=fast_dot)
+     templates, _root = build_log_trie(graph, output_dir, max_ddg_depth=max_ddg_depth)
+
+@@ -313,5 +314,6 @@
+     max_ddg_depth: int = 5,
+     flow_max_depth: int = 5,
+-    flow_max_paths: int = 50
++    flow_max_paths: int = 50,
++    *, fast_dot: bool = False,
+ ) -> list[dict]:
+     """Обходит все сервисы в services_dir и обрабатывает каждый export.dot."""
+@@ -333,5 +335,6 @@
+                 max_ddg_depth=max_ddg_depth,
+                 flow_max_depth=flow_max_depth,
+-                flow_max_paths=flow_max_paths
++                flow_max_paths=flow_max_paths,
++                fast_dot=fast_dot,
+             )
+         except Exception as error:  # noqa: BLE001 - не прерываем обработку остальных сервисов
+@@ -367,4 +370,9 @@
+         help="Обработать только один сервис по имени (иначе — все найденные)",
+     )
++    parser.add_argument(
++        "--fast-dot", action="store_true",
++        help="Ускоренный импорт DOT для pydot 4.0.1 и pyparsing 3.3.2. "
++             "По умолчанию и при несовместимых версиях используется обычный pydot.",
++    )
+     parser.add_argument("--max-ddg-depth", type=int, default=5, help="Глубина DDG для лог-шаблонов")
+     parser.add_argument("--flow-max-depth", type=int, default=5, help="Максимальная глубина FLOW-обхода")
+@@ -391,5 +399,6 @@
+         max_ddg_depth=args.max_ddg_depth,
+         flow_max_depth=args.flow_max_depth,
+-        flow_max_paths=args.flow_max_paths
++        flow_max_paths=args.flow_max_paths,
++        fast_dot=args.fast_dot,
+     )
+
+diff --git a/src/offline/dot.py b/src/offline/dot.py
+new file mode 100644
+--- /dev/null
++++ b/src/offline/dot.py
+@@ -0,0 +1,94 @@
++"""Serialize both pydot paths. The optional grammar is private to this module."""
++import copy
++import logging
++from functools import cache
++from threading import Lock
++
++import pydot
++
++_LOG = logging.getLogger("builder")
++_LOCK = Lock()
++_PINS = ("4.0.1", "3.3.2")
++_SPACE = " \n\t\r"
++
++
++@cache
++def _prepare():
++    """Build the private grammar once, under _LOCK."""
++    import pyparsing as pp
++    from pydot.dot_parser import GraphParser
++
++    # Opt tests its missing-value sentinel by identity.
++    missing = pp.Opt(pp.Empty()).defaultValue
++    grammar = copy.deepcopy(GraphParser.parser, {id(missing): missing})
++    rules = grammar.ignoreExprs
++    if len(rules) != 2 or any(rule.whiteChars != set(_SPACE) for rule in rules):
++        return None, "grammar"
++
++    # One cheap lookahead before the original //, # and /* */ expressions.
++    # No text rewriting and no changes to any class or parser method.
++    guarded = pp.Regex(r"(?=[/#])") + pp.MatchFirst(rules)
++    rule_ids = tuple(map(id, rules))
++    for term in grammar.visit_all():
++        if term.ignoreExprs:
++            if tuple(map(id, term.ignoreExprs)) != rule_ids:
++                return None, "grammar"
++            term.ignoreExprs = [guarded]
++    grammar.streamline()
++    return grammar, "pinned"
++
++
++def _select():
++    import pyparsing as pp
++
++    versions = (getattr(pydot, "__version__", None), getattr(pp, "__version__", None))
++    if versions != _PINS:
++        return None, "version"
++    if pp.ParserElement.DEFAULT_WHITE_CHARS != _SPACE:
++        return None, "whitespace"
++    try:
++        return _prepare()
++    except MemoryError:
++        raise
++    except Exception as exc:
++        # Only preparation may fall back. No input has been consumed yet.
++        return None, f"setup_{type(exc).__name__}"
++
++
++def _guarded_parse(grammar, text):
++    import pyparsing as pp
++
++    try:
++        return list(grammar.parse_string(text))
++    except pp.ParseException as error:
++        # Match pydot 4.0.1 parse_dot_data's stdout and None without retrying.
++        print(error.line)
++        print(" " * (error.column - 1) + "^")
++        print(error)
++        return None
++
++
++def parse_graphs(text: str, *, fast_dot: bool = False):
++    # Even deep copies share parse actions. Lock cold starts, fallback and
++    # ordinary calls together. File I/O and NetworkX conversion stay outside.
++    with _LOCK:
++        if not fast_dot:
++            return pydot.graph_from_dot_data(text)
++
++        grammar, reason = _select()
++        backend = "guard" if grammar is not None else "pydot"
++        try:
++            if grammar is None:
++                graphs = pydot.graph_from_dot_data(text)
++            else:
++                graphs = _guarded_parse(grammar, text)
++        except Exception as exc:
++            _LOG.error("dot_parse backend=%s reason=%s status=error exception=%s",
++                       backend, reason, type(exc).__name__)
++            raise
++        if not graphs:
++            _LOG.error("dot_parse backend=%s reason=%s status=error result=empty", backend, reason)
++        else:
++            report = _LOG.info if grammar is not None else _LOG.warning
++            report("dot_parse backend=%s reason=%s status=ok", backend, reason)
++        return graphs
