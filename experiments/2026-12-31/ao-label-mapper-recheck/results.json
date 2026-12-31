@@ -1,0 +1,552 @@
+{
+  "machine": "x86_64",
+  "python": "3.12.14",
+  "results": {
+    "AA_c30_any50_conditional_range": [
+      0,
+      2
+    ],
+    "B": {
+      "ah_abstained": 2,
+      "ah_direct_projection": {
+        "fn": 1,
+        "fp": 0,
+        "insertion_included": 0,
+        "other_unresolved_included": 0,
+        "predicted": 1,
+        "tp": 1
+      },
+      "ah_raw_direct": {
+        "fn": 1,
+        "fp": 0,
+        "insertion_included": 0,
+        "other_unresolved_included": 0,
+        "predicted": 1,
+        "tp": 1
+      },
+      "ah_status": {
+        "direct": 1,
+        "needs_gap_review": 1,
+        "unknown": 1
+      },
+      "audit_sha256": "a1eb463ce5106b65924d6ed152edd3edefbafca3cfc997496d87059af9449188",
+      "cases": 3,
+      "missed_direct_by_status": {
+        "unknown": 1
+      },
+      "original_outcomes_by_reference": {
+        "direct_only": {
+          "10": {
+            "baseline": 0,
+            "challenger": 0,
+            "losses": 0,
+            "n": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "50": {
+            "baseline": 0,
+            "challenger": 1,
+            "losses": 0,
+            "n": 1,
+            "ties": 0,
+            "wins": 1
+          }
+        },
+        "insertion_only": {
+          "10": {
+            "baseline": 0,
+            "challenger": 1,
+            "losses": 0,
+            "n": 1,
+            "ties": 0,
+            "wins": 1
+          },
+          "50": {
+            "baseline": 0,
+            "challenger": 1,
+            "losses": 0,
+            "n": 1,
+            "ties": 0,
+            "wins": 1
+          }
+        },
+        "mixed": {
+          "10": {
+            "baseline": 0,
+            "challenger": 0,
+            "losses": 0,
+            "n": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "50": {
+            "baseline": 1,
+            "challenger": 1,
+            "losses": 0,
+            "n": 1,
+            "ties": 1,
+            "wins": 0
+          }
+        }
+      },
+      "original_outcomes_same_targets": {
+        "all": {
+          "1": {
+            "baseline": 0,
+            "challenger": 0,
+            "losses": 0,
+            "n": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "10": {
+            "baseline": 0,
+            "challenger": 0,
+            "losses": 0,
+            "n": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "5": {
+            "baseline": 0,
+            "challenger": 0,
+            "losses": 0,
+            "n": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "50": {
+            "baseline": 0,
+            "challenger": 1,
+            "losses": 0,
+            "n": 1,
+            "ties": 0,
+            "wins": 1
+          }
+        },
+        "any": {
+          "1": {
+            "baseline": 0,
+            "challenger": 0,
+            "losses": 0,
+            "n": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "10": {
+            "baseline": 0,
+            "challenger": 0,
+            "losses": 0,
+            "n": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "5": {
+            "baseline": 0,
+            "challenger": 0,
+            "losses": 0,
+            "n": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "50": {
+            "baseline": 0,
+            "challenger": 1,
+            "losses": 0,
+            "n": 1,
+            "ties": 0,
+            "wins": 1
+          }
+        }
+      },
+      "previous": {
+        "fn": 0,
+        "fp": 0,
+        "insertion_included": 2,
+        "other_unresolved_included": 0,
+        "predicted": 4,
+        "tp": 2
+      },
+      "reference_cases": {
+        "direct_only": 1,
+        "insertion_only": 1,
+        "mixed": 1
+      },
+      "reference_methods": {
+        "direct": 2,
+        "insertion": 2,
+        "post_only_signatures": 0
+      }
+    },
+    "J": {
+      "ah_abstained": 18,
+      "ah_direct_projection": {
+        "fn": 11,
+        "fp": 0,
+        "insertion_included": 0,
+        "other_unresolved_included": 0,
+        "predicted": 10,
+        "tp": 10
+      },
+      "ah_raw_direct": {
+        "fn": 7,
+        "fp": 0,
+        "insertion_included": 0,
+        "other_unresolved_included": 0,
+        "predicted": 14,
+        "tp": 14
+      },
+      "ah_status": {
+        "direct": 10,
+        "needs_gap_review": 8,
+        "parse_error": 3,
+        "partial": 1,
+        "unknown": 6
+      },
+      "audit_sha256": "168fda7a1e2d876a07a19c257c2b3dc69a176badc8e0053c12e050fc1ad0f4ca",
+      "cases": 28,
+      "missed_direct_by_status": {
+        "needs_gap_review": 4,
+        "parse_error": 2,
+        "unknown": 5
+      },
+      "original_outcomes_by_reference": {
+        "direct_only": {
+          "10": {
+            "baseline": 12,
+            "challenger": 13,
+            "losses": 0,
+            "n": 16,
+            "ties": 15,
+            "wins": 1
+          },
+          "50": {
+            "baseline": 13,
+            "challenger": 13,
+            "losses": 0,
+            "n": 16,
+            "ties": 16,
+            "wins": 0
+          }
+        },
+        "insertion_only": {
+          "10": {
+            "baseline": 6,
+            "challenger": 7,
+            "losses": 0,
+            "n": 8,
+            "ties": 7,
+            "wins": 1
+          },
+          "50": {
+            "baseline": 7,
+            "challenger": 7,
+            "losses": 0,
+            "n": 8,
+            "ties": 8,
+            "wins": 0
+          }
+        },
+        "mixed": {
+          "10": {
+            "baseline": 0,
+            "challenger": 0,
+            "losses": 0,
+            "n": 2,
+            "ties": 2,
+            "wins": 0
+          },
+          "50": {
+            "baseline": 2,
+            "challenger": 2,
+            "losses": 0,
+            "n": 2,
+            "ties": 2,
+            "wins": 0
+          }
+        },
+        "structural_review": {
+          "10": {
+            "baseline": 2,
+            "challenger": 2,
+            "losses": 0,
+            "n": 2,
+            "ties": 2,
+            "wins": 0
+          },
+          "50": {
+            "baseline": 2,
+            "challenger": 2,
+            "losses": 0,
+            "n": 2,
+            "ties": 2,
+            "wins": 0
+          }
+        }
+      },
+      "original_outcomes_same_targets": {
+        "all": {
+          "1": {
+            "baseline": 3,
+            "challenger": 3,
+            "losses": 0,
+            "n": 10,
+            "ties": 10,
+            "wins": 0
+          },
+          "10": {
+            "baseline": 8,
+            "challenger": 9,
+            "losses": 0,
+            "n": 10,
+            "ties": 9,
+            "wins": 1
+          },
+          "5": {
+            "baseline": 7,
+            "challenger": 7,
+            "losses": 0,
+            "n": 10,
+            "ties": 10,
+            "wins": 0
+          },
+          "50": {
+            "baseline": 9,
+            "challenger": 9,
+            "losses": 0,
+            "n": 10,
+            "ties": 10,
+            "wins": 0
+          }
+        },
+        "any": {
+          "1": {
+            "baseline": 3,
+            "challenger": 3,
+            "losses": 0,
+            "n": 10,
+            "ties": 10,
+            "wins": 0
+          },
+          "10": {
+            "baseline": 8,
+            "challenger": 9,
+            "losses": 0,
+            "n": 10,
+            "ties": 9,
+            "wins": 1
+          },
+          "5": {
+            "baseline": 7,
+            "challenger": 7,
+            "losses": 0,
+            "n": 10,
+            "ties": 10,
+            "wins": 0
+          },
+          "50": {
+            "baseline": 9,
+            "challenger": 9,
+            "losses": 0,
+            "n": 10,
+            "ties": 10,
+            "wins": 0
+          }
+        }
+      },
+      "previous": {
+        "fn": 0,
+        "fp": 0,
+        "insertion_included": 12,
+        "other_unresolved_included": 3,
+        "predicted": 36,
+        "tp": 21
+      },
+      "reference_cases": {
+        "direct_only": 16,
+        "insertion_only": 8,
+        "mixed": 2,
+        "structural_review": 2
+      },
+      "reference_methods": {
+        "direct": 21,
+        "insertion": 12,
+        "post_only_signatures": 2,
+        "removed": 2,
+        "signature_split": 1,
+        "unchanged": 1618
+      }
+    },
+    "authenticated_full_pairs": 0,
+    "cli_loopback": {
+      "accepted": 11,
+      "predictions": "AH direct label loopback, transport control only",
+      "result_sha256": "66e70f44812e0650a1597fd3950998e43da968d6bf454f08e5be15527d7b5fe8",
+      "submitted": 31,
+      "view_sha256": "a7d9f2de0845192520bf7a09cc673c84f3279346ad3fc7510b0eb98d9cfbad42"
+    },
+    "controls": {
+      "legacy_equal": true,
+      "legacy_sha256": "5804bc240bf4b3e5fd071b787a66db5f7c95bfe8abbbbb3eaba1ab80cd997b12",
+      "synthetic": 6
+    },
+    "inputs": {
+      ".diff": {
+        "bytes": 88469,
+        "count": 28,
+        "sha256": "9f7e819dbc57b92b796f7418fcece9e553f7e362ad7b3b9938855524e9d13ac3"
+      },
+      ".jar": {
+        "bytes": 10730812,
+        "count": 29,
+        "sha256": "11cbda4e782cd961398290e17d60eaca963400fecfbc5d2603360763567cda99"
+      },
+      ".src.patch": {
+        "bytes": 3116,
+        "count": 3,
+        "sha256": "46ee51a25525660357fe7af38998656c7921cc0546f1e7b1e4823e9d21a2ee9e"
+      }
+    },
+    "installed": {
+      "align.py": "483671079407e99330c1186f486c36b26897b8fffe96d8154c06660a83a35ea1",
+      "baseline.py": "9efb840aee18f47cc98f0e95c872721f1dec8aebea42edd625f9c3d6a279ded1",
+      "blind.py": "4ebf5382e1653b87969713ab64d434189427e792fc80cc2f7478de89d2b424b4",
+      "common.py": "deaf2bc489b0c146d01283b647bb7fb3d21da9f9f2c3506e9dd69223911269d2",
+      "eval/metrics.py": "216403eda3d78322250ee429df7244f6940f09048563e3aa374383bbcd820289",
+      "java_labels.py": "701f7b5442f7c4a63fdd9861587ca3b90d2a70b4a09f7dd9198b96702916b828",
+      "labels.py": "65f6f71e9ef44c31ef8f5345774cbb4b196cd2657e931b41aaba778943459556",
+      "original_align.py": "5d49f9907e81f8dea0bbbf3301fa00659dc863e7cd59a754aaa8042b2d502e22",
+      "original_labels.py": "5f4f97b827622784085ecc543d44860486203843866d19855d0ed56ccdcd1327",
+      "projection.py": "cff10082ed1d3847b2fd308aec7435ffb4265e4d01f9ccd82ebae303febc6281",
+      "retrieval.py": "f65d1548b650ec32027497786a6840828380be5bb3b1fa3d93f9e90098cee84f"
+    },
+    "order_files": {
+      "B": {
+        "ledgers": 0,
+        "predictions": 0
+      },
+      "J": {
+        "ledgers": 0,
+        "predictions": 0
+      }
+    },
+    "paired_rescore": null,
+    "panel": {
+      "B": {
+        "historical_any": {
+          "10": {
+            "baseline": 28,
+            "challenger": 31,
+            "losses": 0,
+            "n": 41,
+            "ties": 38,
+            "wins": 3
+          },
+          "50": {
+            "baseline": 33,
+            "challenger": 35,
+            "losses": 0,
+            "n": 41,
+            "ties": 39,
+            "wins": 2
+          }
+        },
+        "previous_cases": 41,
+        "previous_labels": 49,
+        "static_unknown_cases": 38,
+        "static_unknown_labels": 45,
+        "unverified_full_rankings": 41
+      },
+      "B_replication": {
+        "historical_any": {
+          "10": {
+            "baseline": 10,
+            "challenger": 10,
+            "losses": 0,
+            "n": 13,
+            "ties": 13,
+            "wins": 0
+          },
+          "50": {
+            "baseline": 10,
+            "challenger": 10,
+            "losses": 0,
+            "n": 13,
+            "ties": 13,
+            "wins": 0
+          }
+        },
+        "previous_cases": 13,
+        "previous_labels": 17,
+        "static_unknown_cases": 13,
+        "static_unknown_labels": 17,
+        "unverified_full_rankings": 13
+      },
+      "J": {
+        "historical_any": {
+          "10": {
+            "baseline": 20,
+            "challenger": 22,
+            "losses": 0,
+            "n": 28,
+            "ties": 26,
+            "wins": 2
+          },
+          "50": {
+            "baseline": 24,
+            "challenger": 24,
+            "losses": 0,
+            "n": 28,
+            "ties": 28,
+            "wins": 0
+          }
+        },
+        "previous_cases": 28,
+        "previous_labels": 36,
+        "static_unknown_cases": 0,
+        "static_unknown_labels": 0,
+        "unverified_full_rankings": 28
+      },
+      "J_proposal": {
+        "historical_any": {
+          "10": {
+            "baseline": 14,
+            "challenger": 18,
+            "losses": 0,
+            "n": 30,
+            "ties": 26,
+            "wins": 4
+          },
+          "50": {
+            "baseline": 24,
+            "challenger": 24,
+            "losses": 0,
+            "n": 30,
+            "ties": 30,
+            "wins": 0
+          }
+        },
+        "previous_cases": 30,
+        "previous_labels": 50,
+        "static_unknown_cases": 30,
+        "static_unknown_labels": 50,
+        "unverified_full_rankings": 30
+      }
+    },
+    "reason": "No complete original prediction orders in the public snapshots."
+  },
+  "runs": [
+    {
+      "hashseed": 17,
+      "seconds": 23.279,
+      "sha256": "ead80ea41c74a95a67adc2b92e4536fdb1eab95429eb1ba8451023862e522864"
+    },
+    {
+      "hashseed": 83,
+      "seconds": 32.088,
+      "sha256": "ead80ea41c74a95a67adc2b92e4536fdb1eab95429eb1ba8451023862e522864"
+    }
+  ],
+  "system": "Linux"
+}
