@@ -1,0 +1,1104 @@
+{
+  "AO": {
+    "audit_sha256": "41e3f6d0e3cf489e97054dbec812c1be627817ef28c5560b97c60d4d1ee9979a",
+    "by_family": {
+      "B": {
+        "anchored": {
+          "cases": 3,
+          "covered": 2,
+          "fn": 1,
+          "fp": 0,
+          "insertions": 1,
+          "tp": 1,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 3,
+          "covered": 1,
+          "fn": 1,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 1,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 3,
+          "covered": 1,
+          "fn": 1,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 1,
+          "uncertain": 0
+        }
+      },
+      "J": {
+        "anchored": {
+          "cases": 28,
+          "covered": 18,
+          "fn": 7,
+          "fp": 0,
+          "insertions": 9,
+          "tp": 14,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 28,
+          "covered": 10,
+          "fn": 11,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 10,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 28,
+          "covered": 11,
+          "fn": 7,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 14,
+          "uncertain": 0
+        }
+      }
+    },
+    "delta_recall": 0.17391304347826086,
+    "misses": [
+      {
+        "count": 4,
+        "reason": "projection",
+        "recovered": true,
+        "state": "needs_gap_review"
+      },
+      {
+        "count": 2,
+        "reason": "unicode_escape",
+        "recovered": false,
+        "state": "parse_error"
+      },
+      {
+        "count": 6,
+        "reason": "unresolved_type",
+        "recovered": false,
+        "state": "unknown"
+      }
+    ],
+    "reference": {
+      "direct": 23,
+      "insertion": 14,
+      "removed": 2,
+      "signature_split": 1,
+      "unchanged": 1618
+    },
+    "scores": {
+      "anchored": {
+        "abstained": 11,
+        "cases": 31,
+        "coverage": 0.645161,
+        "covered": 20,
+        "emitted": 25,
+        "fn": 8,
+        "fp": 0,
+        "insertions": 10,
+        "precision": 0.6,
+        "recall": 0.652174,
+        "tp": 15,
+        "uncertain": 0
+      },
+      "direct": {
+        "abstained": 20,
+        "cases": 31,
+        "coverage": 0.354839,
+        "covered": 11,
+        "emitted": 11,
+        "fn": 12,
+        "fp": 0,
+        "insertions": 0,
+        "precision": 1.0,
+        "recall": 0.478261,
+        "tp": 11,
+        "uncertain": 0
+      },
+      "direct-subset": {
+        "abstained": 19,
+        "cases": 31,
+        "coverage": 0.387097,
+        "covered": 12,
+        "emitted": 15,
+        "fn": 8,
+        "fp": 0,
+        "insertions": 0,
+        "precision": 1.0,
+        "recall": 0.652174,
+        "tp": 15,
+        "uncertain": 0
+      }
+    },
+    "states": {
+      "direct": 11,
+      "needs_gap_review": 9,
+      "parse_error": 3,
+      "partial": 1,
+      "unknown": 7
+    },
+    "views_sha256": "33a85ad583e0af2216540348c1ae613e307d32541ac8afdeb13aa815cd15f2f2"
+  },
+  "git": "git version 2.56.1",
+  "holdout": {
+    "audit_sha256": "21e7f84dbe9a6ac0e16161d6773db88b5ae642d287702fb59773ff2f80c7ba34",
+    "by_family": {
+      "anonymous": {
+        "anchored": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        }
+      },
+      "constructor": {
+        "anchored": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 4,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 4,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 4,
+          "uncertain": 0
+        }
+      },
+      "field_body": {
+        "anchored": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        }
+      },
+      "header_body": {
+        "anchored": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        }
+      },
+      "insertion_empty": {
+        "anchored": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 4,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        }
+      },
+      "insertion_only": {
+        "anchored": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 4,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        }
+      },
+      "local": {
+        "anchored": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        }
+      },
+      "mixed_files": {
+        "anchored": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 4,
+          "tp": 4,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 4,
+          "uncertain": 0
+        }
+      },
+      "mixed_multiple": {
+        "anchored": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 4,
+          "tp": 8,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 8,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 8,
+          "uncertain": 0
+        }
+      },
+      "mixed_named": {
+        "anchored": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 4,
+          "tp": 4,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 4,
+          "uncertain": 0
+        }
+      },
+      "mixed_overload": {
+        "anchored": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 4,
+          "tp": 4,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 4,
+          "uncertain": 0
+        }
+      },
+      "move_owner": {
+        "anchored": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        }
+      },
+      "named_nested": {
+        "anchored": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 4,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 4,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 4,
+          "uncertain": 0
+        }
+      },
+      "new_overload": {
+        "anchored": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        }
+      },
+      "overload_exact": {
+        "anchored": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 4,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 4,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 4,
+          "uncertain": 0
+        }
+      },
+      "rename": {
+        "anchored": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        }
+      },
+      "rename_peer": {
+        "anchored": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 4,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        }
+      },
+      "same_body_mixed": {
+        "anchored": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 4,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 4,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 4,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 4,
+          "uncertain": 0
+        }
+      },
+      "signature": {
+        "anchored": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        }
+      },
+      "trivia": {
+        "anchored": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 4,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        }
+      }
+    },
+    "delta_recall": 0.3333333333333333,
+    "misses": [
+      {
+        "count": 20,
+        "reason": "projection",
+        "recovered": true,
+        "state": "needs_gap_review"
+      },
+      {
+        "count": 24,
+        "reason": "projection",
+        "recovered": false,
+        "state": "partial"
+      }
+    ],
+    "reference": {
+      "ambiguous": 32,
+      "direct": 60,
+      "insertion": 56,
+      "unchanged": 16
+    },
+    "scores": {
+      "anchored": {
+        "abstained": 40,
+        "cases": 80,
+        "coverage": 0.5,
+        "covered": 40,
+        "emitted": 60,
+        "fn": 24,
+        "fp": 0,
+        "insertions": 24,
+        "precision": 0.6,
+        "recall": 0.6,
+        "tp": 36,
+        "uncertain": 0
+      },
+      "direct": {
+        "abstained": 64,
+        "cases": 80,
+        "coverage": 0.2,
+        "covered": 16,
+        "emitted": 16,
+        "fn": 44,
+        "fp": 0,
+        "insertions": 0,
+        "precision": 1.0,
+        "recall": 0.266667,
+        "tp": 16,
+        "uncertain": 0
+      },
+      "direct-subset": {
+        "abstained": 48,
+        "cases": 80,
+        "coverage": 0.4,
+        "covered": 32,
+        "emitted": 36,
+        "fn": 24,
+        "fp": 0,
+        "insertions": 0,
+        "precision": 1.0,
+        "recall": 0.6,
+        "tp": 36,
+        "uncertain": 0
+      }
+    },
+    "states": {
+      "direct": 16,
+      "needs_gap_review": 24,
+      "no_body_change": 4,
+      "partial": 32,
+      "unknown": 4
+    },
+    "views_sha256": "990bcf40c7e478fc84b9e32a918637e4be58c019a671b0e32fdb51b85ad5a6cd"
+  },
+  "installed": {
+    "bridge": "81188fffb5ac921161653e844639cfbaf73cd187053d61d6624c98c0a3871db4",
+    "pre": {
+      "align.py": "483671079407e99330c1186f486c36b26897b8fffe96d8154c06660a83a35ea1",
+      "baseline.py": "9efb840aee18f47cc98f0e95c872721f1dec8aebea42edd625f9c3d6a279ded1",
+      "blind.py": "4ebf5382e1653b87969713ab64d434189427e792fc80cc2f7478de89d2b424b4",
+      "bridge.py": "72969f136e9b7806cbf1542175b45fc324cbee3e14842e79086ba463296bfe8c",
+      "cases.py": "ba6ecac2a06a7d04eb23329ac35077c29597eaf1dc1fdc4424f6102ae604a3e3",
+      "common.py": "deaf2bc489b0c146d01283b647bb7fb3d21da9f9f2c3506e9dd69223911269d2",
+      "corpus.py": "75dd0d4204d93a8a55746df0e0528c487d3e8c3460a9a56bacd4040d8fe5d08a",
+      "eval/metrics.py": "216403eda3d78322250ee429df7244f6940f09048563e3aa374383bbcd820289",
+      "inputs.py": "4e07c9a71f923ca706e928d39ded9c1c2ebd955ddfffa21a121bad89b1591ca8",
+      "java_labels.py": "701f7b5442f7c4a63fdd9861587ca3b90d2a70b4a09f7dd9198b96702916b828",
+      "labels.py": "65f6f71e9ef44c31ef8f5345774cbb4b196cd2657e931b41aaba778943459556",
+      "original_align.py": "5d49f9907e81f8dea0bbbf3301fa00659dc863e7cd59a754aaa8042b2d502e22",
+      "original_labels.py": "5f4f97b827622784085ecc543d44860486203843866d19855d0ed56ccdcd1327",
+      "projection.py": "cff10082ed1d3847b2fd308aec7435ffb4265e4d01f9ccd82ebae303febc6281",
+      "reference.py": "d722be1b4611e18b9906d7f0da45b8608dab0a472044782156f948c27c0c4c4d",
+      "retrieval.py": "f65d1548b650ec32027497786a6840828380be5bb3b1fa3d93f9e90098cee84f",
+      "test_labels.py": "d7779f1aaede05e50b3d1a8366ed77d96008c8e97f796d48561a268304eb84ce"
+    },
+    "projection": "415fb92970c996bc21d403c8c28a8a82acf854c5dfc706a5b9bfb21a4173a403"
+  },
+  "packages": {
+    "javalang": "0.13.0",
+    "six": "1.17.0",
+    "tree-sitter": "0.25.2",
+    "tree-sitter-java": "0.23.5"
+  },
+  "python": "3.12.14",
+  "repeat_sha256": [
+    "a9f8f86aa9e640e3a5bb5651564144fe1ec9640f22c878f85fe9ee3415388f5e",
+    "a9f8f86aa9e640e3a5bb5651564144fe1ec9640f22c878f85fe9ee3415388f5e",
+    "a9f8f86aa9e640e3a5bb5651564144fe1ec9640f22c878f85fe9ee3415388f5e"
+  ],
+  "sources": {
+    ".diff": {
+      "count": 28,
+      "sha256": "9f7e819dbc57b92b796f7418fcece9e553f7e362ad7b3b9938855524e9d13ac3"
+    },
+    ".jar": {
+      "count": 29,
+      "sha256": "11cbda4e782cd961398290e17d60eaca963400fecfbc5d2603360763567cda99"
+    },
+    ".src.patch": {
+      "count": 3,
+      "sha256": "46ee51a25525660357fe7af38998656c7921cc0546f1e7b1e4823e9d21a2ee9e"
+    }
+  },
+  "train": {
+    "audit_sha256": "ba35b5b8949883368d8c1e457611428e0abdc5b3cc097cc569bc4dd4b2f73039",
+    "by_family": {
+      "direct": {
+        "anchored": {
+          "cases": 1,
+          "covered": 1,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 1,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 1,
+          "covered": 1,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 1,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 1,
+          "covered": 1,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 1,
+          "uncertain": 0
+        }
+      },
+      "gap": {
+        "anchored": {
+          "cases": 1,
+          "covered": 1,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 1,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 1,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 1,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        }
+      },
+      "header": {
+        "anchored": {
+          "cases": 1,
+          "covered": 0,
+          "fn": 1,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 1,
+          "covered": 0,
+          "fn": 1,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 1,
+          "covered": 0,
+          "fn": 1,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        }
+      },
+      "mixed": {
+        "anchored": {
+          "cases": 1,
+          "covered": 1,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 1,
+          "tp": 1,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 1,
+          "covered": 0,
+          "fn": 1,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 1,
+          "covered": 1,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 1,
+          "uncertain": 0
+        }
+      },
+      "rename": {
+        "anchored": {
+          "cases": 1,
+          "covered": 0,
+          "fn": 1,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 1,
+          "covered": 0,
+          "fn": 1,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 1,
+          "covered": 0,
+          "fn": 1,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        }
+      },
+      "trivia": {
+        "anchored": {
+          "cases": 1,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct": {
+          "cases": 1,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        },
+        "direct-subset": {
+          "cases": 1,
+          "covered": 0,
+          "fn": 0,
+          "fp": 0,
+          "insertions": 0,
+          "tp": 0,
+          "uncertain": 0
+        }
+      }
+    },
+    "delta_recall": 0.25,
+    "misses": [
+      {
+        "count": 1,
+        "reason": "projection",
+        "recovered": true,
+        "state": "needs_gap_review"
+      },
+      {
+        "count": 2,
+        "reason": "projection",
+        "recovered": false,
+        "state": "partial"
+      }
+    ],
+    "reference": {
+      "ambiguous": 1,
+      "direct": 4,
+      "insertion": 3,
+      "unchanged": 1
+    },
+    "scores": {
+      "anchored": {
+        "abstained": 3,
+        "cases": 6,
+        "coverage": 0.5,
+        "covered": 3,
+        "emitted": 4,
+        "fn": 2,
+        "fp": 0,
+        "insertions": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "tp": 2,
+        "uncertain": 0
+      },
+      "direct": {
+        "abstained": 5,
+        "cases": 6,
+        "coverage": 0.166667,
+        "covered": 1,
+        "emitted": 1,
+        "fn": 3,
+        "fp": 0,
+        "insertions": 0,
+        "precision": 1.0,
+        "recall": 0.25,
+        "tp": 1,
+        "uncertain": 0
+      },
+      "direct-subset": {
+        "abstained": 4,
+        "cases": 6,
+        "coverage": 0.333333,
+        "covered": 2,
+        "emitted": 2,
+        "fn": 2,
+        "fp": 0,
+        "insertions": 0,
+        "precision": 1.0,
+        "recall": 0.5,
+        "tp": 2,
+        "uncertain": 0
+      }
+    },
+    "states": {
+      "direct": 1,
+      "needs_gap_review": 2,
+      "no_body_change": 1,
+      "partial": 2
+    },
+    "views_sha256": "f1e1bdabfa8464fd36e2bf6e9ebfddfae0d7db38c851e4d536d586b77efbdf17"
+  }
+}
