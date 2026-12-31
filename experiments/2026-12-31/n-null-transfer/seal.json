@@ -1,0 +1,11 @@
+{
+  "seal": "bee3e2be4808449f3cdedf47df914e6a6f6e16979d4f4e60d4a575b1c3cfa8d2",
+  "events": "798deb0cb8970d60a423c39c5451c059981c69c82b8bf4b5e7928d9f6f90f2fc",
+  "reports": 161,
+  "snapshots": 112,
+  "code": {
+    "inputs.py": "faa9d7c0a79f6f44fe993ae64a036ebdc01dc3e7bae2ea826887c5bddbbf9d50",
+    "freeze.py": "b989fddfd5235e076202c5fbb43b8c642d2a5ee0493c953582e2aaf2918a5473",
+    "PROTOCOL.md": "8cddf44d25cb3d45b39d56292800784ccf596b39a83c9c90b3c3b2f3d8b555df"
+  }
+}
