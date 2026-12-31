@@ -1,0 +1,1196 @@
+{
+  "java": [
+    "openjdk version \"21.0.13\" 2026-10-20",
+    "OpenJDK Runtime Environment (build 21.0.13+9-1-deb13u2-Debian)"
+  ],
+  "python": "3.12.14",
+  "architecture": "x86_64",
+  "classpath_sha256": "255891732cd062df51ee10a959a94c16edab7d4774b360dc8c89f48c53207f41",
+  "runs": {
+    "fixture": {
+      "forward": {
+        "source_sha256": "b9833559a77460658b7924a79fd366c6d1b6171ced74ade76b8fb6b201743043",
+        "files": 3,
+        "creation_sha256": "1d154e74b2e6f3e7a046506d3df0593bab9c2891f140b3ee7b501c4fe90ec1e8",
+        "compile_ms": 709.64,
+        "compile_rss_kib": 81228,
+        "parse_ms": 6009.67,
+        "parse_rss_kib": 497428,
+        "frontend_sha256": "77a3b025754b70c043d8fbff26be5ab235cdf59dddcb000b5a14108f3158d780",
+        "export_ms": 1878.5,
+        "export_rss_kib": 174160,
+        "graphson_sha256": "184a6d2ec9ee20579e2b2ac648824c9bcb5a9af06c3cdf453275a1cdac382919",
+        "graphson_bytes": 1136294,
+        "nodes": 327,
+        "edges": 1075,
+        "decode_ms": 20.018,
+        "calls": 23,
+        "source_nodes": 186,
+        "source_edges": 737,
+        "parallel_excess": 4,
+        "bad_parents": 0
+      }
+    },
+    "csv": {
+      "forward": {
+        "source_sha256": "ba6dbc28e57731888eed74bd37f8d9add8d3214b302527b4166d96d152c9094e",
+        "files": 12,
+        "creation_sha256": "94f1192fb1bf1031ac1b6fab1021914c9c3fab17efb5d26268ed3458f0a67bdd",
+        "compile_ms": 1560.07,
+        "compile_rss_kib": 154024,
+        "parse_ms": 7988.53,
+        "parse_rss_kib": 548332,
+        "frontend_sha256": "919e97f7962f7d9f0cf736e0a411705d025204bf6741f3087935c7cc76187470",
+        "export_ms": 5140.59,
+        "export_rss_kib": 281300,
+        "graphson_sha256": "159418ded7e22ba48f2fcf93a397fdc9b65bb05bc2c19818d7e92dbb4113e916",
+        "graphson_bytes": 69387404,
+        "nodes": 12293,
+        "edges": 86938,
+        "decode_ms": 2072.006,
+        "calls": 2795,
+        "source_nodes": 10496,
+        "source_edges": 72838,
+        "parallel_excess": 158,
+        "bad_parents": 0
+      }
+    }
+  },
+  "comparisons": {
+    "fixture": {
+      "base": {
+        "strict_key": {
+          "collision_keys": 0,
+          "left_ambiguous": 0,
+          "right_ambiguous": 0,
+          "candidate": 186,
+          "payload_or_parent_veto": 0,
+          "edit_veto": 0
+        },
+        "mapped": 186,
+        "edges": 737,
+        "calls": 23,
+        "same_node_id": 186,
+        "same_call_id": 23,
+        "old_unmapped": 141,
+        "new_unmapped": 141,
+        "old_edges_unmapped": 338,
+        "new_edges_unmapped": 338,
+        "graphson_size_delta": -259,
+        "graphson_byte_diffs": 732343,
+        "map_ms": 2.28,
+        "map_plus_edges_ms": 3.063,
+        "timings_ms": [
+          [
+            2.4,
+            3.175
+          ],
+          [
+            2.21,
+            3.063
+          ],
+          [
+            2.172,
+            2.95
+          ],
+          [
+            2.458,
+            3.221
+          ],
+          [
+            2.28,
+            3.03
+          ]
+        ],
+        "untouched": {
+          "files": 3,
+          "source_nodes": 186,
+          "source_edges": 737,
+          "new_source_nodes": 186,
+          "new_source_edges": 737,
+          "reference_nodes": 186,
+          "reference_edges": 737,
+          "reference_collisions": {
+            "collision_keys": 0,
+            "left_ambiguous": 0,
+            "right_ambiguous": 0
+          },
+          "reference_calls": 23,
+          "reference_equal_including_order": 186,
+          "strict": {
+            "correct": 186,
+            "false": 0,
+            "abstain": 0,
+            "correct_edges": 737,
+            "correct_calls": 23
+          },
+          "raw": {
+            "correct": 186,
+            "false": 0,
+            "abstain": 0,
+            "correct_edges": 737,
+            "correct_calls": 23
+          }
+        },
+        "lineage": {
+          "reference_nodes": 152,
+          "reference_calls": 23,
+          "ambiguous": {
+            "collision_keys": 11,
+            "left_ambiguous": 28,
+            "right_ambiguous": 28
+          },
+          "raw": {
+            "nodes": {
+              "correct": 152,
+              "false": 0,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 23,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "position": {
+            "nodes": {
+              "correct": 152,
+              "false": 0,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 23,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "strict": {
+            "nodes": {
+              "correct": 152,
+              "false": 0,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 23,
+              "false": 0,
+              "abstain": 0
+            }
+          }
+        },
+        "numeric": {
+          "changed_or_missing": {},
+          "exact_old_payloads": 327,
+          "common_raw_endpoint_edges": 1075,
+          "common_raw_edges_including_export_id": 1043
+        },
+        "weak": {
+          "collision_keys": 30,
+          "left_ambiguous": 126,
+          "right_ambiguous": 126
+        },
+        "tagged": {
+          "nested": {
+            "raw": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "position": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "strict": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "overload": {
+            "raw": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "position": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "strict": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "duplicate": {
+            "raw": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "position": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "strict": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "target": {
+            "raw": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "position": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "strict": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "anonymous": {
+            "raw": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "position": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "strict": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            }
+          }
+        }
+      },
+      "rank": {
+        "strict_key": {
+          "collision_keys": 0,
+          "left_ambiguous": 0,
+          "right_ambiguous": 0,
+          "candidate": 186,
+          "payload_or_parent_veto": 0,
+          "edit_veto": 0
+        },
+        "mapped": 186,
+        "edges": 737,
+        "calls": 23,
+        "same_node_id": 8,
+        "same_call_id": 0,
+        "old_unmapped": 141,
+        "new_unmapped": 141,
+        "old_edges_unmapped": 338,
+        "new_edges_unmapped": 338,
+        "graphson_size_delta": 0,
+        "graphson_byte_diffs": 616958,
+        "map_ms": 2.044,
+        "map_plus_edges_ms": 2.848,
+        "timings_ms": [
+          [
+            2.505,
+            3.164
+          ],
+          [
+            1.924,
+            2.666
+          ],
+          [
+            2.0,
+            2.737
+          ],
+          [
+            2.044,
+            2.848
+          ],
+          [
+            2.209,
+            2.889
+          ]
+        ],
+        "untouched": {
+          "files": 3,
+          "source_nodes": 186,
+          "source_edges": 737,
+          "new_source_nodes": 186,
+          "new_source_edges": 737,
+          "reference_nodes": 186,
+          "reference_edges": 737,
+          "reference_collisions": {
+            "collision_keys": 0,
+            "left_ambiguous": 0,
+            "right_ambiguous": 0
+          },
+          "reference_calls": 23,
+          "reference_equal_including_order": 186,
+          "strict": {
+            "correct": 186,
+            "false": 0,
+            "abstain": 0,
+            "correct_edges": 737,
+            "correct_calls": 23
+          },
+          "raw": {
+            "correct": 8,
+            "false": 178,
+            "abstain": 0,
+            "correct_edges": 14,
+            "correct_calls": 0
+          }
+        },
+        "lineage": {
+          "reference_nodes": 152,
+          "reference_calls": 23,
+          "ambiguous": {
+            "collision_keys": 11,
+            "left_ambiguous": 28,
+            "right_ambiguous": 28
+          },
+          "raw": {
+            "nodes": {
+              "correct": 6,
+              "false": 146,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 0,
+              "false": 23,
+              "abstain": 0
+            }
+          },
+          "position": {
+            "nodes": {
+              "correct": 152,
+              "false": 0,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 23,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "strict": {
+            "nodes": {
+              "correct": 152,
+              "false": 0,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 23,
+              "false": 0,
+              "abstain": 0
+            }
+          }
+        },
+        "numeric": {
+          "changed_or_missing": {
+            "BINDING": 2,
+            "BLOCK": 20,
+            "CALL": 23,
+            "FILE": 2,
+            "IDENTIFIER": 11,
+            "LITERAL": 12,
+            "METHOD": 21,
+            "METHOD_PARAMETER_IN": 16,
+            "METHOD_PARAMETER_OUT": 16,
+            "METHOD_RETURN": 18,
+            "MODIFIER": 30,
+            "NAMESPACE_BLOCK": 2,
+            "RETURN": 3,
+            "TYPE_DECL": 2
+          },
+          "exact_old_payloads": 149,
+          "common_raw_endpoint_edges": 509,
+          "common_raw_edges_including_export_id": 275
+        },
+        "weak": {
+          "collision_keys": 30,
+          "left_ambiguous": 126,
+          "right_ambiguous": 126
+        },
+        "tagged": {
+          "nested": {
+            "raw": {
+              "correct": 0,
+              "false": 2,
+              "abstain": 0
+            },
+            "position": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "strict": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "overload": {
+            "raw": {
+              "correct": 0,
+              "false": 2,
+              "abstain": 0
+            },
+            "position": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "strict": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "duplicate": {
+            "raw": {
+              "correct": 0,
+              "false": 2,
+              "abstain": 0
+            },
+            "position": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "strict": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "target": {
+            "raw": {
+              "correct": 0,
+              "false": 2,
+              "abstain": 0
+            },
+            "position": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "strict": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "anonymous": {
+            "raw": {
+              "correct": 0,
+              "false": 2,
+              "abstain": 0
+            },
+            "position": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "strict": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            }
+          }
+        }
+      },
+      "rank2": {
+        "strict_key": {
+          "collision_keys": 0,
+          "left_ambiguous": 0,
+          "right_ambiguous": 0,
+          "candidate": 186,
+          "payload_or_parent_veto": 0,
+          "edit_veto": 0
+        },
+        "mapped": 186,
+        "edges": 737,
+        "calls": 23,
+        "same_node_id": 8,
+        "same_call_id": 0,
+        "old_unmapped": 141,
+        "new_unmapped": 141,
+        "old_edges_unmapped": 338,
+        "new_edges_unmapped": 338,
+        "graphson_size_delta": 0,
+        "graphson_byte_diffs": 618158,
+        "map_ms": 2.002,
+        "map_plus_edges_ms": 2.67,
+        "timings_ms": [
+          [
+            2.501,
+            3.195
+          ],
+          [
+            2.002,
+            2.67
+          ],
+          [
+            1.986,
+            2.623
+          ],
+          [
+            1.95,
+            2.636
+          ],
+          [
+            2.015,
+            2.681
+          ]
+        ],
+        "untouched": {
+          "files": 3,
+          "source_nodes": 186,
+          "source_edges": 737,
+          "new_source_nodes": 186,
+          "new_source_edges": 737,
+          "reference_nodes": 186,
+          "reference_edges": 737,
+          "reference_collisions": {
+            "collision_keys": 0,
+            "left_ambiguous": 0,
+            "right_ambiguous": 0
+          },
+          "reference_calls": 23,
+          "reference_equal_including_order": 186,
+          "strict": {
+            "correct": 186,
+            "false": 0,
+            "abstain": 0,
+            "correct_edges": 737,
+            "correct_calls": 23
+          },
+          "raw": {
+            "correct": 8,
+            "false": 178,
+            "abstain": 0,
+            "correct_edges": 14,
+            "correct_calls": 0
+          }
+        },
+        "lineage": {
+          "reference_nodes": 152,
+          "reference_calls": 23,
+          "ambiguous": {
+            "collision_keys": 11,
+            "left_ambiguous": 28,
+            "right_ambiguous": 28
+          },
+          "raw": {
+            "nodes": {
+              "correct": 6,
+              "false": 146,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 0,
+              "false": 23,
+              "abstain": 0
+            }
+          },
+          "position": {
+            "nodes": {
+              "correct": 152,
+              "false": 0,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 23,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "strict": {
+            "nodes": {
+              "correct": 152,
+              "false": 0,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 23,
+              "false": 0,
+              "abstain": 0
+            }
+          }
+        },
+        "numeric": {
+          "changed_or_missing": {
+            "BINDING": 2,
+            "BLOCK": 20,
+            "CALL": 23,
+            "FILE": 2,
+            "IDENTIFIER": 11,
+            "LITERAL": 12,
+            "METHOD": 21,
+            "METHOD_PARAMETER_IN": 16,
+            "METHOD_PARAMETER_OUT": 16,
+            "METHOD_RETURN": 18,
+            "MODIFIER": 30,
+            "NAMESPACE_BLOCK": 2,
+            "RETURN": 3,
+            "TYPE_DECL": 2
+          },
+          "exact_old_payloads": 149,
+          "common_raw_endpoint_edges": 509,
+          "common_raw_edges_including_export_id": 270
+        },
+        "weak": {
+          "collision_keys": 30,
+          "left_ambiguous": 126,
+          "right_ambiguous": 126
+        },
+        "tagged": {
+          "nested": {
+            "raw": {
+              "correct": 0,
+              "false": 2,
+              "abstain": 0
+            },
+            "position": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "strict": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "overload": {
+            "raw": {
+              "correct": 0,
+              "false": 2,
+              "abstain": 0
+            },
+            "position": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "strict": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "duplicate": {
+            "raw": {
+              "correct": 0,
+              "false": 2,
+              "abstain": 0
+            },
+            "position": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "strict": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "target": {
+            "raw": {
+              "correct": 0,
+              "false": 2,
+              "abstain": 0
+            },
+            "position": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "strict": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "anonymous": {
+            "raw": {
+              "correct": 0,
+              "false": 2,
+              "abstain": 0
+            },
+            "position": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            },
+            "strict": {
+              "correct": 2,
+              "false": 0,
+              "abstain": 0
+            }
+          }
+        }
+      }
+    },
+    "csv": {
+      "base": {
+        "strict_key": {
+          "collision_keys": 0,
+          "left_ambiguous": 0,
+          "right_ambiguous": 0,
+          "candidate": 10496,
+          "payload_or_parent_veto": 0,
+          "edit_veto": 0
+        },
+        "mapped": 10496,
+        "edges": 72838,
+        "calls": 2795,
+        "same_node_id": 10496,
+        "same_call_id": 2795,
+        "old_unmapped": 1797,
+        "new_unmapped": 1797,
+        "old_edges_unmapped": 14100,
+        "new_edges_unmapped": 14100,
+        "graphson_size_delta": -2457,
+        "graphson_byte_diffs": 46661985,
+        "map_ms": 297.146,
+        "map_plus_edges_ms": 405.486,
+        "timings_ms": [
+          [
+            250.195,
+            360.338
+          ],
+          [
+            245.557,
+            356.857
+          ],
+          [
+            297.146,
+            405.486
+          ],
+          [
+            491.214,
+            625.876
+          ],
+          [
+            319.925,
+            432.301
+          ]
+        ],
+        "untouched": {
+          "files": 12,
+          "source_nodes": 10496,
+          "source_edges": 72838,
+          "new_source_nodes": 10496,
+          "new_source_edges": 72838,
+          "reference_nodes": 10496,
+          "reference_edges": 72838,
+          "reference_collisions": {
+            "collision_keys": 0,
+            "left_ambiguous": 0,
+            "right_ambiguous": 0
+          },
+          "reference_calls": 2795,
+          "reference_equal_including_order": 10496,
+          "strict": {
+            "correct": 10496,
+            "false": 0,
+            "abstain": 0,
+            "correct_edges": 72838,
+            "correct_calls": 2795
+          },
+          "raw": {
+            "correct": 10496,
+            "false": 0,
+            "abstain": 0,
+            "correct_edges": 72838,
+            "correct_calls": 2795
+          }
+        },
+        "lineage": {
+          "reference_nodes": 9179,
+          "reference_calls": 2696,
+          "ambiguous": {
+            "collision_keys": 493,
+            "left_ambiguous": 1204,
+            "right_ambiguous": 1204
+          },
+          "raw": {
+            "nodes": {
+              "correct": 9179,
+              "false": 0,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 2696,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "position": {
+            "nodes": {
+              "correct": 9179,
+              "false": 0,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 2696,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "strict": {
+            "nodes": {
+              "correct": 9179,
+              "false": 0,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 2696,
+              "false": 0,
+              "abstain": 0
+            }
+          }
+        },
+        "numeric": {
+          "changed_or_missing": {},
+          "exact_old_payloads": 12293,
+          "common_raw_endpoint_edges": 86938,
+          "common_raw_edges_including_export_id": 73327
+        },
+        "weak": {
+          "collision_keys": 1077,
+          "left_ambiguous": 7550,
+          "right_ambiguous": 7550
+        }
+      },
+      "rank": {
+        "strict_key": {
+          "collision_keys": 0,
+          "left_ambiguous": 0,
+          "right_ambiguous": 0,
+          "candidate": 10496,
+          "payload_or_parent_veto": 0,
+          "edit_veto": 0
+        },
+        "mapped": 10496,
+        "edges": 72838,
+        "calls": 2795,
+        "same_node_id": 15,
+        "same_call_id": 0,
+        "old_unmapped": 1797,
+        "new_unmapped": 1797,
+        "old_edges_unmapped": 14100,
+        "new_edges_unmapped": 14100,
+        "graphson_size_delta": 1,
+        "graphson_byte_diffs": 53742251,
+        "map_ms": 245.912,
+        "map_plus_edges_ms": 367.503,
+        "timings_ms": [
+          [
+            245.912,
+            367.503
+          ],
+          [
+            225.289,
+            321.963
+          ],
+          [
+            364.823,
+            478.498
+          ],
+          [
+            219.189,
+            322.226
+          ],
+          [
+            272.046,
+            380.677
+          ]
+        ],
+        "untouched": {
+          "files": 12,
+          "source_nodes": 10496,
+          "source_edges": 72838,
+          "new_source_nodes": 10496,
+          "new_source_edges": 72838,
+          "reference_nodes": 10496,
+          "reference_edges": 72838,
+          "reference_collisions": {
+            "collision_keys": 0,
+            "left_ambiguous": 0,
+            "right_ambiguous": 0
+          },
+          "reference_calls": 2795,
+          "reference_equal_including_order": 10496,
+          "strict": {
+            "correct": 10496,
+            "false": 0,
+            "abstain": 0,
+            "correct_edges": 72838,
+            "correct_calls": 2795
+          },
+          "raw": {
+            "correct": 15,
+            "false": 10481,
+            "abstain": 0,
+            "correct_edges": 8,
+            "correct_calls": 0
+          }
+        },
+        "lineage": {
+          "reference_nodes": 9179,
+          "reference_calls": 2696,
+          "ambiguous": {
+            "collision_keys": 493,
+            "left_ambiguous": 1204,
+            "right_ambiguous": 1204
+          },
+          "raw": {
+            "nodes": {
+              "correct": 4,
+              "false": 9175,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 0,
+              "false": 2696,
+              "abstain": 0
+            }
+          },
+          "position": {
+            "nodes": {
+              "correct": 9179,
+              "false": 0,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 2696,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "strict": {
+            "nodes": {
+              "correct": 9179,
+              "false": 0,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 2696,
+              "false": 0,
+              "abstain": 0
+            }
+          }
+        },
+        "numeric": {
+          "changed_or_missing": {
+            "ANNOTATION": 65,
+            "ANNOTATION_LITERAL": 4,
+            "ANNOTATION_PARAMETER_ASSIGN": 4,
+            "BINDING": 529,
+            "BLOCK": 599,
+            "CALL": 2795,
+            "CLOSURE_BINDING": 4,
+            "CONTROL_STRUCTURE": 259,
+            "FIELD_IDENTIFIER": 840,
+            "FILE": 12,
+            "IDENTIFIER": 2086,
+            "IMPORT": 104,
+            "JUMP_TARGET": 24,
+            "LITERAL": 435,
+            "LOCAL": 190,
+            "MEMBER": 153,
+            "METHOD": 421,
+            "METHOD_PARAMETER_IN": 656,
+            "METHOD_PARAMETER_OUT": 656,
+            "METHOD_REF": 5,
+            "METHOD_RETURN": 276,
+            "MODIFIER": 839,
+            "NAMESPACE_BLOCK": 12,
+            "RETURN": 240,
+            "TYPE_DECL": 21,
+            "TYPE_REF": 305
+          },
+          "exact_old_payloads": 759,
+          "common_raw_endpoint_edges": 7153,
+          "common_raw_edges_including_export_id": 1950
+        },
+        "weak": {
+          "collision_keys": 1077,
+          "left_ambiguous": 7550,
+          "right_ambiguous": 7550
+        }
+      },
+      "rank2": {
+        "strict_key": {
+          "collision_keys": 0,
+          "left_ambiguous": 0,
+          "right_ambiguous": 0,
+          "candidate": 10496,
+          "payload_or_parent_veto": 0,
+          "edit_veto": 0
+        },
+        "mapped": 10496,
+        "edges": 72838,
+        "calls": 2795,
+        "same_node_id": 15,
+        "same_call_id": 0,
+        "old_unmapped": 1797,
+        "new_unmapped": 1797,
+        "old_edges_unmapped": 14100,
+        "new_edges_unmapped": 14100,
+        "graphson_size_delta": 1,
+        "graphson_byte_diffs": 53739885,
+        "map_ms": 254.161,
+        "map_plus_edges_ms": 383.702,
+        "timings_ms": [
+          [
+            254.161,
+            467.349
+          ],
+          [
+            273.786,
+            387.187
+          ],
+          [
+            234.517,
+            374.823
+          ],
+          [
+            272.72,
+            383.702
+          ],
+          [
+            199.856,
+            317.139
+          ]
+        ],
+        "untouched": {
+          "files": 12,
+          "source_nodes": 10496,
+          "source_edges": 72838,
+          "new_source_nodes": 10496,
+          "new_source_edges": 72838,
+          "reference_nodes": 10496,
+          "reference_edges": 72838,
+          "reference_collisions": {
+            "collision_keys": 0,
+            "left_ambiguous": 0,
+            "right_ambiguous": 0
+          },
+          "reference_calls": 2795,
+          "reference_equal_including_order": 10496,
+          "strict": {
+            "correct": 10496,
+            "false": 0,
+            "abstain": 0,
+            "correct_edges": 72838,
+            "correct_calls": 2795
+          },
+          "raw": {
+            "correct": 15,
+            "false": 10481,
+            "abstain": 0,
+            "correct_edges": 8,
+            "correct_calls": 0
+          }
+        },
+        "lineage": {
+          "reference_nodes": 9179,
+          "reference_calls": 2696,
+          "ambiguous": {
+            "collision_keys": 493,
+            "left_ambiguous": 1204,
+            "right_ambiguous": 1204
+          },
+          "raw": {
+            "nodes": {
+              "correct": 4,
+              "false": 9175,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 0,
+              "false": 2696,
+              "abstain": 0
+            }
+          },
+          "position": {
+            "nodes": {
+              "correct": 9179,
+              "false": 0,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 2696,
+              "false": 0,
+              "abstain": 0
+            }
+          },
+          "strict": {
+            "nodes": {
+              "correct": 9179,
+              "false": 0,
+              "abstain": 0
+            },
+            "calls": {
+              "correct": 2696,
+              "false": 0,
+              "abstain": 0
+            }
+          }
+        },
+        "numeric": {
+          "changed_or_missing": {
+            "ANNOTATION": 65,
+            "ANNOTATION_LITERAL": 4,
+            "ANNOTATION_PARAMETER_ASSIGN": 4,
+            "BINDING": 529,
+            "BLOCK": 599,
+            "CALL": 2795,
+            "CLOSURE_BINDING": 4,
+            "CONTROL_STRUCTURE": 259,
+            "FIELD_IDENTIFIER": 840,
+            "FILE": 12,
+            "IDENTIFIER": 2086,
+            "IMPORT": 104,
+            "JUMP_TARGET": 24,
+            "LITERAL": 435,
+            "LOCAL": 190,
+            "MEMBER": 153,
+            "METHOD": 421,
+            "METHOD_PARAMETER_IN": 656,
+            "METHOD_PARAMETER_OUT": 656,
+            "METHOD_REF": 5,
+            "METHOD_RETURN": 276,
+            "MODIFIER": 839,
+            "NAMESPACE_BLOCK": 12,
+            "RETURN": 240,
+            "TYPE_DECL": 21,
+            "TYPE_REF": 305
+          },
+          "exact_old_payloads": 759,
+          "common_raw_endpoint_edges": 7153,
+          "common_raw_edges_including_export_id": 1944
+        },
+        "weak": {
+          "collision_keys": 1077,
+          "left_ambiguous": 7550,
+          "right_ambiguous": 7550
+        }
+      }
+    }
+  }
+}
