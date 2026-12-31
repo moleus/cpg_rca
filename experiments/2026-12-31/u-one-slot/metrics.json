@@ -1,0 +1,2545 @@
+{
+  "closures_sha256": "22a0fbd266d544372215b5eb9459e13ee5d2296a5f0385d32cad05fd04285727",
+  "events_sha256": "c36ea10c775e9fb38c6e8fb30e9f73b2e1346bb950f61bca7cb78a183d521b15",
+  "flow": {
+    "EsotericSoftware/kryo": {
+      "ambiguous_or_outside": 4,
+      "clock_guard": 4,
+      "eligible": 8,
+      "no_main_java": 6,
+      "no_unique_safe_closure": 436,
+      "not_modifications": 2,
+      "old_blob_mismatch": 10,
+      "opened": 484,
+      "over_cap": 6,
+      "selected": 30,
+      "text_guard": 8
+    },
+    "brettwooldridge/HikariCP": {
+      "ambiguous_or_outside": 8,
+      "ancestry_guard": 8,
+      "clock_guard": 9,
+      "eligible": 11,
+      "no_main_java": 2,
+      "no_unique_safe_closure": 1510,
+      "old_blob_mismatch": 9,
+      "opened": 1596,
+      "over_cap": 10,
+      "selected": 30,
+      "text_guard": 29
+    },
+    "classgraph/classgraph": {
+      "ambiguous_or_outside": 5,
+      "clock_guard": 8,
+      "no_unique_safe_closure": 253,
+      "old_blob_mismatch": 6,
+      "opened": 274,
+      "over_cap": 0,
+      "selected": 11,
+      "text_guard": 2
+    },
+    "codeborne/selenide": {
+      "ambiguous_or_outside": 9,
+      "clock_guard": 11,
+      "eligible": 2,
+      "no_unique_safe_closure": 411,
+      "not_modifications": 3,
+      "old_blob_mismatch": 7,
+      "opened": 449,
+      "over_cap": 0,
+      "selected": 21,
+      "text_guard": 6
+    },
+    "jknack/handlebars.java": {
+      "clock_guard": 3,
+      "no_unique_safe_closure": 421,
+      "opened": 424,
+      "over_cap": 0,
+      "selected": 0
+    },
+    "junit-team/junit4": {
+      "ambiguous_or_outside": 5,
+      "eligible": 8,
+      "no_main_java": 4,
+      "no_unique_safe_closure": 203,
+      "old_blob_mismatch": 2,
+      "opened": 228,
+      "over_cap": 0,
+      "selected": 19,
+      "text_guard": 6
+    },
+    "square/javapoet": {
+      "ambiguous_or_outside": 1,
+      "clock_guard": 2,
+      "no_unique_safe_closure": 340,
+      "old_blob_mismatch": 3,
+      "opened": 347,
+      "over_cap": 0,
+      "selected": 4,
+      "text_guard": 1
+    },
+    "xerial/sqlite-jdbc": {
+      "ambiguous_or_outside": 6,
+      "clock_guard": 16,
+      "eligible": 7,
+      "no_main_java": 5,
+      "no_unique_safe_closure": 476,
+      "old_blob_mismatch": 12,
+      "opened": 582,
+      "over_cap": 35,
+      "selected": 30,
+      "text_guard": 25
+    }
+  },
+  "fork_sha256": "05049dc4e2f84fa821122007662fd26f69cb96331ee7f91d00bcf1b3965fab6e",
+  "fork_stats": {
+    "mapped": 127220,
+    "methods": 127220
+  },
+  "graph_stats": {
+    "ast": 92628,
+    "files": 11281,
+    "fullname": 109195,
+    "joern": 184776,
+    "mapped": 126778,
+    "methods": 127220,
+    "parse_errors": 0
+  },
+  "manifest_sha256": "2956893fd4430a56a882a592671c2ed750a7beb0b6118e91c09eaa585ee9d7ff",
+  "pooled": {
+    "all": {
+      "arms": {
+        "ast": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 5,
+          "gains": 0,
+          "hits": 30,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 5,
+          "misses_with_reachable_target": 1,
+          "new_slots": 30,
+          "new_unlabelled": 30,
+          "swapped_cases": 30,
+          "targets": 38
+        },
+        "class": {
+          "added_targets": 2,
+          "cluster_95_pp": [
+            0.0,
+            8.824
+          ],
+          "delta_pp": 2.778,
+          "fallback": 10,
+          "gains": 1,
+          "hits": 31,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 6,
+          "misses_with_reachable_target": 2,
+          "new_slots": 22,
+          "new_unlabelled": 20,
+          "swapped_cases": 22,
+          "targets": 40
+        },
+        "exact_first": {
+          "added_targets": 2,
+          "cluster_95_pp": [
+            -6.977,
+            0.0
+          ],
+          "delta_pp": -2.778,
+          "gains": 0,
+          "hits": 29,
+          "losses": 1,
+          "lost_targets": 5,
+          "new_slots": 782,
+          "new_unlabelled": 780,
+          "swapped_cases": 29,
+          "targets": 35
+        },
+        "fork": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 2,
+          "gains": 0,
+          "hits": 30,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 6,
+          "misses_with_reachable_target": 3,
+          "new_slots": 34,
+          "new_unlabelled": 34,
+          "swapped_cases": 34,
+          "targets": 38
+        },
+        "fullname": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 5,
+          "gains": 0,
+          "hits": 30,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 5,
+          "misses_with_reachable_target": 1,
+          "new_slots": 31,
+          "new_unlabelled": 31,
+          "swapped_cases": 31,
+          "targets": 38
+        },
+        "joern": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 5,
+          "gains": 0,
+          "hits": 30,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 5,
+          "misses_with_reachable_target": 1,
+          "new_slots": 30,
+          "new_unlabelled": 30,
+          "swapped_cases": 30,
+          "targets": 38
+        },
+        "symbol": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 7,
+          "gains": 0,
+          "hits": 30,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 6,
+          "misses_with_reachable_target": 2,
+          "new_slots": 27,
+          "new_unlabelled": 27,
+          "swapped_cases": 27,
+          "targets": 38
+        },
+        "text": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 30,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 0,
+          "new_unlabelled": 0,
+          "swapped_cases": 0,
+          "targets": 38
+        }
+      },
+      "joern_vs": {
+        "ast": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 30,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 20,
+          "new_unlabelled": 20,
+          "swapped_cases": 20,
+          "targets": 38
+        },
+        "fork": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 30,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 28,
+          "new_unlabelled": 28,
+          "swapped_cases": 28,
+          "targets": 38
+        },
+        "fullname": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 30,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 14,
+          "new_unlabelled": 14,
+          "swapped_cases": 14,
+          "targets": 38
+        },
+        "symbol": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 30,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 31,
+          "new_unlabelled": 31,
+          "swapped_cases": 31,
+          "targets": 38
+        }
+      },
+      "reports": 36,
+      "snapshots": 34,
+      "targets": 50,
+      "text49_hits": 30,
+      "years": [
+        2015,
+        2024
+      ]
+    },
+    "closed_24h": {
+      "arms": {
+        "ast": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 2,
+          "gains": 0,
+          "hits": 27,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 4,
+          "misses_with_reachable_target": 1,
+          "new_slots": 28,
+          "new_unlabelled": 28,
+          "swapped_cases": 28,
+          "targets": 35
+        },
+        "class": {
+          "added_targets": 2,
+          "cluster_95_pp": [
+            0.0,
+            9.302
+          ],
+          "delta_pp": 3.226,
+          "fallback": 9,
+          "gains": 1,
+          "hits": 28,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 4,
+          "misses_with_reachable_target": 2,
+          "new_slots": 18,
+          "new_unlabelled": 16,
+          "swapped_cases": 18,
+          "targets": 37
+        },
+        "exact_first": {
+          "added_targets": 2,
+          "cluster_95_pp": [
+            -7.5,
+            0.0
+          ],
+          "delta_pp": -3.226,
+          "gains": 0,
+          "hits": 26,
+          "losses": 1,
+          "lost_targets": 5,
+          "new_slots": 658,
+          "new_unlabelled": 656,
+          "swapped_cases": 25,
+          "targets": 32
+        },
+        "fork": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 27,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 4,
+          "misses_with_reachable_target": 3,
+          "new_slots": 30,
+          "new_unlabelled": 30,
+          "swapped_cases": 30,
+          "targets": 35
+        },
+        "fullname": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 2,
+          "gains": 0,
+          "hits": 27,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 4,
+          "misses_with_reachable_target": 1,
+          "new_slots": 29,
+          "new_unlabelled": 29,
+          "swapped_cases": 29,
+          "targets": 35
+        },
+        "joern": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 2,
+          "gains": 0,
+          "hits": 27,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 4,
+          "misses_with_reachable_target": 1,
+          "new_slots": 28,
+          "new_unlabelled": 28,
+          "swapped_cases": 28,
+          "targets": 35
+        },
+        "symbol": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 6,
+          "gains": 0,
+          "hits": 27,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 4,
+          "misses_with_reachable_target": 2,
+          "new_slots": 23,
+          "new_unlabelled": 23,
+          "swapped_cases": 23,
+          "targets": 35
+        },
+        "text": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 27,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 0,
+          "new_unlabelled": 0,
+          "swapped_cases": 0,
+          "targets": 35
+        }
+      },
+      "joern_vs": {
+        "ast": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 27,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 18,
+          "new_unlabelled": 18,
+          "swapped_cases": 18,
+          "targets": 35
+        },
+        "fork": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 27,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 25,
+          "new_unlabelled": 25,
+          "swapped_cases": 25,
+          "targets": 35
+        },
+        "fullname": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 27,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 13,
+          "new_unlabelled": 13,
+          "swapped_cases": 13,
+          "targets": 35
+        },
+        "symbol": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 27,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 27,
+          "new_unlabelled": 27,
+          "swapped_cases": 27,
+          "targets": 35
+        }
+      },
+      "reports": 31,
+      "snapshots": 29,
+      "targets": 43,
+      "text49_hits": 27,
+      "years": [
+        2015,
+        2024
+      ]
+    },
+    "fix_keyword": {
+      "arms": {
+        "ast": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 4,
+          "gains": 0,
+          "hits": 19,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 4,
+          "misses_with_reachable_target": 0,
+          "new_slots": 19,
+          "new_unlabelled": 19,
+          "swapped_cases": 19,
+          "targets": 24
+        },
+        "class": {
+          "added_targets": 1,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 6,
+          "gains": 0,
+          "hits": 19,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 5,
+          "misses_with_reachable_target": 1,
+          "new_slots": 15,
+          "new_unlabelled": 14,
+          "swapped_cases": 15,
+          "targets": 25
+        },
+        "exact_first": {
+          "added_targets": 1,
+          "cluster_95_pp": [
+            -8.0,
+            0.0
+          ],
+          "delta_pp": -4.167,
+          "gains": 0,
+          "hits": 18,
+          "losses": 1,
+          "lost_targets": 4,
+          "new_slots": 477,
+          "new_unlabelled": 476,
+          "swapped_cases": 18,
+          "targets": 21
+        },
+        "fork": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 2,
+          "gains": 0,
+          "hits": 19,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 5,
+          "misses_with_reachable_target": 2,
+          "new_slots": 22,
+          "new_unlabelled": 22,
+          "swapped_cases": 22,
+          "targets": 24
+        },
+        "fullname": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 3,
+          "gains": 0,
+          "hits": 19,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 4,
+          "misses_with_reachable_target": 0,
+          "new_slots": 21,
+          "new_unlabelled": 21,
+          "swapped_cases": 21,
+          "targets": 24
+        },
+        "joern": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 3,
+          "gains": 0,
+          "hits": 19,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 4,
+          "misses_with_reachable_target": 0,
+          "new_slots": 20,
+          "new_unlabelled": 20,
+          "swapped_cases": 20,
+          "targets": 24
+        },
+        "symbol": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 6,
+          "gains": 0,
+          "hits": 19,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 5,
+          "misses_with_reachable_target": 1,
+          "new_slots": 16,
+          "new_unlabelled": 16,
+          "swapped_cases": 16,
+          "targets": 24
+        },
+        "text": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 19,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 0,
+          "new_unlabelled": 0,
+          "swapped_cases": 0,
+          "targets": 24
+        }
+      },
+      "joern_vs": {
+        "ast": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 19,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 12,
+          "new_unlabelled": 12,
+          "swapped_cases": 12,
+          "targets": 24
+        },
+        "fork": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 19,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 18,
+          "new_unlabelled": 18,
+          "swapped_cases": 18,
+          "targets": 24
+        },
+        "fullname": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 19,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 9,
+          "new_unlabelled": 9,
+          "swapped_cases": 9,
+          "targets": 24
+        },
+        "symbol": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 19,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 21,
+          "new_unlabelled": 21,
+          "swapped_cases": 21,
+          "targets": 24
+        }
+      },
+      "reports": 24,
+      "snapshots": 23,
+      "targets": 32,
+      "text49_hits": 19,
+      "years": [
+        2015,
+        2020
+      ]
+    },
+    "fix_no_gap": {
+      "arms": {
+        "ast": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 4,
+          "gains": 0,
+          "hits": 14,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 2,
+          "misses_with_reachable_target": 0,
+          "new_slots": 12,
+          "new_unlabelled": 12,
+          "swapped_cases": 12,
+          "targets": 17
+        },
+        "class": {
+          "added_targets": 1,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 6,
+          "gains": 0,
+          "hits": 14,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 0,
+          "new_slots": 10,
+          "new_unlabelled": 9,
+          "swapped_cases": 10,
+          "targets": 18
+        },
+        "exact_first": {
+          "added_targets": 1,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 14,
+          "losses": 0,
+          "lost_targets": 1,
+          "new_slots": 309,
+          "new_unlabelled": 308,
+          "swapped_cases": 11,
+          "targets": 17
+        },
+        "fork": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 2,
+          "gains": 0,
+          "hits": 14,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 1,
+          "new_slots": 15,
+          "new_unlabelled": 15,
+          "swapped_cases": 15,
+          "targets": 17
+        },
+        "fullname": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 3,
+          "gains": 0,
+          "hits": 14,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 2,
+          "misses_with_reachable_target": 0,
+          "new_slots": 14,
+          "new_unlabelled": 14,
+          "swapped_cases": 14,
+          "targets": 17
+        },
+        "joern": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 3,
+          "gains": 0,
+          "hits": 14,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 2,
+          "misses_with_reachable_target": 0,
+          "new_slots": 13,
+          "new_unlabelled": 13,
+          "swapped_cases": 13,
+          "targets": 17
+        },
+        "symbol": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 6,
+          "gains": 0,
+          "hits": 14,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 0,
+          "new_slots": 9,
+          "new_unlabelled": 9,
+          "swapped_cases": 9,
+          "targets": 17
+        },
+        "text": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 14,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 0,
+          "new_unlabelled": 0,
+          "swapped_cases": 0,
+          "targets": 17
+        }
+      },
+      "joern_vs": {
+        "ast": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 14,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 7,
+          "new_unlabelled": 7,
+          "swapped_cases": 7,
+          "targets": 17
+        },
+        "fork": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 14,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 11,
+          "new_unlabelled": 11,
+          "swapped_cases": 11,
+          "targets": 17
+        },
+        "fullname": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 14,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 6,
+          "new_unlabelled": 6,
+          "swapped_cases": 6,
+          "targets": 17
+        },
+        "symbol": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 14,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 14,
+          "new_unlabelled": 14,
+          "swapped_cases": 14,
+          "targets": 17
+        }
+      },
+      "reports": 17,
+      "snapshots": 16,
+      "targets": 22,
+      "text49_hits": 14,
+      "years": [
+        2015,
+        2020
+      ]
+    },
+    "no_gap": {
+      "arms": {
+        "ast": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 5,
+          "gains": 0,
+          "hits": 20,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 2,
+          "misses_with_reachable_target": 0,
+          "new_slots": 17,
+          "new_unlabelled": 17,
+          "swapped_cases": 17,
+          "targets": 25
+        },
+        "class": {
+          "added_targets": 1,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 8,
+          "gains": 0,
+          "hits": 20,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 0,
+          "new_slots": 14,
+          "new_unlabelled": 13,
+          "swapped_cases": 14,
+          "targets": 26
+        },
+        "exact_first": {
+          "added_targets": 1,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 20,
+          "losses": 0,
+          "lost_targets": 1,
+          "new_slots": 448,
+          "new_unlabelled": 447,
+          "swapped_cases": 17,
+          "targets": 25
+        },
+        "fork": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 2,
+          "gains": 0,
+          "hits": 20,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 1,
+          "new_slots": 21,
+          "new_unlabelled": 21,
+          "swapped_cases": 21,
+          "targets": 25
+        },
+        "fullname": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 4,
+          "gains": 0,
+          "hits": 20,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 2,
+          "misses_with_reachable_target": 0,
+          "new_slots": 19,
+          "new_unlabelled": 19,
+          "swapped_cases": 19,
+          "targets": 25
+        },
+        "joern": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 4,
+          "gains": 0,
+          "hits": 20,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 2,
+          "misses_with_reachable_target": 0,
+          "new_slots": 18,
+          "new_unlabelled": 18,
+          "swapped_cases": 18,
+          "targets": 25
+        },
+        "symbol": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 6,
+          "gains": 0,
+          "hits": 20,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 0,
+          "new_slots": 15,
+          "new_unlabelled": 15,
+          "swapped_cases": 15,
+          "targets": 25
+        },
+        "text": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 20,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 0,
+          "new_unlabelled": 0,
+          "swapped_cases": 0,
+          "targets": 25
+        }
+      },
+      "joern_vs": {
+        "ast": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 20,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 10,
+          "new_unlabelled": 10,
+          "swapped_cases": 10,
+          "targets": 25
+        },
+        "fork": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 20,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 17,
+          "new_unlabelled": 17,
+          "swapped_cases": 17,
+          "targets": 25
+        },
+        "fullname": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 20,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 9,
+          "new_unlabelled": 9,
+          "swapped_cases": 9,
+          "targets": 25
+        },
+        "symbol": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 20,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 19,
+          "new_unlabelled": 19,
+          "swapped_cases": 19,
+          "targets": 25
+        }
+      },
+      "reports": 23,
+      "snapshots": 22,
+      "targets": 30,
+      "text49_hits": 20,
+      "years": [
+        2015,
+        2024
+      ]
+    },
+    "same_parent": {
+      "arms": {
+        "ast": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 2,
+          "gains": 0,
+          "hits": 15,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 1,
+          "new_slots": 16,
+          "new_unlabelled": 16,
+          "swapped_cases": 16,
+          "targets": 17
+        },
+        "class": {
+          "added_targets": 2,
+          "cluster_95_pp": [
+            0.0,
+            20.0
+          ],
+          "delta_pp": 5.556,
+          "fallback": 7,
+          "gains": 1,
+          "hits": 16,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 2,
+          "new_slots": 8,
+          "new_unlabelled": 6,
+          "swapped_cases": 8,
+          "targets": 19
+        },
+        "exact_first": {
+          "added_targets": 1,
+          "cluster_95_pp": [
+            -12.0,
+            0.0
+          ],
+          "delta_pp": -5.556,
+          "gains": 0,
+          "hits": 14,
+          "losses": 1,
+          "lost_targets": 3,
+          "new_slots": 353,
+          "new_unlabelled": 352,
+          "swapped_cases": 14,
+          "targets": 15
+        },
+        "fork": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 2,
+          "gains": 0,
+          "hits": 15,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 2,
+          "new_slots": 16,
+          "new_unlabelled": 16,
+          "swapped_cases": 16,
+          "targets": 17
+        },
+        "fullname": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 2,
+          "gains": 0,
+          "hits": 15,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 1,
+          "new_slots": 16,
+          "new_unlabelled": 16,
+          "swapped_cases": 16,
+          "targets": 17
+        },
+        "joern": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 2,
+          "gains": 0,
+          "hits": 15,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 1,
+          "new_slots": 16,
+          "new_unlabelled": 16,
+          "swapped_cases": 16,
+          "targets": 17
+        },
+        "symbol": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "fallback": 4,
+          "gains": 0,
+          "hits": 15,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 2,
+          "new_slots": 13,
+          "new_unlabelled": 13,
+          "swapped_cases": 13,
+          "targets": 17
+        },
+        "text": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 15,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 0,
+          "new_unlabelled": 0,
+          "swapped_cases": 0,
+          "targets": 17
+        }
+      },
+      "joern_vs": {
+        "ast": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 15,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 8,
+          "new_unlabelled": 8,
+          "swapped_cases": 8,
+          "targets": 17
+        },
+        "fork": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 15,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 16,
+          "new_unlabelled": 16,
+          "swapped_cases": 16,
+          "targets": 17
+        },
+        "fullname": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 15,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 6,
+          "new_unlabelled": 6,
+          "swapped_cases": 6,
+          "targets": 17
+        },
+        "symbol": {
+          "added_targets": 0,
+          "cluster_95_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 15,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 16,
+          "new_unlabelled": 16,
+          "swapped_cases": 16,
+          "targets": 17
+        }
+      },
+      "reports": 18,
+      "snapshots": 18,
+      "targets": 22,
+      "text49_hits": 15,
+      "years": [
+        2015,
+        2024
+      ]
+    }
+  },
+  "predictions_sha256": "16744c6b07a6936bc7728639ef82736141afe9e544175425696639c97eb9becd",
+  "projects": {
+    "EsotericSoftware/kryo": {
+      "arms": {
+        "ast": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 0,
+          "gains": 0,
+          "hits": 5,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 1,
+          "new_slots": 8,
+          "new_unlabelled": 8,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 8,
+          "targets": 8
+        },
+        "class": {
+          "added_targets": 1,
+          "delta_pp": 12.5,
+          "fallback": 0,
+          "gains": 1,
+          "hits": 6,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 2,
+          "new_slots": 7,
+          "new_unlabelled": 6,
+          "paired_95_pp": [
+            -42.018,
+            57.545
+          ],
+          "swapped_cases": 7,
+          "targets": 9
+        },
+        "exact_first": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 5,
+          "losses": 0,
+          "lost_targets": 1,
+          "new_slots": 278,
+          "new_unlabelled": 278,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 8,
+          "targets": 7
+        },
+        "fork": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 0,
+          "gains": 0,
+          "hits": 5,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 3,
+          "new_slots": 8,
+          "new_unlabelled": 8,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 8,
+          "targets": 8
+        },
+        "fullname": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 5,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 1,
+          "new_slots": 7,
+          "new_unlabelled": 7,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 7,
+          "targets": 8
+        },
+        "joern": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 5,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 1,
+          "new_slots": 7,
+          "new_unlabelled": 7,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 7,
+          "targets": 8
+        },
+        "symbol": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 0,
+          "gains": 0,
+          "hits": 5,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 3,
+          "misses_with_reachable_target": 2,
+          "new_slots": 7,
+          "new_unlabelled": 7,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 7,
+          "targets": 8
+        },
+        "text": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 5,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 0,
+          "new_unlabelled": 0,
+          "swapped_cases": 0,
+          "targets": 8
+        }
+      },
+      "joern_vs": {
+        "ast": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 5,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 3,
+          "new_unlabelled": 3,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 3,
+          "targets": 8
+        },
+        "fork": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 5,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 6,
+          "new_unlabelled": 6,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 6,
+          "targets": 8
+        },
+        "fullname": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 5,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 2,
+          "new_unlabelled": 2,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 2,
+          "targets": 8
+        },
+        "symbol": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 5,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 6,
+          "new_unlabelled": 6,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 6,
+          "targets": 8
+        }
+      },
+      "reports": 8,
+      "snapshots": 7,
+      "targets": 13,
+      "text49_hits": 5,
+      "years": [
+        2015,
+        2019
+      ]
+    },
+    "brettwooldridge/HikariCP": {
+      "arms": {
+        "ast": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 11,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 0,
+          "misses_with_reachable_target": 0,
+          "new_slots": 9,
+          "new_unlabelled": 9,
+          "paired_95_pp": [
+            -32.858,
+            32.858
+          ],
+          "swapped_cases": 9,
+          "targets": 14
+        },
+        "class": {
+          "added_targets": 1,
+          "delta_pp": 0.0,
+          "fallback": 3,
+          "gains": 0,
+          "hits": 11,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 0,
+          "misses_with_reachable_target": 0,
+          "new_slots": 5,
+          "new_unlabelled": 4,
+          "paired_95_pp": [
+            -32.858,
+            32.858
+          ],
+          "swapped_cases": 5,
+          "targets": 15
+        },
+        "exact_first": {
+          "added_targets": 1,
+          "delta_pp": -9.091,
+          "gains": 0,
+          "hits": 10,
+          "losses": 1,
+          "lost_targets": 3,
+          "new_slots": 165,
+          "new_unlabelled": 164,
+          "paired_95_pp": [
+            -45.658,
+            32.744
+          ],
+          "swapped_cases": 8,
+          "targets": 12
+        },
+        "fork": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 11,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 0,
+          "misses_with_reachable_target": 0,
+          "new_slots": 10,
+          "new_unlabelled": 10,
+          "paired_95_pp": [
+            -32.858,
+            32.858
+          ],
+          "swapped_cases": 10,
+          "targets": 14
+        },
+        "fullname": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 11,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 0,
+          "misses_with_reachable_target": 0,
+          "new_slots": 10,
+          "new_unlabelled": 10,
+          "paired_95_pp": [
+            -32.858,
+            32.858
+          ],
+          "swapped_cases": 10,
+          "targets": 14
+        },
+        "joern": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 11,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 0,
+          "misses_with_reachable_target": 0,
+          "new_slots": 9,
+          "new_unlabelled": 9,
+          "paired_95_pp": [
+            -32.858,
+            32.858
+          ],
+          "swapped_cases": 9,
+          "targets": 14
+        },
+        "symbol": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 3,
+          "gains": 0,
+          "hits": 11,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 0,
+          "misses_with_reachable_target": 0,
+          "new_slots": 8,
+          "new_unlabelled": 8,
+          "paired_95_pp": [
+            -32.858,
+            32.858
+          ],
+          "swapped_cases": 8,
+          "targets": 14
+        },
+        "text": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 11,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 0,
+          "new_unlabelled": 0,
+          "swapped_cases": 0,
+          "targets": 14
+        }
+      },
+      "joern_vs": {
+        "ast": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 11,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 5,
+          "new_unlabelled": 5,
+          "paired_95_pp": [
+            -32.858,
+            32.858
+          ],
+          "swapped_cases": 5,
+          "targets": 14
+        },
+        "fork": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 11,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 9,
+          "new_unlabelled": 9,
+          "paired_95_pp": [
+            -32.858,
+            32.858
+          ],
+          "swapped_cases": 9,
+          "targets": 14
+        },
+        "fullname": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 11,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 5,
+          "new_unlabelled": 5,
+          "paired_95_pp": [
+            -32.858,
+            32.858
+          ],
+          "swapped_cases": 5,
+          "targets": 14
+        },
+        "symbol": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 11,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 9,
+          "new_unlabelled": 9,
+          "paired_95_pp": [
+            -32.858,
+            32.858
+          ],
+          "swapped_cases": 9,
+          "targets": 14
+        }
+      },
+      "reports": 11,
+      "snapshots": 10,
+      "targets": 15,
+      "text49_hits": 11,
+      "years": [
+        2015,
+        2018
+      ]
+    },
+    "classgraph/classgraph": {
+      "reports": 0
+    },
+    "codeborne/selenide": {
+      "arms": {
+        "ast": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 1,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 0,
+          "misses_with_reachable_target": 0,
+          "new_slots": 1,
+          "new_unlabelled": 1,
+          "paired_95_pp": [
+            -88.82,
+            88.82
+          ],
+          "swapped_cases": 1,
+          "targets": 1
+        },
+        "class": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 1,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 1,
+          "misses_with_reachable_target": 0,
+          "new_slots": 1,
+          "new_unlabelled": 1,
+          "paired_95_pp": [
+            -88.82,
+            88.82
+          ],
+          "swapped_cases": 1,
+          "targets": 1
+        },
+        "exact_first": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 1,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 62,
+          "new_unlabelled": 62,
+          "paired_95_pp": [
+            -88.82,
+            88.82
+          ],
+          "swapped_cases": 2,
+          "targets": 1
+        },
+        "fork": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 0,
+          "gains": 0,
+          "hits": 1,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 1,
+          "misses_with_reachable_target": 0,
+          "new_slots": 2,
+          "new_unlabelled": 2,
+          "paired_95_pp": [
+            -88.82,
+            88.82
+          ],
+          "swapped_cases": 2,
+          "targets": 1
+        },
+        "fullname": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 1,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 0,
+          "misses_with_reachable_target": 0,
+          "new_slots": 1,
+          "new_unlabelled": 1,
+          "paired_95_pp": [
+            -88.82,
+            88.82
+          ],
+          "swapped_cases": 1,
+          "targets": 1
+        },
+        "joern": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 1,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 0,
+          "misses_with_reachable_target": 0,
+          "new_slots": 1,
+          "new_unlabelled": 1,
+          "paired_95_pp": [
+            -88.82,
+            88.82
+          ],
+          "swapped_cases": 1,
+          "targets": 1
+        },
+        "symbol": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 0,
+          "gains": 0,
+          "hits": 1,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 1,
+          "misses_with_reachable_target": 0,
+          "new_slots": 2,
+          "new_unlabelled": 2,
+          "paired_95_pp": [
+            -88.82,
+            88.82
+          ],
+          "swapped_cases": 2,
+          "targets": 1
+        },
+        "text": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 1,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 0,
+          "new_unlabelled": 0,
+          "swapped_cases": 0,
+          "targets": 1
+        }
+      },
+      "joern_vs": {
+        "ast": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 1,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 1,
+          "new_unlabelled": 1,
+          "paired_95_pp": [
+            -88.82,
+            88.82
+          ],
+          "swapped_cases": 1,
+          "targets": 1
+        },
+        "fork": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 1,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 2,
+          "new_unlabelled": 2,
+          "paired_95_pp": [
+            -88.82,
+            88.82
+          ],
+          "swapped_cases": 2,
+          "targets": 1
+        },
+        "fullname": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 1,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 1,
+          "new_unlabelled": 1,
+          "paired_95_pp": [
+            -88.82,
+            88.82
+          ],
+          "swapped_cases": 1,
+          "targets": 1
+        },
+        "symbol": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 1,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 2,
+          "new_unlabelled": 2,
+          "paired_95_pp": [
+            -88.82,
+            88.82
+          ],
+          "swapped_cases": 2,
+          "targets": 1
+        }
+      },
+      "reports": 2,
+      "snapshots": 2,
+      "targets": 3,
+      "text49_hits": 1,
+      "years": [
+        2015,
+        2017
+      ]
+    },
+    "jknack/handlebars.java": {
+      "reports": 0
+    },
+    "junit-team/junit4": {
+      "arms": {
+        "ast": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 2,
+          "gains": 0,
+          "hits": 6,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 2,
+          "misses_with_reachable_target": 0,
+          "new_slots": 6,
+          "new_unlabelled": 6,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 6,
+          "targets": 7
+        },
+        "class": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 2,
+          "gains": 0,
+          "hits": 6,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 2,
+          "misses_with_reachable_target": 0,
+          "new_slots": 6,
+          "new_unlabelled": 6,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 6,
+          "targets": 7
+        },
+        "exact_first": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 6,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 155,
+          "new_unlabelled": 155,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 6,
+          "targets": 7
+        },
+        "fork": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 0,
+          "gains": 0,
+          "hits": 6,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 2,
+          "misses_with_reachable_target": 0,
+          "new_slots": 8,
+          "new_unlabelled": 8,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 8,
+          "targets": 7
+        },
+        "fullname": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 6,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 2,
+          "misses_with_reachable_target": 0,
+          "new_slots": 7,
+          "new_unlabelled": 7,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 7,
+          "targets": 7
+        },
+        "joern": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 6,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 2,
+          "misses_with_reachable_target": 0,
+          "new_slots": 7,
+          "new_unlabelled": 7,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 7,
+          "targets": 7
+        },
+        "symbol": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 2,
+          "gains": 0,
+          "hits": 6,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 2,
+          "misses_with_reachable_target": 0,
+          "new_slots": 5,
+          "new_unlabelled": 5,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 5,
+          "targets": 7
+        },
+        "text": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 6,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 0,
+          "new_unlabelled": 0,
+          "swapped_cases": 0,
+          "targets": 7
+        }
+      },
+      "joern_vs": {
+        "ast": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 6,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 6,
+          "new_unlabelled": 6,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 6,
+          "targets": 7
+        },
+        "fork": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 6,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 6,
+          "new_unlabelled": 6,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 6,
+          "targets": 7
+        },
+        "fullname": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 6,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 3,
+          "new_unlabelled": 3,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 3,
+          "targets": 7
+        },
+        "symbol": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 6,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 8,
+          "new_unlabelled": 8,
+          "paired_95_pp": [
+            -42.175,
+            42.175
+          ],
+          "swapped_cases": 8,
+          "targets": 7
+        }
+      },
+      "reports": 8,
+      "snapshots": 8,
+      "targets": 10,
+      "text49_hits": 6,
+      "years": [
+        2016,
+        2022
+      ]
+    },
+    "square/javapoet": {
+      "reports": 0
+    },
+    "xerial/sqlite-jdbc": {
+      "arms": {
+        "ast": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 7,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 0,
+          "misses_with_reachable_target": 0,
+          "new_slots": 6,
+          "new_unlabelled": 6,
+          "paired_95_pp": [
+            -46.528,
+            46.528
+          ],
+          "swapped_cases": 6,
+          "targets": 8
+        },
+        "class": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 4,
+          "gains": 0,
+          "hits": 7,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 0,
+          "misses_with_reachable_target": 0,
+          "new_slots": 3,
+          "new_unlabelled": 3,
+          "paired_95_pp": [
+            -46.528,
+            46.528
+          ],
+          "swapped_cases": 3,
+          "targets": 8
+        },
+        "exact_first": {
+          "added_targets": 1,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 7,
+          "losses": 0,
+          "lost_targets": 1,
+          "new_slots": 122,
+          "new_unlabelled": 121,
+          "paired_95_pp": [
+            -46.528,
+            46.528
+          ],
+          "swapped_cases": 5,
+          "targets": 8
+        },
+        "fork": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 7,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 0,
+          "misses_with_reachable_target": 0,
+          "new_slots": 6,
+          "new_unlabelled": 6,
+          "paired_95_pp": [
+            -46.528,
+            46.528
+          ],
+          "swapped_cases": 6,
+          "targets": 8
+        },
+        "fullname": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 7,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 0,
+          "misses_with_reachable_target": 0,
+          "new_slots": 6,
+          "new_unlabelled": 6,
+          "paired_95_pp": [
+            -46.528,
+            46.528
+          ],
+          "swapped_cases": 6,
+          "targets": 8
+        },
+        "joern": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 1,
+          "gains": 0,
+          "hits": 7,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 0,
+          "misses_with_reachable_target": 0,
+          "new_slots": 6,
+          "new_unlabelled": 6,
+          "paired_95_pp": [
+            -46.528,
+            46.528
+          ],
+          "swapped_cases": 6,
+          "targets": 8
+        },
+        "symbol": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "fallback": 2,
+          "gains": 0,
+          "hits": 7,
+          "losses": 0,
+          "lost_targets": 0,
+          "misses_with_offers": 0,
+          "misses_with_reachable_target": 0,
+          "new_slots": 5,
+          "new_unlabelled": 5,
+          "paired_95_pp": [
+            -46.528,
+            46.528
+          ],
+          "swapped_cases": 5,
+          "targets": 8
+        },
+        "text": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 7,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 0,
+          "new_unlabelled": 0,
+          "swapped_cases": 0,
+          "targets": 8
+        }
+      },
+      "joern_vs": {
+        "ast": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 7,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 5,
+          "new_unlabelled": 5,
+          "paired_95_pp": [
+            -46.528,
+            46.528
+          ],
+          "swapped_cases": 5,
+          "targets": 8
+        },
+        "fork": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 7,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 5,
+          "new_unlabelled": 5,
+          "paired_95_pp": [
+            -46.528,
+            46.528
+          ],
+          "swapped_cases": 5,
+          "targets": 8
+        },
+        "fullname": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 7,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 3,
+          "new_unlabelled": 3,
+          "paired_95_pp": [
+            -46.528,
+            46.528
+          ],
+          "swapped_cases": 3,
+          "targets": 8
+        },
+        "symbol": {
+          "added_targets": 0,
+          "delta_pp": 0.0,
+          "gains": 0,
+          "hits": 7,
+          "losses": 0,
+          "lost_targets": 0,
+          "new_slots": 6,
+          "new_unlabelled": 6,
+          "paired_95_pp": [
+            -46.528,
+            46.528
+          ],
+          "swapped_cases": 6,
+          "targets": 8
+        }
+      },
+      "reports": 7,
+      "snapshots": 7,
+      "targets": 9,
+      "text49_hits": 7,
+      "years": [
+        2017,
+        2024
+      ]
+    }
+  },
+  "reports_ranked": 145,
+  "snapshots": 125
+}

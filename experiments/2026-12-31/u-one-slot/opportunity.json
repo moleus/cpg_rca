@@ -1,0 +1,38 @@
+{
+  "first_target_in_offer_order": {
+    "ast": {
+      "2-5": 1,
+      "no_neighbor": 1,
+      "unreachable": 4
+    },
+    "class": {
+      "1": 1,
+      "11-50": 1,
+      "unreachable": 4
+    },
+    "fork": {
+      "11-50": 1,
+      "51+": 1,
+      "6-10": 1,
+      "unreachable": 3
+    },
+    "fullname": {
+      "2-5": 1,
+      "no_neighbor": 1,
+      "unreachable": 4
+    },
+    "joern": {
+      "2-5": 1,
+      "no_neighbor": 1,
+      "unreachable": 4
+    },
+    "symbol": {
+      "11-50": 1,
+      "51+": 1,
+      "unreachable": 4
+    }
+  },
+  "joern_and_fork_share_target": 1,
+  "joern_and_fork_visible": 1,
+  "misses": 6
+}

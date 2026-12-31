@@ -16,6 +16,9 @@ python3 predict.py "$WORK/blind" "$WORK/graphs" "$WORK/second"
 cmp "$WORK/frozen/manifest.json" "$WORK/second/manifest.json"
 seal=$(sha256sum "$WORK/frozen/manifest.json" | cut -d' ' -f1)
 fork_seal=$(sha256sum "$WORK/fork.json" | cut -d' ' -f1)
+python3 -c 'import json,sys; s=json.load(open("seals.json")); assert sys.argv[1:] == [s["manifest_sha256"], s["fork_sha256"]]' "$seal" "$fork_seal"
 python3 score.py "$seal" "$fork_seal" "$WORK/metrics.json"
 cmp metrics.json "$WORK/metrics.json"
 cmp repeat.json "$WORK/repeat.json"
+python3 opportunity.py "$WORK/opportunity.json"
+cmp opportunity.json "$WORK/opportunity.json"

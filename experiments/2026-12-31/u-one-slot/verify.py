@@ -6,6 +6,9 @@ from pathlib import Path
 p = Path(__file__).parent
 x = json.loads((p / "metrics.json").read_bytes())
 repeat = json.loads((p / "repeat.json").read_bytes())
+seals = json.loads((p / "seals.json").read_bytes())
+assert all(x[key] == expected for key, expected in seals.items())
+opportunity = json.loads((p / "opportunity.json").read_bytes())
 flow = sum(map(Counter, x["flow"].values()), Counter())
 all_rows = x["pooled"]["all"]
 projects = [item for item in x["projects"].values() if item["reports"]]
@@ -44,5 +47,11 @@ for g in projects + list(x["pooled"].values()):
 for name, a in all_rows["arms"].items():
     for field in ("hits", "gains", "losses", "added_targets", "lost_targets", "swapped_cases"):
         assert a[field] == sum(g["arms"][name][field] for g in projects)
+assert all_rows["reports"] - all_rows["arms"]["text"]["hits"] == opportunity["misses"]
+for a, bins in opportunity["first_target_in_offer_order"].items():
+    assert sum(bins.values()) == opportunity["misses"]
+    assert bins.get("1", 0) == all_rows["arms"][a]["gains"]
+    reached = sum(v for k, v in bins.items() if k not in {"unreachable", "no_neighbor"})
+    assert reached == all_rows["arms"][a]["misses_with_reachable_target"]
 print(f"Verified {flow['opened']} openings, {flow['selected']} selected, "
       f"{flow['eligible']} eligible in {len(projects)} projects.")
