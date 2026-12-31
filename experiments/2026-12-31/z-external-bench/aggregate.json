@@ -1,0 +1,135 @@
+{
+  "bench": {
+    "AP_and_feature_keys": 8867,
+    "AP_unique": 8907,
+    "B_scored_key_overlap": null,
+    "B_selected_in_AP": {
+      "CODEC": 15,
+      "COLLECTIONS": 22,
+      "COMPRESS": 27,
+      "CSV": 6,
+      "LANG": 13,
+      "MATH": 20
+    },
+    "B_selected_in_both": 103,
+    "B_selected_in_either": 117,
+    "B_selected_in_features": {
+      "CODEC": 15,
+      "COLLECTIONS": 23,
+      "COMPRESS": 27,
+      "CSV": 6,
+      "LANG": 22,
+      "MATH": 24
+    },
+    "B_selected_n": 206,
+    "B_shared_project_frame": [
+      "CODEC",
+      "COLLECTIONS",
+      "COMPRESS",
+      "CSV",
+      "LANG",
+      "MATH"
+    ],
+    "B_shared_project_scored": [
+      "CODEC",
+      "COLLECTIONS",
+      "COMPRESS",
+      "LANG",
+      "MATH"
+    ],
+    "J_confirmed_shared_project_years": {
+      "CONFIGURATION": {},
+      "IO": {
+        "2010": 2,
+        "2012": 2
+      }
+    },
+    "J_scored_key_overlap": null,
+    "J_shared_project_frame": [
+      "CONFIGURATION",
+      "IO"
+    ],
+    "dev1000_in_AP": {
+      "HBASE": 14,
+      "HIVE": 20
+    },
+    "feature_unique": 9479,
+    "first_description_edit_among_shared": {
+      "max": "2016-07-27",
+      "min": "2009-08-26",
+      "nonempty": 11
+    },
+    "sealed_in_AP": {
+      "CAMEL": 50
+    },
+    "sealed_in_AP_projects": {
+      "CAMEL": 223
+    },
+    "sealed_in_both": 49,
+    "sealed_in_either": 51,
+    "sealed_in_features": {
+      "CAMEL": 50
+    },
+    "sealed_n": 2675,
+    "sealed_projects": 29,
+    "stack_flag_in_sealed_and_both": 41
+  },
+  "logloc_paper": {
+    "all": 1205,
+    "candidate_method_labels": 1162,
+    "dev1000_same_project_only": 324,
+    "exact_issue_overlap": null,
+    "project_keys_in_dev": [
+      "HADOOP",
+      "HDFS",
+      "KAFKA",
+      "MAPREDUCE",
+      "YARN"
+    ],
+    "project_keys_in_sealed_or_B_or_J": []
+  },
+  "metadata_sha256": {
+    "https://raw.githubusercontent.com/exatoa/Bench4BL/5480cb0ccb37ec14bf5b2e8969e8994592caee99/analysis/New_Multiple_AP.txt": "11be7d1a0f0dd49c1a6bf836892ebc21e80cba643f42dfeedf79c2554f1d87d0",
+    "https://raw.githubusercontent.com/exatoa/Bench4BL/5480cb0ccb37ec14bf5b2e8969e8994592caee99/analysis/backup_20170930/04_RW_Bug_Features.txt": "9747fdd34760c0e47e8c20a167fc96a9b766bb860159f641e34a4b2a2be2562c",
+    "https://raw.githubusercontent.com/moleus/cpg_rca/08ec1e2f78dcd702b89003f46edb211cc3906c21/research/scale/LLM_CASES.txt": "5bfbbf9b0845ffec60dd4156d75fd4bba46d79b3217cc86de16fee2a542a34eb",
+    "https://raw.githubusercontent.com/moleus/cpg_rca/08ec1e2f78dcd702b89003f46edb211cc3906c21/research/scale/LLM_CASES_2.txt": "7d2aaf275ff2e36ca46cb6e97c6215c646837981ab52478e6246df022827d1d2",
+    "https://raw.githubusercontent.com/moleus/cpg_rca/08ec1e2f78dcd702b89003f46edb211cc3906c21/research/scale/LLM_CASES_3.txt": "84313e7e3611a1603ba916be3acbdd8f08f2ca15c8e171a77a5edae2207ab2fd",
+    "https://raw.githubusercontent.com/moleus/cpg_rca/08ec1e2f78dcd702b89003f46edb211cc3906c21/research/scale/LLM_CASES_DEV.txt": "d71e226fd7ef2787ce2df0380f6b5b73a5fedad66c60f61b670fd713ee4f4146",
+    "https://raw.githubusercontent.com/moleus/cpg_rca/08ec1e2f78dcd702b89003f46edb211cc3906c21/research/scale/projects.json": "debae83a37a1aee3b2cf7b72728b47c5de4fc9c6bbe0693bcbf3120b794e597a",
+    "https://raw.githubusercontent.com/moleus/cpg_rca/08ec1e2f78dcd702b89003f46edb211cc3906c21/research/scale/results/edits-sealed.csv": "6456947192dd26def70d22c2898c4ad46357f96708602711d76bb9335c62d173",
+    "https://raw.githubusercontent.com/moleus/cpg_rca/917d77c4f2560f2e05ecb62642ae2f86cfce8710/experiments/2026-12-31/j-recall-generalization/results/frame.json": "c3e2b78b366f3ec0a5688ec9885051a68dc0610b24c1e499b33ba1a7e7d1a90a",
+    "https://raw.githubusercontent.com/moleus/cpg_rca/917d77c4f2560f2e05ecb62642ae2f86cfce8710/experiments/2026-12-31/j-recall-generalization/results/paired.csv": "5c0e8e99b03056cdb8e4637789f75bc8148fb91307b577dd7136e21f3b19acb7",
+    "https://raw.githubusercontent.com/moleus/cpg_rca/b5c2b1388d312e16b798d3a7bc7eb018d737c756/experiments/2026-12-31/b-recall/results/coverage.json": "e980837d1435f03481a3383df42da453445fefde4706495069ee6b778bfa9865",
+    "https://raw.githubusercontent.com/moleus/cpg_rca/b5c2b1388d312e16b798d3a7bc7eb018d737c756/experiments/2026-12-31/b-recall/results/replication/coverage.json": "79f8d5483ff206f3e658fc60808772afc734021814153edf36e4ba415c30d745",
+    "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/active-bugs.csv": "0f3d51162349d43e048f129007136df042bb52f4ee6897d62915e71b76fd3a54",
+    "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Codec/active-bugs.csv": "9f9739ebfa0a3aa08772d49d19fb5cc27528212f9db883855521cfaff1499850",
+    "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Collections/active-bugs.csv": "df6de352a657f3023e2044bf467e53e20a9e7f845cc7bcfeb1aa953082c6c895",
+    "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Compress/active-bugs.csv": "8cc08cd6b828501e1b18af6be293053bd5740df988d02b58e75e4a4bc4f2391c",
+    "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Csv/active-bugs.csv": "7cbf1ddba64beb2cb05d3bb8ee961d7ab2b98570eef47450a4384ae87a41233c",
+    "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/JxPath/active-bugs.csv": "ba09754df82de0e466ecc179ef7cbe5fde2aa72b2192408f906124af31cb7bd9",
+    "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/active-bugs.csv": "cb68d0b470c72142e77ee3b07398b4761218f0f00b2ef61bec0ff55fe0e0762a",
+    "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/active-bugs.csv": "b97c27418923cde4c6ecffb928c260dcd916345bee7329aa34660359dea99cde"
+  },
+  "pilot_metadata_only": {
+    "also_AP_rows": {
+      "CRYPTO": 6,
+      "WEAVER": 2
+    },
+    "external_rankings_run": 0,
+    "feature_rows": {
+      "CRYPTO": 8,
+      "WEAVER": 2
+    },
+    "finer_paper_counts_only": {
+      "CRYPTO": 4,
+      "WEAVER": 1
+    },
+    "flagged_stack": 0,
+    "missing_fields_in_feature_table": [
+      "evidence_text",
+      "method",
+      "snapshot"
+    ],
+    "verified_complete_cases": 0
+  }
+}
