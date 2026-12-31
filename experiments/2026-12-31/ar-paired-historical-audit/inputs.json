@@ -1,0 +1,47 @@
+{
+  "LLM_CASES.txt": {
+    "bytes": 6595,
+    "commit": "4b5f19ba00faaa4528dde07045dc49c01e317493",
+    "sha256": "5bfbbf9b0845ffec60dd4156d75fd4bba46d79b3217cc86de16fee2a542a34eb"
+  },
+  "LLM_CASES_2.txt": {
+    "bytes": 6537,
+    "commit": "4b5f19ba00faaa4528dde07045dc49c01e317493",
+    "sha256": "7d2aaf275ff2e36ca46cb6e97c6215c646837981ab52478e6246df022827d1d2"
+  },
+  "LLM_CASES_3.txt": {
+    "bytes": 16356,
+    "commit": "4b5f19ba00faaa4528dde07045dc49c01e317493",
+    "sha256": "84313e7e3611a1603ba916be3acbdd8f08f2ca15c8e171a77a5edae2207ab2fd"
+  },
+  "TRAIN.json": {
+    "bytes": 441,
+    "commit": "ae2a28d18a5cef8551cb1f0cd1a632c2a7f82537",
+    "sha256": "3eca519d78c540e2ccf2dea6364dbba719b19a14d5188699de3baf61998c3706"
+  },
+  "projects.json": {
+    "bytes": 10908,
+    "commit": "4b5f19ba00faaa4528dde07045dc49c01e317493",
+    "sha256": "debae83a37a1aee3b2cf7b72728b47c5de4fc9c6bbe0693bcbf3120b794e597a"
+  },
+  "results/edits-sealed.csv": {
+    "bytes": 50603,
+    "commit": "4b5f19ba00faaa4528dde07045dc49c01e317493",
+    "sha256": "6456947192dd26def70d22c2898c4ad46357f96708602711d76bb9335c62d173"
+  },
+  "results/ranks-sealed-beyond.csv.gz": {
+    "bytes": 174277,
+    "commit": "4b5f19ba00faaa4528dde07045dc49c01e317493",
+    "sha256": "a4b6db93099deaf3398fe8749b85bd4f76af5f2e4eef9fec4055b13fb6ecab6e"
+  },
+  "results/ranks-sealed-control.csv.gz": {
+    "bytes": 33929,
+    "commit": "4b5f19ba00faaa4528dde07045dc49c01e317493",
+    "sha256": "3ee54e48f2117cb19bb35fb37eccbb8b5a3c62051ac7002c17e901775ee0c708"
+  },
+  "results/ranks-sealed-prose.csv.gz": {
+    "bytes": 31621,
+    "commit": "4b5f19ba00faaa4528dde07045dc49c01e317493",
+    "sha256": "44e5d296d9c3b0e81274535bd7880d25d880e9d7f8c04aa8e5eb827958bb463a"
+  }
+}
