@@ -1,0 +1,10 @@
+{
+  "brettwooldridge/HikariCP": "a4d93f4f85517f90e632b795486d7102e933d7ff",
+  "EsotericSoftware/kryo": "0c38e746fee54ae33edc313f9c4deafda187e17b",
+  "junit-team/junit4": "890f3c972647de378f25e7271d8fbbd9d3456b79",
+  "classgraph/classgraph": "eda8348735c43ef9a288e0ea22d4f3abe668d84c",
+  "jknack/handlebars.java": "c5fa40124a82c3a8df6e4632f6c67ee278d9c70b",
+  "square/javapoet": "b9017a9503b76e11b4ad4c1a9f050e2d29112cb0",
+  "xerial/sqlite-jdbc": "e9d20c3af76aabf90db2f2cab765c4b03c45c68d",
+  "codeborne/selenide": "d09b6b3c20f4baaf54525ac53722ed7b505f3489"
+}
