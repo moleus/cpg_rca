@@ -1,0 +1,20 @@
+--- a/projection.py
++++ b/projection.py
+@@ -46,4 +46,10 @@
+     if policy == "reviewed":
+         return reviewed(report, review)
++    if policy == "direct-subset" and review is None:
++        # Keep all old direct IDs, with a distinct status for excluded gaps.
++        ids = sorted(report["candidates"]["direct"])
++        if report["state"] == "needs_gap_review" and ids and report["candidates"]["insertion_only"]:
++            return "candidate_direct_subset", [ids]
++        policy = "direct"
+     if review is not None or policy not in {"direct", "anchored", "partial"}:
+         raise ValueError("Choose either reviewed targets or an explicit candidate policy")
+@@ -79,5 +85,5 @@
+     cli = argparse.ArgumentParser(description=__doc__)
+     cli.add_argument("input", type=Path)
+-    cli.add_argument("--policy", choices=("reviewed", "direct", "anchored", "partial"), default="reviewed")
++    cli.add_argument("--policy", choices=("reviewed", "direct-subset", "direct", "anchored", "partial"), default="reviewed")
+     args = cli.parse_args()
+     print(json.dumps(prepare(json.loads(args.input.read_text()), args.policy), indent=2, sort_keys=True))
