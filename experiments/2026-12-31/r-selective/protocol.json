@@ -1,0 +1,29 @@
+{
+  "id": "R1",
+  "synthetic_only": true,
+  "seed": 31226047,
+  "splits_half_open": {"train": [0,32], "dev": [32,56], "test": [56,120]},
+  "projects_per_family": 2,
+  "queries_per_project": 40,
+  "methods": 40,
+  "tokens": 5,
+  "k": 10,
+  "fanout": 3,
+  "threshold": 0.80,
+  "sensitivity_only": [0.60, 0.95],
+  "graph_cost": 0.02,
+  "bootstrap": {"seed": 24702191, "replicates": 4000, "lower": 0.025, "upper": 0.975},
+  "p_no_report": 0.04,
+  "p_no_snapshot": 0.05,
+  "p_no_index": 0.08,
+  "confidence_levels": [0.35, 0.55, 0.70, 0.80, 0.90, 0.98],
+  "target_token_p": {"opaque": 0.28, "clear": 0.66},
+  "p_unresolved_symbol": {"opaque": 0.75, "clear": 0.12},
+  "worlds": {
+    "reference": {"route": 0.40, "opaque": 0.48, "noise": 0.23, "unique": 0.63, "calibration": "nominal"},
+    "shift": {"route": 0.22, "opaque": 0.30, "noise": 0.30, "unique": 0.42, "calibration": "nominal"},
+    "stale": {"route": 0.40, "opaque": 0.48, "noise": 0.23, "unique": 0.63, "calibration": "inverted_squared"},
+    "positive": {"route": 0.90, "opaque": 0.48, "noise": 0.23, "unique": 0.63, "calibration": "nominal"},
+    "null": {"route": 0.075, "opaque": 0.48, "noise": 0.23, "unique": 0.63, "calibration": "nominal"}
+  }
+}
