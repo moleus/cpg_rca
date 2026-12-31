@@ -1,0 +1,166 @@
+diff --git a/src/offline/flow.py b/src/offline/flow.py
+--- a/src/offline/flow.py
++++ b/src/offline/flow.py
+@@ -6,7 +6,7 @@ from typing import Dict, Iterable, List, Optional, Set, Tuple, Any
+
+ import networkx as nx
+
+-from src.offline.method import CfgNode, MethodConstructor, MethodGraph
++from src.offline.method import CallTargets, CfgNode, MethodConstructor, MethodGraph
+
+ __all__ = [
+     "SemanticUnitKind",
+@@ -232,6 +232,7 @@ class EntrypointFlow:
+         self._max_paths = max_paths
+         self._mc = MethodConstructor(graph)
+         self._fn_index = self._build_fn_index()
++        self._targets = CallTargets(graph, self._fn_index)
+         self._name_index = self._build_name_index()
+
+     # ── public ──────────────────────────────────────────────────────────
+@@ -306,32 +307,32 @@ class EntrypointFlow:
+         in_stack.add(full_name)
+
+         for call in method.call_sites:
+-            callee = call.method_full_name
+-            if not callee or callee == full_name:
+-                continue
+-            if callee in self._fn_index:
+-                self._expand_method(
+-                    callee,
+-                    depth + 1,
+-                    counter,
+-                    in_stack,
+-                    expanded,
+-                    result,
+-                    full_name,
+-                    call.node_id,
+-                )
+-            else:
+-                result.external_calls.append(
+-                    ExternalCall(
+-                        caller_full_name=full_name,
+-                        callee_full_name=callee,
+-                        call_code=call.code,
+-                        line=call.line,
+-                        depth=depth,
+-                        call_index=counter[0],
++            for callee in self._targets.for_site(full_name, call):
++                if not callee or callee == full_name:
++                    continue
++                if callee in self._fn_index:
++                    self._expand_method(
++                        callee,
++                        depth + 1,
++                        counter,
++                        in_stack,
++                        expanded,
++                        result,
++                        full_name,
++                        call.node_id,
+                     )
+-                )
+-                counter[0] += 1
++                else:
++                    result.external_calls.append(
++                        ExternalCall(
++                            caller_full_name=full_name,
++                            callee_full_name=callee,
++                            call_code=call.code,
++                            line=call.line,
++                            depth=depth,
++                            call_index=counter[0],
++                        )
++                    )
++                    counter[0] += 1
+
+         in_stack.discard(full_name)
+
+@@ -478,7 +479,10 @@ class EntrypointFlow:
+                 raw_nodes[0].line if raw_nodes else ""
+             )
+             calls = call_sites_by_anchor.get(anchor_id, [])
+-            callees = [call.method_full_name for call in calls if call.method_full_name]
++            callees = [
++                name for call in calls
++                for name in self._targets.for_site(method.full_name, call)
++            ]
+             internal = [callee for callee in callees if callee in self._fn_index]
+             return SemanticUnit(
+                 node_id=anchor_id,
+diff --git a/src/offline/method.py b/src/offline/method.py
+index 9abcc84..3ecdc07 100644
+--- a/src/offline/method.py
++++ b/src/offline/method.py
+@@ -1,4 +1,5 @@
+ import html as _html
++from heapq import nsmallest
+ from dataclasses import dataclass, field
+ from typing import Dict, List, Optional, Set, Tuple
+
+@@ -71,8 +72,7 @@ class LocalVar:
+ class CallSite:
+     """
+     CALL node inside the method — CPG spec §CallGraph / §Ast.
+-    We store only the id and callee full name; the callee body is NOT
+-    expanded here (use MethodConstructor recursively if needed).
++    Preserve the declaration separately from the native CALL edge endpoints.
+     """
+
+     node_id: str
+@@ -81,6 +81,47 @@ class CallSite:
+     code: str
+     line: str
+     argument_index: str  # position in parent call, if nested
++    native_method_ids: Tuple[str, ...] = ()
++
++
++def native_method_ids(G, call_id: str) -> Tuple[str, ...]:
++    """Only direct CALL -> METHOD. Never synthesize edges from REF or BINDING."""
++    if G is None or call_id not in G:
++        return ()
++    return tuple(dict.fromkeys(
++        dst for _, dst, data in G.out_edges(call_id, data=True)
++        if _edge_label(data) == "CALL" and _label(G, dst) == "METHOD"
++    ))
++
++
++class CallTargets:
++    """Experimental per-graph index. A two-body budget applies per call site."""
++
++    def __init__(self, G, fn_index: Dict[str, str]):
++        self.index = fn_index
++        self.has_graph = G is not None
++        self.concrete = {
++            nid: name for name, nid in fn_index.items()
++            if name and self.has_graph and not any(
++                _edge_label(edge) == "AST" and _label(G, dst) == "MODIFIER"
++                and _attr(G, dst, "MODIFIER_TYPE") == "ABSTRACT"
++                for _, dst, edge in G.out_edges(nid, data=True)
++            )
++        }
++
++    def resolve(self, caller: str, declared: str, ids: Tuple[str, ...]) -> Tuple[str, ...]:
++        # A missing edge layer (or legacy CallSite) retains the original behavior.
++        if not ids or not self.has_graph:
++            return (declared,) if declared else ()
++        bodies = (self.concrete[i] for i in ids
++                  if i in self.concrete and self.concrete[i] != caller)
++        names = nsmallest(2, bodies, key=lambda x: (x != declared, x))
++        if not names and declared and declared not in self.index:
++            return (declared,)  # external diagnostic only
++        return tuple(names)
++
++    def for_site(self, caller: str, call: CallSite) -> Tuple[str, ...]:
++        return self.resolve(caller, call.method_full_name, getattr(call, "native_method_ids", ()))
+
+
+ @dataclass
+@@ -316,6 +357,7 @@ class MethodConstructor:
+                     code=_attr(G, nid, "CODE"),
+                     line=_attr(G, nid, "LINE_NUMBER"),
+                     argument_index=_attr(G, nid, "ARGUMENT_INDEX"),
++                    native_method_ids=native_method_ids(G, nid),
+                 )
+             )
+         return sorted(calls, key=lambda c: c.line or "0")

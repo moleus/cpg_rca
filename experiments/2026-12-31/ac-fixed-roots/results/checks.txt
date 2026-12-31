@@ -1,0 +1,144 @@
+AC clean local run on 2026-12-31, separate Linux cloud machine
+Base f8bb418fc3eeb514f4b1dfc1fdce8040470fe3e8
+T ca2262040aa119410d7d33c56d9c96927edf93a0
+AC patch SHA-256 f497bfabf89ba3b5469b33cbe83e775ed773eb207ec619e78c0d1df41bfd9870
+Python 3.12.14, NetworkX 3.6.1, pydot 4.0.1, pyparsing 3.3.2
+OpenJDK 21.0.13, Scala CLI 1.20.0, Scala 3.9.0, Joern 4.0.722, Flatgraph 0.1.36
+python3 -Bu reproduce.py <fresh-output> --full --suite
+Exit status 0. Dependency metadata and SLF4J warnings omitted.
+The five failures under unchanged T tests on AC occurred at line 41, the
+shared detector-equals-choices assertion. Their identities and location
+are checked explicitly. The following 11 rerun all scenarios on AC while
+requiring base structural edges and T semantic choices separately.
+
+base entrypoint.py 9245d9a6b08e5afb2d3cc6e6007da8b30ef68a93e233d60e56e81fc228960f18
+base method.py be5d4c5a99aa58ca25b809feb56597d34c194a297d541cf6c5987df0bd5e5927
+base flow.py 117784d125bd92d52c40deca2501a0e9cd2437c2e98575bbe6adebd9d04989d8
+coupled entrypoint.py 9d35d05023e2383c57e5798f43d71313542bddab77fe0d3002dd67ee307c9c54
+coupled method.py f82b580748e59da552b351782b04e1893867a6bee969809ca654c0a37ea44f4e
+coupled flow.py 65c5df554c6490f79df750866d9f4251f35574a233b846291eb1259a7bd4f8ed
+fixed entrypoint.py 9245d9a6b08e5afb2d3cc6e6007da8b30ef68a93e233d60e56e81fc228960f18
+fixed method.py f82b580748e59da552b351782b04e1893867a6bee969809ca654c0a37ea44f4e
+fixed flow.py 61e72f10ccf1596f110c87b832f5f1e3b1126bf213b06eb4e45dd8b4282e01ef
+project suite base
+......................................                                   [100%]
+38 passed in 5.45s
+project suite coupled
+......................................                                   [100%]
+38 passed in 2.59s
+project suite fixed
+......................................                                   [100%]
+38 passed in 2.08s
+unchanged T tests on T
+test_abstract_generated_and_self_do_not_spend_slots (__main__.NativeTests.test_abstract_generated_and_self_do_not_spend_slots) ... ok
+test_budget_is_per_site_and_shared_callee_expands_once (__main__.NativeTests.test_budget_is_per_site_and_shared_callee_expands_once) ... ok
+test_captured_evidence_survives_graph_detachment (__main__.NativeTests.test_captured_evidence_survives_graph_detachment) ... ok
+test_different_node_with_same_full_name_cannot_replace_target (__main__.NativeTests.test_different_node_with_same_full_name_cannot_replace_target) ... ok
+test_duplicate_edges_and_reversed_edge (__main__.NativeTests.test_duplicate_edges_and_reversed_edge) ... ok
+test_exact_before_lexical_and_no_fill_with_unrelated_names (__main__.NativeTests.test_exact_before_lexical_and_no_fill_with_unrelated_names) ... ok
+test_external_only_no_name_based_internal_substitution (__main__.NativeTests.test_external_only_no_name_based_internal_substitution) ... ok
+test_missing_edges_and_unresolved_field (__main__.NativeTests.test_missing_edges_and_unresolved_field) ... ok
+test_mutual_recursion_and_depth (__main__.NativeTests.test_mutual_recursion_and_depth) ... ok
+test_no_graph_and_legacy_callsite (__main__.NativeTests.test_no_graph_and_legacy_callsite) ... ok
+test_non_call_evidence_is_never_native (__main__.NativeTests.test_non_call_evidence_is_never_native) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.038s
+
+OK
+unchanged T tests on AC, incompatible structural assertions are listed explicitly
+test_abstract_generated_and_self_do_not_spend_slots (__main__.NativeTests.test_abstract_generated_and_self_do_not_spend_slots) ... FAIL
+test_budget_is_per_site_and_shared_callee_expands_once (__main__.NativeTests.test_budget_is_per_site_and_shared_callee_expands_once) ... ok
+test_captured_evidence_survives_graph_detachment (__main__.NativeTests.test_captured_evidence_survives_graph_detachment) ... ok
+test_different_node_with_same_full_name_cannot_replace_target (__main__.NativeTests.test_different_node_with_same_full_name_cannot_replace_target) ... ok
+test_duplicate_edges_and_reversed_edge (__main__.NativeTests.test_duplicate_edges_and_reversed_edge) ... FAIL
+test_exact_before_lexical_and_no_fill_with_unrelated_names (__main__.NativeTests.test_exact_before_lexical_and_no_fill_with_unrelated_names) ... FAIL
+test_external_only_no_name_based_internal_substitution (__main__.NativeTests.test_external_only_no_name_based_internal_substitution) ... FAIL
+test_missing_edges_and_unresolved_field (__main__.NativeTests.test_missing_edges_and_unresolved_field) ... FAIL
+test_mutual_recursion_and_depth (__main__.NativeTests.test_mutual_recursion_and_depth) ... ok
+test_no_graph_and_legacy_callsite (__main__.NativeTests.test_no_graph_and_legacy_callsite) ... ok
+test_non_call_evidence_is_never_native (__main__.NativeTests.test_non_call_evidence_is_never_native) ... ok
+T scenarios with independent structural and expansion assertions on AC
+test_abstract_generated_and_self_do_not_spend_slots (__main__.Separated.test_abstract_generated_and_self_do_not_spend_slots) ... ok
+test_budget_is_per_site_and_shared_callee_expands_once (__main__.Separated.test_budget_is_per_site_and_shared_callee_expands_once) ... ok
+test_captured_evidence_survives_graph_detachment (__main__.Separated.test_captured_evidence_survives_graph_detachment) ... ok
+test_different_node_with_same_full_name_cannot_replace_target (__main__.Separated.test_different_node_with_same_full_name_cannot_replace_target) ... ok
+test_duplicate_edges_and_reversed_edge (__main__.Separated.test_duplicate_edges_and_reversed_edge) ... ok
+test_exact_before_lexical_and_no_fill_with_unrelated_names (__main__.Separated.test_exact_before_lexical_and_no_fill_with_unrelated_names) ... ok
+test_external_only_no_name_based_internal_substitution (__main__.Separated.test_external_only_no_name_based_internal_substitution) ... ok
+test_missing_edges_and_unresolved_field (__main__.Separated.test_missing_edges_and_unresolved_field) ... ok
+test_mutual_recursion_and_depth (__main__.Separated.test_mutual_recursion_and_depth) ... ok
+test_no_graph_and_legacy_callsite (__main__.Separated.test_no_graph_and_legacy_callsite) ... ok
+test_non_call_evidence_is_never_native (__main__.Separated.test_non_call_evidence_is_never_native) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.018s
+
+OK
+test_changed_terminal (__main__.LanguageTests.test_changed_terminal) ... ok
+test_distinct_roots_are_not_pooled (__main__.LanguageTests.test_distinct_roots_are_not_pooled) ... ok
+test_empty_catalog_and_empty_word (__main__.LanguageTests.test_empty_catalog_and_empty_word) ... ok
+test_incorrect_branch_join (__main__.LanguageTests.test_incorrect_branch_join) ... ok
+test_lost_loop_after_long_prefix (__main__.LanguageTests.test_lost_loop_after_long_prefix) ... ok
+test_missing_second_occurrence (__main__.LanguageTests.test_missing_second_occurrence) ... ok
+test_nondeterministic_split_and_renumber (__main__.LanguageTests.test_nondeterministic_split_and_renumber) ... ok
+test_same_alphabet_and_counts_wrong_order (__main__.LanguageTests.test_same_alphabet_and_counts_wrong_order) ... ok
+test_same_text_different_site (__main__.LanguageTests.test_same_text_different_site) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+overlays=base,controlflow,typerel,callgraph
+nodes=909 edges=3189 CALL pairs=95
+parcel Java witnesses, complete DOT line multiset and native pairs verified
+overlays=base,controlflow,typerel,callgraph
+nodes=507 edges=1885 CALL pairs=58
+relay Java witnesses, complete DOT line multiset and native pairs verified
+parcel {'nodes': 909, 'edges': 3189, 'calls': 95} equal True
+base {'roots': 14, 'flow_methods': 32, 'fsm_states': 17, 'transitions': 3, 'flow_bytes': 260959, 'fsm_bytes': 15286} Counter({'accepted': 3, 'rejected': 3})
+t {'roots': 9, 'flow_methods': 28, 'fsm_states': 10, 'transitions': 1, 'flow_bytes': 204154, 'fsm_bytes': 9659} Counter({'rejected': 3, 'no_root': 2, 'accepted': 1})
+ac {'roots': 14, 'flow_methods': 37, 'fsm_states': 17, 'transitions': 3, 'flow_bytes': 303649, 'fsm_bytes': 15372} Counter({'accepted': 3, 'rejected': 3})
+relay {'nodes': 507, 'edges': 1885, 'calls': 58} equal True
+base {'roots': 5, 'flow_methods': 12, 'fsm_states': 19, 'transitions': 20, 'flow_bytes': 36482, 'fsm_bytes': 17927} Counter({'accepted': 6, 'no_root': 2})
+t {'roots': 3, 'flow_methods': 11, 'fsm_states': 17, 'transitions': 20, 'flow_bytes': 34794, 'fsm_bytes': 16364} Counter({'accepted': 6, 'no_root': 2})
+ac {'roots': 5, 'flow_methods': 16, 'fsm_states': 19, 'transitions': 20, 'flow_bytes': 42770, 'fsm_bytes': 18044} Counter({'accepted': 6, 'no_root': 2})
+parcel.json reproduced byte for byte
+relay.json reproduced byte for byte
+parcel-fsms.json reproduced byte for byte
+relay-fsms.json reproduced byte for byte
+
+python3 -B verify_delta.py
+base entrypoint.py 9245d9a6b08e5afb2d3cc6e6007da8b30ef68a93e233d60e56e81fc228960f18
+base method.py be5d4c5a99aa58ca25b809feb56597d34c194a297d541cf6c5987df0bd5e5927
+base flow.py 117784d125bd92d52c40deca2501a0e9cd2437c2e98575bbe6adebd9d04989d8
+coupled entrypoint.py 9d35d05023e2383c57e5798f43d71313542bddab77fe0d3002dd67ee307c9c54
+coupled method.py f82b580748e59da552b351782b04e1893867a6bee969809ca654c0a37ea44f4e
+coupled flow.py 65c5df554c6490f79df750866d9f4251f35574a233b846291eb1259a7bd4f8ed
+fixed entrypoint.py 9245d9a6b08e5afb2d3cc6e6007da8b30ef68a93e233d60e56e81fc228960f18
+fixed method.py f82b580748e59da552b351782b04e1893867a6bee969809ca654c0a37ea44f4e
+fixed flow.py 61e72f10ccf1596f110c87b832f5f1e3b1126bf213b06eb4e45dd8b4282e01ef
+Incremental patch yields the same complete snapshot as fixed.patch
+ac matched 12 observed 15 returned 12 sites 12
+base matched 6 observed 15 returned 8 sites 12
+t matched 12 observed 15 returned 12 sites 12
+
+python3 -B -m unittest -v test_ac test_results
+test_changed_terminal (test_ac.LanguageTests.test_changed_terminal) ... ok
+test_distinct_roots_are_not_pooled (test_ac.LanguageTests.test_distinct_roots_are_not_pooled) ... ok
+test_empty_catalog_and_empty_word (test_ac.LanguageTests.test_empty_catalog_and_empty_word) ... ok
+test_incorrect_branch_join (test_ac.LanguageTests.test_incorrect_branch_join) ... ok
+test_lost_loop_after_long_prefix (test_ac.LanguageTests.test_lost_loop_after_long_prefix) ... ok
+test_missing_second_occurrence (test_ac.LanguageTests.test_missing_second_occurrence) ... ok
+test_nondeterministic_split_and_renumber (test_ac.LanguageTests.test_nondeterministic_split_and_renumber) ... ok
+test_same_alphabet_and_counts_wrong_order (test_ac.LanguageTests.test_same_alphabet_and_counts_wrong_order) ... ok
+test_same_text_different_site (test_ac.LanguageTests.test_same_text_different_site) ... ok
+test_exact_catalogs (test_results.SavedTests.test_exact_catalogs) ... ok
+test_frozen_roots_and_native_choices (test_results.SavedTests.test_frozen_roots_and_native_choices) ... ok
+test_java_observations (test_results.SavedTests.test_java_observations) ... ok
+test_loop_and_invalid_words (test_results.SavedTests.test_loop_and_invalid_words) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.008s
+
+OK

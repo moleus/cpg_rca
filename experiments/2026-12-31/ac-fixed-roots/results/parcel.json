@@ -1,0 +1,1449 @@
+{
+  "comparisons": {
+    "ac": {
+      "added": [],
+      "equal": true,
+      "missing": [],
+      "physical": {
+        "parcel.Air.send:java.lang.String()": {
+          "equal": true,
+          "pairs": 2
+        },
+        "parcel.Desk.record:java.lang.String()": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.LateDesk.fee:java.lang.String()": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Paper.close:java.lang.String()": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.direct:java.lang.String()": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.fee:java.lang.String(parcel.Desk)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.seal:java.lang.String(parcel.Seal)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.self:java.lang.String(int)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.send:java.lang.String(parcel.Route)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.textLabel:java.lang.String(java.lang.String)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Rail.send:java.lang.String()": {
+          "equal": true,
+          "pairs": 2
+        },
+        "parcel.Tape.close:java.lang.String()": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Van.send:java.lang.String()": {
+          "equal": true,
+          "pairs": 2
+        }
+      },
+      "text": {
+        "parcel.Air.send:java.lang.String()": {
+          "equal": true,
+          "pairs": 2
+        },
+        "parcel.Desk.record:java.lang.String()": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.LateDesk.fee:java.lang.String()": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Paper.close:java.lang.String()": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.direct:java.lang.String()": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.fee:java.lang.String(parcel.Desk)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.seal:java.lang.String(parcel.Seal)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.self:java.lang.String(int)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.send:java.lang.String(parcel.Route)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.textLabel:java.lang.String(java.lang.String)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Rail.send:java.lang.String()": {
+          "equal": true,
+          "pairs": 2
+        },
+        "parcel.Tape.close:java.lang.String()": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Van.send:java.lang.String()": {
+          "equal": true,
+          "pairs": 2
+        }
+      }
+    },
+    "t": {
+      "added": [
+        "parcel.Parcel.record:java.lang.String(parcel.LateDesk)"
+      ],
+      "equal": false,
+      "missing": [
+        "parcel.Air.send:java.lang.String()",
+        "parcel.Desk.record:java.lang.String()",
+        "parcel.LateDesk.fee:java.lang.String()",
+        "parcel.Paper.close:java.lang.String()",
+        "parcel.Rail.send:java.lang.String()",
+        "parcel.Tape.close:java.lang.String()"
+      ],
+      "physical": {
+        "parcel.Parcel.direct:java.lang.String()": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.fee:java.lang.String(parcel.Desk)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.seal:java.lang.String(parcel.Seal)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.self:java.lang.String(int)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.send:java.lang.String(parcel.Route)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.textLabel:java.lang.String(java.lang.String)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Van.send:java.lang.String()": {
+          "equal": true,
+          "pairs": 2
+        }
+      },
+      "text": {
+        "parcel.Parcel.direct:java.lang.String()": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.fee:java.lang.String(parcel.Desk)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.seal:java.lang.String(parcel.Seal)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.self:java.lang.String(int)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.send:java.lang.String(parcel.Route)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Parcel.textLabel:java.lang.String(java.lang.String)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "parcel.Van.send:java.lang.String()": {
+          "equal": true,
+          "pairs": 2
+        }
+      }
+    }
+  },
+  "graph": {
+    "calls": 95,
+    "edges": 3189,
+    "nodes": 909
+  },
+  "variants": {
+    "ac": {
+      "alternate_roots": [
+        "107374182401",
+        "107374182403",
+        "107374182405",
+        "107374182408",
+        "107374182410",
+        "107374182412",
+        "107374182415",
+        "107374182421",
+        "107374182422",
+        "107374182423",
+        "107374182424",
+        "107374182425",
+        "107374182426",
+        "107374182427",
+        "107374182428",
+        "107374182431",
+        "107374182432"
+      ],
+      "candidates": {
+        "parcel.Air.send:java.lang.String()#30064771074": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Desk.fee:java.lang.String()#30064771084": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Desk.record:java.lang.String()#30064771083": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Label.print:java.lang.String(java.lang.Object)#30064771086": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Label.print:java.lang.String(java.lang.String)#30064771087": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Label.ready:java.lang.String()#30064771088": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.LateDesk.fee:java.lang.String()#30064771085": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Paper.close:java.lang.String()#30064771081": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Parcel.direct:java.lang.String()#30064771102": [
+          "parcel.Label.ready:java.lang.String()"
+        ],
+        "parcel.Parcel.even:java.lang.String(int)#30064771107": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Parcel.even:java.lang.String(int)#30064771109": [
+          "parcel.Parcel.odd:java.lang.String(int)"
+        ],
+        "parcel.Parcel.fee:java.lang.String(parcel.Desk)#30064771096": [
+          "parcel.Desk.fee:java.lang.String()",
+          "parcel.LateDesk.fee:java.lang.String()"
+        ],
+        "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)#30064771098": [
+          "parcel.Label.print:java.lang.String(java.lang.Object)"
+        ],
+        "parcel.Parcel.odd:java.lang.String(int)#30064771112": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Parcel.odd:java.lang.String(int)#30064771114": [
+          "parcel.Parcel.even:java.lang.String(int)"
+        ],
+        "parcel.Parcel.record:java.lang.String(parcel.LateDesk)#30064771094": [
+          "parcel.Desk.record:java.lang.String()"
+        ],
+        "parcel.Parcel.seal:java.lang.String(parcel.Seal)#30064771092": [
+          "parcel.Paper.close:java.lang.String()",
+          "parcel.Tape.close:java.lang.String()"
+        ],
+        "parcel.Parcel.self:java.lang.String(int)#30064771117": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Parcel.send:java.lang.String(parcel.Route)#30064771090": [
+          "parcel.Air.send:java.lang.String()",
+          "parcel.Rail.send:java.lang.String()"
+        ],
+        "parcel.Parcel.textLabel:java.lang.String(java.lang.String)#30064771100": [
+          "parcel.Label.print:java.lang.String(java.lang.String)"
+        ],
+        "parcel.Rail.send:java.lang.String()#30064771077": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Tape.close:java.lang.String()#30064771082": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Van.send:java.lang.String()#30064771080": [
+          "parcel.Trace.body:java.lang.String()"
+        ]
+      },
+      "coverage": {
+        "entrypoints": 14,
+        "log_points": 3,
+        "lost": 0,
+        "pooled_lost": 2,
+        "pooled_lost_callee": 2,
+        "pooled_lost_entry": 0,
+        "pooled_reachable": 5,
+        "pooled_visible": 3,
+        "reachable": 3,
+        "visible": 3,
+        "zero_log": 11
+      },
+      "flows": {
+        "parcel.Air.send:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.Air.send:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Desk.record:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.Desk.record:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.LateDesk.fee:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.LateDesk.fee:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Paper.close:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.Paper.close:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.direct:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.Label.ready:java.lang.String()",
+            "parcel.Parcel.direct:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.fee:java.lang.String(parcel.Desk)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Desk.fee:java.lang.String()",
+            "parcel.LateDesk.fee:java.lang.String()",
+            "parcel.Parcel.fee:java.lang.String(parcel.Desk)",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Label.print:java.lang.String(java.lang.Object)",
+            "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.seal:java.lang.String(parcel.Seal)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Paper.close:java.lang.String()",
+            "parcel.Parcel.seal:java.lang.String(parcel.Seal)",
+            "parcel.Tape.close:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.self:java.lang.String(int)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Parcel.self:java.lang.String(int)",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.send:java.lang.String(parcel.Route)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Air.send:java.lang.String()",
+            "parcel.Parcel.send:java.lang.String(parcel.Route)",
+            "parcel.Rail.send:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.textLabel:java.lang.String(java.lang.String)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Label.print:java.lang.String(java.lang.String)",
+            "parcel.Parcel.textLabel:java.lang.String(java.lang.String)",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Rail.send:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.Rail.send:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Tape.close:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.Tape.close:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Van.send:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.Trace.body:java.lang.String()",
+            "parcel.Van.send:java.lang.String()"
+          ],
+          "truncated": false
+        }
+      },
+      "observed": [
+        {
+          "root": "parcel.Air.send",
+          "status": "accepted",
+          "word": [
+            "air"
+          ]
+        },
+        {
+          "root": "parcel.Parcel.send",
+          "status": "rejected",
+          "word": [
+            "air"
+          ]
+        },
+        {
+          "root": "parcel.Rail.send",
+          "status": "accepted",
+          "word": [
+            "rail"
+          ]
+        },
+        {
+          "root": "parcel.Parcel.send",
+          "status": "rejected",
+          "word": [
+            "rail"
+          ]
+        },
+        {
+          "root": "parcel.Van.send",
+          "status": "accepted",
+          "word": [
+            "van"
+          ]
+        },
+        {
+          "root": "parcel.Parcel.send",
+          "status": "rejected",
+          "word": [
+            "van"
+          ]
+        }
+      ],
+      "roots": [
+        [
+          "107374182401",
+          "parcel.Air.send:java.lang.String()"
+        ],
+        [
+          "107374182403",
+          "parcel.Rail.send:java.lang.String()"
+        ],
+        [
+          "107374182405",
+          "parcel.Van.send:java.lang.String()"
+        ],
+        [
+          "107374182408",
+          "parcel.Paper.close:java.lang.String()"
+        ],
+        [
+          "107374182410",
+          "parcel.Tape.close:java.lang.String()"
+        ],
+        [
+          "107374182412",
+          "parcel.Desk.record:java.lang.String()"
+        ],
+        [
+          "107374182415",
+          "parcel.LateDesk.fee:java.lang.String()"
+        ],
+        [
+          "107374182421",
+          "parcel.Parcel.send:java.lang.String(parcel.Route)"
+        ],
+        [
+          "107374182422",
+          "parcel.Parcel.seal:java.lang.String(parcel.Seal)"
+        ],
+        [
+          "107374182424",
+          "parcel.Parcel.fee:java.lang.String(parcel.Desk)"
+        ],
+        [
+          "107374182425",
+          "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)"
+        ],
+        [
+          "107374182426",
+          "parcel.Parcel.textLabel:java.lang.String(java.lang.String)"
+        ],
+        [
+          "107374182427",
+          "parcel.Parcel.direct:java.lang.String()"
+        ],
+        [
+          "107374182431",
+          "parcel.Parcel.self:java.lang.String(int)"
+        ]
+      ],
+      "structural_edges": [
+        [
+          "107374182401",
+          "107374182434"
+        ],
+        [
+          "107374182403",
+          "107374182434"
+        ],
+        [
+          "107374182405",
+          "107374182434"
+        ],
+        [
+          "107374182408",
+          "107374182434"
+        ],
+        [
+          "107374182410",
+          "107374182434"
+        ],
+        [
+          "107374182412",
+          "107374182434"
+        ],
+        [
+          "107374182413",
+          "107374182434"
+        ],
+        [
+          "107374182415",
+          "107374182434"
+        ],
+        [
+          "107374182417",
+          "107374182434"
+        ],
+        [
+          "107374182418",
+          "107374182434"
+        ],
+        [
+          "107374182419",
+          "107374182434"
+        ],
+        [
+          "107374182421",
+          "107374182400"
+        ],
+        [
+          "107374182422",
+          "107374182407"
+        ],
+        [
+          "107374182424",
+          "107374182413"
+        ],
+        [
+          "107374182425",
+          "107374182417"
+        ],
+        [
+          "107374182426",
+          "107374182418"
+        ],
+        [
+          "107374182427",
+          "107374182419"
+        ],
+        [
+          "107374182429",
+          "107374182430"
+        ],
+        [
+          "107374182429",
+          "107374182434"
+        ],
+        [
+          "107374182430",
+          "107374182429"
+        ],
+        [
+          "107374182430",
+          "107374182434"
+        ],
+        [
+          "107374182431",
+          "107374182434"
+        ]
+      ],
+      "totals": {
+        "flow_bytes": 303649,
+        "flow_methods": 37,
+        "fsm_bytes": 15372,
+        "fsm_states": 17,
+        "roots": 14,
+        "transitions": 3
+      }
+    },
+    "base": {
+      "alternate_roots": [
+        "107374182401",
+        "107374182403",
+        "107374182405",
+        "107374182408",
+        "107374182410",
+        "107374182412",
+        "107374182415",
+        "107374182421",
+        "107374182422",
+        "107374182423",
+        "107374182424",
+        "107374182425",
+        "107374182426",
+        "107374182427",
+        "107374182428",
+        "107374182431",
+        "107374182432"
+      ],
+      "candidates": {
+        "parcel.Air.send:java.lang.String()#30064771074": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Desk.fee:java.lang.String()#30064771084": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Desk.record:java.lang.String()#30064771083": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Label.print:java.lang.String(java.lang.Object)#30064771086": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Label.print:java.lang.String(java.lang.String)#30064771087": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Label.ready:java.lang.String()#30064771088": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.LateDesk.fee:java.lang.String()#30064771085": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Paper.close:java.lang.String()#30064771081": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Parcel.direct:java.lang.String()#30064771102": [
+          "parcel.Label.ready:java.lang.String()"
+        ],
+        "parcel.Parcel.even:java.lang.String(int)#30064771107": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Parcel.even:java.lang.String(int)#30064771109": [
+          "parcel.Parcel.odd:java.lang.String(int)"
+        ],
+        "parcel.Parcel.fee:java.lang.String(parcel.Desk)#30064771096": [
+          "parcel.Desk.fee:java.lang.String()"
+        ],
+        "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)#30064771098": [
+          "parcel.Label.print:java.lang.String(java.lang.Object)"
+        ],
+        "parcel.Parcel.odd:java.lang.String(int)#30064771112": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Parcel.odd:java.lang.String(int)#30064771114": [
+          "parcel.Parcel.even:java.lang.String(int)"
+        ],
+        "parcel.Parcel.seal:java.lang.String(parcel.Seal)#30064771092": [
+          "parcel.Seal.close:java.lang.String()"
+        ],
+        "parcel.Parcel.self:java.lang.String(int)#30064771117": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Parcel.send:java.lang.String(parcel.Route)#30064771090": [
+          "parcel.Route.send:java.lang.String()"
+        ],
+        "parcel.Parcel.textLabel:java.lang.String(java.lang.String)#30064771100": [
+          "parcel.Label.print:java.lang.String(java.lang.String)"
+        ],
+        "parcel.Rail.send:java.lang.String()#30064771077": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Tape.close:java.lang.String()#30064771082": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Van.send:java.lang.String()#30064771080": [
+          "parcel.Trace.body:java.lang.String()"
+        ]
+      },
+      "coverage": {
+        "entrypoints": 14,
+        "log_points": 3,
+        "lost": 0,
+        "pooled_lost": 0,
+        "pooled_lost_callee": 0,
+        "pooled_lost_entry": 0,
+        "pooled_reachable": 3,
+        "pooled_visible": 3,
+        "reachable": 3,
+        "visible": 3,
+        "zero_log": 11
+      },
+      "flows": {
+        "parcel.Air.send:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.Air.send:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Desk.record:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.Desk.record:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.LateDesk.fee:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.LateDesk.fee:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Paper.close:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.Paper.close:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.direct:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.Label.ready:java.lang.String()",
+            "parcel.Parcel.direct:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.fee:java.lang.String(parcel.Desk)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Desk.fee:java.lang.String()",
+            "parcel.Parcel.fee:java.lang.String(parcel.Desk)",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Label.print:java.lang.String(java.lang.Object)",
+            "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.seal:java.lang.String(parcel.Seal)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Parcel.seal:java.lang.String(parcel.Seal)",
+            "parcel.Seal.close:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.self:java.lang.String(int)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Parcel.self:java.lang.String(int)",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.send:java.lang.String(parcel.Route)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Parcel.send:java.lang.String(parcel.Route)",
+            "parcel.Route.send:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.textLabel:java.lang.String(java.lang.String)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Label.print:java.lang.String(java.lang.String)",
+            "parcel.Parcel.textLabel:java.lang.String(java.lang.String)",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Rail.send:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.Rail.send:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Tape.close:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.Tape.close:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Van.send:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.Trace.body:java.lang.String()",
+            "parcel.Van.send:java.lang.String()"
+          ],
+          "truncated": false
+        }
+      },
+      "observed": [
+        {
+          "root": "parcel.Air.send",
+          "status": "accepted",
+          "word": [
+            "air"
+          ]
+        },
+        {
+          "root": "parcel.Parcel.send",
+          "status": "rejected",
+          "word": [
+            "air"
+          ]
+        },
+        {
+          "root": "parcel.Rail.send",
+          "status": "accepted",
+          "word": [
+            "rail"
+          ]
+        },
+        {
+          "root": "parcel.Parcel.send",
+          "status": "rejected",
+          "word": [
+            "rail"
+          ]
+        },
+        {
+          "root": "parcel.Van.send",
+          "status": "accepted",
+          "word": [
+            "van"
+          ]
+        },
+        {
+          "root": "parcel.Parcel.send",
+          "status": "rejected",
+          "word": [
+            "van"
+          ]
+        }
+      ],
+      "roots": [
+        [
+          "107374182401",
+          "parcel.Air.send:java.lang.String()"
+        ],
+        [
+          "107374182403",
+          "parcel.Rail.send:java.lang.String()"
+        ],
+        [
+          "107374182405",
+          "parcel.Van.send:java.lang.String()"
+        ],
+        [
+          "107374182408",
+          "parcel.Paper.close:java.lang.String()"
+        ],
+        [
+          "107374182410",
+          "parcel.Tape.close:java.lang.String()"
+        ],
+        [
+          "107374182412",
+          "parcel.Desk.record:java.lang.String()"
+        ],
+        [
+          "107374182415",
+          "parcel.LateDesk.fee:java.lang.String()"
+        ],
+        [
+          "107374182421",
+          "parcel.Parcel.send:java.lang.String(parcel.Route)"
+        ],
+        [
+          "107374182422",
+          "parcel.Parcel.seal:java.lang.String(parcel.Seal)"
+        ],
+        [
+          "107374182424",
+          "parcel.Parcel.fee:java.lang.String(parcel.Desk)"
+        ],
+        [
+          "107374182425",
+          "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)"
+        ],
+        [
+          "107374182426",
+          "parcel.Parcel.textLabel:java.lang.String(java.lang.String)"
+        ],
+        [
+          "107374182427",
+          "parcel.Parcel.direct:java.lang.String()"
+        ],
+        [
+          "107374182431",
+          "parcel.Parcel.self:java.lang.String(int)"
+        ]
+      ],
+      "structural_edges": [
+        [
+          "107374182401",
+          "107374182434"
+        ],
+        [
+          "107374182403",
+          "107374182434"
+        ],
+        [
+          "107374182405",
+          "107374182434"
+        ],
+        [
+          "107374182408",
+          "107374182434"
+        ],
+        [
+          "107374182410",
+          "107374182434"
+        ],
+        [
+          "107374182412",
+          "107374182434"
+        ],
+        [
+          "107374182413",
+          "107374182434"
+        ],
+        [
+          "107374182415",
+          "107374182434"
+        ],
+        [
+          "107374182417",
+          "107374182434"
+        ],
+        [
+          "107374182418",
+          "107374182434"
+        ],
+        [
+          "107374182419",
+          "107374182434"
+        ],
+        [
+          "107374182421",
+          "107374182400"
+        ],
+        [
+          "107374182422",
+          "107374182407"
+        ],
+        [
+          "107374182424",
+          "107374182413"
+        ],
+        [
+          "107374182425",
+          "107374182417"
+        ],
+        [
+          "107374182426",
+          "107374182418"
+        ],
+        [
+          "107374182427",
+          "107374182419"
+        ],
+        [
+          "107374182429",
+          "107374182430"
+        ],
+        [
+          "107374182429",
+          "107374182434"
+        ],
+        [
+          "107374182430",
+          "107374182429"
+        ],
+        [
+          "107374182430",
+          "107374182434"
+        ],
+        [
+          "107374182431",
+          "107374182434"
+        ]
+      ],
+      "totals": {
+        "flow_bytes": 260959,
+        "flow_methods": 32,
+        "fsm_bytes": 15286,
+        "fsm_states": 17,
+        "roots": 14,
+        "transitions": 3
+      }
+    },
+    "t": {
+      "alternate_roots": [
+        "107374182400",
+        "107374182405",
+        "107374182407",
+        "107374182421",
+        "107374182422",
+        "107374182423",
+        "107374182424",
+        "107374182425",
+        "107374182426",
+        "107374182427",
+        "107374182428",
+        "107374182431",
+        "107374182432"
+      ],
+      "candidates": {
+        "parcel.Air.send:java.lang.String()#30064771074": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Desk.fee:java.lang.String()#30064771084": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Desk.record:java.lang.String()#30064771083": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Label.print:java.lang.String(java.lang.Object)#30064771086": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Label.print:java.lang.String(java.lang.String)#30064771087": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Label.ready:java.lang.String()#30064771088": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.LateDesk.fee:java.lang.String()#30064771085": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Paper.close:java.lang.String()#30064771081": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Parcel.direct:java.lang.String()#30064771102": [
+          "parcel.Label.ready:java.lang.String()"
+        ],
+        "parcel.Parcel.even:java.lang.String(int)#30064771107": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Parcel.even:java.lang.String(int)#30064771109": [
+          "parcel.Parcel.odd:java.lang.String(int)"
+        ],
+        "parcel.Parcel.fee:java.lang.String(parcel.Desk)#30064771096": [
+          "parcel.Desk.fee:java.lang.String()",
+          "parcel.LateDesk.fee:java.lang.String()"
+        ],
+        "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)#30064771098": [
+          "parcel.Label.print:java.lang.String(java.lang.Object)"
+        ],
+        "parcel.Parcel.odd:java.lang.String(int)#30064771112": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Parcel.odd:java.lang.String(int)#30064771114": [
+          "parcel.Parcel.even:java.lang.String(int)"
+        ],
+        "parcel.Parcel.record:java.lang.String(parcel.LateDesk)#30064771094": [
+          "parcel.Desk.record:java.lang.String()"
+        ],
+        "parcel.Parcel.seal:java.lang.String(parcel.Seal)#30064771092": [
+          "parcel.Paper.close:java.lang.String()",
+          "parcel.Tape.close:java.lang.String()"
+        ],
+        "parcel.Parcel.self:java.lang.String(int)#30064771117": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Parcel.send:java.lang.String(parcel.Route)#30064771090": [
+          "parcel.Air.send:java.lang.String()",
+          "parcel.Rail.send:java.lang.String()"
+        ],
+        "parcel.Parcel.textLabel:java.lang.String(java.lang.String)#30064771100": [
+          "parcel.Label.print:java.lang.String(java.lang.String)"
+        ],
+        "parcel.Rail.send:java.lang.String()#30064771077": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Tape.close:java.lang.String()#30064771082": [
+          "parcel.Trace.body:java.lang.String()"
+        ],
+        "parcel.Van.send:java.lang.String()#30064771080": [
+          "parcel.Trace.body:java.lang.String()"
+        ]
+      },
+      "coverage": {
+        "entrypoints": 9,
+        "log_points": 3,
+        "lost": 2,
+        "pooled_lost": 2,
+        "pooled_lost_callee": 2,
+        "pooled_lost_entry": 0,
+        "pooled_reachable": 3,
+        "pooled_visible": 1,
+        "reachable": 3,
+        "visible": 1,
+        "zero_log": 8
+      },
+      "flows": {
+        "parcel.Parcel.direct:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.Label.ready:java.lang.String()",
+            "parcel.Parcel.direct:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.fee:java.lang.String(parcel.Desk)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Desk.fee:java.lang.String()",
+            "parcel.LateDesk.fee:java.lang.String()",
+            "parcel.Parcel.fee:java.lang.String(parcel.Desk)",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Label.print:java.lang.String(java.lang.Object)",
+            "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.record:java.lang.String(parcel.LateDesk)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Desk.record:java.lang.String()",
+            "parcel.Parcel.record:java.lang.String(parcel.LateDesk)",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.seal:java.lang.String(parcel.Seal)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Paper.close:java.lang.String()",
+            "parcel.Parcel.seal:java.lang.String(parcel.Seal)",
+            "parcel.Tape.close:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.self:java.lang.String(int)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Parcel.self:java.lang.String(int)",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.send:java.lang.String(parcel.Route)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Air.send:java.lang.String()",
+            "parcel.Parcel.send:java.lang.String(parcel.Route)",
+            "parcel.Rail.send:java.lang.String()",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Parcel.textLabel:java.lang.String(java.lang.String)": {
+          "cycles": [],
+          "methods": [
+            "parcel.Label.print:java.lang.String(java.lang.String)",
+            "parcel.Parcel.textLabel:java.lang.String(java.lang.String)",
+            "parcel.Trace.body:java.lang.String()"
+          ],
+          "truncated": false
+        },
+        "parcel.Van.send:java.lang.String()": {
+          "cycles": [],
+          "methods": [
+            "parcel.Trace.body:java.lang.String()",
+            "parcel.Van.send:java.lang.String()"
+          ],
+          "truncated": false
+        }
+      },
+      "observed": [
+        {
+          "root": "parcel.Air.send",
+          "status": "no_root",
+          "word": [
+            "air"
+          ]
+        },
+        {
+          "root": "parcel.Parcel.send",
+          "status": "rejected",
+          "word": [
+            "air"
+          ]
+        },
+        {
+          "root": "parcel.Rail.send",
+          "status": "no_root",
+          "word": [
+            "rail"
+          ]
+        },
+        {
+          "root": "parcel.Parcel.send",
+          "status": "rejected",
+          "word": [
+            "rail"
+          ]
+        },
+        {
+          "root": "parcel.Van.send",
+          "status": "accepted",
+          "word": [
+            "van"
+          ]
+        },
+        {
+          "root": "parcel.Parcel.send",
+          "status": "rejected",
+          "word": [
+            "van"
+          ]
+        }
+      ],
+      "roots": [
+        [
+          "107374182405",
+          "parcel.Van.send:java.lang.String()"
+        ],
+        [
+          "107374182421",
+          "parcel.Parcel.send:java.lang.String(parcel.Route)"
+        ],
+        [
+          "107374182422",
+          "parcel.Parcel.seal:java.lang.String(parcel.Seal)"
+        ],
+        [
+          "107374182423",
+          "parcel.Parcel.record:java.lang.String(parcel.LateDesk)"
+        ],
+        [
+          "107374182424",
+          "parcel.Parcel.fee:java.lang.String(parcel.Desk)"
+        ],
+        [
+          "107374182425",
+          "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)"
+        ],
+        [
+          "107374182426",
+          "parcel.Parcel.textLabel:java.lang.String(java.lang.String)"
+        ],
+        [
+          "107374182427",
+          "parcel.Parcel.direct:java.lang.String()"
+        ],
+        [
+          "107374182431",
+          "parcel.Parcel.self:java.lang.String(int)"
+        ]
+      ],
+      "structural_edges": [
+        [
+          "107374182401",
+          "107374182434"
+        ],
+        [
+          "107374182403",
+          "107374182434"
+        ],
+        [
+          "107374182405",
+          "107374182434"
+        ],
+        [
+          "107374182408",
+          "107374182434"
+        ],
+        [
+          "107374182410",
+          "107374182434"
+        ],
+        [
+          "107374182412",
+          "107374182434"
+        ],
+        [
+          "107374182413",
+          "107374182434"
+        ],
+        [
+          "107374182415",
+          "107374182434"
+        ],
+        [
+          "107374182417",
+          "107374182434"
+        ],
+        [
+          "107374182418",
+          "107374182434"
+        ],
+        [
+          "107374182419",
+          "107374182434"
+        ],
+        [
+          "107374182421",
+          "107374182401"
+        ],
+        [
+          "107374182421",
+          "107374182403"
+        ],
+        [
+          "107374182422",
+          "107374182408"
+        ],
+        [
+          "107374182422",
+          "107374182410"
+        ],
+        [
+          "107374182423",
+          "107374182412"
+        ],
+        [
+          "107374182424",
+          "107374182413"
+        ],
+        [
+          "107374182424",
+          "107374182415"
+        ],
+        [
+          "107374182425",
+          "107374182417"
+        ],
+        [
+          "107374182426",
+          "107374182418"
+        ],
+        [
+          "107374182427",
+          "107374182419"
+        ],
+        [
+          "107374182429",
+          "107374182430"
+        ],
+        [
+          "107374182429",
+          "107374182434"
+        ],
+        [
+          "107374182430",
+          "107374182429"
+        ],
+        [
+          "107374182430",
+          "107374182434"
+        ],
+        [
+          "107374182431",
+          "107374182434"
+        ]
+      ],
+      "totals": {
+        "flow_bytes": 204154,
+        "flow_methods": 28,
+        "fsm_bytes": 9659,
+        "fsm_states": 10,
+        "roots": 9,
+        "transitions": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,1710 @@
+{
+  "ac": {
+    "relay.Disk.batch:int()": {
+      "entrypoint_full_name": "relay.Disk.batch:int()",
+      "entrypoint_name": "batch",
+      "entrypoint_node_id": "107374182412",
+      "start_states": [
+        "segment:0"
+      ],
+      "states": [
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Disk.batch:int()",
+          "external_calls": [],
+          "id": "segment:0",
+          "is_start": true,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Disk.batch:int()",
+          "next_log_call_node_id": "30064771108",
+          "previous_log_call_node_id": null
+        },
+        {
+          "conditions": [],
+          "direct_methods": [
+            "relay.Disk.size:int()"
+          ],
+          "entrypoint_full_name": "relay.Disk.batch:int()",
+          "external_calls": [],
+          "id": "segment:1",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Disk.batch:int()",
+          "next_log_call_node_id": "30064771112",
+          "previous_log_call_node_id": "30064771108"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Disk.batch:int()",
+          "external_calls": [],
+          "id": "segment:2",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Disk.batch:int()",
+          "next_log_call_node_id": "30064771114",
+          "previous_log_call_node_id": "30064771112"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Disk.batch:int()",
+          "external_calls": [],
+          "id": "segment:3",
+          "is_start": false,
+          "is_terminal": true,
+          "kind": "RETURN_SEGMENT",
+          "method_full_name": "relay.Disk.batch:int()",
+          "next_log_call_node_id": null,
+          "previous_log_call_node_id": "30064771114"
+        }
+      ],
+      "summary": "entrypoint=relay.Disk.batch:int(), segments=4, transitions=3, starts=1, terminals=1, warnings=0",
+      "terminal_states": [
+        "segment:3"
+      ],
+      "transitions": [
+        {
+          "conditions": [],
+          "id": "log_transition:0",
+          "log_call_node_id": "30064771108",
+          "method_full_name": "relay.Disk.batch:int()",
+          "method_node_id": "107374182412",
+          "source_segment_id": "segment:0",
+          "static_score": 1,
+          "target_segment_id": "segment:1",
+          "template": "copy <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:1",
+          "log_call_node_id": "30064771112",
+          "method_full_name": "relay.Disk.batch:int()",
+          "method_node_id": "107374182412",
+          "source_segment_id": "segment:1",
+          "static_score": 1,
+          "target_segment_id": "segment:2",
+          "template": "copy <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:2",
+          "log_call_node_id": "30064771114",
+          "method_full_name": "relay.Disk.batch:int()",
+          "method_node_id": "107374182412",
+          "source_segment_id": "segment:2",
+          "static_score": 1,
+          "target_segment_id": "segment:3",
+          "template": "sync <*>"
+        }
+      ],
+      "warnings": []
+    },
+    "relay.North.store:int(int)": {
+      "entrypoint_full_name": "relay.North.store:int(int)",
+      "entrypoint_name": "store",
+      "entrypoint_node_id": "107374182401",
+      "start_states": [
+        "segment:0"
+      ],
+      "states": [
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.North.store:int(int)",
+          "external_calls": [],
+          "id": "segment:0",
+          "is_start": true,
+          "is_terminal": true,
+          "kind": "RETURN_SEGMENT",
+          "method_full_name": "relay.North.store:int(int)",
+          "next_log_call_node_id": null,
+          "previous_log_call_node_id": null
+        }
+      ],
+      "summary": "entrypoint=relay.North.store:int(int), segments=1, transitions=0, starts=1, terminals=1, warnings=1",
+      "terminal_states": [
+        "segment:0"
+      ],
+      "transitions": [],
+      "warnings": [
+        "No logger CALL nodes matched the template catalog."
+      ]
+    },
+    "relay.Relay.probe:int(int)": {
+      "entrypoint_full_name": "relay.Relay.probe:int(int)",
+      "entrypoint_name": "probe",
+      "entrypoint_node_id": "107374182410",
+      "start_states": [
+        "segment:0"
+      ],
+      "states": [
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.probe:int(int)",
+          "external_calls": [],
+          "id": "segment:0",
+          "is_start": true,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.probe:int(int)",
+          "next_log_call_node_id": "30064771102",
+          "previous_log_call_node_id": null
+        },
+        {
+          "conditions": [],
+          "direct_methods": [
+            "relay.Counter.even:int(int)"
+          ],
+          "entrypoint_full_name": "relay.Relay.probe:int(int)",
+          "external_calls": [],
+          "id": "segment:1",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.probe:int(int)",
+          "next_log_call_node_id": "30064771106",
+          "previous_log_call_node_id": "30064771102"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.probe:int(int)",
+          "external_calls": [],
+          "id": "segment:2",
+          "is_start": false,
+          "is_terminal": true,
+          "kind": "RETURN_SEGMENT",
+          "method_full_name": "relay.Relay.probe:int(int)",
+          "next_log_call_node_id": null,
+          "previous_log_call_node_id": "30064771106"
+        }
+      ],
+      "summary": "entrypoint=relay.Relay.probe:int(int), segments=3, transitions=2, starts=1, terminals=1, warnings=0",
+      "terminal_states": [
+        "segment:2"
+      ],
+      "transitions": [
+        {
+          "conditions": [],
+          "id": "log_transition:0",
+          "log_call_node_id": "30064771102",
+          "method_full_name": "relay.Relay.probe:int(int)",
+          "method_node_id": "107374182410",
+          "source_segment_id": "segment:0",
+          "static_score": 1,
+          "target_segment_id": "segment:1",
+          "template": "before <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:1",
+          "log_call_node_id": "30064771106",
+          "method_full_name": "relay.Relay.probe:int(int)",
+          "method_node_id": "107374182410",
+          "source_segment_id": "segment:1",
+          "static_score": 1,
+          "target_segment_id": "segment:2",
+          "template": "after <*>"
+        }
+      ],
+      "warnings": []
+    },
+    "relay.Relay.run:int(relay.Sink,int,boolean)": {
+      "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+      "entrypoint_name": "run",
+      "entrypoint_node_id": "107374182409",
+      "start_states": [
+        "segment:0"
+      ],
+      "states": [
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:0",
+          "is_start": true,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771087",
+          "previous_log_call_node_id": null
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "body"
+          ],
+          "direct_methods": [
+            "relay.North.store:int(int)",
+            "relay.South.store:int(int)"
+          ],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:1",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771094",
+          "previous_log_call_node_id": "30064771087"
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "exit: not (for (int i = 0; i < rounds; i++))",
+            "FALSE"
+          ],
+          "direct_methods": [
+            "relay.North.store:int(int)",
+            "relay.South.store:int(int)"
+          ],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:2",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771098",
+          "previous_log_call_node_id": "30064771087"
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "exit: not (for (int i = 0; i < rounds; i++))",
+            "TRUE"
+          ],
+          "direct_methods": [
+            "relay.North.store:int(int)",
+            "relay.South.store:int(int)"
+          ],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:3",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771096",
+          "previous_log_call_node_id": "30064771087"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:4",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771100",
+          "previous_log_call_node_id": "30064771096"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:5",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771100",
+          "previous_log_call_node_id": "30064771098"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:6",
+          "is_start": false,
+          "is_terminal": true,
+          "kind": "RETURN_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": null,
+          "previous_log_call_node_id": "30064771100"
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "body"
+          ],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:7",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771094",
+          "previous_log_call_node_id": "30064771094"
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "exit: not (for (int i = 0; i < rounds; i++))",
+            "FALSE"
+          ],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:8",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771098",
+          "previous_log_call_node_id": "30064771094"
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "exit: not (for (int i = 0; i < rounds; i++))",
+            "TRUE"
+          ],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:9",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771096",
+          "previous_log_call_node_id": "30064771094"
+        }
+      ],
+      "summary": "entrypoint=relay.Relay.run:int(relay.Sink,int,boolean), segments=10, transitions=15, starts=1, terminals=1, warnings=0",
+      "terminal_states": [
+        "segment:6"
+      ],
+      "transitions": [
+        {
+          "conditions": [],
+          "id": "log_transition:0",
+          "log_call_node_id": "30064771087",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:0",
+          "static_score": 1,
+          "target_segment_id": "segment:1",
+          "template": "begin <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:1",
+          "log_call_node_id": "30064771087",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:0",
+          "static_score": 1,
+          "target_segment_id": "segment:2",
+          "template": "begin <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:2",
+          "log_call_node_id": "30064771087",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:0",
+          "static_score": 1,
+          "target_segment_id": "segment:3",
+          "template": "begin <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:3",
+          "log_call_node_id": "30064771096",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:3",
+          "static_score": 1,
+          "target_segment_id": "segment:4",
+          "template": "retry <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:4",
+          "log_call_node_id": "30064771096",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:9",
+          "static_score": 1,
+          "target_segment_id": "segment:4",
+          "template": "retry <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:5",
+          "log_call_node_id": "30064771098",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:2",
+          "static_score": 1,
+          "target_segment_id": "segment:5",
+          "template": "commit <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:6",
+          "log_call_node_id": "30064771098",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:8",
+          "static_score": 1,
+          "target_segment_id": "segment:5",
+          "template": "commit <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:7",
+          "log_call_node_id": "30064771100",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:4",
+          "static_score": 1,
+          "target_segment_id": "segment:6",
+          "template": "end <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:8",
+          "log_call_node_id": "30064771100",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:5",
+          "static_score": 1,
+          "target_segment_id": "segment:6",
+          "template": "end <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:9",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:1",
+          "static_score": 1,
+          "target_segment_id": "segment:7",
+          "template": "tick <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:10",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:1",
+          "static_score": 1,
+          "target_segment_id": "segment:8",
+          "template": "tick <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:11",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:1",
+          "static_score": 1,
+          "target_segment_id": "segment:9",
+          "template": "tick <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:12",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:7",
+          "static_score": 1,
+          "target_segment_id": "segment:7",
+          "template": "tick <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:13",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:7",
+          "static_score": 1,
+          "target_segment_id": "segment:8",
+          "template": "tick <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:14",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:7",
+          "static_score": 1,
+          "target_segment_id": "segment:9",
+          "template": "tick <*>"
+        }
+      ],
+      "warnings": []
+    },
+    "relay.South.store:int(int)": {
+      "entrypoint_full_name": "relay.South.store:int(int)",
+      "entrypoint_name": "store",
+      "entrypoint_node_id": "107374182403",
+      "start_states": [
+        "segment:0"
+      ],
+      "states": [
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.South.store:int(int)",
+          "external_calls": [],
+          "id": "segment:0",
+          "is_start": true,
+          "is_terminal": true,
+          "kind": "RETURN_SEGMENT",
+          "method_full_name": "relay.South.store:int(int)",
+          "next_log_call_node_id": null,
+          "previous_log_call_node_id": null
+        }
+      ],
+      "summary": "entrypoint=relay.South.store:int(int), segments=1, transitions=0, starts=1, terminals=1, warnings=1",
+      "terminal_states": [
+        "segment:0"
+      ],
+      "transitions": [],
+      "warnings": [
+        "No logger CALL nodes matched the template catalog."
+      ]
+    }
+  },
+  "base": {
+    "relay.Disk.batch:int()": {
+      "entrypoint_full_name": "relay.Disk.batch:int()",
+      "entrypoint_name": "batch",
+      "entrypoint_node_id": "107374182412",
+      "start_states": [
+        "segment:0"
+      ],
+      "states": [
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Disk.batch:int()",
+          "external_calls": [],
+          "id": "segment:0",
+          "is_start": true,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Disk.batch:int()",
+          "next_log_call_node_id": "30064771108",
+          "previous_log_call_node_id": null
+        },
+        {
+          "conditions": [],
+          "direct_methods": [
+            "relay.Disk.size:int()"
+          ],
+          "entrypoint_full_name": "relay.Disk.batch:int()",
+          "external_calls": [],
+          "id": "segment:1",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Disk.batch:int()",
+          "next_log_call_node_id": "30064771112",
+          "previous_log_call_node_id": "30064771108"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Disk.batch:int()",
+          "external_calls": [],
+          "id": "segment:2",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Disk.batch:int()",
+          "next_log_call_node_id": "30064771114",
+          "previous_log_call_node_id": "30064771112"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Disk.batch:int()",
+          "external_calls": [],
+          "id": "segment:3",
+          "is_start": false,
+          "is_terminal": true,
+          "kind": "RETURN_SEGMENT",
+          "method_full_name": "relay.Disk.batch:int()",
+          "next_log_call_node_id": null,
+          "previous_log_call_node_id": "30064771114"
+        }
+      ],
+      "summary": "entrypoint=relay.Disk.batch:int(), segments=4, transitions=3, starts=1, terminals=1, warnings=0",
+      "terminal_states": [
+        "segment:3"
+      ],
+      "transitions": [
+        {
+          "conditions": [],
+          "id": "log_transition:0",
+          "log_call_node_id": "30064771108",
+          "method_full_name": "relay.Disk.batch:int()",
+          "method_node_id": "107374182412",
+          "source_segment_id": "segment:0",
+          "static_score": 1,
+          "target_segment_id": "segment:1",
+          "template": "copy <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:1",
+          "log_call_node_id": "30064771112",
+          "method_full_name": "relay.Disk.batch:int()",
+          "method_node_id": "107374182412",
+          "source_segment_id": "segment:1",
+          "static_score": 1,
+          "target_segment_id": "segment:2",
+          "template": "copy <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:2",
+          "log_call_node_id": "30064771114",
+          "method_full_name": "relay.Disk.batch:int()",
+          "method_node_id": "107374182412",
+          "source_segment_id": "segment:2",
+          "static_score": 1,
+          "target_segment_id": "segment:3",
+          "template": "sync <*>"
+        }
+      ],
+      "warnings": []
+    },
+    "relay.North.store:int(int)": {
+      "entrypoint_full_name": "relay.North.store:int(int)",
+      "entrypoint_name": "store",
+      "entrypoint_node_id": "107374182401",
+      "start_states": [
+        "segment:0"
+      ],
+      "states": [
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.North.store:int(int)",
+          "external_calls": [],
+          "id": "segment:0",
+          "is_start": true,
+          "is_terminal": true,
+          "kind": "RETURN_SEGMENT",
+          "method_full_name": "relay.North.store:int(int)",
+          "next_log_call_node_id": null,
+          "previous_log_call_node_id": null
+        }
+      ],
+      "summary": "entrypoint=relay.North.store:int(int), segments=1, transitions=0, starts=1, terminals=1, warnings=1",
+      "terminal_states": [
+        "segment:0"
+      ],
+      "transitions": [],
+      "warnings": [
+        "No logger CALL nodes matched the template catalog."
+      ]
+    },
+    "relay.Relay.probe:int(int)": {
+      "entrypoint_full_name": "relay.Relay.probe:int(int)",
+      "entrypoint_name": "probe",
+      "entrypoint_node_id": "107374182410",
+      "start_states": [
+        "segment:0"
+      ],
+      "states": [
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.probe:int(int)",
+          "external_calls": [],
+          "id": "segment:0",
+          "is_start": true,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.probe:int(int)",
+          "next_log_call_node_id": "30064771102",
+          "previous_log_call_node_id": null
+        },
+        {
+          "conditions": [],
+          "direct_methods": [
+            "relay.Counter.even:int(int)"
+          ],
+          "entrypoint_full_name": "relay.Relay.probe:int(int)",
+          "external_calls": [],
+          "id": "segment:1",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.probe:int(int)",
+          "next_log_call_node_id": "30064771106",
+          "previous_log_call_node_id": "30064771102"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.probe:int(int)",
+          "external_calls": [],
+          "id": "segment:2",
+          "is_start": false,
+          "is_terminal": true,
+          "kind": "RETURN_SEGMENT",
+          "method_full_name": "relay.Relay.probe:int(int)",
+          "next_log_call_node_id": null,
+          "previous_log_call_node_id": "30064771106"
+        }
+      ],
+      "summary": "entrypoint=relay.Relay.probe:int(int), segments=3, transitions=2, starts=1, terminals=1, warnings=0",
+      "terminal_states": [
+        "segment:2"
+      ],
+      "transitions": [
+        {
+          "conditions": [],
+          "id": "log_transition:0",
+          "log_call_node_id": "30064771102",
+          "method_full_name": "relay.Relay.probe:int(int)",
+          "method_node_id": "107374182410",
+          "source_segment_id": "segment:0",
+          "static_score": 1,
+          "target_segment_id": "segment:1",
+          "template": "before <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:1",
+          "log_call_node_id": "30064771106",
+          "method_full_name": "relay.Relay.probe:int(int)",
+          "method_node_id": "107374182410",
+          "source_segment_id": "segment:1",
+          "static_score": 1,
+          "target_segment_id": "segment:2",
+          "template": "after <*>"
+        }
+      ],
+      "warnings": []
+    },
+    "relay.Relay.run:int(relay.Sink,int,boolean)": {
+      "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+      "entrypoint_name": "run",
+      "entrypoint_node_id": "107374182409",
+      "start_states": [
+        "segment:0"
+      ],
+      "states": [
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:0",
+          "is_start": true,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771087",
+          "previous_log_call_node_id": null
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "body"
+          ],
+          "direct_methods": [
+            "relay.Sink.store:int(int)"
+          ],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:1",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771094",
+          "previous_log_call_node_id": "30064771087"
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "exit: not (for (int i = 0; i < rounds; i++))",
+            "FALSE"
+          ],
+          "direct_methods": [
+            "relay.Sink.store:int(int)"
+          ],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:2",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771098",
+          "previous_log_call_node_id": "30064771087"
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "exit: not (for (int i = 0; i < rounds; i++))",
+            "TRUE"
+          ],
+          "direct_methods": [
+            "relay.Sink.store:int(int)"
+          ],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:3",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771096",
+          "previous_log_call_node_id": "30064771087"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:4",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771100",
+          "previous_log_call_node_id": "30064771096"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:5",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771100",
+          "previous_log_call_node_id": "30064771098"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:6",
+          "is_start": false,
+          "is_terminal": true,
+          "kind": "RETURN_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": null,
+          "previous_log_call_node_id": "30064771100"
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "body"
+          ],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:7",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771094",
+          "previous_log_call_node_id": "30064771094"
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "exit: not (for (int i = 0; i < rounds; i++))",
+            "FALSE"
+          ],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:8",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771098",
+          "previous_log_call_node_id": "30064771094"
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "exit: not (for (int i = 0; i < rounds; i++))",
+            "TRUE"
+          ],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:9",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771096",
+          "previous_log_call_node_id": "30064771094"
+        }
+      ],
+      "summary": "entrypoint=relay.Relay.run:int(relay.Sink,int,boolean), segments=10, transitions=15, starts=1, terminals=1, warnings=0",
+      "terminal_states": [
+        "segment:6"
+      ],
+      "transitions": [
+        {
+          "conditions": [],
+          "id": "log_transition:0",
+          "log_call_node_id": "30064771087",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:0",
+          "static_score": 1,
+          "target_segment_id": "segment:1",
+          "template": "begin <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:1",
+          "log_call_node_id": "30064771087",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:0",
+          "static_score": 1,
+          "target_segment_id": "segment:2",
+          "template": "begin <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:2",
+          "log_call_node_id": "30064771087",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:0",
+          "static_score": 1,
+          "target_segment_id": "segment:3",
+          "template": "begin <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:3",
+          "log_call_node_id": "30064771096",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:3",
+          "static_score": 1,
+          "target_segment_id": "segment:4",
+          "template": "retry <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:4",
+          "log_call_node_id": "30064771096",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:9",
+          "static_score": 1,
+          "target_segment_id": "segment:4",
+          "template": "retry <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:5",
+          "log_call_node_id": "30064771098",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:2",
+          "static_score": 1,
+          "target_segment_id": "segment:5",
+          "template": "commit <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:6",
+          "log_call_node_id": "30064771098",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:8",
+          "static_score": 1,
+          "target_segment_id": "segment:5",
+          "template": "commit <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:7",
+          "log_call_node_id": "30064771100",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:4",
+          "static_score": 1,
+          "target_segment_id": "segment:6",
+          "template": "end <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:8",
+          "log_call_node_id": "30064771100",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:5",
+          "static_score": 1,
+          "target_segment_id": "segment:6",
+          "template": "end <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:9",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:1",
+          "static_score": 1,
+          "target_segment_id": "segment:7",
+          "template": "tick <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:10",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:1",
+          "static_score": 1,
+          "target_segment_id": "segment:8",
+          "template": "tick <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:11",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:1",
+          "static_score": 1,
+          "target_segment_id": "segment:9",
+          "template": "tick <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:12",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:7",
+          "static_score": 1,
+          "target_segment_id": "segment:7",
+          "template": "tick <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:13",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:7",
+          "static_score": 1,
+          "target_segment_id": "segment:8",
+          "template": "tick <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:14",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:7",
+          "static_score": 1,
+          "target_segment_id": "segment:9",
+          "template": "tick <*>"
+        }
+      ],
+      "warnings": []
+    },
+    "relay.South.store:int(int)": {
+      "entrypoint_full_name": "relay.South.store:int(int)",
+      "entrypoint_name": "store",
+      "entrypoint_node_id": "107374182403",
+      "start_states": [
+        "segment:0"
+      ],
+      "states": [
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.South.store:int(int)",
+          "external_calls": [],
+          "id": "segment:0",
+          "is_start": true,
+          "is_terminal": true,
+          "kind": "RETURN_SEGMENT",
+          "method_full_name": "relay.South.store:int(int)",
+          "next_log_call_node_id": null,
+          "previous_log_call_node_id": null
+        }
+      ],
+      "summary": "entrypoint=relay.South.store:int(int), segments=1, transitions=0, starts=1, terminals=1, warnings=1",
+      "terminal_states": [
+        "segment:0"
+      ],
+      "transitions": [],
+      "warnings": [
+        "No logger CALL nodes matched the template catalog."
+      ]
+    }
+  },
+  "t": {
+    "relay.Disk.batch:int()": {
+      "entrypoint_full_name": "relay.Disk.batch:int()",
+      "entrypoint_name": "batch",
+      "entrypoint_node_id": "107374182412",
+      "start_states": [
+        "segment:0"
+      ],
+      "states": [
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Disk.batch:int()",
+          "external_calls": [],
+          "id": "segment:0",
+          "is_start": true,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Disk.batch:int()",
+          "next_log_call_node_id": "30064771108",
+          "previous_log_call_node_id": null
+        },
+        {
+          "conditions": [],
+          "direct_methods": [
+            "relay.Disk.size:int()"
+          ],
+          "entrypoint_full_name": "relay.Disk.batch:int()",
+          "external_calls": [],
+          "id": "segment:1",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Disk.batch:int()",
+          "next_log_call_node_id": "30064771112",
+          "previous_log_call_node_id": "30064771108"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Disk.batch:int()",
+          "external_calls": [],
+          "id": "segment:2",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Disk.batch:int()",
+          "next_log_call_node_id": "30064771114",
+          "previous_log_call_node_id": "30064771112"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Disk.batch:int()",
+          "external_calls": [],
+          "id": "segment:3",
+          "is_start": false,
+          "is_terminal": true,
+          "kind": "RETURN_SEGMENT",
+          "method_full_name": "relay.Disk.batch:int()",
+          "next_log_call_node_id": null,
+          "previous_log_call_node_id": "30064771114"
+        }
+      ],
+      "summary": "entrypoint=relay.Disk.batch:int(), segments=4, transitions=3, starts=1, terminals=1, warnings=0",
+      "terminal_states": [
+        "segment:3"
+      ],
+      "transitions": [
+        {
+          "conditions": [],
+          "id": "log_transition:0",
+          "log_call_node_id": "30064771108",
+          "method_full_name": "relay.Disk.batch:int()",
+          "method_node_id": "107374182412",
+          "source_segment_id": "segment:0",
+          "static_score": 1,
+          "target_segment_id": "segment:1",
+          "template": "copy <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:1",
+          "log_call_node_id": "30064771112",
+          "method_full_name": "relay.Disk.batch:int()",
+          "method_node_id": "107374182412",
+          "source_segment_id": "segment:1",
+          "static_score": 1,
+          "target_segment_id": "segment:2",
+          "template": "copy <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:2",
+          "log_call_node_id": "30064771114",
+          "method_full_name": "relay.Disk.batch:int()",
+          "method_node_id": "107374182412",
+          "source_segment_id": "segment:2",
+          "static_score": 1,
+          "target_segment_id": "segment:3",
+          "template": "sync <*>"
+        }
+      ],
+      "warnings": []
+    },
+    "relay.Relay.probe:int(int)": {
+      "entrypoint_full_name": "relay.Relay.probe:int(int)",
+      "entrypoint_name": "probe",
+      "entrypoint_node_id": "107374182410",
+      "start_states": [
+        "segment:0"
+      ],
+      "states": [
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.probe:int(int)",
+          "external_calls": [],
+          "id": "segment:0",
+          "is_start": true,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.probe:int(int)",
+          "next_log_call_node_id": "30064771102",
+          "previous_log_call_node_id": null
+        },
+        {
+          "conditions": [],
+          "direct_methods": [
+            "relay.Counter.even:int(int)"
+          ],
+          "entrypoint_full_name": "relay.Relay.probe:int(int)",
+          "external_calls": [],
+          "id": "segment:1",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.probe:int(int)",
+          "next_log_call_node_id": "30064771106",
+          "previous_log_call_node_id": "30064771102"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.probe:int(int)",
+          "external_calls": [],
+          "id": "segment:2",
+          "is_start": false,
+          "is_terminal": true,
+          "kind": "RETURN_SEGMENT",
+          "method_full_name": "relay.Relay.probe:int(int)",
+          "next_log_call_node_id": null,
+          "previous_log_call_node_id": "30064771106"
+        }
+      ],
+      "summary": "entrypoint=relay.Relay.probe:int(int), segments=3, transitions=2, starts=1, terminals=1, warnings=0",
+      "terminal_states": [
+        "segment:2"
+      ],
+      "transitions": [
+        {
+          "conditions": [],
+          "id": "log_transition:0",
+          "log_call_node_id": "30064771102",
+          "method_full_name": "relay.Relay.probe:int(int)",
+          "method_node_id": "107374182410",
+          "source_segment_id": "segment:0",
+          "static_score": 1,
+          "target_segment_id": "segment:1",
+          "template": "before <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:1",
+          "log_call_node_id": "30064771106",
+          "method_full_name": "relay.Relay.probe:int(int)",
+          "method_node_id": "107374182410",
+          "source_segment_id": "segment:1",
+          "static_score": 1,
+          "target_segment_id": "segment:2",
+          "template": "after <*>"
+        }
+      ],
+      "warnings": []
+    },
+    "relay.Relay.run:int(relay.Sink,int,boolean)": {
+      "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+      "entrypoint_name": "run",
+      "entrypoint_node_id": "107374182409",
+      "start_states": [
+        "segment:0"
+      ],
+      "states": [
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:0",
+          "is_start": true,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771087",
+          "previous_log_call_node_id": null
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "body"
+          ],
+          "direct_methods": [
+            "relay.North.store:int(int)",
+            "relay.South.store:int(int)"
+          ],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:1",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771094",
+          "previous_log_call_node_id": "30064771087"
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "exit: not (for (int i = 0; i < rounds; i++))",
+            "FALSE"
+          ],
+          "direct_methods": [
+            "relay.North.store:int(int)",
+            "relay.South.store:int(int)"
+          ],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:2",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771098",
+          "previous_log_call_node_id": "30064771087"
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "exit: not (for (int i = 0; i < rounds; i++))",
+            "TRUE"
+          ],
+          "direct_methods": [
+            "relay.North.store:int(int)",
+            "relay.South.store:int(int)"
+          ],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:3",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771096",
+          "previous_log_call_node_id": "30064771087"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:4",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771100",
+          "previous_log_call_node_id": "30064771096"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:5",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771100",
+          "previous_log_call_node_id": "30064771098"
+        },
+        {
+          "conditions": [],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:6",
+          "is_start": false,
+          "is_terminal": true,
+          "kind": "RETURN_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": null,
+          "previous_log_call_node_id": "30064771100"
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "body"
+          ],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:7",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771094",
+          "previous_log_call_node_id": "30064771094"
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "exit: not (for (int i = 0; i < rounds; i++))",
+            "FALSE"
+          ],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:8",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771098",
+          "previous_log_call_node_id": "30064771094"
+        },
+        {
+          "conditions": [
+            "next iteration",
+            "exit: not (for (int i = 0; i < rounds; i++))",
+            "TRUE"
+          ],
+          "direct_methods": [],
+          "entrypoint_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "external_calls": [],
+          "id": "segment:9",
+          "is_start": false,
+          "is_terminal": false,
+          "kind": "START_SEGMENT",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "next_log_call_node_id": "30064771096",
+          "previous_log_call_node_id": "30064771094"
+        }
+      ],
+      "summary": "entrypoint=relay.Relay.run:int(relay.Sink,int,boolean), segments=10, transitions=15, starts=1, terminals=1, warnings=0",
+      "terminal_states": [
+        "segment:6"
+      ],
+      "transitions": [
+        {
+          "conditions": [],
+          "id": "log_transition:0",
+          "log_call_node_id": "30064771087",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:0",
+          "static_score": 1,
+          "target_segment_id": "segment:1",
+          "template": "begin <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:1",
+          "log_call_node_id": "30064771087",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:0",
+          "static_score": 1,
+          "target_segment_id": "segment:2",
+          "template": "begin <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:2",
+          "log_call_node_id": "30064771087",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:0",
+          "static_score": 1,
+          "target_segment_id": "segment:3",
+          "template": "begin <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:3",
+          "log_call_node_id": "30064771096",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:3",
+          "static_score": 1,
+          "target_segment_id": "segment:4",
+          "template": "retry <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:4",
+          "log_call_node_id": "30064771096",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:9",
+          "static_score": 1,
+          "target_segment_id": "segment:4",
+          "template": "retry <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:5",
+          "log_call_node_id": "30064771098",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:2",
+          "static_score": 1,
+          "target_segment_id": "segment:5",
+          "template": "commit <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:6",
+          "log_call_node_id": "30064771098",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:8",
+          "static_score": 1,
+          "target_segment_id": "segment:5",
+          "template": "commit <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:7",
+          "log_call_node_id": "30064771100",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:4",
+          "static_score": 1,
+          "target_segment_id": "segment:6",
+          "template": "end <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:8",
+          "log_call_node_id": "30064771100",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:5",
+          "static_score": 1,
+          "target_segment_id": "segment:6",
+          "template": "end <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:9",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:1",
+          "static_score": 1,
+          "target_segment_id": "segment:7",
+          "template": "tick <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:10",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:1",
+          "static_score": 1,
+          "target_segment_id": "segment:8",
+          "template": "tick <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:11",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:1",
+          "static_score": 1,
+          "target_segment_id": "segment:9",
+          "template": "tick <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:12",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:7",
+          "static_score": 1,
+          "target_segment_id": "segment:7",
+          "template": "tick <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:13",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:7",
+          "static_score": 1,
+          "target_segment_id": "segment:8",
+          "template": "tick <*>"
+        },
+        {
+          "conditions": [],
+          "id": "log_transition:14",
+          "log_call_node_id": "30064771094",
+          "method_full_name": "relay.Relay.run:int(relay.Sink,int,boolean)",
+          "method_node_id": "107374182409",
+          "source_segment_id": "segment:7",
+          "static_score": 1,
+          "target_segment_id": "segment:9",
+          "template": "tick <*>"
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

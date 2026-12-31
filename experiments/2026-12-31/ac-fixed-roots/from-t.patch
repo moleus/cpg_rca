@@ -1,0 +1,63 @@
+diff --git a/src/offline/entrypoint.py b/src/offline/entrypoint.py
+index 8c49ea3..f606b64 100644
+--- a/src/offline/entrypoint.py
++++ b/src/offline/entrypoint.py
+@@ -5,8 +5,6 @@ from typing import Dict, List, Tuple
+
+ import networkx as nx
+
+-from src.offline.method import CallTargets, native_method_ids
+-
+
+ @dataclass
+ class Entrypoint:
+@@ -84,7 +82,7 @@ class EntrypointDetector:
+     # Edge (u → v) exists when:
+     #   1. u   CONTAINS  call_node       (AST containment edge)
+     #   2. call_node is a CALL node
+-    #   3. a bounded direct target or legacy full-name lookup resolves to v
++    #   3. call_node.METHOD_FULL_NAME resolves to some v in internal
+
+     def _build_call_graph(self, internal: Dict[str, dict]) -> nx.DiGraph:
+         """Returns a simple DiGraph (no multi-edges) over internal node ids."""
+@@ -94,7 +92,6 @@ class EntrypointDetector:
+             self._attr(nid, "FULL_NAME"): nid for nid in internal
+         }
+
+-        targets = CallTargets(self._G, fn_index)
+         cg = nx.DiGraph()
+         cg.add_nodes_from(internal.keys())
+
+@@ -111,11 +108,10 @@ class EntrypointDetector:
+                 if self._G.nodes[call_nid].get("label") != '"CALL"':
+                     continue
+
+-                declared = self._attr(call_nid, "METHOD_FULL_NAME")
+-                ids = native_method_ids(self._G, call_nid)
+-                for name in targets.resolve(self._attr(method_nid, "FULL_NAME"), declared, ids):
+-                    callee_nid = fn_index.get(name)
+-                    if callee_nid is not None and callee_nid != method_nid:
++                callee_fn = self._attr(call_nid, "METHOD_FULL_NAME")
++                if callee_fn in fn_index:
++                    callee_nid = fn_index[callee_fn]
++                    if callee_nid != method_nid:  # skip self-calls
+                         cg.add_edge(method_nid, callee_nid)
+
+         return cg
+diff --git a/src/offline/flow.py b/src/offline/flow.py
+index e6ff9ce..cf28a13 100644
+--- a/src/offline/flow.py
++++ b/src/offline/flow.py
+@@ -257,9 +257,9 @@ class EntrypointFlow:
+         for full_name, node_id in self._fn_index.items():
+             method = self._mc.build(node_id)
+             for call in method.call_sites:
+-                for callee in self._targets.for_site(full_name, call):
+-                    if callee in incoming and callee != full_name:
+-                        incoming[callee] += 1
++                callee = call.method_full_name
++                if callee in incoming and callee != full_name:
++                    incoming[callee] += 1
+         return [
+             self._fn_index[name] for name, degree in incoming.items() if degree == 0
+         ]

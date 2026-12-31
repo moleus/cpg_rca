@@ -1,0 +1,12 @@
+@@parcel.Air.send
+air
+@@parcel.Parcel.send
+air
+@@parcel.Rail.send
+rail
+@@parcel.Parcel.send
+rail
+@@parcel.Van.send
+van
+@@parcel.Parcel.send
+van

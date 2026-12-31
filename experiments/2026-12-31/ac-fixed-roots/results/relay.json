@@ -1,0 +1,936 @@
+{
+  "comparisons": {
+    "ac": {
+      "added": [],
+      "equal": true,
+      "missing": [],
+      "physical": {
+        "relay.Disk.batch:int()": {
+          "equal": true,
+          "pairs": 4
+        },
+        "relay.North.store:int(int)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "relay.Relay.probe:int(int)": {
+          "equal": true,
+          "pairs": 3
+        },
+        "relay.Relay.run:int(relay.Sink,int,boolean)": {
+          "equal": true,
+          "pairs": 6
+        },
+        "relay.South.store:int(int)": {
+          "equal": true,
+          "pairs": 1
+        }
+      },
+      "text": {
+        "relay.Disk.batch:int()": {
+          "equal": true,
+          "pairs": 4
+        },
+        "relay.North.store:int(int)": {
+          "equal": true,
+          "pairs": 1
+        },
+        "relay.Relay.probe:int(int)": {
+          "equal": true,
+          "pairs": 3
+        },
+        "relay.Relay.run:int(relay.Sink,int,boolean)": {
+          "equal": true,
+          "pairs": 6
+        },
+        "relay.South.store:int(int)": {
+          "equal": true,
+          "pairs": 1
+        }
+      }
+    },
+    "t": {
+      "added": [],
+      "equal": false,
+      "missing": [
+        "relay.North.store:int(int)",
+        "relay.South.store:int(int)"
+      ],
+      "physical": {
+        "relay.Disk.batch:int()": {
+          "equal": true,
+          "pairs": 4
+        },
+        "relay.Relay.probe:int(int)": {
+          "equal": true,
+          "pairs": 3
+        },
+        "relay.Relay.run:int(relay.Sink,int,boolean)": {
+          "equal": true,
+          "pairs": 6
+        }
+      },
+      "text": {
+        "relay.Disk.batch:int()": {
+          "equal": true,
+          "pairs": 4
+        },
+        "relay.Relay.probe:int(int)": {
+          "equal": true,
+          "pairs": 3
+        },
+        "relay.Relay.run:int(relay.Sink,int,boolean)": {
+          "equal": true,
+          "pairs": 6
+        }
+      }
+    }
+  },
+  "controls": {
+    "ac": {
+      "cycle_warnings": [
+        "relay.Island.ping:void(int)"
+      ],
+      "island_explicit_visits": 2,
+      "no_root_catalog": 0
+    },
+    "base": {
+      "cycle_warnings": [
+        "relay.Island.ping:void(int)"
+      ],
+      "island_explicit_visits": 2,
+      "no_root_catalog": 0
+    },
+    "swapped_copy_sync": {
+      "added": [],
+      "equal": false,
+      "missing": [],
+      "physical": {
+        "relay.Disk.batch:int()": {
+          "equal": false,
+          "left_accepts": false,
+          "left_prefix": true,
+          "pairs": 3,
+          "right_accepts": false,
+          "right_prefix": false,
+          "witness": [
+            [
+              "107374182412",
+              "30064771108",
+              "copy <*>"
+            ]
+          ]
+        }
+      },
+      "text": {
+        "relay.Disk.batch:int()": {
+          "equal": false,
+          "left_accepts": false,
+          "left_prefix": true,
+          "pairs": 3,
+          "right_accepts": false,
+          "right_prefix": false,
+          "witness": [
+            "copy"
+          ]
+        }
+      }
+    },
+    "t": {
+      "cycle_warnings": [
+        "relay.Island.ping:void(int)"
+      ],
+      "island_explicit_visits": 2,
+      "no_root_catalog": 0
+    }
+  },
+  "graph": {
+    "calls": 58,
+    "edges": 1885,
+    "nodes": 507
+  },
+  "variants": {
+    "ac": {
+      "alternate_roots": [
+        "107374182401",
+        "107374182403",
+        "107374182409",
+        "107374182410",
+        "107374182412",
+        "107374182418"
+      ],
+      "candidates": {
+        "relay.Counter.even:int(int)#30064771076": [
+          "relay.Counter.odd:int(int)"
+        ],
+        "relay.Counter.odd:int(int)#30064771080": [
+          "relay.Counter.even:int(int)"
+        ],
+        "relay.Disk.batch:int()#30064771111": [
+          "relay.Disk.size:int()"
+        ],
+        "relay.Island.ping:void(int)#30064771119": [
+          "relay.Island.pong:void(int)"
+        ],
+        "relay.Island.pong:void(int)#30064771124": [
+          "relay.Island.ping:void(int)"
+        ],
+        "relay.North.store:int(int)#30064771072": [
+          "relay.Counter.even:int(int)"
+        ],
+        "relay.Relay.probe:int(int)#30064771105": [
+          "relay.Counter.even:int(int)"
+        ],
+        "relay.Relay.run:int(relay.Sink,int,boolean)#30064771090": [
+          "relay.North.store:int(int)",
+          "relay.South.store:int(int)"
+        ],
+        "relay.South.store:int(int)#30064771073": [
+          "relay.Counter.down:int(int)"
+        ]
+      },
+      "coverage": {
+        "entrypoints": 5,
+        "log_points": 13,
+        "lost": 0,
+        "pooled_lost": 0,
+        "pooled_lost_callee": 0,
+        "pooled_lost_entry": 0,
+        "pooled_reachable": 10,
+        "pooled_visible": 10,
+        "reachable": 10,
+        "visible": 10,
+        "zero_log": 2
+      },
+      "flows": {
+        "relay.Disk.batch:int()": {
+          "cycles": [],
+          "methods": [
+            "relay.Disk.batch:int()",
+            "relay.Disk.size:int()"
+          ],
+          "truncated": false
+        },
+        "relay.North.store:int(int)": {
+          "cycles": [
+            "relay.Counter.even:int(int)"
+          ],
+          "methods": [
+            "relay.Counter.even:int(int)",
+            "relay.Counter.odd:int(int)",
+            "relay.North.store:int(int)"
+          ],
+          "truncated": false
+        },
+        "relay.Relay.probe:int(int)": {
+          "cycles": [
+            "relay.Counter.even:int(int)"
+          ],
+          "methods": [
+            "relay.Counter.even:int(int)",
+            "relay.Counter.odd:int(int)",
+            "relay.Relay.probe:int(int)"
+          ],
+          "truncated": false
+        },
+        "relay.Relay.run:int(relay.Sink,int,boolean)": {
+          "cycles": [
+            "relay.Counter.even:int(int)"
+          ],
+          "methods": [
+            "relay.Counter.down:int(int)",
+            "relay.Counter.even:int(int)",
+            "relay.Counter.odd:int(int)",
+            "relay.North.store:int(int)",
+            "relay.Relay.run:int(relay.Sink,int,boolean)",
+            "relay.South.store:int(int)"
+          ],
+          "truncated": false
+        },
+        "relay.South.store:int(int)": {
+          "cycles": [],
+          "methods": [
+            "relay.Counter.down:int(int)",
+            "relay.South.store:int(int)"
+          ],
+          "truncated": false
+        }
+      },
+      "observed": [
+        {
+          "root": "relay.Relay.run",
+          "status": "accepted",
+          "word": [
+            "begin",
+            "commit",
+            "end"
+          ]
+        },
+        {
+          "root": "relay.Relay.run",
+          "status": "accepted",
+          "word": [
+            "begin",
+            "tick",
+            "retry",
+            "end"
+          ]
+        },
+        {
+          "root": "relay.Relay.run",
+          "status": "accepted",
+          "word": [
+            "begin",
+            "tick",
+            "tick",
+            "tick",
+            "commit",
+            "end"
+          ]
+        },
+        {
+          "root": "relay.Relay.run",
+          "status": "accepted",
+          "word": [
+            "begin",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "retry",
+            "end"
+          ]
+        },
+        {
+          "root": "relay.Relay.probe",
+          "status": "accepted",
+          "word": [
+            "before",
+            "after"
+          ]
+        },
+        {
+          "root": "relay.Disk.batch",
+          "status": "accepted",
+          "word": [
+            "copy",
+            "copy",
+            "sync"
+          ]
+        },
+        {
+          "root": "relay.Island.ping",
+          "status": "no_root",
+          "word": [
+            "ping",
+            "pong",
+            "ping"
+          ]
+        },
+        {
+          "root": "relay.Alone.pulse",
+          "status": "no_root",
+          "word": [
+            "alone"
+          ]
+        }
+      ],
+      "roots": [
+        [
+          "107374182401",
+          "relay.North.store:int(int)"
+        ],
+        [
+          "107374182403",
+          "relay.South.store:int(int)"
+        ],
+        [
+          "107374182409",
+          "relay.Relay.run:int(relay.Sink,int,boolean)"
+        ],
+        [
+          "107374182410",
+          "relay.Relay.probe:int(int)"
+        ],
+        [
+          "107374182412",
+          "relay.Disk.batch:int()"
+        ]
+      ],
+      "structural_edges": [
+        [
+          "107374182401",
+          "107374182405"
+        ],
+        [
+          "107374182403",
+          "107374182407"
+        ],
+        [
+          "107374182405",
+          "107374182406"
+        ],
+        [
+          "107374182406",
+          "107374182405"
+        ],
+        [
+          "107374182409",
+          "107374182400"
+        ],
+        [
+          "107374182410",
+          "107374182405"
+        ],
+        [
+          "107374182412",
+          "107374182413"
+        ],
+        [
+          "107374182415",
+          "107374182416"
+        ],
+        [
+          "107374182416",
+          "107374182415"
+        ]
+      ],
+      "totals": {
+        "flow_bytes": 42770,
+        "flow_methods": 16,
+        "fsm_bytes": 18044,
+        "fsm_states": 19,
+        "roots": 5,
+        "transitions": 20
+      }
+    },
+    "base": {
+      "alternate_roots": [
+        "107374182401",
+        "107374182403",
+        "107374182409",
+        "107374182410",
+        "107374182412",
+        "107374182418"
+      ],
+      "candidates": {
+        "relay.Counter.even:int(int)#30064771076": [
+          "relay.Counter.odd:int(int)"
+        ],
+        "relay.Counter.odd:int(int)#30064771080": [
+          "relay.Counter.even:int(int)"
+        ],
+        "relay.Disk.batch:int()#30064771111": [
+          "relay.Disk.size:int()"
+        ],
+        "relay.Island.ping:void(int)#30064771119": [
+          "relay.Island.pong:void(int)"
+        ],
+        "relay.Island.pong:void(int)#30064771124": [
+          "relay.Island.ping:void(int)"
+        ],
+        "relay.North.store:int(int)#30064771072": [
+          "relay.Counter.even:int(int)"
+        ],
+        "relay.Relay.probe:int(int)#30064771105": [
+          "relay.Counter.even:int(int)"
+        ],
+        "relay.Relay.run:int(relay.Sink,int,boolean)#30064771090": [
+          "relay.Sink.store:int(int)"
+        ],
+        "relay.South.store:int(int)#30064771073": [
+          "relay.Counter.down:int(int)"
+        ]
+      },
+      "coverage": {
+        "entrypoints": 5,
+        "log_points": 13,
+        "lost": 0,
+        "pooled_lost": 0,
+        "pooled_lost_callee": 0,
+        "pooled_lost_entry": 0,
+        "pooled_reachable": 10,
+        "pooled_visible": 10,
+        "reachable": 10,
+        "visible": 10,
+        "zero_log": 2
+      },
+      "flows": {
+        "relay.Disk.batch:int()": {
+          "cycles": [],
+          "methods": [
+            "relay.Disk.batch:int()",
+            "relay.Disk.size:int()"
+          ],
+          "truncated": false
+        },
+        "relay.North.store:int(int)": {
+          "cycles": [
+            "relay.Counter.even:int(int)"
+          ],
+          "methods": [
+            "relay.Counter.even:int(int)",
+            "relay.Counter.odd:int(int)",
+            "relay.North.store:int(int)"
+          ],
+          "truncated": false
+        },
+        "relay.Relay.probe:int(int)": {
+          "cycles": [
+            "relay.Counter.even:int(int)"
+          ],
+          "methods": [
+            "relay.Counter.even:int(int)",
+            "relay.Counter.odd:int(int)",
+            "relay.Relay.probe:int(int)"
+          ],
+          "truncated": false
+        },
+        "relay.Relay.run:int(relay.Sink,int,boolean)": {
+          "cycles": [],
+          "methods": [
+            "relay.Relay.run:int(relay.Sink,int,boolean)",
+            "relay.Sink.store:int(int)"
+          ],
+          "truncated": false
+        },
+        "relay.South.store:int(int)": {
+          "cycles": [],
+          "methods": [
+            "relay.Counter.down:int(int)",
+            "relay.South.store:int(int)"
+          ],
+          "truncated": false
+        }
+      },
+      "observed": [
+        {
+          "root": "relay.Relay.run",
+          "status": "accepted",
+          "word": [
+            "begin",
+            "commit",
+            "end"
+          ]
+        },
+        {
+          "root": "relay.Relay.run",
+          "status": "accepted",
+          "word": [
+            "begin",
+            "tick",
+            "retry",
+            "end"
+          ]
+        },
+        {
+          "root": "relay.Relay.run",
+          "status": "accepted",
+          "word": [
+            "begin",
+            "tick",
+            "tick",
+            "tick",
+            "commit",
+            "end"
+          ]
+        },
+        {
+          "root": "relay.Relay.run",
+          "status": "accepted",
+          "word": [
+            "begin",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "retry",
+            "end"
+          ]
+        },
+        {
+          "root": "relay.Relay.probe",
+          "status": "accepted",
+          "word": [
+            "before",
+            "after"
+          ]
+        },
+        {
+          "root": "relay.Disk.batch",
+          "status": "accepted",
+          "word": [
+            "copy",
+            "copy",
+            "sync"
+          ]
+        },
+        {
+          "root": "relay.Island.ping",
+          "status": "no_root",
+          "word": [
+            "ping",
+            "pong",
+            "ping"
+          ]
+        },
+        {
+          "root": "relay.Alone.pulse",
+          "status": "no_root",
+          "word": [
+            "alone"
+          ]
+        }
+      ],
+      "roots": [
+        [
+          "107374182401",
+          "relay.North.store:int(int)"
+        ],
+        [
+          "107374182403",
+          "relay.South.store:int(int)"
+        ],
+        [
+          "107374182409",
+          "relay.Relay.run:int(relay.Sink,int,boolean)"
+        ],
+        [
+          "107374182410",
+          "relay.Relay.probe:int(int)"
+        ],
+        [
+          "107374182412",
+          "relay.Disk.batch:int()"
+        ]
+      ],
+      "structural_edges": [
+        [
+          "107374182401",
+          "107374182405"
+        ],
+        [
+          "107374182403",
+          "107374182407"
+        ],
+        [
+          "107374182405",
+          "107374182406"
+        ],
+        [
+          "107374182406",
+          "107374182405"
+        ],
+        [
+          "107374182409",
+          "107374182400"
+        ],
+        [
+          "107374182410",
+          "107374182405"
+        ],
+        [
+          "107374182412",
+          "107374182413"
+        ],
+        [
+          "107374182415",
+          "107374182416"
+        ],
+        [
+          "107374182416",
+          "107374182415"
+        ]
+      ],
+      "totals": {
+        "flow_bytes": 36482,
+        "flow_methods": 12,
+        "fsm_bytes": 17927,
+        "fsm_states": 19,
+        "roots": 5,
+        "transitions": 20
+      }
+    },
+    "t": {
+      "alternate_roots": [
+        "107374182400",
+        "107374182409",
+        "107374182410",
+        "107374182412",
+        "107374182418"
+      ],
+      "candidates": {
+        "relay.Counter.even:int(int)#30064771076": [
+          "relay.Counter.odd:int(int)"
+        ],
+        "relay.Counter.odd:int(int)#30064771080": [
+          "relay.Counter.even:int(int)"
+        ],
+        "relay.Disk.batch:int()#30064771111": [
+          "relay.Disk.size:int()"
+        ],
+        "relay.Island.ping:void(int)#30064771119": [
+          "relay.Island.pong:void(int)"
+        ],
+        "relay.Island.pong:void(int)#30064771124": [
+          "relay.Island.ping:void(int)"
+        ],
+        "relay.North.store:int(int)#30064771072": [
+          "relay.Counter.even:int(int)"
+        ],
+        "relay.Relay.probe:int(int)#30064771105": [
+          "relay.Counter.even:int(int)"
+        ],
+        "relay.Relay.run:int(relay.Sink,int,boolean)#30064771090": [
+          "relay.North.store:int(int)",
+          "relay.South.store:int(int)"
+        ],
+        "relay.South.store:int(int)#30064771073": [
+          "relay.Counter.down:int(int)"
+        ]
+      },
+      "coverage": {
+        "entrypoints": 3,
+        "log_points": 13,
+        "lost": 0,
+        "pooled_lost": 0,
+        "pooled_lost_callee": 0,
+        "pooled_lost_entry": 0,
+        "pooled_reachable": 10,
+        "pooled_visible": 10,
+        "reachable": 10,
+        "visible": 10,
+        "zero_log": 0
+      },
+      "flows": {
+        "relay.Disk.batch:int()": {
+          "cycles": [],
+          "methods": [
+            "relay.Disk.batch:int()",
+            "relay.Disk.size:int()"
+          ],
+          "truncated": false
+        },
+        "relay.Relay.probe:int(int)": {
+          "cycles": [
+            "relay.Counter.even:int(int)"
+          ],
+          "methods": [
+            "relay.Counter.even:int(int)",
+            "relay.Counter.odd:int(int)",
+            "relay.Relay.probe:int(int)"
+          ],
+          "truncated": false
+        },
+        "relay.Relay.run:int(relay.Sink,int,boolean)": {
+          "cycles": [
+            "relay.Counter.even:int(int)"
+          ],
+          "methods": [
+            "relay.Counter.down:int(int)",
+            "relay.Counter.even:int(int)",
+            "relay.Counter.odd:int(int)",
+            "relay.North.store:int(int)",
+            "relay.Relay.run:int(relay.Sink,int,boolean)",
+            "relay.South.store:int(int)"
+          ],
+          "truncated": false
+        }
+      },
+      "observed": [
+        {
+          "root": "relay.Relay.run",
+          "status": "accepted",
+          "word": [
+            "begin",
+            "commit",
+            "end"
+          ]
+        },
+        {
+          "root": "relay.Relay.run",
+          "status": "accepted",
+          "word": [
+            "begin",
+            "tick",
+            "retry",
+            "end"
+          ]
+        },
+        {
+          "root": "relay.Relay.run",
+          "status": "accepted",
+          "word": [
+            "begin",
+            "tick",
+            "tick",
+            "tick",
+            "commit",
+            "end"
+          ]
+        },
+        {
+          "root": "relay.Relay.run",
+          "status": "accepted",
+          "word": [
+            "begin",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "tick",
+            "retry",
+            "end"
+          ]
+        },
+        {
+          "root": "relay.Relay.probe",
+          "status": "accepted",
+          "word": [
+            "before",
+            "after"
+          ]
+        },
+        {
+          "root": "relay.Disk.batch",
+          "status": "accepted",
+          "word": [
+            "copy",
+            "copy",
+            "sync"
+          ]
+        },
+        {
+          "root": "relay.Island.ping",
+          "status": "no_root",
+          "word": [
+            "ping",
+            "pong",
+            "ping"
+          ]
+        },
+        {
+          "root": "relay.Alone.pulse",
+          "status": "no_root",
+          "word": [
+            "alone"
+          ]
+        }
+      ],
+      "roots": [
+        [
+          "107374182409",
+          "relay.Relay.run:int(relay.Sink,int,boolean)"
+        ],
+        [
+          "107374182410",
+          "relay.Relay.probe:int(int)"
+        ],
+        [
+          "107374182412",
+          "relay.Disk.batch:int()"
+        ]
+      ],
+      "structural_edges": [
+        [
+          "107374182401",
+          "107374182405"
+        ],
+        [
+          "107374182403",
+          "107374182407"
+        ],
+        [
+          "107374182405",
+          "107374182406"
+        ],
+        [
+          "107374182406",
+          "107374182405"
+        ],
+        [
+          "107374182409",
+          "107374182401"
+        ],
+        [
+          "107374182409",
+          "107374182403"
+        ],
+        [
+          "107374182410",
+          "107374182405"
+        ],
+        [
+          "107374182412",
+          "107374182413"
+        ],
+        [
+          "107374182415",
+          "107374182416"
+        ],
+        [
+          "107374182416",
+          "107374182415"
+        ]
+      ],
+      "totals": {
+        "flow_bytes": 34794,
+        "flow_methods": 11,
+        "fsm_bytes": 16364,
+        "fsm_states": 17,
+        "roots": 3,
+        "transitions": 20
+      }
+    }
+  }
+}
