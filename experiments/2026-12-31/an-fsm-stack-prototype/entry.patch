@@ -1,0 +1,101 @@
+--- a/builder.py
++++ b/builder.py
+@@ -166,5 +166,6 @@
+     output_dir: Path,
+     flow_max_depth: int = 5,
+-    flow_max_paths: int = 50
++    flow_max_paths: int = 50,
++    fsm_stack_depth: int | None = None,
+ ) -> list[dict]:
+     """Строит FLOW и FSM для каждого entrypoint'а сервиса, сохраняет JSON (и PNG опционально)."""
+@@ -176,5 +177,8 @@
+
+     flow_analyzer = EntrypointFlow(graph, max_depth=flow_max_depth, max_paths=flow_max_paths)
+-    fsm_extractor = LogFlowExtractor(templates)
++    fsm_extractor = (
++        LogFlowExtractor(templates) if fsm_stack_depth is None
++        else LogFlowExtractor(templates, stack_depth=fsm_stack_depth, stack_flow=flow_analyzer)
++    )
+
+     index: list[dict] = []
+@@ -268,5 +272,6 @@
+     max_ddg_depth: int = 5,
+     flow_max_depth: int = 5,
+-    flow_max_paths: int = 50
++    flow_max_paths: int = 50,
++    fsm_stack_depth: int | None = None,
+ ) -> dict:
+     """Полный пайплайн обработки одного сервиса: CPG -> Log Trie + FLOW + FSM."""
+@@ -284,4 +289,5 @@
+         flow_max_depth=flow_max_depth,
+         flow_max_paths=flow_max_paths,
++        fsm_stack_depth=fsm_stack_depth,
+     )
+
+@@ -313,5 +319,6 @@
+     max_ddg_depth: int = 5,
+     flow_max_depth: int = 5,
+-    flow_max_paths: int = 50
++    flow_max_paths: int = 50,
++    fsm_stack_depth: int | None = None,
+ ) -> list[dict]:
+     """Обходит все сервисы в services_dir и обрабатывает каждый export.dot."""
+@@ -333,5 +340,6 @@
+                 max_ddg_depth=max_ddg_depth,
+                 flow_max_depth=flow_max_depth,
+-                flow_max_paths=flow_max_paths
++                flow_max_paths=flow_max_paths,
++                fsm_stack_depth=fsm_stack_depth,
+             )
+         except Exception as error:  # noqa: BLE001 - не прерываем обработку остальных сервисов
+@@ -370,6 +378,13 @@
+     parser.add_argument("--flow-max-depth", type=int, default=5, help="Максимальная глубина FLOW-обхода")
+     parser.add_argument("--flow-max-paths", type=int, default=50, help="Максимум путей в FLOW-обходе")
++    parser.add_argument(
++        "--fsm-stack-depth", type=int, default=None, metavar="K",
++        help="Opt in to matched returns with K active calls beyond the root (K >= 0)",
++    )
+     parser.add_argument("-v", "--verbose", action="store_true", help="Подробный вывод (DEBUG)")
+-    return parser.parse_args(argv)
++    args = parser.parse_args(argv)
++    if args.fsm_stack_depth is not None and args.fsm_stack_depth < 0:
++        parser.error("--fsm-stack-depth must be non-negative")
++    return args
+
+
+@@ -391,5 +406,6 @@
+         max_ddg_depth=args.max_ddg_depth,
+         flow_max_depth=args.flow_max_depth,
+-        flow_max_paths=args.flow_max_paths
++        flow_max_paths=args.flow_max_paths,
++        fsm_stack_depth=args.fsm_stack_depth,
+     )
+
+--- a/src/offline/finite_state_machine.py
++++ b/src/offline/finite_state_machine.py
+@@ -196,5 +196,15 @@
+     """Build a boundary-minimized FSM directly from SemanticFlowGraph."""
+
+-    def __init__(self, templates: Iterable[LogTemplateWithMethod]) -> None:
++    def __init__(
++        self, templates: Iterable[LogTemplateWithMethod], *,
++        stack_depth: int | None = None, stack_budget: int = 100_000, stack_flow=None,
++    ) -> None:
++        if stack_depth is not None and (type(stack_depth) is not int or stack_depth < 0):
++            raise ValueError("stack_depth must be None or a non-negative integer")
++        if type(stack_budget) is not int or stack_budget <= 0:
++            raise ValueError("stack_budget must be a positive integer")
++        self.stack_depth = stack_depth
++        self.stack_flow = stack_flow
++        self.stack_budget = stack_budget
+         self.templates_by_call: Dict[str, LogTemplateWithMethod] = {}
+         for template in templates:
+@@ -210,4 +220,8 @@
+             entrypoint_full_name=flow.entrypoint_full_name,
+         )
++        if self.stack_depth is not None:
++            from src.offline.stack_fsm import build
++            return build(flow, self.templates_by_call, fsm, self.stack_depth, self.stack_budget, self.stack_flow)
++
+         if not self.templates_by_call:
+             fsm.warnings.append("Log template catalog is empty.")

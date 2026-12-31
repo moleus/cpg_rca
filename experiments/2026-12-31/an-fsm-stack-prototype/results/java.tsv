@@ -1,0 +1,339 @@
+mode	case	projection	states	edges	cuts	warned	valid	extra	miss	prefixes	prefix_extra	prefix_miss	hits	runs	exact	pairs	digest	shortest_differences
+base	adjacent	site	2	1	0	False	1	1	1	4	1	3	0	1	False	5	052a347748bc557cb5e73c2923effd8712578084c0087fb48afbba153660610c	{}
+base	adjacent	text	2	1	0	False	1	1	1	4	1	3	0	1	False	5	c39db304a0d60889f34c9a7a7f06d768ef8973b2b04457278cead3e9ff15cd7f	"{""extra"": ""D"", ""miss"": ""XXD"", ""prefix_extra"": ""D"", ""prefix_miss"": ""X""}"
+base	combined	site	1	0	0	True	1	1	1	3	0	2	0	1	False	3	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	{}
+base	combined	text	1	0	0	True	1	1	1	3	0	2	0	1	False	3	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	"{""extra"": """", ""miss"": ""VV"", ""prefix_miss"": ""V""}"
+base	correlated	site	3	1	0	False	2	1	1	3	1	2	1	2	False	4	e5d407c4b6546feb8117820c959fe1c728c70d4aed05f2993794a26e033a5103	{}
+base	correlated	text	3	1	0	False	2	1	1	3	1	2	1	2	False	4	c42ff9469c5eb4c69b8fb35fcb393c0e369f44cd49bba0b4be9e8d04b6d44e15	"{""extra"": ""Y"", ""miss"": ""XY"", ""prefix_extra"": ""Y"", ""prefix_miss"": ""X""}"
+base	empty	site	1	0	0	True	3	0	2	3	0	2	1	4	False	3	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	{}
+base	empty	text	1	0	0	True	3	0	2	3	0	2	1	4	False	3	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	"{""miss"": ""M"", ""prefix_miss"": ""M""}"
+base	join	site	7	6	0	False	2	2	2	11	4	8	0	2	False	14	6ec8b4b44df4b1966c291082ec17e0f898a55a0ab10ff24d0065c9e1218baecc	{}
+base	join	text	7	6	0	False	2	2	2	11	4	8	0	2	False	14	c86976b6f7014d974da7fd989b8eac108a14d3186bcc784e43b7d853d3fa05da	"{""extra"": ""LPD"", ""miss"": ""LXPXD"", ""prefix_extra"": ""LP"", ""prefix_miss"": ""LX""}"
+base	loop	site	6	8	0	False	4	9	4	15	18	13	0	17			d55093c999da84cad83f207d13eb06be93a2920f75b0919175f0e30b10994b90	{}
+base	loop	text	6	8	0	False	4	9	4	15	18	13	0	17			7fc6e9adc66e03d4818cb22e2284844baadb98e2a1a5a477587493a5382411de	{}
+base	mutual	site	2	1	0	False	5	0	4	41	0	39	1	17			f6f416bbc7e25192fe1ff8ce596bba91c2a4d203a253ca6f56492ee39caf0fa8	{}
+base	mutual	text	2	1	0	False	5	0	4	41	0	39	1	17			c39db304a0d60889f34c9a7a7f06d768ef8973b2b04457278cead3e9ff15cd7f	{}
+base	recurse	site	2	1	0	False	5	1	5	46	1	45	0	17			674c7f77bc47ad7b803e4e936fb309d62dd165180075949fec3456a40e41c8bb	{}
+base	recurse	text	2	1	0	False	5	1	5	46	1	45	0	17			c39db304a0d60889f34c9a7a7f06d768ef8973b2b04457278cead3e9ff15cd7f	{}
+base	separated	site	4	3	0	False	1	1	1	6	2	4	0	1	False	8	7694b165522c777460faca1911e5305387498aa71036e4060a7416e10664d717	{}
+base	separated	text	4	3	0	False	1	1	1	6	2	4	0	1	False	8	af842ae65e2e6dfcba139f4346658171113c83eadf8ac7ca50dd1375ab7fca1f	"{""extra"": ""ABD"", ""miss"": ""AXBXD"", ""prefix_extra"": ""AB"", ""prefix_miss"": ""AX""}"
+base	silentPush	site	2	1	0	False	10	0	9	21	0	19	1	17			05784046271caaa1d0308083ebf0f7179bd64a6e48e5fd6cad533d7a9c815660	{}
+base	silentPush	text	2	1	0	False	10	0	9	21	0	19	1	17			c39db304a0d60889f34c9a7a7f06d768ef8973b2b04457278cead3e9ff15cd7f	{}
+base	tail	site	1	0	0	True	1	1	1	2	0	1	0	1	False	2	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	{}
+base	tail	text	1	0	0	True	1	1	1	2	0	1	0	1	False	2	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	"{""extra"": """", ""miss"": ""V"", ""prefix_miss"": ""V""}"
+base	tree	site	6	4	0	False	64	2	64	575	2	572	0	64	False	577	9a5f8be1399d320e1eaf20065490ed6aee4c1df3c125232f20f2922a647360a4	{}
+base	tree	text	6	4	0	False	64	2	64	575	2	572	0	64	False	577	670e441bf44de5778267a32e8699a3f6e29656180cdff204d2a336813af170eb	"{""extra"": ""AB"", ""miss"": ""AEIMQUZVRNJFB"", ""prefix_extra"": ""AB"", ""prefix_miss"": ""AE""}"
+base	twins	site	4	2	0	False	2	2	2	5	0	2	0	2	False	5	7fad3bdae8ec1dd69b2b007ce6f589351da380c931cfb2b4245b778227c00bca	{}
+base	twins	text	4	2	0	False	1	1	1	3	0	1	0	2	False	3	bd3d46d1e2482a383bc0ebde7adb74f0ddd68d4c1230039d4cc92d7205b06123	"{""extra"": ""T"", ""miss"": ""TX"", ""prefix_miss"": ""TX""}"
+up	adjacent	site	3	2	0	True	1	1	1	4	1	2	0	1	False	5	0974e34461c9d2f974457e2bcb23a2b55e50bb956e7a8ed29fc5a2b57a9417cf	{}
+up	adjacent	text	3	2	0	True	1	1	1	4	1	2	0	1	False	5	3c6afca4846088b301ff4da9fa476b0a0ad8085bd66d19561dcb70fb7a8ce780	"{""extra"": ""XD"", ""miss"": ""XXD"", ""prefix_extra"": ""XD"", ""prefix_miss"": ""XX""}"
+up	combined	site	2	0	1	True	1	1	1	3	0	2	0	1	False	3	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	{}
+up	combined	text	2	0	1	True	1	1	1	3	0	2	0	1	False	3	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	"{""extra"": """", ""miss"": ""VV"", ""prefix_miss"": ""V""}"
+up	correlated	site	6	4	1	True	2	1	0	3	1	0	2	2	False	4	2c25205c82f581acac308f87a1bd365513e553a60289d9bd24858e03b9487024	{}
+up	correlated	text	6	4	1	True	2	1	0	3	1	0	2	2	False	4	40e5008beb957bd58a9e677060caa6070dd968b0f284d4172993ef211c291cea	"{""extra"": ""Y"", ""prefix_extra"": ""Y""}"
+up	empty	site	3	1	1	True	3	0	2	3	0	1	1	4	False	3	2610a713c776a1994e2b0abf0a7a2212f3a827917a4535427e5412d992641c8d	{}
+up	empty	text	3	1	1	True	3	0	2	3	0	1	1	4	False	3	46eb20fb9bb2c1ea3cff4300b98be769e83a7112e09d8015ef1b0a9194347825	"{""miss"": ""M"", ""prefix_miss"": ""MM""}"
+up	join	site	10	17	0	False	2	4	0	11	16	0	2	2	False	15	fbc60a066a57519c2de33d9d59b43829df13c5a5361fb5e5b2479a1c987e442d	{}
+up	join	text	10	17	0	False	2	4	0	11	16	0	2	2	False	15	403e2879c191cb49e8aaf467d01a3d1b8074d9b1ff09650b0bacb54100077d57	"{""extra"": ""LXD"", ""prefix_extra"": ""LXD""}"
+up	loop	site	6	7	0	False	4	0	0	15	0	0	17	17			742a4836bcf93e6306e9491c385de9a2feff920e1720ecc5f3148b39883bcf90	{}
+up	loop	text	6	7	0	False	4	0	0	15	0	0	17	17			94869b91591a29c08697bb2ec2ac6646fe72edd564c016053bb22af504f91f19	{}
+up	mutual	site	10	14	0	False	5	12	0	41	32	0	17	17			9b36d7ece9d6a7ae962f1814d2e283f1225ff335ff5301ce04e170c39cc8d1df	{}
+up	mutual	text	10	14	0	False	5	12	0	41	32	0	17	17			99394c351d02ff82221c4991204419a64f60e033a071c708d1dbb0409af45c4b	{}
+up	recurse	site	6	5	0	True	5	1	4	46	2	42	1	17			93c9befd0b6e40831218c9503c0d4f3e9b11de17a25b8237410509bfacab0df1	{}
+up	recurse	text	6	5	0	True	5	1	4	46	2	42	1	17			74154782fb31f836ac8321e2d0462b60b91f0a883c751cced3cd314f935851c4	{}
+up	separated	site	6	7	0	False	1	1	0	6	2	0	1	1	False	9	a83b174ce0eb02de20caac08d5fe7be306860d3e6737e34b40485ff10aae3a08	{}
+up	separated	text	6	7	0	False	1	1	0	6	2	0	1	1	False	9	fb7f94a0074532a7b69bb5d507aa3fb78b4b1ccbbcd2d7e5c6e0f4710e32e763	"{""extra"": ""AXD"", ""prefix_extra"": ""AXD""}"
+up	silentPush	site	4	3	0	True	10	0	8	21	0	17	2	17			219f4bf2209925e6a205fa2fab8e44ab18f21d5440c7959e9ae40b6d26a69e27	{}
+up	silentPush	text	4	3	0	True	10	0	8	21	0	17	2	17			e33c251ec8f35aedcb54dca9f032ab95b921b3f79f6483e12dcd7154b309c11b	{}
+up	tail	site	2	0	1	True	1	1	1	2	0	1	0	1	False	2	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	{}
+up	tail	text	2	0	1	True	1	1	1	2	0	1	0	1	False	2	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	"{""extra"": """", ""miss"": ""V"", ""prefix_miss"": ""V""}"
+up	tree	site	48	84	0	False	64	4032	0	575	7680	0	64	64	False	587	3c92130ca8c954cd88ae71173ee9693edccff704708bc00d839c9e3b4e9a79c0	{}
+up	tree	text	48	84	0	False	64	4032	0	575	7680	0	64	64	False	587	2aeebae7dcb60ec30bdb6913db45e66ede5bb9ec6ac68a600934cd0fd25cfe6f	"{""extra"": ""AEIMQUZVRNJFD"", ""prefix_extra"": ""AEIMQUZX""}"
+up	twins	site	5	4	1	True	2	0	2	5	0	0	0	2	False	5	1efbb22d570eec950c84ed0466ea2f2d82fcfaa27e289a4661cbd01f9b6a724f	{}
+up	twins	text	5	4	1	True	1	0	1	3	0	0	0	2	False	3	68174bbd76120d436b0a77a5c1718ef90757432ff788487e4fd30a7e007f15e9	"{""miss"": ""TX""}"
+public	adjacent	site	3	2	0	True	1	1	1	4	1	2	0	1	False	5	0974e34461c9d2f974457e2bcb23a2b55e50bb956e7a8ed29fc5a2b57a9417cf	{}
+public	adjacent	text	3	2	0	True	1	1	1	4	1	2	0	1	False	5	3c6afca4846088b301ff4da9fa476b0a0ad8085bd66d19561dcb70fb7a8ce780	"{""extra"": ""XD"", ""miss"": ""XXD"", ""prefix_extra"": ""XD"", ""prefix_miss"": ""XX""}"
+public	combined	site	2	0	1	True	1	1	1	3	0	2	0	1	False	3	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	{}
+public	combined	text	2	0	1	True	1	1	1	3	0	2	0	1	False	3	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	"{""extra"": """", ""miss"": ""VV"", ""prefix_miss"": ""V""}"
+public	correlated	site	6	4	1	True	2	2	0	3	1	0	2	2	False	4	3c0037485d57fa7d863ae22d190ec01508c6cd450b0e1c6c14f92cf2c7239ff2	{}
+public	correlated	text	6	4	1	True	2	2	0	3	1	0	2	2	False	4	33fba4777fe6477f50e412043a7adf82291104c5f1a340c3d8b7f53aeb8d281e	"{""extra"": ""X"", ""prefix_extra"": ""Y""}"
+public	empty	site	3	1	1	True	3	0	1	3	0	1	3	4	False	3	6002f10655b929956a7700d217f8981f6eca542b31cac90b9a4b13cf28355843	{}
+public	empty	text	3	1	1	True	3	0	1	3	0	1	3	4	False	3	455d28c37ab7bb2799f668bc5b4c7994b837e1d1711da8fb79c31f33670477a3	"{""miss"": ""MM"", ""prefix_miss"": ""MM""}"
+public	join	site	10	17	0	False	2	4	0	11	16	0	2	2	False	15	fbc60a066a57519c2de33d9d59b43829df13c5a5361fb5e5b2479a1c987e442d	{}
+public	join	text	10	17	0	False	2	4	0	11	16	0	2	2	False	15	403e2879c191cb49e8aaf467d01a3d1b8074d9b1ff09650b0bacb54100077d57	"{""extra"": ""LXD"", ""prefix_extra"": ""LXD""}"
+public	loop	site	6	7	0	False	4	0	0	15	0	0	17	17			742a4836bcf93e6306e9491c385de9a2feff920e1720ecc5f3148b39883bcf90	{}
+public	loop	text	6	7	0	False	4	0	0	15	0	0	17	17			94869b91591a29c08697bb2ec2ac6646fe72edd564c016053bb22af504f91f19	{}
+public	mutual	site	10	14	0	False	5	12	0	41	32	0	17	17			9b36d7ece9d6a7ae962f1814d2e283f1225ff335ff5301ce04e170c39cc8d1df	{}
+public	mutual	text	10	14	0	False	5	12	0	41	32	0	17	17			99394c351d02ff82221c4991204419a64f60e033a071c708d1dbb0409af45c4b	{}
+public	recurse	site	6	5	0	True	5	1	4	46	2	42	1	17			93c9befd0b6e40831218c9503c0d4f3e9b11de17a25b8237410509bfacab0df1	{}
+public	recurse	text	6	5	0	True	5	1	4	46	2	42	1	17			74154782fb31f836ac8321e2d0462b60b91f0a883c751cced3cd314f935851c4	{}
+public	separated	site	6	7	0	False	1	1	0	6	2	0	1	1	False	9	a83b174ce0eb02de20caac08d5fe7be306860d3e6737e34b40485ff10aae3a08	{}
+public	separated	text	6	7	0	False	1	1	0	6	2	0	1	1	False	9	fb7f94a0074532a7b69bb5d507aa3fb78b4b1ccbbcd2d7e5c6e0f4710e32e763	"{""extra"": ""AXD"", ""prefix_extra"": ""AXD""}"
+public	silentPush	site	4	3	0	True	10	0	8	21	0	17	2	17			219f4bf2209925e6a205fa2fab8e44ab18f21d5440c7959e9ae40b6d26a69e27	{}
+public	silentPush	text	4	3	0	True	10	0	8	21	0	17	2	17			e33c251ec8f35aedcb54dca9f032ab95b921b3f79f6483e12dcd7154b309c11b	{}
+public	tail	site	2	0	1	True	1	1	1	2	0	1	0	1	False	2	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	{}
+public	tail	text	2	0	1	True	1	1	1	2	0	1	0	1	False	2	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	"{""extra"": """", ""miss"": ""V"", ""prefix_miss"": ""V""}"
+public	tree	site	48	84	0	False	64	4032	0	575	7680	0	64	64	False	587	3c92130ca8c954cd88ae71173ee9693edccff704708bc00d839c9e3b4e9a79c0	{}
+public	tree	text	48	84	0	False	64	4032	0	575	7680	0	64	64	False	587	2aeebae7dcb60ec30bdb6913db45e66ede5bb9ec6ac68a600934cd0fd25cfe6f	"{""extra"": ""AEIMQUZVRNJFD"", ""prefix_extra"": ""AEIMQUZX""}"
+public	twins	site	5	4	1	True	2	0	0	5	0	0	2	2	True	5	ed532463c2cb08e628f7e42c9ab868de5966bf827761accfbee9b552e3d5cbd4	{}
+public	twins	text	5	4	1	True	1	0	0	3	0	0	2	2	True	3	80e798d8a0f68b21d2df10e2c3a9ef25c0d0d458aeb1e55c0d282aaca21dd4a6	{}
+ac	adjacent	site	2	1	0	False	1	1	1	4	1	3	0	1	False	5	052a347748bc557cb5e73c2923effd8712578084c0087fb48afbba153660610c	{}
+ac	adjacent	text	2	1	0	False	1	1	1	4	1	3	0	1	False	5	c39db304a0d60889f34c9a7a7f06d768ef8973b2b04457278cead3e9ff15cd7f	"{""extra"": ""D"", ""miss"": ""XXD"", ""prefix_extra"": ""D"", ""prefix_miss"": ""X""}"
+ac	combined	site	1	0	0	True	1	1	1	3	0	2	0	1	False	3	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	{}
+ac	combined	text	1	0	0	True	1	1	1	3	0	2	0	1	False	3	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	"{""extra"": """", ""miss"": ""VV"", ""prefix_miss"": ""V""}"
+ac	correlated	site	3	1	0	False	2	1	1	3	1	2	1	2	False	4	e5d407c4b6546feb8117820c959fe1c728c70d4aed05f2993794a26e033a5103	{}
+ac	correlated	text	3	1	0	False	2	1	1	3	1	2	1	2	False	4	c42ff9469c5eb4c69b8fb35fcb393c0e369f44cd49bba0b4be9e8d04b6d44e15	"{""extra"": ""Y"", ""miss"": ""XY"", ""prefix_extra"": ""Y"", ""prefix_miss"": ""X""}"
+ac	empty	site	1	0	0	True	3	0	2	3	0	2	1	4	False	3	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	{}
+ac	empty	text	1	0	0	True	3	0	2	3	0	2	1	4	False	3	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	"{""miss"": ""M"", ""prefix_miss"": ""M""}"
+ac	join	site	7	6	0	False	2	2	2	11	4	8	0	2	False	14	6ec8b4b44df4b1966c291082ec17e0f898a55a0ab10ff24d0065c9e1218baecc	{}
+ac	join	text	7	6	0	False	2	2	2	11	4	8	0	2	False	14	c86976b6f7014d974da7fd989b8eac108a14d3186bcc784e43b7d853d3fa05da	"{""extra"": ""LPD"", ""miss"": ""LXPXD"", ""prefix_extra"": ""LP"", ""prefix_miss"": ""LX""}"
+ac	loop	site	6	8	0	False	4	9	4	15	18	13	0	17			d55093c999da84cad83f207d13eb06be93a2920f75b0919175f0e30b10994b90	{}
+ac	loop	text	6	8	0	False	4	9	4	15	18	13	0	17			7fc6e9adc66e03d4818cb22e2284844baadb98e2a1a5a477587493a5382411de	{}
+ac	mutual	site	2	1	0	False	5	0	4	41	0	39	1	17			f6f416bbc7e25192fe1ff8ce596bba91c2a4d203a253ca6f56492ee39caf0fa8	{}
+ac	mutual	text	2	1	0	False	5	0	4	41	0	39	1	17			c39db304a0d60889f34c9a7a7f06d768ef8973b2b04457278cead3e9ff15cd7f	{}
+ac	recurse	site	2	1	0	False	5	1	5	46	1	45	0	17			674c7f77bc47ad7b803e4e936fb309d62dd165180075949fec3456a40e41c8bb	{}
+ac	recurse	text	2	1	0	False	5	1	5	46	1	45	0	17			c39db304a0d60889f34c9a7a7f06d768ef8973b2b04457278cead3e9ff15cd7f	{}
+ac	separated	site	4	3	0	False	1	1	1	6	2	4	0	1	False	8	7694b165522c777460faca1911e5305387498aa71036e4060a7416e10664d717	{}
+ac	separated	text	4	3	0	False	1	1	1	6	2	4	0	1	False	8	af842ae65e2e6dfcba139f4346658171113c83eadf8ac7ca50dd1375ab7fca1f	"{""extra"": ""ABD"", ""miss"": ""AXBXD"", ""prefix_extra"": ""AB"", ""prefix_miss"": ""AX""}"
+ac	silentPush	site	2	1	0	False	10	0	9	21	0	19	1	17			05784046271caaa1d0308083ebf0f7179bd64a6e48e5fd6cad533d7a9c815660	{}
+ac	silentPush	text	2	1	0	False	10	0	9	21	0	19	1	17			c39db304a0d60889f34c9a7a7f06d768ef8973b2b04457278cead3e9ff15cd7f	{}
+ac	tail	site	1	0	0	True	1	1	1	2	0	1	0	1	False	2	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	{}
+ac	tail	text	1	0	0	True	1	1	1	2	0	1	0	1	False	2	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	"{""extra"": """", ""miss"": ""V"", ""prefix_miss"": ""V""}"
+ac	tree	site	6	4	0	False	64	2	64	575	2	572	0	64	False	577	9a5f8be1399d320e1eaf20065490ed6aee4c1df3c125232f20f2922a647360a4	{}
+ac	tree	text	6	4	0	False	64	2	64	575	2	572	0	64	False	577	670e441bf44de5778267a32e8699a3f6e29656180cdff204d2a336813af170eb	"{""extra"": ""AB"", ""miss"": ""AEIMQUZVRNJFB"", ""prefix_extra"": ""AB"", ""prefix_miss"": ""AE""}"
+ac	twins	site	4	2	0	False	2	2	2	5	0	2	0	2	False	5	7fad3bdae8ec1dd69b2b007ce6f589351da380c931cfb2b4245b778227c00bca	{}
+ac	twins	text	4	2	0	False	1	1	1	3	0	1	0	2	False	3	bd3d46d1e2482a383bc0ebde7adb74f0ddd68d4c1230039d4cc92d7205b06123	"{""extra"": ""T"", ""miss"": ""TX"", ""prefix_miss"": ""TX""}"
+semantic8	adjacent	site	4	3	0	False	1	0	0	4	0	0	1	1	True	4	ec8434e6f4070bad1419703134fb02e755b5f8211fcb9296cc1fa6b9b1c542fe	{}
+semantic8	adjacent	text	4	3	0	False	1	0	0	4	0	0	1	1	True	4	c30403a9a8edabbe84e922e54fcae99d446a2c64cd7b66e53e31b53934f8d030	{}
+semantic8	combined	site	1	0	0	False	1	1	1	3	0	2	0	1	False	3	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	{}
+semantic8	combined	text	1	0	0	False	1	1	1	3	0	2	0	1	False	3	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	"{""extra"": """", ""miss"": ""VV"", ""prefix_miss"": ""V""}"
+semantic8	correlated	site	6	4	0	False	2	2	0	3	1	0	2	2	False	4	3c0037485d57fa7d863ae22d190ec01508c6cd450b0e1c6c14f92cf2c7239ff2	{}
+semantic8	correlated	text	6	4	0	False	2	2	0	3	1	0	2	2	False	4	33fba4777fe6477f50e412043a7adf82291104c5f1a340c3d8b7f53aeb8d281e	"{""extra"": ""X"", ""prefix_extra"": ""Y""}"
+semantic8	empty	site	6	4	0	False	3	0	0	3	0	0	4	4	True	3	639143ec55fa2d6a253d5c4cfbeec52da66a178d8e8d5941da2b148c05108d64	{}
+semantic8	empty	text	6	4	0	False	3	0	0	3	0	0	4	4	True	3	dce2895cea0f72a19d1ee295ec7698fd4700e863f0c5c908d3a658d4c4cccb51	{}
+semantic8	join	site	10	9	0	False	2	0	0	11	0	0	2	2	True	11	b2f70bcfbd5553e1f73182d1244dfc9b750e38161f3af156f8ccd6ebf883a7b2	{}
+semantic8	join	text	10	9	0	False	2	0	0	11	0	0	2	2	True	11	cb0833c7f5a07cf2bc9427de3762858f462f60064d187640fc7e032184efc5f9	{}
+semantic8	loop	site	8	9	0	False	4	0	0	15	0	0	17	17			742a4836bcf93e6306e9491c385de9a2feff920e1720ecc5f3148b39883bcf90	{}
+semantic8	loop	text	8	9	0	False	4	0	0	15	0	0	17	17			94869b91591a29c08697bb2ec2ac6646fe72edd564c016053bb22af504f91f19	{}
+semantic8	mutual	site	25	30	1	True	5	0	0	41	0	5	8	17			67178fbf2336936c8aa7b4e23f94a5fa9211320ac816b59aad1a1344f4fa1c71	{}
+semantic8	mutual	text	25	30	1	True	5	0	0	41	0	5	8	17			2ca97d90dd144e3f987b0dc536f250d2ed928210204d1cc283259695ee7f7c18	{}
+semantic8	recurse	site	33	38	1	True	5	0	0	46	0	5	8	17			defed5ee598e04fb61299392a12dec3bd90e84388c091d6dbcd0881083237425	{}
+semantic8	recurse	text	33	38	1	True	5	0	0	46	0	5	8	17			446ec28d8a64cedf328a64b505ed0712daa36f17fdcb59b7c807adbcaac1f8a3	{}
+semantic8	separated	site	6	5	0	False	1	0	0	6	0	0	1	1	True	6	6832056b7b377122b16ba0df238a3cbe3e708358d5d938a521fa846a4d6bef40	{}
+semantic8	separated	text	6	5	0	False	1	0	0	6	0	0	1	1	True	6	87750ff177b3c458031575fbb23892fc582f071be37ba5efe18ee934e5986125	{}
+semantic8	silentPush	site	17	15	1	True	10	0	2	21	0	5	8	17			7ccce0ebe7d965634dc8a01ac4954a6f6d896381c98fea0d54a1439660f41fbe	{}
+semantic8	silentPush	text	17	15	1	True	10	0	2	21	0	5	8	17			f6229a64ddb47178eecc3bbec6d7439640bdd03b3eeeb05ab727987d6d80a158	{}
+semantic8	tail	site	1	0	0	False	1	1	1	2	0	1	0	1	False	2	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	{}
+semantic8	tail	text	1	0	0	False	1	1	1	2	0	1	0	1	False	2	172e34edd6dc224279768272d08b60e03a51b70a7d75df6b0482e07beb406c79	"{""extra"": """", ""miss"": ""V"", ""prefix_miss"": ""V""}"
+semantic8	tree	site	380	440	0	False	64	0	0	575	0	0	64	64	True	575	56ad764746ea5b86dcc2efb7085f533d3b6c8b44e58ab3d66fca943444f178ac	{}
+semantic8	tree	text	380	440	0	False	64	0	0	575	0	0	64	64	True	575	e2f854d0a40a4888567ffc50dff88d7c22a2073096f4bed3191395f94adb8191	{}
+semantic8	twins	site	5	4	0	False	2	0	0	5	0	0	2	2	True	5	ed532463c2cb08e628f7e42c9ab868de5966bf827761accfbee9b552e3d5cbd4	{}
+semantic8	twins	text	5	4	0	False	1	0	0	3	0	0	2	2	True	3	80e798d8a0f68b21d2df10e2c3a9ef25c0d0d458aeb1e55c0d282aaca21dd4a6	{}
+acan8	adjacent	site	4	3	0	False	1	0	0	4	0	0	1	1	True	4	ec8434e6f4070bad1419703134fb02e755b5f8211fcb9296cc1fa6b9b1c542fe	{}
+acan8	adjacent	text	4	3	0	False	1	0	0	4	0	0	1	1	True	4	c30403a9a8edabbe84e922e54fcae99d446a2c64cd7b66e53e31b53934f8d030	{}
+acan8	combined	site	3	2	0	False	1	0	0	3	0	0	1	1	True	3	0140d86c752a2e36ee5d7cf92a107cf648903a20773d33749204fe402015129c	{}
+acan8	combined	text	3	2	0	False	1	0	0	3	0	0	1	1	True	3	66c32ecc9fead97101feb9d65a800c57d4339621c8f8042801a924b5ae0f4718	{}
+acan8	correlated	site	6	4	0	False	2	2	0	3	1	0	2	2	False	4	3c0037485d57fa7d863ae22d190ec01508c6cd450b0e1c6c14f92cf2c7239ff2	{}
+acan8	correlated	text	6	4	0	False	2	2	0	3	1	0	2	2	False	4	33fba4777fe6477f50e412043a7adf82291104c5f1a340c3d8b7f53aeb8d281e	"{""extra"": ""X"", ""prefix_extra"": ""Y""}"
+acan8	empty	site	6	4	0	False	3	0	0	3	0	0	4	4	True	3	639143ec55fa2d6a253d5c4cfbeec52da66a178d8e8d5941da2b148c05108d64	{}
+acan8	empty	text	6	4	0	False	3	0	0	3	0	0	4	4	True	3	dce2895cea0f72a19d1ee295ec7698fd4700e863f0c5c908d3a658d4c4cccb51	{}
+acan8	join	site	10	9	0	False	2	0	0	11	0	0	2	2	True	11	b2f70bcfbd5553e1f73182d1244dfc9b750e38161f3af156f8ccd6ebf883a7b2	{}
+acan8	join	text	10	9	0	False	2	0	0	11	0	0	2	2	True	11	cb0833c7f5a07cf2bc9427de3762858f462f60064d187640fc7e032184efc5f9	{}
+acan8	loop	site	8	9	0	False	4	0	0	15	0	0	17	17			742a4836bcf93e6306e9491c385de9a2feff920e1720ecc5f3148b39883bcf90	{}
+acan8	loop	text	8	9	0	False	4	0	0	15	0	0	17	17			94869b91591a29c08697bb2ec2ac6646fe72edd564c016053bb22af504f91f19	{}
+acan8	mutual	site	25	30	1	True	5	0	0	41	0	5	8	17			67178fbf2336936c8aa7b4e23f94a5fa9211320ac816b59aad1a1344f4fa1c71	{}
+acan8	mutual	text	25	30	1	True	5	0	0	41	0	5	8	17			2ca97d90dd144e3f987b0dc536f250d2ed928210204d1cc283259695ee7f7c18	{}
+acan8	recurse	site	33	38	1	True	5	0	0	46	0	5	8	17			defed5ee598e04fb61299392a12dec3bd90e84388c091d6dbcd0881083237425	{}
+acan8	recurse	text	33	38	1	True	5	0	0	46	0	5	8	17			446ec28d8a64cedf328a64b505ed0712daa36f17fdcb59b7c807adbcaac1f8a3	{}
+acan8	separated	site	6	5	0	False	1	0	0	6	0	0	1	1	True	6	6832056b7b377122b16ba0df238a3cbe3e708358d5d938a521fa846a4d6bef40	{}
+acan8	separated	text	6	5	0	False	1	0	0	6	0	0	1	1	True	6	87750ff177b3c458031575fbb23892fc582f071be37ba5efe18ee934e5986125	{}
+acan8	silentPush	site	17	15	1	True	10	0	2	21	0	5	8	17			7ccce0ebe7d965634dc8a01ac4954a6f6d896381c98fea0d54a1439660f41fbe	{}
+acan8	silentPush	text	17	15	1	True	10	0	2	21	0	5	8	17			f6229a64ddb47178eecc3bbec6d7439640bdd03b3eeeb05ab727987d6d80a158	{}
+acan8	tail	site	2	1	0	False	1	0	0	2	0	0	1	1	True	2	cbdac0ac65a85bf1055d76679d0b7a0609fe4b323d80dcff0ec4db8f02aeab5d	{}
+acan8	tail	text	2	1	0	False	1	0	0	2	0	0	1	1	True	2	6e610e11e0f9473040816493556768939f7441804562c10f665bfb2b171d8bfe	{}
+acan8	tree	site	380	440	0	False	64	0	0	575	0	0	64	64	True	575	56ad764746ea5b86dcc2efb7085f533d3b6c8b44e58ab3d66fca943444f178ac	{}
+acan8	tree	text	380	440	0	False	64	0	0	575	0	0	64	64	True	575	e2f854d0a40a4888567ffc50dff88d7c22a2073096f4bed3191395f94adb8191	{}
+acan8	twins	site	5	4	0	False	2	0	0	5	0	0	2	2	True	5	ed532463c2cb08e628f7e42c9ab868de5966bf827761accfbee9b552e3d5cbd4	{}
+acan8	twins	text	5	4	0	False	1	0	0	3	0	0	2	2	True	3	80e798d8a0f68b21d2df10e2c3a9ef25c0d0d458aeb1e55c0d282aaca21dd4a6	{}
+an0	adjacent	site	1	0	1	True	1	0	1	4	0	3	0	1	False	4	1a9bf8ec93c2e63234ca0b7a92f0efee861c3676eef8ac8cd3b3097621178318	{}
+an0	adjacent	text	1	0	1	True	1	0	1	4	0	3	0	1	False	4	1a9bf8ec93c2e63234ca0b7a92f0efee861c3676eef8ac8cd3b3097621178318	"{""miss"": ""XXD"", ""prefix_miss"": ""X""}"
+an0	combined	site	1	0	1	True	1	0	1	3	0	2	0	1	False	3	1a9bf8ec93c2e63234ca0b7a92f0efee861c3676eef8ac8cd3b3097621178318	{}
+an0	combined	text	1	0	1	True	1	0	1	3	0	2	0	1	False	3	1a9bf8ec93c2e63234ca0b7a92f0efee861c3676eef8ac8cd3b3097621178318	"{""miss"": ""VV"", ""prefix_miss"": ""V""}"
+an0	correlated	site	4	1	1	True	2	1	1	3	1	2	1	2	False	4	e5d407c4b6546feb8117820c959fe1c728c70d4aed05f2993794a26e033a5103	{}
+an0	correlated	text	4	1	1	True	2	1	1	3	1	2	1	2	False	4	c42ff9469c5eb4c69b8fb35fcb393c0e369f44cd49bba0b4be9e8d04b6d44e15	"{""extra"": ""Y"", ""miss"": ""XY"", ""prefix_extra"": ""Y"", ""prefix_miss"": ""X""}"
+an0	empty	site	1	0	1	True	3	0	3	3	0	2	0	4	False	3	1a9bf8ec93c2e63234ca0b7a92f0efee861c3676eef8ac8cd3b3097621178318	{}
+an0	empty	text	1	0	1	True	3	0	3	3	0	2	0	4	False	3	1a9bf8ec93c2e63234ca0b7a92f0efee861c3676eef8ac8cd3b3097621178318	"{""miss"": """", ""prefix_miss"": ""M""}"
+an0	join	site	4	2	2	True	2	0	2	11	0	8	0	2	False	11	0d659107ce62e67c7fe516587ab98bde5dc4cdbd884f31b792b4c98f78e7dc2d	{}
+an0	join	text	4	2	2	True	2	0	2	11	0	8	0	2	False	11	09300f2bdd45357fdee1919c8d532bce76139047ac01971ae0498e4cbf2f1d78	"{""miss"": ""LXPXD"", ""prefix_miss"": ""LX""}"
+an0	loop	site	2	1	1	True	4	0	4	15	0	13	0	17			90133115b1d2eb25c406f7ab342ab60794e02aa1e881f888d4962ec4b9b3b0cb	{}
+an0	loop	text	2	1	1	True	4	0	4	15	0	13	0	17			53b4c0beffbea243eab37b9eee1c80c7930818f5663b58b70ffcf6863ee64834	{}
+an0	mutual	site	1	0	1	True	5	0	5	41	0	40	0	17			1a9bf8ec93c2e63234ca0b7a92f0efee861c3676eef8ac8cd3b3097621178318	{}
+an0	mutual	text	1	0	1	True	5	0	5	41	0	40	0	17			1a9bf8ec93c2e63234ca0b7a92f0efee861c3676eef8ac8cd3b3097621178318	{}
+an0	recurse	site	1	0	1	True	5	0	5	46	0	45	0	17			1a9bf8ec93c2e63234ca0b7a92f0efee861c3676eef8ac8cd3b3097621178318	{}
+an0	recurse	text	1	0	1	True	5	0	5	46	0	45	0	17			1a9bf8ec93c2e63234ca0b7a92f0efee861c3676eef8ac8cd3b3097621178318	{}
+an0	separated	site	2	1	1	True	1	0	1	6	0	4	0	1	False	6	fe5ff255fb9f5c15257a04540bf6e3691b215c4e414cbfffbe47aa89376c2e80	{}
+an0	separated	text	2	1	1	True	1	0	1	6	0	4	0	1	False	6	286df98afd59c9b61b23f5fbc8e1e41d28d6eb3ee5510be61455ff44a3e0a8c5	"{""miss"": ""AXBXD"", ""prefix_miss"": ""AX""}"
+an0	silentPush	site	1	0	1	True	10	0	10	21	0	20	0	17			1a9bf8ec93c2e63234ca0b7a92f0efee861c3676eef8ac8cd3b3097621178318	{}
+an0	silentPush	text	1	0	1	True	10	0	10	21	0	20	0	17			1a9bf8ec93c2e63234ca0b7a92f0efee861c3676eef8ac8cd3b3097621178318	{}
+an0	tail	site	1	0	1	True	1	0	1	2	0	1	0	1	False	2	1a9bf8ec93c2e63234ca0b7a92f0efee861c3676eef8ac8cd3b3097621178318	{}
+an0	tail	text	1	0	1	True	1	0	1	2	0	1	0	1	False	2	1a9bf8ec93c2e63234ca0b7a92f0efee861c3676eef8ac8cd3b3097621178318	"{""miss"": ""V"", ""prefix_miss"": ""V""}"
+an0	tree	site	4	2	2	True	64	0	64	575	0	572	0	64	False	575	6ff576e62a82d334ae714e75b9711864cab282b382b4210303948a9abb4bac9b	{}
+an0	tree	text	4	2	2	True	64	0	64	575	0	572	0	64	False	575	5e6cec0d037d3a1b7426f7bdd6e542ce826f58be48a86ee20bdcbca12d412395	"{""miss"": ""AEIMQUZVRNJFB"", ""prefix_miss"": ""AE""}"
+an0	twins	site	4	2	2	True	2	0	2	5	0	2	0	2	False	5	3569e07957fc67dd4bb0cad179681f55fecaff433f5ccc745e97d83ff9728aa9	{}
+an0	twins	text	4	2	2	True	1	0	1	3	0	1	0	2	False	3	5c8a212e190414e2c94c9081a8fefd6aea23185090e60fce4aa61bed0b429e10	"{""miss"": ""TX"", ""prefix_miss"": ""TX""}"
+an1	adjacent	site	4	3	0	False	1	0	0	4	0	0	1	1	True	4	ec8434e6f4070bad1419703134fb02e755b5f8211fcb9296cc1fa6b9b1c542fe	{}
+an1	adjacent	text	4	3	0	False	1	0	0	4	0	0	1	1	True	4	c30403a9a8edabbe84e922e54fcae99d446a2c64cd7b66e53e31b53934f8d030	{}
+an1	combined	site	3	2	0	False	1	0	0	3	0	0	1	1	True	3	0140d86c752a2e36ee5d7cf92a107cf648903a20773d33749204fe402015129c	{}
+an1	combined	text	3	2	0	False	1	0	0	3	0	0	1	1	True	3	66c32ecc9fead97101feb9d65a800c57d4339621c8f8042801a924b5ae0f4718	{}
+an1	correlated	site	6	4	0	False	2	2	0	3	1	0	2	2	False	4	3c0037485d57fa7d863ae22d190ec01508c6cd450b0e1c6c14f92cf2c7239ff2	{}
+an1	correlated	text	6	4	0	False	2	2	0	3	1	0	2	2	False	4	33fba4777fe6477f50e412043a7adf82291104c5f1a340c3d8b7f53aeb8d281e	"{""extra"": ""X"", ""prefix_extra"": ""Y""}"
+an1	empty	site	6	4	0	False	3	0	0	3	0	0	4	4	True	3	639143ec55fa2d6a253d5c4cfbeec52da66a178d8e8d5941da2b148c05108d64	{}
+an1	empty	text	6	4	0	False	3	0	0	3	0	0	4	4	True	3	dce2895cea0f72a19d1ee295ec7698fd4700e863f0c5c908d3a658d4c4cccb51	{}
+an1	join	site	10	9	0	False	2	0	0	11	0	0	2	2	True	11	b2f70bcfbd5553e1f73182d1244dfc9b750e38161f3af156f8ccd6ebf883a7b2	{}
+an1	join	text	10	9	0	False	2	0	0	11	0	0	2	2	True	11	cb0833c7f5a07cf2bc9427de3762858f462f60064d187640fc7e032184efc5f9	{}
+an1	loop	site	8	9	0	False	4	0	0	15	0	0	17	17			742a4836bcf93e6306e9491c385de9a2feff920e1720ecc5f3148b39883bcf90	{}
+an1	loop	text	8	9	0	False	4	0	0	15	0	0	17	17			94869b91591a29c08697bb2ec2ac6646fe72edd564c016053bb22af504f91f19	{}
+an1	mutual	site	4	2	1	True	5	0	4	41	0	38	1	17			228c1c0103e6fcb2421426f775159b029ce453c9f51cf92671b1b786ef94fbbc	{}
+an1	mutual	text	4	2	1	True	5	0	4	41	0	38	1	17			91d2b122f292c08fe2b9dd1a83302453a0cdb895913b961f0e48f52d0136ca31	{}
+an1	recurse	site	5	3	1	True	5	0	4	46	0	42	1	17			05345d1b1d920a14e877ecec9b0ab6b3e64ae0b5d3bf19fd0d685671821d8fad	{}
+an1	recurse	text	5	3	1	True	5	0	4	46	0	42	1	17			722ae0ba71f915254dce59eb78b4765fe2968112761c0b46af7d7ff5a291f4dd	{}
+an1	separated	site	6	5	0	False	1	0	0	6	0	0	1	1	True	6	6832056b7b377122b16ba0df238a3cbe3e708358d5d938a521fa846a4d6bef40	{}
+an1	separated	text	6	5	0	False	1	0	0	6	0	0	1	1	True	6	87750ff177b3c458031575fbb23892fc582f071be37ba5efe18ee934e5986125	{}
+an1	silentPush	site	3	1	1	True	10	0	9	21	0	19	1	17			05784046271caaa1d0308083ebf0f7179bd64a6e48e5fd6cad533d7a9c815660	{}
+an1	silentPush	text	3	1	1	True	10	0	9	21	0	19	1	17			c39db304a0d60889f34c9a7a7f06d768ef8973b2b04457278cead3e9ff15cd7f	{}
+an1	tail	site	2	1	0	False	1	0	0	2	0	0	1	1	True	2	cbdac0ac65a85bf1055d76679d0b7a0609fe4b323d80dcff0ec4db8f02aeab5d	{}
+an1	tail	text	2	1	0	False	1	0	0	2	0	0	1	1	True	2	6e610e11e0f9473040816493556768939f7441804562c10f665bfb2b171d8bfe	{}
+an1	tree	site	10	8	4	True	64	0	64	575	0	568	0	64	False	575	eab11271d177538d32f2b251e5283d37712542b454692ec5a97c0e59db0b9cd9	{}
+an1	tree	text	10	8	4	True	64	0	64	575	0	568	0	64	False	575	3362ca6f049da23bd8e61058f540c7fc16371a7853a93c63ddd5d00f52c94eb4	"{""miss"": ""AEIMQUZVRNJFB"", ""prefix_miss"": ""AEI""}"
+an1	twins	site	5	4	0	False	2	0	0	5	0	0	2	2	True	5	ed532463c2cb08e628f7e42c9ab868de5966bf827761accfbee9b552e3d5cbd4	{}
+an1	twins	text	5	4	0	False	1	0	0	3	0	0	2	2	True	3	80e798d8a0f68b21d2df10e2c3a9ef25c0d0d458aeb1e55c0d282aaca21dd4a6	{}
+an2	adjacent	site	4	3	0	False	1	0	0	4	0	0	1	1	True	4	ec8434e6f4070bad1419703134fb02e755b5f8211fcb9296cc1fa6b9b1c542fe	{}
+an2	adjacent	text	4	3	0	False	1	0	0	4	0	0	1	1	True	4	c30403a9a8edabbe84e922e54fcae99d446a2c64cd7b66e53e31b53934f8d030	{}
+an2	combined	site	3	2	0	False	1	0	0	3	0	0	1	1	True	3	0140d86c752a2e36ee5d7cf92a107cf648903a20773d33749204fe402015129c	{}
+an2	combined	text	3	2	0	False	1	0	0	3	0	0	1	1	True	3	66c32ecc9fead97101feb9d65a800c57d4339621c8f8042801a924b5ae0f4718	{}
+an2	correlated	site	6	4	0	False	2	2	0	3	1	0	2	2	False	4	3c0037485d57fa7d863ae22d190ec01508c6cd450b0e1c6c14f92cf2c7239ff2	{}
+an2	correlated	text	6	4	0	False	2	2	0	3	1	0	2	2	False	4	33fba4777fe6477f50e412043a7adf82291104c5f1a340c3d8b7f53aeb8d281e	"{""extra"": ""X"", ""prefix_extra"": ""Y""}"
+an2	empty	site	6	4	0	False	3	0	0	3	0	0	4	4	True	3	639143ec55fa2d6a253d5c4cfbeec52da66a178d8e8d5941da2b148c05108d64	{}
+an2	empty	text	6	4	0	False	3	0	0	3	0	0	4	4	True	3	dce2895cea0f72a19d1ee295ec7698fd4700e863f0c5c908d3a658d4c4cccb51	{}
+an2	join	site	10	9	0	False	2	0	0	11	0	0	2	2	True	11	b2f70bcfbd5553e1f73182d1244dfc9b750e38161f3af156f8ccd6ebf883a7b2	{}
+an2	join	text	10	9	0	False	2	0	0	11	0	0	2	2	True	11	cb0833c7f5a07cf2bc9427de3762858f462f60064d187640fc7e032184efc5f9	{}
+an2	loop	site	8	9	0	False	4	0	0	15	0	0	17	17			742a4836bcf93e6306e9491c385de9a2feff920e1720ecc5f3148b39883bcf90	{}
+an2	loop	text	8	9	0	False	4	0	0	15	0	0	17	17			94869b91591a29c08697bb2ec2ac6646fe72edd564c016053bb22af504f91f19	{}
+an2	mutual	site	7	6	1	True	5	0	3	41	0	35	2	17			10bd5e669a445da802a346acb59c125e410ac6b47eeeb14d3da78701b23ba8eb	{}
+an2	mutual	text	7	6	1	True	5	0	3	41	0	35	2	17			4b7004bed463328ad981b166de32f7fd42231504ab5916deee5645ebdc53dd98	{}
+an2	recurse	site	9	8	1	True	5	0	3	46	0	38	2	17			34672a3e38b0eab85c2a64321d31c2556280da6a861a4335046391100f0f6ac8	{}
+an2	recurse	text	9	8	1	True	5	0	3	46	0	38	2	17			a90f628dd81e16b3ca82d9b9019352049acadfcce2a76e5538e4ef32aed488ca	{}
+an2	separated	site	6	5	0	False	1	0	0	6	0	0	1	1	True	6	6832056b7b377122b16ba0df238a3cbe3e708358d5d938a521fa846a4d6bef40	{}
+an2	separated	text	6	5	0	False	1	0	0	6	0	0	1	1	True	6	87750ff177b3c458031575fbb23892fc582f071be37ba5efe18ee934e5986125	{}
+an2	silentPush	site	5	3	1	True	10	0	8	21	0	17	2	17			219f4bf2209925e6a205fa2fab8e44ab18f21d5440c7959e9ae40b6d26a69e27	{}
+an2	silentPush	text	5	3	1	True	10	0	8	21	0	17	2	17			e33c251ec8f35aedcb54dca9f032ab95b921b3f79f6483e12dcd7154b309c11b	{}
+an2	tail	site	2	1	0	False	1	0	0	2	0	0	1	1	True	2	cbdac0ac65a85bf1055d76679d0b7a0609fe4b323d80dcff0ec4db8f02aeab5d	{}
+an2	tail	text	2	1	0	False	1	0	0	2	0	0	1	1	True	2	6e610e11e0f9473040816493556768939f7441804562c10f665bfb2b171d8bfe	{}
+an2	tree	site	22	20	8	True	64	0	64	575	0	560	0	64	False	575	42ceb435d1755f0f9bb4f3e9d04a9486297e0d99fd1e79e63d432a56d8f4e71d	{}
+an2	tree	text	22	20	8	True	64	0	64	575	0	560	0	64	False	575	882f5a4bf0e0485e1407bf0f6957fdfdffe18b8ac75cb6a038a4573d5a10da0f	"{""miss"": ""AEIMQUZVRNJFB"", ""prefix_miss"": ""AEIM""}"
+an2	twins	site	5	4	0	False	2	0	0	5	0	0	2	2	True	5	ed532463c2cb08e628f7e42c9ab868de5966bf827761accfbee9b552e3d5cbd4	{}
+an2	twins	text	5	4	0	False	1	0	0	3	0	0	2	2	True	3	80e798d8a0f68b21d2df10e2c3a9ef25c0d0d458aeb1e55c0d282aaca21dd4a6	{}
+an4	adjacent	site	4	3	0	False	1	0	0	4	0	0	1	1	True	4	ec8434e6f4070bad1419703134fb02e755b5f8211fcb9296cc1fa6b9b1c542fe	{}
+an4	adjacent	text	4	3	0	False	1	0	0	4	0	0	1	1	True	4	c30403a9a8edabbe84e922e54fcae99d446a2c64cd7b66e53e31b53934f8d030	{}
+an4	combined	site	3	2	0	False	1	0	0	3	0	0	1	1	True	3	0140d86c752a2e36ee5d7cf92a107cf648903a20773d33749204fe402015129c	{}
+an4	combined	text	3	2	0	False	1	0	0	3	0	0	1	1	True	3	66c32ecc9fead97101feb9d65a800c57d4339621c8f8042801a924b5ae0f4718	{}
+an4	correlated	site	6	4	0	False	2	2	0	3	1	0	2	2	False	4	3c0037485d57fa7d863ae22d190ec01508c6cd450b0e1c6c14f92cf2c7239ff2	{}
+an4	correlated	text	6	4	0	False	2	2	0	3	1	0	2	2	False	4	33fba4777fe6477f50e412043a7adf82291104c5f1a340c3d8b7f53aeb8d281e	"{""extra"": ""X"", ""prefix_extra"": ""Y""}"
+an4	empty	site	6	4	0	False	3	0	0	3	0	0	4	4	True	3	639143ec55fa2d6a253d5c4cfbeec52da66a178d8e8d5941da2b148c05108d64	{}
+an4	empty	text	6	4	0	False	3	0	0	3	0	0	4	4	True	3	dce2895cea0f72a19d1ee295ec7698fd4700e863f0c5c908d3a658d4c4cccb51	{}
+an4	join	site	10	9	0	False	2	0	0	11	0	0	2	2	True	11	b2f70bcfbd5553e1f73182d1244dfc9b750e38161f3af156f8ccd6ebf883a7b2	{}
+an4	join	text	10	9	0	False	2	0	0	11	0	0	2	2	True	11	cb0833c7f5a07cf2bc9427de3762858f462f60064d187640fc7e032184efc5f9	{}
+an4	loop	site	8	9	0	False	4	0	0	15	0	0	17	17			742a4836bcf93e6306e9491c385de9a2feff920e1720ecc5f3148b39883bcf90	{}
+an4	loop	text	8	9	0	False	4	0	0	15	0	0	17	17			94869b91591a29c08697bb2ec2ac6646fe72edd564c016053bb22af504f91f19	{}
+an4	mutual	site	13	14	1	True	5	0	1	41	0	26	4	17			26f3aec6a9c82d5a0c99437147c6f696afab9cb244a83b2da3f2e960a4486cc2	{}
+an4	mutual	text	13	14	1	True	5	0	1	41	0	26	4	17			4e99f338647d4e01c81da83ef8032fd825ef7f4b3e6305b61cb88ad1d0077286	{}
+an4	recurse	site	17	18	1	True	5	0	1	46	0	27	4	17			406461feb2c14a3635d3447ea34cdab8f215de31819a20c1857a092f14dd6e63	{}
+an4	recurse	text	17	18	1	True	5	0	1	46	0	27	4	17			fb064af96d057ca00a21db2b8e283b7a3385f6d66972909c9fb1eda3f9d9e11d	{}
+an4	separated	site	6	5	0	False	1	0	0	6	0	0	1	1	True	6	6832056b7b377122b16ba0df238a3cbe3e708358d5d938a521fa846a4d6bef40	{}
+an4	separated	text	6	5	0	False	1	0	0	6	0	0	1	1	True	6	87750ff177b3c458031575fbb23892fc582f071be37ba5efe18ee934e5986125	{}
+an4	silentPush	site	9	7	1	True	10	0	6	21	0	13	4	17			4f1a00bf14bf05067bb871b6d343199612c252cedbfbbd27a359c79005d19bcc	{}
+an4	silentPush	text	9	7	1	True	10	0	6	21	0	13	4	17			a3468350f5abac75025a11650c9ad398e6277ca5d56d29b38113a791242b7c2d	{}
+an4	tail	site	2	1	0	False	1	0	0	2	0	0	1	1	True	2	cbdac0ac65a85bf1055d76679d0b7a0609fe4b323d80dcff0ec4db8f02aeab5d	{}
+an4	tail	text	2	1	0	False	1	0	0	2	0	0	1	1	True	2	6e610e11e0f9473040816493556768939f7441804562c10f665bfb2b171d8bfe	{}
+an4	tree	site	94	92	32	True	64	0	64	575	0	512	0	64	False	575	5cb61528518fe593623b4e9fb6ee0d896ce0ac8a4f0c6ce273e819b235757619	{}
+an4	tree	text	94	92	32	True	64	0	64	575	0	512	0	64	False	575	db983d4dde1c36a82913e08fbc09e27b085b6d1eb23bcfda0513ea97094965ba	"{""miss"": ""AEIMQUZVRNJFB"", ""prefix_miss"": ""AEIMQU""}"
+an4	twins	site	5	4	0	False	2	0	0	5	0	0	2	2	True	5	ed532463c2cb08e628f7e42c9ab868de5966bf827761accfbee9b552e3d5cbd4	{}
+an4	twins	text	5	4	0	False	1	0	0	3	0	0	2	2	True	3	80e798d8a0f68b21d2df10e2c3a9ef25c0d0d458aeb1e55c0d282aaca21dd4a6	{}
+an6	adjacent	site	4	3	0	False	1	0	0	4	0	0	1	1	True	4	ec8434e6f4070bad1419703134fb02e755b5f8211fcb9296cc1fa6b9b1c542fe	{}
+an6	adjacent	text	4	3	0	False	1	0	0	4	0	0	1	1	True	4	c30403a9a8edabbe84e922e54fcae99d446a2c64cd7b66e53e31b53934f8d030	{}
+an6	combined	site	3	2	0	False	1	0	0	3	0	0	1	1	True	3	0140d86c752a2e36ee5d7cf92a107cf648903a20773d33749204fe402015129c	{}
+an6	combined	text	3	2	0	False	1	0	0	3	0	0	1	1	True	3	66c32ecc9fead97101feb9d65a800c57d4339621c8f8042801a924b5ae0f4718	{}
+an6	correlated	site	6	4	0	False	2	2	0	3	1	0	2	2	False	4	3c0037485d57fa7d863ae22d190ec01508c6cd450b0e1c6c14f92cf2c7239ff2	{}
+an6	correlated	text	6	4	0	False	2	2	0	3	1	0	2	2	False	4	33fba4777fe6477f50e412043a7adf82291104c5f1a340c3d8b7f53aeb8d281e	"{""extra"": ""X"", ""prefix_extra"": ""Y""}"
+an6	empty	site	6	4	0	False	3	0	0	3	0	0	4	4	True	3	639143ec55fa2d6a253d5c4cfbeec52da66a178d8e8d5941da2b148c05108d64	{}
+an6	empty	text	6	4	0	False	3	0	0	3	0	0	4	4	True	3	dce2895cea0f72a19d1ee295ec7698fd4700e863f0c5c908d3a658d4c4cccb51	{}
+an6	join	site	10	9	0	False	2	0	0	11	0	0	2	2	True	11	b2f70bcfbd5553e1f73182d1244dfc9b750e38161f3af156f8ccd6ebf883a7b2	{}
+an6	join	text	10	9	0	False	2	0	0	11	0	0	2	2	True	11	cb0833c7f5a07cf2bc9427de3762858f462f60064d187640fc7e032184efc5f9	{}
+an6	loop	site	8	9	0	False	4	0	0	15	0	0	17	17			742a4836bcf93e6306e9491c385de9a2feff920e1720ecc5f3148b39883bcf90	{}
+an6	loop	text	8	9	0	False	4	0	0	15	0	0	17	17			94869b91591a29c08697bb2ec2ac6646fe72edd564c016053bb22af504f91f19	{}
+an6	mutual	site	19	22	1	True	5	0	0	41	0	14	6	17			2e18a5e8c5f429d383da24e42a7bed833efc0eaabded88cbbfe1a9fb754fb8bf	{}
+an6	mutual	text	19	22	1	True	5	0	0	41	0	14	6	17			df64bd53dad68d33cce81878f8133e99a8130ebad8cecf3507f0900e9351e08d	{}
+an6	recurse	site	25	28	1	True	5	0	0	46	0	14	6	17			2836c93d4039ff0867c6ed4897a11483ddec4e4922f947a324d5e587107db381	{}
+an6	recurse	text	25	28	1	True	5	0	0	46	0	14	6	17			e1d3050017abab92972341cff56712492f3612a544d93900db17107b2497bf4c	{}
+an6	separated	site	6	5	0	False	1	0	0	6	0	0	1	1	True	6	6832056b7b377122b16ba0df238a3cbe3e708358d5d938a521fa846a4d6bef40	{}
+an6	separated	text	6	5	0	False	1	0	0	6	0	0	1	1	True	6	87750ff177b3c458031575fbb23892fc582f071be37ba5efe18ee934e5986125	{}
+an6	silentPush	site	13	11	1	True	10	0	4	21	0	9	6	17			d07aa70b82235788adac33c587d63cbdc03c62b6c1347c22a4ae7733c6037d2d	{}
+an6	silentPush	text	13	11	1	True	10	0	4	21	0	9	6	17			b2a5e526eb5da1c91d20c2290d5b1b1641024e89adec876094f11848bd20a088	{}
+an6	tail	site	2	1	0	False	1	0	0	2	0	0	1	1	True	2	cbdac0ac65a85bf1055d76679d0b7a0609fe4b323d80dcff0ec4db8f02aeab5d	{}
+an6	tail	text	2	1	0	False	1	0	0	2	0	0	1	1	True	2	6e610e11e0f9473040816493556768939f7441804562c10f665bfb2b171d8bfe	{}
+an6	tree	site	380	440	0	False	64	0	0	575	0	0	64	64	True	575	56ad764746ea5b86dcc2efb7085f533d3b6c8b44e58ab3d66fca943444f178ac	{}
+an6	tree	text	380	440	0	False	64	0	0	575	0	0	64	64	True	575	e2f854d0a40a4888567ffc50dff88d7c22a2073096f4bed3191395f94adb8191	{}
+an6	twins	site	5	4	0	False	2	0	0	5	0	0	2	2	True	5	ed532463c2cb08e628f7e42c9ab868de5966bf827761accfbee9b552e3d5cbd4	{}
+an6	twins	text	5	4	0	False	1	0	0	3	0	0	2	2	True	3	80e798d8a0f68b21d2df10e2c3a9ef25c0d0d458aeb1e55c0d282aaca21dd4a6	{}
+an8	adjacent	site	4	3	0	False	1	0	0	4	0	0	1	1	True	4	ec8434e6f4070bad1419703134fb02e755b5f8211fcb9296cc1fa6b9b1c542fe	{}
+an8	adjacent	text	4	3	0	False	1	0	0	4	0	0	1	1	True	4	c30403a9a8edabbe84e922e54fcae99d446a2c64cd7b66e53e31b53934f8d030	{}
+an8	combined	site	3	2	0	False	1	0	0	3	0	0	1	1	True	3	0140d86c752a2e36ee5d7cf92a107cf648903a20773d33749204fe402015129c	{}
+an8	combined	text	3	2	0	False	1	0	0	3	0	0	1	1	True	3	66c32ecc9fead97101feb9d65a800c57d4339621c8f8042801a924b5ae0f4718	{}
+an8	correlated	site	6	4	0	False	2	2	0	3	1	0	2	2	False	4	3c0037485d57fa7d863ae22d190ec01508c6cd450b0e1c6c14f92cf2c7239ff2	{}
+an8	correlated	text	6	4	0	False	2	2	0	3	1	0	2	2	False	4	33fba4777fe6477f50e412043a7adf82291104c5f1a340c3d8b7f53aeb8d281e	"{""extra"": ""X"", ""prefix_extra"": ""Y""}"
+an8	empty	site	6	4	0	False	3	0	0	3	0	0	4	4	True	3	639143ec55fa2d6a253d5c4cfbeec52da66a178d8e8d5941da2b148c05108d64	{}
+an8	empty	text	6	4	0	False	3	0	0	3	0	0	4	4	True	3	dce2895cea0f72a19d1ee295ec7698fd4700e863f0c5c908d3a658d4c4cccb51	{}
+an8	join	site	10	9	0	False	2	0	0	11	0	0	2	2	True	11	b2f70bcfbd5553e1f73182d1244dfc9b750e38161f3af156f8ccd6ebf883a7b2	{}
+an8	join	text	10	9	0	False	2	0	0	11	0	0	2	2	True	11	cb0833c7f5a07cf2bc9427de3762858f462f60064d187640fc7e032184efc5f9	{}
+an8	loop	site	8	9	0	False	4	0	0	15	0	0	17	17			742a4836bcf93e6306e9491c385de9a2feff920e1720ecc5f3148b39883bcf90	{}
+an8	loop	text	8	9	0	False	4	0	0	15	0	0	17	17			94869b91591a29c08697bb2ec2ac6646fe72edd564c016053bb22af504f91f19	{}
+an8	mutual	site	25	30	1	True	5	0	0	41	0	5	8	17			67178fbf2336936c8aa7b4e23f94a5fa9211320ac816b59aad1a1344f4fa1c71	{}
+an8	mutual	text	25	30	1	True	5	0	0	41	0	5	8	17			2ca97d90dd144e3f987b0dc536f250d2ed928210204d1cc283259695ee7f7c18	{}
+an8	recurse	site	33	38	1	True	5	0	0	46	0	5	8	17			defed5ee598e04fb61299392a12dec3bd90e84388c091d6dbcd0881083237425	{}
+an8	recurse	text	33	38	1	True	5	0	0	46	0	5	8	17			446ec28d8a64cedf328a64b505ed0712daa36f17fdcb59b7c807adbcaac1f8a3	{}
+an8	separated	site	6	5	0	False	1	0	0	6	0	0	1	1	True	6	6832056b7b377122b16ba0df238a3cbe3e708358d5d938a521fa846a4d6bef40	{}
+an8	separated	text	6	5	0	False	1	0	0	6	0	0	1	1	True	6	87750ff177b3c458031575fbb23892fc582f071be37ba5efe18ee934e5986125	{}
+an8	silentPush	site	17	15	1	True	10	0	2	21	0	5	8	17			7ccce0ebe7d965634dc8a01ac4954a6f6d896381c98fea0d54a1439660f41fbe	{}
+an8	silentPush	text	17	15	1	True	10	0	2	21	0	5	8	17			f6229a64ddb47178eecc3bbec6d7439640bdd03b3eeeb05ab727987d6d80a158	{}
+an8	tail	site	2	1	0	False	1	0	0	2	0	0	1	1	True	2	cbdac0ac65a85bf1055d76679d0b7a0609fe4b323d80dcff0ec4db8f02aeab5d	{}
+an8	tail	text	2	1	0	False	1	0	0	2	0	0	1	1	True	2	6e610e11e0f9473040816493556768939f7441804562c10f665bfb2b171d8bfe	{}
+an8	tree	site	380	440	0	False	64	0	0	575	0	0	64	64	True	575	56ad764746ea5b86dcc2efb7085f533d3b6c8b44e58ab3d66fca943444f178ac	{}
+an8	tree	text	380	440	0	False	64	0	0	575	0	0	64	64	True	575	e2f854d0a40a4888567ffc50dff88d7c22a2073096f4bed3191395f94adb8191	{}
+an8	twins	site	5	4	0	False	2	0	0	5	0	0	2	2	True	5	ed532463c2cb08e628f7e42c9ab868de5966bf827761accfbee9b552e3d5cbd4	{}
+an8	twins	text	5	4	0	False	1	0	0	3	0	0	2	2	True	3	80e798d8a0f68b21d2df10e2c3a9ef25c0d0d458aeb1e55c0d282aaca21dd4a6	{}
+an12	adjacent	site	4	3	0	False	1	0	0	4	0	0	1	1	True	4	ec8434e6f4070bad1419703134fb02e755b5f8211fcb9296cc1fa6b9b1c542fe	{}
+an12	adjacent	text	4	3	0	False	1	0	0	4	0	0	1	1	True	4	c30403a9a8edabbe84e922e54fcae99d446a2c64cd7b66e53e31b53934f8d030	{}
+an12	combined	site	3	2	0	False	1	0	0	3	0	0	1	1	True	3	0140d86c752a2e36ee5d7cf92a107cf648903a20773d33749204fe402015129c	{}
+an12	combined	text	3	2	0	False	1	0	0	3	0	0	1	1	True	3	66c32ecc9fead97101feb9d65a800c57d4339621c8f8042801a924b5ae0f4718	{}
+an12	correlated	site	6	4	0	False	2	2	0	3	1	0	2	2	False	4	3c0037485d57fa7d863ae22d190ec01508c6cd450b0e1c6c14f92cf2c7239ff2	{}
+an12	correlated	text	6	4	0	False	2	2	0	3	1	0	2	2	False	4	33fba4777fe6477f50e412043a7adf82291104c5f1a340c3d8b7f53aeb8d281e	"{""extra"": ""X"", ""prefix_extra"": ""Y""}"
+an12	empty	site	6	4	0	False	3	0	0	3	0	0	4	4	True	3	639143ec55fa2d6a253d5c4cfbeec52da66a178d8e8d5941da2b148c05108d64	{}
+an12	empty	text	6	4	0	False	3	0	0	3	0	0	4	4	True	3	dce2895cea0f72a19d1ee295ec7698fd4700e863f0c5c908d3a658d4c4cccb51	{}
+an12	join	site	10	9	0	False	2	0	0	11	0	0	2	2	True	11	b2f70bcfbd5553e1f73182d1244dfc9b750e38161f3af156f8ccd6ebf883a7b2	{}
+an12	join	text	10	9	0	False	2	0	0	11	0	0	2	2	True	11	cb0833c7f5a07cf2bc9427de3762858f462f60064d187640fc7e032184efc5f9	{}
+an12	loop	site	8	9	0	False	4	0	0	15	0	0	17	17			742a4836bcf93e6306e9491c385de9a2feff920e1720ecc5f3148b39883bcf90	{}
+an12	loop	text	8	9	0	False	4	0	0	15	0	0	17	17			94869b91591a29c08697bb2ec2ac6646fe72edd564c016053bb22af504f91f19	{}
+an12	mutual	site	37	46	1	True	5	0	0	41	0	0	12	17			b0fd6bd9d1ccf26e0340835eb8dd208823a66956d64d60e45b9b898ad2f5f710	{}
+an12	mutual	text	37	46	1	True	5	0	0	41	0	0	12	17			dd92d690111f8a20f5f236ee765c72a4211f975ff0b2802b3a4edd28658b64b7	{}
+an12	recurse	site	49	58	1	True	5	0	0	46	0	0	12	17			53b6307fe2770017db237002b255157ca80cd6c683d84545dc35fa6f8406439f	{}
+an12	recurse	text	49	58	1	True	5	0	0	46	0	0	12	17			6f89b88fb6779bf96e6e161da064e27cc2542ebeca142ed470e49e2037f44400	{}
+an12	separated	site	6	5	0	False	1	0	0	6	0	0	1	1	True	6	6832056b7b377122b16ba0df238a3cbe3e708358d5d938a521fa846a4d6bef40	{}
+an12	separated	text	6	5	0	False	1	0	0	6	0	0	1	1	True	6	87750ff177b3c458031575fbb23892fc582f071be37ba5efe18ee934e5986125	{}
+an12	silentPush	site	25	23	1	True	10	0	0	21	0	0	12	17			ea60b7fdfe1167b6b0f8d0978227b769c4bbfb515059bd7ab1d912c7e4f1fd32	{}
+an12	silentPush	text	25	23	1	True	10	0	0	21	0	0	12	17			2ef2c5cdb8e62fea3bae94d1cc26bdea1a0f1fe61a5ede27c851cfa449d37936	{}
+an12	tail	site	2	1	0	False	1	0	0	2	0	0	1	1	True	2	cbdac0ac65a85bf1055d76679d0b7a0609fe4b323d80dcff0ec4db8f02aeab5d	{}
+an12	tail	text	2	1	0	False	1	0	0	2	0	0	1	1	True	2	6e610e11e0f9473040816493556768939f7441804562c10f665bfb2b171d8bfe	{}
+an12	tree	site	380	440	0	False	64	0	0	575	0	0	64	64	True	575	56ad764746ea5b86dcc2efb7085f533d3b6c8b44e58ab3d66fca943444f178ac	{}
+an12	tree	text	380	440	0	False	64	0	0	575	0	0	64	64	True	575	e2f854d0a40a4888567ffc50dff88d7c22a2073096f4bed3191395f94adb8191	{}
+an12	twins	site	5	4	0	False	2	0	0	5	0	0	2	2	True	5	ed532463c2cb08e628f7e42c9ab868de5966bf827761accfbee9b552e3d5cbd4	{}
+an12	twins	text	5	4	0	False	1	0	0	3	0	0	2	2	True	3	80e798d8a0f68b21d2df10e2c3a9ef25c0d0d458aeb1e55c0d282aaca21dd4a6	{}

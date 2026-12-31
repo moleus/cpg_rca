@@ -1,0 +1,527 @@
+{
+  "controls": {
+    "parcel": {
+      "ac": [
+        "hit",
+        "miss",
+        "hit",
+        "miss",
+        "hit",
+        "miss"
+      ],
+      "acan8": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "miss"
+      ],
+      "an8": [
+        "hit",
+        "miss",
+        "hit",
+        "miss",
+        "hit",
+        "miss"
+      ],
+      "base": [
+        "hit",
+        "miss",
+        "hit",
+        "miss",
+        "hit",
+        "miss"
+      ],
+      "up": [
+        "hit",
+        "miss",
+        "hit",
+        "miss",
+        "hit",
+        "miss"
+      ]
+    },
+    "relay": {
+      "ac": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "no_root",
+        "no_root"
+      ],
+      "acan8": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "no_root",
+        "no_root"
+      ],
+      "an8": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "no_root",
+        "no_root"
+      ],
+      "base": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "no_root",
+        "no_root"
+      ],
+      "up": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "no_root",
+        "no_root"
+      ]
+    }
+  },
+  "horizon": 10,
+  "java": {
+    "ac": {
+      "cases_sha256": "6e670cacad63b8d9628a832b7c9811667d6d40db522b5dc3f6df15b5a4b6f49d",
+      "edges": 28,
+      "site": {
+        "correlated_extra": 1,
+        "exact_finite": 0,
+        "extra": 10,
+        "miss": 22,
+        "prefix_extra": 19,
+        "prefix_miss": 116,
+        "prefixes": 123,
+        "valid": 24
+      },
+      "states": 41,
+      "text": {
+        "correlated_extra": 1,
+        "exact_finite": 0,
+        "extra": 10,
+        "miss": 22,
+        "prefix_extra": 19,
+        "prefix_miss": 116,
+        "prefixes": 123,
+        "valid": 24
+      }
+    },
+    "acan8": {
+      "cases_sha256": "e54e7be4fbd167c29c434b3c714a3465d7660f2937e3e1e48c0f4a7e4ce2cc37",
+      "edges": 564,
+      "site": {
+        "correlated_extra": 2,
+        "exact_finite": 8,
+        "extra": 0,
+        "miss": 2,
+        "prefix_extra": 0,
+        "prefix_miss": 15,
+        "prefixes": 123,
+        "valid": 24
+      },
+      "states": 505,
+      "text": {
+        "correlated_extra": 2,
+        "exact_finite": 8,
+        "extra": 0,
+        "miss": 2,
+        "prefix_extra": 0,
+        "prefix_miss": 15,
+        "prefixes": 123,
+        "valid": 24
+      }
+    },
+    "an0": {
+      "cases_sha256": "fc63185531866806c290e0070fcd637279729da52b04ee3f2a22a581956924cd",
+      "edges": 9,
+      "site": {
+        "correlated_extra": 1,
+        "exact_finite": 0,
+        "extra": 0,
+        "miss": 24,
+        "prefix_extra": 0,
+        "prefix_miss": 118,
+        "prefixes": 123,
+        "valid": 24
+      },
+      "states": 27,
+      "text": {
+        "correlated_extra": 1,
+        "exact_finite": 0,
+        "extra": 0,
+        "miss": 24,
+        "prefix_extra": 0,
+        "prefix_miss": 118,
+        "prefixes": 123,
+        "valid": 24
+      }
+    },
+    "an1": {
+      "cases_sha256": "8876323863d1ff171d635be63bbe8a765c2ad7bcbf16ad3f4d1aaee9c061cef9",
+      "edges": 55,
+      "site": {
+        "correlated_extra": 2,
+        "exact_finite": 7,
+        "extra": 0,
+        "miss": 17,
+        "prefix_extra": 0,
+        "prefix_miss": 99,
+        "prefixes": 123,
+        "valid": 24
+      },
+      "states": 72,
+      "text": {
+        "correlated_extra": 2,
+        "exact_finite": 7,
+        "extra": 0,
+        "miss": 17,
+        "prefix_extra": 0,
+        "prefix_miss": 99,
+        "prefixes": 123,
+        "valid": 24
+      }
+    },
+    "an12": {
+      "cases_sha256": "87243e852af1c8fe3353d49b18d051aad00a78a2d7544950e79c208b471e3797",
+      "edges": 608,
+      "site": {
+        "correlated_extra": 2,
+        "exact_finite": 8,
+        "extra": 0,
+        "miss": 0,
+        "prefix_extra": 0,
+        "prefix_miss": 0,
+        "prefixes": 123,
+        "valid": 24
+      },
+      "states": 541,
+      "text": {
+        "correlated_extra": 2,
+        "exact_finite": 8,
+        "extra": 0,
+        "miss": 0,
+        "prefix_extra": 0,
+        "prefix_miss": 0,
+        "prefixes": 123,
+        "valid": 24
+      }
+    },
+    "an2": {
+      "cases_sha256": "4b627486db3d01abe3e038a94f6f4e56d0aed55d7389ae9a73361622b1ccf39f",
+      "edges": 78,
+      "site": {
+        "correlated_extra": 2,
+        "exact_finite": 7,
+        "extra": 0,
+        "miss": 14,
+        "prefix_extra": 0,
+        "prefix_miss": 90,
+        "prefixes": 123,
+        "valid": 24
+      },
+      "states": 93,
+      "text": {
+        "correlated_extra": 2,
+        "exact_finite": 7,
+        "extra": 0,
+        "miss": 14,
+        "prefix_extra": 0,
+        "prefix_miss": 90,
+        "prefixes": 123,
+        "valid": 24
+      }
+    },
+    "an4": {
+      "cases_sha256": "fb0d0d8e2c0d2b90edc016c5851ec134760d5930442777cd260b92b04146c0d2",
+      "edges": 172,
+      "site": {
+        "correlated_extra": 2,
+        "exact_finite": 7,
+        "extra": 0,
+        "miss": 8,
+        "prefix_extra": 0,
+        "prefix_miss": 66,
+        "prefixes": 123,
+        "valid": 24
+      },
+      "states": 183,
+      "text": {
+        "correlated_extra": 2,
+        "exact_finite": 7,
+        "extra": 0,
+        "miss": 8,
+        "prefix_extra": 0,
+        "prefix_miss": 66,
+        "prefixes": 123,
+        "valid": 24
+      }
+    },
+    "an6": {
+      "cases_sha256": "8e48e2a08291202b357d4bba51fd33cab483f86bc0a9293b898bacc652b61c0d",
+      "edges": 542,
+      "site": {
+        "correlated_extra": 2,
+        "exact_finite": 8,
+        "extra": 0,
+        "miss": 4,
+        "prefix_extra": 0,
+        "prefix_miss": 37,
+        "prefixes": 123,
+        "valid": 24
+      },
+      "states": 487,
+      "text": {
+        "correlated_extra": 2,
+        "exact_finite": 8,
+        "extra": 0,
+        "miss": 4,
+        "prefix_extra": 0,
+        "prefix_miss": 37,
+        "prefixes": 123,
+        "valid": 24
+      }
+    },
+    "an8": {
+      "cases_sha256": "e54e7be4fbd167c29c434b3c714a3465d7660f2937e3e1e48c0f4a7e4ce2cc37",
+      "edges": 564,
+      "site": {
+        "correlated_extra": 2,
+        "exact_finite": 8,
+        "extra": 0,
+        "miss": 2,
+        "prefix_extra": 0,
+        "prefix_miss": 15,
+        "prefixes": 123,
+        "valid": 24
+      },
+      "states": 505,
+      "text": {
+        "correlated_extra": 2,
+        "exact_finite": 8,
+        "extra": 0,
+        "miss": 2,
+        "prefix_extra": 0,
+        "prefix_miss": 15,
+        "prefixes": 123,
+        "valid": 24
+      }
+    },
+    "base": {
+      "cases_sha256": "6e670cacad63b8d9628a832b7c9811667d6d40db522b5dc3f6df15b5a4b6f49d",
+      "edges": 28,
+      "site": {
+        "correlated_extra": 1,
+        "exact_finite": 0,
+        "extra": 10,
+        "miss": 22,
+        "prefix_extra": 19,
+        "prefix_miss": 116,
+        "prefixes": 123,
+        "valid": 24
+      },
+      "states": 41,
+      "text": {
+        "correlated_extra": 1,
+        "exact_finite": 0,
+        "extra": 10,
+        "miss": 22,
+        "prefix_extra": 19,
+        "prefix_miss": 116,
+        "prefixes": 123,
+        "valid": 24
+      }
+    },
+    "public": {
+      "cases_sha256": "88bab07cb9fce16a9c09832ed480c24249c7e11fc8cb2b9b38f4f11808021edf",
+      "edges": 148,
+      "site": {
+        "correlated_extra": 2,
+        "exact_finite": 1,
+        "extra": 13,
+        "miss": 12,
+        "prefix_extra": 34,
+        "prefix_miss": 59,
+        "prefixes": 123,
+        "valid": 24
+      },
+      "states": 111,
+      "text": {
+        "correlated_extra": 2,
+        "exact_finite": 1,
+        "extra": 13,
+        "miss": 12,
+        "prefix_extra": 34,
+        "prefix_miss": 59,
+        "prefixes": 123,
+        "valid": 24
+      }
+    },
+    "semantic8": {
+      "cases_sha256": "3a61af21d1d84c8632c5cd2ad8d1127eab580fd834dad34fe6938fc26ea05dca",
+      "edges": 561,
+      "site": {
+        "correlated_extra": 2,
+        "exact_finite": 6,
+        "extra": 0,
+        "miss": 2,
+        "prefix_extra": 0,
+        "prefix_miss": 15,
+        "prefixes": 123,
+        "valid": 24
+      },
+      "states": 502,
+      "text": {
+        "correlated_extra": 2,
+        "exact_finite": 6,
+        "extra": 0,
+        "miss": 2,
+        "prefix_extra": 0,
+        "prefix_miss": 15,
+        "prefixes": 123,
+        "valid": 24
+      }
+    },
+    "up": {
+      "cases_sha256": "616c448f05b3cc4022598fdbefb3ff717532b7d31539b9cf10ce77717bbff86a",
+      "edges": 148,
+      "site": {
+        "correlated_extra": 1,
+        "exact_finite": 0,
+        "extra": 13,
+        "miss": 12,
+        "prefix_extra": 34,
+        "prefix_miss": 59,
+        "prefixes": 123,
+        "valid": 24
+      },
+      "states": 111,
+      "text": {
+        "correlated_extra": 1,
+        "exact_finite": 0,
+        "extra": 13,
+        "miss": 12,
+        "prefix_extra": 34,
+        "prefix_miss": 59,
+        "prefixes": 123,
+        "valid": 24
+      }
+    }
+  },
+  "runtime": {
+    "an8": {
+      "chains": 6,
+      "exact": 1,
+      "separated": [
+        "AXBXD"
+      ]
+    },
+    "base": {
+      "chains": 6,
+      "exact": 0,
+      "separated": [
+        "ABD"
+      ]
+    }
+  },
+  "services": {
+    "parcel": {
+      "alternate": 17,
+      "call_edges": 95,
+      "detector": 14,
+      "dot_multiset": "d73a40757eaf713c03dddae9c23c8fa418415f8faa6e2955343585ef0e6a44a9",
+      "edges": 3189,
+      "native": "746739e9fa86c72e903a332fc22cfeaa1806938705eae594917a148fa86c5f8e",
+      "nodes": 909,
+      "roots_sha256": "54a2534fdd7cce5f52bb7f94bc4215fab9e534560705a12f26ea6849282af5ef",
+      "structural": 22,
+      "traces": "8f60bfd5c28aafdfc2e2c0458e6bea53856796ef25ecbb91b0b0425975254760"
+    },
+    "relay": {
+      "alternate": 6,
+      "call_edges": 58,
+      "detector": 5,
+      "dot_multiset": "c9b7ef4e984ffe57f45dad5991247bfa0e178b8e7c0eeb053a310886879c6383",
+      "edges": 1885,
+      "native": "5aa040cf2d68d211b54f8d8438223a5428555083d5e736158a1b278a53e77457",
+      "nodes": 507,
+      "roots_sha256": "34fd45edce3bee8d4d67d947f68eea9be1422ef88f286cceb4c04f8c961d2114",
+      "structural": 9,
+      "traces": "301208c3bbbcaf2962c1ba440e4b00f383519ce5635f930bac60a63dc33fbe69"
+    },
+    "toys": {
+      "alternate": 13,
+      "call_edges": 166,
+      "detector": 13,
+      "dot_multiset": "7a73dd3f9ed3695b965380778b781985369e421e3dbd6b0bf99bb23c7335c673",
+      "edges": 3861,
+      "native": "c66a55a24009210f68939046041effa2c8de055079d8b478c562822a5b6d0182",
+      "nodes": 690,
+      "roots_sha256": "b13dfc926710cf5c49cf5086daab205c7f231bc521cd85364579a734f0dc48c7",
+      "structural": 20,
+      "traces": "8b259397992cb66a1cceb2f4c05984b54fc7a23bf7b5cb445758d67c0484a7b2"
+    }
+  },
+  "tests": {
+    "ac": {
+      "passed": 38
+    },
+    "acan": {
+      "passed": 38
+    },
+    "acan/stack_checks.py": {
+      "passed": 15
+    },
+    "acan/test_separation.py": {
+      "passed": 11
+    },
+    "an": {
+      "passed": 38
+    },
+    "an/stack_checks.py": {
+      "passed": 15
+    },
+    "base": {
+      "passed": 38
+    },
+    "refs-ac/test_results": {
+      "passed": 13
+    },
+    "refs-aj/test_context.ModelTests": {
+      "passed": 8
+    },
+    "up": {
+      "missing_logsynthfsm": [
+        "test_start_and_terminal_derivation",
+        "test_full_acceptance"
+      ],
+      "passed": 67,
+      "skipped": 1
+    }
+  },
+  "unchanged": {
+    "ac": {
+      "files": 70,
+      "sha256": "af386a6603ff259a00d2c710d2c88178f605ba6731c8da0e550eff0f218e9ebd"
+    },
+    "base": {
+      "files": 70,
+      "sha256": "878439df93d883c498ecc0a72df3b5a2e21e68a04fae3167b15ad77188a89866"
+    }
+  }
+}

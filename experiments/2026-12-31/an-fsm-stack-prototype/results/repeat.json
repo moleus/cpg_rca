@@ -1,0 +1,45 @@
+{
+  "acan8": {
+    "count": 32,
+    "different_bytes": [],
+    "digests": [
+      "cdf53a2c190e49d4813c64927532ffec7a7a53c3df88830bb7fba1ebb4d2f0b1",
+      "cdf53a2c190e49d4813c64927532ffec7a7a53c3df88830bb7fba1ebb4d2f0b1"
+    ]
+  },
+  "an8": {
+    "count": 32,
+    "different_bytes": [],
+    "digests": [
+      "ede8155b9be7155636e912a55f7bbcd4df367d3554b5892658e0ab11e6ceac19",
+      "ede8155b9be7155636e912a55f7bbcd4df367d3554b5892658e0ab11e6ceac19"
+    ]
+  },
+  "base": {
+    "count": 32,
+    "different_bytes": [
+      "toys/tree.fsm.json",
+      "toys/twins.fsm.json"
+    ],
+    "digests": [
+      "016187a00c67a98409655e64da491d51d9391aca7305f455642d0ec91be93cf4",
+      "5117bd5dc3464b7fef992f93d6213d3baba3ac7f4ac6d4b00b7b29064777ac3a"
+    ]
+  },
+  "dot_ordered_sha256": [
+    "951472997bcf462439ad8cfc165039cfc083ef395f8e0f3359df41fdc0e37596",
+    "07acb73a878781332a047d00949824e082e115d0184361d50627ddeb2d94a224"
+  ],
+  "java_digest": "1b8df30cd1a30b7787ca7d9da2b895983ea9af5424914097f2c48c3371c1a19e",
+  "up": {
+    "count": 32,
+    "different_bytes": [
+      "toys/tree.fsm.json",
+      "toys/twins.fsm.json"
+    ],
+    "digests": [
+      "8153f70282f696d1b09adb8f7a80222422131c998fe5a19f4af79927c3ab581c",
+      "a7dc073e57fdf5d69fc6afc51f30bc6768f5fbf9e629f71a801d49466061d4d1"
+    ]
+  }
+}

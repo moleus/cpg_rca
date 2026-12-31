@@ -1,0 +1,524 @@
+{
+  "base": {
+    "loop": {
+      "peak_bytes": {
+        "max": 19628,
+        "median": 19628,
+        "min": 19628
+      },
+      "states": 6,
+      "transitions": 8,
+      "us": {
+        "max": 878.76,
+        "median": 145.14,
+        "min": 126.71
+      }
+    },
+    "recurse": {
+      "peak_bytes": {
+        "max": 8405,
+        "median": 8405,
+        "min": 8405
+      },
+      "states": 2,
+      "transitions": 1,
+      "us": {
+        "max": 1190.05,
+        "median": 64.3,
+        "min": 57.07
+      }
+    },
+    "silentPush": {
+      "peak_bytes": {
+        "max": 8405,
+        "median": 8405,
+        "min": 8405
+      },
+      "states": 2,
+      "transitions": 1,
+      "us": {
+        "max": 716.73,
+        "median": 58.77,
+        "min": 50.88
+      }
+    },
+    "tree": {
+      "peak_bytes": {
+        "max": 16984,
+        "median": 16984,
+        "min": 16984
+      },
+      "states": 6,
+      "transitions": 4,
+      "us": {
+        "max": 1613.56,
+        "median": 146.24,
+        "min": 103.06
+      }
+    }
+  },
+  "k1": {
+    "loop": {
+      "peak_bytes": {
+        "max": 36458,
+        "median": 36458,
+        "min": 36458
+      },
+      "states": 8,
+      "transitions": 9,
+      "us": {
+        "max": 1645.79,
+        "median": 307.34,
+        "min": 245.2
+      }
+    },
+    "recurse": {
+      "peak_bytes": {
+        "max": 30436,
+        "median": 30436,
+        "min": 30436
+      },
+      "states": 5,
+      "transitions": 3,
+      "us": {
+        "max": 590.2,
+        "median": 217.05,
+        "min": 170.22
+      }
+    },
+    "silentPush": {
+      "peak_bytes": {
+        "max": 26126,
+        "median": 26126,
+        "min": 26126
+      },
+      "states": 3,
+      "transitions": 1,
+      "us": {
+        "max": 667.85,
+        "median": 168.59,
+        "min": 117.6
+      }
+    },
+    "tree": {
+      "peak_bytes": {
+        "max": 106720,
+        "median": 106720,
+        "min": 106720
+      },
+      "states": 10,
+      "transitions": 8,
+      "us": {
+        "max": 4201.01,
+        "median": 1181.28,
+        "min": 540.54
+      }
+    }
+  },
+  "k12": {
+    "loop": {
+      "peak_bytes": {
+        "max": 36458,
+        "median": 36458,
+        "min": 36458
+      },
+      "states": 8,
+      "transitions": 9,
+      "us": {
+        "max": 2285.19,
+        "median": 537.37,
+        "min": 282.4
+      }
+    },
+    "recurse": {
+      "peak_bytes": {
+        "max": 68032,
+        "median": 68032,
+        "min": 68032
+      },
+      "states": 49,
+      "transitions": 58,
+      "us": {
+        "max": 4455.19,
+        "median": 3079.69,
+        "min": 1935.87
+      }
+    },
+    "silentPush": {
+      "peak_bytes": {
+        "max": 104159,
+        "median": 104159,
+        "min": 104159
+      },
+      "states": 25,
+      "transitions": 23,
+      "us": {
+        "max": 3840.23,
+        "median": 2006.48,
+        "min": 1170.06
+      }
+    },
+    "tree": {
+      "peak_bytes": {
+        "max": 453028,
+        "median": 453028,
+        "min": 453028
+      },
+      "states": 380,
+      "transitions": 440,
+      "us": {
+        "max": 43170.25,
+        "median": 20412.88,
+        "min": 19583.43
+      }
+    }
+  },
+  "k2": {
+    "loop": {
+      "peak_bytes": {
+        "max": 36458,
+        "median": 36458,
+        "min": 36458
+      },
+      "states": 8,
+      "transitions": 9,
+      "us": {
+        "max": 1017.63,
+        "median": 636.81,
+        "min": 252.85
+      }
+    },
+    "recurse": {
+      "peak_bytes": {
+        "max": 34902,
+        "median": 34902,
+        "min": 34902
+      },
+      "states": 9,
+      "transitions": 8,
+      "us": {
+        "max": 937.64,
+        "median": 665.0,
+        "min": 276.41
+      }
+    },
+    "silentPush": {
+      "peak_bytes": {
+        "max": 34126,
+        "median": 34126,
+        "min": 34126
+      },
+      "states": 5,
+      "transitions": 3,
+      "us": {
+        "max": 1309.45,
+        "median": 231.25,
+        "min": 185.88
+      }
+    },
+    "tree": {
+      "peak_bytes": {
+        "max": 112961,
+        "median": 112961,
+        "min": 112961
+      },
+      "states": 22,
+      "transitions": 20,
+      "us": {
+        "max": 2083.04,
+        "median": 1278.7,
+        "min": 735.76
+      }
+    }
+  },
+  "k4": {
+    "loop": {
+      "peak_bytes": {
+        "max": 36458,
+        "median": 36458,
+        "min": 36458
+      },
+      "states": 8,
+      "transitions": 9,
+      "us": {
+        "max": 1836.19,
+        "median": 327.07,
+        "min": 248.81
+      }
+    },
+    "recurse": {
+      "peak_bytes": {
+        "max": 39975,
+        "median": 39975,
+        "min": 39975
+      },
+      "states": 17,
+      "transitions": 18,
+      "us": {
+        "max": 1205.13,
+        "median": 880.55,
+        "min": 506.97
+      }
+    },
+    "silentPush": {
+      "peak_bytes": {
+        "max": 47814,
+        "median": 47814,
+        "min": 47814
+      },
+      "states": 9,
+      "transitions": 7,
+      "us": {
+        "max": 1091.76,
+        "median": 454.34,
+        "min": 311.42
+      }
+    },
+    "tree": {
+      "peak_bytes": {
+        "max": 171209,
+        "median": 171209,
+        "min": 171209
+      },
+      "states": 94,
+      "transitions": 92,
+      "us": {
+        "max": 6110.72,
+        "median": 4872.62,
+        "min": 3636.47
+      }
+    }
+  },
+  "k6": {
+    "loop": {
+      "peak_bytes": {
+        "max": 36458,
+        "median": 36458,
+        "min": 36458
+      },
+      "states": 8,
+      "transitions": 9,
+      "us": {
+        "max": 1212.9,
+        "median": 358.55,
+        "min": 259.52
+      }
+    },
+    "recurse": {
+      "peak_bytes": {
+        "max": 47034,
+        "median": 47034,
+        "min": 47034
+      },
+      "states": 25,
+      "transitions": 28,
+      "us": {
+        "max": 2154.86,
+        "median": 1474.78,
+        "min": 664.44
+      }
+    },
+    "silentPush": {
+      "peak_bytes": {
+        "max": 62494,
+        "median": 62494,
+        "min": 62494
+      },
+      "states": 13,
+      "transitions": 11,
+      "us": {
+        "max": 1320.67,
+        "median": 1075.67,
+        "min": 510.36
+      }
+    },
+    "tree": {
+      "peak_bytes": {
+        "max": 453028,
+        "median": 453028,
+        "min": 453028
+      },
+      "states": 380,
+      "transitions": 440,
+      "us": {
+        "max": 21013.79,
+        "median": 20493.13,
+        "min": 19719.45
+      }
+    }
+  },
+  "k8": {
+    "loop": {
+      "peak_bytes": {
+        "max": 36458,
+        "median": 36458,
+        "min": 36458
+      },
+      "states": 8,
+      "transitions": 9,
+      "us": {
+        "max": 882.88,
+        "median": 347.67,
+        "min": 259.45
+      }
+    },
+    "recurse": {
+      "peak_bytes": {
+        "max": 54414,
+        "median": 54414,
+        "min": 54414
+      },
+      "states": 33,
+      "transitions": 38,
+      "us": {
+        "max": 3556.17,
+        "median": 2051.41,
+        "min": 1259.06
+      }
+    },
+    "silentPush": {
+      "peak_bytes": {
+        "max": 74686,
+        "median": 74686,
+        "min": 74686
+      },
+      "states": 17,
+      "transitions": 15,
+      "us": {
+        "max": 2400.01,
+        "median": 1031.31,
+        "min": 611.07
+      }
+    },
+    "tree": {
+      "peak_bytes": {
+        "max": 453028,
+        "median": 453028,
+        "min": 453028
+      },
+      "states": 380,
+      "transitions": 440,
+      "us": {
+        "max": 27733.12,
+        "median": 19881.92,
+        "min": 18981.09
+      }
+    }
+  },
+  "semantic8": {
+    "loop": {
+      "peak_bytes": {
+        "max": 20570,
+        "median": 20570,
+        "min": 20570
+      },
+      "states": 8,
+      "transitions": 9,
+      "us": {
+        "max": 874.78,
+        "median": 178.65,
+        "min": 162.01
+      }
+    },
+    "recurse": {
+      "peak_bytes": {
+        "max": 41214,
+        "median": 41214,
+        "min": 41214
+      },
+      "states": 33,
+      "transitions": 38,
+      "us": {
+        "max": 1906.93,
+        "median": 1383.07,
+        "min": 658.28
+      }
+    },
+    "silentPush": {
+      "peak_bytes": {
+        "max": 37934,
+        "median": 37934,
+        "min": 37934
+      },
+      "states": 17,
+      "transitions": 15,
+      "us": {
+        "max": 1677.4,
+        "median": 822.98,
+        "min": 364.54
+      }
+    },
+    "tree": {
+      "peak_bytes": {
+        "max": 378060,
+        "median": 378060,
+        "min": 378060
+      },
+      "states": 380,
+      "transitions": 440,
+      "us": {
+        "max": 17581.62,
+        "median": 12511.72,
+        "min": 11419.03
+      }
+    }
+  },
+  "up": {
+    "loop": {
+      "peak_bytes": {
+        "max": 32390,
+        "median": 32390,
+        "min": 32390
+      },
+      "states": 6,
+      "transitions": 7,
+      "us": {
+        "max": 1663.29,
+        "median": 714.06,
+        "min": 204.34
+      }
+    },
+    "recurse": {
+      "peak_bytes": {
+        "max": 31244,
+        "median": 31244,
+        "min": 31244
+      },
+      "states": 6,
+      "transitions": 5,
+      "us": {
+        "max": 2834.84,
+        "median": 525.05,
+        "min": 200.6
+      }
+    },
+    "silentPush": {
+      "peak_bytes": {
+        "max": 25245,
+        "median": 25245,
+        "min": 25245
+      },
+      "states": 4,
+      "transitions": 3,
+      "us": {
+        "max": 2306.66,
+        "median": 398.32,
+        "min": 162.53
+      }
+    },
+    "tree": {
+      "peak_bytes": {
+        "max": 170535,
+        "median": 170535,
+        "min": 170535
+      },
+      "states": 48,
+      "transitions": 84,
+      "us": {
+        "max": 11203.18,
+        "median": 3160.86,
+        "min": 2416.05
+      }
+    }
+  }
+}
