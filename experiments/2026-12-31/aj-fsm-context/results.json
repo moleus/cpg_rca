@@ -1,0 +1,980 @@
+{
+  "control_le6": {
+    "context": [
+      "AXBXD"
+    ],
+    "k0": [
+      "AXBXD",
+      "AXD"
+    ],
+    "k1": [
+      "AXBXD"
+    ],
+    "k2": [
+      "AXBXD"
+    ],
+    "lab": [
+      "AXBXD",
+      "AXD"
+    ],
+    "root_only": [
+      "AXBXD",
+      "AXD"
+    ],
+    "stack": [
+      "AXBXD"
+    ],
+    "up": [
+      "AXBXD",
+      "AXD"
+    ],
+    "up_native": [
+      "AXBXD",
+      "AXD"
+    ]
+  },
+  "default_limit": 7,
+  "depth": 8,
+  "detail_sha256": "f1ab7ba53a191beb4e3af4e0320beb299e9e3ccd021b8e1f8007b1149992d868",
+  "grid_all_arms_end_in_caller_log": {
+    "context": {
+      "exact": 36,
+      "extra": 0,
+      "missing": 0,
+      "recursion_warning": 0
+    },
+    "programs": 36,
+    "root_only": {
+      "exact": 9,
+      "extra": 87,
+      "missing": 18,
+      "recursion_warning": 9
+    },
+    "up": {
+      "exact": 9,
+      "extra": 87,
+      "missing": 18,
+      "recursion_warning": 9
+    },
+    "up_native": {
+      "exact": 9,
+      "extra": 87,
+      "missing": 18,
+      "recursion_warning": 9
+    },
+    "valid": 96
+  },
+  "grid_by_shape": {
+    "adjacent": {
+      "context": {
+        "exact": 18,
+        "extra": 0,
+        "missing": 0,
+        "recursion_warning": 0
+      },
+      "programs": 18,
+      "root_only": {
+        "exact": 0,
+        "extra": 18,
+        "missing": 36,
+        "recursion_warning": 18
+      },
+      "up": {
+        "exact": 0,
+        "extra": 9,
+        "missing": 39,
+        "recursion_warning": 18
+      },
+      "up_native": {
+        "exact": 0,
+        "extra": 18,
+        "missing": 36,
+        "recursion_warning": 18
+      },
+      "valid": 48
+    },
+    "fork": {
+      "context": {
+        "exact": 18,
+        "extra": 0,
+        "missing": 0,
+        "recursion_warning": 0
+      },
+      "programs": 18,
+      "root_only": {
+        "exact": 0,
+        "extra": 48,
+        "missing": 0,
+        "recursion_warning": 0
+      },
+      "up": {
+        "exact": 0,
+        "extra": 36,
+        "missing": 12,
+        "recursion_warning": 0
+      },
+      "up_native": {
+        "exact": 0,
+        "extra": 48,
+        "missing": 0,
+        "recursion_warning": 0
+      },
+      "valid": 60
+    },
+    "one": {
+      "context": {
+        "exact": 18,
+        "extra": 0,
+        "missing": 0,
+        "recursion_warning": 0
+      },
+      "programs": 18,
+      "root_only": {
+        "exact": 18,
+        "extra": 0,
+        "missing": 0,
+        "recursion_warning": 0
+      },
+      "up": {
+        "exact": 9,
+        "extra": 0,
+        "missing": 12,
+        "recursion_warning": 0
+      },
+      "up_native": {
+        "exact": 18,
+        "extra": 0,
+        "missing": 0,
+        "recursion_warning": 0
+      },
+      "valid": 30
+    },
+    "separated": {
+      "context": {
+        "exact": 18,
+        "extra": 0,
+        "missing": 0,
+        "recursion_warning": 0
+      },
+      "programs": 18,
+      "root_only": {
+        "exact": 0,
+        "extra": 114,
+        "missing": 0,
+        "recursion_warning": 0
+      },
+      "up": {
+        "exact": 0,
+        "extra": 66,
+        "missing": 21,
+        "recursion_warning": 0
+      },
+      "up_native": {
+        "exact": 0,
+        "extra": 114,
+        "missing": 0,
+        "recursion_warning": 0
+      },
+      "valid": 54
+    }
+  },
+  "groups": {
+    "grid": {
+      "models": {
+        "context": {
+          "accepted": 192,
+          "both": 0,
+          "edges": 441,
+          "exact": 72,
+          "explored": 1536,
+          "extra": 0,
+          "incomplete_states": 0,
+          "limited": 0,
+          "missing": 0,
+          "pairs": 597,
+          "peak_pairs": 17,
+          "peak_states": 12,
+          "recursion_warning": 0,
+          "states": 480,
+          "with_extra": 0,
+          "with_missing": 0
+        },
+        "k0": {
+          "accepted": 1731,
+          "both": 0,
+          "cut_nodes_before_projection": 0,
+          "edges": 960,
+          "exact": 18,
+          "extra": 1539,
+          "missing": 0,
+          "pairs": 19293,
+          "peak_pairs": 3183,
+          "peak_states": 20,
+          "states": 918,
+          "with_extra": 54,
+          "with_missing": 0
+        },
+        "k1": {
+          "accepted": 1218,
+          "both": 0,
+          "cut_nodes_before_projection": 0,
+          "edges": 1134,
+          "exact": 36,
+          "extra": 1026,
+          "missing": 0,
+          "pairs": 16709,
+          "peak_pairs": 3437,
+          "peak_states": 23,
+          "states": 1098,
+          "with_extra": 36,
+          "with_missing": 0
+        },
+        "k2": {
+          "accepted": 705,
+          "both": 0,
+          "cut_nodes_before_projection": 0,
+          "edges": 1254,
+          "exact": 54,
+          "extra": 513,
+          "missing": 0,
+          "pairs": 10869,
+          "peak_pairs": 3691,
+          "peak_states": 26,
+          "states": 1224,
+          "with_extra": 18,
+          "with_missing": 0
+        },
+        "lab": {
+          "accepted": 219,
+          "both": 18,
+          "edges": 474,
+          "exact": 9,
+          "extra": 111,
+          "incomplete_states": 48,
+          "limited": 45,
+          "missing": 84,
+          "pairs": 1074,
+          "peak_pairs": 73,
+          "peak_states": 12,
+          "recursion_warning": 18,
+          "states": 432,
+          "with_extra": 36,
+          "with_missing": 45
+        },
+        "root_only": {
+          "accepted": 336,
+          "both": 12,
+          "edges": 474,
+          "exact": 18,
+          "extra": 180,
+          "incomplete_states": 0,
+          "limited": 18,
+          "missing": 36,
+          "pairs": 1074,
+          "peak_pairs": 73,
+          "peak_states": 12,
+          "recursion_warning": 18,
+          "states": 432,
+          "with_extra": 48,
+          "with_missing": 18
+        },
+        "stack": {
+          "accepted": 192,
+          "both": 0,
+          "cut_nodes_before_projection": 0,
+          "edges": 1308,
+          "exact": 72,
+          "extra": 0,
+          "missing": 0,
+          "pairs": 1773,
+          "peak_pairs": 54,
+          "peak_states": 31,
+          "states": 1296,
+          "with_extra": 0,
+          "with_missing": 0
+        },
+        "up": {
+          "accepted": 219,
+          "both": 18,
+          "edges": 474,
+          "exact": 9,
+          "extra": 111,
+          "incomplete_states": 48,
+          "limited": 45,
+          "missing": 84,
+          "pairs": 1074,
+          "peak_pairs": 73,
+          "peak_states": 12,
+          "recursion_warning": 18,
+          "states": 432,
+          "with_extra": 36,
+          "with_missing": 45
+        },
+        "up_native": {
+          "accepted": 336,
+          "both": 12,
+          "edges": 474,
+          "exact": 18,
+          "extra": 180,
+          "incomplete_states": 48,
+          "limited": 45,
+          "missing": 36,
+          "pairs": 1074,
+          "peak_pairs": 73,
+          "peak_states": 12,
+          "recursion_warning": 18,
+          "states": 432,
+          "with_extra": 48,
+          "with_missing": 18
+        }
+      },
+      "programs": 72,
+      "query": {
+        "lazy": {
+          "impossible": 5639,
+          "peak_visited": 32,
+          "possible": 192,
+          "queries": 5831,
+          "sum_visited": 21939,
+          "unknown_invalid": 0,
+          "unknown_valid": 0
+        },
+        "probe": {
+          "impossible": 5639,
+          "peak_visited": 42,
+          "possible": 192,
+          "queries": 5831,
+          "sum_visited": 22155,
+          "unknown_invalid": 0,
+          "unknown_valid": 0
+        }
+      },
+      "valid": 192
+    },
+    "recursive": {
+      "models": {
+        "context": {
+          "accepted": 16,
+          "both": 0,
+          "edges": 38,
+          "exact": 0,
+          "explored": 126,
+          "extra": 0,
+          "incomplete_states": 14,
+          "limited": 12,
+          "missing": 65,
+          "pairs": 64,
+          "peak_pairs": 9,
+          "peak_states": 8,
+          "recursion_warning": 12,
+          "states": 62,
+          "with_extra": 0,
+          "with_missing": 12
+        },
+        "k0": {
+          "accepted": 2735,
+          "both": 0,
+          "cut_nodes_before_projection": 522,
+          "edges": 184,
+          "exact": 4,
+          "extra": 2654,
+          "missing": 0,
+          "pairs": 18179,
+          "peak_pairs": 8962,
+          "peak_states": 16,
+          "states": 146,
+          "with_extra": 8,
+          "with_missing": 0
+        },
+        "k1": {
+          "accepted": 1015,
+          "both": 0,
+          "cut_nodes_before_projection": 522,
+          "edges": 314,
+          "exact": 4,
+          "extra": 934,
+          "missing": 0,
+          "pairs": 18263,
+          "peak_pairs": 8718,
+          "peak_states": 34,
+          "states": 246,
+          "with_extra": 8,
+          "with_missing": 0
+        },
+        "k2": {
+          "accepted": 343,
+          "both": 0,
+          "cut_nodes_before_projection": 522,
+          "edges": 504,
+          "exact": 4,
+          "extra": 262,
+          "missing": 0,
+          "pairs": 16277,
+          "peak_pairs": 7662,
+          "peak_states": 74,
+          "states": 386,
+          "with_extra": 8,
+          "with_missing": 0
+        },
+        "lab": {
+          "accepted": 29,
+          "both": 1,
+          "edges": 78,
+          "exact": 1,
+          "extra": 7,
+          "incomplete_states": 11,
+          "limited": 11,
+          "missing": 59,
+          "pairs": 208,
+          "peak_pairs": 56,
+          "peak_states": 11,
+          "recursion_warning": 8,
+          "states": 80,
+          "with_extra": 2,
+          "with_missing": 10
+        },
+        "root_only": {
+          "accepted": 51,
+          "both": 2,
+          "edges": 81,
+          "exact": 2,
+          "extra": 14,
+          "incomplete_states": 4,
+          "limited": 10,
+          "missing": 44,
+          "pairs": 215,
+          "peak_pairs": 56,
+          "peak_states": 11,
+          "recursion_warning": 8,
+          "states": 82,
+          "with_extra": 4,
+          "with_missing": 8
+        },
+        "stack": {
+          "accepted": 81,
+          "both": 0,
+          "cut_nodes_before_projection": 522,
+          "edges": 5148,
+          "exact": 12,
+          "extra": 0,
+          "missing": 0,
+          "pairs": 4605,
+          "peak_pairs": 1966,
+          "peak_states": 2042,
+          "states": 4582,
+          "with_extra": 0,
+          "with_missing": 0
+        },
+        "up": {
+          "accepted": 29,
+          "both": 1,
+          "edges": 78,
+          "exact": 1,
+          "extra": 7,
+          "incomplete_states": 11,
+          "limited": 11,
+          "missing": 59,
+          "pairs": 208,
+          "peak_pairs": 56,
+          "peak_states": 11,
+          "recursion_warning": 8,
+          "states": 80,
+          "with_extra": 2,
+          "with_missing": 10
+        },
+        "up_native": {
+          "accepted": 58,
+          "both": 2,
+          "edges": 78,
+          "exact": 1,
+          "extra": 21,
+          "incomplete_states": 11,
+          "limited": 11,
+          "missing": 44,
+          "pairs": 208,
+          "peak_pairs": 56,
+          "peak_states": 11,
+          "recursion_warning": 8,
+          "states": 80,
+          "with_extra": 5,
+          "with_missing": 8
+        }
+      },
+      "programs": 12,
+      "query": {
+        "lazy": {
+          "impossible": 21,
+          "peak_visited": 41,
+          "possible": 81,
+          "queries": 102,
+          "sum_visited": 2110,
+          "unknown_invalid": 0,
+          "unknown_valid": 0
+        },
+        "probe": {
+          "impossible": 6,
+          "peak_visited": 14,
+          "possible": 16,
+          "queries": 102,
+          "sum_visited": 890,
+          "unknown_invalid": 15,
+          "unknown_valid": 65
+        }
+      },
+      "valid": 81
+    },
+    "scale": {
+      "models": {
+        "context": {
+          "accepted": 126,
+          "both": 0,
+          "edges": 834,
+          "exact": 6,
+          "explored": 1572,
+          "extra": 0,
+          "incomplete_states": 0,
+          "limited": 0,
+          "missing": 0,
+          "pairs": 1134,
+          "peak_pairs": 638,
+          "peak_states": 380,
+          "recursion_warning": 0,
+          "states": 732,
+          "with_extra": 0,
+          "with_missing": 0
+        },
+        "k0": {
+          "accepted": 5460,
+          "both": 0,
+          "cut_nodes_before_projection": 0,
+          "edges": 252,
+          "exact": 0,
+          "extra": 5334,
+          "missing": 0,
+          "pairs": 22314,
+          "peak_pairs": 16635,
+          "peak_states": 57,
+          "states": 207,
+          "with_extra": 6,
+          "with_missing": 0
+        },
+        "k1": {
+          "accepted": 2730,
+          "both": 0,
+          "cut_nodes_before_projection": 0,
+          "edges": 434,
+          "exact": 1,
+          "extra": 2604,
+          "missing": 0,
+          "pairs": 16854,
+          "peak_pairs": 12539,
+          "peak_states": 105,
+          "states": 360,
+          "with_extra": 5,
+          "with_missing": 0
+        },
+        "k2": {
+          "accepted": 1366,
+          "both": 0,
+          "cut_nodes_before_projection": 0,
+          "edges": 678,
+          "exact": 2,
+          "extra": 1240,
+          "missing": 0,
+          "pairs": 11398,
+          "peak_pairs": 8443,
+          "peak_states": 183,
+          "states": 570,
+          "with_extra": 4,
+          "with_missing": 0
+        },
+        "lab": {
+          "accepted": 5460,
+          "both": 0,
+          "edges": 268,
+          "exact": 0,
+          "extra": 5334,
+          "incomplete_states": 0,
+          "limited": 0,
+          "missing": 0,
+          "pairs": 16494,
+          "peak_pairs": 12350,
+          "peak_states": 48,
+          "recursion_warning": 0,
+          "states": 168,
+          "with_extra": 6,
+          "with_missing": 0
+        },
+        "root_only": {
+          "accepted": 5460,
+          "both": 0,
+          "edges": 268,
+          "exact": 0,
+          "extra": 5334,
+          "incomplete_states": 0,
+          "limited": 0,
+          "missing": 0,
+          "pairs": 16494,
+          "peak_pairs": 12350,
+          "peak_states": 48,
+          "recursion_warning": 0,
+          "states": 168,
+          "with_extra": 6,
+          "with_missing": 0
+        },
+        "stack": {
+          "accepted": 126,
+          "both": 0,
+          "cut_nodes_before_projection": 0,
+          "edges": 1566,
+          "exact": 6,
+          "extra": 0,
+          "missing": 0,
+          "pairs": 2262,
+          "peak_pairs": 1275,
+          "peak_states": 759,
+          "states": 1458,
+          "with_extra": 0,
+          "with_missing": 0
+        },
+        "up": {
+          "accepted": 5460,
+          "both": 0,
+          "edges": 268,
+          "exact": 0,
+          "extra": 5334,
+          "incomplete_states": 0,
+          "limited": 0,
+          "missing": 0,
+          "pairs": 16494,
+          "peak_pairs": 12350,
+          "peak_states": 48,
+          "recursion_warning": 0,
+          "states": 168,
+          "with_extra": 6,
+          "with_missing": 0
+        },
+        "up_native": {
+          "accepted": 5460,
+          "both": 0,
+          "edges": 268,
+          "exact": 0,
+          "extra": 5334,
+          "incomplete_states": 0,
+          "limited": 0,
+          "missing": 0,
+          "pairs": 16494,
+          "peak_pairs": 12350,
+          "peak_states": 48,
+          "recursion_warning": 0,
+          "states": 168,
+          "with_extra": 6,
+          "with_missing": 0
+        }
+      },
+      "programs": 6,
+      "query": {
+        "lazy": {
+          "impossible": 5334,
+          "peak_visited": 39,
+          "possible": 126,
+          "queries": 5460,
+          "sum_visited": 156174,
+          "unknown_invalid": 0,
+          "unknown_valid": 0
+        },
+        "probe": {
+          "impossible": 5334,
+          "peak_visited": 39,
+          "possible": 126,
+          "queries": 5460,
+          "sum_visited": 156174,
+          "unknown_invalid": 0,
+          "unknown_valid": 0
+        }
+      },
+      "valid": 126
+    }
+  },
+  "mre_subsequences": {
+    "checked": 38,
+    "witnesses": {
+      "extra_and_missing": {
+        "extra": [
+          "XD"
+        ],
+        "limited": 1,
+        "missing": [
+          "XXD"
+        ],
+        "program": {
+          "f": [
+            "X"
+          ],
+          "r": [
+            "ffD"
+          ]
+        },
+        "recursion_warning": 1,
+        "reference": [
+          "XXD"
+        ]
+      },
+      "extra_without_limit": {
+        "extra": [
+          "XBXBXD",
+          "XD"
+        ],
+        "limited": 0,
+        "missing": [],
+        "program": {
+          "f": [
+            "X"
+          ],
+          "r": [
+            "fBfD"
+          ]
+        },
+        "recursion_warning": 0,
+        "reference": [
+          "XBXD"
+        ]
+      }
+    }
+  },
+  "order_variants_checked_per_case": 3,
+  "original_probe_fixture_le6": {
+    "impossible": 5460,
+    "possible": 1
+  },
+  "pair_budget": 100000,
+  "scaling": {
+    "binary-1": {
+      "context": {
+        "edges": 6,
+        "extra": 0,
+        "states": 8
+      },
+      "k1": {
+        "edges": 14,
+        "extra": 0,
+        "states": 15
+      },
+      "k2": {
+        "edges": 14,
+        "extra": 0,
+        "states": 15
+      },
+      "lazy": {
+        "impossible": 2,
+        "peak_visited": 9,
+        "possible": 2,
+        "queries": 4,
+        "sum_visited": 34,
+        "unknown_invalid": 0,
+        "unknown_valid": 0
+      },
+      "stack": {
+        "edges": 14,
+        "extra": 0,
+        "states": 15
+      },
+      "up": {
+        "edges": 8,
+        "extra": 2,
+        "states": 8
+      },
+      "valid": 2
+    },
+    "binary-2": {
+      "context": {
+        "edges": 20,
+        "extra": 0,
+        "states": 20
+      },
+      "k1": {
+        "edges": 36,
+        "extra": 4,
+        "states": 33
+      },
+      "k2": {
+        "edges": 40,
+        "extra": 0,
+        "states": 39
+      },
+      "lazy": {
+        "impossible": 12,
+        "peak_visited": 15,
+        "possible": 4,
+        "queries": 16,
+        "sum_visited": 212,
+        "unknown_invalid": 0,
+        "unknown_valid": 0
+      },
+      "stack": {
+        "edges": 40,
+        "extra": 0,
+        "states": 39
+      },
+      "up": {
+        "edges": 20,
+        "extra": 12,
+        "states": 16
+      },
+      "valid": 4
+    },
+    "binary-3": {
+      "context": {
+        "edges": 48,
+        "extra": 0,
+        "states": 44
+      },
+      "k1": {
+        "edges": 60,
+        "extra": 24,
+        "states": 51
+      },
+      "k2": {
+        "edges": 84,
+        "extra": 8,
+        "states": 75
+      },
+      "lazy": {
+        "impossible": 56,
+        "peak_visited": 21,
+        "possible": 8,
+        "queries": 64,
+        "sum_visited": 1128,
+        "unknown_invalid": 0,
+        "unknown_valid": 0
+      },
+      "stack": {
+        "edges": 92,
+        "extra": 0,
+        "states": 87
+      },
+      "up": {
+        "edges": 36,
+        "extra": 56,
+        "states": 24
+      },
+      "valid": 8
+    },
+    "binary-4": {
+      "context": {
+        "edges": 104,
+        "extra": 0,
+        "states": 92
+      },
+      "k1": {
+        "edges": 84,
+        "extra": 112,
+        "states": 69
+      },
+      "k2": {
+        "edges": 132,
+        "extra": 48,
+        "states": 111
+      },
+      "lazy": {
+        "impossible": 240,
+        "peak_visited": 27,
+        "possible": 16,
+        "queries": 256,
+        "sum_visited": 5584,
+        "unknown_invalid": 0,
+        "unknown_valid": 0
+      },
+      "stack": {
+        "edges": 196,
+        "extra": 0,
+        "states": 183
+      },
+      "up": {
+        "edges": 52,
+        "extra": 240,
+        "states": 32
+      },
+      "valid": 16
+    },
+    "binary-5": {
+      "context": {
+        "edges": 216,
+        "extra": 0,
+        "states": 188
+      },
+      "k1": {
+        "edges": 108,
+        "extra": 480,
+        "states": 87
+      },
+      "k2": {
+        "edges": 180,
+        "extra": 224,
+        "states": 147
+      },
+      "lazy": {
+        "impossible": 992,
+        "peak_visited": 33,
+        "possible": 32,
+        "queries": 1024,
+        "sum_visited": 26528,
+        "unknown_invalid": 0,
+        "unknown_valid": 0
+      },
+      "stack": {
+        "edges": 404,
+        "extra": 0,
+        "states": 375
+      },
+      "up": {
+        "edges": 68,
+        "extra": 992,
+        "states": 40
+      },
+      "valid": 32
+    },
+    "binary-6": {
+      "context": {
+        "edges": 440,
+        "extra": 0,
+        "states": 380
+      },
+      "k1": {
+        "edges": 132,
+        "extra": 1984,
+        "states": 105
+      },
+      "k2": {
+        "edges": 228,
+        "extra": 960,
+        "states": 183
+      },
+      "lazy": {
+        "impossible": 4032,
+        "peak_visited": 39,
+        "possible": 64,
+        "queries": 4096,
+        "sum_visited": 122688,
+        "unknown_invalid": 0,
+        "unknown_valid": 0
+      },
+      "stack": {
+        "edges": 820,
+        "extra": 0,
+        "states": 759
+      },
+      "up": {
+        "edges": 84,
+        "extra": 4032,
+        "states": 48
+      },
+      "valid": 64
+    }
+  },
+  "sources": {
+    "lab": "11497cc85ce5751456bba271dee7a38aa217fef9",
+    "probe": "5d0664810d3e26cb5281b4be20be270b3877c38f",
+    "upstream": "a8b8ab1e203583dc11d686ac53a4e0bba29af1c9"
+  }
+}
