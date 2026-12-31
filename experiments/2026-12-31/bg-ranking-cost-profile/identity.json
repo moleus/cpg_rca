@@ -1,0 +1,77 @@
+{
+  "by_emitter": {
+    "no": {
+      "hi": 200,
+      "lo": 200,
+      "n": 8,
+      "rows": 1600
+    },
+    "yes": {
+      "hi": 880,
+      "lo": 631,
+      "n": 8,
+      "rows": 6009
+    }
+  },
+  "features": "7818457cddbfb27917ab5f404ecc22d91ac666f343366a7c87c50a6cd787cad1",
+  "mask_histogram": {
+    "1": 2293,
+    "2": 4301,
+    "3": 1015
+  },
+  "models": {
+    "flat": {
+      "columns": 57,
+      "design": "e2496442d2c3a8926b4570f24e26d4b527f596b4d01ded193f53b6ae07d0a23b",
+      "files": [
+        "461b0d9993b3bbab78354d4e1addc977a1b54312b7746e1e902d496091d5b286",
+        "90f5092c6b251e9b0d85d0441c09478019aa9abb0157335b7e0808506c62b667",
+        "2c2c552bf6e74cb0f764cba7b8361850fec6f1764115bc351339d76bdbffd075"
+      ],
+      "outputs": "466fedf6398663a3c3753864772a8f1e01488c8fff98517452fb84de9ba7328b",
+      "splits": [
+        11990,
+        11975,
+        11987
+      ],
+      "trees": [
+        400,
+        400,
+        400
+      ],
+      "width": 71
+    },
+    "full": {
+      "columns": 110,
+      "design": "69feb7b1448ea63f67547f3dcb5bd98c8fceb8878b7a1865ff3a678a586fe0c8",
+      "files": [
+        "678df94a5b4dff86ee06abbaee952567e269a4e20204811a09f03807857d9663",
+        "068a147a586afad8d12fbce555a081fd1546b7bb3dc918bb9e5ee747e24ff910",
+        "89663c1c28fda6c494a83b5fac4be004a8d1dbca4a5755176e9ed287ad695d78"
+      ],
+      "outputs": "0890e5fe99410962d9330a94283aad0b2a914bb83a0f8143fb168243904c67b5",
+      "splits": [
+        12000,
+        12000,
+        11998
+      ],
+      "trees": [
+        400,
+        400,
+        400
+      ],
+      "width": 133
+    }
+  },
+  "pool": "8109404e141efde75e957e01529f90f8ae55b6c3e7b5e1d182af6623e8db8551",
+  "queries": "311664c20f3b7d365b43b58a555e6536750d2b0ccd68915eaa57f95c8410f463",
+  "snapshot": {
+    "calls": 5309,
+    "files": 155,
+    "graph": "2b44281bc7c4c8127ff5ce43f6fe5c53376c545336d24d80be47f5a742c80487",
+    "methods": 3669,
+    "reads": 4067,
+    "types": 344,
+    "writes": 1368
+  }
+}
