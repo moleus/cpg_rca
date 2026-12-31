@@ -1,0 +1,94 @@
+{
+  "data_hash": "53d648681679b05f0838b0253fe62213f22dcd64f5c86fe077e317ce1aace955",
+  "eligible": 13,
+  "inputs": {
+    "defects4j": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+    "protocol_sha256": "f4abcca0b590955926379fb3e6837f2c9035849779ddf14fc92db7a2c07078fe"
+  },
+  "n_anchor": 6,
+  "n_early": 6,
+  "n_rewound": 5,
+  "n_signal": 11,
+  "per_issue": {
+    "hunks": {
+      "max": 2,
+      "median": 1,
+      "min": 1,
+      "sum": 16
+    },
+    "insertions": {
+      "max": 3,
+      "median": 0,
+      "min": 0,
+      "sum": 6
+    },
+    "java_files": {
+      "max": 171,
+      "median": 23,
+      "min": 20,
+      "sum": 1145
+    },
+    "methods": {
+      "max": 1579,
+      "median": 263,
+      "min": 176,
+      "sum": 10808
+    },
+    "n_gold": {
+      "max": 3,
+      "median": 1,
+      "min": 1,
+      "sum": 17
+    },
+    "relocated": {
+      "max": 1,
+      "median": 0,
+      "min": 0,
+      "sum": 1
+    },
+    "unparsed": {
+      "max": 0,
+      "median": 0,
+      "min": 0,
+      "sum": 0
+    }
+  },
+  "per_project": {
+    "Cli": {
+      "eligible": 7,
+      "jira_proposal_or_patch": 1,
+      "label_file_outside_index": 2,
+      "label_nonunique_or_missing_context": 11,
+      "label_outside_method": 4,
+      "proposal_or_scope_guard": 6
+    },
+    "Csv": {
+      "code_http_200_curl_63": 15,
+      "label_nonunique_or_missing_context": 1
+    },
+    "JxPath": {
+      "eligible": 6,
+      "label_nonunique_or_missing_context": 5,
+      "label_outside_method": 2,
+      "proposal_or_scope_guard": 5
+    }
+  },
+  "selected": 65,
+  "signal_types": {
+    "class": 10,
+    "diagnostic": 3,
+    "file": 1,
+    "qualified": 2,
+    "stack": 2,
+    "symbol": 5
+  },
+  "status": {
+    "code_http_200_curl_63": 15,
+    "eligible": 13,
+    "jira_proposal_or_patch": 1,
+    "label_file_outside_index": 2,
+    "label_nonunique_or_missing_context": 17,
+    "label_outside_method": 6,
+    "proposal_or_scope_guard": 11
+  }
+}

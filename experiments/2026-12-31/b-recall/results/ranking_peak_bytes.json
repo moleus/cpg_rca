@@ -1,0 +1,29 @@
+[
+  {
+    "BM25": 83411,
+    "CF": 81755,
+    "CF_anchor": 81755,
+    "CF_anchor_cap": 81755,
+    "CF_cap": 81755,
+    "case": "179e8527c0dc",
+    "methods": 257
+  },
+  {
+    "BM25": 309177,
+    "CF": 306897,
+    "CF_anchor": 306897,
+    "CF_anchor_cap": 306897,
+    "CF_cap": 306897,
+    "case": "2b535cc6643c",
+    "methods": 2106
+  },
+  {
+    "BM25": 1054851,
+    "CF": 1052571,
+    "CF_anchor": 1052571,
+    "CF_anchor_cap": 1052571,
+    "CF_cap": 1052571,
+    "case": "4c175f19dc23",
+    "methods": 6426
+  }
+]

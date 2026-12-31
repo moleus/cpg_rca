@@ -1,0 +1,41 @@
+{
+  "blind_sha256": "7f50c397cf521e3a1e15f58ebb4f966658e62ab5b99b728147d6694d8dee160d",
+  "ms": {
+    "BM25": {
+      "median": 3.166,
+      "p95": 20.253,
+      "total": 270.366
+    },
+    "CF": {
+      "median": 4.107,
+      "p95": 22.325,
+      "total": 314.282
+    },
+    "CF_anchor": {
+      "median": 4.188,
+      "p95": 22.228,
+      "total": 319.143
+    },
+    "CF_anchor_cap": {
+      "median": 4.072,
+      "p95": 22.179,
+      "total": 317.683
+    },
+    "CF_cap": {
+      "median": 3.712,
+      "p95": 23.897,
+      "total": 311.798
+    },
+    "parse": {
+      "median": 32.949,
+      "p95": 304.79,
+      "total": 2566.333
+    }
+  },
+  "n_ranked": 38,
+  "python": "3.12.14",
+  "ranking_peak_kib": 59484,
+  "ranking_seconds": 3.27,
+  "scoring_peak_kib": 28492,
+  "scoring_seconds": 0.401
+}

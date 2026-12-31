@@ -1,0 +1,109 @@
+{
+  "data_hash": "bf895fd3e4de6d92fd12923664ffbd8466bd8ea12068447f7ec8d41a38dd4e88",
+  "eligible": 41,
+  "inputs": {
+    "defects4j": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+    "protocol_sha256": "f4abcca0b590955926379fb3e6837f2c9035849779ddf14fc92db7a2c07078fe"
+  },
+  "n_anchor": 26,
+  "n_early": 17,
+  "n_rewound": 9,
+  "n_signal": 38,
+  "per_issue": {
+    "hunks": {
+      "max": 6,
+      "median": 1,
+      "min": 1,
+      "sum": 55
+    },
+    "insertions": {
+      "max": 6,
+      "median": 0,
+      "min": 0,
+      "sum": 21
+    },
+    "java_files": {
+      "max": 771,
+      "median": 136,
+      "min": 27,
+      "sum": 9151
+    },
+    "methods": {
+      "max": 6426,
+      "median": 2106,
+      "min": 257,
+      "sum": 104450
+    },
+    "n_gold": {
+      "max": 4,
+      "median": 1,
+      "min": 1,
+      "sum": 49
+    },
+    "relocated": {
+      "max": 2,
+      "median": 0,
+      "min": 0,
+      "sum": 5
+    },
+    "unparsed": {
+      "max": 0,
+      "median": 0,
+      "min": 0,
+      "sum": 0
+    }
+  },
+  "per_project": {
+    "Codec": {
+      "eligible": 4,
+      "label_file_outside_index": 1,
+      "label_nonunique_or_missing_context": 5,
+      "label_outside_method": 1,
+      "proposal_or_scope_guard": 7
+    },
+    "Collections": {
+      "eligible": 7,
+      "jira_proposal_or_patch": 1,
+      "label_nonunique_or_missing_context": 9,
+      "label_outside_method": 2,
+      "proposal_or_scope_guard": 8
+    },
+    "Compress": {
+      "eligible": 11,
+      "jira_proposal_or_patch": 3,
+      "label_nonunique_or_missing_context": 15,
+      "label_outside_method": 1,
+      "proposal_or_scope_guard": 2
+    },
+    "Lang": {
+      "eligible": 10,
+      "jira_proposal_or_patch": 4,
+      "label_nonunique_or_missing_context": 9,
+      "label_outside_method": 2,
+      "proposal_or_scope_guard": 7
+    },
+    "Math": {
+      "eligible": 9,
+      "jira_proposal_or_patch": 3,
+      "label_nonunique_or_missing_context": 13,
+      "proposal_or_scope_guard": 7
+    }
+  },
+  "selected": 141,
+  "signal_types": {
+    "class": 37,
+    "diagnostic": 2,
+    "file": 3,
+    "qualified": 8,
+    "stack": 5,
+    "symbol": 20
+  },
+  "status": {
+    "eligible": 41,
+    "jira_proposal_or_patch": 11,
+    "label_file_outside_index": 1,
+    "label_nonunique_or_missing_context": 51,
+    "label_outside_method": 6,
+    "proposal_or_scope_guard": 31
+  }
+}
