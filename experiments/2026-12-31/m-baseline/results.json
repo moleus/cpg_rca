@@ -1,0 +1,482 @@
+{
+  "full": {
+    "summary": {
+      "flat": {
+        "hit1": 2,
+        "hit3": 7,
+        "mrr3": 0.361111,
+        "boundary_ties": 2
+      },
+      "field": {
+        "hit1": 2,
+        "hit3": 7,
+        "mrr3": 0.347222,
+        "boundary_ties": 3
+      },
+      "exact": {
+        "hit1": 6,
+        "hit3": 8,
+        "mrr3": 0.569444,
+        "boundary_ties": 3
+      },
+      "calls": {
+        "hit1": 6,
+        "hit3": 8,
+        "mrr3": 0.569444,
+        "boundary_ties": 3
+      }
+    },
+    "paired_hit3": {
+      "field_vs_flat": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 12
+      },
+      "exact_vs_field": {
+        "wins": 1,
+        "losses": 0,
+        "ties": 11
+      },
+      "calls_vs_exact": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 12
+      }
+    },
+    "shifted_hit3_counts": [
+      6,
+      6,
+      7,
+      7,
+      6,
+      6,
+      7,
+      6,
+      7,
+      7,
+      6,
+      6,
+      9,
+      6,
+      8,
+      7,
+      7,
+      6,
+      8
+    ],
+    "cases": [
+      {
+        "operation": "Parcels.pack",
+        "kind": "direct",
+        "target": "Parcels.read_tier",
+        "ranks": {
+          "flat": 2,
+          "field": 3,
+          "exact": 1,
+          "calls": 1
+        },
+        "boundary": [],
+        "shift_hits": 19
+      },
+      {
+        "operation": "Parcels.pack",
+        "kind": "delayed",
+        "target": "Parcels.capacity",
+        "ranks": {
+          "flat": 0,
+          "field": 0,
+          "exact": 0,
+          "calls": 0
+        },
+        "boundary": [],
+        "shift_hits": 2
+      },
+      {
+        "operation": "Parcels.pack",
+        "kind": "wrong",
+        "target": "Parcels.add_spare",
+        "ranks": {
+          "flat": 1,
+          "field": 1,
+          "exact": 1,
+          "calls": 1
+        },
+        "boundary": [
+          "field",
+          "exact",
+          "calls"
+        ],
+        "shift_hits": 19
+      },
+      {
+        "operation": "Receipts.preview",
+        "kind": "direct",
+        "target": "Receipts.amount",
+        "ranks": {
+          "flat": 2,
+          "field": 2,
+          "exact": 1,
+          "calls": 1
+        },
+        "boundary": [],
+        "shift_hits": 19
+      },
+      {
+        "operation": "Receipts.preview",
+        "kind": "delayed",
+        "target": "Receipts.select_column",
+        "ranks": {
+          "flat": 0,
+          "field": 0,
+          "exact": 0,
+          "calls": 0
+        },
+        "boundary": [],
+        "shift_hits": 3
+      },
+      {
+        "operation": "Receipts.preview",
+        "kind": "wrong",
+        "target": "Receipts.currency",
+        "ranks": {
+          "flat": 3,
+          "field": 3,
+          "exact": 3,
+          "calls": 3
+        },
+        "boundary": [],
+        "shift_hits": 3
+      },
+      {
+        "operation": "Clock.duration",
+        "kind": "direct",
+        "target": "Clock.minutes",
+        "ranks": {
+          "flat": 0,
+          "field": 0,
+          "exact": 1,
+          "calls": 1
+        },
+        "boundary": [],
+        "shift_hits": 19
+      },
+      {
+        "operation": "Clock.duration",
+        "kind": "delayed",
+        "target": "Clock.span",
+        "ranks": {
+          "flat": 0,
+          "field": 0,
+          "exact": 0,
+          "calls": 0
+        },
+        "boundary": [],
+        "shift_hits": 1
+      },
+      {
+        "operation": "Clock.duration",
+        "kind": "wrong",
+        "target": "Clock.as_seconds",
+        "ranks": {
+          "flat": 1,
+          "field": 2,
+          "exact": 2,
+          "calls": 2
+        },
+        "boundary": [
+          "flat",
+          "field",
+          "exact",
+          "calls"
+        ],
+        "shift_hits": 3
+      },
+      {
+        "operation": "Catalog.lookup",
+        "kind": "direct",
+        "target": "Catalog.decode",
+        "ranks": {
+          "flat": 2,
+          "field": 2,
+          "exact": 1,
+          "calls": 1
+        },
+        "boundary": [],
+        "shift_hits": 19
+      },
+      {
+        "operation": "Catalog.lookup",
+        "kind": "delayed",
+        "target": "Catalog.alias",
+        "ranks": {
+          "flat": 0,
+          "field": 0,
+          "exact": 0,
+          "calls": 0
+        },
+        "boundary": [],
+        "shift_hits": 2
+      },
+      {
+        "operation": "Catalog.lookup",
+        "kind": "wrong",
+        "target": "Catalog.display",
+        "ranks": {
+          "flat": 2,
+          "field": 1,
+          "exact": 1,
+          "calls": 1
+        },
+        "boundary": [
+          "flat",
+          "field",
+          "exact",
+          "calls"
+        ],
+        "shift_hits": 19
+      }
+    ]
+  },
+  "no_stack": {
+    "summary": {
+      "flat": {
+        "hit1": 2,
+        "hit3": 6,
+        "mrr3": 0.319444,
+        "boundary_ties": 2
+      },
+      "field": {
+        "hit1": 2,
+        "hit3": 8,
+        "mrr3": 0.375,
+        "boundary_ties": 4
+      },
+      "exact": {
+        "hit1": 2,
+        "hit3": 8,
+        "mrr3": 0.375,
+        "boundary_ties": 4
+      },
+      "calls": {
+        "hit1": 2,
+        "hit3": 8,
+        "mrr3": 0.375,
+        "boundary_ties": 4
+      }
+    },
+    "paired_hit3": {
+      "field_vs_flat": {
+        "wins": 2,
+        "losses": 0,
+        "ties": 10
+      },
+      "exact_vs_field": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 12
+      },
+      "calls_vs_exact": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 12
+      }
+    },
+    "shifted_hit3_counts": [
+      4,
+      4,
+      5,
+      6,
+      5,
+      4,
+      6,
+      4,
+      4,
+      6,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "cases": [
+      {
+        "operation": "Parcels.pack",
+        "kind": "direct",
+        "target": "Parcels.read_tier",
+        "ranks": {
+          "flat": 0,
+          "field": 3,
+          "exact": 3,
+          "calls": 3
+        },
+        "boundary": [],
+        "shift_hits": 19
+      },
+      {
+        "operation": "Parcels.pack",
+        "kind": "delayed",
+        "target": "Parcels.capacity",
+        "ranks": {
+          "flat": 0,
+          "field": 3,
+          "exact": 3,
+          "calls": 3
+        },
+        "boundary": [
+          "field",
+          "exact",
+          "calls"
+        ],
+        "shift_hits": 19
+      },
+      {
+        "operation": "Parcels.pack",
+        "kind": "wrong",
+        "target": "Parcels.add_spare",
+        "ranks": {
+          "flat": 1,
+          "field": 1,
+          "exact": 1,
+          "calls": 1
+        },
+        "boundary": [
+          "field",
+          "exact",
+          "calls"
+        ],
+        "shift_hits": 19
+      },
+      {
+        "operation": "Receipts.preview",
+        "kind": "direct",
+        "target": "Receipts.amount",
+        "ranks": {
+          "flat": 2,
+          "field": 2,
+          "exact": 2,
+          "calls": 2
+        },
+        "boundary": [],
+        "shift_hits": 3
+      },
+      {
+        "operation": "Receipts.preview",
+        "kind": "delayed",
+        "target": "Receipts.select_column",
+        "ranks": {
+          "flat": 0,
+          "field": 0,
+          "exact": 0,
+          "calls": 0
+        },
+        "boundary": [],
+        "shift_hits": 3
+      },
+      {
+        "operation": "Receipts.preview",
+        "kind": "wrong",
+        "target": "Receipts.currency",
+        "ranks": {
+          "flat": 3,
+          "field": 3,
+          "exact": 3,
+          "calls": 3
+        },
+        "boundary": [],
+        "shift_hits": 3
+      },
+      {
+        "operation": "Clock.duration",
+        "kind": "direct",
+        "target": "Clock.minutes",
+        "ranks": {
+          "flat": 0,
+          "field": 0,
+          "exact": 0,
+          "calls": 0
+        },
+        "boundary": [],
+        "shift_hits": 0
+      },
+      {
+        "operation": "Clock.duration",
+        "kind": "delayed",
+        "target": "Clock.span",
+        "ranks": {
+          "flat": 0,
+          "field": 0,
+          "exact": 0,
+          "calls": 0
+        },
+        "boundary": [],
+        "shift_hits": 0
+      },
+      {
+        "operation": "Clock.duration",
+        "kind": "wrong",
+        "target": "Clock.as_seconds",
+        "ranks": {
+          "flat": 1,
+          "field": 2,
+          "exact": 2,
+          "calls": 2
+        },
+        "boundary": [
+          "flat",
+          "field",
+          "exact",
+          "calls"
+        ],
+        "shift_hits": 3
+      },
+      {
+        "operation": "Catalog.lookup",
+        "kind": "direct",
+        "target": "Catalog.decode",
+        "ranks": {
+          "flat": 2,
+          "field": 2,
+          "exact": 2,
+          "calls": 2
+        },
+        "boundary": [],
+        "shift_hits": 3
+      },
+      {
+        "operation": "Catalog.lookup",
+        "kind": "delayed",
+        "target": "Catalog.alias",
+        "ranks": {
+          "flat": 0,
+          "field": 0,
+          "exact": 0,
+          "calls": 0
+        },
+        "boundary": [],
+        "shift_hits": 0
+      },
+      {
+        "operation": "Catalog.lookup",
+        "kind": "wrong",
+        "target": "Catalog.display",
+        "ranks": {
+          "flat": 2,
+          "field": 1,
+          "exact": 1,
+          "calls": 1
+        },
+        "boundary": [
+          "flat",
+          "field",
+          "exact",
+          "calls"
+        ],
+        "shift_hits": 19
+      }
+    ]
+  }
+}

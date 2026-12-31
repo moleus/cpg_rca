@@ -1,0 +1,174 @@
+[
+  {
+    "operation": "Parcels.pack",
+    "kind": "direct",
+    "eligible": 18,
+    "unread_target": false,
+    "equal_promotions": true,
+    "equal_lists": true,
+    "ranks": {
+      "field": 0,
+      "calls": 0,
+      "owner": 0
+    },
+    "tie_sensitive": []
+  },
+  {
+    "operation": "Parcels.pack",
+    "kind": "delayed",
+    "eligible": 18,
+    "unread_target": true,
+    "equal_promotions": true,
+    "equal_lists": true,
+    "ranks": {
+      "field": 2,
+      "calls": 2,
+      "owner": 2
+    },
+    "tie_sensitive": []
+  },
+  {
+    "operation": "Parcels.pack",
+    "kind": "wrong",
+    "eligible": 20,
+    "unread_target": true,
+    "equal_promotions": true,
+    "equal_lists": true,
+    "ranks": {
+      "field": 1,
+      "calls": 1,
+      "owner": 1
+    },
+    "tie_sensitive": []
+  },
+  {
+    "operation": "Receipts.preview",
+    "kind": "direct",
+    "eligible": 18,
+    "unread_target": false,
+    "equal_promotions": true,
+    "equal_lists": true,
+    "ranks": {
+      "field": 0,
+      "calls": 0,
+      "owner": 0
+    },
+    "tie_sensitive": []
+  },
+  {
+    "operation": "Receipts.preview",
+    "kind": "delayed",
+    "eligible": 18,
+    "unread_target": true,
+    "equal_promotions": true,
+    "equal_lists": true,
+    "ranks": {
+      "field": 2,
+      "calls": 2,
+      "owner": 2
+    },
+    "tie_sensitive": []
+  },
+  {
+    "operation": "Receipts.preview",
+    "kind": "wrong",
+    "eligible": 20,
+    "unread_target": true,
+    "equal_promotions": true,
+    "equal_lists": true,
+    "ranks": {
+      "field": 3,
+      "calls": 3,
+      "owner": 3
+    },
+    "tie_sensitive": []
+  },
+  {
+    "operation": "Clock.duration",
+    "kind": "direct",
+    "eligible": 18,
+    "unread_target": false,
+    "equal_promotions": true,
+    "equal_lists": true,
+    "ranks": {
+      "field": 0,
+      "calls": 0,
+      "owner": 0
+    },
+    "tie_sensitive": []
+  },
+  {
+    "operation": "Clock.duration",
+    "kind": "delayed",
+    "eligible": 18,
+    "unread_target": true,
+    "equal_promotions": true,
+    "equal_lists": true,
+    "ranks": {
+      "field": 0,
+      "calls": 3,
+      "owner": 3
+    },
+    "tie_sensitive": [
+      "field"
+    ]
+  },
+  {
+    "operation": "Clock.duration",
+    "kind": "wrong",
+    "eligible": 20,
+    "unread_target": true,
+    "equal_promotions": true,
+    "equal_lists": true,
+    "ranks": {
+      "field": 2,
+      "calls": 2,
+      "owner": 2
+    },
+    "tie_sensitive": []
+  },
+  {
+    "operation": "Catalog.lookup",
+    "kind": "direct",
+    "eligible": 18,
+    "unread_target": false,
+    "equal_promotions": true,
+    "equal_lists": true,
+    "ranks": {
+      "field": 0,
+      "calls": 0,
+      "owner": 0
+    },
+    "tie_sensitive": []
+  },
+  {
+    "operation": "Catalog.lookup",
+    "kind": "delayed",
+    "eligible": 18,
+    "unread_target": true,
+    "equal_promotions": true,
+    "equal_lists": true,
+    "ranks": {
+      "field": 0,
+      "calls": 3,
+      "owner": 3
+    },
+    "tie_sensitive": [
+      "field"
+    ]
+  },
+  {
+    "operation": "Catalog.lookup",
+    "kind": "wrong",
+    "eligible": 20,
+    "unread_target": true,
+    "equal_promotions": true,
+    "equal_lists": true,
+    "ranks": {
+      "field": 1,
+      "calls": 1,
+      "owner": 1
+    },
+    "tie_sensitive": []
+  }
+]
