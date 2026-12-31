@@ -1,0 +1,7 @@
+# C2 • Post hoc checks, locked after seeing C1 and before their execution
+
+C1's sparse T candidate recall was 0/24. Twelve lexical distractors per scenario can alone fill the entire 12-method budget. Keep C1 as the primary result. Re-run the frozen predictor once after removing all and only the 24 complete generated 12-method history blocks. Preserve the 96 other methods, including all singleton classes, the reports, edges, runtime bindings, scoring and budget. Re-execute the Java traces, require identical targets and compare free and fixed results. Interpret this as a sensitivity check on the same reports.
+
+Additionally flip the runtime setting file or active profile for the four scenarios with alternate config, bean or action bindings (4, 15, 16, 19). Re-exercise the same Java program with the same static predictions and the same sparse symptom. Report changed targets and whether both alternatives were in the returned pool. This tests identification under a hidden runtime choice. These are not new independent reports. The competing throw sites are outside this flip test because event channels are fixed in the application.
+
+Finally run the unchanged C1 prediction in a separate work directory containing only predictor code and inputs with reversed query order and new opaque IDs. Require identical answers after matching IDs, and check all published numeric endpoints and budget constraints against the raw outputs. No changes to C1.
