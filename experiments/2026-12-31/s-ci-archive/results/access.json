@@ -1,0 +1,43 @@
+{
+  "observed_utc_date": "2026-12-31",
+  "scope": "Manual public metadata checks for all exact dual-build matches",
+  "distinct_pairs_checked": 1,
+  "archive_downloads": 0,
+  "raw_logs_requested": 0,
+  "project_builds_run": 0,
+  "requests": [
+    {
+      "url_template": "https://api.github.com/repos/{repo}/git/commits/{trigger_sha}",
+      "http_200": 2,
+      "exact_trigger_hash_and_committer_timestamp_matches": 2
+    },
+    {
+      "url_template": "https://api.github.com/repos/{repo}/license?ref={trigger_sha}",
+      "http_200": 2,
+      "source_license_spdx_counts": {"Apache-2.0": 2}
+    },
+    {
+      "url_template": "https://api.github.com/repos/{repo}/commits/{trigger_sha}/statuses",
+      "http_200": 2,
+      "travis_status_rows_returned": 0
+    },
+    {
+      "url_template": "https://api.travis-ci.org/job/{failed_job.job_id}",
+      "request_headers": {"Travis-API-Version": "3", "Accept": "application/json"},
+      "http_404": 1,
+      "verified_failed_job_finish_times": 0
+    }
+  ],
+  "strict_status": {
+    "confirmed_pre_fix": 0,
+    "confirmed_at_or_after_fix": 0,
+    "unresolved": 1,
+    "unresolved_reasons_nonexclusive": {
+      "original_failed_job_finish_missing": 1,
+      "tested_pr_merge_revision_unverified": 1,
+      "independent_fix_not_established_by_pass_alone": 1
+    },
+    "eligible_case_sources": [],
+    "evaluation_split_assigned": false
+  }
+}

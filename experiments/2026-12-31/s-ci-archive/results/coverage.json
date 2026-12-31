@@ -1,0 +1,49 @@
+{
+  "cohort": {
+    "distinct_failed_build_keys": 999,
+    "java_projects_with_keys": 104,
+    "java_rows": 1699,
+    "shared_projects": 5
+  },
+  "diagnostics": {
+    "distinct_build_pairs_with_both_matching": 1,
+    "distinct_passed_builds_matching": 1,
+    "failed_ids_in_tree_ignoring_project": 1,
+    "matched_pr_rows": 1,
+    "matched_rows_with_both_trigger_shas": 1,
+    "non_error_pass_builds_post_hoc": 654,
+    "non_error_pass_matches_post_hoc": 1
+  },
+  "exclusive_outcomes": {
+    "distinct_failed_builds": {
+      "exact_match": 1,
+      "id_above_maximum": 1,
+      "id_absent_inside_span": 0,
+      "id_below_minimum": 87,
+      "project_absent": 910
+    },
+    "rows": {
+      "exact_match": 1,
+      "id_above_maximum": 1,
+      "id_absent_inside_span": 0,
+      "id_below_minimum": 115,
+      "missing_key": 0,
+      "project_absent": 1582
+    }
+  },
+  "from_pinned_sources_only": {
+    "confirmed_strict_builds": 0,
+    "eligible_cases": [],
+    "matched_builds_missing_original_job_finish": 1,
+    "pre_fix_order_known": false
+  },
+  "inputs": {
+    "archive_builds": 11541,
+    "archive_projects": 130,
+    "archive_tree_url": "https://api.github.com/repos/ASSERT-KTH/travis-ci-build-log-dataset/git/trees/b5e84f334ec1ed72dc91fd61865d254c23ee98ea?recursive=1",
+    "catalog_rows": 2949,
+    "catalog_sha256": "da66269860d0835114153ab3dd6fe250033bd89bb9f8c2d51444f79a1ab13688",
+    "catalog_url": "https://raw.githubusercontent.com/TQRG/BugSwarm/6d65f8e080898f536dfd3669cad58aa57ed2fa23/bugswarm.json",
+    "normalized_tree_sha256": "289da89a0c560eaa30476df00b368c4274f6ba0f5f698632e83a81ca23fec595"
+  }
+}
