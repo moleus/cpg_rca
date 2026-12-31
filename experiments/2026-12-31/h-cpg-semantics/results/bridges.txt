@@ -1,0 +1,2 @@
+probe.Text.map:java.lang.Object(java.lang.Object)
+probe.Child.view:java.lang.CharSequence()

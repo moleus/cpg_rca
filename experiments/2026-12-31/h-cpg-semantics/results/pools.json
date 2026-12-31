@@ -1,0 +1,294 @@
+{
+  "31": {
+    "fullname": [
+      "probe.Base.serve:java.lang.String()"
+    ],
+    "call": [
+      "probe.Base.serve:java.lang.String()"
+    ],
+    "binding": [
+      "probe.Base.serve:java.lang.String()"
+    ],
+    "local": [
+      "probe.Base.serve:java.lang.String()"
+    ]
+  },
+  "57": {
+    "fullname": [
+      "probe.Route.send:java.lang.String(java.lang.String)"
+    ],
+    "call": [
+      "probe.Alpha.send:java.lang.String(java.lang.String)",
+      "probe.Beta.send:java.lang.String(java.lang.String)",
+      "probe.Gamma.send:java.lang.String(java.lang.String)",
+      "probe.Route.send:java.lang.String(java.lang.String)"
+    ],
+    "binding": [
+      "probe.Alpha.send:java.lang.String(java.lang.String)",
+      "probe.Beta.send:java.lang.String(java.lang.String)",
+      "probe.Gamma.send:java.lang.String(java.lang.String)"
+    ],
+    "local": [
+      "probe.Alpha.send:java.lang.String(java.lang.String)",
+      "probe.Beta.send:java.lang.String(java.lang.String)",
+      "probe.Gamma.send:java.lang.String(java.lang.String)"
+    ]
+  },
+  "60": {
+    "fullname": [
+      "probe.Alpha.send:java.lang.String(java.lang.String)"
+    ],
+    "call": [
+      "probe.Alpha.send:java.lang.String(java.lang.String)",
+      "probe.Route.send:java.lang.String(java.lang.String)"
+    ],
+    "binding": [
+      "probe.Alpha.send:java.lang.String(java.lang.String)"
+    ],
+    "local": [
+      "probe.Alpha.send:java.lang.String(java.lang.String)"
+    ]
+  },
+  "63": {
+    "fullname": [
+      "probe.Route.label:java.lang.String()"
+    ],
+    "call": [
+      "probe.Route.label:java.lang.String()",
+      "probe.Beta.label:java.lang.String()"
+    ],
+    "binding": [
+      "probe.Route.label:java.lang.String()",
+      "probe.Beta.label:java.lang.String()"
+    ],
+    "local": [
+      "probe.Route.label:java.lang.String()",
+      "probe.Beta.label:java.lang.String()"
+    ]
+  },
+  "66": {
+    "fullname": [
+      "probe.Base.serve:java.lang.String()"
+    ],
+    "call": [
+      "probe.Base.serve:java.lang.String()",
+      "probe.Child.serve:java.lang.String()"
+    ],
+    "binding": [
+      "probe.Base.serve:java.lang.String()",
+      "probe.Child.serve:java.lang.String()"
+    ],
+    "local": [
+      "probe.Base.serve:java.lang.String()",
+      "probe.Child.serve:java.lang.String()"
+    ]
+  },
+  "69": {
+    "fullname": [],
+    "call": [
+      "probe.Base.inherited:java.lang.String()"
+    ],
+    "binding": [
+      "probe.Base.inherited:java.lang.String()"
+    ],
+    "local": [
+      "probe.Base.inherited:java.lang.String()"
+    ]
+  },
+  "72": {
+    "fullname": [
+      "probe.Child.serve:java.lang.String()"
+    ],
+    "call": [
+      "probe.Child.serve:java.lang.String()",
+      "probe.Base.serve:java.lang.String()"
+    ],
+    "binding": [
+      "probe.Child.serve:java.lang.String()",
+      "probe.Base.serve:java.lang.String()"
+    ],
+    "local": [
+      "probe.Child.serve:java.lang.String()",
+      "probe.Base.serve:java.lang.String()"
+    ]
+  },
+  "75": {
+    "fullname": [
+      "probe.Base.view:java.lang.CharSequence()"
+    ],
+    "call": [
+      "probe.Base.view:java.lang.CharSequence()"
+    ],
+    "binding": [
+      "probe.Base.view:java.lang.CharSequence()"
+    ],
+    "local": [
+      "probe.Base.view:java.lang.CharSequence()"
+    ]
+  },
+  "78": {
+    "fullname": [
+      "probe.Pick.choose:java.lang.String(java.lang.Object)"
+    ],
+    "call": [
+      "probe.Pick.choose:java.lang.String(java.lang.Object)"
+    ],
+    "binding": [
+      "probe.Pick.choose:java.lang.String(java.lang.Object)"
+    ],
+    "local": [
+      "probe.Pick.choose:java.lang.String(java.lang.Object)"
+    ]
+  },
+  "81": {
+    "fullname": [
+      "probe.Pick.choose:java.lang.String(java.lang.String)"
+    ],
+    "call": [
+      "probe.Pick.choose:java.lang.String(java.lang.String)"
+    ],
+    "binding": [
+      "probe.Pick.choose:java.lang.String(java.lang.String)"
+    ],
+    "local": [
+      "probe.Pick.choose:java.lang.String(java.lang.String)"
+    ]
+  },
+  "84": {
+    "fullname": [
+      "probe.Pick.choose:java.lang.String(long)"
+    ],
+    "call": [
+      "probe.Pick.choose:java.lang.String(long)"
+    ],
+    "binding": [
+      "probe.Pick.choose:java.lang.String(long)"
+    ],
+    "local": [
+      "probe.Pick.choose:java.lang.String(long)"
+    ]
+  },
+  "87": {
+    "fullname": [
+      "probe.Pick.choose:java.lang.String(java.lang.Integer)"
+    ],
+    "call": [
+      "probe.Pick.choose:java.lang.String(java.lang.Integer)"
+    ],
+    "binding": [
+      "probe.Pick.choose:java.lang.String(java.lang.Integer)"
+    ],
+    "local": [
+      "probe.Pick.choose:java.lang.String(java.lang.Integer)"
+    ]
+  },
+  "90": {
+    "fullname": [
+      "probe.Pick.many:java.lang.String(java.lang.String[])"
+    ],
+    "call": [
+      "probe.Pick.many:java.lang.String(java.lang.String[])"
+    ],
+    "binding": [
+      "probe.Pick.many:java.lang.String(java.lang.String[])"
+    ],
+    "local": [
+      "probe.Pick.many:java.lang.String(java.lang.String[])"
+    ]
+  },
+  "93": {
+    "fullname": [
+      "probe.MapOne.map:java.lang.Object(java.lang.Object)"
+    ],
+    "call": [
+      "probe.MapOne.map:java.lang.Object(java.lang.Object)"
+    ],
+    "binding": [
+      "probe.Text.map:java.lang.String(java.lang.String)"
+    ],
+    "local": [
+      "probe.Text.map:java.lang.String(java.lang.String)"
+    ]
+  },
+  "96": {
+    "fullname": [
+      "probe.Text.map:java.lang.String(java.lang.String)"
+    ],
+    "call": [
+      "probe.Text.map:java.lang.String(java.lang.String)"
+    ],
+    "binding": [
+      "probe.Text.map:java.lang.String(java.lang.String)"
+    ],
+    "local": [
+      "probe.Text.map:java.lang.String(java.lang.String)"
+    ]
+  },
+  "99": {
+    "fullname": [
+      "probe.Box.store:java.lang.String(java.lang.Object)"
+    ],
+    "call": [
+      "probe.Box.store:java.lang.String(java.lang.Object)"
+    ],
+    "binding": [
+      "probe.Box.store:java.lang.String(java.lang.Object)"
+    ],
+    "local": [
+      "probe.Box.store:java.lang.String(java.lang.Object)"
+    ]
+  },
+  "102": {
+    "fullname": [
+      "probe.Box.num:java.lang.String(java.lang.Number)"
+    ],
+    "call": [
+      "probe.Box.num:java.lang.String(java.lang.Number)"
+    ],
+    "binding": [
+      "probe.Box.num:java.lang.String(java.lang.Number)"
+    ],
+    "local": [
+      "probe.Box.num:java.lang.String(java.lang.Number)"
+    ]
+  },
+  "106": {
+    "fullname": [
+      "probe.Action.run:java.lang.String(java.lang.String)"
+    ],
+    "call": [
+      "probe.Action.run:java.lang.String(java.lang.String)"
+    ],
+    "binding": [],
+    "local": [
+      "probe.Pick.choose:java.lang.String(java.lang.String)"
+    ]
+  },
+  "110": {
+    "fullname": [
+      "probe.Action.run:java.lang.String(java.lang.String)"
+    ],
+    "call": [
+      "probe.Action.run:java.lang.String(java.lang.String)"
+    ],
+    "binding": [],
+    "local": [
+      "probe.Alpha.send:java.lang.String(java.lang.String)",
+      "probe.Beta.send:java.lang.String(java.lang.String)",
+      "probe.Gamma.send:java.lang.String(java.lang.String)"
+    ]
+  },
+  "114": {
+    "fullname": [
+      "probe.Read.get:java.lang.String(probe.Base)"
+    ],
+    "call": [
+      "probe.Read.get:java.lang.String(probe.Base)"
+    ],
+    "binding": [],
+    "local": [
+      "probe.Base.serve:java.lang.String()",
+      "probe.Child.serve:java.lang.String()"
+    ]
+  }
+}

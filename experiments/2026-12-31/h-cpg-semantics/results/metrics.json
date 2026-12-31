@@ -1,0 +1,300 @@
+{
+  "budget": 2,
+  "executions": 29,
+  "CALL_vs_javac": {
+    "field": {
+      "sites": 20,
+      "covered": 20,
+      "ambiguous": 0,
+      "any_hit": 19,
+      "exact": 19,
+      "predicted": 20,
+      "expected": 20,
+      "matched": 19
+    },
+    "edges": {
+      "sites": 20,
+      "covered": 20,
+      "ambiguous": 5,
+      "any_hit": 20,
+      "exact": 15,
+      "predicted": 27,
+      "expected": 20,
+      "matched": 20
+    }
+  },
+  "METHOD_REF_vs_javac": {
+    "field": {
+      "sites": 3,
+      "covered": 3,
+      "ambiguous": 0,
+      "any_hit": 3,
+      "exact": 3,
+      "predicted": 3,
+      "expected": 3,
+      "matched": 3
+    },
+    "edges": {
+      "sites": 3,
+      "covered": 3,
+      "ambiguous": 0,
+      "any_hit": 3,
+      "exact": 3,
+      "predicted": 3,
+      "expected": 3,
+      "matched": 3
+    }
+  },
+  "ordinary": {
+    "raw_edges": {
+      "sites": 17,
+      "covered": 17,
+      "ambiguous": 5,
+      "any_hit": 16,
+      "exact": 12,
+      "predicted": 24,
+      "expected": 22,
+      "matched": 20
+    },
+    "fullname": {
+      "sites": 17,
+      "covered": 16,
+      "ambiguous": 0,
+      "any_hit": 14,
+      "exact": 11,
+      "predicted": 16,
+      "expected": 22,
+      "matched": 14,
+      "matched_before_cap": 14
+    },
+    "call": {
+      "sites": 17,
+      "covered": 17,
+      "ambiguous": 5,
+      "any_hit": 16,
+      "exact": 12,
+      "predicted": 22,
+      "expected": 22,
+      "matched": 19,
+      "matched_before_cap": 20
+    },
+    "binding": {
+      "sites": 17,
+      "covered": 17,
+      "ambiguous": 4,
+      "any_hit": 17,
+      "exact": 14,
+      "predicted": 21,
+      "expected": 22,
+      "matched": 20,
+      "matched_before_cap": 21
+    },
+    "local": {
+      "sites": 17,
+      "covered": 17,
+      "ambiguous": 4,
+      "any_hit": 17,
+      "exact": 14,
+      "predicted": 21,
+      "expected": 22,
+      "matched": 20,
+      "matched_before_cap": 21
+    },
+    "fullname_to_call": {
+      "sites_won": 4,
+      "sites_lost": 0,
+      "sites_tied": 13,
+      "pairs_gained": 5,
+      "pairs_lost": 0
+    },
+    "call_to_binding": {
+      "sites_won": 1,
+      "sites_lost": 0,
+      "sites_tied": 16,
+      "pairs_gained": 1,
+      "pairs_lost": 0
+    },
+    "binding_to_local": {
+      "sites_won": 0,
+      "sites_lost": 0,
+      "sites_tied": 17,
+      "pairs_gained": 0,
+      "pairs_lost": 0
+    },
+    "fullname_to_local": {
+      "sites_won": 5,
+      "sites_lost": 0,
+      "sites_tied": 12,
+      "pairs_gained": 6,
+      "pairs_lost": 0
+    }
+  },
+  "sam": {
+    "raw_edges": {
+      "sites": 3,
+      "covered": 3,
+      "ambiguous": 0,
+      "any_hit": 0,
+      "exact": 0,
+      "predicted": 3,
+      "expected": 6,
+      "matched": 0
+    },
+    "fullname": {
+      "sites": 3,
+      "covered": 3,
+      "ambiguous": 0,
+      "any_hit": 0,
+      "exact": 0,
+      "predicted": 3,
+      "expected": 6,
+      "matched": 0,
+      "matched_before_cap": 0
+    },
+    "call": {
+      "sites": 3,
+      "covered": 3,
+      "ambiguous": 0,
+      "any_hit": 0,
+      "exact": 0,
+      "predicted": 3,
+      "expected": 6,
+      "matched": 0,
+      "matched_before_cap": 0
+    },
+    "binding": {
+      "sites": 3,
+      "covered": 0,
+      "ambiguous": 0,
+      "any_hit": 0,
+      "exact": 0,
+      "predicted": 0,
+      "expected": 6,
+      "matched": 0,
+      "matched_before_cap": 0
+    },
+    "local": {
+      "sites": 3,
+      "covered": 3,
+      "ambiguous": 2,
+      "any_hit": 3,
+      "exact": 2,
+      "predicted": 5,
+      "expected": 6,
+      "matched": 5,
+      "matched_before_cap": 6
+    },
+    "fullname_to_call": {
+      "sites_won": 0,
+      "sites_lost": 0,
+      "sites_tied": 3,
+      "pairs_gained": 0,
+      "pairs_lost": 0
+    },
+    "call_to_binding": {
+      "sites_won": 0,
+      "sites_lost": 0,
+      "sites_tied": 3,
+      "pairs_gained": 0,
+      "pairs_lost": 0
+    },
+    "binding_to_local": {
+      "sites_won": 3,
+      "sites_lost": 0,
+      "sites_tied": 0,
+      "pairs_gained": 5,
+      "pairs_lost": 0
+    },
+    "fullname_to_local": {
+      "sites_won": 3,
+      "sites_lost": 0,
+      "sites_tied": 0,
+      "pairs_gained": 5,
+      "pairs_lost": 0
+    }
+  },
+  "all": {
+    "raw_edges": {
+      "sites": 20,
+      "covered": 20,
+      "ambiguous": 5,
+      "any_hit": 16,
+      "exact": 12,
+      "predicted": 27,
+      "expected": 28,
+      "matched": 20
+    },
+    "fullname": {
+      "sites": 20,
+      "covered": 19,
+      "ambiguous": 0,
+      "any_hit": 14,
+      "exact": 11,
+      "predicted": 19,
+      "expected": 28,
+      "matched": 14,
+      "matched_before_cap": 14
+    },
+    "call": {
+      "sites": 20,
+      "covered": 20,
+      "ambiguous": 5,
+      "any_hit": 16,
+      "exact": 12,
+      "predicted": 25,
+      "expected": 28,
+      "matched": 19,
+      "matched_before_cap": 20
+    },
+    "binding": {
+      "sites": 20,
+      "covered": 17,
+      "ambiguous": 4,
+      "any_hit": 17,
+      "exact": 14,
+      "predicted": 21,
+      "expected": 28,
+      "matched": 20,
+      "matched_before_cap": 21
+    },
+    "local": {
+      "sites": 20,
+      "covered": 20,
+      "ambiguous": 6,
+      "any_hit": 20,
+      "exact": 16,
+      "predicted": 26,
+      "expected": 28,
+      "matched": 25,
+      "matched_before_cap": 27
+    },
+    "fullname_to_call": {
+      "sites_won": 4,
+      "sites_lost": 0,
+      "sites_tied": 16,
+      "pairs_gained": 5,
+      "pairs_lost": 0
+    },
+    "call_to_binding": {
+      "sites_won": 1,
+      "sites_lost": 0,
+      "sites_tied": 19,
+      "pairs_gained": 1,
+      "pairs_lost": 0
+    },
+    "binding_to_local": {
+      "sites_won": 3,
+      "sites_lost": 0,
+      "sites_tied": 17,
+      "pairs_gained": 5,
+      "pairs_lost": 0
+    },
+    "fullname_to_local": {
+      "sites_won": 8,
+      "sites_lost": 0,
+      "sites_tied": 12,
+      "pairs_gained": 11,
+      "pairs_lost": 0
+    }
+  }
+}
