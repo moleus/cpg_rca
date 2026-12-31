@@ -18,3 +18,11 @@ with tempfile.TemporaryDirectory() as tmp:
     direct, field, mapped = joern_edges(controls(), graph)
     assert mapped == 55 and direct[0] == {53, 54} and not field[0]
     print("Synthetic adapter check passed with two concrete Joern targets.")
+    from fork_graph import run
+    from predict import encode
+    query = dict(synthetic=dict(query="diagnosticStamp", snapshot="control", project="toy"))
+    (root / "blind" / "inputs.json").write_bytes(encode(query))
+    run(root / "blind", root / "upstream", root / "fork.json")
+    fork = json.loads((root / "fork.json").read_bytes())
+    assert fork["predictions"]["synthetic"]["offers"] == [53, 54]
+    print("Synthetic adapter check passed with the same two fork targets.")

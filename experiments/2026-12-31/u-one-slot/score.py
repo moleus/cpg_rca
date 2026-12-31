@@ -206,15 +206,35 @@ def summarize(rows, pooled=False):
                 targets=sum(len(r["labels"]) for r in rows),
                 text49_hits=sum(bool(r["labels"] & set(p(r, "text")[:49])) for r in rows),
                 years=[min(r["year"] for r in rows), max(r["year"] for r in rows)],
-                arms={a: compare(rows, a, pooled=pooled) for a in ARMS},
+                arms={a: compare(rows, a, pooled=pooled) for a in (*ARMS, "fork")},
                 joern_vs={b: compare(rows, "joern", base=b, pooled=pooled)
-                          for b in ("ast", "fullname", "symbol")})
+                          for b in ("ast", "fullname", "fork", "symbol")})
 
 
-def main(seal, output):
+def join_fork(indexes, predictions, supplement):
+    """Lock the supplementary pool to the identical candidates, text ranking and seeds."""
+    assert set(supplement) == set(predictions)
+    for k, row in predictions.items():
+        extra, pred = supplement[k], row["prediction"]
+        if not pred:
+            assert extra is None
+            continue
+        meta = indexes[row["snapshot"]]
+        assert extra["snapshot"] == row["snapshot"]
+        assert extra["index_sha256"] == sha(encode(meta["spans"]))
+        assert extra["seeds"] == pred["seeds"] and extra["text"] == pred["pools"]["text"]
+        pool, offers = extra["pool"], extra["offers"]
+        assert pool == extra["text"][:49] + (offers or extra["text"][49:])[:1]
+        assert len(set(pool)) == len(pool) == 50 and min(pool) >= 0 and max(pool) < len(meta["spans"])
+        pred["pools"]["fork"], pred["offers"]["fork"] = pool, offers
+
+
+def main(seal, fork_seal, output):
     if not __debug__:
         raise ValueError("Assertions required")
     indexes, predictions, lists_hash = verify(ROOT / "frozen", seal)
+    fork = read_checked(ROOT / "fork.json", fork_seal)
+    join_fork(indexes, predictions, fork["predictions"])
     # First access to fix identifiers, then diff and source labels.
     closures = json.loads((ROOT / "closures.json").read_bytes())
     flow = json.loads((ROOT / "flow.json").read_bytes())
@@ -248,6 +268,7 @@ def main(seal, output):
     for meta in indexes.values():
         stats.update(meta["stats"])
     result = dict(manifest_sha256=seal, predictions_sha256=lists_hash,
+                  fork_sha256=fork_seal, fork_stats=fork["stats"],
                   closures_sha256=sha(encode(closures)), events_sha256=sha(encode(events)), flow=flow,
                   snapshots=len(indexes), graph_stats=dict(stats),
                   reports_ranked=sum(bool(row["prediction"]) for row in predictions.values()),

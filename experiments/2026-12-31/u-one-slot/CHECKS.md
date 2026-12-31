@@ -23,3 +23,16 @@ and alignment in PROTOCOL.md stay fixed.
   projects and paired report counts, seed 31122026. All differences in
   percentage points, no multiple-contrast claims. With very few projects
   or discordances a point bootstrap range is descriptive only.
+
+## Supplemental fork comparison
+
+Before opening any study patch, add the actual
+[FlowGraph.can_call](https://github.com/moleus/cpg_rca/blob/a420a295b51645721ddcfb84da61d83941045bf5/research/flow/flowgraph.py#L799-L813)
+from the earlier fork as a separately sealed comparison. It complements
+the originally planned independent AST graph and full-name projection.
+Use only outgoing links from the same five seeds, the identical selector,
+exact matching of path, start and end line and method name, and no
+fallback other than the original text position. Compare all candidate
+index digests, seeds, and the complete 50-method text lists before joining
+this arm. Any disagreement stops the evaluation. The graph plays no role
+in defining outcomes or alignment. Keep the primary analysis unchanged.

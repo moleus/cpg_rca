@@ -131,6 +131,21 @@ class Validation(unittest.TestCase):
         self.assertGreater(u, 30)
         self.assertEqual(score.cluster_ci([(0, 5), (0, 2)]), [0, 0])
 
+    def test_fork_must_use_identical_candidates(self):
+        methods = controls()
+        spans = [[m.path, m.start, m.end, m.name] for m in methods]
+        index = {"rev": {"spans": spans}}
+        graph = {0: {54}}
+        pred = predict.rank("diagnosticStamp", methods, dict.fromkeys(predict.GRAPH, graph))
+        source = {"case": dict(snapshot="rev", prediction=pred)}
+        fork = dict(snapshot="rev", pool=pred["pools"]["ast"], offers=[54], seeds=pred["seeds"],
+                    text=pred["pools"]["text"], index_sha256=cohort.sha(cohort.encode(spans)))
+        for key, changed in (("text", []), ("index_sha256", "wrong"), ("seeds", []), ("offers", [53])):
+            with self.assertRaises(AssertionError):
+                score.join_fork(index, source, {"case": {**fork, key: changed}})
+        score.join_fork(index, source, {"case": fork})
+        self.assertEqual(pred["pools"]["fork"][-1], 54)
+
     def test_seal_rejects_tampering(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
