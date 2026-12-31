@@ -1,0 +1,222 @@
+--- a/research/flow/joern/compare.py
++++ b/research/flow/joern/compare.py
+@@ -3,11 +3,10 @@
+ python compare.py cases DIR                         sources of the conformance programs and their log lines
+ python compare.py bugs DIR COUNT FIXTURES.zip ...   sources of COUNT bugs of every Defects4J project, chosen by a hash of the name
+ python compare.py flows REACHED.tsv                 table for the conformance programs
+-python compare.py calls GRAPH.tsv FIXTURES.zip ...  table for the calls"""
++python compare.py calls GRAPH.tsv FIXTURES.zip ...  observed calls (optional --cases-file NAMES.txt)"""
+
+ import collections
+ import json
+-import re
+ import sys
+ import zlib
+ from pathlib import Path
+@@ -79,68 +78,149 @@
+         print("not reached,", who + ":", " ".join(dict.fromkeys(names)))
+
+
++def read_joern(path):
++    """Keep local source identities, external markers and synthetic methods separate."""
++    methods = collections.defaultdict(dict)
++    edges = collections.defaultdict(lambda: collections.defaultdict(set))
++    with open(path, encoding="utf-8") as rows:
++        for line in rows:
++            tag, case, src, *rest = line.rstrip("\n").split("\t")
++            if tag in {"C", "L"}:
++                edges[case][src].add(rest[0])
++            elif tag == "M":
++                name, file, start, end, external, *_ = rest
++                if external not in {"true", "false"}:
++                    raise ValueError(f"{case}: bad external flag")
++                key = (file.split(f"/src/{case}/")[-1], int(start), name)
++                value = None if external == "true" else key
++                if methods[case].setdefault(src, value) != value:
++                    raise ValueError(f"{case}: conflicting method id {src}")
++            else:
++                raise ValueError(f"{case}: unknown graph row {tag}")
++    return methods, edges
++
++
++def joern_targets(methods, edges, caller):
++    # Retain the four-hop limit for textless local intermediates only.
++    front, seen, out = {caller}, {caller}, set()
++    for _ in range(4):
++        later = set()
++        for u in front:
++            for v in edges.get(u, ()):
++                key = methods.get(v)
++                if key is not None and key[1] <= 0:
++                    if v not in seen:
++                        later.add(v)
++                        seen.add(v)
++                else:
++                    out.add(v)  # includes external and dangling targets for diagnostics
++        front = later
++    return out
++
++
++def own_targets(graph, caller):
++    # Expand exactly the pinned can_call cache, avoiding an all-methods scan per caller.
++    graph.can_call(caller, caller)
++    direct, groups, homes = graph.reach_memo[caller]
++    return set(direct).union(*(graph.groups[g] for g in groups), *(graph.inner[h] for h in homes))
++
++
++def score(fixture, producers):
++    """One case. Oracle indices are authoritative even if neither producer maps them."""
++    keys = [tuple(k) for k in fixture["methods"]]
++    for path, line, name in keys:
++        if not isinstance(path, str) or type(line) is not int or not isinstance(name, str):
++            raise ValueError("invalid oracle method identity")
++    expected = set()
++    for u, v in fixture["edges"]:
++        if any(type(i) is not int or not 0 <= i < len(keys) for i in (u, v)):
++            raise ValueError("invalid oracle method index")
++        expected.add((u, v))
++    multiplicity = collections.Counter(keys)
++    counts = dict(observed=len(expected), duplicates=len(fixture["edges"]) - len(expected))
++    common, hits = expected.copy(), {}
++    for name, (methods, targets) in producers.items():
++        freq = collections.Counter(methods.values())
++        # Never choose arbitrarily between overloads sharing the fixture's entire key.
++        ids = {k: i for i, k in methods.items()
++               if k and k[0] and k[1] > 0 and k[2] and freq[k] == 1 and multiplicity[k] <= 1}
++        resolved = set(ids.values())
++        mapped = {i: ids[k] for i, k in enumerate(keys) if k in ids}
++        known = {(u, v) for u, v in expected if u in mapped and v in mapped}
++        common &= known
++        observed = {(mapped[u], mapped[v]): (u, v) for u, v in known}
++        hits[name] = set()
++        extra = unresolved = 0
++        for u in {u for u, _ in expected if u in mapped}:
++            for target in set(targets(mapped[u])):
++                if target not in resolved:
++                    unresolved += 1
++                elif (mapped[u], target) not in observed:
++                    extra += 1
++                else:
++                    hits[name].add(observed[mapped[u], target])
++        counts[name + "_hits"] = len(hits[name])
++        counts[name + "_misses"] = len(known) - len(hits[name])
++        counts[name + "_unknown"] = len(expected) - len(known)
++        counts[name + "_extra"] = extra
++        counts[name + "_unresolved_predictions"] = unresolved
++    counts["common"] = len(common)
++    for name, found in hits.items():
++        counts[name + "_common_hits"] = len(found & common)
++    return counts
++
++
++def fraction(hits, n):
++    return f"{hits}/{n}" if n else "n/a"
++
++
+ def calls(graph, zips):
++    import argparse
+     import bench
+-    from javafacts import M_CALLS, M_END, M_NAME, M_START
++    from javafacts import M_NAME, M_START
++    parser = argparse.ArgumentParser(prog="compare.py calls GRAPH.tsv")
++    parser.add_argument("fixtures", nargs="+")
++    parser.add_argument("--cases-file", type=Path)
++    args = parser.parse_args(zips)
+     sys.setrecursionlimit(20000)
+-    store = bench.Store(zips, 10 ** 9)
++    store = bench.Store(args.fixtures, 10 ** 9)
+     store.fresh()
+-    methods, edges = collections.defaultdict(dict), collections.defaultdict(lambda: collections.defaultdict(set))
+-    for line in open(graph):
+-        r = line.rstrip("\n").split("\t")
+-        if r[0] == "M":
+-            methods[r[1]][r[2]] = (r[3], r[4].split(f"/src/{r[1]}/")[-1], int(r[5]), int(r[6]))
++    methods, edges = read_joern(graph)
++    cohort = set(args.cases_file.read_text(encoding="utf-8").split()) if args.cases_file else set(store.bugs)
++    cases = {}
++    totals = collections.Counter(observed_cases=0, missing_cases=0, empty_cases=0, observed=0, common=0)
++    for name in ("own", "joern"):
++        for metric in ("hits", "common_hits", "misses", "unknown", "extra", "unresolved_predictions"):
++            totals[name + "_" + metric] = 0
++    totals["duplicates"] = 0
++    for case in sorted(cohort):
++        fixture = store.bug(case) if case in store.bugs else {}
++        if fixture.get("edges") is None:
++            status, counts = "missing", {}
++        elif not isinstance(fixture["edges"], list):
++            raise ValueError(f"{case}: invalid oracle edge list")
++        elif not fixture["edges"]:
++            status, counts = "empty", {}
+         else:
+-            edges[r[1]][r[2]].add(r[3])
+-    out, kinds = [], collections.Counter()
+-    for bug in sorted(methods):
+-        x = bench.opened(store, bug)
+-        snap, graph = x.snap, x.graph
+-        by_file = collections.defaultdict(list)
+-        for m in range(snap.n):
+-            by_file[snap.path(m)].append(m)
+-        mine = {}
+-        for i, (name, path, a, b) in methods[bug].items():
+-            here = by_file.get(path, ())
+-            same = [m for m in here if snap.m(m)[M_NAME] == name and snap.m(m)[M_START] - 3 <= a <= snap.m(m)[M_END]]
+-            if same:
+-                mine[i] = min(same, key=lambda m: abs(snap.m(m)[M_START] - a))
+-            elif "lambda" in name:
+-                inside = [m for m in here if snap.m(m)[M_START] <= a <= snap.m(m)[M_END]]
+-                if inside:
+-                    mine[i] = max(inside, key=lambda m: snap.m(m)[M_START])
+-        got = collections.defaultdict(set)
+-        for i, u in mine.items():
+-            front, seen = [i], {i}
+-            for _ in range(4):                                   # through methods without a text of their own, for example a default constructor
+-                later = []
+-                for j in front:
+-                    for t in edges[bug].get(j, ()):
+-                        if t in mine:
+-                            got[u].add(mine[t])
+-                        elif t not in seen:
+-                            seen.add(t)
+-                            later.append(t)
+-                front = later
+-        real = [e for e in x.real if graph.can_call(*e) or not bench.through_test(x, *e)]
+-        row = collections.Counter(bug=1)
+-        for u, v in real:
+-            direct = snap.m(v)[M_NAME] in {c[0] for m in [u] + graph.implicit.get(u, []) for c in snap.m(m)[M_CALLS]}
+-            kind = "written in the caller" if direct else "made by a library or the language"
+-            row[kind] += 1
+-            row[kind, "joern"] += v in got[u]
+-            row[kind, "this graph"] += graph.can_call(u, v)
+-            if direct and v not in got[u]:
+-                kinds[f"{x.label(u)} -> {x.label(v)} ({bug})"] += 1
+-        row["methods"], row["methods found by joern"], row["edges joern"] = snap.n, len(set(mine.values())), sum(map(len, got.values()))
+-        out.append((bug, row, round(x.built, 1)))
+-        print(bug, {str(k): v for k, v in row.items() if k != "bug"}, "built in", round(x.built, 1), "s", flush=True)
+-    total = sum((r for _, r, _ in out), collections.Counter())
+-    print("bugs", total["bug"])
+-    for kind in ("written in the caller", "made by a library or the language"):
+-        print(f"calls {kind}: {total[kind]}, in the graph of Joern {total[kind, 'joern']}, in this graph {total[kind, 'this graph']}")
+-    print("examples that Joern does not have:", *list(kinds)[:40], sep="\n   ")
+-    Path("calls.json").write_text(json.dumps([(b, {str(k): v for k, v in r.items()}, s) for b, r, s in out]))
++            status = "observed"
++            x = bench.opened(store, case)
++            snap = x.snap
++            own = {m: (snap.path(m), snap.m(m)[M_START], snap.m(m)[M_NAME]) for m in range(snap.n)}
++            counts = score(fixture, {
++                "own": (own, lambda u: own_targets(x.graph, u)),
++                "joern": (methods[case], lambda u: joern_targets(methods[case], edges[case], u)),
++            })
++        cases[case] = dict(status=status, **counts)
++        totals[status + "_cases"] += 1
++        totals.update(counts)
++    report = dict(schema="joern.calls.v2", cases=cases, totals=totals)
++    Path("calls.v2.json").write_text(json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8")
++    print("oracle cases:", {s: totals[s + "_cases"] for s in ("observed", "empty", "missing")})
++    for name in ("own", "joern"):
++        print(name, "all observed", fraction(totals[name + "_hits"], totals["observed"]),
++              "both mapped", fraction(totals[name + "_common_hits"], totals["common"]),
++              "unknown", totals[name + "_unknown"], "extra", totals[name + "_extra"],
++              "unresolved predictions", totals[name + "_unresolved_predictions"])
+
+
+ if __name__ == "__main__":
