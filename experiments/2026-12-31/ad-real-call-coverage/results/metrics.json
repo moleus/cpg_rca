@@ -1,0 +1,634 @@
+{
+  "abstract_override_pairs": 3,
+  "census": {
+    "alignment": {
+      "receiver_chain": 32,
+      "unique": 804
+    },
+    "by_kind": {
+      "abstract": 1,
+      "concrete": 410,
+      "external": 425
+    },
+    "dispatch": {
+      "abstract_virtual_unknown": 1,
+      "concrete_fixed": 118,
+      "concrete_virtual_unknown": 292,
+      "external_fixed": 257,
+      "external_virtual_unknown": 168
+    },
+    "internal": 411,
+    "policies": {
+      "binding": {
+        "abstract_hits": 0,
+        "ambiguous": 3,
+        "concrete_hits": 21,
+        "external_internal_pairs": 4,
+        "external_sites_with_internal_candidates": 2,
+        "fixed_internal_hits": 2,
+        "internal_hits": 21,
+        "pairs": 27,
+        "virtual_internal_hits": 19
+      },
+      "concrete": {
+        "abstract_hits": 0,
+        "ambiguous": 1,
+        "concrete_hits": 410,
+        "external_internal_pairs": 0,
+        "external_sites_with_internal_candidates": 0,
+        "fixed_internal_hits": 118,
+        "internal_hits": 410,
+        "pairs": 412,
+        "virtual_internal_hits": 292
+      },
+      "direct": {
+        "abstract_hits": 1,
+        "ambiguous": 1,
+        "concrete_hits": 410,
+        "external_internal_pairs": 0,
+        "external_sites_with_internal_candidates": 0,
+        "fixed_internal_hits": 118,
+        "internal_hits": 411,
+        "pairs": 412,
+        "virtual_internal_hits": 293
+      },
+      "lookup": {
+        "abstract_hits": 1,
+        "ambiguous": 0,
+        "concrete_hits": 410,
+        "external_internal_pairs": 0,
+        "external_sites_with_internal_candidates": 0,
+        "fixed_internal_hits": 118,
+        "internal_hits": 411,
+        "pairs": 411,
+        "virtual_internal_hits": 293
+      },
+      "union": {
+        "abstract_hits": 0,
+        "ambiguous": 3,
+        "concrete_hits": 410,
+        "external_internal_pairs": 4,
+        "external_sites_with_internal_candidates": 2,
+        "fixed_internal_hits": 118,
+        "internal_hits": 410,
+        "pairs": 416,
+        "virtual_internal_hits": 292
+      }
+    },
+    "sites": 836,
+    "unresolved": 0
+  },
+  "graph": {
+    "all_native": 2423,
+    "binding_nodes": 712,
+    "binding_out_edges": 0,
+    "call_nodes": 2420,
+    "declarations_mapped": 254,
+    "duplicate_method_full_names_all": 0,
+    "duplicate_method_full_names_index": 0,
+    "edges": 78254,
+    "external_methods": 133,
+    "internal_abstract": 3,
+    "internal_ordinary": 254,
+    "local_generated_methods": 50,
+    "methods": 437,
+    "nodes": 11666,
+    "ordinary_cpg_sites": 866,
+    "ordinary_native_duplicates": 0,
+    "ordinary_native_edges": 869,
+    "ordinary_native_external": 455,
+    "ordinary_native_self": 0,
+    "ordinary_no_native": 0,
+    "ordinary_unresolved_field": 0,
+    "ordinary_without_internal_lookup": 455,
+    "overlays": "base;controlflow;typerel;callgraph;dataflowOss"
+  },
+  "oracle": {
+    "all_by_kind": {
+      "abstract": 1,
+      "concrete": 418,
+      "external": 426
+    },
+    "all_invocations": 845,
+    "outside_by_kind": {
+      "concrete": 8,
+      "external": 1
+    },
+    "outside_ordinary_method": {
+      "-": 2,
+      "<init>": 7
+    },
+    "unpaired_cpg": 30,
+    "unpaired_cpg_by_name": {
+      "hasNext": 10,
+      "iterator": 10,
+      "next": 10
+    },
+    "unpaired_with_internal_candidates": 0
+  },
+  "projections": {
+    "1": {
+      "binding": {
+        "abstract_override_hits": 1,
+        "abstract_pairs": 0,
+        "ambiguous": 0,
+        "budget": 1,
+        "distinct_before_cap": 30,
+        "distinct_targets": 11,
+        "duplicate_site_target_events": 42,
+        "edges_vs_lookup": {
+          "added": 3,
+          "dropped": 314
+        },
+        "incident_methods": 15,
+        "method_edges": 19,
+        "method_vertices": 254,
+        "nonempty": 24,
+        "pairs_vs_concrete": {
+          "added": 2,
+          "dropped": 389
+        },
+        "pairs_vs_lookup": {
+          "added": 3,
+          "dropped": 390
+        },
+        "parallel_site_pairs_collapsed": 5,
+        "site_target_pairs": 24,
+        "sites": 866
+      },
+      "concrete": {
+        "abstract_override_hits": 1,
+        "abstract_pairs": 0,
+        "ambiguous": 0,
+        "budget": 1,
+        "distinct_before_cap": 413,
+        "distinct_targets": 153,
+        "duplicate_site_target_events": 0,
+        "edges_vs_lookup": {
+          "added": 1,
+          "dropped": 1
+        },
+        "incident_methods": 196,
+        "method_edges": 330,
+        "method_vertices": 254,
+        "nonempty": 411,
+        "pairs_vs_concrete": {
+          "added": 0,
+          "dropped": 0
+        },
+        "pairs_vs_lookup": {
+          "added": 1,
+          "dropped": 1
+        },
+        "parallel_site_pairs_collapsed": 81,
+        "site_target_pairs": 411,
+        "sites": 866
+      },
+      "direct": {
+        "abstract_override_hits": 0,
+        "abstract_pairs": 1,
+        "ambiguous": 0,
+        "budget": 1,
+        "distinct_before_cap": 414,
+        "distinct_targets": 153,
+        "duplicate_site_target_events": 0,
+        "edges_vs_lookup": {
+          "added": 0,
+          "dropped": 0
+        },
+        "incident_methods": 196,
+        "method_edges": 330,
+        "method_vertices": 254,
+        "nonempty": 411,
+        "pairs_vs_concrete": {
+          "added": 1,
+          "dropped": 1
+        },
+        "pairs_vs_lookup": {
+          "added": 0,
+          "dropped": 0
+        },
+        "parallel_site_pairs_collapsed": 81,
+        "site_target_pairs": 411,
+        "sites": 866
+      },
+      "lookup": {
+        "abstract_override_hits": 0,
+        "abstract_pairs": 1,
+        "ambiguous": 0,
+        "budget": 1,
+        "distinct_before_cap": 411,
+        "distinct_targets": 153,
+        "duplicate_site_target_events": 0,
+        "edges_vs_lookup": {
+          "added": 0,
+          "dropped": 0
+        },
+        "incident_methods": 196,
+        "method_edges": 330,
+        "method_vertices": 254,
+        "nonempty": 411,
+        "pairs_vs_concrete": {
+          "added": 1,
+          "dropped": 1
+        },
+        "pairs_vs_lookup": {
+          "added": 0,
+          "dropped": 0
+        },
+        "parallel_site_pairs_collapsed": 81,
+        "site_target_pairs": 411,
+        "sites": 866
+      },
+      "union": {
+        "abstract_override_hits": 1,
+        "abstract_pairs": 0,
+        "ambiguous": 0,
+        "budget": 1,
+        "distinct_before_cap": 419,
+        "distinct_targets": 154,
+        "duplicate_site_target_events": 66,
+        "edges_vs_lookup": {
+          "added": 3,
+          "dropped": 1
+        },
+        "incident_methods": 196,
+        "method_edges": 332,
+        "method_vertices": 254,
+        "nonempty": 413,
+        "pairs_vs_concrete": {
+          "added": 2,
+          "dropped": 0
+        },
+        "pairs_vs_lookup": {
+          "added": 3,
+          "dropped": 1
+        },
+        "parallel_site_pairs_collapsed": 81,
+        "site_target_pairs": 413,
+        "sites": 866
+      }
+    },
+    "2": {
+      "binding": {
+        "abstract_override_hits": 2,
+        "abstract_pairs": 0,
+        "ambiguous": 3,
+        "budget": 2,
+        "distinct_before_cap": 30,
+        "distinct_targets": 13,
+        "duplicate_site_target_events": 42,
+        "edges_vs_lookup": {
+          "added": 6,
+          "dropped": 314
+        },
+        "incident_methods": 17,
+        "method_edges": 22,
+        "method_vertices": 254,
+        "nonempty": 24,
+        "pairs_vs_concrete": {
+          "added": 4,
+          "dropped": 389
+        },
+        "pairs_vs_lookup": {
+          "added": 6,
+          "dropped": 390
+        },
+        "parallel_site_pairs_collapsed": 5,
+        "site_target_pairs": 27,
+        "sites": 866
+      },
+      "concrete": {
+        "abstract_override_hits": 2,
+        "abstract_pairs": 0,
+        "ambiguous": 1,
+        "budget": 2,
+        "distinct_before_cap": 413,
+        "distinct_targets": 154,
+        "duplicate_site_target_events": 0,
+        "edges_vs_lookup": {
+          "added": 2,
+          "dropped": 1
+        },
+        "incident_methods": 196,
+        "method_edges": 331,
+        "method_vertices": 254,
+        "nonempty": 411,
+        "pairs_vs_concrete": {
+          "added": 0,
+          "dropped": 0
+        },
+        "pairs_vs_lookup": {
+          "added": 2,
+          "dropped": 1
+        },
+        "parallel_site_pairs_collapsed": 81,
+        "site_target_pairs": 412,
+        "sites": 866
+      },
+      "direct": {
+        "abstract_override_hits": 1,
+        "abstract_pairs": 1,
+        "ambiguous": 1,
+        "budget": 2,
+        "distinct_before_cap": 414,
+        "distinct_targets": 154,
+        "duplicate_site_target_events": 0,
+        "edges_vs_lookup": {
+          "added": 1,
+          "dropped": 0
+        },
+        "incident_methods": 197,
+        "method_edges": 331,
+        "method_vertices": 254,
+        "nonempty": 411,
+        "pairs_vs_concrete": {
+          "added": 1,
+          "dropped": 1
+        },
+        "pairs_vs_lookup": {
+          "added": 1,
+          "dropped": 0
+        },
+        "parallel_site_pairs_collapsed": 81,
+        "site_target_pairs": 412,
+        "sites": 866
+      },
+      "lookup": {
+        "abstract_override_hits": 0,
+        "abstract_pairs": 1,
+        "ambiguous": 0,
+        "budget": 2,
+        "distinct_before_cap": 411,
+        "distinct_targets": 153,
+        "duplicate_site_target_events": 0,
+        "edges_vs_lookup": {
+          "added": 0,
+          "dropped": 0
+        },
+        "incident_methods": 196,
+        "method_edges": 330,
+        "method_vertices": 254,
+        "nonempty": 411,
+        "pairs_vs_concrete": {
+          "added": 1,
+          "dropped": 2
+        },
+        "pairs_vs_lookup": {
+          "added": 0,
+          "dropped": 0
+        },
+        "parallel_site_pairs_collapsed": 81,
+        "site_target_pairs": 411,
+        "sites": 866
+      },
+      "union": {
+        "abstract_override_hits": 2,
+        "abstract_pairs": 0,
+        "ambiguous": 3,
+        "budget": 2,
+        "distinct_before_cap": 419,
+        "distinct_targets": 156,
+        "duplicate_site_target_events": 66,
+        "edges_vs_lookup": {
+          "added": 6,
+          "dropped": 1
+        },
+        "incident_methods": 196,
+        "method_edges": 335,
+        "method_vertices": 254,
+        "nonempty": 413,
+        "pairs_vs_concrete": {
+          "added": 4,
+          "dropped": 0
+        },
+        "pairs_vs_lookup": {
+          "added": 6,
+          "dropped": 1
+        },
+        "parallel_site_pairs_collapsed": 81,
+        "site_target_pairs": 416,
+        "sites": 866
+      }
+    },
+    "all": {
+      "binding": {
+        "abstract_override_hits": 3,
+        "abstract_pairs": 0,
+        "ambiguous": 3,
+        "budget": null,
+        "distinct_before_cap": 30,
+        "distinct_targets": 15,
+        "duplicate_site_target_events": 42,
+        "edges_vs_lookup": {
+          "added": 9,
+          "dropped": 314
+        },
+        "incident_methods": 19,
+        "method_edges": 25,
+        "method_vertices": 254,
+        "nonempty": 24,
+        "pairs_vs_concrete": {
+          "added": 6,
+          "dropped": 389
+        },
+        "pairs_vs_lookup": {
+          "added": 9,
+          "dropped": 390
+        },
+        "parallel_site_pairs_collapsed": 5,
+        "site_target_pairs": 30,
+        "sites": 866
+      },
+      "concrete": {
+        "abstract_override_hits": 3,
+        "abstract_pairs": 0,
+        "ambiguous": 1,
+        "budget": null,
+        "distinct_before_cap": 413,
+        "distinct_targets": 155,
+        "duplicate_site_target_events": 0,
+        "edges_vs_lookup": {
+          "added": 3,
+          "dropped": 1
+        },
+        "incident_methods": 196,
+        "method_edges": 332,
+        "method_vertices": 254,
+        "nonempty": 411,
+        "pairs_vs_concrete": {
+          "added": 0,
+          "dropped": 0
+        },
+        "pairs_vs_lookup": {
+          "added": 3,
+          "dropped": 1
+        },
+        "parallel_site_pairs_collapsed": 81,
+        "site_target_pairs": 413,
+        "sites": 866
+      },
+      "direct": {
+        "abstract_override_hits": 3,
+        "abstract_pairs": 1,
+        "ambiguous": 1,
+        "budget": null,
+        "distinct_before_cap": 414,
+        "distinct_targets": 156,
+        "duplicate_site_target_events": 0,
+        "edges_vs_lookup": {
+          "added": 3,
+          "dropped": 0
+        },
+        "incident_methods": 197,
+        "method_edges": 333,
+        "method_vertices": 254,
+        "nonempty": 411,
+        "pairs_vs_concrete": {
+          "added": 1,
+          "dropped": 0
+        },
+        "pairs_vs_lookup": {
+          "added": 3,
+          "dropped": 0
+        },
+        "parallel_site_pairs_collapsed": 81,
+        "site_target_pairs": 414,
+        "sites": 866
+      },
+      "lookup": {
+        "abstract_override_hits": 0,
+        "abstract_pairs": 1,
+        "ambiguous": 0,
+        "budget": null,
+        "distinct_before_cap": 411,
+        "distinct_targets": 153,
+        "duplicate_site_target_events": 0,
+        "edges_vs_lookup": {
+          "added": 0,
+          "dropped": 0
+        },
+        "incident_methods": 196,
+        "method_edges": 330,
+        "method_vertices": 254,
+        "nonempty": 411,
+        "pairs_vs_concrete": {
+          "added": 1,
+          "dropped": 3
+        },
+        "pairs_vs_lookup": {
+          "added": 0,
+          "dropped": 0
+        },
+        "parallel_site_pairs_collapsed": 81,
+        "site_target_pairs": 411,
+        "sites": 866
+      },
+      "union": {
+        "abstract_override_hits": 3,
+        "abstract_pairs": 0,
+        "ambiguous": 3,
+        "budget": null,
+        "distinct_before_cap": 419,
+        "distinct_targets": 158,
+        "duplicate_site_target_events": 66,
+        "edges_vs_lookup": {
+          "added": 9,
+          "dropped": 1
+        },
+        "incident_methods": 197,
+        "method_edges": 338,
+        "method_vertices": 254,
+        "nonempty": 413,
+        "pairs_vs_concrete": {
+          "added": 6,
+          "dropped": 0
+        },
+        "pairs_vs_lookup": {
+          "added": 9,
+          "dropped": 1
+        },
+        "parallel_site_pairs_collapsed": 81,
+        "site_target_pairs": 419,
+        "sites": 866
+      }
+    }
+  },
+  "sample": {
+    "alignment": {
+      "receiver_chain": 1,
+      "unique": 127
+    },
+    "by_kind": {
+      "concrete": 72,
+      "external": 56
+    },
+    "dispatch": {
+      "concrete_fixed": 23,
+      "concrete_virtual_unknown": 49,
+      "external_fixed": 24,
+      "external_virtual_unknown": 32
+    },
+    "internal": 72,
+    "policies": {
+      "binding": {
+        "abstract_hits": 0,
+        "ambiguous": 0,
+        "concrete_hits": 5,
+        "external_internal_pairs": 0,
+        "external_sites_with_internal_candidates": 0,
+        "fixed_internal_hits": 0,
+        "internal_hits": 5,
+        "pairs": 5,
+        "virtual_internal_hits": 5
+      },
+      "concrete": {
+        "abstract_hits": 0,
+        "ambiguous": 0,
+        "concrete_hits": 72,
+        "external_internal_pairs": 0,
+        "external_sites_with_internal_candidates": 0,
+        "fixed_internal_hits": 23,
+        "internal_hits": 72,
+        "pairs": 72,
+        "virtual_internal_hits": 49
+      },
+      "direct": {
+        "abstract_hits": 0,
+        "ambiguous": 0,
+        "concrete_hits": 72,
+        "external_internal_pairs": 0,
+        "external_sites_with_internal_candidates": 0,
+        "fixed_internal_hits": 23,
+        "internal_hits": 72,
+        "pairs": 72,
+        "virtual_internal_hits": 49
+      },
+      "lookup": {
+        "abstract_hits": 0,
+        "ambiguous": 0,
+        "concrete_hits": 72,
+        "external_internal_pairs": 0,
+        "external_sites_with_internal_candidates": 0,
+        "fixed_internal_hits": 23,
+        "internal_hits": 72,
+        "pairs": 72,
+        "virtual_internal_hits": 49
+      },
+      "union": {
+        "abstract_hits": 0,
+        "ambiguous": 0,
+        "concrete_hits": 72,
+        "external_internal_pairs": 0,
+        "external_sites_with_internal_candidates": 0,
+        "fixed_internal_hits": 23,
+        "internal_hits": 72,
+        "pairs": 72,
+        "virtual_internal_hits": 49
+      }
+    },
+    "sites": 128,
+    "unresolved": 0
+  },
+  "sample_seed": "ad-2026-12-31"
+}

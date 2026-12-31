@@ -1,0 +1,22 @@
+test_binding_requires_dynamic_dispatch (__main__.ProjectionTests.test_binding_requires_dynamic_dispatch) ... ok
+test_binding_requires_signature (__main__.ProjectionTests.test_binding_requires_signature) ... ok
+test_collision_never_substitutes_another_id_for_native_edge (__main__.ProjectionTests.test_collision_never_substitutes_another_id_for_native_edge) ... ok
+test_drop_self_abstract_duplicates (__main__.ProjectionTests.test_drop_self_abstract_duplicates) ... ok
+test_no_padding_from_field (__main__.ProjectionTests.test_no_padding_from_field) ... ok
+test_prefer_declaration (__main__.ProjectionTests.test_prefer_declaration) ... ok
+test_receiver_chain_and_ambiguous_siblings (__main__.ProjectionTests.test_receiver_chain_and_ambiguous_siblings) ... ok
+test_sampling_invariant_to_walk_order (__main__.ProjectionTests.test_sampling_invariant_to_walk_order) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.052s
+
+OK
+e81a871025cd2dd5bc1d3b473c3c495533e7b8f4
+23 Java inputs and Apache-2.0 license matched tagged source
+Two Joern builds, two importer runs, identical metrics.json 2b390115300eb646478a4a5047cf391420f59adfa139a2ac660dadb8ad02c712
+Two Joern builds, two importer runs, identical sample.md 69b6ebfffacad5395676ede99052d8a3f39dfefe6457f99eac86e30c3132a531
+study {'loader_seconds': 267.71, 'dot_bytes': 7048223, 'nodes': 11666, 'edges': 78254, 'native_edges': 2423, 'native_unique': 2423}
+pilot {'loader_seconds': 280.324, 'dot_bytes': 7048217, 'nodes': 11666, 'edges': 78254, 'native_edges': 2423, 'native_unique': 2423}
+Source link targets within pinned files: 10 README.md
+Source link targets within pinned files: 204 results/sample.md
+Static census, sample and abstract override checks passed

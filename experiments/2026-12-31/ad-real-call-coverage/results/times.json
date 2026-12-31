@@ -1,0 +1,30 @@
+{
+  "parse": {
+    "elapsed_seconds": 26.497,
+    "max_rss_KiB": 598356,
+    "exit": 0
+  },
+  "export": {
+    "elapsed_seconds": 5.712,
+    "max_rss_KiB": 202448,
+    "exit": 0
+  },
+  "ingest": {
+    "elapsed_seconds": 269.97,
+    "max_rss_KiB": 203628,
+    "exit": 0
+  },
+  "loader": {
+    "loader_seconds": 267.71,
+    "dot_bytes": 7048223,
+    "nodes": 11666,
+    "edges": 78254,
+    "native_edges": 2423,
+    "native_unique": 2423
+  },
+  "score": {
+    "elapsed_seconds": 2.091,
+    "max_rss_KiB": 106328,
+    "exit": 0
+  }
+}
