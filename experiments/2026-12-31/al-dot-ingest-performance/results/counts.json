@@ -1,0 +1,26 @@
+{
+  "chain": {
+    "base": {
+      "called": 14667,
+      "advanced": 0,
+      "graph_sha256": "940f610d6abeac6a50a05e330f3d2ce74eae2a693736fa67c84f6910400ecc44"
+    },
+    "patched": {
+      "called": 0,
+      "advanced": 0,
+      "graph_sha256": "940f610d6abeac6a50a05e330f3d2ce74eae2a693736fa67c84f6910400ecc44"
+    }
+  },
+  "grid": {
+    "base": {
+      "called": 18542,
+      "advanced": 24,
+      "graph_sha256": "3632b71b6c39f2e8c15db56112cb92da125a9a1d3f32a85dd84a48d8c6e38c4d"
+    },
+    "patched": {
+      "called": 24,
+      "advanced": 24,
+      "graph_sha256": "3632b71b6c39f2e8c15db56112cb92da125a9a1d3f32a85dd84a48d8c6e38c4d"
+    }
+  }
+}

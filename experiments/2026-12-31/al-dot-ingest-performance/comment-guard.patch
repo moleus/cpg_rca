@@ -1,0 +1,39 @@
+--- a/builder.py
++++ b/builder.py
+@@ -1,0 +2,2 @@
++import copy
++import functools
+@@ -3,0 +6 @@
++import re
+@@ -23,0 +27,28 @@
++@functools.cache
++def _dot_grammar():
++    # Keep pydot's shared parser untouched. Opt tests this sentinel by identity.
++    import pyparsing as pp
++    from pydot.dot_parser import GraphParser
++
++    missing = pp.Opt(pp.Empty()).defaultValue
++    grammar = copy.deepcopy(GraphParser.parser, {id(missing): missing})
++    possible_comment = re.compile(r"[ \t\r\n]*[/#]").match
++    for term in grammar.visit_all():
++        if term.ignoreExprs:
++            def skip(text, pos, original=term._skipIgnorables):
++                return original(text, pos) if possible_comment(text, pos) else pos
++            term._skipIgnorables = skip
++    return grammar
++
++
++def _dot_graphs(text):
++    import pyparsing as pp
++
++    if (pydot.__version__, pp.__version__) == ("4.0.1", "3.3.2"):
++        try:
++            return list(_dot_grammar().parse_string(text))
++        except pp.ParseException:
++            pass  # Delegate pydot's diagnostic output and failure handling.
++    return pydot.graph_from_dot_data(text)
++
++
+@@ -27 +58 @@
+-    graphs = pydot.graph_from_dot_data(dot_text)
++    graphs = _dot_graphs(dot_text)
