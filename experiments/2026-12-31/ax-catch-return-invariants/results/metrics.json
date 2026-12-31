@@ -1,0 +1,1504 @@
+{
+  "audit": {
+    "checks": {
+      "bare": [
+        [
+          "catch",
+          "",
+          "174"
+        ],
+        [
+          "normal",
+          "",
+          ""
+        ]
+      ],
+      "branch": [
+        [
+          "65",
+          "terminal"
+        ],
+        [
+          "68",
+          "catch"
+        ],
+        [
+          "68",
+          "finally"
+        ],
+        [
+          "68",
+          "terminal"
+        ],
+        [
+          "71",
+          "terminal"
+        ]
+      ],
+      "collapsed_copies_equal_graphs": 51,
+      "cut_direct_catch_reachable": false,
+      "default_equal_roots": 17,
+      "direct": [
+        [
+          "32",
+          "catch"
+        ],
+        [
+          "32",
+          "terminal"
+        ],
+        [
+          "35",
+          "terminal"
+        ]
+      ],
+      "duplicate": [
+        [
+          "untyped",
+          "FALSE",
+          ""
+        ],
+        [
+          "untyped",
+          "TRUE",
+          ""
+        ]
+      ],
+      "identical_raw_edge_invariant": true,
+      "removed_shortcuts_equal_graphs": 51,
+      "repeated_cfg_projections": {
+        "bare": [
+          [
+            "CALL",
+            "METHOD_RETURN"
+          ],
+          [
+            "RETURN",
+            "METHOD_RETURN"
+          ]
+        ],
+        "direct": [
+          [
+            "CALL",
+            "METHOD_RETURN"
+          ],
+          [
+            "RETURN",
+            "METHOD_RETURN"
+          ]
+        ],
+        "mismatch": [
+          [
+            "CALL",
+            "METHOD_RETURN"
+          ],
+          [
+            "RETURN",
+            "METHOD_RETURN"
+          ]
+        ],
+        "safe": [
+          [
+            "CALL",
+            "METHOD_RETURN"
+          ],
+          [
+            "RETURN",
+            "METHOD_RETURN"
+          ]
+        ],
+        "twins": [
+          [
+            "CALL",
+            "METHOD_RETURN"
+          ],
+          [
+            "RETURN",
+            "METHOD_RETURN"
+          ]
+        ],
+        "two": [
+          [
+            "CALL",
+            "METHOD_RETURN"
+          ],
+          [
+            "RETURN",
+            "METHOD_RETURN"
+          ]
+        ]
+      },
+      "twins": [
+        [
+          "catch",
+          "",
+          "183"
+        ],
+        [
+          "catch",
+          "",
+          "185"
+        ],
+        [
+          "normal",
+          "",
+          ""
+        ]
+      ]
+    },
+    "counts": {
+      "base": {
+        "cloned_cleanup": 0,
+        "parallel_if_untyped": 0,
+        "post_merge_edges": 77,
+        "post_prune_edges": 57,
+        "pre_merge_returns": 54,
+        "pruned_nonreturn": 19,
+        "raw_repeat_pairs": 9,
+        "reachable_nonreturn_lost": 19,
+        "removed_catch": 13,
+        "removed_finally": 8,
+        "removed_terminal": 37,
+        "same_anchor_projection": 6,
+        "same_anchor_to_RET": 6,
+        "untyped": 57
+      },
+      "off": {
+        "cloned_cleanup": 0,
+        "parallel_if_untyped": 0,
+        "post_merge_edges": 77,
+        "post_prune_edges": 57,
+        "pre_merge_returns": 54,
+        "pruned_nonreturn": 19,
+        "reachable_nonreturn_lost": 19,
+        "untyped": 57
+      },
+      "on": {
+        "catch": 14,
+        "cloned_cleanup": 2,
+        "finally": 14,
+        "normal": 66,
+        "parallel_if_untyped": 3,
+        "post_merge_edges": 111,
+        "post_prune_edges": 110,
+        "pre_merge_returns": 35,
+        "pruned_nonreturn": 0,
+        "reachable_nonreturn_lost": 0,
+        "untyped": 16
+      },
+      "typed": {
+        "catch": 14,
+        "cloned_cleanup": 0,
+        "finally": 9,
+        "normal": 73,
+        "parallel_if_untyped": 3,
+        "post_merge_edges": 112,
+        "post_prune_edges": 112,
+        "pre_merge_returns": 40,
+        "pruned_nonreturn": 0,
+        "reachable_nonreturn_lost": 0,
+        "untyped": 16
+      }
+    }
+  },
+  "cases": {
+    "comparison": {
+      "base": {
+        "changed_method_count": 0,
+        "changed_roots": [],
+        "edges": 91,
+        "files": 37,
+        "handlers": 0,
+        "identical_files": 37,
+        "nodes": 85,
+        "ordered_roots_and_methods_sha256": "a405b6b4928ed555a3b65bfdd8db6cac35ae51d6cc6de859267189b0d443eb9b",
+        "roots": 17
+      },
+      "off": {
+        "changed_method_count": 0,
+        "changed_roots": [],
+        "edges": 91,
+        "files": 37,
+        "handlers": 0,
+        "identical_files": 37,
+        "nodes": 85,
+        "ordered_roots_and_methods_sha256": "a405b6b4928ed555a3b65bfdd8db6cac35ae51d6cc6de859267189b0d443eb9b",
+        "roots": 17
+      },
+      "on": {
+        "changed_method_count": 14,
+        "changed_roots": [
+          "bare",
+          "bounded",
+          "branch",
+          "cleanup",
+          "combined",
+          "direct",
+          "mismatch",
+          "nested",
+          "noThrow",
+          "override",
+          "retry",
+          "safe",
+          "twins",
+          "two"
+        ],
+        "edges": 144,
+        "files": 37,
+        "handlers": 22,
+        "identical_files": 22,
+        "nodes": 124,
+        "ordered_roots_and_methods_sha256": "a405b6b4928ed555a3b65bfdd8db6cac35ae51d6cc6de859267189b0d443eb9b",
+        "roots": 17
+      },
+      "typed": {
+        "changed_method_count": 14,
+        "changed_roots": [
+          "bare",
+          "bounded",
+          "branch",
+          "cleanup",
+          "combined",
+          "direct",
+          "mismatch",
+          "nested",
+          "noThrow",
+          "override",
+          "retry",
+          "safe",
+          "twins",
+          "two"
+        ],
+        "edges": 146,
+        "files": 37,
+        "handlers": 22,
+        "identical_files": 22,
+        "nodes": 118,
+        "ordered_roots_and_methods_sha256": "a405b6b4928ed555a3b65bfdd8db6cac35ae51d6cc6de859267189b0d443eb9b",
+        "roots": 17
+      }
+    },
+    "dot_sha256": "622b1d8fc05e541f196342b564f6678b2051e5982f07f7113f0b7e35af46388c",
+    "sorted_lines_sha256": "af59ea0baf88c1cbfe3f4aba29fdc9a68058c6d97e4518efdd01a11107b7af98"
+  },
+  "cli": {
+    "comparison": {
+      "base": {
+        "changed_method_count": 0,
+        "changed_roots": [],
+        "edges": 3228,
+        "files": 89,
+        "handlers": 0,
+        "identical_files": 89,
+        "nodes": 2621,
+        "ordered_roots_and_methods_sha256": "01598e89ff8a93692ff519fd7e000c844139028f371e41ecf1fa3504eb2381db",
+        "roots": 43
+      },
+      "off": {
+        "changed_method_count": 0,
+        "changed_roots": [],
+        "edges": 3228,
+        "files": 89,
+        "handlers": 0,
+        "identical_files": 89,
+        "nodes": 2621,
+        "ordered_roots_and_methods_sha256": "01598e89ff8a93692ff519fd7e000c844139028f371e41ecf1fa3504eb2381db",
+        "roots": 43
+      },
+      "on": {
+        "changed_method_count": 8,
+        "changed_roots": [
+          "getOptionObject",
+          "getParsedOptionValue",
+          "parse",
+          "parse__1",
+          "parse__2",
+          "parse__3",
+          "parse__4"
+        ],
+        "edges": 3275,
+        "files": 89,
+        "handlers": 9,
+        "identical_files": 81,
+        "nodes": 2657,
+        "ordered_roots_and_methods_sha256": "01598e89ff8a93692ff519fd7e000c844139028f371e41ecf1fa3504eb2381db",
+        "roots": 43
+      }
+    },
+    "dot_sha256": "04d16c2399d54ee2680bf75c7d97665ac8728169424eaab5eac4853760e8ff36",
+    "sorted_lines_sha256": "045cfd710c5af69c452c23e760bae306fba88d52152d3089a1059994b357f909"
+  },
+  "commons_owner": {
+    "base": {
+      "accepted": 2,
+      "handler_edges": 0,
+      "owner_id": "107374182422",
+      "owner_traces": [
+        "normal"
+      ],
+      "runs": 4,
+      "site": "30064771147",
+      "wrapper_transitions": 0
+    },
+    "off": {
+      "accepted": 2,
+      "handler_edges": 0,
+      "owner_id": "107374182422",
+      "owner_traces": [
+        "normal"
+      ],
+      "runs": 4,
+      "site": "30064771147",
+      "wrapper_transitions": 0
+    },
+    "on": {
+      "accepted": 4,
+      "handler_edges": 1,
+      "owner_id": "107374182422",
+      "owner_traces": [
+        "catch",
+        "normal"
+      ],
+      "runs": 4,
+      "site": "30064771147",
+      "wrapper_transitions": 0
+    }
+  },
+  "first_normalization": {
+    "off": {
+      "cpu_ms": [
+        33.4136,
+        87.7041,
+        16.1159,
+        65.6296,
+        128.1499,
+        27.1775,
+        34.4827,
+        15.645,
+        16.951,
+        16.251,
+        34.8344,
+        55.4133,
+        36.4521,
+        39.6018,
+        76.6121,
+        55.0007,
+        12.5031,
+        30.9132,
+        11.2425,
+        10.9148,
+        11.7059
+      ],
+      "median_ms": 33.4136,
+      "sha256": "339726dafb7af4662849ea8decb7ec0f14c6bac8710daa8f35e86ef784b980dc"
+    },
+    "on": {
+      "cpu_ms": [
+        68.8902,
+        63.4577,
+        64.9883,
+        16.436,
+        30.7983,
+        116.5528,
+        22.8126,
+        18.4846,
+        22.8394,
+        36.4269,
+        27.4681,
+        47.7852,
+        32.0485,
+        31.388,
+        73.1483,
+        148.6471,
+        18.6475,
+        15.1067,
+        10.9692,
+        11.9334,
+        17.102
+      ],
+      "median_ms": 30.7983,
+      "sha256": "127171b8409248b5db41cc2da8302939a2df8967e470638a9662c607a0f35003"
+    },
+    "typed": {
+      "cpu_ms": [
+        49.5794,
+        41.3003,
+        16.4065,
+        18.7832,
+        24.654,
+        36.1109,
+        19.7537,
+        29.3164,
+        17.4095,
+        21.1502,
+        31.6939,
+        31.1504,
+        32.7845,
+        103.9201,
+        82.4178,
+        156.925,
+        40.2302,
+        34.4599,
+        10.8729,
+        11.3062,
+        15.3205
+      ],
+      "median_ms": 31.1504,
+      "sha256": "e6c1756641c8adaf233eeddf51b2fa078b61f0a233eb2f6adffc960f5696fb7a"
+    }
+  },
+  "normalization": {
+    "off": {
+      "cpu_ms": [
+        14.5338,
+        8.6689,
+        11.8918,
+        9.4404,
+        15.0309,
+        9.7128,
+        7.8675,
+        10.6083,
+        10.1203,
+        13.1195,
+        14.1527,
+        11.5669,
+        17.1823,
+        14.0598,
+        13.2385,
+        11.6586,
+        10.5577,
+        14.5034,
+        9.8651,
+        21.0957,
+        10.8956
+      ],
+      "median_ms": 11.6586,
+      "sha256": "339726dafb7af4662849ea8decb7ec0f14c6bac8710daa8f35e86ef784b980dc"
+    },
+    "on": {
+      "cpu_ms": [
+        19.7454,
+        15.7897,
+        10.5099,
+        12.3486,
+        14.365,
+        16.7116,
+        10.0558,
+        9.7629,
+        11.8038,
+        12.7844,
+        19.3297,
+        11.8491,
+        22.4786,
+        11.2347,
+        13.3476,
+        11.2884,
+        11.1651,
+        11.7396,
+        14.1027,
+        16.0865,
+        18.9174
+      ],
+      "median_ms": 12.7844,
+      "sha256": "127171b8409248b5db41cc2da8302939a2df8967e470638a9662c607a0f35003"
+    },
+    "typed": {
+      "cpu_ms": [
+        20.5119,
+        20.9253,
+        8.6426,
+        12.7632,
+        17.6392,
+        10.6117,
+        11.8094,
+        9.8147,
+        9.2306,
+        12.3482,
+        14.0097,
+        11.6648,
+        13.8612,
+        11.4052,
+        11.0108,
+        13.1375,
+        11.1858,
+        13.7814,
+        9.3145,
+        33.5154,
+        9.1341
+      ],
+      "median_ms": 11.8094,
+      "sha256": "e6c1756641c8adaf233eeddf51b2fa078b61f0a233eb2f6adffc960f5696fb7a"
+    }
+  },
+  "pins": {
+    "fixture": "950b8926a8efbf17a9c43c5017bb2285fa67abfcc8362d409189b6b1240f2ad7",
+    "jdi": "db7c96fccb5539c91355285a3dac7c65d1d86e5ccadb040ff2f3fb76e88b8e89",
+    "jvm": "75915bc31b5766ffda3d7ab08d5b299efa2cd5fb0b718167263442b1d52be939",
+    "patch": "d8938d6a32f4c20ac5a17466abe909995402e13193f133dfe7cb408d8b562913",
+    "patched_flow": "11192c15cf9e26bd588ac793780e17163b50bf62f2cd0b1058433592f1af08a8",
+    "upstream_flow": "117784d125bd92d52c40deca2501a0e9cd2437c2e98575bbe6adebd9d04989d8"
+  },
+  "scores": {
+    "base": {
+      "bounded": {
+        "accepted": 1,
+        "exact": 0,
+        "extra": 1,
+        "matched_runs": 1,
+        "missing": 6,
+        "observed": 7,
+        "paths": 2,
+        "roots": 1,
+        "runs": 15
+      },
+      "details": {
+        "assigned": {
+          "accepted": [
+            "ASR",
+            "A[21]CR"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "ASR",
+            "A[21]CR"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "bare": {
+          "accepted": [
+            "AR"
+          ],
+          "extra": [],
+          "matched_runs": 1,
+          "missing": [
+            "A[174]R"
+          ],
+          "observed": [
+            "AR",
+            "A[174]R"
+          ],
+          "paths": 1,
+          "runs": 2
+        },
+        "bounded": {
+          "accepted": [
+            "ADR"
+          ],
+          "extra": [
+            "ABR"
+          ],
+          "matched_runs": 1,
+          "missing": [
+            "ABFR",
+            "AB[160]CFBFR",
+            "AB[160]CFB[160]CFBFR",
+            "AB[160]CFB[160]CFB[160]CFDR",
+            "AB[160]CFB[160]CFDR",
+            "AB[160]CFDR"
+          ],
+          "observed": [
+            "ABFR",
+            "AB[160]CFBFR",
+            "AB[160]CFB[160]CFBFR",
+            "AB[160]CFB[160]CFB[160]CFDR",
+            "AB[160]CFB[160]CFDR",
+            "AB[160]CFDR",
+            "ADR"
+          ],
+          "paths": 2,
+          "runs": 15
+        },
+        "branch": {
+          "accepted": [],
+          "extra": [
+            "ABR",
+            "ADR"
+          ],
+          "matched_runs": 0,
+          "missing": [
+            "ABFR",
+            "AB[69]CFR",
+            "ADFR"
+          ],
+          "observed": [
+            "ABFR",
+            "AB[69]CFR",
+            "ADFR"
+          ],
+          "paths": 2,
+          "runs": 4
+        },
+        "cleanup": {
+          "accepted": [],
+          "extra": [
+            "AR"
+          ],
+          "matched_runs": 0,
+          "missing": [
+            "AFR",
+            "AFX"
+          ],
+          "observed": [
+            "AFR",
+            "AFX"
+          ],
+          "paths": 1,
+          "runs": 2
+        },
+        "combined": {
+          "accepted": [],
+          "extra": [
+            "AR"
+          ],
+          "matched_runs": 0,
+          "missing": [
+            "AFR",
+            "A[52]CFR"
+          ],
+          "observed": [
+            "AFR",
+            "A[52]CFR"
+          ],
+          "paths": 1,
+          "runs": 2
+        },
+        "direct": {
+          "accepted": [
+            "AR"
+          ],
+          "extra": [],
+          "matched_runs": 1,
+          "missing": [
+            "A[33]CR"
+          ],
+          "observed": [
+            "AR",
+            "A[33]CR"
+          ],
+          "paths": 1,
+          "runs": 2
+        },
+        "duplicate": {
+          "accepted": [
+            "AR"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AR"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "mismatch": {
+          "accepted": [
+            "AR"
+          ],
+          "extra": [],
+          "matched_runs": 1,
+          "missing": [
+            "A[118]CR"
+          ],
+          "observed": [
+            "AR",
+            "A[118]CR"
+          ],
+          "paths": 1,
+          "runs": 2
+        },
+        "nested": {
+          "accepted": [
+            "ADR"
+          ],
+          "extra": [
+            "ABR"
+          ],
+          "matched_runs": 2,
+          "missing": [
+            "ABFR",
+            "AB[83]CFR"
+          ],
+          "observed": [
+            "ABFR",
+            "AB[83]CFR",
+            "ADR"
+          ],
+          "paths": 2,
+          "runs": 4
+        },
+        "noThrow": {
+          "accepted": [],
+          "extra": [
+            "AR"
+          ],
+          "matched_runs": 0,
+          "missing": [
+            "AFR"
+          ],
+          "observed": [
+            "AFR"
+          ],
+          "paths": 1,
+          "runs": 2
+        },
+        "override": {
+          "accepted": [],
+          "extra": [
+            "AR"
+          ],
+          "matched_runs": 0,
+          "missing": [
+            "AFR"
+          ],
+          "observed": [
+            "AFR"
+          ],
+          "paths": 1,
+          "runs": 2
+        },
+        "plain": {
+          "accepted": [
+            "ABR",
+            "ADR"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "ABR",
+            "ADR"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "retry": {
+          "accepted": [],
+          "extra": [
+            "AR"
+          ],
+          "matched_runs": 0,
+          "missing": [
+            "AFR",
+            "A[99]CFR",
+            "A[99]CF[105]ER"
+          ],
+          "observed": [
+            "AFR",
+            "A[99]CFR",
+            "A[99]CF[105]ER"
+          ],
+          "paths": 1,
+          "runs": 4
+        },
+        "safe": {
+          "accepted": [
+            "AR"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AR"
+          ],
+          "paths": 1,
+          "runs": 2
+        },
+        "twins": {
+          "accepted": [
+            "AR"
+          ],
+          "extra": [],
+          "matched_runs": 1,
+          "missing": [
+            "A[185]R"
+          ],
+          "observed": [
+            "AR",
+            "A[185]R"
+          ],
+          "paths": 1,
+          "runs": 2
+        },
+        "two": {
+          "accepted": [
+            "AR"
+          ],
+          "extra": [],
+          "matched_runs": 1,
+          "missing": [
+            "A[148]CR"
+          ],
+          "observed": [
+            "AR",
+            "A[148]CR"
+          ],
+          "paths": 1,
+          "runs": 4
+        }
+      },
+      "finite": {
+        "accepted": 12,
+        "exact": 4,
+        "extra": 8,
+        "matched_runs": 15,
+        "missing": 19,
+        "observed": 31,
+        "paths": 21,
+        "roots": 16,
+        "runs": 40
+      }
+    },
+    "on": {
+      "bounded": {
+        "accepted": 7,
+        "exact": 1,
+        "extra": 0,
+        "matched_runs": 15,
+        "missing": 0,
+        "observed": 7,
+        "paths": 7,
+        "roots": 1,
+        "runs": 15
+      },
+      "details": {
+        "assigned": {
+          "accepted": [
+            "ASR",
+            "A[21]CR"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "ASR",
+            "A[21]CR"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "bare": {
+          "accepted": [
+            "AR",
+            "A[174]R"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AR",
+            "A[174]R"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "bounded": {
+          "accepted": [
+            "ABFR",
+            "AB[160]CFBFR",
+            "AB[160]CFB[160]CFBFR",
+            "AB[160]CFB[160]CFB[160]CFDR",
+            "AB[160]CFB[160]CFDR",
+            "AB[160]CFDR",
+            "ADR"
+          ],
+          "extra": [],
+          "matched_runs": 15,
+          "missing": [],
+          "observed": [
+            "ABFR",
+            "AB[160]CFBFR",
+            "AB[160]CFB[160]CFBFR",
+            "AB[160]CFB[160]CFB[160]CFDR",
+            "AB[160]CFB[160]CFDR",
+            "AB[160]CFDR",
+            "ADR"
+          ],
+          "paths": 7,
+          "runs": 15
+        },
+        "branch": {
+          "accepted": [
+            "ABFR",
+            "ADFR"
+          ],
+          "extra": [
+            "AD[69]CFR"
+          ],
+          "matched_runs": 3,
+          "missing": [
+            "AB[69]CFR"
+          ],
+          "observed": [
+            "ABFR",
+            "AB[69]CFR",
+            "ADFR"
+          ],
+          "paths": 3,
+          "runs": 4
+        },
+        "cleanup": {
+          "accepted": [
+            "AFR"
+          ],
+          "extra": [],
+          "matched_runs": 1,
+          "missing": [
+            "AFX"
+          ],
+          "observed": [
+            "AFR",
+            "AFX"
+          ],
+          "paths": 1,
+          "runs": 2
+        },
+        "combined": {
+          "accepted": [
+            "AFR",
+            "A[52]CFR"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AFR",
+            "A[52]CFR"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "direct": {
+          "accepted": [
+            "AR",
+            "A[33]CR"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AR",
+            "A[33]CR"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "duplicate": {
+          "accepted": [
+            "AR"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AR"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "mismatch": {
+          "accepted": [
+            "AR",
+            "A[118]CR"
+          ],
+          "extra": [
+            "A[115]WR"
+          ],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AR",
+            "A[118]CR"
+          ],
+          "paths": 3,
+          "runs": 2
+        },
+        "nested": {
+          "accepted": [
+            "ABFR",
+            "AB[83]CFR",
+            "ADR"
+          ],
+          "extra": [],
+          "matched_runs": 4,
+          "missing": [],
+          "observed": [
+            "ABFR",
+            "AB[83]CFR",
+            "ADR"
+          ],
+          "paths": 3,
+          "runs": 4
+        },
+        "noThrow": {
+          "accepted": [
+            "AFR"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AFR"
+          ],
+          "paths": 1,
+          "runs": 2
+        },
+        "override": {
+          "accepted": [
+            "AFR"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AFR"
+          ],
+          "paths": 1,
+          "runs": 2
+        },
+        "plain": {
+          "accepted": [
+            "ABR",
+            "ADR"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "ABR",
+            "ADR"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "retry": {
+          "accepted": [
+            "AFR",
+            "A[99]CFR",
+            "A[99]CF[105]ER"
+          ],
+          "extra": [
+            "AF[105]ER"
+          ],
+          "matched_runs": 4,
+          "missing": [],
+          "observed": [
+            "AFR",
+            "A[99]CFR",
+            "A[99]CF[105]ER"
+          ],
+          "paths": 4,
+          "runs": 4
+        },
+        "safe": {
+          "accepted": [
+            "AR"
+          ],
+          "extra": [
+            "A[128]WR"
+          ],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AR"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "twins": {
+          "accepted": [
+            "AR",
+            "A[185]R"
+          ],
+          "extra": [
+            "A[183]R"
+          ],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AR",
+            "A[185]R"
+          ],
+          "paths": 3,
+          "runs": 2
+        },
+        "two": {
+          "accepted": [
+            "AR",
+            "A[148]CR"
+          ],
+          "extra": [],
+          "matched_runs": 4,
+          "missing": [],
+          "observed": [
+            "AR",
+            "A[148]CR"
+          ],
+          "paths": 2,
+          "runs": 4
+        }
+      },
+      "finite": {
+        "accepted": 29,
+        "exact": 10,
+        "extra": 5,
+        "matched_runs": 38,
+        "missing": 2,
+        "observed": 31,
+        "paths": 35,
+        "roots": 16,
+        "runs": 40
+      }
+    },
+    "typed": {
+      "bounded": {
+        "accepted": 4,
+        "exact": 0,
+        "extra": 18,
+        "matched_runs": 4,
+        "missing": 3,
+        "observed": 7,
+        "paths": 22,
+        "roots": 1,
+        "runs": 15
+      },
+      "details": {
+        "assigned": {
+          "accepted": [
+            "ASR",
+            "A[21]CR"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "ASR",
+            "A[21]CR"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "bare": {
+          "accepted": [
+            "AR",
+            "A[174]R"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AR",
+            "A[174]R"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "bounded": {
+          "accepted": [
+            "AB[160]CFB[160]CFB[160]CFDR",
+            "AB[160]CFB[160]CFDR",
+            "AB[160]CFDR",
+            "ADR"
+          ],
+          "extra": [
+            "ABFBFBFDR",
+            "ABFBFBR",
+            "ABFBFB[160]CFDR",
+            "ABFBFDR",
+            "ABFBR",
+            "ABFB[160]CFBFDR",
+            "ABFB[160]CFBR",
+            "ABFB[160]CFB[160]CFDR",
+            "ABFB[160]CFDR",
+            "ABFDR",
+            "ABR",
+            "AB[160]CFBFBFDR",
+            "AB[160]CFBFBR",
+            "AB[160]CFBFB[160]CFDR",
+            "AB[160]CFBFDR",
+            "AB[160]CFBR",
+            "AB[160]CFB[160]CFBFDR",
+            "AB[160]CFB[160]CFBR"
+          ],
+          "matched_runs": 4,
+          "missing": [
+            "ABFR",
+            "AB[160]CFBFR",
+            "AB[160]CFB[160]CFBFR"
+          ],
+          "observed": [
+            "ABFR",
+            "AB[160]CFBFR",
+            "AB[160]CFB[160]CFBFR",
+            "AB[160]CFB[160]CFB[160]CFDR",
+            "AB[160]CFB[160]CFDR",
+            "AB[160]CFDR",
+            "ADR"
+          ],
+          "paths": 22,
+          "runs": 15
+        },
+        "branch": {
+          "accepted": [
+            "ADFR"
+          ],
+          "extra": [
+            "ABR",
+            "ADR",
+            "AD[69]CR"
+          ],
+          "matched_runs": 2,
+          "missing": [
+            "ABFR",
+            "AB[69]CFR"
+          ],
+          "observed": [
+            "ABFR",
+            "AB[69]CFR",
+            "ADFR"
+          ],
+          "paths": 4,
+          "runs": 4
+        },
+        "cleanup": {
+          "accepted": [
+            "AFR"
+          ],
+          "extra": [
+            "AR"
+          ],
+          "matched_runs": 1,
+          "missing": [
+            "AFX"
+          ],
+          "observed": [
+            "AFR",
+            "AFX"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "combined": {
+          "accepted": [
+            "AFR"
+          ],
+          "extra": [
+            "AR",
+            "A[52]CR"
+          ],
+          "matched_runs": 1,
+          "missing": [
+            "A[52]CFR"
+          ],
+          "observed": [
+            "AFR",
+            "A[52]CFR"
+          ],
+          "paths": 3,
+          "runs": 2
+        },
+        "direct": {
+          "accepted": [
+            "AR",
+            "A[33]CR"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AR",
+            "A[33]CR"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "duplicate": {
+          "accepted": [
+            "AR"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AR"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "mismatch": {
+          "accepted": [
+            "AR",
+            "A[118]CR"
+          ],
+          "extra": [
+            "A[115]WR"
+          ],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AR",
+            "A[118]CR"
+          ],
+          "paths": 3,
+          "runs": 2
+        },
+        "nested": {
+          "accepted": [
+            "ADR"
+          ],
+          "extra": [
+            "ABFDR",
+            "ABR",
+            "AB[83]CR"
+          ],
+          "matched_runs": 2,
+          "missing": [
+            "ABFR",
+            "AB[83]CFR"
+          ],
+          "observed": [
+            "ABFR",
+            "AB[83]CFR",
+            "ADR"
+          ],
+          "paths": 4,
+          "runs": 4
+        },
+        "noThrow": {
+          "accepted": [
+            "AFR"
+          ],
+          "extra": [
+            "AR"
+          ],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AFR"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "override": {
+          "accepted": [
+            "AFR"
+          ],
+          "extra": [
+            "AR"
+          ],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AFR"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "plain": {
+          "accepted": [
+            "ABR",
+            "ADR"
+          ],
+          "extra": [],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "ABR",
+            "ADR"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "retry": {
+          "accepted": [
+            "AFR"
+          ],
+          "extra": [
+            "AF[105]ER",
+            "AR",
+            "A[99]CR"
+          ],
+          "matched_runs": 2,
+          "missing": [
+            "A[99]CFR",
+            "A[99]CF[105]ER"
+          ],
+          "observed": [
+            "AFR",
+            "A[99]CFR",
+            "A[99]CF[105]ER"
+          ],
+          "paths": 4,
+          "runs": 4
+        },
+        "safe": {
+          "accepted": [
+            "AR"
+          ],
+          "extra": [
+            "A[128]WR"
+          ],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AR"
+          ],
+          "paths": 2,
+          "runs": 2
+        },
+        "twins": {
+          "accepted": [
+            "AR",
+            "A[185]R"
+          ],
+          "extra": [
+            "A[183]R"
+          ],
+          "matched_runs": 2,
+          "missing": [],
+          "observed": [
+            "AR",
+            "A[185]R"
+          ],
+          "paths": 3,
+          "runs": 2
+        },
+        "two": {
+          "accepted": [
+            "AR",
+            "A[148]CR"
+          ],
+          "extra": [],
+          "matched_runs": 4,
+          "missing": [],
+          "observed": [
+            "AR",
+            "A[148]CR"
+          ],
+          "paths": 2,
+          "runs": 4
+        }
+      },
+      "finite": {
+        "accepted": 23,
+        "exact": 6,
+        "extra": 17,
+        "matched_runs": 32,
+        "missing": 8,
+        "observed": 31,
+        "paths": 41,
+        "roots": 16,
+        "runs": 40
+      }
+    }
+  },
+  "tests": {
+    "base": 38,
+    "off": 38,
+    "on": 38,
+    "typed": 38
+  }
+}

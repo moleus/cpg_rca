@@ -1,0 +1,158 @@
+--- a/src/offline/flow.py
++++ b/src/offline/flow.py
+@@ -1,6 +1,7 @@
+ import html
++import os
+ from collections import defaultdict, deque
+-from dataclasses import dataclass, field
++from dataclasses import dataclass, field, replace
+ from enum import StrEnum
+ from typing import Dict, Iterable, List, Optional, Set, Tuple, Any
+
+@@ -58,6 +59,7 @@
+     CONDITION = "condition"
+     LOOP = "loop"
+     RETURN = "return"
++    RETURN_EVAL = "return_eval"
+     JUMP = "jump"
+     UNKNOWN = "unknown"
+
+@@ -110,6 +112,15 @@
+     condition: str = ""
+
+
++@dataclass(frozen=True)
++class TypedEdge(SemanticEdge):
++    transfer: str = "normal"
++    handler_id: str = ""
++
++    def key(self):
++        return self.source_id, self.target_id, self.condition, self.transfer, self.handler_id
++
++
+ @dataclass
+ class SemanticFlowGraph:
+     """One directed cyclic semantic graph for a method."""
+@@ -118,7 +129,7 @@
+     method_full_name: str
+     start_node_id: str
+     nodes: Dict[str, SemanticUnit] = field(default_factory=dict)
+-    edges: Dict[Tuple[str, str, str], SemanticEdge] = field(default_factory=dict)
++    edges: Dict[Tuple[str, ...], SemanticEdge] = field(default_factory=dict)
+     return_node_ids: Set[str] = field(default_factory=set)
+
+     input_parameters: list[tuple[str, str]] = field(default_factory=list)
+@@ -606,6 +617,9 @@
+
+                 queue.extend(raw_cfg.successors(current))
+
++        mode = os.getenv("CPG_RCA_EXCEPTION_EDGES")
++        if mode in {"typed", "1"}:
++            self._type_return_edges(graph, parent, cleanup=mode == "1")
+         self._merge_returns(graph)
+         self._prune_unreachable(graph)
+
+@@ -691,6 +705,82 @@
+
+         graph.return_node_ids &= set(graph.nodes)
+
++    def _type_return_edges(self, graph, parent, cleanup):
++        """Classify existing transfers by the handler boundary they cross."""
++        control = {n: _node_attr(self._G, n, "CONTROL_STRUCTURE_TYPE").upper()
++                   for n in parent}
++        if "TRY" not in control.values():
++            return
++
++        def regions(n):
++            seen, result = set(), []
++            while n in parent and n not in seen:
++                seen.add(n)
++                if control[n] in {"TRY", "CATCH", "FINALLY"}:
++                    result.append(n)
++                n = parent[n]
++            return result
++
++        scopes = {n: regions(n) for n in graph.nodes}
++        scopes[graph.start_node_id] = []
++        edges, pending = [], set()
++        for edge in graph.edge_list:
++            s, t = edge.source_id, edge.target_id
++            handler = next((h for h in scopes[t]
++                            if control[h] in {"CATCH", "FINALLY"} and h not in scopes[s]
++                            and parent[h] in scopes[s]), "")
++            transfer = control[handler].lower() if handler else "normal"
++            edges.append(TypedEdge(s, t, edge.condition, transfer, handler))
++            if handler and s in graph.return_node_ids:
++                pending.add(s)
++        if not pending:
++            return
++
++        if cleanup:
++            self._route_cleanup(graph, edges, scopes, parent, control, pending)
++        # Keep the original anchor, including operands and data dependencies.
++        # Only the canonical terminal is a completed return.
++        for n in pending:
++            graph.nodes[n].kind = SemanticUnitKind.RETURN_EVAL
++        graph.edges = {edge.key(): edge for edge in edges}
++
++    def _route_cleanup(self, graph, edges, scopes, parent, control, pending):
++        """For a unique finally entry, route normal returns through cleanup."""
++        entries, outgoing = defaultdict(set), defaultdict(list)
++        for e in edges:
++            outgoing[e.source_id].append(e)
++            if e.transfer == "finally":
++                entries[parent[e.handler_id]].add((e.handler_id, e.target_id))
++        split = {}
++        for i, e in enumerate(list(edges)):
++            s, t = e.source_id, e.target_id
++            if (s not in graph.return_node_ids or e.transfer != "normal"
++                    or _node_attr(self._G, t, "label") != "METHOD_RETURN"):
++                continue
++            owner = next((h for h in scopes[s] if control[h] == "TRY"), "")
++            if len(entries[owner]) != 1:
++                continue
++            h, entry = next(iter(entries[owner]))
++            if h in scopes[s]:
++                continue  # never re-enter this finally from its own return
++            pending.add(s)
++            # If a one-operation cleanup normally falls through to more code,
++            # keep that continuation separate from the pending return.
++            exits = outgoing[entry]
++            if (len(exits) == 1 and exits[0].transfer == "normal"
++                    and exits[0].condition in {"", "next iteration"}
++                    and exits[0].target_id != t and h not in scopes[exits[0].target_id]
++                    and graph.nodes[entry].kind == SemanticUnitKind.CALL):
++                clone = "pending@" + entry
++                if clone not in graph.nodes:
++                    graph.nodes[clone] = replace(graph.nodes[entry], node_id=clone)
++                    edges.append(TypedEdge(clone, t))
++                split[s, entry] = clone
++            edges[i] = TypedEdge(s, entry, e.condition, "finally", h)
++        for i, e in enumerate(edges):
++            if (e.source_id, e.target_id) in split:
++                edges[i] = replace(e, target_id=split[e.source_id, e.target_id])
++
+     def _merge_returns(
+         self,
+         graph: SemanticFlowGraph,
+@@ -714,7 +804,7 @@
+         )
+
+         merged_edges: Dict[
+-            Tuple[str, str, str],
++            Tuple[str, ...],
+             SemanticEdge,
+         ] = {}
+
+@@ -730,6 +820,11 @@
+             if edge.source_id == target_id:
+                 continue
+
++            if isinstance(edge, TypedEdge):
++                merged = replace(edge, target_id=target_id)
++                merged_edges[merged.key()] = merged
++                continue
++
+             merged = SemanticEdge(
+                 source_id=edge.source_id,
+                 target_id=target_id,
