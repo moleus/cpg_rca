@@ -1,0 +1,527 @@
+{
+  "dot": {
+    "bytes": 731717,
+    "counts": {
+      "edges": 35431,
+      "entrypoints_error": 0,
+      "entrypoints_ok": 30,
+      "fsm_states": 0,
+      "fsm_transitions": 0,
+      "nodes": 5020,
+      "reachable_methods": 96,
+      "semantic_nodes": 425,
+      "templates": 0
+    },
+    "dot_bytes": 3056465,
+    "dot_sha256": "76ef362c054983d700589d10379c4439ac81fd3bfae5955f8e053265e220ff5f",
+    "exact_trees_including_reference": 21,
+    "files": 64,
+    "inferred_both_passes": {
+      "global_edges": 6802752,
+      "local_edges": 65074
+    },
+    "median_paired_saved_pct": -0.4577,
+    "p3_p6_median_paired_saved_pct": 0.6516,
+    "pairs": [
+      {
+        "cpu_saved_s": -12.139413,
+        "order": [
+          "fast",
+          "local"
+        ],
+        "pair": 1,
+        "saved_pct": -47.2,
+        "saved_s": -20.065529227
+      },
+      {
+        "cpu_saved_s": -6.27374,
+        "order": [
+          "local",
+          "fast"
+        ],
+        "pair": 2,
+        "saved_pct": -19.6707,
+        "saved_s": -8.819466445
+      },
+      {
+        "cpu_saved_s": -0.334429,
+        "order": [
+          "fast",
+          "local"
+        ],
+        "pair": 3,
+        "saved_pct": -0.0322,
+        "saved_s": -0.015512016
+      },
+      {
+        "cpu_saved_s": -0.301131,
+        "order": [
+          "local",
+          "fast"
+        ],
+        "pair": 4,
+        "saved_pct": -0.8831,
+        "saved_s": -0.372701117
+      },
+      {
+        "cpu_saved_s": 7.826883,
+        "order": [
+          "fast",
+          "local"
+        ],
+        "pair": 5,
+        "saved_pct": 17.5572,
+        "saved_s": 7.83494798
+      },
+      {
+        "cpu_saved_s": 0.630828,
+        "order": [
+          "local",
+          "fast"
+        ],
+        "pair": 6,
+        "saved_pct": 1.3354,
+        "saved_s": 0.53031189
+      }
+    ],
+    "plain_medians": {
+      "fast": {
+        "cpu_s": 43.129708,
+        "p3_p6_wall_s": 43.415172981,
+        "peak_kib": 117664.0,
+        "wall_s": 43.568457816
+      },
+      "local": {
+        "cpu_s": 45.128597,
+        "p3_p6_wall_s": 40.8799311635,
+        "peak_kib": 117678.0,
+        "wall_s": 45.4156663545
+      }
+    },
+    "profile_medians_s": {
+      "fast": {
+        "after_load": 3.791054038,
+        "detect": 0.017113805,
+        "dot_total": 42.636989863,
+        "flow": 3.697170064,
+        "flow_json": 0.056360938,
+        "fsm": 0.000816449,
+        "fsm_json": 0.006194751,
+        "index_json": 0.000679495,
+        "indexes_and_summary": 0.001242225,
+        "nested_both": 3.306904942,
+        "nested_cfg": 1.516455794,
+        "nested_pdg": 1.790449148,
+        "networkx": 0.610731826,
+        "other": 0.027055233,
+        "parse": 41.915560713,
+        "read": 0.004475122,
+        "services_json": 0.000166762,
+        "shutdown": 0.229434178,
+        "startup": 0.399961933,
+        "summary_json": 0.000374214,
+        "total": 46.909734413,
+        "trie": 0.006651792,
+        "trie_json": 0.000616539
+      },
+      "local": {
+        "after_load": 0.790185893,
+        "detect": 0.024304043,
+        "dot_total": 39.731692929,
+        "flow": 0.702785196,
+        "flow_json": 0.0463011,
+        "fsm": 0.001133941,
+        "fsm_json": 0.00672467,
+        "index_json": 0.000671804,
+        "indexes_and_summary": 0.001229947,
+        "nested_both": 0.439145379,
+        "nested_cfg": 0.114564905,
+        "nested_pdg": 0.333553759,
+        "networkx": 0.708198162,
+        "other": 0.032538405,
+        "parse": 39.018709747,
+        "read": 0.00478502,
+        "services_json": 0.00017879,
+        "shutdown": 0.264502446,
+        "startup": 0.2885671,
+        "summary_json": 0.000398161,
+        "total": 41.118515802,
+        "trie": 0.012495152,
+        "trie_json": 0.000615429
+      },
+      "local_off": {
+        "after_load": 1.320916057,
+        "detect": 0.024506335,
+        "dot_total": 113.667087267,
+        "flow": 1.160061243,
+        "flow_json": 0.07682069,
+        "fsm": 0.000827661,
+        "fsm_json": 0.005471532,
+        "index_json": 0.001144837,
+        "indexes_and_summary": 0.001604872,
+        "nested_both": 0.606912245,
+        "nested_cfg": 0.220010261,
+        "nested_pdg": 0.386901984,
+        "networkx": 1.711677058,
+        "other": 0.033647796,
+        "parse": 111.951193117,
+        "read": 0.004217092,
+        "services_json": 0.000209737,
+        "shutdown": 0.679180728,
+        "startup": 0.267776679,
+        "summary_json": 0.000250298,
+        "total": 115.968608527,
+        "trie": 0.046881039,
+        "trie_json": 0.004742685
+      },
+      "off": {
+        "after_load": 8.425019409,
+        "detect": 0.069970797,
+        "dot_total": 132.776354166,
+        "flow": 8.11055517,
+        "flow_json": 0.150644789,
+        "fsm": 0.022737112,
+        "fsm_json": 0.03765455,
+        "index_json": 0.001781047,
+        "indexes_and_summary": 0.002647014,
+        "nested_both": 7.207884472,
+        "nested_cfg": 3.332231333,
+        "nested_pdg": 3.875653139,
+        "networkx": 2.099351479,
+        "other": 0.082763419,
+        "parse": 130.647700382,
+        "read": 0.029302305,
+        "services_json": 0.000241695,
+        "shutdown": 1.044092232,
+        "startup": 0.380653514,
+        "summary_json": 0.000624272,
+        "total": 142.70888274,
+        "trie": 0.028508765,
+        "trie_json": 0.002301212
+      }
+    },
+    "profile_share_pct": {
+      "fast": {
+        "flow_of_after_load": 97.5235,
+        "flow_of_total": 7.9806,
+        "nested_both_of_flow": 89.5871,
+        "parse_of_total": 89.3537
+      },
+      "local": {
+        "flow_of_after_load": 88.9392,
+        "flow_of_total": 1.718,
+        "nested_both_of_flow": 59.3918,
+        "parse_of_total": 94.8933
+      },
+      "local_off": {
+        "flow_of_after_load": 87.8225,
+        "flow_of_total": 1.0003,
+        "nested_both_of_flow": 52.3173,
+        "parse_of_total": 96.5358
+      },
+      "off": {
+        "flow_of_after_load": 96.2675,
+        "flow_of_total": 5.6833,
+        "nested_both_of_flow": 88.8704,
+        "parse_of_total": 91.5484
+      }
+    },
+    "tree_sha256": "ecde1a3368f6d6ccc792f89f1aab4ec0a96dfa1b399a6f900354bf09b0d65aa1",
+    "unique_methods": 61
+  },
+  "hashes": {
+    "ba/builder.py": "61cce1a411d4681deb2b87d635737bfb9e0b1e5cf1ad6cf754e2715904d82ede",
+    "ba/src/offline/method.py": "be5d4c5a99aa58ca25b809feb56597d34c194a297d541cf6c5987df0bd5e5927",
+    "base/builder.py": "2108760b9fa246796014c720e8dac3f9f6b420a581e366dbc347dd4625a0a0f3",
+    "be/src/offline/method.py": "2e5eb2cd1aef4374b4ff65a318993f6e1065824191dda9efd231a3c442ae6d81",
+    "synthetic/Orders.java": "580c426ab39b8ef815d55b62757713175e02e0abc6f495abf65150e9c2a589c0"
+  },
+  "networkx_pydot_pyparsing": [
+    "3.6.1",
+    "4.0.1",
+    "3.3.2"
+  ],
+  "python": "3.12.14",
+  "scale": {
+    "bytes": 5362605,
+    "counts": {
+      "edges": 17930,
+      "entrypoints_error": 0,
+      "entrypoints_ok": 160,
+      "fsm_states": 320,
+      "fsm_transitions": 160,
+      "nodes": 3176,
+      "reachable_methods": 1600,
+      "semantic_nodes": 4480,
+      "templates": 161
+    },
+    "dot_bytes": 1657028,
+    "dot_sha256": "3651aba04b2c5fcc356f75ccb70015c183a10b3276a921c31ab1e010f47293b9",
+    "exact_trees_including_reference": 21,
+    "files": 324,
+    "inferred_both_passes": {
+      "global_edges": 57376000,
+      "local_edges": 446400
+    },
+    "median_paired_saved_pct": 47.323,
+    "p3_p6_median_paired_saved_pct": 49.6907,
+    "pairs": [
+      {
+        "cpu_saved_s": 22.519231,
+        "order": [
+          "fast",
+          "local"
+        ],
+        "pair": 1,
+        "saved_pct": 45.5839,
+        "saved_s": 22.591259179
+      },
+      {
+        "cpu_saved_s": 28.794255,
+        "order": [
+          "local",
+          "fast"
+        ],
+        "pair": 2,
+        "saved_pct": 40.6938,
+        "saved_s": 29.078578485
+      },
+      {
+        "cpu_saved_s": 28.142161,
+        "order": [
+          "fast",
+          "local"
+        ],
+        "pair": 3,
+        "saved_pct": 50.3193,
+        "saved_s": 28.330439396
+      },
+      {
+        "cpu_saved_s": 28.218908,
+        "order": [
+          "local",
+          "fast"
+        ],
+        "pair": 4,
+        "saved_pct": 49.0622,
+        "saved_s": 28.388252412
+      },
+      {
+        "cpu_saved_s": 21.336005,
+        "order": [
+          "fast",
+          "local"
+        ],
+        "pair": 5,
+        "saved_pct": 43.0976,
+        "saved_s": 21.522854537
+      },
+      {
+        "cpu_saved_s": 29.333562,
+        "order": [
+          "local",
+          "fast"
+        ],
+        "pair": 6,
+        "saved_pct": 56.9479,
+        "saved_s": 29.338435721
+      }
+    ],
+    "plain_medians": {
+      "fast": {
+        "cpu_s": 53.548811,
+        "p3_p6_wall_s": 53.9096455725,
+        "peak_kib": 87242.0,
+        "wall_s": 53.9096455725
+      },
+      "local": {
+        "cpu_s": 27.920838,
+        "p3_p6_wall_s": 28.1939159175,
+        "peak_kib": 87256.0,
+        "wall_s": 28.1939159175
+      }
+    },
+    "profile_medians_s": {
+      "fast": {
+        "after_load": 31.806106878,
+        "detect": 0.012114907,
+        "dot_total": 23.590301518,
+        "flow": 31.229077767,
+        "flow_json": 0.40982684,
+        "fsm": 0.029576171,
+        "fsm_json": 0.078698487,
+        "index_json": 0.003474342,
+        "indexes_and_summary": 0.004030822,
+        "nested_both": 27.385916815,
+        "nested_cfg": 13.760329495,
+        "nested_pdg": 13.62558732,
+        "networkx": 0.18647443,
+        "other": 0.067761408,
+        "parse": 23.400888074,
+        "read": 0.003412078,
+        "services_json": 0.000274815,
+        "shutdown": 0.497301021,
+        "startup": 0.477548846,
+        "summary_json": 0.000336208,
+        "total": 56.492437145,
+        "trie": 0.031793617,
+        "trie_json": 0.009166409
+      },
+      "local": {
+        "after_load": 3.766687291,
+        "detect": 0.010828093,
+        "dot_total": 25.983747742,
+        "flow": 3.344932637,
+        "flow_json": 0.291767019,
+        "fsm": 0.019605006,
+        "fsm_json": 0.040638356,
+        "index_json": 0.002472239,
+        "indexes_and_summary": 0.003098153,
+        "nested_both": 1.266911382,
+        "nested_cfg": 0.69739641,
+        "nested_pdg": 0.569514972,
+        "networkx": 0.186004461,
+        "other": 0.049079395,
+        "parse": 25.778310137,
+        "read": 0.002747706,
+        "services_json": 0.000234043,
+        "shutdown": 0.225497572,
+        "startup": 0.541918788,
+        "summary_json": 0.000399262,
+        "total": 30.814315531,
+        "trie": 0.029869055,
+        "trie_json": 0.009757333
+      },
+      "local_off": {
+        "after_load": 4.29743029,
+        "detect": 0.013879931,
+        "dot_total": 54.463066276,
+        "flow": 3.843596842,
+        "flow_json": 0.328008242,
+        "fsm": 0.021095299,
+        "fsm_json": 0.041642425,
+        "index_json": 0.002498709,
+        "indexes_and_summary": 0.003094618,
+        "nested_both": 1.453914911,
+        "nested_cfg": 0.81333499,
+        "nested_pdg": 0.640579921,
+        "networkx": 0.355736151,
+        "other": 0.052107624,
+        "parse": 54.105319601,
+        "read": 0.002010524,
+        "services_json": 0.000183486,
+        "shutdown": 0.21361002,
+        "startup": 0.223904047,
+        "summary_json": 0.000412423,
+        "total": 59.250118257,
+        "trie": 0.034805012,
+        "trie_json": 0.011307921
+      },
+      "off": {
+        "after_load": 42.69825695,
+        "detect": 0.012369794,
+        "dot_total": 51.63210645,
+        "flow": 41.953857886,
+        "flow_json": 0.561975244,
+        "fsm": 0.038604276,
+        "fsm_json": 0.079218233,
+        "index_json": 0.006845399,
+        "indexes_and_summary": 0.007650253,
+        "nested_both": 35.995167741,
+        "nested_cfg": 18.213472235,
+        "nested_pdg": 17.781695506,
+        "networkx": 0.192410259,
+        "other": 0.085590888,
+        "parse": 51.436064409,
+        "read": 0.003631782,
+        "services_json": 0.000324599,
+        "shutdown": 0.433712178,
+        "startup": 0.247233143,
+        "summary_json": 0.000480255,
+        "total": 95.096899609,
+        "trie": 0.035713164,
+        "trie_json": 0.0088681
+      }
+    },
+    "profile_share_pct": {
+      "fast": {
+        "flow_of_after_load": 98.1858,
+        "flow_of_total": 57.5631,
+        "nested_both_of_flow": 87.7902,
+        "parse_of_total": 39.0807
+      },
+      "local": {
+        "flow_of_after_load": 89.1767,
+        "flow_of_total": 11.5537,
+        "nested_both_of_flow": 37.2261,
+        "parse_of_total": 83.6569
+      },
+      "local_off": {
+        "flow_of_after_load": 89.4394,
+        "flow_of_total": 6.4871,
+        "nested_both_of_flow": 37.8269,
+        "parse_of_total": 91.3168
+      },
+      "off": {
+        "flow_of_after_load": 98.2566,
+        "flow_of_total": 44.117,
+        "nested_both_of_flow": 85.797,
+        "parse_of_total": 54.0881
+      }
+    },
+    "tree_sha256": "3c02b54c2c61c157e0507dc0add1d2d22d8cd7733e61295abc95c493e2d7190b",
+    "unique_methods": 169
+  },
+  "tests": {
+    "cli": {
+      "bad_service": "ValueError",
+      "cli_runs": 4,
+      "diagnostic_sha256": "86def96f1a64d4775ee2fc4c06c5fbbc38fc399d870de3410aa29fa85980d417",
+      "exits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "files": 6,
+      "fsm_states": 3,
+      "fsm_transitions": 2,
+      "opt_in": "guard reason=pinned",
+      "pydot_pyparsing": "4.0.1/3.3.2",
+      "receipt": "ok",
+      "tree_sha256": "b8d588e036dfed2b3bac14d0d0e2f54719b87b67709d8b213a73012a21b006a6"
+    },
+    "identical_method_graphs": 240,
+    "loader": {
+      "concurrent": {
+        "calls": {
+          "guard": 24,
+          "stock": 24
+        },
+        "graph_sha256": "40c6cfc847b890115c1831cba7a4c26467e05fd28e963ca6de813cb34f895575",
+        "peak_simultaneous": 1,
+        "rounds": 8,
+        "threads": 6
+      },
+      "differential": {
+        "all_pydot_graphs_sha256": "2013679c82bb84240c2ca6832aff2b22a335323c442abd30434d2f953d20f4e8",
+        "outcomes": {
+          "error": 59,
+          "ok": 32
+        },
+        "repetitions": 2,
+        "sha256": "a59ebbe992edcf11a9f4ae14781c5d81c733265500aa6e935cae96e40d791ac3"
+      },
+      "good_and_late_error": {
+        "guard": 2
+      },
+      "injected_events": [
+        "dot_parse backend=pydot reason=setup_TypeError status=ok",
+        "dot_parse backend=pydot reason=whitespace status=ok",
+        "dot_parse backend=guard reason=pinned status=error exception=RuntimeError"
+      ],
+      "versions": "4.0.1/3.3.2"
+    },
+    "pytest_per_variant": 38
+  }
+}
