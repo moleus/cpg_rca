@@ -1,0 +1,282 @@
+diff --git a/builder.py b/builder.py
+index 98e9757..31f9baa 100644
+--- a/builder.py
++++ b/builder.py
+@@ -84,4 +84,8 @@ def build_log_trie(graph: nx.MultiDiGraph, output_dir: Path, max_ddg_depth: int
+         "trie": serialize_trie_node(root),
+     }
++    from os import getenv
++    if getenv("CPG_RCA_TYPED_LOGS") == "1":
++        from src.offline.java_parts import java_parts
++        trie_payload["java_parts_v1"] = java_parts(graph, templates)
+     trie_json_path.write_text(
+         json.dumps(trie_payload, ensure_ascii=False, indent=2, default=_json_default),
+diff --git a/runtime_analyzer.py b/runtime_analyzer.py
+index 60a5eda..b89d430 100644
+--- a/runtime_analyzer.py
++++ b/runtime_analyzer.py
+@@ -43,4 +43,5 @@ import argparse
+ import json
+ import logging
++import os
+ import re
+ import sys
+@@ -152,4 +153,6 @@ def load_service_catalog(service_dir: Path, args: argparse.Namespace) -> Service
+     trie_path = service_dir / "trie.json"
+     trie_matcher = ServiceTrieMatcher(trie_path) if trie_path.is_file() else None
++    if trie_matcher is None and os.getenv("CPG_RCA_TYPED_LOGS") == "1":
++        trie_matcher = ServiceTrieMatcher(None)  # missing catalog cannot justify lexical fallback
+     if trie_matcher is None:
+         logger.warning(
+diff --git a/src/offline/java_parts.py b/src/offline/java_parts.py
+new file mode 100644
+index 0000000..5578fa6
+--- /dev/null
++++ b/src/offline/java_parts.py
+@@ -0,0 +1,98 @@
++"""Small Java subset. Derive a lossless, ordered side table; never rewrite the FSM."""
++import json
++import re
++
++from .log import _arg_nodes, _clean, _label
++
++_STRING = "java.lang.String"
++_SLF = re.compile(r"org\.slf4j\.Logger\.(?:info|warn|debug|trace|error)")
++
++
++def _literal(g, n):
++    # Decode DOT quoting, then a JSON-compatible subset of Java string escapes.
++    # _code strips boundary whitespace and would lose significant punctuation.
++    if _label(g, n) != "LITERAL" or _clean(g.nodes[n].get("TYPE_FULL_NAME")) != _STRING:
++        raise ValueError
++    value = json.loads(json.loads(g.nodes[n]["CODE"]))
++    if not isinstance(value, str) or not value.isprintable():
++        raise ValueError
++    return value
++
++
++def _args(g, n, start):
++    args = _arg_nodes(g, n)
++    if any(_clean(g.nodes[a].get("ARGUMENT_INDEX")) != str(i)
++           for i, a in enumerate(args, start)):
++        raise ValueError
++    return args
++
++
++def _kind(g, n):
++    attr = g.nodes[n]
++    typ = _clean(attr.get("TYPE_FULL_NAME"))
++    if _label(g, n) == "IDENTIFIER":
++        return typ
++    if _label(g, n) == "CALL":
++        method = _clean(attr.get("METHOD_FULL_NAME"))
++        if typ == _STRING and method.endswith(".getMessage:java.lang.String()"):
++            return "detail"
++        if typ in {"int", "long"} and method == "<operator>.addition":
++            return typ  # arithmetic subexpression is one value, never two slots
++    return "unknown"
++
++
++def _extract(g, n):
++    owner, signature = _clean(g.nodes[n]["METHOD_FULL_NAME"]).split(":", 1)
++    _, message, *values = _args(g, n, 0)
++    slf = bool(_SLF.fullmatch(owner))
++    if not slf and (owner not in {"java.io.PrintStream.println", "java.util.logging.Logger.info"}
++                    or values):
++        raise ValueError
++    if len(values) > 2 or signature != "void(java.lang.String" + ",java.lang.Object"*len(values) + ")":
++        raise ValueError
++
++    # Alternating literal, type, literal, ... including an explicit empty suffix.
++    parts = [""]
++    if values:
++        text = _literal(g, message)
++        for arg in values:
++            while True:
++                left, sep, text = text.partition("{}")
++                if not sep or left.endswith("\\\\\\"):
++                    raise ValueError
++                if not left.endswith("\\"):
++                    parts[-1] += left
++                    break
++                parts[-1] += left[:-1]
++                if left.endswith("\\\\"):
++                    break
++                parts[-1] += "{}"  # escaped placeholder consumes no argument
++            parts.extend([_kind(g, arg), ""])
++        parts[-1] += text
++    else:
++        todo, seen = [message], set()
++        while todo:
++            a = todo.pop()
++            if a in seen or len(seen) >= 32:
++                raise ValueError
++            seen.add(a)
++            if _label(g, a) == "LITERAL":
++                parts[-1] += _literal(g, a)
++            elif (_clean(g.nodes[a].get("METHOD_FULL_NAME")) == "<operator>.addition"
++                  and _clean(g.nodes[a].get("TYPE_FULL_NAME")) == _STRING):
++                left, right = _args(g, a, 1)
++                todo.extend([right, left])
++            else:
++                parts.extend([_kind(g, a), ""])
++    return parts
++
++
++def java_parts(g, templates):
++    result = {}
++    for template in templates:
++        n = template.call_node_id
++        try:
++            result[n] = _extract(g, n)
++        except (ValueError, KeyError, TypeError):
++            result[n] = None  # unsupported signature, graph or quoting
++    return result
+diff --git a/src/online/java_match.py b/src/online/java_match.py
+new file mode 100644
+index 0000000..2dbc4e8
+--- /dev/null
++++ b/src/online/java_match.py
+@@ -0,0 +1,51 @@
++"""Compile a closed vocabulary of bounded fields. All source text stays literal."""
++import re
++
++_ATOM = r"[\w][\w.-]{0,63}"
++_RULES = {
++    "java.lang.String": _ATOM,
++    "boolean": r"true|false",
++    "java.lang.Boolean": r"true|false|null",
++    "detail": _ATOM + r'|(?:[A-Za-z]{1,20} ){0,3}[A-Za-z]{1,20}: "' + _ATOM + '"',
++}
++_BITS = {"int": 32, "long": 64, "java.lang.Integer": 32, "java.lang.Long": 64}
++
++
++def compile_parts(parts):
++    if not parts or len(parts) % 2 == 0 or len(parts) > 7:
++        return None
++    literals = parts[::2]
++    if (not all(literals[:-1]) or not any(c.isalpha() for c in literals[0])
++            or sum(c.isalnum() for s in literals for c in s) < 4):
++        return None
++    kinds = parts[1::2]
++    pattern = re.escape(parts[0])
++    for kind, literal in zip(kinds, literals[1:]):
++        if kind in _BITS:
++            rule = r"0|-?[1-9][0-9]{0,18}" + ("|null" if kind.startswith("java.") else "")
++        elif kind in _RULES:
++            rule = _RULES[kind]
++        else:
++            return None
++        pattern += "(" + rule + ")" + re.escape(literal)
++    regex = re.compile(pattern)
++
++    def accepts(text):
++        match = regex.fullmatch(text) if len(text) <= 1024 else None
++        if not match:
++            return False
++        for kind, value in zip(kinds, match.groups()):
++            if kind in _BITS and value != "null":
++                limit = 1 << (_BITS[kind] - 1)
++                if not -limit <= int(value) < limit:
++                    return False
++        return True
++    return accepts
++
++
++def compile_catalog(templates, parts):
++    # An untyped twin with identical literals prevents a spurious unique winner.
++    rules = [(t, parts.get(t["call_node_id"])) for t in templates]
++    checks = [(t, p, compile_parts(p)) for t, p in rules]
++    blocked = {tuple(p[::2]) for _, p, test in checks if p and not test}
++    return [(t, test) for t, p, test in checks if test and tuple(p[::2]) not in blocked]
+diff --git a/src/online/stateful_chain_store.py b/src/online/stateful_chain_store.py
+index 30919db..c357d69 100644
+--- a/src/online/stateful_chain_store.py
++++ b/src/online/stateful_chain_store.py
+@@ -209,5 +209,5 @@ class ExplicitHypothesisStore:
+         result: List[TransitionMatch] = []
+         for transition in candidates:
+-            if observed_call_node_ids and str(transition.log_call_node_id) not in observed_call_node_ids:
++            if observed_call_node_ids is not None and str(transition.log_call_node_id) not in observed_call_node_ids:
+                 continue
+             score = 1.0 if observed_call_node_ids else template_score(message, transition.template)
+@@ -422,4 +422,5 @@ class ExplicitHypothesisStore:
+         observed_call_node_id: Optional[str] = None,
+         observed_call_node_ids: Optional[set[str]] = None,
++        allow_lexical: bool = True,
+     ) -> List[HypothesisEvent]:
+         """Process one event using Trie CALL ids when available, otherwise lexical fallback."""
+@@ -427,5 +428,5 @@ class ExplicitHypothesisStore:
+         if observed_call_node_id:
+             call_ids.add(str(observed_call_node_id))
+-        candidates = call_ids or None
++        candidates = call_ids if call_ids or not allow_lexical else None
+
+         self._expire(timestamp)
+diff --git a/src/online/stream_processor.py b/src/online/stream_processor.py
+index c79e5aa..edafdbf 100644
+--- a/src/online/stream_processor.py
++++ b/src/online/stream_processor.py
+@@ -141,4 +141,10 @@ class RuntimeStreamProcessor:
+             }
+
++        # In typed mode absence of evidence and ambiguity both mean abstain.
++        strict = getattr(catalog.trie_matcher, "typed", None) is not None
++        abstain = strict and not event.observed_call_node_id and len(call_node_ids) != 1
++        if abstain:
++            call_node_ids.clear()
++
+         # Pass the entire candidate set once. The store retains only transitions
+         # valid from each current hypothesis state and avoids duplicate event
+@@ -150,4 +156,5 @@ class RuntimeStreamProcessor:
+             index=event.index,
+             observed_call_node_ids=call_node_ids or None,
++            allow_lexical=not strict,
+         )
+
+@@ -159,4 +166,8 @@ class RuntimeStreamProcessor:
+
+             report = build_unexplained_report(event.service, hypothesis_event)
++            if abstain:
++                report["classification"]["reason"] = (
++                    "Ambiguous typed templates" if trie_matches else "No supported typed match"
++                )
+             report["trie_candidates"] = [
+                 {
+diff --git a/src/online/trie_matcher.py b/src/online/trie_matcher.py
+index 7657954..15a2e6e 100644
+--- a/src/online/trie_matcher.py
++++ b/src/online/trie_matcher.py
+@@ -15,4 +15,5 @@ from __future__ import annotations
+
+ import json
++import os
+ import re
+ from dataclasses import dataclass
+@@ -95,6 +96,6 @@ class ServiceTrieMatcher:
+     """
+
+-    def __init__(self, trie_path: Path) -> None:
+-        payload = json.loads(trie_path.read_text(encoding="utf-8"))
++    def __init__(self, trie_path: Path | None) -> None:
++        payload = json.loads(trie_path.read_text(encoding="utf-8")) if trie_path else {}
+         self.trie_path = trie_path
+         self.templates = [
+@@ -107,4 +108,8 @@ class ServiceTrieMatcher:
+             for raw in payload.get("templates", [])
+         ]
++        self.typed = None
++        if os.getenv("CPG_RCA_TYPED_LOGS") == "1":
++            from .java_match import compile_catalog
++            self.typed = compile_catalog(self.templates, payload.get("java_parts_v1", {}))
+         self._first_static_token_index: dict[str, list[dict[str, Any]]] = {}
+         self._wildcard_first: list[dict[str, Any]] = []
+@@ -118,4 +123,8 @@ class ServiceTrieMatcher:
+     def match(self, message: str) -> list[TrieMatch]:
+         """Return all static CPG CALL candidates compatible with one runtime message."""
++        if self.typed is not None:
++            return [TrieMatch(t["call_node_id"], t["raw_template"], t["tokens"],
++                              t["static_count"], 1.0)
++                    for t, accepts in self.typed if accepts(message)]
+         message_tokens = tuple(normalize_text(message).split())
+         if not message_tokens:
