@@ -1,0 +1,646 @@
+{
+  "abstract": 3,
+  "alternate_roots": 101,
+  "base_visibility": {
+    "lost_before_merge": {
+      "contains_log_site": false,
+      "internal": 0,
+      "sites": 0
+    },
+    "lost_in_merge": {
+      "contains_log_site": false,
+      "internal": 64,
+      "sites": 121
+    },
+    "lost_in_prune": {
+      "contains_log_site": true,
+      "internal": 0,
+      "sites": 6
+    },
+    "retained": {
+      "contains_log_site": false,
+      "internal": 347,
+      "sites": 709
+    }
+  },
+  "detector_sha256": "f7ef61fbeb3b0593d3f27395969cd3b32787b648c507aab092afb2241fbd11eb",
+  "javac_reachable_at_5": 591,
+  "ordinary_methods": 254,
+  "relay": {
+    "ac": {
+      "accepted": 6,
+      "distinct_methods": 9,
+      "equivalence": {
+        "exact_template": {
+          "equal_roots": 5,
+          "subset_pairs": 15
+        },
+        "physical": {
+          "equal_roots": 5,
+          "subset_pairs": 15
+        }
+      },
+      "flow_bytes": 42770,
+      "fsm_bytes": 18044,
+      "json_sha256": "96aafaeefc1be6a344ef03600f696bc2d99b34fe20a7ff7b4a21c728cd995c6e",
+      "method_entries": 16,
+      "no_root": 2,
+      "reach_delta": {
+        "added": 5,
+        "dropped": 1
+      },
+      "reachable_sha256": "2479925310986dcac463985bd90361e6a1e7d40312a716d12863f25570dac69e",
+      "root_fqns_sha256": "767d91ec698b33dd29d7a03e7180cb050e70a5347833ff9bb0c2146e9e18c3a4",
+      "roots": 5,
+      "states": 19,
+      "templates": 13,
+      "transitions": 20,
+      "truncated_roots": 0
+    },
+    "base": {
+      "accepted": 6,
+      "distinct_methods": 10,
+      "equivalence": {
+        "exact_template": {
+          "equal_roots": 5,
+          "subset_pairs": 15
+        },
+        "physical": {
+          "equal_roots": 5,
+          "subset_pairs": 15
+        }
+      },
+      "flow_bytes": 36482,
+      "fsm_bytes": 17927,
+      "json_sha256": "0116c5f952fbb01e04bab2ede6147b0e84d0e76540f916c2ad8fb8764a99464b",
+      "method_entries": 12,
+      "no_root": 2,
+      "reach_delta": {
+        "added": 0,
+        "dropped": 0
+      },
+      "reachable_sha256": "95787874819289a1e8ce6db2546f40563fd3f977a123ac0219dadd822b37de84",
+      "root_fqns_sha256": "767d91ec698b33dd29d7a03e7180cb050e70a5347833ff9bb0c2146e9e18c3a4",
+      "roots": 5,
+      "states": 19,
+      "templates": 13,
+      "transitions": 20,
+      "truncated_roots": 0
+    },
+    "hybrid": {
+      "accepted": 6,
+      "distinct_methods": 10,
+      "equivalence": {
+        "exact_template": {
+          "equal_roots": 5,
+          "subset_pairs": 15
+        },
+        "physical": {
+          "equal_roots": 5,
+          "subset_pairs": 15
+        }
+      },
+      "flow_bytes": 44161,
+      "fsm_bytes": 17927,
+      "json_sha256": "a15279ec759b73145fb43172ca6075c2fe2069d3461d1902bcf02735bb58417f",
+      "method_entries": 17,
+      "no_root": 2,
+      "reach_delta": {
+        "added": 5,
+        "dropped": 0
+      },
+      "reachable_sha256": "5921abd07421d4750c93fc4fa2b20b84f9e9fc58455436280cd175adf892f9bf",
+      "root_fqns_sha256": "767d91ec698b33dd29d7a03e7180cb050e70a5347833ff9bb0c2146e9e18c3a4",
+      "roots": 5,
+      "states": 19,
+      "templates": 13,
+      "transitions": 20,
+      "truncated_roots": 0
+    }
+  },
+  "source_alignment": {
+    "receiver_chain": 32,
+    "unique": 804
+  },
+  "structural_edges": 330,
+  "variants": {
+    "ac": {
+      "all_methods": {
+        "concrete_pairs": 412,
+        "external": 425,
+        "external_with_internal_bodies": 0,
+        "field_hits": 411,
+        "fixed_hits": 118,
+        "fixed_incompatible_pairs": 0,
+        "fixed_internal": 118,
+        "flow_declaration_hits": 410,
+        "flow_non_declaration_pairs": 2,
+        "internal": 411,
+        "sites": 836,
+        "virtual_observed_sites": 1,
+        "virtual_sites": 461,
+        "virtual_unknown_pairs": 292,
+        "virtual_unknown_sites": 460,
+        "virtual_witnessed_pairs": 2
+      },
+      "before_compaction_in_cli_owners": {
+        "concrete_pairs": 406,
+        "external": 376,
+        "external_with_internal_bodies": 0,
+        "field_hits": 405,
+        "fixed_hits": 118,
+        "fixed_incompatible_pairs": 0,
+        "fixed_internal": 118,
+        "flow_declaration_hits": 404,
+        "flow_non_declaration_pairs": 2,
+        "internal": 405,
+        "sites": 781,
+        "virtual_observed_sites": 1,
+        "virtual_sites": 437,
+        "virtual_unknown_pairs": 286,
+        "virtual_unknown_sites": 436,
+        "virtual_witnessed_pairs": 2
+      },
+      "choice_sha256": "b3bc4d0d193a4c14001baf6b5d7c5b97b364fb9c4195b403220a6069fe3d17f9",
+      "cli_distinct": {
+        "concrete_pairs": 342,
+        "external": 323,
+        "external_with_internal_bodies": 0,
+        "field_hits": 341,
+        "fixed_hits": 86,
+        "fixed_incompatible_pairs": 0,
+        "fixed_internal": 86,
+        "flow_declaration_hits": 340,
+        "flow_non_declaration_pairs": 2,
+        "internal": 341,
+        "sites": 664,
+        "virtual_observed_sites": 1,
+        "virtual_sites": 380,
+        "virtual_unknown_pairs": 254,
+        "virtual_unknown_sites": 379,
+        "virtual_witnessed_pairs": 2
+      },
+      "cli_root_pairs": {
+        "concrete_pairs": 942,
+        "external": 984,
+        "external_with_internal_bodies": 0,
+        "field_hits": 939,
+        "fixed_hits": 188,
+        "fixed_incompatible_pairs": 0,
+        "fixed_internal": 188,
+        "flow_declaration_hits": 936,
+        "flow_non_declaration_pairs": 6,
+        "internal": 939,
+        "sites": 1923,
+        "virtual_observed_sites": 3,
+        "virtual_sites": 1097,
+        "virtual_unknown_pairs": 748,
+        "virtual_unknown_sites": 1094,
+        "virtual_witnessed_pairs": 6
+      },
+      "distinct_concrete_methods": 193,
+      "distinct_methods": 193,
+      "distinct_methods_delta": {
+        "added": 1,
+        "dropped": 1
+      },
+      "exact_languages": {
+        "exact_template": {
+          "equal_roots": 43,
+          "subset_pairs": 43
+        },
+        "physical": {
+          "equal_roots": 43,
+          "subset_pairs": 43
+        }
+      },
+      "flow_bytes": 4100941,
+      "fsm_bytes": 58361,
+      "json_sha256": "42661471e55718b86ce5bba7558c6048fd4f1d25dfbcb85720c0fe4fc0233eb1",
+      "log_probe": {
+        "empty_accepted": true,
+        "event_accepted": false,
+        "flow_has_owner": true,
+        "flow_has_site": false,
+        "invalid_stderr_lines": 1,
+        "roots_accepting_empty": 43,
+        "roots_reaching_owner": 1,
+        "valid_stderr_lines": 0
+      },
+      "method_entries": 574,
+      "methods_outside_cli": 61,
+      "project_tests_passed": 38,
+      "reach_delta": {
+        "added": 6,
+        "dropped": 3
+      },
+      "reachable_sha256": "5e1932d5ef4e95f30d76ee1c4f37fcd41f2d6d386f6aa068c708f6994bcff8c5",
+      "represented_all_methods": {
+        "concrete_pairs": 348,
+        "external": 362,
+        "external_with_internal_bodies": 0,
+        "field_hits": 347,
+        "fixed_hits": 86,
+        "fixed_incompatible_pairs": 0,
+        "fixed_internal": 86,
+        "flow_declaration_hits": 346,
+        "flow_non_declaration_pairs": 2,
+        "internal": 347,
+        "sites": 709,
+        "virtual_observed_sites": 1,
+        "virtual_sites": 401,
+        "virtual_unknown_pairs": 260,
+        "virtual_unknown_sites": 400,
+        "virtual_witnessed_pairs": 2
+      },
+      "root_fqns_sha256": "cd828228c450eaf07c31f7514176b7ef032b3668bca6df5e75b8b4e8f90741a9",
+      "root_site_pairs": 1923,
+      "roots": 43,
+      "sites_delta": {
+        "added": 81,
+        "dropped": 0
+      },
+      "states": 43,
+      "templates": 1,
+      "transitions": 0,
+      "traversal": {
+        "dfs_matches_cli": true,
+        "expansion_edges": 331,
+        "missing_due_to_first_visit": 20,
+        "shortest_within_5": 594,
+        "skipped_sha256": "7d6722e5de96bfe85dcaed23a7f5951959b40dc1b1b2380741319f219fc85e1d"
+      },
+      "truncated_roots": 11,
+      "vs_javac_depth5": {
+        "added": 6,
+        "dropped": 23
+      },
+      "witness": {
+        "body_owners": [
+          "BasicParser",
+          "GnuParser"
+        ],
+        "candidate_execution_nonmatches": 4,
+        "declaration_retained": false,
+        "hit_executions": 2,
+        "missed_executions": 1,
+        "missed_owners": [
+          "PosixParser"
+        ],
+        "observed_candidate_pairs": 2,
+        "overrides": 3,
+        "possible_root_observation_pairs": 9,
+        "reached_root_observation_pairs": 6,
+        "roots_reaching_all_observations": 0,
+        "roots_reaching_declaration": 0,
+        "roots_with_site": 3,
+        "unwitnessed_candidate_pairs": 0
+      }
+    },
+    "base": {
+      "all_methods": {
+        "concrete_pairs": 410,
+        "external": 425,
+        "external_with_internal_bodies": 0,
+        "field_hits": 411,
+        "fixed_hits": 118,
+        "fixed_incompatible_pairs": 0,
+        "fixed_internal": 118,
+        "flow_declaration_hits": 411,
+        "flow_non_declaration_pairs": 0,
+        "internal": 411,
+        "sites": 836,
+        "virtual_observed_sites": 1,
+        "virtual_sites": 461,
+        "virtual_unknown_pairs": 292,
+        "virtual_unknown_sites": 460,
+        "virtual_witnessed_pairs": 0
+      },
+      "before_compaction_in_cli_owners": {
+        "concrete_pairs": 404,
+        "external": 376,
+        "external_with_internal_bodies": 0,
+        "field_hits": 405,
+        "fixed_hits": 118,
+        "fixed_incompatible_pairs": 0,
+        "fixed_internal": 118,
+        "flow_declaration_hits": 405,
+        "flow_non_declaration_pairs": 0,
+        "internal": 405,
+        "sites": 781,
+        "virtual_observed_sites": 1,
+        "virtual_sites": 437,
+        "virtual_unknown_pairs": 286,
+        "virtual_unknown_sites": 436,
+        "virtual_witnessed_pairs": 0
+      },
+      "choice_sha256": "b7533468047c2711cc40d06ebc7a4f5e102fb2a9cb0fc5b1b7bec1c7f542826a",
+      "cli_distinct": {
+        "concrete_pairs": 340,
+        "external": 323,
+        "external_with_internal_bodies": 0,
+        "field_hits": 341,
+        "fixed_hits": 86,
+        "fixed_incompatible_pairs": 0,
+        "fixed_internal": 86,
+        "flow_declaration_hits": 341,
+        "flow_non_declaration_pairs": 0,
+        "internal": 341,
+        "sites": 664,
+        "virtual_observed_sites": 1,
+        "virtual_sites": 380,
+        "virtual_unknown_pairs": 254,
+        "virtual_unknown_sites": 379,
+        "virtual_witnessed_pairs": 0
+      },
+      "cli_root_pairs": {
+        "concrete_pairs": 924,
+        "external": 915,
+        "external_with_internal_bodies": 0,
+        "field_hits": 927,
+        "fixed_hits": 185,
+        "fixed_incompatible_pairs": 0,
+        "fixed_internal": 185,
+        "flow_declaration_hits": 927,
+        "flow_non_declaration_pairs": 0,
+        "internal": 927,
+        "sites": 1842,
+        "virtual_observed_sites": 3,
+        "virtual_sites": 1058,
+        "virtual_unknown_pairs": 739,
+        "virtual_unknown_sites": 1055,
+        "virtual_witnessed_pairs": 0
+      },
+      "distinct_concrete_methods": 192,
+      "distinct_methods": 193,
+      "distinct_methods_delta": {
+        "added": 0,
+        "dropped": 0
+      },
+      "exact_languages": {
+        "exact_template": {
+          "equal_roots": 43,
+          "subset_pairs": 43
+        },
+        "physical": {
+          "equal_roots": 43,
+          "subset_pairs": 43
+        }
+      },
+      "flow_bytes": 3978712,
+      "fsm_bytes": 58361,
+      "json_sha256": "7f2cf99ab59d30826ff91e7a836b25eaab622a2e3be729c9f0f6eb39bc0c7b72",
+      "log_probe": {
+        "empty_accepted": true,
+        "event_accepted": false,
+        "flow_has_owner": true,
+        "flow_has_site": false,
+        "invalid_stderr_lines": 1,
+        "roots_accepting_empty": 43,
+        "roots_reaching_owner": 1,
+        "valid_stderr_lines": 0
+      },
+      "method_entries": 571,
+      "methods_outside_cli": 61,
+      "project_tests_passed": 38,
+      "reach_delta": {
+        "added": 0,
+        "dropped": 0
+      },
+      "reachable_sha256": "c21b53e136c2717a21cfaae2675086fb15634032b5aa35ac28b7e228030fc75a",
+      "represented_all_methods": {
+        "concrete_pairs": 346,
+        "external": 362,
+        "external_with_internal_bodies": 0,
+        "field_hits": 347,
+        "fixed_hits": 86,
+        "fixed_incompatible_pairs": 0,
+        "fixed_internal": 86,
+        "flow_declaration_hits": 347,
+        "flow_non_declaration_pairs": 0,
+        "internal": 347,
+        "sites": 709,
+        "virtual_observed_sites": 1,
+        "virtual_sites": 401,
+        "virtual_unknown_pairs": 260,
+        "virtual_unknown_sites": 400,
+        "virtual_witnessed_pairs": 0
+      },
+      "root_fqns_sha256": "cd828228c450eaf07c31f7514176b7ef032b3668bca6df5e75b8b4e8f90741a9",
+      "root_site_pairs": 1842,
+      "roots": 43,
+      "sites_delta": {
+        "added": 0,
+        "dropped": 0
+      },
+      "states": 43,
+      "templates": 1,
+      "transitions": 0,
+      "traversal": {
+        "dfs_matches_cli": true,
+        "expansion_edges": 330,
+        "missing_due_to_first_visit": 20,
+        "shortest_within_5": 591,
+        "skipped_sha256": "7d6722e5de96bfe85dcaed23a7f5951959b40dc1b1b2380741319f219fc85e1d"
+      },
+      "truncated_roots": 11,
+      "vs_javac_depth5": {
+        "added": 0,
+        "dropped": 20
+      },
+      "witness": {
+        "body_owners": [],
+        "candidate_execution_nonmatches": 0,
+        "declaration_retained": true,
+        "hit_executions": 0,
+        "missed_executions": 3,
+        "missed_owners": [
+          "BasicParser",
+          "GnuParser",
+          "PosixParser"
+        ],
+        "observed_candidate_pairs": 0,
+        "overrides": 3,
+        "possible_root_observation_pairs": 9,
+        "reached_root_observation_pairs": 0,
+        "roots_reaching_all_observations": 0,
+        "roots_reaching_declaration": 3,
+        "roots_with_site": 3,
+        "unwitnessed_candidate_pairs": 0
+      }
+    },
+    "hybrid": {
+      "all_methods": {
+        "concrete_pairs": 412,
+        "external": 425,
+        "external_with_internal_bodies": 0,
+        "field_hits": 411,
+        "fixed_hits": 118,
+        "fixed_incompatible_pairs": 0,
+        "fixed_internal": 118,
+        "flow_declaration_hits": 411,
+        "flow_non_declaration_pairs": 0,
+        "internal": 411,
+        "sites": 836,
+        "virtual_observed_sites": 1,
+        "virtual_sites": 461,
+        "virtual_unknown_pairs": 292,
+        "virtual_unknown_sites": 460,
+        "virtual_witnessed_pairs": 2
+      },
+      "before_compaction_in_cli_owners": {
+        "concrete_pairs": 406,
+        "external": 376,
+        "external_with_internal_bodies": 0,
+        "field_hits": 405,
+        "fixed_hits": 118,
+        "fixed_incompatible_pairs": 0,
+        "fixed_internal": 118,
+        "flow_declaration_hits": 405,
+        "flow_non_declaration_pairs": 0,
+        "internal": 405,
+        "sites": 781,
+        "virtual_observed_sites": 1,
+        "virtual_sites": 437,
+        "virtual_unknown_pairs": 286,
+        "virtual_unknown_sites": 436,
+        "virtual_witnessed_pairs": 2
+      },
+      "choice_sha256": "cd071812ec3fb26e645ddaeb11a755781c44269cc77be96cc93b7235c04e8d48",
+      "cli_distinct": {
+        "concrete_pairs": 342,
+        "external": 323,
+        "external_with_internal_bodies": 0,
+        "field_hits": 341,
+        "fixed_hits": 86,
+        "fixed_incompatible_pairs": 0,
+        "fixed_internal": 86,
+        "flow_declaration_hits": 341,
+        "flow_non_declaration_pairs": 0,
+        "internal": 341,
+        "sites": 664,
+        "virtual_observed_sites": 1,
+        "virtual_sites": 380,
+        "virtual_unknown_pairs": 254,
+        "virtual_unknown_sites": 379,
+        "virtual_witnessed_pairs": 2
+      },
+      "cli_root_pairs": {
+        "concrete_pairs": 942,
+        "external": 984,
+        "external_with_internal_bodies": 0,
+        "field_hits": 939,
+        "fixed_hits": 188,
+        "fixed_incompatible_pairs": 0,
+        "fixed_internal": 188,
+        "flow_declaration_hits": 939,
+        "flow_non_declaration_pairs": 0,
+        "internal": 939,
+        "sites": 1923,
+        "virtual_observed_sites": 3,
+        "virtual_sites": 1097,
+        "virtual_unknown_pairs": 748,
+        "virtual_unknown_sites": 1094,
+        "virtual_witnessed_pairs": 6
+      },
+      "distinct_concrete_methods": 193,
+      "distinct_methods": 194,
+      "distinct_methods_delta": {
+        "added": 1,
+        "dropped": 0
+      },
+      "exact_languages": {
+        "exact_template": {
+          "equal_roots": 43,
+          "subset_pairs": 43
+        },
+        "physical": {
+          "equal_roots": 43,
+          "subset_pairs": 43
+        }
+      },
+      "flow_bytes": 4274154,
+      "fsm_bytes": 58361,
+      "json_sha256": "864ebbd6efebb2bb39a32836512fec890201f706906bb43e1a3d7f4ab5d5048e",
+      "log_probe": {
+        "empty_accepted": true,
+        "event_accepted": false,
+        "flow_has_owner": true,
+        "flow_has_site": false,
+        "invalid_stderr_lines": 1,
+        "roots_accepting_empty": 43,
+        "roots_reaching_owner": 1,
+        "valid_stderr_lines": 0
+      },
+      "method_entries": 577,
+      "methods_outside_cli": 60,
+      "project_tests_passed": 38,
+      "reach_delta": {
+        "added": 6,
+        "dropped": 0
+      },
+      "reachable_sha256": "d8e59348fc65766943fcb8898368c589ab100d1702a846c429009f092107f08b",
+      "represented_all_methods": {
+        "concrete_pairs": 348,
+        "external": 362,
+        "external_with_internal_bodies": 0,
+        "field_hits": 347,
+        "fixed_hits": 86,
+        "fixed_incompatible_pairs": 0,
+        "fixed_internal": 86,
+        "flow_declaration_hits": 347,
+        "flow_non_declaration_pairs": 0,
+        "internal": 347,
+        "sites": 709,
+        "virtual_observed_sites": 1,
+        "virtual_sites": 401,
+        "virtual_unknown_pairs": 260,
+        "virtual_unknown_sites": 400,
+        "virtual_witnessed_pairs": 2
+      },
+      "root_fqns_sha256": "cd828228c450eaf07c31f7514176b7ef032b3668bca6df5e75b8b4e8f90741a9",
+      "root_site_pairs": 1923,
+      "roots": 43,
+      "sites_delta": {
+        "added": 81,
+        "dropped": 0
+      },
+      "states": 43,
+      "templates": 1,
+      "transitions": 0,
+      "traversal": {
+        "dfs_matches_cli": true,
+        "expansion_edges": 332,
+        "missing_due_to_first_visit": 20,
+        "shortest_within_5": 597,
+        "skipped_sha256": "7d6722e5de96bfe85dcaed23a7f5951959b40dc1b1b2380741319f219fc85e1d"
+      },
+      "truncated_roots": 11,
+      "vs_javac_depth5": {
+        "added": 6,
+        "dropped": 20
+      },
+      "witness": {
+        "body_owners": [
+          "BasicParser",
+          "GnuParser"
+        ],
+        "candidate_execution_nonmatches": 4,
+        "declaration_retained": true,
+        "hit_executions": 2,
+        "missed_executions": 1,
+        "missed_owners": [
+          "PosixParser"
+        ],
+        "observed_candidate_pairs": 2,
+        "overrides": 3,
+        "possible_root_observation_pairs": 9,
+        "reached_root_observation_pairs": 6,
+        "roots_reaching_all_observations": 0,
+        "roots_reaching_declaration": 3,
+        "roots_with_site": 3,
+        "unwitnessed_candidate_pairs": 0
+      }
+    }
+  }
+}

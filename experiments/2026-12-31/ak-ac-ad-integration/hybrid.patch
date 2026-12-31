@@ -1,0 +1,66 @@
+--- a/builder.py
++++ b/builder.py
+@@ -124,6 +124,8 @@
+                         "call_node_ids": unit.call_node_ids,
+                         "callee_full_names": unit.callee_full_names,
+                         "internal_callee_full_names": unit.internal_callee_full_names,
++                        **({"implementation_candidates": unit.implementation_candidates}
++                           if unit.implementation_candidates else {}),
+                     }
+                     for unit in semantic_graph.nodes.values()
+                 ],
+--- a/src/offline/flow.py
++++ b/src/offline/flow.py
+@@ -101,6 +101,7 @@
+     call_node_ids: List[str] = field(default_factory=list)
+     callee_full_names: List[str] = field(default_factory=list)
+     internal_callee_full_names: List[str] = field(default_factory=list)
++    implementation_candidates: Dict[str, List[str]] = field(default_factory=dict)
+
+
+ @dataclass(frozen=True)
+@@ -264,6 +265,11 @@
+             self._fn_index[name] for name, degree in incoming.items() if degree == 0
+         ]
+
++    def _implementations(self, caller, call) -> List[str]:
++        if not getattr(call, "native_method_ids", ()):
++            return []
++        return [name for name in self._targets.for_site(caller, call) if name in self._fn_index]
++
+     # ── interprocedural discovery ───────────────────────────────────────
+
+     def _expand_method(
+@@ -307,7 +313,8 @@
+         in_stack.add(full_name)
+
+         for call in method.call_sites:
+-            for callee in self._targets.for_site(full_name, call):
++            choices = [call.method_full_name, *self._implementations(full_name, call)]
++            for callee in dict.fromkeys(choices):
+                 if not callee or callee == full_name:
+                     continue
+                 if callee in self._fn_index:
+@@ -479,10 +486,7 @@
+                 raw_nodes[0].line if raw_nodes else ""
+             )
+             calls = call_sites_by_anchor.get(anchor_id, [])
+-            callees = [
+-                name for call in calls
+-                for name in self._targets.for_site(method.full_name, call)
+-            ]
++            callees = [call.method_full_name for call in calls if call.method_full_name]
+             internal = [callee for callee in callees if callee in self._fn_index]
+             return SemanticUnit(
+                 node_id=anchor_id,
+@@ -496,6 +500,10 @@
+                 call_node_ids=[call.node_id for call in calls],
+                 callee_full_names=list(dict.fromkeys(callees)),
+                 internal_callee_full_names=list(dict.fromkeys(internal)),
++                implementation_candidates={
++                    call.node_id: bodies for call in calls
++                    if (bodies := self._implementations(method.full_name, call))
++                },
+             )
+
+         # Register every non-empty semantic anchor once.
