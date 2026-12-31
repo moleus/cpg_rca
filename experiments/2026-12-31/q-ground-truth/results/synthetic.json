@@ -1,0 +1,835 @@
+{
+  "budgets": {
+    "1": {
+      "cases": {
+        "s01": {
+          "all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "any": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "sufficient": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          }
+        },
+        "s02": {
+          "all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "proxy_all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "sufficient": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          }
+        },
+        "s03": {
+          "all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "proxy_all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "sufficient": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          }
+        },
+        "s04": {
+          "all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "any": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_all": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "proxy_any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "sufficient": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          }
+        },
+        "s05": {
+          "all": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "proxy_all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_any": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "sufficient": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          }
+        },
+        "s06": {
+          "all": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "proxy_all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_any": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "sufficient": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          }
+        },
+        "s07": {
+          "all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "any": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_any": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "sufficient": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          }
+        },
+        "s08": {
+          "all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "proxy_all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "sufficient": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          }
+        },
+        "s09": {
+          "all": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.16666666666666666
+          },
+          "any": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.16666666666666666
+          },
+          "proxy_all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_any": {
+            "max": 1,
+            "min": 0,
+            "stable": 1,
+            "uniform": 0.3333333333333333
+          },
+          "sufficient": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.16666666666666666
+          }
+        },
+        "s10": {
+          "all": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.25
+          },
+          "any": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.25
+          },
+          "proxy_all": {
+            "max": 1,
+            "min": 0,
+            "stable": 1,
+            "uniform": 0.25
+          },
+          "proxy_any": {
+            "max": 1,
+            "min": 0,
+            "stable": 1,
+            "uniform": 0.25
+          },
+          "sufficient": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.25
+          }
+        }
+      },
+      "excluded": {
+        "s11": "absent",
+        "s12": "unresolved"
+      },
+      "n": 10,
+      "rates": {
+        "all": {
+          "max": 0.4,
+          "min": 0.2,
+          "stable": 0.2,
+          "uniform": 0.241667
+        },
+        "any": {
+          "max": 0.7,
+          "min": 0.5,
+          "stable": 0.5,
+          "uniform": 0.541667
+        },
+        "proxy_all": {
+          "max": 0.2,
+          "min": 0.1,
+          "stable": 0.2,
+          "uniform": 0.125
+        },
+        "proxy_any": {
+          "max": 0.7,
+          "min": 0.5,
+          "stable": 0.7,
+          "uniform": 0.558333
+        },
+        "sufficient": {
+          "max": 0.5,
+          "min": 0.3,
+          "stable": 0.3,
+          "uniform": 0.341667
+        }
+      },
+      "stable_proxy_vs_reference": {
+        "all": {
+          "inflated": [
+            "s04",
+            "s10"
+          ],
+          "lost": [
+            "s05",
+            "s06"
+          ]
+        },
+        "any": {
+          "inflated": [
+            "s01",
+            "s04",
+            "s09",
+            "s10"
+          ],
+          "lost": [
+            "s05",
+            "s06"
+          ]
+        }
+      }
+    },
+    "3": {
+      "cases": {
+        "s01": {
+          "all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "any": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "sufficient": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          }
+        },
+        "s02": {
+          "all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "proxy_all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "sufficient": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          }
+        },
+        "s03": {
+          "all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "proxy_all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "sufficient": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          }
+        },
+        "s04": {
+          "all": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "proxy_all": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "proxy_any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "sufficient": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          }
+        },
+        "s05": {
+          "all": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "proxy_all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_any": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "sufficient": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          }
+        },
+        "s06": {
+          "all": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "proxy_all": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "proxy_any": {
+            "max": 0,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.0
+          },
+          "sufficient": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          }
+        },
+        "s07": {
+          "all": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.16666666666666666
+          },
+          "any": {
+            "max": 1,
+            "min": 0,
+            "stable": 1,
+            "uniform": 0.8333333333333334
+          },
+          "proxy_all": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.16666666666666666
+          },
+          "proxy_any": {
+            "max": 1,
+            "min": 0,
+            "stable": 1,
+            "uniform": 0.8333333333333334
+          },
+          "sufficient": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.16666666666666666
+          }
+        },
+        "s08": {
+          "all": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.3333333333333333
+          },
+          "any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "proxy_all": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.3333333333333333
+          },
+          "proxy_any": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          },
+          "sufficient": {
+            "max": 1,
+            "min": 1,
+            "stable": 1,
+            "uniform": 1.0
+          }
+        },
+        "s09": {
+          "all": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.5
+          },
+          "any": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.5
+          },
+          "proxy_all": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.2
+          },
+          "proxy_any": {
+            "max": 1,
+            "min": 0,
+            "stable": 1,
+            "uniform": 0.8
+          },
+          "sufficient": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.5
+          }
+        },
+        "s10": {
+          "all": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.75
+          },
+          "any": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.75
+          },
+          "proxy_all": {
+            "max": 1,
+            "min": 0,
+            "stable": 1,
+            "uniform": 0.75
+          },
+          "proxy_any": {
+            "max": 1,
+            "min": 0,
+            "stable": 1,
+            "uniform": 0.75
+          },
+          "sufficient": {
+            "max": 1,
+            "min": 0,
+            "stable": 0,
+            "uniform": 0.75
+          }
+        }
+      },
+      "excluded": {
+        "s11": "absent",
+        "s12": "unresolved"
+      },
+      "n": 10,
+      "rates": {
+        "all": {
+          "max": 0.7,
+          "min": 0.3,
+          "stable": 0.3,
+          "uniform": 0.475
+        },
+        "any": {
+          "max": 0.9,
+          "min": 0.6,
+          "stable": 0.7,
+          "uniform": 0.808333
+        },
+        "proxy_all": {
+          "max": 0.5,
+          "min": 0.1,
+          "stable": 0.2,
+          "uniform": 0.245
+        },
+        "proxy_any": {
+          "max": 0.8,
+          "min": 0.5,
+          "stable": 0.8,
+          "uniform": 0.738333
+        },
+        "sufficient": {
+          "max": 0.8,
+          "min": 0.5,
+          "stable": 0.5,
+          "uniform": 0.641667
+        }
+      },
+      "stable_proxy_vs_reference": {
+        "all": {
+          "inflated": [
+            "s10"
+          ],
+          "lost": [
+            "s05",
+            "s06"
+          ]
+        },
+        "any": {
+          "inflated": [
+            "s01",
+            "s09",
+            "s10"
+          ],
+          "lost": [
+            "s05",
+            "s06"
+          ]
+        }
+      }
+    }
+  },
+  "pre_sha256": "602c81ce347757a59bd4d7e0cb6651b9cd06f532c51e96dacdaad96f172c1ee5",
+  "simulated_agreement": {
+    "both_localizable": 9,
+    "category": {
+      "equal": 5,
+      "expected": 0.256944,
+      "kappa": 0.214953,
+      "matrix": {
+        "absent": {
+          "partial": 1
+        },
+        "alternatives": {
+          "joint": 1,
+          "single": 1
+        },
+        "joint": {
+          "alternatives": 1,
+          "joint": 2
+        },
+        "single": {
+          "alternatives": 1,
+          "single": 3
+        },
+        "unresolved": {
+          "single": 2
+        }
+      },
+      "n": 12,
+      "observed": 0.416667
+    },
+    "disputed": [
+      "s01",
+      "s03",
+      "s04",
+      "s05",
+      "s08",
+      "s09",
+      "s11",
+      "s12"
+    ],
+    "exact_decisions": 4,
+    "exact_families": 4,
+    "exact_unions": 5,
+    "mean_jaccard": 0.740741,
+    "status": {
+      "equal": 9,
+      "expected": 0.6875,
+      "kappa": 0.2,
+      "matrix": {
+        "absent": {
+          "partial": 1
+        },
+        "localizable": {
+          "localizable": 9
+        },
+        "unresolved": {
+          "localizable": 2
+        }
+      },
+      "n": 12,
+      "observed": 0.75
+    }
+  }
+}

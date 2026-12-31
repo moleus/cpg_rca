@@ -1,0 +1,202 @@
+{
+  "exclude_all_gap_cases": {
+    "all": {
+      "alt": 22,
+      "base": 22,
+      "delta_pp": 0.0,
+      "losses": 0,
+      "n": 26,
+      "wins": 0
+    },
+    "any": {
+      "alt": 22,
+      "base": 22,
+      "delta_pp": 0.0,
+      "losses": 0,
+      "n": 26,
+      "wins": 0
+    },
+    "has_gap": 0,
+    "multi": 3,
+    "partial_cases": [],
+    "targets": 31
+  },
+  "exclude_both": {
+    "alt": 33,
+    "base": 33,
+    "delta_pp": 0.0,
+    "losses": 0,
+    "n": 39,
+    "wins": 0
+  },
+  "exclude_only_C30": {
+    "alt": 34,
+    "base": 33,
+    "delta_pp": 2.5,
+    "losses": 0,
+    "n": 40,
+    "wins": 1
+  },
+  "two_singletons": [
+    {
+      "Compress15": "neither",
+      "Compress30": "neither",
+      "alt": 33,
+      "base": 33,
+      "delta_pp": 0.0,
+      "losses": 0,
+      "n": 41,
+      "wins": 0
+    },
+    {
+      "Compress15": "neither",
+      "Compress30": "both",
+      "alt": 34,
+      "base": 34,
+      "delta_pp": 0.0,
+      "losses": 0,
+      "n": 41,
+      "wins": 0
+    },
+    {
+      "Compress15": "neither",
+      "Compress30": "base",
+      "alt": 33,
+      "base": 34,
+      "delta_pp": -2.439,
+      "losses": 1,
+      "n": 41,
+      "wins": 0
+    },
+    {
+      "Compress15": "neither",
+      "Compress30": "alt",
+      "alt": 34,
+      "base": 33,
+      "delta_pp": 2.439,
+      "losses": 0,
+      "n": 41,
+      "wins": 1
+    },
+    {
+      "Compress15": "both",
+      "Compress30": "neither",
+      "alt": 34,
+      "base": 34,
+      "delta_pp": 0.0,
+      "losses": 0,
+      "n": 41,
+      "wins": 0
+    },
+    {
+      "Compress15": "both",
+      "Compress30": "both",
+      "alt": 35,
+      "base": 35,
+      "delta_pp": 0.0,
+      "losses": 0,
+      "n": 41,
+      "wins": 0
+    },
+    {
+      "Compress15": "both",
+      "Compress30": "base",
+      "alt": 34,
+      "base": 35,
+      "delta_pp": -2.439,
+      "losses": 1,
+      "n": 41,
+      "wins": 0
+    },
+    {
+      "Compress15": "both",
+      "Compress30": "alt",
+      "alt": 35,
+      "base": 34,
+      "delta_pp": 2.439,
+      "losses": 0,
+      "n": 41,
+      "wins": 1
+    },
+    {
+      "Compress15": "base",
+      "Compress30": "neither",
+      "alt": 33,
+      "base": 34,
+      "delta_pp": -2.439,
+      "losses": 1,
+      "n": 41,
+      "wins": 0
+    },
+    {
+      "Compress15": "base",
+      "Compress30": "both",
+      "alt": 34,
+      "base": 35,
+      "delta_pp": -2.439,
+      "losses": 1,
+      "n": 41,
+      "wins": 0
+    },
+    {
+      "Compress15": "base",
+      "Compress30": "base",
+      "alt": 33,
+      "base": 35,
+      "delta_pp": -4.878,
+      "losses": 2,
+      "n": 41,
+      "wins": 0
+    },
+    {
+      "Compress15": "base",
+      "Compress30": "alt",
+      "alt": 34,
+      "base": 34,
+      "delta_pp": 0.0,
+      "losses": 1,
+      "n": 41,
+      "wins": 1
+    },
+    {
+      "Compress15": "alt",
+      "Compress30": "neither",
+      "alt": 34,
+      "base": 33,
+      "delta_pp": 2.439,
+      "losses": 0,
+      "n": 41,
+      "wins": 1
+    },
+    {
+      "Compress15": "alt",
+      "Compress30": "both",
+      "alt": 35,
+      "base": 34,
+      "delta_pp": 2.439,
+      "losses": 0,
+      "n": 41,
+      "wins": 1
+    },
+    {
+      "Compress15": "alt",
+      "Compress30": "base",
+      "alt": 34,
+      "base": 34,
+      "delta_pp": 0.0,
+      "losses": 1,
+      "n": 41,
+      "wins": 1
+    },
+    {
+      "Compress15": "alt",
+      "Compress30": "alt",
+      "alt": 35,
+      "base": 33,
+      "delta_pp": 4.878,
+      "losses": 0,
+      "n": 41,
+      "wins": 2
+    }
+  ]
+}

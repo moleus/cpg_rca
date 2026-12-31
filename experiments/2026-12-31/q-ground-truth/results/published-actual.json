@@ -1,0 +1,63 @@
+{
+  "A": {
+    "historical_test_status": {
+      "class_missing": 3,
+      "method_missing": 6,
+      "passed": 1
+    },
+    "multi": 3,
+    "n": 10,
+    "targets": 22
+  },
+  "B": {
+    "alt": "CF_anchor_cap",
+    "base": "BM25",
+    "initial": {
+      "all": {
+        "alt": 34,
+        "base": 32,
+        "delta_pp": 4.878,
+        "losses": 0,
+        "n": 41,
+        "wins": 2
+      },
+      "any": {
+        "alt": 35,
+        "base": 33,
+        "delta_pp": 4.878,
+        "losses": 0,
+        "n": 41,
+        "wins": 2
+      },
+      "has_gap": 15,
+      "multi": 6,
+      "partial_cases": [
+        "a699938e4a73"
+      ],
+      "targets": 49
+    },
+    "k": 50,
+    "replication": {
+      "all": {
+        "alt": 10,
+        "base": 10,
+        "delta_pp": 0.0,
+        "losses": 0,
+        "n": 13,
+        "wins": 0
+      },
+      "any": {
+        "alt": 10,
+        "base": 10,
+        "delta_pp": 0.0,
+        "losses": 0,
+        "n": 13,
+        "wins": 0
+      },
+      "has_gap": 4,
+      "multi": 3,
+      "partial_cases": [],
+      "targets": 17
+    }
+  }
+}

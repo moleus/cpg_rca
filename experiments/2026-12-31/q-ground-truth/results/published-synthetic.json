@@ -1,0 +1,13 @@
+{
+  "F_test": {
+    "multi": 1,
+    "n": 10,
+    "status": {
+      "absent_in_source": 1,
+      "covered": 6,
+      "missing_labels": 1,
+      "no_cause": 1,
+      "outside_pool": 1
+    }
+  }
+}

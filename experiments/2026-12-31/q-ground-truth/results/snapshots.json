@@ -1,0 +1,685 @@
+{
+  "Collections8": {
+    "both": 0,
+    "buggy": {
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sha": "b147d16e647c9fa54b4ad14a76fd532906cec558"
+    },
+    "case": "Collections8",
+    "direct": 1,
+    "files": {
+      "src/java/org/apache/commons/collections/buffer/UnboundedFifoBuffer.java": {
+        "edits": [
+          {
+            "new": [
+              "UnboundedFifoBuffer#writeObject(ObjectOutputStream)@115-122"
+            ],
+            "new_0based_half_open": [
+              117,
+              118
+            ],
+            "old": [
+              "UnboundedFifoBuffer#writeObject(ObjectOutputStream)@115-121"
+            ],
+            "old_0based_half_open": [
+              117,
+              117
+            ],
+            "op": "insert"
+          },
+          {
+            "new": [
+              "UnboundedFifoBuffer#readObject(ObjectInputStream)@131-141"
+            ],
+            "new_0based_half_open": [
+              133,
+              135
+            ],
+            "old": [
+              "UnboundedFifoBuffer#readObject(ObjectInputStream)@130-139"
+            ],
+            "old_0based_half_open": [
+              132,
+              133
+            ],
+            "op": "replace"
+          }
+        ],
+        "isolated_matches_header": true,
+        "strict_old_context": [
+          "exact",
+          "exact"
+        ],
+        "upstream_old_equals_isolated": true
+      }
+    },
+    "fixed": {
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sha": "7cf943172b154019d7c6a66f4290272b2144e29a"
+    },
+    "gap_only": 1,
+    "old_targets": 2,
+    "paired_key": "a699938e4a73",
+    "patch_sha256": "e9d5cdc1f8d1896844a723a9c0b608556e8d6b1e986cc3464ed92df742cbc66a",
+    "strict_context_admissible": true
+  },
+  "Compress15": {
+    "both": 1,
+    "buggy": {
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "sha": "306b3d6b551b2fc6a3c9729117d47f7d7dea9e89"
+    },
+    "case": "Compress15",
+    "direct": 1,
+    "files": {
+      "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveEntry.java": {
+        "edits": [
+          {
+            "new": [
+              "ZipArchiveEntry#equals(Object)@648-688"
+            ],
+            "new_0based_half_open": [
+              668,
+              672
+            ],
+            "old": [
+              "ZipArchiveEntry#equals(Object)@648-688"
+            ],
+            "old_0based_half_open": [
+              668,
+              673
+            ],
+            "op": "replace"
+          },
+          {
+            "new": [
+              "ZipArchiveEntry#equals(Object)@648-688"
+            ],
+            "new_0based_half_open": [
+              674,
+              675
+            ],
+            "old": [
+              "ZipArchiveEntry#equals(Object)@648-688"
+            ],
+            "old_0based_half_open": [
+              675,
+              675
+            ],
+            "op": "insert"
+          }
+        ],
+        "isolated_matches_header": true,
+        "strict_old_context": [
+          "exact"
+        ],
+        "upstream_old_equals_isolated": true
+      }
+    },
+    "fixed": {
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "sha": "4becc32881aa983d69359b475892a4f2bc6e5b89"
+    },
+    "gap_only": 0,
+    "old_targets": 1,
+    "paired_key": "4edb3b3e323f",
+    "patch_sha256": "928e20ffa8f0b56fb4ff8d55e763f2e1759daa3c6602f6543077260d9b926587",
+    "strict_context_admissible": true
+  },
+  "Compress30": {
+    "both": 0,
+    "buggy": {
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "sha": "0bbe5b59af443da2c3101cb9259e7ad68152dd13"
+    },
+    "case": "Compress30",
+    "direct": 0,
+    "files": {
+      "src/main/java/org/apache/commons/compress/compressors/bzip2/BZip2CompressorInputStream.java": {
+        "edits": [
+          {
+            "new": [
+              "BZip2CompressorInputStream#read(byte[],int,int)@152-182"
+            ],
+            "new_0based_half_open": [
+              166,
+              169
+            ],
+            "old": [
+              "BZip2CompressorInputStream#read(byte[],int,int)@152-179"
+            ],
+            "old_0based_half_open": [
+              166,
+              166
+            ],
+            "op": "insert"
+          }
+        ],
+        "isolated_matches_header": true,
+        "strict_old_context": [
+          "exact"
+        ],
+        "upstream_old_equals_isolated": true
+      }
+    },
+    "fixed": {
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "sha": "5cf68bdc46c7bcc0fc5eb3cacd1c84514ef552cf"
+    },
+    "gap_only": 1,
+    "old_targets": 1,
+    "paired_key": "3cec46f8584d",
+    "patch_sha256": "91f098557f4a014dea2bd0affdac04fe2d16f441761c8bc8bb942b4f6c3001dc",
+    "strict_context_admissible": true
+  },
+  "G4": {
+    "both": 0,
+    "buggy": {
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sha": "2ab776b5f5075bd98e7eb730cb03772f2b734b45"
+    },
+    "case": "G4",
+    "direct": 10,
+    "files": {
+      "gson/src/main/java/com/google/gson/stream/JsonReader.java": {
+        "edits": [
+          {
+            "new": [],
+            "new_0based_half_open": [
+              573,
+              573
+            ],
+            "old": [
+              "JsonReader#doPeek()@465-606"
+            ],
+            "old_0based_half_open": [
+              573,
+              576
+            ],
+            "op": "delete"
+          },
+          {
+            "new": [],
+            "new_0based_half_open": [
+              580,
+              580
+            ],
+            "old": [
+              "JsonReader#doPeek()@465-606"
+            ],
+            "old_0based_half_open": [
+              583,
+              587
+            ],
+            "op": "delete"
+          }
+        ],
+        "isolated_matches_header": false,
+        "strict_old_context": [
+          "exact",
+          "missing"
+        ],
+        "upstream_old_equals_isolated": false
+      },
+      "gson/src/main/java/com/google/gson/stream/JsonWriter.java": {
+        "edits": [
+          {
+            "new": [
+              "JsonWriter#open(int,String)@324-329"
+            ],
+            "new_0based_half_open": [
+              324,
+              325
+            ],
+            "old": [
+              "JsonWriter#open(int,String)@324-329"
+            ],
+            "old_0based_half_open": [
+              324,
+              325
+            ],
+            "op": "replace"
+          },
+          {
+            "new": [
+              "JsonWriter#value(String)@413-421"
+            ],
+            "new_0based_half_open": [
+              417,
+              418
+            ],
+            "old": [
+              "JsonWriter#value(String)@413-421"
+            ],
+            "old_0based_half_open": [
+              417,
+              418
+            ],
+            "op": "replace"
+          },
+          {
+            "new": [
+              "JsonWriter#jsonValue(String)@430-438"
+            ],
+            "new_0based_half_open": [
+              434,
+              435
+            ],
+            "old": [
+              "JsonWriter#jsonValue(String)@430-438"
+            ],
+            "old_0based_half_open": [
+              434,
+              435
+            ],
+            "op": "replace"
+          },
+          {
+            "new": [
+              "JsonWriter#nullValue()@445-457"
+            ],
+            "new_0based_half_open": [
+              453,
+              454
+            ],
+            "old": [
+              "JsonWriter#nullValue()@445-457"
+            ],
+            "old_0based_half_open": [
+              453,
+              454
+            ],
+            "op": "replace"
+          },
+          {
+            "new": [
+              "JsonWriter#value(boolean)@464-469"
+            ],
+            "new_0based_half_open": [
+              465,
+              466
+            ],
+            "old": [
+              "JsonWriter#value(boolean)@464-469"
+            ],
+            "old_0based_half_open": [
+              465,
+              466
+            ],
+            "op": "replace"
+          },
+          {
+            "new": [
+              "JsonWriter#value(double)@478-486"
+            ],
+            "new_0based_half_open": [
+              482,
+              483
+            ],
+            "old": [
+              "JsonWriter#value(double)@478-486"
+            ],
+            "old_0based_half_open": [
+              482,
+              483
+            ],
+            "op": "replace"
+          },
+          {
+            "new": [
+              "JsonWriter#value(long)@493-498"
+            ],
+            "new_0based_half_open": [
+              494,
+              495
+            ],
+            "old": [
+              "JsonWriter#value(long)@493-498"
+            ],
+            "old_0based_half_open": [
+              494,
+              495
+            ],
+            "op": "replace"
+          },
+          {
+            "new": [
+              "JsonWriter#value(Number)@507-521"
+            ],
+            "new_0based_half_open": [
+              517,
+              518
+            ],
+            "old": [
+              "JsonWriter#value(Number)@507-521"
+            ],
+            "old_0based_half_open": [
+              517,
+              518
+            ],
+            "op": "replace"
+          },
+          {
+            "new": [
+              "JsonWriter#beforeValue()@612-643"
+            ],
+            "new_0based_half_open": [
+              612,
+              613
+            ],
+            "old": [
+              "JsonWriter#beforeValue(boolean)@615-650"
+            ],
+            "old_0based_half_open": [
+              615,
+              616
+            ],
+            "op": "replace"
+          },
+          {
+            "new": [],
+            "new_0based_half_open": [
+              621,
+              621
+            ],
+            "old": [
+              "JsonWriter#beforeValue(boolean)@615-650"
+            ],
+            "old_0based_half_open": [
+              624,
+              628
+            ],
+            "op": "delete"
+          }
+        ],
+        "isolated_matches_header": true,
+        "strict_old_context": [
+          "exact",
+          "exact",
+          "exact",
+          "exact",
+          "exact",
+          "exact",
+          "exact",
+          "exact",
+          "missing",
+          "relocated"
+        ],
+        "upstream_old_equals_isolated": false
+      }
+    },
+    "fixed": {
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sha": "af68d70cd55826fa7149effd7397d64667ca264c"
+    },
+    "gap_only": 0,
+    "old_targets": 10,
+    "patch_sha256": "a29a979fd1c16ac73d53e3b0836fbb8fc09e1c961dbf6e064fc7719dabf6e03e",
+    "strict_context_admissible": false
+  },
+  "G7": {
+    "both": 0,
+    "buggy": {
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sha": "a02f575797d9295bff8fb92d266b0f9724e42098"
+    },
+    "case": "G7",
+    "direct": 2,
+    "files": {
+      "gson/src/main/java/com/google/gson/stream/JsonReader.java": {
+        "edits": [
+          {
+            "new": [
+              "JsonReader#nextLong()@939-984"
+            ],
+            "new_0based_half_open": [
+              953,
+              959
+            ],
+            "old": [
+              "JsonReader#nextLong()@939-980"
+            ],
+            "old_0based_half_open": [
+              953,
+              955
+            ],
+            "op": "replace"
+          },
+          {
+            "new": [
+              "JsonReader#nextInt()@1165-1216"
+            ],
+            "new_0based_half_open": [
+              1185,
+              1191
+            ],
+            "old": [
+              "JsonReader#nextInt()@1161-1208"
+            ],
+            "old_0based_half_open": [
+              1181,
+              1183
+            ],
+            "op": "replace"
+          }
+        ],
+        "isolated_matches_header": true,
+        "strict_old_context": [
+          "missing",
+          "missing"
+        ],
+        "upstream_old_equals_isolated": false
+      }
+    },
+    "fixed": {
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sha": "2b08c88c09d14e0b1a68a982bab0bb18206df76b"
+    },
+    "gap_only": 0,
+    "old_targets": 2,
+    "patch_sha256": "c7cbe15dd8911bc3c65acc2643dfcbff3fa2a31b943d52f14da13557807b431e",
+    "strict_context_admissible": false
+  },
+  "G8": {
+    "both": 0,
+    "buggy": {
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sha": "6f6af8050799bec5321d2c06cd3230daadbb6535"
+    },
+    "case": "G8",
+    "direct": 0,
+    "files": {
+      "gson/src/main/java/com/google/gson/internal/UnsafeAllocator.java": {
+        "edits": [
+          {
+            "new": [],
+            "new_0based_half_open": [
+              22,
+              23
+            ],
+            "old": [],
+            "old_0based_half_open": [
+              22,
+              22
+            ],
+            "op": "insert"
+          },
+          {
+            "new": [
+              "UnsafeAllocator$anon@45#newInstance(Class<T>)@46-51"
+            ],
+            "new_0based_half_open": [
+              48,
+              49
+            ],
+            "old": [
+              "UnsafeAllocator$anon@44#newInstance(Class<T>)@45-49"
+            ],
+            "old_0based_half_open": [
+              47,
+              47
+            ],
+            "op": "insert"
+          },
+          {
+            "new": [
+              "UnsafeAllocator$anon@69#newInstance(Class<T>)@70-75"
+            ],
+            "new_0based_half_open": [
+              72,
+              73
+            ],
+            "old": [
+              "UnsafeAllocator$anon@67#newInstance(Class<T>)@68-72"
+            ],
+            "old_0based_half_open": [
+              70,
+              70
+            ],
+            "op": "insert"
+          },
+          {
+            "new": [
+              "UnsafeAllocator$anon@89#newInstance(Class<T>)@90-95"
+            ],
+            "new_0based_half_open": [
+              92,
+              93
+            ],
+            "old": [
+              "UnsafeAllocator$anon@86#newInstance(Class<T>)@87-91"
+            ],
+            "old_0based_half_open": [
+              89,
+              89
+            ],
+            "op": "insert"
+          },
+          {
+            "new": [
+              "UnsafeAllocator#assertInstantiable(Class<?>)@114-122"
+            ],
+            "new_0based_half_open": [
+              107,
+              122
+            ],
+            "old": [],
+            "old_0based_half_open": [
+              103,
+              103
+            ],
+            "op": "insert"
+          }
+        ],
+        "isolated_matches_header": true,
+        "strict_old_context": [
+          "gap_without_shared_owner",
+          "exact",
+          "exact",
+          "exact",
+          "missing"
+        ],
+        "upstream_old_equals_isolated": false
+      }
+    },
+    "fixed": {
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sha": "0f66f4fac441f7d7d7bc4afc907454f3fe4c0faa"
+    },
+    "gap_only": 3,
+    "old_targets": 3,
+    "patch_sha256": "6bfd575d9cfa24c9b17f1787a7c994bb19e35665169daa88bcd80b43ace1dbaf",
+    "strict_context_admissible": false
+  },
+  "G9": {
+    "both": 0,
+    "buggy": {
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sha": "0f66f4fac441f7d7d7bc4afc907454f3fe4c0faa"
+    },
+    "case": "G9",
+    "direct": 1,
+    "files": {
+      "gson/src/main/java/com/google/gson/internal/bind/JsonTreeWriter.java": {
+        "edits": [
+          {
+            "new": [
+              "JsonTreeWriter#value(Boolean)@162-168"
+            ],
+            "new_0based_half_open": [
+              161,
+              169
+            ],
+            "old": [],
+            "old_0based_half_open": [
+              161,
+              161
+            ],
+            "op": "insert"
+          }
+        ],
+        "isolated_matches_header": true,
+        "strict_old_context": [
+          "missing"
+        ],
+        "upstream_old_equals_isolated": false
+      },
+      "gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java": {
+        "edits": [
+          {
+            "new": [],
+            "new_0based_half_open": [
+              164,
+              164
+            ],
+            "old": [
+              "TypeAdapters$anon@151#write(JsonWriter,Boolean)@163-170"
+            ],
+            "old_0based_half_open": [
+              164,
+              168
+            ],
+            "op": "delete"
+          }
+        ],
+        "isolated_matches_header": true,
+        "strict_old_context": [
+          "exact"
+        ],
+        "upstream_old_equals_isolated": true
+      },
+      "gson/src/main/java/com/google/gson/stream/JsonWriter.java": {
+        "edits": [
+          {
+            "new": [
+              "JsonWriter#value(Boolean)@476-484"
+            ],
+            "new_0based_half_open": [
+              473,
+              488
+            ],
+            "old": [],
+            "old_0based_half_open": [
+              473,
+              473
+            ],
+            "op": "insert"
+          }
+        ],
+        "isolated_matches_header": true,
+        "strict_old_context": [
+          "missing"
+        ],
+        "upstream_old_equals_isolated": false
+      }
+    },
+    "fixed": {
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "sha": "874e74a3072f7ff0d2533296698ad126321516d1"
+    },
+    "gap_only": 0,
+    "old_targets": 1,
+    "patch_sha256": "a09c7ee1b48a31fb61451c3fe2b83006ebc7e9763cf40f3d7b31b7b9d40cc3b4",
+    "strict_context_admissible": false
+  }
+}

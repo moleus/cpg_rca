@@ -1,15 +1,15 @@
 import org.apache.commons.compress.archivers.zip.ZipArchiveEntry;
 public class EqualityProbe {
-    static boolean same(String first, String second) {
+    static boolean matches(String first, String second, boolean expected) {
         var a = new ZipArchiveEntry("sample");
         var b = new ZipArchiveEntry("sample");
         a.setComment(first);
         b.setComment(second);
-        return a.equals(b) && b.equals(a);
+        return a.equals(b) == expected && b.equals(a) == expected;
     }
     public static void main(String[] args) {
-        System.out.println("empty " + (same(null, "") ? "ok" : "value"));
-        System.out.println("different " + (!same("x", "y") && !same("y", "x") ? "ok" : "value"));
-        System.out.println("equal " + (same("x", "x") ? "ok" : "value"));
+        System.out.println("empty " + (matches(null, "", true) ? "ok" : "value"));
+        System.out.println("different " + (matches("x", "y", false) ? "ok" : "value"));
+        System.out.println("equal " + (matches("x", "x", true) ? "ok" : "value"));
     }
 }

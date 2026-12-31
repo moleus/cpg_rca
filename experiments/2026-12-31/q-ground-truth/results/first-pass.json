@@ -1,0 +1,250 @@
+{
+  "Compress15": {
+    "minima_executable": {
+      "empty": [
+        "N"
+      ],
+      "empty different equal": [
+        "NC"
+      ]
+    },
+    "trials": [
+      {
+        "checks": {
+          "different": "ok",
+          "empty": "value",
+          "equal": "ok"
+        },
+        "compile": "ok",
+        "sources_sha256": "8d3af08c2ca942717eca6bcee95d8a826265393b4da17309a5592ae49a23d4fc",
+        "variant": "-"
+      },
+      {
+        "checks": {
+          "different": "value",
+          "empty": "ok",
+          "equal": "ok"
+        },
+        "compile": "ok",
+        "sources_sha256": "ca42f24d995b160dfb644d4f5a9bb5df91c7e544fa47bb0b3d4a7dc59eaf3e37",
+        "variant": "N"
+      },
+      {
+        "checks": {
+          "different": "ok",
+          "empty": "value",
+          "equal": "ok"
+        },
+        "compile": "ok",
+        "sources_sha256": "ccbb649db967afab8f9ef2e8bca7a09de1c0ad1ee157393d6b3d7fae7cd5fd7a",
+        "variant": "C"
+      },
+      {
+        "checks": {
+          "different": "ok",
+          "empty": "ok",
+          "equal": "ok"
+        },
+        "compile": "ok",
+        "sources_sha256": "594ebba29c57fa4493a3161fcc37006b21ee701fd3604e12d9492fba40a1e912",
+        "variant": "NC"
+      }
+    ]
+  },
+  "G4": {
+    "minima_executable": {
+      "read": [
+        "R"
+      ],
+      "read write": [
+        "RW"
+      ],
+      "write": [
+        "W"
+      ]
+    },
+    "trials": [
+      {
+        "checks": {
+          "read": "MalformedJsonException",
+          "write": "IllegalStateException"
+        },
+        "compile": "ok",
+        "sources_sha256": "5d31c9b918c937c6f35f2d2048f72fb8ef3dac24b9b4b995adcb7d501bfb3881",
+        "variant": "-"
+      },
+      {
+        "checks": {
+          "read": "ok",
+          "write": "IllegalStateException"
+        },
+        "compile": "ok",
+        "sources_sha256": "2f7736860634e1f38eca5adc9107830e59876e6eccff8d35c0f8717d9eb52889",
+        "variant": "R"
+      },
+      {
+        "checks": {
+          "read": "MalformedJsonException",
+          "write": "ok"
+        },
+        "compile": "ok",
+        "sources_sha256": "d1c40bb92e5d81c04ed3194c0be85ca8478d3a015cc7356db0e8f811fe02007e",
+        "variant": "W"
+      },
+      {
+        "checks": {
+          "read": "ok",
+          "write": "ok"
+        },
+        "compile": "ok",
+        "sources_sha256": "6241f92afec2fbad9b38d3a665a46dc722272b66b24ffa4462375e011f7959df",
+        "variant": "RW"
+      }
+    ]
+  },
+  "G7": {
+    "minima_executable": {
+      "int": [
+        "I"
+      ],
+      "long": [
+        "L"
+      ],
+      "long int": [
+        "LI"
+      ]
+    },
+    "trials": [
+      {
+        "checks": {
+          "int": "IllegalStateException",
+          "long": "IllegalStateException"
+        },
+        "compile": "ok",
+        "sources_sha256": "af3902ba9d5912d70b78eec1e08c9f0d9184087f6f7afce8825bcbdcd27ef4b4",
+        "variant": "-"
+      },
+      {
+        "checks": {
+          "int": "IllegalStateException",
+          "long": "ok"
+        },
+        "compile": "ok",
+        "sources_sha256": "560db3cebe1b807b8b951a8f96d3023545d78d2693aacdcce2b3c54298827416",
+        "variant": "L"
+      },
+      {
+        "checks": {
+          "int": "ok",
+          "long": "IllegalStateException"
+        },
+        "compile": "ok",
+        "sources_sha256": "c62f5e7fc084138714f780bc7ae839575d481a8640a21429d2a1e2506d8bad09",
+        "variant": "I"
+      },
+      {
+        "checks": {
+          "int": "ok",
+          "long": "ok"
+        },
+        "compile": "ok",
+        "sources_sha256": "a67f5551bfae7a53853c308d4fa4e2af8a4503ae9be07f66d7633e957e62fafc",
+        "variant": "LI"
+      }
+    ]
+  },
+  "G9": {
+    "minima_executable": {
+      "stream": [
+        "W"
+      ],
+      "stream tree": [
+        "W"
+      ],
+      "stream tree adapter_stream adapter_tree": [
+        "W"
+      ],
+      "tree": [
+        "W"
+      ]
+    },
+    "trials": [
+      {
+        "checks": {
+          "adapter_stream": "ok",
+          "adapter_tree": "ok",
+          "stream": "NullPointerException",
+          "tree": "NullPointerException"
+        },
+        "compile": "ok",
+        "sources_sha256": "25a822043e4fb80538101fecc9d73fe11246beba833a9fbf94045a8841b166ff",
+        "variant": "-"
+      },
+      {
+        "checks": {
+          "adapter_stream": "ok",
+          "adapter_tree": "ok",
+          "stream": "ok",
+          "tree": "ok"
+        },
+        "compile": "ok",
+        "sources_sha256": "6ae3943fa3366883f0053fffabf9e6e961d2ae845729e634fce0111e3db4bd90",
+        "variant": "W"
+      },
+      {
+        "compile": "invalid_override",
+        "sources_sha256": "80cc0f1a324b11bc67c860e84d334686e2d100c2cbc88115d377fe331aedfefa",
+        "variant": "T"
+      },
+      {
+        "checks": {
+          "adapter_stream": "NullPointerException",
+          "adapter_tree": "NullPointerException",
+          "stream": "NullPointerException",
+          "tree": "NullPointerException"
+        },
+        "compile": "ok",
+        "sources_sha256": "a1016c7d0ac2bdd54310a3857ed3230f45918a2e9f788e30c8d730abd0c8efbc",
+        "variant": "A"
+      },
+      {
+        "checks": {
+          "adapter_stream": "ok",
+          "adapter_tree": "ok",
+          "stream": "ok",
+          "tree": "ok"
+        },
+        "compile": "ok",
+        "sources_sha256": "2374341a153a583cdf14c9b14e707009bbd38ee3d15092e7a37aef5972f894e7",
+        "variant": "WT"
+      },
+      {
+        "checks": {
+          "adapter_stream": "ok",
+          "adapter_tree": "ok",
+          "stream": "ok",
+          "tree": "ok"
+        },
+        "compile": "ok",
+        "sources_sha256": "88fa8d2e67530fede8a2895f857c41f714502516d7e6d38c1d9dcf3c76aca47c",
+        "variant": "WA"
+      },
+      {
+        "compile": "invalid_override",
+        "sources_sha256": "0d32957175ccccf7d27f2ea1b0a66447d3fbe0f53bc12e00c5b1960f966559f9",
+        "variant": "TA"
+      },
+      {
+        "checks": {
+          "adapter_stream": "ok",
+          "adapter_tree": "ok",
+          "stream": "ok",
+          "tree": "ok"
+        },
+        "compile": "ok",
+        "sources_sha256": "ea6331725f709329b6025d04faa21e51a744902822d332463a35e5806cd64800",
+        "variant": "WTA"
+      }
+    ]
+  }
+}

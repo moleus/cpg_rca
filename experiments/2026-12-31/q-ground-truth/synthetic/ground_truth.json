@@ -1,0 +1,14 @@
+{
+  "s01": {"model":"collateral",  "minimal":[[4]],         "proxy":[0,4]},
+  "s02": {"model":"joint",       "minimal":[[0,4]],       "proxy":[0,4]},
+  "s03": {"model":"alternative", "minimal":[[1],[4]],     "proxy":[1,4]},
+  "s04": {"model":"gap",         "minimal":[[2]],         "proxy":[0]},
+  "s05": {"model":"rename",      "minimal":[[0]],         "proxy":[3]},
+  "s06": {"model":"move",        "minimal":[[1]],         "proxy":[4]},
+  "s07": {"model":"joint_tie",   "minimal":[[1,3]],       "proxy":[1,3]},
+  "s08": {"model":"shared",      "minimal":[[0,1],[0,3]], "proxy":[0,1,3]},
+  "s09": {"model":"tie",         "minimal":[[5]],         "proxy":[0,5]},
+  "s10": {"model":"alias_tie",   "minimal":[[3]],         "proxy":[0]},
+  "s11": {"model":"addition",    "status":"absent",       "proxy":[0]},
+  "s12": {"model":"split",       "status":"unresolved",   "proxy":[1]}
+}

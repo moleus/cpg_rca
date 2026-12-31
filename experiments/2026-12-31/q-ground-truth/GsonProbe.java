@@ -21,14 +21,14 @@ public class GsonProbe {
         long v = wide ? in.nextLong() : in.nextInt();
         return v == 7 && in.nextInt() == 8;
     }
-    static boolean boxed(boolean tree, boolean adapter) throws IOException {
+    static boolean boxed(boolean tree, boolean adapter, Boolean value) throws IOException {
         var text = new StringWriter();
         JsonWriter out = tree ? new JsonTreeWriter() : new JsonWriter(text);
         out.beginArray();
-        if (adapter) TypeAdapters.BOOLEAN.write(out, null);
-        else out.value((Boolean) null);
+        if (adapter) TypeAdapters.BOOLEAN.write(out, value);
+        else out.value(value);
         out.endArray();
-        return "[null]".equals(tree ? ((JsonTreeWriter) out).get().toString() : text.toString());
+        return ("[" + value + "]").equals(tree ? ((JsonTreeWriter) out).get().toString() : text.toString());
     }
     public static void main(String[] args) {
         switch (args[0]) {
@@ -45,10 +45,14 @@ public class GsonProbe {
                 report("long", () -> number(true));
                 break;
             case "G9":
-                report("stream", () -> boxed(false, false));
-                report("tree", () -> boxed(true, false));
-                report("adapter_stream", () -> boxed(false, true));
-                report("adapter_tree", () -> boxed(true, true));
+                report("stream", () -> boxed(false, false, null));
+                report("tree", () -> boxed(true, false, null));
+                report("adapter_stream", () -> boxed(false, true, null));
+                report("adapter_tree", () -> boxed(true, true, null));
+                report("stream_true", () -> boxed(false, false, true));
+                report("tree_true", () -> boxed(true, false, true));
+                report("adapter_stream_true", () -> boxed(false, true, true));
+                report("adapter_tree_true", () -> boxed(true, true, true));
                 break;
             default: throw new IllegalArgumentException();
         }
