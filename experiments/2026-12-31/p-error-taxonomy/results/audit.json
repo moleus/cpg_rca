@@ -1,0 +1,179 @@
+{
+  "A_archive": {
+    "graph_miss": 5,
+    "historical_n": 0,
+    "label_flag_on_graph_miss": 1,
+    "no_production_frame_on_graph_miss": 4,
+    "worse_rank_on_graph_miss": 5
+  },
+  "B_initial": {
+    "anchor_on_miss_50": 2,
+    "blind_digest_reported": "85194927ee7acaee68a3febd4f8168f97b867bb6c95b9f741b12d231e3310706",
+    "data_digest_reported": "bf895fd3e4de6d92fd12923664ffbd8466bd8ea12068447f7ec8d41a38dd4e88",
+    "eligible": 41,
+    "excluded_at_labeling": {
+      "label_file_outside_index": 1,
+      "label_nonunique_or_missing_context": 51,
+      "label_outside_method": 6
+    },
+    "label_flag_on_miss_50": 2,
+    "no_arm_hits_on_miss_50": 5,
+    "policies": {
+      "BM25": {
+        "added_50": 0,
+        "added_unlabeled_50": 0,
+        "at10": 28,
+        "at50": 33,
+        "lost_labeled_50": 0,
+        "top10_sets_changed": 0
+      },
+      "CF_anchor": {
+        "added_50": 125,
+        "added_unlabeled_50": 123,
+        "at10": 31,
+        "at50": 35,
+        "lost_labeled_50": 0,
+        "top10_sets_changed": 21
+      },
+      "CF_anchor_cap": {
+        "added_50": 30,
+        "added_unlabeled_50": 28,
+        "at10": 31,
+        "at50": 35,
+        "lost_labeled_50": 0,
+        "top10_sets_changed": 21
+      },
+      "gated": {
+        "added_50": 24,
+        "added_unlabeled_50": 23,
+        "at10": 31,
+        "at50": 34,
+        "lost_labeled_50": 0,
+        "top10_sets_changed": 15
+      }
+    },
+    "primary_miss_10_in_11_to_50": 4,
+    "primary_miss_50": 6,
+    "ranked": 99,
+    "same_set_as_baseline_on_miss_50": 5,
+    "selected": 141,
+    "snapshot_before_report": 17,
+    "unchanged_and_no_arm_hits_50": 4
+  },
+  "B_replication": {
+    "anchor_on_miss_50": 2,
+    "blind_digest_reported": "7f50c397cf521e3a1e15f58ebb4f966658e62ab5b99b728147d6694d8dee160d",
+    "data_digest_reported": "53d648681679b05f0838b0253fe62213f22dcd64f5c86fe077e317ce1aace955",
+    "eligible": 13,
+    "excluded_at_labeling": {
+      "label_file_outside_index": 2,
+      "label_nonunique_or_missing_context": 17,
+      "label_outside_method": 6
+    },
+    "label_flag_on_miss_50": 1,
+    "no_arm_hits_on_miss_50": 3,
+    "policies": {
+      "BM25": {
+        "added_50": 0,
+        "added_unlabeled_50": 0,
+        "at10": 10,
+        "at50": 10,
+        "lost_labeled_50": 0,
+        "top10_sets_changed": 0
+      },
+      "CF_anchor": {
+        "added_50": 24,
+        "added_unlabeled_50": 24,
+        "at10": 10,
+        "at50": 10,
+        "lost_labeled_50": 0,
+        "top10_sets_changed": 7
+      },
+      "CF_anchor_cap": {
+        "added_50": 5,
+        "added_unlabeled_50": 5,
+        "at10": 10,
+        "at50": 10,
+        "lost_labeled_50": 0,
+        "top10_sets_changed": 7
+      },
+      "gated": {
+        "added_50": 4,
+        "added_unlabeled_50": 4,
+        "at10": 10,
+        "at50": 10,
+        "lost_labeled_50": 0,
+        "top10_sets_changed": 6
+      }
+    },
+    "primary_miss_10_in_11_to_50": 0,
+    "primary_miss_50": 3,
+    "ranked": 38,
+    "same_set_as_baseline_on_miss_50": 3,
+    "selected": 65,
+    "snapshot_before_report": 6,
+    "unchanged_and_no_arm_hits_50": 3
+  },
+  "D": {
+    "M5_covered_TDG_hit_bits": {
+      "000": 10,
+      "001": 2,
+      "010": 1,
+      "011": 0,
+      "100": 2,
+      "101": 1,
+      "110": 1,
+      "111": 6
+    },
+    "M5_covered_all_three_miss_target_within_two_bounds": {
+      "lower": 6,
+      "upper": 7
+    },
+    "M7_G_hits_on_newly_covered_bounds": {
+      "2018-2019": {
+        "lower": 0,
+        "newly_covered": 0,
+        "upper": 0
+      },
+      "2020-2021": {
+        "lower": 0,
+        "newly_covered": 1,
+        "upper": 1
+      },
+      "2022-2023": {
+        "lower": 0,
+        "newly_covered": 1,
+        "upper": 0
+      }
+    },
+    "mask5": {
+      "G_miss_covered": 14,
+      "G_miss_no_target_within_two": 5,
+      "G_miss_target_within_two": 9,
+      "TG_joint_miss_covered_no_target_within_two": 4,
+      "TG_joint_miss_covered_target_within_two": 7,
+      "absent": 8,
+      "candidate_instances": 24996,
+      "covered": 23,
+      "isolated_only_among_covered": 0,
+      "no_anchor_all": 2
+    },
+    "mask7": {
+      "G_miss_covered": 17,
+      "G_miss_no_target_within_two": 6,
+      "G_miss_target_within_two": 11,
+      "TG_joint_miss_covered_no_target_within_two": 5,
+      "TG_joint_miss_covered_target_within_two": 9,
+      "absent": 6,
+      "candidate_instances": 43365,
+      "covered": 25,
+      "isolated_only_among_covered": 0,
+      "no_anchor_all": 2
+    },
+    "per_case_rows": 0,
+    "prediction_digest_reported": "09929f6d5b8e3ce183035b2894faaabf5c002f2eb5cad8c4fc1f9af02ee73fb1"
+  },
+  "data": "actual",
+  "inter_rater_agreement": "unknown",
+  "synthetic_rows_used": 0
+}

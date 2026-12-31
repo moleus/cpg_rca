@@ -1,0 +1,44 @@
+{
+  "A": {
+    "commit": "24508128c615da803a759eb9a8f3ab06d6307cc9",
+    "path": "experiments/2026-12-31/a-data",
+    "sha256": {
+      "results.json": "b9b01abf549144c4ceffb8212dd4361052e18d873b5ac5a858db7198ede4df49",
+      "SEAL.json": "13817bda9849a673556ccf561e549d98c595849e8caeae360a6e81c835ef57bb",
+      "PROTOCOL.md": "31af725e604e480e79081e743e58e61d92e1489337358af4ac0bb0f5332a0d0a",
+      "analyze.py": "97d46d26b331f08af9ad52b7bf6e943f87ed2bdd4225bb3aa199b58c88253d34",
+      "predict.py": "842f747ef1c244e01b52cae9dfd262cae56ba038bf4d46801fa6a74e4ebf1271",
+      "Index.java": "1176449d87cde948db1fafea6d436cb04b19f90d317e804243ddc9760ac3f3f9",
+      "README.md": "fe2361a5ce31e312a4c0a21c8c7ae8b9688f807251f30df291ef4de074c12517"
+    }
+  },
+  "B": {
+    "commit": "b5c2b1388d312e16b798d3a7bc7eb018d737c756",
+    "path": "experiments/2026-12-31/b-recall",
+    "sha256": {
+      "results/paired.csv": "5d73121d782059642897721e0d5ba13c96e7b145ff77f44287539ee479e3c823",
+      "results/coverage.json": "e980837d1435f03481a3383df42da453445fefde4706495069ee6b778bfa9865",
+      "results/runtime.json": "c691f106c45216fa618fcec8b394054a3378b58d01f8efdd28a83a4f02645100",
+      "results/replication/paired.csv": "1f77dee9485f9c9c85b26a09633f9f8aab8abc4c329cd49a72492cfe5e31e60a",
+      "results/replication/coverage.json": "79f8d5483ff206f3e658fc60808772afc734021814153edf36e4ba415c30d745",
+      "results/replication/runtime.json": "d73a81a29e28f9c0fa8c4ab847c248972e7c3af798a05903dabbf73c5a32163d",
+      "PROTOCOL.md": "f4abcca0b590955926379fb3e6837f2c9035849779ddf14fc92db7a2c07078fe",
+      "REPLICATION.md": "1bafc95b734d01fdf3c3e860c3e23662db198657af3a231db7dddab4ffd6ac53",
+      "GUARD.md": "701caced5a0947e62ab91748653c57d10d31bd0cac122a4e0d056a18b39f37af",
+      "labels.py": "5f4f97b827622784085ecc543d44860486203843866d19855d0ed56ccdcd1327",
+      "score.py": "079debd264d6f06f462cae5ee8050dd0aa6759f0bbd25459b9a71cade86f3eac",
+      "README.md": "9a3595f3c35f645f5c10fc81f2484efa17f1de8fb3339bc6a37ba0bdb90739d5"
+    }
+  },
+  "D": {
+    "commit": "877aed980468367069ab1e627e43713f18fa8a1c",
+    "path": "experiments/2026-12-31/d-null",
+    "sha256": {
+      "results/summary.json": "25e64c8a46a258bff9a4c4f3387193ca67fa34743668a5fc6876bc90e29be0ff",
+      "PROTOCOL.md": "192fe771ac37673ddea5e4ea10d86587b02f029cba9d2af2d487a3cc6171da6e",
+      "README.md": "7e1e1c180d19c3b9cb71fce6186b9d7b07d975aa8477eccc7729e5b4196324dc",
+      "settle.py": "b9abb9bd77595913211b28dadb3bd3aa381af701b094f8af43d8916070755946",
+      "predict.py": "105dd98fcd042bbbfda82ae9a7e0fb7997084ebe3a4eddf173f29a5f2b7ef393"
+    }
+  }
+}
