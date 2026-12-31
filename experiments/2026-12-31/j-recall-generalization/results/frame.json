@@ -1,0 +1,139 @@
+{
+  "AVRO": {
+    "exclusions": {
+      "no_dated_patch": 33,
+      "pilot": 1
+    },
+    "n": 503,
+    "pool": 469,
+    "selected": 200
+  },
+  "BCEL": {
+    "exclusions": {
+      "no_dated_patch": 24
+    },
+    "n": 48,
+    "pool": 24,
+    "selected": 24
+  },
+  "BEANUTILS": {
+    "exclusions": {
+      "no_dated_patch": 2
+    },
+    "n": 8,
+    "pool": 6,
+    "selected": 6
+  },
+  "CONFIGURATION": {
+    "exclusions": {
+      "no_dated_patch": 15
+    },
+    "n": 32,
+    "pool": 17,
+    "selected": 17
+  },
+  "DBCP": {
+    "exclusions": {
+      "no_dated_patch": 9
+    },
+    "n": 27,
+    "pool": 18,
+    "selected": 18
+  },
+  "EMAIL": {
+    "exclusions": {
+      "no_dated_patch": 2
+    },
+    "n": 9,
+    "pool": 7,
+    "selected": 7
+  },
+  "FILEUPLOAD": {
+    "exclusions": {},
+    "n": 4,
+    "pool": 4,
+    "selected": 4
+  },
+  "HTTPCORE": {
+    "exclusions": {
+      "no_dated_patch": 35
+    },
+    "n": 59,
+    "pool": 24,
+    "selected": 24
+  },
+  "IO": {
+    "exclusions": {
+      "no_dated_patch": 9,
+      "pilot": 4
+    },
+    "n": 30,
+    "pool": 17,
+    "selected": 17
+  },
+  "JEXL": {
+    "exclusions": {
+      "no_dated_patch": 5
+    },
+    "n": 9,
+    "pool": 4,
+    "selected": 4
+  },
+  "LUCENE": {
+    "exclusions": {
+      "no_dated_patch": 27,
+      "size": 17
+    },
+    "n": 1605,
+    "pool": 1561,
+    "selected": 200
+  },
+  "NET": {
+    "exclusions": {
+      "no_dated_patch": 10
+    },
+    "n": 32,
+    "pool": 22,
+    "selected": 22
+  },
+  "POOL": {
+    "exclusions": {
+      "no_dated_patch": 8
+    },
+    "n": 23,
+    "pool": 15,
+    "selected": 15
+  },
+  "TEXT": {
+    "exclusions": {
+      "no_dated_patch": 1
+    },
+    "n": 2,
+    "pool": 1,
+    "selected": 1
+  },
+  "TIKA": {
+    "exclusions": {
+      "no_dated_patch": 275
+    },
+    "n": 436,
+    "pool": 161,
+    "selected": 161
+  },
+  "VALIDATOR": {
+    "exclusions": {
+      "no_dated_patch": 1
+    },
+    "n": 22,
+    "pool": 21,
+    "selected": 21
+  },
+  "VFS": {
+    "exclusions": {
+      "no_dated_patch": 7
+    },
+    "n": 39,
+    "pool": 32,
+    "selected": 32
+  }
+}

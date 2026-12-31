@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "blind.py": "4ebf5382e1653b87969713ab64d434189427e792fc80cc2f7478de89d2b424b4",
+    "common.py": "deaf2bc489b0c146d01283b647bb7fb3d21da9f9f2c3506e9dd69223911269d2",
+    "sample.py": "9fc732fd3519caeb13b11af396ec35406c32681f16b6ff20f7c27a3dec5fe34d"
+  },
+  "ledger_sha256": "1e6714a9cd9cd2935fd9aace383eb7c3f3274275e01c6a01cf2abdebf6c3aa1a",
+  "pinned": {
+    "PROTOCOL.md": "a549e2f66fa3b89e58417f2cb36eee62e9528039056d7b6cbc1a8d4b15a78a47",
+    "private/b/acquire.py": "67342919cb5cb59ba8741b047e33fbb955546339ff7403acadcd0ec9a35abe2d",
+    "private/b/labels.py": "5f4f97b827622784085ecc543d44860486203843866d19855d0ed56ccdcd1327",
+    "private/b/predict.py": "9c8569860f07ca6487af27179a34a2cdb13bd042036882f56de805a339dd2e91",
+    "private/b/retrieval.py": "f65d1548b650ec32027497786a6840828380be5bb3b1fa3d93f9e90098cee84f"
+  },
+  "selected_sha256": "5736df5765ba0e7ac60cb28c2d309246e394eb0a217087b932b85fd3f9feabbe",
+  "status": {
+    "http_404_curl_0": 11,
+    "inconsistent_history": 1,
+    "no_prior_release": 25,
+    "proposal_or_patch": 49,
+    "proposal_or_scope_guard": 171,
+    "ranked": 516
+  }
+}

@@ -1,0 +1,654 @@
+{
+  "https://repo.maven.apache.org/maven2/commons-beanutils/commons-beanutils/1.9.2/commons-beanutils-1.9.2-sources.jar": {
+    "published": "2014-05-26T19:21:45+00:00",
+    "sha256": "caa98f74294262f101a647fa71da8c1519aa4dac0fbf2405cbcd37b90597ee8f"
+  },
+  "https://repo.maven.apache.org/maven2/commons-configuration/commons-configuration/1.6/commons-configuration-1.6-sources.jar": {
+    "published": "2009-02-04T19:44:44+00:00",
+    "sha256": "868c0cb3b07205aa8358e79aad8fc7a806daede0bd1be81fb6af37f423fd75e2"
+  },
+  "https://repo.maven.apache.org/maven2/commons-configuration/commons-configuration/1.7/commons-configuration-1.7-sources.jar": {
+    "published": "2011-09-04T19:17:16+00:00",
+    "sha256": "d4ad0a1d5fb1e4f0ee91c386dbebc4b2b7187072c627a9531d1a9aac34c334f3"
+  },
+  "https://repo.maven.apache.org/maven2/commons-configuration/commons-configuration/1.9/commons-configuration-1.9-sources.jar": {
+    "published": "2012-08-16T19:30:04+00:00",
+    "sha256": "1bcba19434653271cfaa18f999cbb80e39bcc4bc9298ca86c605fb08e747607b"
+  },
+  "https://repo.maven.apache.org/maven2/commons-dbcp/commons-dbcp/1.4/commons-dbcp-1.4-sources.jar": {
+    "published": "2010-02-07T17:56:26+00:00",
+    "sha256": "c5b337b9d3177473da7795ef437b5dfda9f2575be374029491964a69bab551d7"
+  },
+  "https://repo.maven.apache.org/maven2/commons-fileupload/commons-fileupload/1.2.2/commons-fileupload-1.2.2-sources.jar": {
+    "published": "2010-07-29T20:41:12+00:00",
+    "sha256": "fb6d55c80a279d2b654be3f8961fcbfa64542f688c7267215d83bce9a746529a"
+  },
+  "https://repo.maven.apache.org/maven2/commons-io/commons-io/1.4/commons-io-1.4-sources.jar": {
+    "published": "2008-01-20T20:44:39+00:00",
+    "sha256": "f907db97c03e72faf459535a6e94ad856bec9870708416ac8728420c73f7d4d8"
+  },
+  "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.0.1/commons-io-2.0.1-sources.jar": {
+    "published": "2010-12-26T17:19:31+00:00",
+    "sha256": "9efca5493dca44111bd71c6a8b8d902ee9a097cbc346bc8b98c1c140c94ebfc9"
+  },
+  "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.0/commons-io-2.0-sources.jar": {
+    "published": "2010-10-18T19:51:31+00:00",
+    "sha256": "db57f955fb4a51f4733cd67fad13c47c0b3839e592bea014b1ec62fe71816fdb"
+  },
+  "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.1/commons-io-2.1-sources.jar": {
+    "published": "2011-10-03T21:32:38+00:00",
+    "sha256": "7a18f3f3ad90d98106f8f70641a3e754a02efc44a31191dfb2933df5f42c47f9"
+  },
+  "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.2/commons-io-2.2-sources.jar": {
+    "published": "2012-03-26T15:14:41+00:00",
+    "sha256": "2481d3f3a047db58cdcc6ff25dcaecbb58b830133c8193fc78db350351e3c865"
+  },
+  "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.3/commons-io-2.3-sources.jar": {
+    "published": "2012-04-10T15:12:48+00:00",
+    "sha256": "04062ce8d3c06e8b22284a4ae10a3a7cc6d26cc8e31ddd51ff521189d74bc9a1"
+  },
+  "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.4/commons-io-2.4-sources.jar": {
+    "published": "2012-06-12T22:22:10+00:00",
+    "sha256": "d4635b348bbbf3f166d972b052bc4cac5b326c133beed7b8a1cab7ea22b61e01"
+  },
+  "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.5/commons-io-2.5-sources.jar": {
+    "published": "2016-04-22T14:52:35+00:00",
+    "sha256": "3b69b518d9a844732e35509b79e499fca63a960ee4301b1c96dc32e87f3f60a1"
+  },
+  "https://repo.maven.apache.org/maven2/commons-net/commons-net/2.0/commons-net-2.0-sources.jar": {
+    "published": "2008-10-30T20:30:07+00:00",
+    "sha256": "96cd57d1c321c41b3193b3241cdb1941b77a3621c2721f9650fb3260bc7b7fe7"
+  },
+  "https://repo.maven.apache.org/maven2/commons-net/commons-net/2.2/commons-net-2.2-sources.jar": {
+    "published": "2010-11-17T00:55:19+00:00",
+    "sha256": "011b5a0b2c448cc3543769dec71ee8b615454a1d34bd46125ea1e9f1a4404992"
+  },
+  "https://repo.maven.apache.org/maven2/commons-net/commons-net/3.0.1/commons-net-3.0.1-sources.jar": {
+    "published": "2011-06-02T18:36:07+00:00",
+    "sha256": "4e008641a14b20a05afdbd189ec7c76055bdf44189bb1ac417cd7b842904bdd9"
+  },
+  "https://repo.maven.apache.org/maven2/commons-net/commons-net/3.1/commons-net-3.1-sources.jar": {
+    "published": "2012-02-14T18:43:00+00:00",
+    "sha256": "9d0a748c3aec356a951fe6128fec94f691779d4d6ac6c09ea2e0126ccee0ed83"
+  },
+  "https://repo.maven.apache.org/maven2/commons-net/commons-net/3.3/commons-net-3.3-sources.jar": {
+    "published": "2013-06-07T22:52:28+00:00",
+    "sha256": "9a8b25c5dae248a9ce9a18c38838c7fa3dae1ef7ea33d2235566188474567b73"
+  },
+  "https://repo.maven.apache.org/maven2/commons-net/commons-net/3.6/commons-net-3.6-sources.jar": {
+    "published": "2017-02-11T15:18:42+00:00",
+    "sha256": "5024a2b980df7bec5f837177775ebf0e5bec25374deaca65f02571fe65ed52f5"
+  },
+  "https://repo.maven.apache.org/maven2/commons-pool/commons-pool/1.5.5/commons-pool-1.5.5-sources.jar": {
+    "published": "2010-09-05T19:31:51+00:00",
+    "sha256": "aa4b9d6e8f616b08bd9b73406ac24c1347dafa1442a63f7442fe62e4db225b1f"
+  },
+  "https://repo.maven.apache.org/maven2/commons-pool/commons-pool/1.5.6/commons-pool-1.5.6-sources.jar": {
+    "published": "2011-03-30T05:55:46+00:00",
+    "sha256": "389269df29346116175222baa0068e01607085d357981ef72be9650535b3fd59"
+  },
+  "https://repo.maven.apache.org/maven2/commons-pool/commons-pool/1.6/commons-pool-1.6-sources.jar": {
+    "published": "2012-01-09T15:33:07+00:00",
+    "sha256": "34b398311d20fb3cab2d6b9890c679c3b8251e9948327d9f00a509cf273a9512"
+  },
+  "https://repo.maven.apache.org/maven2/commons-validator/commons-validator/1.3.1/commons-validator-1.3.1-sources.jar": {
+    "published": "2007-08-20T17:41:27+00:00",
+    "sha256": "9b35a072e32388be60daf5d4dc392975fad34ffd36da4605b74bc8840aff3557"
+  },
+  "https://repo.maven.apache.org/maven2/commons-validator/commons-validator/1.4.0/commons-validator-1.4.0-sources.jar": {
+    "published": "2012-01-29T11:54:44+00:00",
+    "sha256": "fa2a4eee4859105dac6fb21f1a343af513eef1fd639351d5968b0d26c61077b0"
+  },
+  "https://repo.maven.apache.org/maven2/commons-validator/commons-validator/1.4.1/commons-validator-1.4.1-sources.jar": {
+    "published": "2015-01-10T18:26:58+00:00",
+    "sha256": "809e8180a8421cf024d7b6dfb2a0f09b42f0491a404c75fbeca8abc07df32e4d"
+  },
+  "https://repo.maven.apache.org/maven2/commons-validator/commons-validator/1.5.0/commons-validator-1.5.0-sources.jar": {
+    "published": "2015-11-19T00:12:02+00:00",
+    "sha256": "ffe4916eabe750f8d5e1cb1dd2d868d78aa50262e60f1c5a6b2cd272cbd863ee"
+  },
+  "https://repo.maven.apache.org/maven2/commons-validator/commons-validator/1.5.1/commons-validator-1.5.1-sources.jar": {
+    "published": "2016-04-25T17:35:19+00:00",
+    "sha256": "98ca57d529e64b633a6d484dae1ce600ea3422a029edfa4ce91176d1eaf5b066"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.4.0/avro-1.4.0-sources.jar": {
+    "published": "2010-09-03T01:37:46+00:00",
+    "sha256": "ac91e57f7cc39377ec2515d355fe1321e9ed5743e997361c969da01f7b0a87c3"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.4.1/avro-1.4.1-sources.jar": {
+    "published": "2010-10-15T21:39:07+00:00",
+    "sha256": "7676eb96c0bc84c643425492b4a3e2d9e39dedf199fa52d9b186b9e4bd637dcb"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.5.0/avro-1.5.0-sources.jar": {
+    "published": "2011-03-08T18:42:09+00:00",
+    "sha256": "07404b1d318cc1bd49fc50112c5801d4c3d213cf06c3bf75b6ca38cc13a2068e"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.5.1/avro-1.5.1-sources.jar": {
+    "published": "2011-04-29T22:51:55+00:00",
+    "sha256": "f08c11675238e01cbcd03c84aae38f6754a2b6ae8cfbe0cd30f13f25d8d01c85"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.5.4/avro-1.5.4-sources.jar": {
+    "published": "2011-09-07T21:53:29+00:00",
+    "sha256": "93bb689874801b001bfd46cb7a95647d3e978240969eb55a271bb50e7b6f067f"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.6.0/avro-1.6.0-sources.jar": {
+    "published": "2011-10-28T22:35:22+00:00",
+    "sha256": "c7ee11ade6a43fd2d540d1a1280c8322e87bfa24fabd17382861d2ee0abb1e33"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.6.1/avro-1.6.1-sources.jar": {
+    "published": "2011-11-04T21:56:33+00:00",
+    "sha256": "0be2ce0c76a1b78b6e2d4b9149f24d95590a9c470983d96ab52a619d593fcad1"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.6.2/avro-1.6.2-sources.jar": {
+    "published": "2012-02-09T23:44:29+00:00",
+    "sha256": "beb40c30c0fcad8d19f4d082ab129e769dc0e7bae81b6bf30eeebdb588f1ba97"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.6.3/avro-1.6.3-sources.jar": {
+    "published": "2012-03-02T22:32:19+00:00",
+    "sha256": "6824207ddf29146494caf5cf2c3da7f0b91926d24426bd0bab88d03079ec00ed"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.7.0/avro-1.7.0-sources.jar": {
+    "published": "2012-06-07T22:13:34+00:00",
+    "sha256": "01c06717849ee7d70ef6f548f87ccacafff976a9c2bbe9ecec9a2f0abeb4ab44"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.7.1/avro-1.7.1-sources.jar": {
+    "published": "2012-07-12T19:30:47+00:00",
+    "sha256": "4da83458b1865245567442c8abae3ac6cbabbfcdaa9c42606bf9f633c53ff668"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.7.2/avro-1.7.2-sources.jar": {
+    "published": "2012-09-18T00:39:00+00:00",
+    "sha256": "5e88ed2c5281feea5d3f97f20103bf39dc7c2eb96f788fecb758a0877a03dd3a"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.7.3/avro-1.7.3-sources.jar": {
+    "published": "2012-12-03T18:23:46+00:00",
+    "sha256": "a95d66e06f5e402d765f3d84978a6caebbd1e3367a62007e6c207853e8c7f16b"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.7.4/avro-1.7.4-sources.jar": {
+    "published": "2013-02-22T17:59:10+00:00",
+    "sha256": "cecd0753fec86ad7c0a6277eaeaae65d403383b93f0d35c4dbcbfe9886079915"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.7.5/avro-1.7.5-sources.jar": {
+    "published": "2013-08-08T16:16:56+00:00",
+    "sha256": "4e8a8b13bf6a80adbd43ea79765f5bcc8a8f59bc0c59b77bacb2ae8921f3fc1c"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.7.6/avro-1.7.6-sources.jar": {
+    "published": "2014-01-10T21:41:43+00:00",
+    "sha256": "1686c081be4ce9d096474ecde6b2d4d373275886d5100c418ab0e5df16d975e2"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.7.7/avro-1.7.7-sources.jar": {
+    "published": "2014-07-18T20:08:57+00:00",
+    "sha256": "e445991d7f032cea66a8f53087c6cb1bf0d5b20bf2988611e4da8b9ced8b5721"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.8.0/avro-1.8.0-sources.jar": {
+    "published": "2016-01-22T16:16:27+00:00",
+    "sha256": "7eae31eeb7831f027cd664c2ebee4a3d87b0645c006f83741646211ff7b832b6"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.8.1/avro-1.8.1-sources.jar": {
+    "published": "2016-05-17T16:03:58+00:00",
+    "sha256": "32e7076eec48ea32c62ba66b2ace9cfb6784a045af58f9799d5fe42bf1f8d64e"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.8.2/avro-1.8.2-sources.jar": {
+    "published": "2017-05-07T18:52:51+00:00",
+    "sha256": "00acbcc9238dee015946ce96f0ca617070740a1c448d6ba56ee2fac081da09c6"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/avro/avro/1.9.0/avro-1.9.0-sources.jar": {
+    "published": "2019-05-08T19:23:10+00:00",
+    "sha256": "5c58abe5498201fb40c1fb91d123ce51aeae6ab769d13abd7416377a5707b657"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/bcel/bcel/6.0/bcel-6.0-sources.jar": {
+    "published": "2016-07-10T20:45:45+00:00",
+    "sha256": "3956352f4be1d3730b36eb53e3fc1883d055163449c718942bdffc9b17ceb230"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-configuration2/2.0/commons-configuration2-2.0-sources.jar": {
+    "published": "2016-03-20T21:03:31+00:00",
+    "sha256": "596a16a58e1fc115d88a95cded6a9bcb80aa4e47249112159e26931303d83ff6"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-configuration2/2.1.1/commons-configuration2-2.1.1-sources.jar": {
+    "published": "2017-02-05T13:46:48+00:00",
+    "sha256": "e20474b0c59c2362015e1d17c56952fb149bb061d7b05bb67f4bee01e2ebdc5b"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-configuration2/2.1/commons-configuration2-2.1-sources.jar": {
+    "published": "2016-08-11T19:22:52+00:00",
+    "sha256": "4e37440308231e7c92c78364891fbe54a3cfcdb39ea19d2dc310858afa84f34b"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-configuration2/2.3/commons-configuration2-2.3-sources.jar": {
+    "published": "2018-08-04T18:57:21+00:00",
+    "sha256": "29f8fc6240365cb58c452b7956d62a7cee6d572d38ed8fc3698266ed5c97b9f2"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-dbcp2/2.0.1/commons-dbcp2-2.0.1-sources.jar": {
+    "published": "2014-05-18T19:15:56+00:00",
+    "sha256": "e85589055d7e7dc67da774fb428f58f417975b4426f54fe80b1cbe3e798307fe"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-dbcp2/2.0/commons-dbcp2-2.0-sources.jar": {
+    "published": "2014-02-27T15:37:28+00:00",
+    "sha256": "971fca81c900adf0afc9b5dccfb3be56b831f5f39aeb132c145356e90d4663f3"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-dbcp2/2.1.1/commons-dbcp2-2.1.1-sources.jar": {
+    "published": "2015-08-03T00:39:28+00:00",
+    "sha256": "ea158627f3d80389d15c66e2a7e3c041705e9d77d877facdfee5851d2a273230"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-dbcp2/2.1/commons-dbcp2-2.1-sources.jar": {
+    "published": "2015-02-20T04:36:43+00:00",
+    "sha256": "0ee4ae932cd342365e82aeb2f6518d076beb22a7d2f69dc199e1070aa6a7f179"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-dbcp2/2.2.0/commons-dbcp2-2.2.0-sources.jar": {
+    "published": "2017-12-21T17:35:47+00:00",
+    "sha256": "55ded89d5d5b050cf2a6ffa8699671c948d6a4d04ceb4f6cf6c7a783e57483d6"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-email/1.2/commons-email-1.2-sources.jar": {
+    "published": "2009-11-01T22:50:36+00:00",
+    "sha256": "998862da1eaad7dfe09ea21545469378f7bfdf99170408240fa06d5477920975"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-email/1.4/commons-email-1.4-sources.jar": {
+    "published": "2015-05-18T19:41:12+00:00",
+    "sha256": "e620915f5e2edb811cca2844d29779480e70cd57fc5feeb6516248c3215f663e"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-email/1.5/commons-email-1.5-sources.jar": {
+    "published": "2017-07-29T14:03:20+00:00",
+    "sha256": "3baee5bd0c6894a079cb5e3a67d55d4ddd71678f26a2c1c2abb232a229bad559"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-jexl/2.0/commons-jexl-2.0-sources.jar": {
+    "published": "2010-02-02T17:33:36+00:00",
+    "sha256": "6514c256dee02a400c8aa7b2be49545f55cd3f5ea840663bd0e5f27a7ef92d28"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-pool2/2.3/commons-pool2-2.3-sources.jar": {
+    "published": "2014-12-26T21:39:35+00:00",
+    "sha256": "3b75f7ce4fa929928b4a6e48d23779ce6065e0965c1fb934b5a6c5a54c8e84ea"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-pool2/2.4.2/commons-pool2-2.4.2-sources.jar": {
+    "published": "2015-07-29T02:20:25+00:00",
+    "sha256": "402be5a292a6f2c457afea5d7fdcc917a6d1290385cbee402980600614444f7f"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-pool2/2.5.0/commons-pool2-2.5.0-sources.jar": {
+    "published": "2017-12-16T19:39:52+00:00",
+    "sha256": "93f4a40f108cd0f5b37ba09a0b1cda302f14a61eaf595706506c50499d04d600"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-pool2/2.6.0/commons-pool2-2.6.0-sources.jar": {
+    "published": "2018-07-03T22:18:56+00:00",
+    "sha256": "d729b9d229561ade56cec1ba412835ce86bcde10881848e2101810754bc4bdc0"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-text/1.1/commons-text-1.1-sources.jar": {
+    "published": "2017-05-19T16:29:32+00:00",
+    "sha256": "3f24065f7d4b847951e9e098cbb2ad39f245d4761a6ab2ea67ce600e58dc1f90"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-vfs2/2.0/commons-vfs2-2.0-sources.jar": {
+    "published": "2011-08-18T14:00:38+00:00",
+    "sha256": "1bea4dd00500246457d4f2fc8b15d574dfb8cca4f1a1cad31adda481e3a51200"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-vfs2/2.1/commons-vfs2-2.1-sources.jar": {
+    "published": "2016-05-12T02:22:52+00:00",
+    "sha256": "64ca35493cfccb51c67a56fa244902276d28f14330c2d03f74b966fb9d0d83d2"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-vfs2/2.2/commons-vfs2-2.2-sources.jar": {
+    "published": "2017-10-02T22:41:23+00:00",
+    "sha256": "7aded07826307134bc4598c93e768e0f8330afa875cf2f39107fa8c24c2c835d"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/commons/commons-vfs2/2.6.0/commons-vfs2-2.6.0-sources.jar": {
+    "published": "2020-01-06T16:58:58+00:00",
+    "sha256": "b74180c25d5f9701e0bd81ee3cf76155b5e05a6fb4cfb51c6826180d88f9672b"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.0.1/httpcore-4.0.1-sources.jar": {
+    "published": "2009-06-21T11:09:22+00:00",
+    "sha256": "fbf72164f2090351705f3b6eeb3c796c602484c792b6948e7da29926091e1afa"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.1.1/httpcore-4.1.1-sources.jar": {
+    "published": "2011-05-13T11:52:37+00:00",
+    "sha256": "00e25ff9d52741cbc6b4b3a3e539e88036400c235dbd1b03070f9e4e7da73fac"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.1.3/httpcore-4.1.3-sources.jar": {
+    "published": "2011-07-27T18:08:27+00:00",
+    "sha256": "35730c0d4aff9b959225d993aa474287438c06de8dce4124aac3838a16985431"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.1.4/httpcore-4.1.4-sources.jar": {
+    "published": "2011-12-18T16:37:44+00:00",
+    "sha256": "b57eb0d70cb4d7a0192f891e5836943aadcc35123e9fb3ba85d13a36b69ced07"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.2.2/httpcore-4.2.2-sources.jar": {
+    "published": "2012-09-18T19:48:05+00:00",
+    "sha256": "2209c9d5c035aeef9a5fb682601698c84db45c803fb98766c4219d0263820621"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.2.3/httpcore-4.2.3-sources.jar": {
+    "published": "2012-11-23T21:25:01+00:00",
+    "sha256": "19621b85a3abd7d08df1cbd380738603c85486013304858ca0ba6eb9ded76f9d"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.2.5/httpcore-4.2.5-sources.jar": {
+    "published": "2013-07-29T15:14:37+00:00",
+    "sha256": "5ea2ce4f87f83c77ba0a57a1a60e925068c2f0745268b78a73957d0822659a17"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.3.2/httpcore-4.3.2-sources.jar": {
+    "published": "2014-02-12T20:44:17+00:00",
+    "sha256": "947b7078b3ff3dfa21d9fc2a3e451feacd30fa6f5df8e699c508b24845886c5b"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.3/httpcore-4.4.3-sources.jar": {
+    "published": "2015-09-04T18:40:34+00:00",
+    "sha256": "54ca20f1231f468f93754f96504a6e21b94f051486ccb8918bd243a92b7715d2"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.5/httpcore-4.4.5-sources.jar": {
+    "published": "2016-06-08T16:39:43+00:00",
+    "sha256": "a0e4d37b7af6e5836d0e9a967041aa7d087fca7a8ea8dd5d2ed08757019db515"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/3.0.0/lucene-core-3.0.0-sources.jar": {
+    "published": "2009-11-25T15:53:46+00:00",
+    "sha256": "68759ba7f124a6e8484f775744da981cb8921cc30635d47d9afcd55893391844"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/3.0.1/lucene-core-3.0.1-sources.jar": {
+    "published": "2010-02-24T18:34:19+00:00",
+    "sha256": "6ab376811a7e0f215890511ae2b30c6bd0a18939c1aa52d8a53acf0f94466d8a"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/3.0.2/lucene-core-3.0.2-sources.jar": {
+    "published": "2010-06-17T13:54:41+00:00",
+    "sha256": "c3919715378b6c3299c0d19d306c818ef2f70aa8c8e579e45bf289e0fb4219e7"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/3.0.3/lucene-core-3.0.3-sources.jar": {
+    "published": "2010-12-01T15:08:50+00:00",
+    "sha256": "32dd7402583e15f83279d2f626f5776f8a448d132475168bfe497741925fcb53"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/3.1.0/lucene-core-3.1.0-sources.jar": {
+    "published": "2011-03-30T14:50:41+00:00",
+    "sha256": "582e1f787cde161e1c43258208ef2d8793971cba379b4a91a22e0d539d1afb02"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/3.2.0/lucene-core-3.2.0-sources.jar": {
+    "published": "2011-06-03T14:37:08+00:00",
+    "sha256": "9aeba0c3a52ca18dffc7f42bdad0b019b174253ce4ed698bde6b5624e5f60fb1"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/3.3.0/lucene-core-3.3.0-sources.jar": {
+    "published": "2011-06-30T05:23:17+00:00",
+    "sha256": "93cccdfb08cfcde551d5401fdc2c7e46f0362f7fd6874447a72107972e0ce192"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/3.4.0/lucene-core-3.4.0-sources.jar": {
+    "published": "2011-09-09T13:03:54+00:00",
+    "sha256": "0c598d7ce6a84f9f75a5f9a118c7fbd24ac4b8d73a06d40998527d0e383da90b"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/3.5.0/lucene-core-3.5.0-sources.jar": {
+    "published": "2011-11-25T23:07:05+00:00",
+    "sha256": "7cc72d62e0ad85235672175afcdaeab69352c49b659b68a1c16917f689626d00"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/3.6.0/lucene-core-3.6.0-sources.jar": {
+    "published": "2012-04-09T21:29:35+00:00",
+    "sha256": "c062123eaac1505edc91c80cffa4f8a1e6f1d221ae475180b5e57347e0ddeed0"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/3.6.1/lucene-core-3.6.1-sources.jar": {
+    "published": "2012-07-21T18:01:16+00:00",
+    "sha256": "fd965bd3c7d624de5f8c159f5f04efef04e938caed023fce37ac75413ac8cd86"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/3.6.2/lucene-core-3.6.2-sources.jar": {
+    "published": "2012-12-24T15:57:04+00:00",
+    "sha256": "90540b3f516150f969a72af5424cc1e77595b20a77174fd495450a0de61f0db1"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.0.0/lucene-core-4.0.0-sources.jar": {
+    "published": "2012-10-11T08:12:22+00:00",
+    "sha256": "5a453fd2b2d8e2138da56fe8d6a12680ec0e5766cb41594b0e347cc22acde2e0"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.1.0/lucene-core-4.1.0-sources.jar": {
+    "published": "2013-01-21T14:57:41+00:00",
+    "sha256": "d559bff16a2f536005fac14310339bdcbc7725b9b65ca70408503285d3b5e0bd"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.10.0/lucene-core-4.10.0-sources.jar": {
+    "published": "2014-09-02T22:18:21+00:00",
+    "sha256": "2563454ec60d3d29fe9e289b3e0ede8dc038523822260fdb54b94033256dd639"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.10.1/lucene-core-4.10.1-sources.jar": {
+    "published": "2014-09-27T23:06:27+00:00",
+    "sha256": "55cbec76f74afe35bab348d5f0e275958a55a56dfd8bda3790645de3969cddbf"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.10.2/lucene-core-4.10.2-sources.jar": {
+    "published": "2014-10-29T14:08:37+00:00",
+    "sha256": "6b21035329e273f016c8bcc0639f3ab38c0f41ad0a8cfcbf74918623218ec88f"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.10.3/lucene-core-4.10.3-sources.jar": {
+    "published": "2014-12-20T17:31:29+00:00",
+    "sha256": "7887d940f836c099dc8eb38ee1f6fa32b5e3865af4b018224d7d5c9badb86868"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.10.4/lucene-core-4.10.4-sources.jar": {
+    "published": "2015-03-03T08:21:21+00:00",
+    "sha256": "ec24bc621438658c2dbc82228a92965f510353e449fa44ffc9cd53e4cc90337c"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.2.0/lucene-core-4.2.0-sources.jar": {
+    "published": "2013-03-11T04:50:03+00:00",
+    "sha256": "17c786ad68b828e8fa10938e9a57eb840019e0feb411f16616aa2e8827ea65ae"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.2.1/lucene-core-4.2.1-sources.jar": {
+    "published": "2013-04-03T01:39:05+00:00",
+    "sha256": "aacab49db2a102f0a06744cee4bc558bd63b63258e78fac8074667725a73f954"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.3.0/lucene-core-4.3.0-sources.jar": {
+    "published": "2013-05-03T13:35:11+00:00",
+    "sha256": "092f5f14e89ae157935434f3b939bd0e268d3562d112a0955d39cf5da099aa45"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.4.0/lucene-core-4.4.0-sources.jar": {
+    "published": "2013-07-22T14:50:13+00:00",
+    "sha256": "b437cf40fc3cfdf028599ef259344d54fd811f461e40f67899132e4ac2190037"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.5.0/lucene-core-4.5.0-sources.jar": {
+    "published": "2013-10-02T18:31:28+00:00",
+    "sha256": "c8c22a5323545aa658f8fab06f2d1c14b0350fcc146c549d997e3d0b9dcc9630"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.5.1/lucene-core-4.5.1-sources.jar": {
+    "published": "2013-10-24T02:18:04+00:00",
+    "sha256": "555f1a4eb18e9202f9b7dfc9e3a1491d488a0a1091899d608bde4fdcf0a57984"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.6.1/lucene-core-4.6.1-sources.jar": {
+    "published": "2014-01-27T18:27:52+00:00",
+    "sha256": "de4a72b42422d6c0b3107e2d3b2f5432c08665047f43f1a5153d8956e940ad20"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.7.0/lucene-core-4.7.0-sources.jar": {
+    "published": "2014-02-25T16:00:34+00:00",
+    "sha256": "efcf4fd4832148266595f8287753141d265342bee31e29513d296e5c0194e6eb"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.7.1/lucene-core-4.7.1-sources.jar": {
+    "published": "2014-04-01T14:58:14+00:00",
+    "sha256": "8e82aa43e514f1bf433debb4546bee4f1e8c760d36c4d64494b7dcdea4a9670b"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.7.2/lucene-core-4.7.2-sources.jar": {
+    "published": "2014-04-14T09:30:41+00:00",
+    "sha256": "9bea22c586b8882552b6528b8ab58806661554e9387536f60e67ce4f34eec45a"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.8.0/lucene-core-4.8.0-sources.jar": {
+    "published": "2014-04-27T22:54:36+00:00",
+    "sha256": "b6d73f81cb8bba807da549ad0c4f18e67248b16998c82659e9b2ffdccebe9b2e"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.8.1/lucene-core-4.8.1-sources.jar": {
+    "published": "2014-05-19T13:21:40+00:00",
+    "sha256": "bb8cdb5093fef19492cc7b98479299529680cd4b4488458274265319734267ba"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/4.9.0/lucene-core-4.9.0-sources.jar": {
+    "published": "2014-06-24T12:35:31+00:00",
+    "sha256": "1572745382307d774e0fbfcfaeec272a16357fb382d9205fb3041b67e340a6e9"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/5.0.0/lucene-core-5.0.0-sources.jar": {
+    "published": "2015-02-19T09:04:44+00:00",
+    "sha256": "0f1c9b0eb9f973a55e27b03e66f4342b37645009da2f5c63ef843f0041930569"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/5.1.0/lucene-core-5.1.0-sources.jar": {
+    "published": "2015-04-13T15:25:05+00:00",
+    "sha256": "e9805c6428f4581d83afd1ce7f44ad1c82a688fc2ed7b0c3a4b555d538b47d48"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/5.2.1/lucene-core-5.2.1-sources.jar": {
+    "published": "2015-06-14T22:10:05+00:00",
+    "sha256": "ebb5fa366ca5dacbafbbf1983f34bb12f70e4d09fcdafd94fe04629ee92b91e7"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/5.3.0/lucene-core-5.3.0-sources.jar": {
+    "published": "2015-08-20T12:21:00+00:00",
+    "sha256": "61df301f56ed4e7329f807c038226238f58d029b39c49dc024fbcaf2e427f959"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/5.3.1/lucene-core-5.3.1-sources.jar": {
+    "published": "2015-09-28T16:31:21+00:00",
+    "sha256": "250660bc9cd77f66df8757547a85124211f21c415994ebb9dd26144ed9403564"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/5.4.0/lucene-core-5.4.0-sources.jar": {
+    "published": "2015-12-11T14:29:24+00:00",
+    "sha256": "21f295ae4be1caf38dacbaacee78decce29e6bb41882dbc6add2024f3c1e4c4a"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/5.5.0/lucene-core-5.5.0-sources.jar": {
+    "published": "2016-02-20T10:18:09+00:00",
+    "sha256": "5c7eb44850e53c3993bea4387664e9f1d5a2b7a90a8cf7f10ec3646489f3d2fc"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/5.5.2/lucene-core-5.5.2-sources.jar": {
+    "published": "2016-06-24T18:25:30+00:00",
+    "sha256": "a5d6f137ee6da3ec28173d300887528952cb2c2d471f969940d5dfd38f25eb3e"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/5.5.4/lucene-core-5.5.4-sources.jar": {
+    "published": "2017-02-14T08:41:49+00:00",
+    "sha256": "ec8620f9f180476dfa1fc50f222c047b4242c0e7ccc12b77e83c09969f20840e"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/5.5.5/lucene-core-5.5.5-sources.jar": {
+    "published": "2017-10-23T15:59:28+00:00",
+    "sha256": "fec5e7f872ac32344876df10840ec646946ddaa4213efe933cd099e59296b86a"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/6.0.0/lucene-core-6.0.0-sources.jar": {
+    "published": "2016-04-07T15:10:30+00:00",
+    "sha256": "c6f8db99959d7bfc795c592640884e7b5dfd1043923549236ff6a97bb39a9625"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/6.2.1/lucene-core-6.2.1-sources.jar": {
+    "published": "2016-09-19T15:33:59+00:00",
+    "sha256": "b48476fbb03d7671db603e06127c9facdc3d524b0f81995fda85d4f98a9c27ae"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/6.3.0/lucene-core-6.3.0-sources.jar": {
+    "published": "2016-11-08T05:17:20+00:00",
+    "sha256": "9b3c1c9b3aeca38d0add9f9fedaba4a00508ea0e6751f47cd621d7c3a601d768"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/6.4.0/lucene-core-6.4.0-sources.jar": {
+    "published": "2017-01-20T18:25:49+00:00",
+    "sha256": "05fcf802ff52f43306681c77b4c3210cb872b9d0eb5e7a16ac484d73d6db36f6"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/6.4.1/lucene-core-6.4.1-sources.jar": {
+    "published": "2017-02-04T18:41:21+00:00",
+    "sha256": "969a4486d76371075cb69864d95e1e4d01dfb2fb9b736647adfeb6c7de25876f"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/6.5.0/lucene-core-6.5.0-sources.jar": {
+    "published": "2017-03-25T08:19:57+00:00",
+    "sha256": "2a3365359b1ddb09df517cf0d283e89b4d9dffd13e9f8ce66d1244a1c2153220"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/6.6.0/lucene-core-6.6.0-sources.jar": {
+    "published": "2017-06-05T17:18:11+00:00",
+    "sha256": "61c7b37963a8062f89cf3b6bd5f0334613ea8863bc0e7f9164b0d65381d213f2"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/6.6.4/lucene-core-6.6.4-sources.jar": {
+    "published": "2018-05-17T18:00:08+00:00",
+    "sha256": "297a781385f24cac7a1266ddc18138f38efc22d58c58d5740f8d835f3aa8cfc1"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/6.6.5/lucene-core-6.6.5-sources.jar": {
+    "published": "2018-07-02T20:26:32+00:00",
+    "sha256": "c86f27020d80230643f1fef3e49165cfda30be12f0e2a5663b27a148b4ae1709"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/7.2.1/lucene-core-7.2.1-sources.jar": {
+    "published": "2018-01-14T09:34:00+00:00",
+    "sha256": "b044e5af3a0e2b182ca044c60a3d655819c2c10b00f350e13cea928f1b0f1d57"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/7.3.0/lucene-core-7.3.0-sources.jar": {
+    "published": "2018-04-04T08:20:14+00:00",
+    "sha256": "4373802ff0af21aec96f1fcbc28bbc1a5adcba9ac4b4320453f3e492503d6cde"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/7.5.0/lucene-core-7.5.0-sources.jar": {
+    "published": "2018-09-22T16:37:24+00:00",
+    "sha256": "f060bbb5bb2d69df5807f1baed4682cb79bdd143b6e582947195d61322a157aa"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/7.6.0/lucene-core-7.6.0-sources.jar": {
+    "published": "2018-12-13T17:19:09+00:00",
+    "sha256": "9a1649dcdc42f12999ef00fc3205037b2e921e3cb434769429f926bdb5e1391c"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/7.7.0/lucene-core-7.7.0-sources.jar": {
+    "published": "2019-02-08T10:15:14+00:00",
+    "sha256": "46563404ac54b495bb6e626a2064e5ed40ed60e948b7fe59cf1acd3e529d6fb0"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/7.7.2/lucene-core-7.7.2-sources.jar": {
+    "published": "2019-06-04T09:10:22+00:00",
+    "sha256": "49db1c50c2a1da667da5b2456fda7a985d135a441ba890b99579b9985c80b9d3"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/8.1.0/lucene-core-8.1.0-sources.jar": {
+    "published": "2019-05-13T09:07:46+00:00",
+    "sha256": "a4e09e188fdd1bba1783068579f9a54cb12853f7753928804104abaff95cb452"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/8.4.1/lucene-core-8.4.1-sources.jar": {
+    "published": "2020-01-13T16:50:48+00:00",
+    "sha256": "193eb5e47b035c64828af7835f50cc69728f8bf4820c9322bf4d4aa2ad67788d"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/lucene/lucene-core/8.5.2/lucene-core-8.5.2-sources.jar": {
+    "published": "2020-05-26T19:09:32+00:00",
+    "sha256": "9cc8578beb7aacd38d4d6285d53add837ada1b513e4a5b711bfcf79bb3c88d8c"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/0.10/tika-core-0.10-sources.jar": {
+    "published": "2011-09-26T06:21:58+00:00",
+    "sha256": "fd6c9dd83709c7b1a1d1608d6a7508db085789d0d6d9f10c24a47634dcc942d1"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/0.5/tika-core-0.5-sources.jar": {
+    "published": "2009-11-14T16:29:58+00:00",
+    "sha256": "227e4e30aac6d081133906807630b009af77911a7d1a53de143943dac430ef66"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/0.6/tika-core-0.6-sources.jar": {
+    "published": "2010-01-20T06:38:15+00:00",
+    "sha256": "b75b22f01cb9092406c29399cc2b2a52d6e729916364543e82da41ffd9d2fbf8"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/0.7/tika-core-0.7-sources.jar": {
+    "published": "2010-03-31T19:38:04+00:00",
+    "sha256": "33871adeea057a6ed173ba4d77d2c8bff4fbcc8aac0600f16d6ecc98ef5237ed"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/0.8/tika-core-0.8-sources.jar": {
+    "published": "2010-11-07T21:18:56+00:00",
+    "sha256": "b8178a71b429d56604a5a765c76dad52cb7bc129b59fa9facab51e693a5e58e5"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/0.9/tika-core-0.9-sources.jar": {
+    "published": "2011-02-14T04:41:15+00:00",
+    "sha256": "23fcda8e0cc1b04bd4ac4ab390248f931b69c13f982a715faa53e7f365f08c3b"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/1.0/tika-core-1.0-sources.jar": {
+    "published": "2011-11-04T15:10:11+00:00",
+    "sha256": "7a599ebb5d1b3df686c4a00a62febdd734529651a9b66126710b35293bf1fd13"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/1.1/tika-core-1.1-sources.jar": {
+    "published": "2012-03-07T20:49:42+00:00",
+    "sha256": "7168812840c0f0e0f5bad976f43fbf18b8eb4bdea6af5664827beb0662f31bcd"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/1.10/tika-core-1.10-sources.jar": {
+    "published": "2015-08-02T06:08:37+00:00",
+    "sha256": "aca46f0bc969a70c5f1f3b7bab7dd1782d7fe1b997134bd3091f0542f29ddf21"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/1.11/tika-core-1.11-sources.jar": {
+    "published": "2015-10-19T06:24:00+00:00",
+    "sha256": "e42992f52450b7ea43d858ca8786701650e7036a826e13f9ac2ac464f906f2d1"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/1.12/tika-core-1.12-sources.jar": {
+    "published": "2016-01-25T18:50:37+00:00",
+    "sha256": "aedc1bcbd28a16b90e57ddbbd88279052f8aca9b2a3c2eb8771f3cf858e917fb"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/1.14/tika-core-1.14-sources.jar": {
+    "published": "2016-10-19T17:49:54+00:00",
+    "sha256": "411e9671cecab9cfcb9c9fc729cc261e0658ed496c63e6c6d3d8bb3cd066a26e"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/1.16/tika-core-1.16-sources.jar": {
+    "published": "2017-07-08T02:02:08+00:00",
+    "sha256": "7bd133cba147b67290592173dfe685b4be2b112b8b90ca58fb09b913a1b8f3cd"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/1.2/tika-core-1.2-sources.jar": {
+    "published": "2012-07-10T19:04:10+00:00",
+    "sha256": "f6fac1f65c6a96106727bf531fec23548ffab61bb411cc4fa255330586603ebe"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/1.20/tika-core-1.20-sources.jar": {
+    "published": "2018-12-18T01:08:12+00:00",
+    "sha256": "f586fb27cb9c7bf25a3551ef0cedcbf716f223287c7dc058d25c1486c03eb562"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/1.3/tika-core-1.3-sources.jar": {
+    "published": "2013-01-19T03:32:01+00:00",
+    "sha256": "fd3571b67575a397ab0d935f58d4484343da2c188c66652e784881850587ff04"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/1.4/tika-core-1.4-sources.jar": {
+    "published": "2013-06-16T17:34:37+00:00",
+    "sha256": "aa276e05919a4fa806d2d44f13712b86ee9c8a648d189329f5b0e6a6a69c8ab7"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/1.5/tika-core-1.5-sources.jar": {
+    "published": "2014-02-09T21:38:15+00:00",
+    "sha256": "024dc76fd47a6b639da7cced9d1537a614c3b7fd22a2f8927da859b8a35a4680"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/1.6/tika-core-1.6-sources.jar": {
+    "published": "2014-09-01T04:04:32+00:00",
+    "sha256": "3fd28616cb912bbe8f82cd355abe1b69c5a458c5cff135b9f7f48ceee6915ed5"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/1.7/tika-core-1.7-sources.jar": {
+    "published": "2015-01-09T21:28:49+00:00",
+    "sha256": "f7b81228f997bc84876aa409cf3be3ad3ce02533e217bc1b840e9a91d25f1224"
+  },
+  "https://repo.maven.apache.org/maven2/org/apache/tika/tika-core/1.9/tika-core-1.9-sources.jar": {
+    "published": "2015-06-07T01:10:50+00:00",
+    "sha256": "644416d3ca4f6207605e5699d305eb312d1be1f59d4a03f112794b0f468bc439"
+  }
+}

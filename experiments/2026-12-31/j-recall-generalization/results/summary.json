@@ -1,0 +1,1116 @@
+{
+  "confirmed": {
+    "arms": {
+      "BM25": {
+        "1": {
+          "both": 9,
+          "hits": 9,
+          "losses": 0,
+          "neither": 19,
+          "wins": 0
+        },
+        "10": {
+          "both": 20,
+          "hits": 20,
+          "losses": 0,
+          "neither": 8,
+          "wins": 0
+        },
+        "5": {
+          "both": 18,
+          "hits": 18,
+          "losses": 0,
+          "neither": 10,
+          "wins": 0
+        },
+        "50": {
+          "both": 24,
+          "hits": 24,
+          "losses": 0,
+          "neither": 4,
+          "wins": 0
+        },
+        "cases_losing_target": 0,
+        "joint_hits_losing_target": 0,
+        "new": 0,
+        "new_unlabeled": 0,
+        "promoted": 0,
+        "promoted_targets": 0,
+        "target_gained": 0,
+        "target_lost": 0,
+        "targets_found": 27,
+        "unlabeled": 1373
+      },
+      "CF": {
+        "1": {
+          "both": 9,
+          "hits": 9,
+          "losses": 0,
+          "neither": 19,
+          "wins": 0
+        },
+        "10": {
+          "both": 20,
+          "hits": 21,
+          "losses": 0,
+          "neither": 7,
+          "wins": 1
+        },
+        "5": {
+          "both": 18,
+          "hits": 19,
+          "losses": 0,
+          "neither": 9,
+          "wins": 1
+        },
+        "50": {
+          "both": 24,
+          "hits": 24,
+          "losses": 0,
+          "neither": 4,
+          "wins": 0
+        },
+        "cases_losing_target": 0,
+        "joint_hits_losing_target": 0,
+        "new": 68,
+        "new_unlabeled": 68,
+        "promoted": 276,
+        "promoted_targets": 7,
+        "target_gained": 0,
+        "target_lost": 0,
+        "targets_found": 27,
+        "unlabeled": 1373
+      },
+      "CF_anchor": {
+        "1": {
+          "both": 9,
+          "hits": 9,
+          "losses": 0,
+          "neither": 19,
+          "wins": 0
+        },
+        "10": {
+          "both": 20,
+          "hits": 22,
+          "losses": 0,
+          "neither": 6,
+          "wins": 2
+        },
+        "5": {
+          "both": 18,
+          "hits": 19,
+          "losses": 0,
+          "neither": 9,
+          "wins": 1
+        },
+        "50": {
+          "both": 24,
+          "hits": 24,
+          "losses": 0,
+          "neither": 4,
+          "wins": 0
+        },
+        "cases_losing_target": 0,
+        "joint_hits_losing_target": 0,
+        "new": 73,
+        "new_unlabeled": 73,
+        "promoted": 276,
+        "promoted_targets": 7,
+        "target_gained": 0,
+        "target_lost": 0,
+        "targets_found": 27,
+        "unlabeled": 1373
+      },
+      "CF_anchor_cap": {
+        "1": {
+          "both": 9,
+          "hits": 9,
+          "losses": 0,
+          "neither": 19,
+          "wins": 0
+        },
+        "10": {
+          "both": 20,
+          "hits": 22,
+          "losses": 0,
+          "neither": 6,
+          "wins": 2
+        },
+        "5": {
+          "both": 18,
+          "hits": 19,
+          "losses": 0,
+          "neither": 9,
+          "wins": 1
+        },
+        "50": {
+          "both": 24,
+          "hits": 24,
+          "losses": 0,
+          "neither": 4,
+          "wins": 0
+        },
+        "cases_losing_target": 0,
+        "joint_hits_losing_target": 0,
+        "new": 38,
+        "new_unlabeled": 38,
+        "promoted": 123,
+        "promoted_targets": 7,
+        "target_gained": 0,
+        "target_lost": 0,
+        "targets_found": 27,
+        "unlabeled": 1373
+      },
+      "CF_cap": {
+        "1": {
+          "both": 9,
+          "hits": 9,
+          "losses": 0,
+          "neither": 19,
+          "wins": 0
+        },
+        "10": {
+          "both": 20,
+          "hits": 21,
+          "losses": 0,
+          "neither": 7,
+          "wins": 1
+        },
+        "5": {
+          "both": 18,
+          "hits": 19,
+          "losses": 0,
+          "neither": 9,
+          "wins": 1
+        },
+        "50": {
+          "both": 24,
+          "hits": 24,
+          "losses": 0,
+          "neither": 4,
+          "wins": 0
+        },
+        "cases_losing_target": 0,
+        "joint_hits_losing_target": 0,
+        "new": 32,
+        "new_unlabeled": 32,
+        "promoted": 122,
+        "promoted_targets": 7,
+        "target_gained": 0,
+        "target_lost": 0,
+        "targets_found": 27,
+        "unlabeled": 1373
+      }
+    },
+    "delta": {
+      "10": {
+        "bootstrap_pp": [
+          0.0,
+          10.1695
+        ],
+        "delta_pp": 7.1429,
+        "leave_one_out_pp": [
+          0.0,
+          8.3333
+        ]
+      },
+      "50": {
+        "bootstrap_pp": [
+          0.0,
+          0.0
+        ],
+        "delta_pp": 0.0,
+        "leave_one_out_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "n": 28,
+    "projects": {
+      "AVRO": {
+        "at10": {
+          "both": 10,
+          "hits": 12,
+          "losses": 0,
+          "neither": 6,
+          "wins": 2
+        },
+        "at50": {
+          "both": 14,
+          "hits": 14,
+          "losses": 0,
+          "neither": 4,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 18
+      },
+      "DBCP": {
+        "at10": {
+          "both": 1,
+          "hits": 1,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "at50": {
+          "both": 1,
+          "hits": 1,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 1
+      },
+      "IO": {
+        "at10": {
+          "both": 4,
+          "hits": 4,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "at50": {
+          "both": 4,
+          "hits": 4,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 4
+      },
+      "LUCENE": {
+        "at10": {
+          "both": 1,
+          "hits": 1,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "at50": {
+          "both": 1,
+          "hits": 1,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 1
+      },
+      "POOL": {
+        "at10": {
+          "both": 1,
+          "hits": 1,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "at50": {
+          "both": 1,
+          "hits": 1,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 1
+      },
+      "TIKA": {
+        "at10": {
+          "both": 1,
+          "hits": 1,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "at50": {
+          "both": 1,
+          "hits": 1,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 1
+      },
+      "VFS": {
+        "at10": {
+          "both": 2,
+          "hits": 2,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "at50": {
+          "both": 2,
+          "hits": 2,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 2
+      }
+    },
+    "slices": {
+      "diagnostic": {
+        "at10": {
+          "both": 3,
+          "hits": 3,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "at50": {
+          "both": 3,
+          "hits": 3,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 3
+      },
+      "file_line": {
+        "at10": {
+          "both": 0,
+          "hits": 0,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "at50": {
+          "both": 0,
+          "hits": 0,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 0
+      },
+      "from_2016": {
+        "at10": {
+          "both": 2,
+          "hits": 2,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "at50": {
+          "both": 2,
+          "hits": 2,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 2
+      },
+      "member": {
+        "at10": {
+          "both": 7,
+          "hits": 8,
+          "losses": 0,
+          "neither": 3,
+          "wins": 1
+        },
+        "at50": {
+          "both": 9,
+          "hits": 9,
+          "losses": 0,
+          "neither": 2,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 11
+      },
+      "no_insertion": {
+        "at10": {
+          "both": 12,
+          "hits": 14,
+          "losses": 0,
+          "neither": 3,
+          "wins": 2
+        },
+        "at50": {
+          "both": 14,
+          "hits": 14,
+          "losses": 0,
+          "neither": 3,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 17
+      },
+      "pre_2016": {
+        "at10": {
+          "both": 18,
+          "hits": 20,
+          "losses": 0,
+          "neither": 6,
+          "wins": 2
+        },
+        "at50": {
+          "both": 22,
+          "hits": 22,
+          "losses": 0,
+          "neither": 4,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 26
+      },
+      "stack": {
+        "at10": {
+          "both": 2,
+          "hits": 3,
+          "losses": 0,
+          "neither": 0,
+          "wins": 1
+        },
+        "at50": {
+          "both": 3,
+          "hits": 3,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 3
+      },
+      "with_insertion": {
+        "at10": {
+          "both": 8,
+          "hits": 8,
+          "losses": 0,
+          "neither": 3,
+          "wins": 0
+        },
+        "at50": {
+          "both": 10,
+          "hits": 10,
+          "losses": 0,
+          "neither": 1,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 11
+      }
+    },
+    "targets": 36
+  },
+  "proposal": {
+    "arms": {
+      "BM25": {
+        "1": {
+          "both": 7,
+          "hits": 7,
+          "losses": 0,
+          "neither": 23,
+          "wins": 0
+        },
+        "10": {
+          "both": 14,
+          "hits": 14,
+          "losses": 0,
+          "neither": 16,
+          "wins": 0
+        },
+        "5": {
+          "both": 12,
+          "hits": 12,
+          "losses": 0,
+          "neither": 18,
+          "wins": 0
+        },
+        "50": {
+          "both": 24,
+          "hits": 24,
+          "losses": 0,
+          "neither": 6,
+          "wins": 0
+        },
+        "cases_losing_target": 0,
+        "joint_hits_losing_target": 0,
+        "new": 0,
+        "new_unlabeled": 0,
+        "promoted": 0,
+        "promoted_targets": 0,
+        "target_gained": 0,
+        "target_lost": 0,
+        "targets_found": 33,
+        "unlabeled": 1467
+      },
+      "CF": {
+        "1": {
+          "both": 7,
+          "hits": 7,
+          "losses": 0,
+          "neither": 23,
+          "wins": 0
+        },
+        "10": {
+          "both": 14,
+          "hits": 14,
+          "losses": 0,
+          "neither": 16,
+          "wins": 0
+        },
+        "5": {
+          "both": 12,
+          "hits": 12,
+          "losses": 0,
+          "neither": 18,
+          "wins": 0
+        },
+        "50": {
+          "both": 24,
+          "hits": 24,
+          "losses": 0,
+          "neither": 6,
+          "wins": 0
+        },
+        "cases_losing_target": 0,
+        "joint_hits_losing_target": 0,
+        "new": 79,
+        "new_unlabeled": 78,
+        "promoted": 339,
+        "promoted_targets": 11,
+        "target_gained": 1,
+        "target_lost": 0,
+        "targets_found": 34,
+        "unlabeled": 1466
+      },
+      "CF_anchor": {
+        "1": {
+          "both": 7,
+          "hits": 7,
+          "losses": 0,
+          "neither": 23,
+          "wins": 0
+        },
+        "10": {
+          "both": 14,
+          "hits": 18,
+          "losses": 0,
+          "neither": 12,
+          "wins": 4
+        },
+        "5": {
+          "both": 12,
+          "hits": 12,
+          "losses": 0,
+          "neither": 18,
+          "wins": 0
+        },
+        "50": {
+          "both": 24,
+          "hits": 24,
+          "losses": 0,
+          "neither": 6,
+          "wins": 0
+        },
+        "cases_losing_target": 0,
+        "joint_hits_losing_target": 0,
+        "new": 93,
+        "new_unlabeled": 92,
+        "promoted": 342,
+        "promoted_targets": 13,
+        "target_gained": 1,
+        "target_lost": 0,
+        "targets_found": 34,
+        "unlabeled": 1466
+      },
+      "CF_anchor_cap": {
+        "1": {
+          "both": 7,
+          "hits": 7,
+          "losses": 0,
+          "neither": 23,
+          "wins": 0
+        },
+        "10": {
+          "both": 14,
+          "hits": 18,
+          "losses": 0,
+          "neither": 12,
+          "wins": 4
+        },
+        "5": {
+          "both": 12,
+          "hits": 12,
+          "losses": 0,
+          "neither": 18,
+          "wins": 0
+        },
+        "50": {
+          "both": 24,
+          "hits": 24,
+          "losses": 0,
+          "neither": 6,
+          "wins": 0
+        },
+        "cases_losing_target": 0,
+        "joint_hits_losing_target": 0,
+        "new": 45,
+        "new_unlabeled": 45,
+        "promoted": 182,
+        "promoted_targets": 11,
+        "target_gained": 0,
+        "target_lost": 0,
+        "targets_found": 33,
+        "unlabeled": 1467
+      },
+      "CF_cap": {
+        "1": {
+          "both": 7,
+          "hits": 7,
+          "losses": 0,
+          "neither": 23,
+          "wins": 0
+        },
+        "10": {
+          "both": 14,
+          "hits": 14,
+          "losses": 0,
+          "neither": 16,
+          "wins": 0
+        },
+        "5": {
+          "both": 12,
+          "hits": 12,
+          "losses": 0,
+          "neither": 18,
+          "wins": 0
+        },
+        "50": {
+          "both": 23,
+          "hits": 23,
+          "losses": 1,
+          "neither": 6,
+          "wins": 0
+        },
+        "cases_losing_target": 1,
+        "joint_hits_losing_target": 0,
+        "new": 37,
+        "new_unlabeled": 37,
+        "promoted": 180,
+        "promoted_targets": 9,
+        "target_gained": 0,
+        "target_lost": 1,
+        "targets_found": 32,
+        "unlabeled": 1468
+      }
+    },
+    "delta": {
+      "10": {
+        "bootstrap_pp": [
+          0.0,
+          36.6667
+        ],
+        "delta_pp": 13.3333,
+        "leave_one_out_pp": [
+          3.7037,
+          17.3913
+        ]
+      },
+      "50": {
+        "bootstrap_pp": [
+          0.0,
+          0.0
+        ],
+        "delta_pp": 0.0,
+        "leave_one_out_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "n": 30,
+    "projects": {
+      "AVRO": {
+        "at10": {
+          "both": 0,
+          "hits": 0,
+          "losses": 0,
+          "neither": 2,
+          "wins": 0
+        },
+        "at50": {
+          "both": 1,
+          "hits": 1,
+          "losses": 0,
+          "neither": 1,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 2
+      },
+      "CONFIGURATION": {
+        "at10": {
+          "both": 1,
+          "hits": 1,
+          "losses": 0,
+          "neither": 2,
+          "wins": 0
+        },
+        "at50": {
+          "both": 2,
+          "hits": 2,
+          "losses": 0,
+          "neither": 1,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 3
+      },
+      "DBCP": {
+        "at10": {
+          "both": 0,
+          "hits": 0,
+          "losses": 0,
+          "neither": 2,
+          "wins": 0
+        },
+        "at50": {
+          "both": 1,
+          "hits": 1,
+          "losses": 0,
+          "neither": 1,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 2
+      },
+      "EMAIL": {
+        "at10": {
+          "both": 1,
+          "hits": 1,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "at50": {
+          "both": 1,
+          "hits": 1,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 1
+      },
+      "HTTPCORE": {
+        "at10": {
+          "both": 0,
+          "hits": 0,
+          "losses": 0,
+          "neither": 1,
+          "wins": 0
+        },
+        "at50": {
+          "both": 1,
+          "hits": 1,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 1
+      },
+      "IO": {
+        "at10": {
+          "both": 3,
+          "hits": 3,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "at50": {
+          "both": 3,
+          "hits": 3,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 3
+      },
+      "LUCENE": {
+        "at10": {
+          "both": 4,
+          "hits": 4,
+          "losses": 0,
+          "neither": 3,
+          "wins": 0
+        },
+        "at50": {
+          "both": 6,
+          "hits": 6,
+          "losses": 0,
+          "neither": 1,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 7
+      },
+      "NET": {
+        "at10": {
+          "both": 1,
+          "hits": 1,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "at50": {
+          "both": 1,
+          "hits": 1,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 1
+      },
+      "TIKA": {
+        "at10": {
+          "both": 1,
+          "hits": 2,
+          "losses": 0,
+          "neither": 2,
+          "wins": 1
+        },
+        "at50": {
+          "both": 2,
+          "hits": 2,
+          "losses": 0,
+          "neither": 2,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 4
+      },
+      "VALIDATOR": {
+        "at10": {
+          "both": 3,
+          "hits": 3,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "at50": {
+          "both": 3,
+          "hits": 3,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 3
+      },
+      "VFS": {
+        "at10": {
+          "both": 0,
+          "hits": 3,
+          "losses": 0,
+          "neither": 0,
+          "wins": 3
+        },
+        "at50": {
+          "both": 3,
+          "hits": 3,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 3
+      }
+    },
+    "slices": {
+      "diagnostic": {
+        "at10": {
+          "both": 3,
+          "hits": 4,
+          "losses": 0,
+          "neither": 3,
+          "wins": 1
+        },
+        "at50": {
+          "both": 5,
+          "hits": 5,
+          "losses": 0,
+          "neither": 2,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 7
+      },
+      "file_line": {
+        "at10": {
+          "both": 0,
+          "hits": 0,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "at50": {
+          "both": 0,
+          "hits": 0,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 0
+      },
+      "from_2016": {
+        "at10": {
+          "both": 2,
+          "hits": 4,
+          "losses": 0,
+          "neither": 3,
+          "wins": 2
+        },
+        "at50": {
+          "both": 7,
+          "hits": 7,
+          "losses": 0,
+          "neither": 0,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 7
+      },
+      "member": {
+        "at10": {
+          "both": 5,
+          "hits": 7,
+          "losses": 0,
+          "neither": 2,
+          "wins": 2
+        },
+        "at50": {
+          "both": 8,
+          "hits": 8,
+          "losses": 0,
+          "neither": 1,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 9
+      },
+      "no_insertion": {
+        "at10": {
+          "both": 11,
+          "hits": 15,
+          "losses": 0,
+          "neither": 7,
+          "wins": 4
+        },
+        "at50": {
+          "both": 19,
+          "hits": 19,
+          "losses": 0,
+          "neither": 3,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 22
+      },
+      "pre_2016": {
+        "at10": {
+          "both": 12,
+          "hits": 14,
+          "losses": 0,
+          "neither": 9,
+          "wins": 2
+        },
+        "at50": {
+          "both": 17,
+          "hits": 17,
+          "losses": 0,
+          "neither": 6,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 23
+      },
+      "stack": {
+        "at10": {
+          "both": 2,
+          "hits": 6,
+          "losses": 0,
+          "neither": 2,
+          "wins": 4
+        },
+        "at50": {
+          "both": 6,
+          "hits": 6,
+          "losses": 0,
+          "neither": 2,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 8
+      },
+      "with_insertion": {
+        "at10": {
+          "both": 3,
+          "hits": 3,
+          "losses": 0,
+          "neither": 5,
+          "wins": 0
+        },
+        "at50": {
+          "both": 5,
+          "hits": 5,
+          "losses": 0,
+          "neither": 3,
+          "wins": 0
+        },
+        "gained": 0,
+        "lost": 0,
+        "n": 8
+      }
+    },
+    "targets": 50
+  }
+}

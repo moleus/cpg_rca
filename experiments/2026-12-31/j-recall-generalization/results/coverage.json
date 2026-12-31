@@ -1,0 +1,270 @@
+{
+  "labels_sha256": "19f61fcc9dbc276e82105e7e346c4f48a29339bf5bdd73e916d97c9c53bc8631",
+  "projects": {
+    "AVRO": {
+      "blind": {
+        "no_prior_release": 21,
+        "proposal_or_patch": 11,
+        "proposal_or_scope_guard": 40,
+        "ranked": 128
+      },
+      "label": {
+        "confirmed": 18,
+        "file_missing_or_ambiguous": 22,
+        "file_outside_index": 1,
+        "no_production_java_diff": 66,
+        "old_nonunique_or_missing": 6,
+        "outside_method": 13,
+        "proposal": 2
+      },
+      "unconfirmed": {
+        "no_later_fix_release": 1,
+        "no_unique_transition": 1
+      }
+    },
+    "BCEL": {
+      "blind": {
+        "http_404_curl_0": 11,
+        "proposal_or_patch": 4,
+        "proposal_or_scope_guard": 8,
+        "ranked": 1
+      },
+      "label": {
+        "old_nonunique_or_missing": 1
+      }
+    },
+    "BEANUTILS": {
+      "blind": {
+        "proposal_or_patch": 1,
+        "proposal_or_scope_guard": 2,
+        "ranked": 3
+      },
+      "label": {
+        "file_missing_or_ambiguous": 1,
+        "old_nonunique_or_missing": 1,
+        "outside_method": 1
+      }
+    },
+    "CONFIGURATION": {
+      "blind": {
+        "proposal_or_patch": 3,
+        "proposal_or_scope_guard": 4,
+        "ranked": 10
+      },
+      "label": {
+        "file_missing_or_ambiguous": 2,
+        "no_production_java_diff": 2,
+        "old_nonunique_or_missing": 1,
+        "outside_method": 2,
+        "proposal": 3
+      },
+      "unconfirmed": {
+        "no_later_fix_release": 1,
+        "no_unique_transition": 2
+      }
+    },
+    "DBCP": {
+      "blind": {
+        "proposal_or_scope_guard": 5,
+        "ranked": 13
+      },
+      "label": {
+        "confirmed": 1,
+        "file_missing_or_ambiguous": 2,
+        "no_production_java_diff": 2,
+        "old_nonunique_or_missing": 1,
+        "outside_method": 5,
+        "proposal": 2
+      },
+      "unconfirmed": {
+        "no_later_fix_release": 1,
+        "no_unique_transition": 1
+      }
+    },
+    "EMAIL": {
+      "blind": {
+        "proposal_or_patch": 1,
+        "proposal_or_scope_guard": 1,
+        "ranked": 5
+      },
+      "label": {
+        "no_production_java_diff": 3,
+        "old_nonunique_or_missing": 1,
+        "proposal": 1
+      },
+      "unconfirmed": {
+        "no_unique_transition": 1
+      }
+    },
+    "FILEUPLOAD": {
+      "blind": {
+        "proposal_or_scope_guard": 3,
+        "ranked": 1
+      },
+      "label": {
+        "old_nonunique_or_missing": 1
+      }
+    },
+    "HTTPCORE": {
+      "blind": {
+        "proposal_or_patch": 3,
+        "proposal_or_scope_guard": 4,
+        "ranked": 17
+      },
+      "label": {
+        "file_missing_or_ambiguous": 14,
+        "no_production_java_diff": 1,
+        "proposal": 1,
+        "unsupported_header": 1
+      },
+      "unconfirmed": {
+        "no_unique_transition": 1
+      }
+    },
+    "IO": {
+      "blind": {
+        "proposal_or_patch": 1,
+        "proposal_or_scope_guard": 3,
+        "ranked": 13
+      },
+      "label": {
+        "confirmed": 4,
+        "file_missing_or_ambiguous": 1,
+        "old_nonunique_or_missing": 5,
+        "proposal": 3
+      },
+      "unconfirmed": {
+        "no_later_fix_release": 1,
+        "no_unique_transition": 2
+      }
+    },
+    "JEXL": {
+      "blind": {
+        "proposal_or_patch": 1,
+        "proposal_or_scope_guard": 2,
+        "ranked": 1
+      },
+      "label": {
+        "no_production_java_diff": 1
+      }
+    },
+    "LUCENE": {
+      "blind": {
+        "proposal_or_patch": 8,
+        "proposal_or_scope_guard": 42,
+        "ranked": 150
+      },
+      "label": {
+        "binary": 1,
+        "confirmed": 1,
+        "file_missing_or_ambiguous": 68,
+        "no_production_java_diff": 23,
+        "old_nonunique_or_missing": 39,
+        "outside_method": 10,
+        "production_add_remove": 1,
+        "proposal": 7
+      },
+      "unconfirmed": {
+        "no_later_fix_release": 7
+      }
+    },
+    "NET": {
+      "blind": {
+        "proposal_or_patch": 3,
+        "proposal_or_scope_guard": 4,
+        "ranked": 15
+      },
+      "label": {
+        "file_missing_or_ambiguous": 2,
+        "malformed_hunk": 2,
+        "old_nonunique_or_missing": 6,
+        "outside_method": 4,
+        "proposal": 1
+      },
+      "unconfirmed": {
+        "no_later_fix_release": 1
+      }
+    },
+    "POOL": {
+      "blind": {
+        "proposal_or_patch": 1,
+        "proposal_or_scope_guard": 5,
+        "ranked": 9
+      },
+      "label": {
+        "confirmed": 1,
+        "file_missing_or_ambiguous": 1,
+        "no_production_java_diff": 2,
+        "old_nonunique_or_missing": 3,
+        "outside_method": 2
+      }
+    },
+    "TEXT": {
+      "blind": {
+        "ranked": 1
+      },
+      "label": {
+        "no_production_java_diff": 1
+      }
+    },
+    "TIKA": {
+      "blind": {
+        "proposal_or_patch": 8,
+        "proposal_or_scope_guard": 33,
+        "ranked": 120
+      },
+      "label": {
+        "binary": 1,
+        "confirmed": 1,
+        "file_missing_or_ambiguous": 73,
+        "malformed_hunk": 1,
+        "no_production_java_diff": 25,
+        "old_nonunique_or_missing": 3,
+        "outside_method": 11,
+        "production_add_remove": 1,
+        "proposal": 4
+      },
+      "unconfirmed": {
+        "no_unique_transition": 4
+      }
+    },
+    "VALIDATOR": {
+      "blind": {
+        "proposal_or_patch": 1,
+        "proposal_or_scope_guard": 7,
+        "ranked": 13
+      },
+      "label": {
+        "file_missing_or_ambiguous": 2,
+        "no_production_java_diff": 6,
+        "outside_method": 2,
+        "proposal": 3
+      },
+      "unconfirmed": {
+        "no_later_fix_release": 1,
+        "no_unique_transition": 2
+      }
+    },
+    "VFS": {
+      "blind": {
+        "inconsistent_history": 1,
+        "no_prior_release": 4,
+        "proposal_or_patch": 3,
+        "proposal_or_scope_guard": 8,
+        "ranked": 16
+      },
+      "label": {
+        "confirmed": 2,
+        "file_missing_or_ambiguous": 5,
+        "old_nonunique_or_missing": 5,
+        "outside_method": 1,
+        "proposal": 3
+      },
+      "unconfirmed": {
+        "no_later_fix_release": 1,
+        "no_unique_transition": 2
+      }
+    }
+  },
+  "ranked_rewound": 102
+}

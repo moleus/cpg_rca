@@ -1,0 +1,18 @@
+{
+  "max_single_worker_rss_kib": 101616,
+  "median_ms": {
+    "BM25": 45.054,
+    "CF": 53.2,
+    "CF_anchor": 52.469,
+    "CF_anchor_cap": 54.133,
+    "CF_cap": 52.016
+  },
+  "p95_ms": {
+    "BM25": 508.384,
+    "CF": 564.926,
+    "CF_anchor": 584.521,
+    "CF_anchor_cap": 587.409,
+    "CF_cap": 561.828
+  },
+  "seconds": 140.97
+}
