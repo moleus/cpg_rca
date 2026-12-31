@@ -1,0 +1,473 @@
+{
+  "atlas": {
+    "candidate_instances": 3159772,
+    "paired": {
+      "all": {
+        "after": 63,
+        "before": 58,
+        "both": 58,
+        "k": 10,
+        "losses": 0,
+        "n": 228,
+        "neither": 165,
+        "wins": 5
+      },
+      "complete_visits": {
+        "after": 4,
+        "before": 0,
+        "both": 0,
+        "k": 10,
+        "losses": 0,
+        "n": 25,
+        "neither": 21,
+        "wins": 4
+      },
+      "hard": {
+        "after": 49,
+        "before": 44,
+        "both": 44,
+        "k": 10,
+        "losses": 0,
+        "n": 145,
+        "neither": 96,
+        "wins": 5
+      },
+      "missed_visits": {
+        "after": 1,
+        "before": 0,
+        "both": 0,
+        "k": 10,
+        "losses": 0,
+        "n": 16,
+        "neither": 15,
+        "wins": 1
+      },
+      "other_hard": {
+        "after": 44,
+        "before": 44,
+        "both": 44,
+        "k": 10,
+        "losses": 0,
+        "n": 104,
+        "neither": 60,
+        "wins": 0
+      },
+      "reviewed": {
+        "after": 5,
+        "before": 0,
+        "both": 0,
+        "k": 10,
+        "losses": 0,
+        "n": 41,
+        "neither": 36,
+        "wins": 5
+      },
+      "separate_hard": {
+        "after": 35,
+        "before": 32,
+        "both": 32,
+        "k": 10,
+        "losses": 0,
+        "n": 101,
+        "neither": 66,
+        "wins": 3
+      }
+    },
+    "reviewed_gains_at_rank7": 5,
+    "reviewed_missed_sites": 826,
+    "reviewed_uncertain_sites": 672291
+  },
+  "census": {
+    "drift76_audit": "Verified 228 reports, 3159772 candidates, 1027 edits, 3190 blocks",
+    "drift76_csv_equal": 5,
+    "sites77_tests": 18
+  },
+  "compiler": {
+    "merged": {
+      "a: calls with a lost body": 0,
+      "a: lost bodies": 0,
+      "b: calls with an impossible target": 0,
+      "calls": 24,
+      "d: library calls taken as project": 0,
+      "field reads": 2,
+      "field reads right": 2,
+      "paired": 24
+    },
+    "original_static_import": {
+      "correct_reads": 0,
+      "findings": 1
+    },
+    "paired_finding_counts": {
+      "array_of_a_call_assigned": [
+        1,
+        0
+      ],
+      "caps_class_name": [
+        1,
+        0
+      ],
+      "chained_generic_result": [
+        1,
+        0
+      ],
+      "dollar_name_import": [
+        1,
+        0
+      ],
+      "generic_override": [
+        1,
+        0
+      ],
+      "guessed_jdk_type": [
+        3,
+        0
+      ],
+      "jdk_hierarchy": [
+        1,
+        0
+      ],
+      "library_field": [
+        1,
+        0
+      ],
+      "list_remove_type": [
+        2,
+        0
+      ],
+      "private_of_parent": [
+        1,
+        0
+      ],
+      "private_virtual": [
+        1,
+        0
+      ],
+      "short_constant": [
+        1,
+        0
+      ],
+      "static_import_field": [
+        0,
+        0
+      ],
+      "super_with_interface": [
+        1,
+        0
+      ],
+      "two_dimensional_array": [
+        2,
+        0
+      ],
+      "type_variable_bound": [
+        3,
+        0
+      ]
+    },
+    "same_javac_dumps": 16,
+    "slices": {
+      "76": {
+        "causes": 1,
+        "extra": 1,
+        "lost": 0,
+        "unrelated": 1
+      },
+      "77": {
+        "causes": 2,
+        "extra": 0,
+        "lost": 0,
+        "unrelated": 1
+      }
+    },
+    "start": {
+      "a: calls with a lost body": 8,
+      "a: lost bodies": 14,
+      "b: calls with an impossible target": 7,
+      "calls": 24,
+      "d: library calls taken as project": 5,
+      "field reads": 2,
+      "field reads right": 2,
+      "paired": 23
+    }
+  },
+  "fsm": {
+    "11497cc_context": {
+      "accepted": [
+        "AXBXD"
+      ],
+      "tested": 5461
+    },
+    "11497cc_default": {
+      "accepted": [
+        "AXD",
+        "AXBXD"
+      ],
+      "tested": 5461
+    },
+    "a8b8ab1_default": {
+      "accepted": [
+        "AXD",
+        "AXBXD"
+      ],
+      "tested": 5461
+    },
+    "passed": 20
+  },
+  "java": {
+    "bytecode": {
+      "EnumLambdaRepro": "iadd",
+      "YieldRepro": "lxor"
+    },
+    "drift76_pairs": 6,
+    "drift76_sha256": "b617bb3ff60f6ddc4494b0d621c79697171905be8e4d2076f4161977f7455364",
+    "parser_success_and_errors": {
+      "3.28.0": {
+        "enum": {
+          "JAVA_17": [
+            true,
+            0
+          ],
+          "JAVA_21": [
+            true,
+            0
+          ],
+          "JAVA_24": [
+            true,
+            0
+          ],
+          "JAVA_25": [
+            true,
+            0
+          ]
+        },
+        "yield": {
+          "JAVA_17": [
+            true,
+            0
+          ],
+          "JAVA_21": [
+            true,
+            0
+          ],
+          "JAVA_24": [
+            true,
+            0
+          ],
+          "JAVA_25": [
+            false,
+            1
+          ]
+        }
+      },
+      "3.28.2": {
+        "enum": {
+          "JAVA_17": [
+            true,
+            0
+          ],
+          "JAVA_21": [
+            true,
+            0
+          ],
+          "JAVA_25": [
+            true,
+            0
+          ],
+          "JAVA_26": [
+            true,
+            0
+          ]
+        },
+        "yield": {
+          "JAVA_17": [
+            true,
+            0
+          ],
+          "JAVA_21": [
+            true,
+            0
+          ],
+          "JAVA_25": [
+            true,
+            0
+          ],
+          "JAVA_26": [
+            true,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "lab": {
+    "joern_4_0_689": {
+      "bundled/enum_lambda": {
+        "call_count": 0,
+        "internal_method_count": 0
+      },
+      "bundled/opensearch_modern_java": {
+        "call_count": 2510,
+        "internal_method_count": 258
+      },
+      "bundled/yield": {
+        "call_count": 0,
+        "internal_method_count": 2
+      },
+      "javaparser_3_28_2/enum_lambda": {
+        "call_count": 0,
+        "internal_method_count": 0
+      },
+      "javaparser_3_28_2/opensearch_modern_java": {
+        "call_count": 2548,
+        "internal_method_count": 258
+      },
+      "javaparser_3_28_2/yield": {
+        "call_count": 0,
+        "internal_method_count": 2
+      },
+      "jimple/enum_lambda": {
+        "call_count": 36,
+        "internal_method_count": 7
+      },
+      "jimple/yield": {
+        "call_count": 4,
+        "internal_method_count": 2
+      }
+    },
+    "traces": {
+      "invalid_accepted": 1,
+      "invalid_rejected": 5,
+      "valid_accepted": 80
+    }
+  },
+  "wave31": {
+    "a": {
+      "later_type": 10,
+      "strict": {
+        "class_missing": 3,
+        "method_missing": 6,
+        "passed": 1
+      },
+      "top10": {
+        "after": 5,
+        "before": 5,
+        "both": 5,
+        "k": 10,
+        "losses": 0,
+        "n": 10,
+        "neither": 5,
+        "wins": 0
+      }
+    },
+    "b_initial": {
+      "top10": {
+        "after": 31,
+        "before": 28,
+        "both": 28,
+        "k": 10,
+        "losses": 0,
+        "n": 41,
+        "neither": 10,
+        "wins": 3
+      },
+      "top50": {
+        "after": 35,
+        "before": 33,
+        "both": 33,
+        "k": 50,
+        "losses": 0,
+        "n": 41,
+        "neither": 6,
+        "wins": 2
+      },
+      "top50_no_gap": {
+        "after": 22,
+        "before": 22,
+        "both": 22,
+        "k": 50,
+        "losses": 0,
+        "n": 26,
+        "neither": 4,
+        "wins": 0
+      }
+    },
+    "b_replication": {
+      "top10": {
+        "after": 10,
+        "before": 10,
+        "both": 10,
+        "k": 10,
+        "losses": 0,
+        "n": 13,
+        "neither": 3,
+        "wins": 0
+      },
+      "top50": {
+        "after": 10,
+        "before": 10,
+        "both": 10,
+        "k": 50,
+        "losses": 0,
+        "n": 13,
+        "neither": 3,
+        "wins": 0
+      },
+      "top50_no_gap": {
+        "after": 6,
+        "before": 6,
+        "both": 6,
+        "k": 50,
+        "losses": 0,
+        "n": 9,
+        "neither": 3,
+        "wins": 0
+      }
+    },
+    "c_fixed": {
+      "after": 45,
+      "before": 45,
+      "k": 5,
+      "losses": 0,
+      "n": 72,
+      "wins": 0
+    },
+    "c_free": {
+      "after": 56,
+      "before": 45,
+      "k": 5,
+      "losses": 0,
+      "n": 72,
+      "wins": 11
+    },
+    "d_m5": {
+      "after": 9,
+      "before": 10,
+      "degree": 8,
+      "holm": 0.35,
+      "k": 10,
+      "losses": 3,
+      "n": 31,
+      "p": 0.0875,
+      "tail": 34,
+      "wins": 2
+    },
+    "f": {
+      "status": {
+        "absent_in_source": 1,
+        "covered": 6,
+        "missing_labels": 1,
+        "no_cause": 1,
+        "outside_pool": 1
+      },
+      "top10": {
+        "after": 5,
+        "before": 5,
+        "both": 4,
+        "k": 10,
+        "losses": 1,
+        "n": 7,
+        "neither": 1,
+        "wins": 1
+      }
+    }
+  }
+}
