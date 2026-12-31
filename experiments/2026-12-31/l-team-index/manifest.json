@@ -1,0 +1,92 @@
+{
+  "v": 1,
+  "kind": "study_index",
+  "repo": "moleus/cpg_rca",
+  "base": "f8bb418fc3eeb514f4b1dfc1fdce8040470fe3e8",
+  "root": "experiments/2026-12-31",
+  "case_contract": {
+    "source": "F",
+    "schema": "schema.json",
+    "sha256": "cbb17d4bc48ef3acca9b74a8de8b522b836fafb05bdf8707432d996542e8f9ff",
+    "format": "RCA F v1, JSONL, one kind per file",
+    "portable_queries": "f-harness/demo/blind/manifest.jsonl",
+    "query_sha256": "0e573b75b16c46780312b1b5a82ae4773717427ae790fb9132bf98e18030248a",
+    "real_queries": 0,
+    "synthetic_queries": 11,
+    "scope": "Generate from F only. No raw cases or inferred dates from other studies."
+  },
+  "studies": {
+    "A": {
+      "folder": "a-data",
+      "commit": "24508128c615da803a759eb9a8f3ab06d6307cc9",
+      "protocol_sha256": "31af725e604e480e79081e743e58e61d92e1489337358af4ac0bb0f5332a0d0a",
+      "reported_local_lock": "49898aca18b9292dd3516ab9795a7ed94b564b61",
+      "design": "Archive yield >=5/10, then text + stack vs bidirectional PageRank on all methods. Later-test replay supplementary.",
+      "groups": ["Gson, Defects4J v3.0.1, first 10 active bugs"],
+      "evidence": "real historical code and benchmark failures, strict original-trigger matches 0/10",
+      "evaluation": "any aligned changed pre-fix method, 10 archival bugs, no strict denominator",
+      "budget": "same complete corpus per bug, 616-735 methods, k=1,5,10",
+      "public_results": ["results.json", "SEAL.json"],
+      "command": "bash run.sh",
+      "audit_scope": "offline observations and published seals only, no source downloads"
+    },
+    "B": {
+      "folder": "b-recall",
+      "commit": "b5c2b1388d312e16b798d3a7bc7eb018d737c756",
+      "protocol_sha256": "f4abcca0b590955926379fb3e6837f2c9035849779ddf14fc92db7a2c07078fe",
+      "reported_local_lock": "728967201c112de247c6468950570f6743eeaf7f",
+      "reported_guard_lock": "f11609ffc3b009e943dabb3be0ea04118013d91f",
+      "reported_replication_lock": "d546f61fc6eef89f723c2505c9bb92b34dbeec85",
+      "design": "BM25 vs capped class/file and anchor promotions. Replication specified after initial results.",
+      "groups": ["Commons Codec, Collections, Compress, Lang, Math", "Commons Cli, Csv (0 eligible), JxPath"],
+      "evidence": "real opening Jira fields and Defects4J buggy SHA, snapshot can follow report",
+      "evaluation": "any touched aligned pre-fix method, 41/141 and 13/65 issues, separate cohorts",
+      "budget": "50 distinct returned, membership may change, k=50 primary",
+      "public_results": ["results/paired.csv", "results/coverage.json", "results/runtime.json", "results/replication/paired.csv", "results/replication/coverage.json", "results/replication/runtime.json"],
+      "command": "python3 -m unittest -v && python3 verify.py",
+      "audit_scope": "independent offline paired CSV arithmetic, no upstream replay"
+    },
+    "C": {
+      "folder": "c-edges",
+      "commit": "564b5e1d671d164bb40c04622d97ff604a47c172",
+      "protocol_sha256": "3eee96d381ade6881c4105b62510d9fe96cde8d4f2ccfc8bf16aed522ef70b2f",
+      "reported_local_lock": "a238cfe9c26eb043b1a2964f4684c243c829d607",
+      "design": "C1 exact non-call links plus direct calls vs text. C2 removes distractors post hoc.",
+      "groups": ["config", "resource", "exception", "injection", "registry", "direct call"],
+      "evidence": "synthetic Java, one fixture, same 72 queries over 24 scenes twice",
+      "evaluation": "terminal method observed after prediction lock, 48 executions, 24 directed routes",
+      "budget": "12 returned from 384 or 96, free membership vs text-fixed, k=5 primary",
+      "public_results": ["reference.json"],
+      "command": "python3 run.py replay && python3 -B check.py replay build/checks",
+      "audit_scope": "offline C1 and C2 replay, twelve digest comparisons"
+    },
+    "D": {
+      "folder": "d-null",
+      "commit": "877aed980468367069ab1e627e43713f18fa8a1c",
+      "protocol_sha256": "192fe771ac37673ddea5e4ea10d86587b02f029cba9d2af2d487a3cc6171da6e",
+      "reported_local_lock": "3fa84b9eb83d97abad07c95f1f5cf3bb1e67060e",
+      "design": "Retrospective test of degree and graph proximity against text and 399 degree-preserving draws. Prior totals known.",
+      "groups": ["Calcite, 2018-2023", "synthetic planted", "synthetic popularity", "synthetic disconnected"],
+      "evidence": "real pre-report snapshots and notices per study, aggregate-only verification, synthetic scenarios share queries",
+      "evaluation": "31 selected historical reports, six year clusters, 864 reports per synthetic scenario in 24 projects",
+      "budget": "same variable pool per report, M5 k=10 primary, M7 sensitivity, worst ties",
+      "public_results": ["results/summary.json", "results/null_hits.json"],
+      "command": "python3 -I verify.py",
+      "audit_scope": "public arithmetic only, no access to underlying archive"
+    },
+    "F": {
+      "folder": "f-harness",
+      "commit": "6a14e8b16b9bea7a99238a123b535d9eab0d0650",
+      "protocol_sha256": "d3b5e48caea65955c34e327c18da8efaff3a27e08cd12db968b18a25b92d6330",
+      "reported_local_lock": "8b0f6e49a48bbfc8c1bdb06d6670b468abaa37d4",
+      "design": "Leakage and chronology controls, BM25 vs within-class call reranking.",
+      "groups": ["primer dev", "alpha test", "beta test", "gamma test"],
+      "evidence": "synthetic Git histories, split at 2024-01-01T00:00:00Z",
+      "evaluation": "one dev, ten test, nine labeled, seven localizable causes including one pool miss",
+      "budget": "same BM25 pool of up to 20, k=10 primary",
+      "public_results": ["reference/outcomes.jsonl", "reference/summary.json"],
+      "command": "sha256sum -c protocol.sha256 && python3 -m unittest -v && python3 make_demo.py demo && python3 rank.py demo/blind/manifest.jsonl demo/blind/source demo/rankings.jsonl && python3 evaluate.py demo/blind/manifest.jsonl demo/blind/source demo/rankings.jsonl demo/evaluation/labels.jsonl demo/evaluation/history demo/results && cmp reference/outcomes.jsonl demo/results/outcomes.jsonl && cmp reference/summary.json demo/results/summary.json",
+      "audit_scope": "offline tests, synthetic replay, four schema kinds and both reference files"
+    }
+  }
+}

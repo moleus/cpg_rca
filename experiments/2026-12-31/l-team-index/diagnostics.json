@@ -1,0 +1,142 @@
+{
+  "A": {
+    "graph_better": 0,
+    "graph_worse": 6,
+    "later_exception_matches": 10,
+    "strict": {
+      "class_missing": 3,
+      "method_missing": 6,
+      "passed": 1
+    }
+  },
+  "B": {
+    "initial": {
+      "earlier_zip_time": 17,
+      "eligible": 41,
+      "groups": {
+        "Codec": 4,
+        "Collections": 7,
+        "Compress": 11,
+        "Lang": 10,
+        "Math": 9
+      },
+      "new_total": 30,
+      "new_unlabeled": 28,
+      "possible_net_hits_earlier_zip": {
+        "10": [
+          0,
+          3
+        ],
+        "50": [
+          0,
+          2
+        ]
+      },
+      "ranked": 99,
+      "selected": 141,
+      "top10_wins_from_miss_at_50": 1,
+      "top10_wins_with_baseline_target": 2,
+      "wins50_by_project_and_gap": {
+        "Compress.gap1": 2
+      }
+    },
+    "replication": {
+      "earlier_zip_time": 6,
+      "eligible": 13,
+      "groups": {
+        "Cli": 7,
+        "JxPath": 6
+      },
+      "new_total": 5,
+      "new_unlabeled": 5,
+      "possible_net_hits_earlier_zip": {
+        "10": [
+          0,
+          0
+        ],
+        "50": [
+          0,
+          0
+        ]
+      },
+      "ranked": 38,
+      "selected": 65,
+      "top10_wins_from_miss_at_50": 0,
+      "top10_wins_with_baseline_target": 0,
+      "wins50_by_project_and_gap": {}
+    }
+  },
+  "C": {
+    "C1": {
+      "absent_from_T12": 11,
+      "fixed_wins": 0,
+      "verified_hashes": 6,
+      "wins": 11
+    },
+    "C2": {
+      "absent_from_T12": 6,
+      "fixed_wins": 4,
+      "verified_hashes": 6,
+      "wins": 10
+    },
+    "same_queries": {
+      "wins_absent_from_T12_both": 4,
+      "wins_both": 7,
+      "wins_either": 14
+    }
+  },
+  "D": {
+    "disconnected": {
+      "coverage": 792,
+      "holm": 1.0,
+      "p": 1.0,
+      "passes": false,
+      "tail": 399
+    },
+    "mask5": {
+      "coverage": 23,
+      "holm": 0.35,
+      "p": 0.0875,
+      "passes": false,
+      "tail": 34
+    },
+    "mask7": {
+      "coverage": 25,
+      "holm": 0.8325,
+      "p": 0.2775,
+      "passes": false,
+      "tail": 110
+    },
+    "planted": {
+      "coverage": 792,
+      "holm": 0.0225,
+      "p": 0.0025,
+      "passes": true,
+      "tail": 0
+    },
+    "popularity": {
+      "coverage": 792,
+      "holm": 0.165,
+      "p": 0.0275,
+      "passes": false,
+      "tail": 10
+    }
+  },
+  "F": {
+    "outcomes_sha256": "a102d67e8be203a892c634cda5ed17bba6fbfe4f5b587df429f158ba0281cab2",
+    "schema_counts": {
+      "labels": 10,
+      "outcome": 11,
+      "query": 11,
+      "ranking": 11
+    },
+    "summary_sha256": "3f908c0d3d9d13fe15de210dd6c30cd3bc94c5eb60efa3303673571a2d2383a8",
+    "test_status": {
+      "absent_in_source": 1,
+      "covered": 6,
+      "missing_labels": 1,
+      "no_cause": 1,
+      "outside_pool": 1
+    }
+  }
+}
