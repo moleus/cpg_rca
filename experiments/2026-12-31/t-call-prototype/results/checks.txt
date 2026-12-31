@@ -1,0 +1,67 @@
+Local clean snapshot run on 2026-12-31
+python3 -Bu reproduce.py <fresh-output> --full --suite
+Exit status 0. SHA-256 values below are from the files loaded for the run.
+Base f8bb418fc3eeb514f4b1dfc1fdce8040470fe3e8
+H bb886b7aa730f79e17cef41607927ffea70118df
+Patch e6f30758b621b27014ffedb6c1afd419a7293933fd418b822fa4f23c7fcf9b26
+Python 3.12.14, NetworkX 3.6.1, pydot 4.0.1, pyparsing 3.3.2
+OpenJDK 21.0.13, Scala CLI 1.20.0, Scala 3.9.0, Joern 4.0.722, Flatgraph 0.1.36
+The first pytest summary is base and the second is treatment.
+Dependency metadata requests and SLF4J warnings have been omitted.
+
+base src/offline/entrypoint.py 9245d9a6b08e5afb2d3cc6e6007da8b30ef68a93e233d60e56e81fc228960f18
+treatment src/offline/entrypoint.py 9d35d05023e2383c57e5798f43d71313542bddab77fe0d3002dd67ee307c9c54
+base src/offline/method.py be5d4c5a99aa58ca25b809feb56597d34c194a297d541cf6c5987df0bd5e5927
+treatment src/offline/method.py f82b580748e59da552b351782b04e1893867a6bee969809ca654c0a37ea44f4e
+base src/offline/flow.py 117784d125bd92d52c40deca2501a0e9cd2437c2e98575bbe6adebd9d04989d8
+treatment src/offline/flow.py 65c5df554c6490f79df750866d9f4251f35574a233b846291eb1259a7bd4f8ed
+test_abstract_generated_and_self_do_not_spend_slots (__main__.NativeTests.test_abstract_generated_and_self_do_not_spend_slots) ... ok
+test_budget_is_per_site_and_shared_callee_expands_once (__main__.NativeTests.test_budget_is_per_site_and_shared_callee_expands_once) ... ok
+test_captured_evidence_survives_graph_detachment (__main__.NativeTests.test_captured_evidence_survives_graph_detachment) ... ok
+test_different_node_with_same_full_name_cannot_replace_target (__main__.NativeTests.test_different_node_with_same_full_name_cannot_replace_target) ... ok
+test_duplicate_edges_and_reversed_edge (__main__.NativeTests.test_duplicate_edges_and_reversed_edge) ... ok
+test_exact_before_lexical_and_no_fill_with_unrelated_names (__main__.NativeTests.test_exact_before_lexical_and_no_fill_with_unrelated_names) ... ok
+test_external_only_no_name_based_internal_substitution (__main__.NativeTests.test_external_only_no_name_based_internal_substitution) ... ok
+test_missing_edges_and_unresolved_field (__main__.NativeTests.test_missing_edges_and_unresolved_field) ... ok
+test_mutual_recursion_and_depth (__main__.NativeTests.test_mutual_recursion_and_depth) ... ok
+test_no_graph_and_legacy_callsite (__main__.NativeTests.test_no_graph_and_legacy_callsite) ... ok
+test_non_call_evidence_is_never_native (__main__.NativeTests.test_non_call_evidence_is_never_native) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.022s
+
+OK
+......................................                                   [100%]
+38 passed in 11.32s
+......................................                                   [100%]
+38 passed in 2.59s
+overlays=base,controlflow,typerel,callgraph
+nodes=909 edges=3189 CALL pairs=95
+base Parcel.java single DOT parse seconds 12.155
+treatment Parcel.java single DOT parse seconds 12.493
+fallback Parcel.java single DOT parse seconds 11.402
+van
+air
+rail
+t {'matched': 6, 'returned': 8, 'observed': 15, 'covered': 8, 'exact': 6, 'ambiguous': 0, 'max_returned': 1} {'matched': 12, 'returned': 12, 'observed': 15, 'covered': 9, 'exact': 9, 'ambiguous': 3, 'max_returned': 2} {'improved': ['concrete', 'inherit', 'two', 'wide'], 'tied': ['deferred', 'direct', 'even', 'external', 'object', 'odd', 'self', 'text'], 'worse': []}
+parcel.json reproduced byte for byte
+overlays=base,controlflow,typerel,callgraph
+nodes=955 edges=3039 CALL pairs=77
+base Calls.java single DOT parse seconds 12.331
+treatment Calls.java single DOT parse seconds 16.741
+h {'matched': 14, 'returned': 19, 'observed': 28, 'covered': 19, 'exact': 11, 'ambiguous': 0, 'max_returned': 1} {'matched': 19, 'returned': 20, 'observed': 28, 'covered': 16, 'exact': 13, 'ambiguous': 4, 'max_returned': 2} {'improved': ['default', 'inherited', 'interface', 'override'], 'tied': ['bounded', 'boxed', 'child', 'concrete', 'covariant', 'erased', 'generic', 'object', 'sam_bound', 'sam_static', 'sam_unbound', 'specialized', 'string', 'super', 'varargs', 'widen'], 'worse': []}
+h-replay.json reproduced byte for byte
+old_flow.json reproduced byte for byte
+old_entrypoint.json reproduced byte for byte
+
+Parcel DOT statement order varied. After normalizing META_DATA.ROOT, all 4,100
+lines matched as a multiset. The native TSV and observed TSV matched bytewise.
+Timing was measured separately with bench.py on the same source hashes.
+
+Setup notes
+The first Scala CLI invocation lacked JVM proxy settings. Configuring the
+inherited HTTPS proxy for Java enabled the pinned dependencies to resolve.
+An early pytest collection ran before matplotlib finished installing.
+The first two-site toy connected both calls as simultaneous raw roots. The
+existing semantic builder stops at the first represented start anchor. The
+two-site test now models a sequential CFG. Neither issue changed the patch.

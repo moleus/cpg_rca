@@ -1,0 +1,46 @@
+{
+  "coverage": {
+    "entrypoints": 14,
+    "log_points": 3,
+    "lost": 0,
+    "pooled_lost": 2,
+    "pooled_lost_callee": 2,
+    "pooled_lost_entry": 0,
+    "pooled_reachable": 5,
+    "pooled_visible": 3,
+    "reachable": 3,
+    "visible": 3,
+    "zero_log": 11
+  },
+  "roots": [
+    "parcel.Air.send:java.lang.String()",
+    "parcel.Desk.record:java.lang.String()",
+    "parcel.LateDesk.fee:java.lang.String()",
+    "parcel.Paper.close:java.lang.String()",
+    "parcel.Parcel.direct:java.lang.String()",
+    "parcel.Parcel.fee:java.lang.String(parcel.Desk)",
+    "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)",
+    "parcel.Parcel.seal:java.lang.String(parcel.Seal)",
+    "parcel.Parcel.self:java.lang.String(int)",
+    "parcel.Parcel.send:java.lang.String(parcel.Route)",
+    "parcel.Parcel.textLabel:java.lang.String(java.lang.String)",
+    "parcel.Rail.send:java.lang.String()",
+    "parcel.Tape.close:java.lang.String()",
+    "parcel.Van.send:java.lang.String()"
+  ],
+  "send": {
+    "direct": [
+      "parcel.Air.send:java.lang.String()",
+      "parcel.Rail.send:java.lang.String()"
+    ],
+    "methods": [
+      "parcel.Air.send:java.lang.String()",
+      "parcel.Parcel.send:java.lang.String(parcel.Route)",
+      "parcel.Rail.send:java.lang.String()",
+      "parcel.Trace.body:java.lang.String()"
+    ],
+    "reachable": 2,
+    "visible": 0
+  },
+  "successful": 14
+}

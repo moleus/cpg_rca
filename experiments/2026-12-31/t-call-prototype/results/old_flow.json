@@ -1,0 +1,38 @@
+{
+  "coverage": {
+    "entrypoints": 9,
+    "log_points": 3,
+    "lost": 0,
+    "pooled_lost": 0,
+    "pooled_lost_callee": 0,
+    "pooled_lost_entry": 0,
+    "pooled_reachable": 1,
+    "pooled_visible": 1,
+    "reachable": 1,
+    "visible": 1,
+    "zero_log": 8
+  },
+  "roots": [
+    "parcel.Parcel.direct:java.lang.String()",
+    "parcel.Parcel.fee:java.lang.String(parcel.Desk)",
+    "parcel.Parcel.objectLabel:java.lang.String(java.lang.Object)",
+    "parcel.Parcel.record:java.lang.String(parcel.LateDesk)",
+    "parcel.Parcel.seal:java.lang.String(parcel.Seal)",
+    "parcel.Parcel.self:java.lang.String(int)",
+    "parcel.Parcel.send:java.lang.String(parcel.Route)",
+    "parcel.Parcel.textLabel:java.lang.String(java.lang.String)",
+    "parcel.Van.send:java.lang.String()"
+  ],
+  "send": {
+    "direct": [
+      "parcel.Route.send:java.lang.String()"
+    ],
+    "methods": [
+      "parcel.Parcel.send:java.lang.String(parcel.Route)",
+      "parcel.Route.send:java.lang.String()"
+    ],
+    "reachable": 0,
+    "visible": 0
+  },
+  "successful": 9
+}

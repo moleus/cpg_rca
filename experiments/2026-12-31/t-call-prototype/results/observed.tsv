@@ -1,0 +1,17 @@
+site	body
+wide	parcel.Van.send:java.lang.String()
+wide	parcel.Air.send:java.lang.String()
+wide	parcel.Rail.send:java.lang.String()
+two	parcel.Tape.close:java.lang.String()
+two	parcel.Paper.close:java.lang.String()
+inherit	parcel.Desk.record:java.lang.String()
+concrete	parcel.Desk.fee:java.lang.String()
+concrete	parcel.LateDesk.fee:java.lang.String()
+object	parcel.Label.print:java.lang.String(java.lang.Object)
+text	parcel.Label.print:java.lang.String(java.lang.String)
+direct	parcel.Label.ready:java.lang.String()
+deferred	parcel.Label.ready:java.lang.String()
+even	parcel.Parcel.odd:java.lang.String(int)
+odd	parcel.Parcel.even:java.lang.String(int)
+self	parcel.Parcel.self:java.lang.String(int)
+external	-

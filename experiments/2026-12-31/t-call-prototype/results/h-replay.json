@@ -1,0 +1,573 @@
+{
+  "base": {
+    "method_edges": 37,
+    "roots": [
+      "probe.Base.inherited:java.lang.String()",
+      "probe.Beta.label:java.lang.String()",
+      "probe.Beta.send:java.lang.String(java.lang.String)",
+      "probe.Calls.bound:java.lang.String(probe.Box,java.lang.Integer)",
+      "probe.Calls.boundRef:java.lang.String(probe.Route)",
+      "probe.Calls.boxed:java.lang.String(java.lang.Integer)",
+      "probe.Calls.covariant:java.lang.CharSequence(probe.Base)",
+      "probe.Calls.declared:java.lang.String(probe.Child)",
+      "probe.Calls.direct:java.lang.String(probe.Alpha)",
+      "probe.Calls.dispatch:java.lang.String(probe.Base)",
+      "probe.Calls.erased:java.lang.String(probe.MapOne)",
+      "probe.Calls.generic:java.lang.String(probe.Box)",
+      "probe.Calls.label:java.lang.String(probe.Route)",
+      "probe.Calls.object:java.lang.String(java.lang.Object)",
+      "probe.Calls.send:java.lang.String(probe.Route)",
+      "probe.Calls.specialized:java.lang.String(probe.Text)",
+      "probe.Calls.staticRef:java.lang.String()",
+      "probe.Calls.string:java.lang.String()",
+      "probe.Calls.unboundRef:java.lang.String(probe.Base)",
+      "probe.Calls.varargs:java.lang.String()",
+      "probe.Calls.widen:java.lang.String()",
+      "probe.Child.parent:java.lang.String()",
+      "probe.Child.view:java.lang.String()",
+      "probe.Gamma.send:java.lang.String(java.lang.String)"
+    ]
+  },
+  "changes": {
+    "improved": [
+      "default",
+      "inherited",
+      "interface",
+      "override"
+    ],
+    "tied": [
+      "bounded",
+      "boxed",
+      "child",
+      "concrete",
+      "covariant",
+      "erased",
+      "generic",
+      "object",
+      "sam_bound",
+      "sam_static",
+      "sam_unbound",
+      "specialized",
+      "string",
+      "super",
+      "varargs",
+      "widen"
+    ],
+    "worse": []
+  },
+  "diagnostic_k1": {
+    "ambiguous": 0,
+    "covered": 16,
+    "exact": 12,
+    "matched": 16,
+    "max_returned": 1,
+    "observed": 28,
+    "returned": 16
+  },
+  "diagnostic_uncapped": {
+    "ambiguous": 4,
+    "covered": 16,
+    "exact": 14,
+    "matched": 20,
+    "max_returned": 3,
+    "observed": 28,
+    "returned": 21
+  },
+  "full_name": {
+    "ambiguous": 0,
+    "covered": 19,
+    "exact": 11,
+    "matched": 14,
+    "max_returned": 1,
+    "observed": 28,
+    "returned": 19
+  },
+  "graph": {
+    "distinct": 77,
+    "edges": 3039,
+    "native_count": 77,
+    "nodes": 955,
+    "overlays": "base;controlflow;typerel;callgraph",
+    "version": "4.0.722"
+  },
+  "native": {
+    "ambiguous": 4,
+    "covered": 16,
+    "exact": 13,
+    "matched": 19,
+    "max_returned": 2,
+    "observed": 28,
+    "returned": 20
+  },
+  "sites": {
+    "bounded": {
+      "baseline": [
+        "probe.Box.num:java.lang.String(java.lang.Number)"
+      ],
+      "caller": "probe.Calls.bound:java.lang.String(probe.Box,java.lang.Integer)",
+      "declared": "probe.Box.num:java.lang.String(java.lang.Number)",
+      "line": 102,
+      "observed": [
+        "probe.Box.num:java.lang.String(java.lang.Number)"
+      ],
+      "pool": [
+        "probe.Box.num:java.lang.String(java.lang.Number)"
+      ],
+      "raw": [
+        "probe.Box.num:java.lang.String(java.lang.Number)"
+      ],
+      "selected": [
+        "probe.Box.num:java.lang.String(java.lang.Number)"
+      ],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "boxed": {
+      "baseline": [
+        "probe.Pick.choose:java.lang.String(java.lang.Integer)"
+      ],
+      "caller": "probe.Calls.boxed:java.lang.String(java.lang.Integer)",
+      "declared": "probe.Pick.choose:java.lang.String(java.lang.Integer)",
+      "line": 87,
+      "observed": [
+        "probe.Pick.choose:java.lang.String(java.lang.Integer)"
+      ],
+      "pool": [
+        "probe.Pick.choose:java.lang.String(java.lang.Integer)"
+      ],
+      "raw": [
+        "probe.Pick.choose:java.lang.String(java.lang.Integer)"
+      ],
+      "selected": [
+        "probe.Pick.choose:java.lang.String(java.lang.Integer)"
+      ],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "child": {
+      "baseline": [
+        "probe.Child.serve:java.lang.String()"
+      ],
+      "caller": "probe.Calls.declared:java.lang.String(probe.Child)",
+      "declared": "probe.Child.serve:java.lang.String()",
+      "line": 72,
+      "observed": [
+        "probe.Child.serve:java.lang.String()"
+      ],
+      "pool": [
+        "probe.Child.serve:java.lang.String()",
+        "probe.Base.serve:java.lang.String()"
+      ],
+      "raw": [
+        "probe.Base.serve:java.lang.String()",
+        "probe.Child.serve:java.lang.String()"
+      ],
+      "selected": [
+        "probe.Child.serve:java.lang.String()",
+        "probe.Base.serve:java.lang.String()"
+      ],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "concrete": {
+      "baseline": [
+        "probe.Alpha.send:java.lang.String(java.lang.String)"
+      ],
+      "caller": "probe.Calls.direct:java.lang.String(probe.Alpha)",
+      "declared": "probe.Alpha.send:java.lang.String(java.lang.String)",
+      "line": 60,
+      "observed": [
+        "probe.Alpha.send:java.lang.String(java.lang.String)"
+      ],
+      "pool": [
+        "probe.Alpha.send:java.lang.String(java.lang.String)"
+      ],
+      "raw": [
+        "probe.Alpha.send:java.lang.String(java.lang.String)",
+        "probe.Route.send:java.lang.String(java.lang.String)"
+      ],
+      "selected": [
+        "probe.Alpha.send:java.lang.String(java.lang.String)"
+      ],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "covariant": {
+      "baseline": [
+        "probe.Base.view:java.lang.CharSequence()"
+      ],
+      "caller": "probe.Calls.covariant:java.lang.CharSequence(probe.Base)",
+      "declared": "probe.Base.view:java.lang.CharSequence()",
+      "line": 75,
+      "observed": [
+        "probe.Base.view:java.lang.CharSequence()",
+        "probe.Child.view:java.lang.String()"
+      ],
+      "pool": [
+        "probe.Base.view:java.lang.CharSequence()"
+      ],
+      "raw": [
+        "probe.Base.view:java.lang.CharSequence()"
+      ],
+      "selected": [
+        "probe.Base.view:java.lang.CharSequence()"
+      ],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "default": {
+      "baseline": [
+        "probe.Route.label:java.lang.String()"
+      ],
+      "caller": "probe.Calls.label:java.lang.String(probe.Route)",
+      "declared": "probe.Route.label:java.lang.String()",
+      "line": 63,
+      "observed": [
+        "probe.Beta.label:java.lang.String()",
+        "probe.Route.label:java.lang.String()"
+      ],
+      "pool": [
+        "probe.Route.label:java.lang.String()",
+        "probe.Beta.label:java.lang.String()"
+      ],
+      "raw": [
+        "probe.Beta.label:java.lang.String()",
+        "probe.Route.label:java.lang.String()"
+      ],
+      "selected": [
+        "probe.Route.label:java.lang.String()",
+        "probe.Beta.label:java.lang.String()"
+      ],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "erased": {
+      "baseline": [
+        "probe.MapOne.map:java.lang.Object(java.lang.Object)"
+      ],
+      "caller": "probe.Calls.erased:java.lang.String(probe.MapOne)",
+      "declared": "probe.MapOne.map:java.lang.Object(java.lang.Object)",
+      "line": 93,
+      "observed": [
+        "probe.Text.map:java.lang.String(java.lang.String)"
+      ],
+      "pool": [],
+      "raw": [
+        "probe.MapOne.map:java.lang.Object(java.lang.Object)"
+      ],
+      "selected": [],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "generic": {
+      "baseline": [
+        "probe.Box.store:java.lang.String(java.lang.Object)"
+      ],
+      "caller": "probe.Calls.generic:java.lang.String(probe.Box)",
+      "declared": "probe.Box.store:java.lang.String(java.lang.Object)",
+      "line": 99,
+      "observed": [
+        "probe.Box.store:java.lang.String(java.lang.Object)"
+      ],
+      "pool": [
+        "probe.Box.store:java.lang.String(java.lang.Object)"
+      ],
+      "raw": [
+        "probe.Box.store:java.lang.String(java.lang.Object)"
+      ],
+      "selected": [
+        "probe.Box.store:java.lang.String(java.lang.Object)"
+      ],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "inherited": {
+      "baseline": [],
+      "caller": "probe.Calls.inherited:java.lang.String(probe.Child)",
+      "declared": "probe.Child.inherited:java.lang.String()",
+      "line": 69,
+      "observed": [
+        "probe.Base.inherited:java.lang.String()"
+      ],
+      "pool": [
+        "probe.Base.inherited:java.lang.String()"
+      ],
+      "raw": [
+        "probe.Base.inherited:java.lang.String()"
+      ],
+      "selected": [
+        "probe.Base.inherited:java.lang.String()"
+      ],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "interface": {
+      "baseline": [
+        "probe.Route.send:java.lang.String(java.lang.String)"
+      ],
+      "caller": "probe.Calls.send:java.lang.String(probe.Route)",
+      "declared": "probe.Route.send:java.lang.String(java.lang.String)",
+      "line": 57,
+      "observed": [
+        "probe.Alpha.send:java.lang.String(java.lang.String)",
+        "probe.Beta.send:java.lang.String(java.lang.String)",
+        "probe.Gamma.send:java.lang.String(java.lang.String)"
+      ],
+      "pool": [
+        "probe.Alpha.send:java.lang.String(java.lang.String)",
+        "probe.Beta.send:java.lang.String(java.lang.String)",
+        "probe.Gamma.send:java.lang.String(java.lang.String)"
+      ],
+      "raw": [
+        "probe.Alpha.send:java.lang.String(java.lang.String)",
+        "probe.Beta.send:java.lang.String(java.lang.String)",
+        "probe.Gamma.send:java.lang.String(java.lang.String)",
+        "probe.Route.send:java.lang.String(java.lang.String)"
+      ],
+      "selected": [
+        "probe.Alpha.send:java.lang.String(java.lang.String)",
+        "probe.Beta.send:java.lang.String(java.lang.String)"
+      ],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "object": {
+      "baseline": [
+        "probe.Pick.choose:java.lang.String(java.lang.Object)"
+      ],
+      "caller": "probe.Calls.object:java.lang.String(java.lang.Object)",
+      "declared": "probe.Pick.choose:java.lang.String(java.lang.Object)",
+      "line": 78,
+      "observed": [
+        "probe.Pick.choose:java.lang.String(java.lang.Object)"
+      ],
+      "pool": [
+        "probe.Pick.choose:java.lang.String(java.lang.Object)"
+      ],
+      "raw": [
+        "probe.Pick.choose:java.lang.String(java.lang.Object)"
+      ],
+      "selected": [
+        "probe.Pick.choose:java.lang.String(java.lang.Object)"
+      ],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "override": {
+      "baseline": [
+        "probe.Base.serve:java.lang.String()"
+      ],
+      "caller": "probe.Calls.dispatch:java.lang.String(probe.Base)",
+      "declared": "probe.Base.serve:java.lang.String()",
+      "line": 66,
+      "observed": [
+        "probe.Base.serve:java.lang.String()",
+        "probe.Child.serve:java.lang.String()"
+      ],
+      "pool": [
+        "probe.Base.serve:java.lang.String()",
+        "probe.Child.serve:java.lang.String()"
+      ],
+      "raw": [
+        "probe.Base.serve:java.lang.String()",
+        "probe.Child.serve:java.lang.String()"
+      ],
+      "selected": [
+        "probe.Base.serve:java.lang.String()",
+        "probe.Child.serve:java.lang.String()"
+      ],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "sam_bound": {
+      "baseline": [
+        "probe.Action.run:java.lang.String(java.lang.String)"
+      ],
+      "caller": "probe.Calls.boundRef:java.lang.String(probe.Route)",
+      "declared": "probe.Action.run:java.lang.String(java.lang.String)",
+      "line": 110,
+      "observed": [
+        "probe.Alpha.send:java.lang.String(java.lang.String)",
+        "probe.Beta.send:java.lang.String(java.lang.String)",
+        "probe.Gamma.send:java.lang.String(java.lang.String)"
+      ],
+      "pool": [],
+      "raw": [
+        "probe.Action.run:java.lang.String(java.lang.String)"
+      ],
+      "selected": [],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "sam_static": {
+      "baseline": [
+        "probe.Action.run:java.lang.String(java.lang.String)"
+      ],
+      "caller": "probe.Calls.staticRef:java.lang.String()",
+      "declared": "probe.Action.run:java.lang.String(java.lang.String)",
+      "line": 106,
+      "observed": [
+        "probe.Pick.choose:java.lang.String(java.lang.String)"
+      ],
+      "pool": [],
+      "raw": [
+        "probe.Action.run:java.lang.String(java.lang.String)"
+      ],
+      "selected": [],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "sam_unbound": {
+      "baseline": [
+        "probe.Read.get:java.lang.String(probe.Base)"
+      ],
+      "caller": "probe.Calls.unboundRef:java.lang.String(probe.Base)",
+      "declared": "probe.Read.get:java.lang.String(probe.Base)",
+      "line": 114,
+      "observed": [
+        "probe.Base.serve:java.lang.String()",
+        "probe.Child.serve:java.lang.String()"
+      ],
+      "pool": [],
+      "raw": [
+        "probe.Read.get:java.lang.String(probe.Base)"
+      ],
+      "selected": [],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "specialized": {
+      "baseline": [
+        "probe.Text.map:java.lang.String(java.lang.String)"
+      ],
+      "caller": "probe.Calls.specialized:java.lang.String(probe.Text)",
+      "declared": "probe.Text.map:java.lang.String(java.lang.String)",
+      "line": 96,
+      "observed": [
+        "probe.Text.map:java.lang.String(java.lang.String)"
+      ],
+      "pool": [
+        "probe.Text.map:java.lang.String(java.lang.String)"
+      ],
+      "raw": [
+        "probe.Text.map:java.lang.String(java.lang.String)"
+      ],
+      "selected": [
+        "probe.Text.map:java.lang.String(java.lang.String)"
+      ],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "string": {
+      "baseline": [
+        "probe.Pick.choose:java.lang.String(java.lang.String)"
+      ],
+      "caller": "probe.Calls.string:java.lang.String()",
+      "declared": "probe.Pick.choose:java.lang.String(java.lang.String)",
+      "line": 81,
+      "observed": [
+        "probe.Pick.choose:java.lang.String(java.lang.String)"
+      ],
+      "pool": [
+        "probe.Pick.choose:java.lang.String(java.lang.String)"
+      ],
+      "raw": [
+        "probe.Pick.choose:java.lang.String(java.lang.String)"
+      ],
+      "selected": [
+        "probe.Pick.choose:java.lang.String(java.lang.String)"
+      ],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "super": {
+      "baseline": [
+        "probe.Base.serve:java.lang.String()"
+      ],
+      "caller": "probe.Child.parent:java.lang.String()",
+      "declared": "probe.Base.serve:java.lang.String()",
+      "line": 31,
+      "observed": [
+        "probe.Base.serve:java.lang.String()"
+      ],
+      "pool": [
+        "probe.Base.serve:java.lang.String()"
+      ],
+      "raw": [
+        "probe.Base.serve:java.lang.String()"
+      ],
+      "selected": [
+        "probe.Base.serve:java.lang.String()"
+      ],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "varargs": {
+      "baseline": [
+        "probe.Pick.many:java.lang.String(java.lang.String[])"
+      ],
+      "caller": "probe.Calls.varargs:java.lang.String()",
+      "declared": "probe.Pick.many:java.lang.String(java.lang.String[])",
+      "line": 90,
+      "observed": [
+        "probe.Pick.many:java.lang.String(java.lang.String[])"
+      ],
+      "pool": [
+        "probe.Pick.many:java.lang.String(java.lang.String[])"
+      ],
+      "raw": [
+        "probe.Pick.many:java.lang.String(java.lang.String[])"
+      ],
+      "selected": [
+        "probe.Pick.many:java.lang.String(java.lang.String[])"
+      ],
+      "serialized": false,
+      "serialized_base": false
+    },
+    "widen": {
+      "baseline": [
+        "probe.Pick.choose:java.lang.String(long)"
+      ],
+      "caller": "probe.Calls.widen:java.lang.String()",
+      "declared": "probe.Pick.choose:java.lang.String(long)",
+      "line": 84,
+      "observed": [
+        "probe.Pick.choose:java.lang.String(long)"
+      ],
+      "pool": [
+        "probe.Pick.choose:java.lang.String(long)"
+      ],
+      "raw": [
+        "probe.Pick.choose:java.lang.String(long)"
+      ],
+      "selected": [
+        "probe.Pick.choose:java.lang.String(long)"
+      ],
+      "serialized": false,
+      "serialized_base": false
+    }
+  },
+  "treatment": {
+    "method_edges": 38,
+    "roots": [
+      "probe.Calls.bound:java.lang.String(probe.Box,java.lang.Integer)",
+      "probe.Calls.boxed:java.lang.String(java.lang.Integer)",
+      "probe.Calls.covariant:java.lang.CharSequence(probe.Base)",
+      "probe.Calls.declared:java.lang.String(probe.Child)",
+      "probe.Calls.direct:java.lang.String(probe.Alpha)",
+      "probe.Calls.dispatch:java.lang.String(probe.Base)",
+      "probe.Calls.generic:java.lang.String(probe.Box)",
+      "probe.Calls.inherited:java.lang.String(probe.Child)",
+      "probe.Calls.label:java.lang.String(probe.Route)",
+      "probe.Calls.object:java.lang.String(java.lang.Object)",
+      "probe.Calls.send:java.lang.String(probe.Route)",
+      "probe.Calls.specialized:java.lang.String(probe.Text)",
+      "probe.Calls.string:java.lang.String()",
+      "probe.Calls.varargs:java.lang.String()",
+      "probe.Calls.widen:java.lang.String()",
+      "probe.Child.parent:java.lang.String()",
+      "probe.Child.view:java.lang.String()",
+      "probe.Gamma.send:java.lang.String(java.lang.String)"
+    ]
+  }
+}
