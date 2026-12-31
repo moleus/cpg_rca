@@ -1,0 +1,22 @@
+{
+  "swapped": "Archive saved=true #1",
+  "longOverflow": "Archive #9223372036854775808 saved=true",
+  "nullPrimitive": "Archive #null saved=false",
+  "nullFlag": "Archive #4 saved=null",
+  "extraSign": "Archive #+40 saved=true",
+  "float": "Archive #3.5 saved=true",
+  "missingBracket": "Moved [part-1 x15 to /a+b.",
+  "literalRegex": "Moved [a] x3 to /aaab.",
+  "lostQuote": "Batch A91 received",
+  "injected": "Batch 'dog' received 'more' received",
+  "wrongEscape": "Literal 9 pending",
+  "longText": "Read failed [an unrelated line of unstructured text without details]",
+  "emptyException": "Read failed []",
+  "wrongSum": "Sum thirty ok",
+  "badRetry": "Retry x queued.",
+  "wrongNull": "Optional #NULL done",
+  "minOverflow": "Optional #-2147483649 done",
+  "staticDigit": "Expect {} for 45.",
+  "julPlaceholder": "Expect alpha for 44.",
+  "unrelated": "Service has started"
+}

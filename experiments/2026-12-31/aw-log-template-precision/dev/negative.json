@@ -1,0 +1,18 @@
+{
+  "reversed": "to rows Copied",
+  "missing": "Copied 3 to db.",
+  "noCount": "Copied  rows to db.",
+  "extra": "Copied 3 rows to db. extra",
+  "wrongKind": "Copied blue rows to db.",
+  "leadingZero": "Copied 03 rows to db.",
+  "overflow": "Copied 2147483648 rows to db.",
+  "noBoolean": "Cache enabled=yes (local)",
+  "lostEscapes": "Read config from C:temp.",
+  "wrongDetail": "Rejected x because ",
+  "wrongLong": "Queue A12 ready",
+  "missingTag": "Item 52 has tag []",
+  "escapedHole": "Marker 6 at 3.",
+  "wrongPhase": "Phase 13 complete.",
+  "unseenSuffix": "Phase 12 complete. again",
+  "unknown": "Value one two recorded"
+}
