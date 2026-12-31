@@ -1,0 +1,50 @@
+{
+  "dataset": "synthetic",
+  "actual_cases": 0,
+  "sizes": [
+    100000,
+    1000000
+  ],
+  "seeds": [
+    17,
+    41,
+    97
+  ],
+  "shapes": [
+    "sparse",
+    "dense",
+    "islands"
+  ],
+  "workers": 1,
+  "fixed_cpu": 0,
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "arch": "x86_64",
+  "kernel": "6.18.64",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "cpu_max": "400000 100000",
+  "memory_max": "17179869184",
+  "worker_address_space_cap": 4294967296,
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "python": "3.12.14",
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-mpopcnt",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic"
+  ],
+  "source_sha256": "a4ad939c64afee981187fbcbed21b73d4ca21f2b9b69dbd027b92834ab723302",
+  "binary_sha256": "9153761e22ebf5fd1782508aaf11aff4188060482e0df9d9f14c66298017b882",
+  "driver_sha256": "e7e690855c8e41f85326a7bfd6ee2bb5cd03efe7dd8e608d81aecd8377ca59be",
+  "queries": 160,
+  "k": 10,
+  "depth": 8,
+  "max_candidates": 1024,
+  "max_scans": 4096,
+  "beam_width": 8,
+  "warm_passes": 5
+}

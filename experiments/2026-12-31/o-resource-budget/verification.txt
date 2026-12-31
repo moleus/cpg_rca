@@ -1,0 +1,12 @@
+$ python3 -B test_reference.py
+PASS edge and node caps, loops, duplicates, depth, width, ties and empty row
+PASS independent Python traversal and brute-force kNN on seven island queries
+$ python3 -B analyze.py results --compare replay
+PASS inputs, structure, controls, bounds, layout parity and summaries
+PASS replay incl. edge hashes, discovery order, truth, predictions and budgets
+$ python3 -B analyze.py replay --compare results
+PASS inputs, structure, controls, bounds, layout parity and summaries
+PASS replay incl. edge hashes, discovery order, truth, predictions and budgets
+$ python3 -B -c "import run, runpy; run.BUILD.extend(['-D_GLIBCXX_ASSERTIONS','-fsanitize=undefined','-fno-sanitize-recover=all']); runpy.run_path('test_reference.py',run_name='__main__')"
+PASS edge and node caps, loops, duplicates, depth, width, ties and empty row
+PASS independent Python traversal and brute-force kNN on seven island queries
