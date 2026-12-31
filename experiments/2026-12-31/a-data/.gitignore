@@ -1,0 +1,12 @@
+notes/
+cache/
+build/
+__pycache__/
+*.zip
+run.*/
+audit/
+buggy/
+gold/
+licences/
+predictions/
+records/
