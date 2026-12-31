@@ -1,0 +1,33 @@
+{
+  "changed_production_path_sha256": "723bfced50bab60e08986c0a2b96a427c6bbaf5b1a5c1aab14cb8ccbeb054b90",
+  "fixing_archive_sha256": "3db2b9abc173c4a47b85c1f2dafeb74c1f4a5602641aff7370b0c78c878f705e",
+  "fixing_build": 450884276,
+  "fixing_build_finished": "2018-11-05T14:39:54Z",
+  "fixing_build_started": "2018-11-05T14:27:34Z",
+  "fixing_ci_commit": "c4dfc3acfde53e35a95279848002bb8ccfe7a2a6",
+  "fixing_ci_commit_at": "2018-11-05T14:18:05Z",
+  "label_token_counts": [
+    3,
+    3
+  ],
+  "label_token_counts_failure_only": [
+    0,
+    0
+  ],
+  "margin_seconds": 6933,
+  "overlapping_top10": 9,
+  "paired": {
+    "frame_first": {
+      "hit_at_10": false,
+      "rank_at_10": null
+    },
+    "frequency": {
+      "hit_at_10": false,
+      "rank_at_10": null
+    }
+  },
+  "post_hoc_bears_id": 195,
+  "prediction_manifest_sha256": "09eba56507b531921e3e75f582fd657aa40612d2aecf1b0997b184e225b4e35c",
+  "reproduction_matches_both_logs": true,
+  "total_changes": 5
+}

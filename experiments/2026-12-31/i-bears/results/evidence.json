@@ -1,0 +1,23 @@
+{
+  "archive_sha256": "b10a40f4ee2de4cf34f7e742fc95870ea048a9374679ad47332df4ecc5296433",
+  "build": 450828157,
+  "build_end": "2018-11-05T12:22:32Z",
+  "ci_commit": "f3e23a7a40867bc96d485af38cc2a70ad0acafaa",
+  "ci_commit_at": "2018-11-05T12:06:27Z",
+  "jobs": [
+    {
+      "end": "2018-11-05T12:22:26Z",
+      "id": 450828158,
+      "last_timer_ns": 1541420546199580856,
+      "log_sha256": "e65d051edbf16b4e48a2637b05201deaa90ac5ef7f8a8b48c2b04c58e63c7325",
+      "start": "2018-11-05T12:12:40Z"
+    },
+    {
+      "end": "2018-11-05T12:22:32Z",
+      "id": 450828159,
+      "last_timer_ns": 1541420551601133936,
+      "log_sha256": "feae0e0c00142168ec4580507ae63b3dccba8cf506166bed9e428ceb382215a8",
+      "start": "2018-11-05T12:12:32Z"
+    }
+  ]
+}

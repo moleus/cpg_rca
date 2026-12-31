@@ -1,0 +1,41 @@
+{
+  "catalog_kth_matches": {
+    "195": "failing_passing",
+    "208": "passing_passing"
+  },
+  "catalog_repairnator_matches": [],
+  "catalog_types": {
+    "failing_passing": 19,
+    "passing_passing": 232
+  },
+  "kth_builds": 11541,
+  "maintained_types": {
+    "failing_passing": 12,
+    "passing_passing": 106
+  },
+  "pilot": {
+    "exploratory": {
+      "eligible": 0,
+      "excluded": {
+        "no_exact_build_in_either_archive": 4
+      },
+      "n": 4,
+      "paired_top10": null,
+      "reproduction_after_fix": 4,
+      "retained_in_118": 2
+    },
+    "primary": {
+      "eligible": 0,
+      "excluded": {
+        "no_exact_build_in_either_archive": 2,
+        "original_build_passed": 14
+      },
+      "n": 16,
+      "paired_top10": null,
+      "reproduction_after_fix": 16,
+      "retained_in_118": 8
+    }
+  },
+  "repairnator_builds": 14132,
+  "retained_kth_matches": []
+}
