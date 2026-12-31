@@ -1,0 +1,39 @@
+{
+  "base": "f8bb418fc3eeb514f4b1dfc1fdce8040470fe3e8",
+  "fixture": "057084f731b9dde6b61699d0f41693cdd92b16ed14a680aee5ece718ced02cd4",
+  "java": [
+    "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+    "OpenJDK Runtime Environment Corretto-21.0.13.1.2 (build 21.0.13.1+2-LTS)"
+  ],
+  "javac": "javac 21.0.13.1",
+  "joern_classpath": "51ecd2d9880e374b22f3afec83190c671f9a9c52c16554d06da003d430691f07",
+  "joern_jars": 80,
+  "local": {
+    "api.jar": "4cf54641334012e1e667c73d088e57e77a899bb6c46e01a763a933d5da20d8d5",
+    "control.jar": "dd8ca363e148e915e14f6a4eb2c5ebb193b298c7f0790c310c5e81a873dde4ac",
+    "support.jar": "401a5f2a95b96bd02b6aa52a17bee34aad7e3e060b11c4c1dac961476e305cc5"
+  },
+  "modules": {
+    "networkx": "3.6.1",
+    "pydot": "4.0.1",
+    "pyparsing": "3.3.2"
+  },
+  "oracle": "9851deaeb1419ee8f81661733cacab064a340b82399ca4046ae5f5b3b7e86542",
+  "pinned": {
+    "gson-2.8.5.jar": "233a0149fc365c9f6edbd683cfe266b19bdc773be98eabdaf6b3c924b48e7d81",
+    "javasrc2cpg_3-4.0.722.jar": "cd5449f4c103ec2cd02e55d110afa17b02575df793e4fb683670df83c016fb63",
+    "joern-cli_3-4.0.722.jar": "cbe3db5f5fdf0f9b0e70d608aa5e2402c7cfcb28620379def09054ef4c11cede",
+    "okhttp-3.14.9.jar": "2570fab55515cbf881d7a4ceef49fc515490bc027057e666776a2832465aeca0",
+    "okio-1.17.2.jar": "f80ce42d2ffac47ad4c47e1d6f980d604d247ceb1a886705cf4581ab0c9fe2b8",
+    "release-sources.jar": "a60ca7c578062c752b6a2d3009b3e082c411f43f18ae7844697b1ee6de705777",
+    "release.pom": "62782a151a64db28c02dd92026a3867baf34d1a8f249f8942c32dff4b5a5e78f",
+    "retrofit-2.9.0.jar": "e6ea1929c46852f5bec66ab3357da383476cef4e8d1deefdbf195b79cc4d6581"
+  },
+  "platform": "x86_64",
+  "python": "3.12.14",
+  "sources": {
+    "assigned": "9eae6a4b1a90a2c9c86f26c3a390a91b331e2d198e7fc8e34cdb8942a56ed583",
+    "fixture": "4c5af2e215849d38cdefb5e422067eb78525c6c725bc47199b8cca24ae82a88c",
+    "release": "6751b35d586df23a2d39cf01667ca613a927f095b84592e59fd95e8a5f83239e"
+  }
+}
