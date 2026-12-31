@@ -1,0 +1,441 @@
+{
+  "controls": {
+    "plain": {
+      "filter": {
+        "conditional_expected": 2,
+        "expected": 2,
+        "masked_pairs": 0,
+        "own": {
+          "conditional_hits": 1,
+          "conditional_recall": 0.5,
+          "dropped_hits": 0,
+          "fixed": {
+            "extra": 0,
+            "hits": 1,
+            "missing": 1,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "unscored_predictions": 0
+        },
+        "removed": 0,
+        "upstream": {
+          "conditional_hits": 2,
+          "conditional_recall": 1.0,
+          "dropped_hits": 0,
+          "fixed": {
+            "extra": 0,
+            "hits": 2,
+            "missing": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "unscored_predictions": 0
+        }
+      },
+      "mapping": {
+        "joern": {
+          "mapped_declarations": 4,
+          "missing_declarations": 0,
+          "other_internal_nodes": 3
+        },
+        "old": {
+          "mapped_declarations": 4,
+          "missing_declarations": 0,
+          "other_internal_nodes": 1
+        }
+      },
+      "sites": 2,
+      "virtual_without_local_body": 0
+    },
+    "with_abstract": {
+      "filter": {
+        "conditional_expected": 1,
+        "expected": 2,
+        "masked_pairs": 0,
+        "own": {
+          "conditional_hits": 1,
+          "conditional_recall": 1.0,
+          "dropped_hits": 0,
+          "fixed": {
+            "extra": 0,
+            "hits": 1,
+            "missing": 1,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "unscored_predictions": 0
+        },
+        "removed": 1,
+        "upstream": {
+          "conditional_hits": 1,
+          "conditional_recall": 1.0,
+          "dropped_hits": 1,
+          "fixed": {
+            "extra": 0,
+            "hits": 2,
+            "missing": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "unscored_predictions": 0
+        }
+      },
+      "mapping": {
+        "joern": {
+          "mapped_declarations": 4,
+          "missing_declarations": 0,
+          "other_internal_nodes": 3
+        },
+        "old": {
+          "mapped_declarations": 4,
+          "missing_declarations": 0,
+          "other_internal_nodes": 1
+        }
+      },
+      "sites": 3,
+      "virtual_without_local_body": 1
+    }
+  },
+  "historical_comparator": {
+    "conditional": {
+      "mre": {
+        "expected": 19,
+        "joern_hits": 7,
+        "own_hits": 5
+      },
+      "plain": {
+        "expected": 2,
+        "joern_hits": 2,
+        "own_hits": 1
+      },
+      "with_abstract": {
+        "expected": 1,
+        "joern_hits": 1,
+        "own_hits": 1
+      }
+    },
+    "unfiltered": {
+      "mre": {
+        "expected": 20,
+        "joern_hits": 7,
+        "own_hits": 5
+      },
+      "plain": {
+        "expected": 2,
+        "joern_hits": 2,
+        "own_hits": 1
+      },
+      "with_abstract": {
+        "expected": 2,
+        "joern_hits": 2,
+        "own_hits": 1
+      }
+    }
+  },
+  "javac_sha256": {
+    "control.tsv": "bc26c872f5853873919f686fa2df1ef7c7b8180dc4efac62299d222a7fdc7537",
+    "truth.tsv": "74375ccd25075fdc7484f87c462d2817384cdb387f7288dd21715feae43f3ce3"
+  },
+  "mre": {
+    "bodies": 61,
+    "declarations": 64,
+    "excluded_internal_edges": {
+      "joern": 3,
+      "later": 3,
+      "later_direct": 3,
+      "old": 3,
+      "old_direct": 3
+    },
+    "external_declarations_at_sites": 12,
+    "filter": {
+      "conditional_expected": 19,
+      "expected": 20,
+      "masked_pairs": 0,
+      "own": {
+        "conditional_hits": 5,
+        "conditional_recall": 0.263158,
+        "dropped_hits": 0,
+        "fixed": {
+          "extra": 29,
+          "hits": 5,
+          "missing": 15,
+          "precision": 0.147059,
+          "recall": 0.25
+        },
+        "unscored_predictions": 0
+      },
+      "removed": 1,
+      "upstream": {
+        "conditional_hits": 7,
+        "conditional_recall": 0.368421,
+        "dropped_hits": 0,
+        "fixed": {
+          "extra": 2,
+          "hits": 7,
+          "missing": 13,
+          "precision": 0.777778,
+          "recall": 0.35
+        },
+        "unscored_predictions": 0
+      }
+    },
+    "fixed_positive_edges": 5,
+    "fixed_universe": {
+      "joern": {
+        "extra": 2,
+        "hits": 7,
+        "missing": 13,
+        "precision": 0.777778,
+        "recall": 0.35
+      },
+      "later": {
+        "extra": 25,
+        "hits": 20,
+        "missing": 0,
+        "precision": 0.444444,
+        "recall": 1.0
+      },
+      "later_direct": {
+        "extra": 0,
+        "hits": 20,
+        "missing": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "old": {
+        "extra": 29,
+        "hits": 5,
+        "missing": 15,
+        "precision": 0.147059,
+        "recall": 0.25
+      },
+      "old_direct": {
+        "extra": 13,
+        "hits": 5,
+        "missing": 15,
+        "precision": 0.277778,
+        "recall": 0.25
+      }
+    },
+    "joern_external_or_operator_rows": 30,
+    "joint": {
+      "both": 3,
+      "joern_only": 4,
+      "neither": 11,
+      "old_only": 2
+    },
+    "mapping": {
+      "joern": {
+        "mapped_declarations": 64,
+        "missing_declarations": 0,
+        "other_internal_nodes": 32
+      },
+      "later": {
+        "mapped_declarations": 64,
+        "missing_declarations": 0,
+        "other_internal_nodes": 1
+      },
+      "old": {
+        "mapped_declarations": 64,
+        "missing_declarations": 0,
+        "other_internal_nodes": 1
+      }
+    },
+    "no_virtual_callers": {
+      "expected": 4,
+      "pairs": 317,
+      "scores": {
+        "joern": {
+          "extra": 1,
+          "hits": 4,
+          "missing": 0,
+          "precision": 0.8,
+          "recall": 1.0
+        },
+        "later": {
+          "extra": 19,
+          "hits": 4,
+          "missing": 0,
+          "precision": 0.173913,
+          "recall": 1.0
+        },
+        "later_direct": {
+          "extra": 0,
+          "hits": 4,
+          "missing": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "old": {
+          "extra": 19,
+          "hits": 2,
+          "missing": 2,
+          "precision": 0.095238,
+          "recall": 0.5
+        },
+        "old_direct": {
+          "extra": 3,
+          "hits": 2,
+          "missing": 2,
+          "precision": 0.4,
+          "recall": 0.5
+        }
+      }
+    },
+    "pairs": 361,
+    "programs": 16,
+    "programs_with_positive_edges": 13,
+    "sites": 24,
+    "virtual_multiple_bodies": 1,
+    "virtual_positive_edges": 15,
+    "virtual_sites": 15,
+    "virtual_without_local_body": 6
+  },
+  "synthetic": {
+    "examples": {
+      "both_flagged": {
+        "conditional_expected": 1,
+        "expected": 2,
+        "masked_pairs": 0,
+        "own": {
+          "conditional_hits": 1,
+          "conditional_recall": 1.0,
+          "dropped_hits": 0,
+          "fixed": {
+            "extra": 1,
+            "hits": 1,
+            "missing": 1,
+            "precision": 0.5,
+            "recall": 0.5
+          },
+          "unscored_predictions": 0
+        },
+        "removed": 1,
+        "upstream": {
+          "conditional_hits": 0,
+          "conditional_recall": 0.0,
+          "dropped_hits": 1,
+          "fixed": {
+            "extra": 0,
+            "hits": 1,
+            "missing": 1,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "unscored_predictions": 0
+        }
+      },
+      "joint_miss": {
+        "conditional_expected": 1,
+        "expected": 2,
+        "masked_pairs": 0,
+        "own": {
+          "conditional_hits": 1,
+          "conditional_recall": 1.0,
+          "dropped_hits": 0,
+          "fixed": {
+            "extra": 1,
+            "hits": 1,
+            "missing": 1,
+            "precision": 0.5,
+            "recall": 0.5
+          },
+          "unscored_predictions": 0
+        },
+        "removed": 1,
+        "upstream": {
+          "conditional_hits": 1,
+          "conditional_recall": 1.0,
+          "dropped_hits": 0,
+          "fixed": {
+            "extra": 0,
+            "hits": 1,
+            "missing": 1,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "unscored_predictions": 0
+        }
+      },
+      "no_flag": {
+        "conditional_expected": 2,
+        "expected": 2,
+        "masked_pairs": 0,
+        "own": {
+          "conditional_hits": 1,
+          "conditional_recall": 0.5,
+          "dropped_hits": 0,
+          "fixed": {
+            "extra": 1,
+            "hits": 1,
+            "missing": 1,
+            "precision": 0.5,
+            "recall": 0.5
+          },
+          "unscored_predictions": 0
+        },
+        "removed": 0,
+        "upstream": {
+          "conditional_hits": 1,
+          "conditional_recall": 0.5,
+          "dropped_hits": 0,
+          "fixed": {
+            "extra": 0,
+            "hits": 1,
+            "missing": 1,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "unscored_predictions": 0
+        }
+      },
+      "tie_broken": {
+        "conditional_expected": 1,
+        "expected": 2,
+        "masked_pairs": 0,
+        "own": {
+          "conditional_hits": 1,
+          "conditional_recall": 1.0,
+          "dropped_hits": 0,
+          "fixed": {
+            "extra": 1,
+            "hits": 1,
+            "missing": 1,
+            "precision": 0.5,
+            "recall": 0.5
+          },
+          "unscored_predictions": 0
+        },
+        "removed": 1,
+        "upstream": {
+          "conditional_hits": 0,
+          "conditional_recall": 0.0,
+          "dropped_hits": 1,
+          "fixed": {
+            "extra": 0,
+            "hits": 1,
+            "missing": 1,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "unscored_predictions": 0
+        }
+      }
+    },
+    "exhaustive": {
+      "own": {
+        "decrease": 0,
+        "equal": 264,
+        "increase": 240,
+        "undefined": 8
+      },
+      "upstream": {
+        "decrease": 108,
+        "equal": 288,
+        "increase": 108,
+        "undefined": 8
+      }
+    }
+  }
+}
