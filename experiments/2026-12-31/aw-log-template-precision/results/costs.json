@@ -1,0 +1,373 @@
+{
+  "cli": {
+    "base": {
+      "build": {
+        "elapsed_seconds": 372.987,
+        "exit": 0,
+        "max_rss_KiB": 196736
+      },
+      "cli": [
+        {
+          "rss_KiB": 90980,
+          "wall_ms": 862.799
+        },
+        {
+          "rss_KiB": 92644,
+          "wall_ms": 781.094
+        },
+        {
+          "rss_KiB": 90500,
+          "wall_ms": 1032.192
+        }
+      ],
+      "match_us_per_message": [
+        20.093,
+        15.091,
+        13.062,
+        14.889,
+        11.059
+      ]
+    },
+    "initial_import_seconds": 227.239,
+    "off": {
+      "build": {
+        "elapsed_seconds": 405.844,
+        "exit": 0,
+        "max_rss_KiB": 196608
+      },
+      "cli": [
+        {
+          "rss_KiB": 95108,
+          "wall_ms": 1016.125
+        },
+        {
+          "rss_KiB": 94104,
+          "wall_ms": 1137.093
+        },
+        {
+          "rss_KiB": 93804,
+          "wall_ms": 958.286
+        }
+      ],
+      "match_us_per_message": [
+        18.009,
+        17.588,
+        17.719,
+        17.095,
+        16.803
+      ]
+    },
+    "on": {
+      "build": {
+        "elapsed_seconds": 366.874,
+        "exit": 0,
+        "max_rss_KiB": 196396
+      },
+      "cli": [
+        {
+          "rss_KiB": 94556,
+          "wall_ms": 940.331
+        },
+        {
+          "rss_KiB": 92992,
+          "wall_ms": 944.101
+        },
+        {
+          "rss_KiB": 94712,
+          "wall_ms": 780.348
+        }
+      ],
+      "match_us_per_message": [
+        20.459,
+        18.112,
+        19.285,
+        20.095,
+        14.469
+      ],
+      "repeat_after_import": {
+        "rss_KiB": 108344,
+        "wall_ms": 89079.538
+      }
+    },
+    "typed": {
+      "build": {
+        "elapsed_seconds": 378.442,
+        "exit": 0,
+        "max_rss_KiB": 196608
+      },
+      "cli": [
+        {
+          "rss_KiB": 94848,
+          "wall_ms": 1233.059
+        },
+        {
+          "rss_KiB": 93832,
+          "wall_ms": 1699.224
+        },
+        {
+          "rss_KiB": 94812,
+          "wall_ms": 898.015
+        }
+      ],
+      "match_us_per_message": [
+        0.954,
+        1.064,
+        1.216,
+        1.163,
+        1.287
+      ],
+      "repeat_after_import": {
+        "rss_KiB": 108480,
+        "wall_ms": 77087.236
+      }
+    }
+  },
+  "dev": {
+    "base": {
+      "build": {
+        "elapsed_seconds": 8.928,
+        "exit": 0,
+        "max_rss_KiB": 54616
+      },
+      "cli": [
+        {
+          "rss_KiB": 86204,
+          "wall_ms": 1163.95
+        },
+        {
+          "rss_KiB": 86524,
+          "wall_ms": 1121.571
+        },
+        {
+          "rss_KiB": 86072,
+          "wall_ms": 1078.067
+        }
+      ],
+      "match_us_per_message": [
+        13.379,
+        13.01,
+        11.787,
+        11.699,
+        12.258
+      ]
+    },
+    "off": {
+      "build": {
+        "elapsed_seconds": 9.423,
+        "exit": 0,
+        "max_rss_KiB": 54596
+      },
+      "cli": [
+        {
+          "rss_KiB": 88032,
+          "wall_ms": 1333.353
+        },
+        {
+          "rss_KiB": 87028,
+          "wall_ms": 1278.913
+        },
+        {
+          "rss_KiB": 87048,
+          "wall_ms": 1365.369
+        }
+      ],
+      "match_us_per_message": [
+        20.846,
+        19.3,
+        13.412,
+        27.343,
+        32.517
+      ]
+    },
+    "on": {
+      "build": {
+        "elapsed_seconds": 7.252,
+        "exit": 0,
+        "max_rss_KiB": 54896
+      },
+      "cli": [
+        {
+          "rss_KiB": 88008,
+          "wall_ms": 1000.895
+        },
+        {
+          "rss_KiB": 88100,
+          "wall_ms": 1125.457
+        },
+        {
+          "rss_KiB": 87236,
+          "wall_ms": 1404.161
+        }
+      ],
+      "match_us_per_message": [
+        24.739,
+        17.292,
+        18.382,
+        13.845,
+        15.417
+      ],
+      "repeat_build": {
+        "elapsed_seconds": 9.339,
+        "exit": 0,
+        "max_rss_KiB": 54888
+      }
+    },
+    "typed": {
+      "build": {
+        "elapsed_seconds": 7.406,
+        "exit": 0,
+        "max_rss_KiB": 54840
+      },
+      "cli": [
+        {
+          "rss_KiB": 86032,
+          "wall_ms": 942.49
+        },
+        {
+          "rss_KiB": 87424,
+          "wall_ms": 1029.376
+        },
+        {
+          "rss_KiB": 87632,
+          "wall_ms": 1045.252
+        }
+      ],
+      "match_us_per_message": [
+        2.844,
+        3.133,
+        4.295,
+        3.487,
+        3.188
+      ],
+      "repeat_build": {
+        "elapsed_seconds": 11.903,
+        "exit": 0,
+        "max_rss_KiB": 54848
+      }
+    }
+  },
+  "hold": {
+    "base": {
+      "build": {
+        "elapsed_seconds": 9.22,
+        "exit": 0,
+        "max_rss_KiB": 54716
+      },
+      "cli": [
+        {
+          "rss_KiB": 86864,
+          "wall_ms": 1043.541
+        },
+        {
+          "rss_KiB": 87092,
+          "wall_ms": 1163.927
+        },
+        {
+          "rss_KiB": 87592,
+          "wall_ms": 898.61
+        }
+      ],
+      "match_us_per_message": [
+        11.405,
+        11.377,
+        17.01,
+        12.282,
+        11.891
+      ]
+    },
+    "off": {
+      "build": {
+        "elapsed_seconds": 10.302,
+        "exit": 0,
+        "max_rss_KiB": 54684
+      },
+      "cli": [
+        {
+          "rss_KiB": 88052,
+          "wall_ms": 1030.456
+        },
+        {
+          "rss_KiB": 87116,
+          "wall_ms": 1173.829
+        },
+        {
+          "rss_KiB": 88644,
+          "wall_ms": 1185.98
+        }
+      ],
+      "match_us_per_message": [
+        13.121,
+        15.243,
+        19.656,
+        12.164,
+        12.055
+      ]
+    },
+    "on": {
+      "build": {
+        "elapsed_seconds": 11.034,
+        "exit": 0,
+        "max_rss_KiB": 54364
+      },
+      "cli": [
+        {
+          "rss_KiB": 87804,
+          "wall_ms": 903.837
+        },
+        {
+          "rss_KiB": 88572,
+          "wall_ms": 1007.68
+        },
+        {
+          "rss_KiB": 87740,
+          "wall_ms": 886.782
+        }
+      ],
+      "match_us_per_message": [
+        14.201,
+        14.173,
+        14.707,
+        15.793,
+        16.542
+      ],
+      "repeat_build": {
+        "elapsed_seconds": 10.912,
+        "exit": 0,
+        "max_rss_KiB": 54436
+      }
+    },
+    "typed": {
+      "build": {
+        "elapsed_seconds": 10.184,
+        "exit": 0,
+        "max_rss_KiB": 54804
+      },
+      "cli": [
+        {
+          "rss_KiB": 88696,
+          "wall_ms": 987.061
+        },
+        {
+          "rss_KiB": 87344,
+          "wall_ms": 1082.879
+        },
+        {
+          "rss_KiB": 88032,
+          "wall_ms": 1173.614
+        }
+      ],
+      "match_us_per_message": [
+        4.499,
+        4.185,
+        5.21,
+        5.16,
+        4.685
+      ],
+      "repeat_build": {
+        "elapsed_seconds": 26.726,
+        "exit": 0,
+        "max_rss_KiB": 54896
+      }
+    }
+  }
+}
