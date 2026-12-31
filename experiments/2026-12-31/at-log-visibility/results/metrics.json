@@ -1,0 +1,345 @@
+{
+  "base": {
+    "commons": {
+      "added_root_events": 0,
+      "changed_flows": [],
+      "changed_languages": [],
+      "dropped_root_events": 0,
+      "equal_languages": 43,
+      "json_sha256": "05ac795cfb1f9fb61f239b90c9a94fadfed3075fa46a3317f29b425d272be463",
+      "project_tests": 38,
+      "repeat_identical_files": 88,
+      "roots": 43,
+      "templates": 1,
+      "transitions": 0,
+      "visible_sites": 0
+    },
+    "probe": {
+      "accepted": 6,
+      "added_root_events": 0,
+      "changed_flows": [],
+      "changed_languages": [],
+      "dropped_root_events": 0,
+      "equal_languages": 6,
+      "json_sha256": "a970c83c4b9561a457953d5e4f538cdad3e84b5cc8a6e005a74e2f2706f52388",
+      "missed": [
+        "wrapper",
+        "direct",
+        "guarded"
+      ],
+      "roots": 6,
+      "templates": 4,
+      "transitions": 2,
+      "visible_sites": 2,
+      "witnesses": 9
+    }
+  },
+  "depth_zero_wrapper_transitions": 0,
+  "flow": {
+    "commons": {
+      "added_root_events": 1,
+      "changed_flows": [
+        "getOptionObject"
+      ],
+      "changed_languages": [
+        "getOptionObject"
+      ],
+      "dropped_root_events": 0,
+      "equal_languages": 42,
+      "json_sha256": "72c98e54d1bc86b405b7cff0f528b6c5b3e1706ef91b24672220562593229961",
+      "project_tests": 38,
+      "repeat_identical_files": 88,
+      "roots": 43,
+      "templates": 1,
+      "transitions": 1,
+      "visible_sites": 1
+    },
+    "probe": {
+      "accepted": 8,
+      "added_root_events": 2,
+      "changed_flows": [
+        "direct",
+        "guarded",
+        "twice",
+        "wrapper"
+      ],
+      "changed_languages": [
+        "direct",
+        "wrapper"
+      ],
+      "dropped_root_events": 0,
+      "equal_languages": 4,
+      "json_sha256": "277f86d76a942266d2c17bdb8b2d97c48a6db208b07ac8b2b4c4122f97b47ec9",
+      "missed": [
+        "guarded"
+      ],
+      "roots": 6,
+      "templates": 4,
+      "transitions": 4,
+      "visible_sites": 4,
+      "witnesses": 9
+    }
+  },
+  "input_sha256": {
+    "cli_dot": "177646894f4a6c69d5666b6743fc9fd2775485f796b9b4971f448f8ce2ff570c",
+    "jvm_cli": "19b5e5c3146b3a0fbfee384938d38534545b7dd18bc92009af78beb794bab926",
+    "jvm_probe": "18be537f3f3ac5c1f4112a08c406f97bf318c470a4abb6bd0cf480c222d85668",
+    "probe_dot": "3d7fa650064a85e58b979364b6e0591c4221be34cefb815212c7692dd47f1878"
+  },
+  "off": {
+    "commons": {
+      "added_root_events": 0,
+      "changed_flows": [],
+      "changed_languages": [],
+      "dropped_root_events": 0,
+      "equal_languages": 43,
+      "json_sha256": "05ac795cfb1f9fb61f239b90c9a94fadfed3075fa46a3317f29b425d272be463",
+      "project_tests": 38,
+      "roots": 43,
+      "templates": 1,
+      "transitions": 0,
+      "visible_sites": 0
+    },
+    "probe": {
+      "accepted": 6,
+      "added_root_events": 0,
+      "changed_flows": [],
+      "changed_languages": [],
+      "dropped_root_events": 0,
+      "equal_languages": 6,
+      "json_sha256": "a970c83c4b9561a457953d5e4f538cdad3e84b5cc8a6e005a74e2f2706f52388",
+      "missed": [
+        "wrapper",
+        "direct",
+        "guarded"
+      ],
+      "roots": 6,
+      "templates": 4,
+      "transitions": 2,
+      "visible_sites": 2,
+      "witnesses": 9
+    }
+  },
+  "on": {
+    "commons": {
+      "added_root_events": 1,
+      "changed_flows": [
+        "getOptionObject"
+      ],
+      "changed_languages": [
+        "getOptionObject"
+      ],
+      "dropped_root_events": 0,
+      "equal_languages": 42,
+      "json_sha256": "b8a03e45b35ad6f4b43dc58aa0d5e0ff8484758f5c5f3793c60598aabb291b12",
+      "project_tests": 38,
+      "repeat_identical_files": 88,
+      "roots": 43,
+      "templates": 1,
+      "transitions": 1,
+      "visible_sites": 1
+    },
+    "probe": {
+      "accepted": 8,
+      "added_root_events": 2,
+      "changed_flows": [
+        "direct",
+        "guarded",
+        "twice",
+        "wrapper"
+      ],
+      "changed_languages": [
+        "direct",
+        "wrapper"
+      ],
+      "dropped_root_events": 0,
+      "equal_languages": 4,
+      "json_sha256": "277f86d76a942266d2c17bdb8b2d97c48a6db208b07ac8b2b4c4122f97b47ec9",
+      "missed": [
+        "guarded"
+      ],
+      "roots": 6,
+      "templates": 4,
+      "transitions": 4,
+      "visible_sites": 4,
+      "witnesses": 9
+    }
+  },
+  "runtime": {
+    "base": {
+      "completed": 0,
+      "emitted": 2,
+      "fallback_scores": [
+        0.25,
+        0.25
+      ],
+      "runtime_catalog_loaded": false,
+      "trie_hits": 0,
+      "valid_silent": 2
+    },
+    "flow": {
+      "completed": 0,
+      "emitted": 2,
+      "fallback_scores": [
+        0.25,
+        0.25
+      ],
+      "negative_cases": 7,
+      "negative_default": [
+        "suffix_only"
+      ],
+      "negative_strict": [
+        "suffix_only"
+      ],
+      "negative_trie": [
+        "suffix_only"
+      ],
+      "runtime_catalog_loaded": true,
+      "strict_completed": 0,
+      "supplied_correct_ids": 2,
+      "supplied_wrong_ids": 0,
+      "trie_hits": 0,
+      "valid_silent": 2
+    },
+    "off": {
+      "completed": 0,
+      "emitted": 2,
+      "fallback_scores": [
+        0.25,
+        0.25
+      ],
+      "runtime_catalog_loaded": false,
+      "trie_hits": 0,
+      "valid_silent": 2
+    },
+    "on": {
+      "completed": 2,
+      "emitted": 2,
+      "fallback_scores": [
+        0.5,
+        0.5
+      ],
+      "negative_cases": 7,
+      "negative_default": [
+        "reverse_static",
+        "missing_static_word",
+        "empty_wildcards",
+        "different_dynamic_values"
+      ],
+      "negative_strict": [
+        "empty_wildcards",
+        "different_dynamic_values"
+      ],
+      "negative_trie": [
+        "empty_wildcards",
+        "different_dynamic_values"
+      ],
+      "runtime_catalog_loaded": true,
+      "strict_completed": 2,
+      "supplied_correct_ids": 2,
+      "supplied_wrong_ids": 0,
+      "trie_hits": 2,
+      "valid_silent": 2
+    }
+  },
+  "stages": {
+    "base": {
+      "after_merge": {
+        "from_return": 0,
+        "incoming": 0,
+        "labeled": 0,
+        "present": true,
+        "reachable": false
+      },
+      "after_prune": {
+        "from_return": 0,
+        "incoming": 0,
+        "labeled": 0,
+        "present": false,
+        "reachable": false
+      },
+      "after_serialization": 0,
+      "before_serialization": 0,
+      "cfg_distance_call_to_logger": 12,
+      "owner_as_root_transitions": 0,
+      "owner_id": "107374182422",
+      "physical_call_id": "30064771147",
+      "pre_merge": {
+        "from_return": 1,
+        "incoming": 1,
+        "labeled": 0,
+        "present": true,
+        "reachable": true
+      },
+      "projected_transitions": 0,
+      "root_only_transitions": 0,
+      "template_static_tokens": 3
+    },
+    "flow": {
+      "after_merge": {
+        "from_return": 0,
+        "incoming": 1,
+        "labeled": 0,
+        "present": true,
+        "reachable": true
+      },
+      "after_prune": {
+        "from_return": 0,
+        "incoming": 1,
+        "labeled": 0,
+        "present": true,
+        "reachable": true
+      },
+      "after_serialization": 1,
+      "before_serialization": 1,
+      "cfg_distance_call_to_logger": 12,
+      "owner_as_root_transitions": 1,
+      "owner_id": "107374182422",
+      "physical_call_id": "30064771147",
+      "pre_merge": {
+        "from_return": 0,
+        "incoming": 1,
+        "labeled": 0,
+        "present": true,
+        "reachable": true
+      },
+      "projected_transitions": 1,
+      "root_only_transitions": 0,
+      "template_static_tokens": 3,
+      "without_exception_edge": 0
+    },
+    "on": {
+      "after_merge": {
+        "from_return": 0,
+        "incoming": 1,
+        "labeled": 0,
+        "present": true,
+        "reachable": true
+      },
+      "after_prune": {
+        "from_return": 0,
+        "incoming": 1,
+        "labeled": 0,
+        "present": true,
+        "reachable": true
+      },
+      "after_serialization": 1,
+      "before_serialization": 1,
+      "cfg_distance_call_to_logger": 12,
+      "owner_as_root_transitions": 1,
+      "owner_id": "107374182422",
+      "physical_call_id": "30064771147",
+      "pre_merge": {
+        "from_return": 0,
+        "incoming": 1,
+        "labeled": 0,
+        "present": true,
+        "reachable": true
+      },
+      "projected_transitions": 1,
+      "root_only_transitions": 0,
+      "template_static_tokens": 6,
+      "without_exception_edge": 0
+    }
+  }
+}

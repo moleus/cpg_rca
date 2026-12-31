@@ -1,0 +1,111 @@
+--- a/builder.py
++++ b/builder.py
+@@ -1,6 +1,7 @@
+ import argparse
+ import json
+ import logging
++import os
+ import sys
+ from dataclasses import asdict
+ from pathlib import Path
+@@ -176,6 +177,8 @@
+
+     flow_analyzer = EntrypointFlow(graph, max_depth=flow_max_depth, max_paths=flow_max_paths)
+     fsm_extractor = LogFlowExtractor(templates)
++    if os.getenv("CPG_RCA_RETURN_LOGS") == "1":
++        flow_analyzer.return_log_owners = {str(t.method_node_id) for t in templates}
+
+     index: list[dict] = []
+     used_names: set[str] = set()
+--- a/src/offline/flow.py
++++ b/src/offline/flow.py
+@@ -167,6 +167,7 @@
+     cycle_warnings: List[str] = field(default_factory=list)
+     max_depth_reached: bool = False
+     semantic_graphs: Dict[str, SemanticFlowGraph] = field(default_factory=dict)
++    tail_log_target: str = ""
+
+     @property
+     def total_invocations(self) -> int:
+@@ -233,6 +234,7 @@
+         self._mc = MethodConstructor(graph)
+         self._fn_index = self._build_fn_index()
+         self._name_index = self._build_name_index()
++        self.return_log_owners: Set[str] = set()
+
+     # ── public ──────────────────────────────────────────────────────────
+
+@@ -290,7 +292,12 @@
+             return
+
+         method = self._mc.build(method_node_id)
+-        semantic_graph = self._build_semantic_graph(method)
++        if depth == 0 and self.return_log_owners:
++            result.tail_log_target = self._tail_log_target(method)
++        semantic_graph = self._build_semantic_graph(
++            method, preserve_calls=method_node_id in self.return_log_owners
++            or (depth == 0 and bool(result.tail_log_target))
++        )
+         result.semantic_graphs[full_name] = semantic_graph
+         result.sequence.append(
+             MethodEntry(
+@@ -337,7 +344,27 @@
+
+     # ── one method graph ─────────────────────────────────────────────────
+
+-    def _build_semantic_graph(self, method: MethodGraph) -> SemanticFlowGraph:
++    def _tail_log_target(self, method: MethodGraph) -> str:
++        # One unconditional return of a single internal call. No control flow,
++        # competing internal calls, local log sites or transitive expansion.
++        if method.method_node_id in self.return_log_owners:
++            return ""
++        internal = [c for c in method.call_sites if c.method_full_name in self._fn_index]
++        if len(internal) != 1 or self._fn_index[internal[0].method_full_name] not in self.return_log_owners:
++            return ""
++
++        def children(n):
++            return [v for _, v, e in self._G.out_edges(n, data=True) if _edge_label(e) == "AST"]
++
++        blocks = [v for v in children(method.method_node_id) if _node_attr(self._G, v, "label") == "BLOCK"]
++        if len(blocks) != 1:
++            return ""
++        body = children(blocks[0])
++        if len(body) != 1 or _node_attr(self._G, body[0], "label") != "RETURN":
++            return ""
++        return internal[0].method_full_name if children(body[0]) == [internal[0].node_id] else ""
++
++    def _build_semantic_graph(self, method: MethodGraph, preserve_calls: bool = False) -> SemanticFlowGraph:
+         """Map CFG nodes/edges directly to semantic nodes/edges.
+
+         Complexity is linear in the method representation: AST edges + CFG
+@@ -367,6 +394,9 @@
+                 if not parent_id:
+                     break
+                 parent_label = _node_attr(self._G, parent_id, "label").upper()
++                # The call may throw before the return. Keep its existing CFG exits.
++                if preserve_calls and label == "CALL" and parent_label == "RETURN":
++                    break
+                 if parent_label in {"METHOD", "BLOCK", "FILE", "NAMESPACE_BLOCK"}:
+                     break
+                 current = parent_id
+--- a/src/offline/finite_state_machine.py
++++ b/src/offline/finite_state_machine.py
+@@ -213,7 +213,8 @@
+             fsm.warnings.append("Log template catalog is empty.")
+             return fsm
+
+-        graph = flow.semantic_graphs.get(flow.entrypoint_full_name)
++        # Project only a proven one-hop tail delegate already expanded at this depth.
++        graph = flow.semantic_graphs.get(flow.tail_log_target) or flow.semantic_graphs.get(flow.entrypoint_full_name)
+         if graph is None:
+             fsm.warnings.append("Entrypoint has no semantic graph.")
+             return fsm
+@@ -368,7 +369,7 @@
+                             target_segment_id=to_state_id,
+                             template=source_template.raw_template,
+                             log_call_node_id=source_log_id,
+-                            method_full_name=entrypoint_full_name,
++                            method_full_name=graph.method_full_name,
+                             method_node_id=str(source_template.method_node_id),
+                             conditions=(),
+                             static_score=source_template.static_count,

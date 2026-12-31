@@ -1,0 +1,60 @@
+--- a/src/offline/log.py
++++ b/src/offline/log.py
+@@ -1,5 +1,6 @@
+ import html
++import os
+ import re
+ import string
+ from collections import deque
+ from dataclasses import dataclass, field
+@@ -458,8 +459,39 @@
+     tokens: List[str]
+     static_count: int
+
+
++def _println_concat(G, nid, args):
++    """Use source argument order only for literal-led Java String addition."""
++    if _clean(G.nodes[nid].get("METHOD_FULL_NAME", "")) != "java.io.PrintStream.println:void(java.lang.String)":
++        return ""
++    if len(args) != 2 or _clean(G.nodes[args[1]].get("ARGUMENT_INDEX")) != "1":
++        return ""
++    stack, seen, parts = [args[1]], set(), []
++    literals = 0
++    while stack:
++        n = stack.pop()
++        if n in seen:
++            return ""
++        seen.add(n)
++        if _clean(G.nodes[n].get("NAME")) == "<operator>.addition":
++            children = _arg_nodes(G, n)
++            if [_clean(G.nodes[c].get("ARGUMENT_INDEX")) for c in children] != ["1", "2"]:
++                return ""
++            stack.extend(reversed(children))
++        elif _label(G, n) == "LITERAL" and _clean(G.nodes[n].get("TYPE_FULL_NAME")) == "java.lang.String":
++            words = _normalize_code_selective(_code(G, n)).split()
++            if not words:
++                return ""
++            literals += 1
++            parts.extend(words)
++        elif not parts:
++            return ""
++        elif parts[-1] != WILDCARD:
++            parts.append(WILDCARD)
++    return " ".join(parts) if literals >= 2 and WILDCARD in parts else ""
++
++
+ def build_templates_from_cpg(
+     G: nx.MultiDiGraph,
+     max_ddg_depth: int = 5,
+ ) -> List[LogTemplateWithMethod]:
+@@ -487,8 +519,10 @@
+         if not code_labels:
+             continue
+
+         raw = _build_template(code_labels)
++        if raw and os.getenv("CPG_RCA_PRINT_CONCAT") == "1":
++            raw = _println_concat(G, nid, args) or raw
+         if not raw:
+             continue
+
+         tokens = _tokenize(raw)
