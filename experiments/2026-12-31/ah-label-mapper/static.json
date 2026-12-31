@@ -1,0 +1,131 @@
+{
+  "AA_B_any50_delta_counts_n41": {
+    "both": [
+      -2,
+      2
+    ],
+    "c30": [
+      0,
+      2
+    ],
+    "proxy": [
+      2,
+      2
+    ]
+  },
+  "Q_line_metadata_only": {
+    "all": {
+      "cases": 7,
+      "old_targets": 20
+    },
+    "no_gap_at_all": {
+      "cases": 3,
+      "old_targets": 13
+    },
+    "no_gap_only_target": {
+      "cases": 4,
+      "old_targets": 14
+    }
+  },
+  "eligible_excerpts": {
+    "anchored": 3,
+    "direct": 1,
+    "partial": 3
+  },
+  "static_excerpts": {
+    "Compress15": {
+      "Q_contracts": [
+        {
+          "Q_minima": [
+            "NC"
+          ],
+          "feasible_sizes": [
+            1
+          ],
+          "status": "reviewed"
+        }
+      ],
+      "Q_gap_only": 0,
+      "Q_line_direct": 1,
+      "direct": 1,
+      "insertion_only": 0,
+      "state": "direct",
+      "unmatched": {
+        "ambiguous": 0,
+        "inserted": 0,
+        "moved": 0,
+        "overload": 0,
+        "removed": 0
+      }
+    },
+    "Compress30": {
+      "Q_gap_only": 1,
+      "Q_line_direct": 0,
+      "direct": 0,
+      "insertion_only": 1,
+      "state": "needs_gap_review",
+      "unmatched": {
+        "ambiguous": 0,
+        "inserted": 0,
+        "moved": 0,
+        "overload": 0,
+        "removed": 0
+      }
+    },
+    "G7": {
+      "Q_contracts": [
+        {
+          "Q_minima": [
+            "LI"
+          ],
+          "feasible_sizes": [
+            2
+          ],
+          "status": "reviewed"
+        }
+      ],
+      "Q_gap_only": 0,
+      "Q_line_direct": 2,
+      "direct": 0,
+      "insertion_only": 2,
+      "state": "needs_gap_review",
+      "unmatched": {
+        "ambiguous": 0,
+        "inserted": 0,
+        "moved": 0,
+        "overload": 0,
+        "removed": 0
+      }
+    },
+    "G9": {
+      "Q_contracts": [
+        {
+          "Q_minima": [
+            "W"
+          ],
+          "feasible_sizes": [],
+          "status": "outside_old_pool"
+        },
+        {
+          "Q_minima": [
+            "WT"
+          ],
+          "feasible_sizes": [],
+          "status": "outside_old_pool"
+        }
+      ],
+      "Q_gap_only": 0,
+      "Q_line_direct": 1,
+      "direct": 0,
+      "insertion_only": 0,
+      "state": "unknown",
+      "unmatched": {
+        "ambiguous": 2,
+        "inserted": 1,
+        "moved": 0,
+        "overload": 1,
+        "removed": 0
+      }
+    }
+  }
+}

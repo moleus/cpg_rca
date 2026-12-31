@@ -1,0 +1,64 @@
+--- a/eval/metrics.py
++++ b/eval/metrics.py
+@@ -111,8 +111,42 @@
+     return {"per_bug": per_bug, "aggregate": aggregate(per_bug, ks)}
+
+
++def run_java_labels(view, ks):
++    """Compute case-sensitive metrics with explicit coverage and sufficient sets."""
++    if view["schema"] != "java-labels/1" or not ks or min(ks) < 1:
++        raise ValueError("Expected java-labels/1 and positive cutoffs")
++    statuses = {}
++    per_bug = {}
++    for key, row in view["incidents"].items():
++        statuses[key] = row["status"]
++        if not row["sets"]:
++            continue
++        sets = [set(group) for group in row["sets"]]
++        if not all(sets):
++            raise ValueError("Empty target set")
++        union = set.union(*sets)
++        # Existing helpers lowercase their arguments. Encode case injectively first.
++        pred = row["prediction"]
++        result = evaluate_bug([x.encode().hex() for x in pred],
++                              [x.encode().hex() for x in union], ks)
++        for k in ks:
++            top = set(pred[:k])
++            result[f"all@{k}"] = union <= top
++            result[f"sufficient@{k}"] = any(group <= top for group in sets)
++        per_bug[key] = result
++    summary = aggregate(per_bug, ks)
++    if per_bug:
++        for prefix in ("all", "sufficient"):
++            for k in ks:
++                field = f"{prefix}@{k}"
++                summary[field] = sum(v[field] for v in per_bug.values()) / len(per_bug)
++    return {"policy": view["policy"], "submitted": len(statuses), "status": statuses,
++            "per_bug": per_bug, "aggregate": summary}
++
++
+ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    parser.add_argument("--java-labels", type=Path, help="Prepared java-labels/1 view")
+     parser.add_argument("--input", type=Path, help="JSON file: {incident_id: {prediction, ground_truth}}")
+     parser.add_argument("--predictions-dir", type=Path, help="directory of one {incident_id}.json prediction file per incident")
+     parser.add_argument("--ground-truth-dir", type=Path, help="directory of one {incident_id}.json ground-truth file per incident")
+@@ -124,6 +158,18 @@
+ def main(argv: list[str] | None = None) -> int:
+     args = parse_args(argv)
+     ks = [int(k) for k in args.ks.split(",")]
++
++    if args.java_labels:
++        if args.input or args.predictions_dir or args.ground_truth_dir:
++            raise ValueError("--java-labels must be the only input")
++        report = run_java_labels(json.loads(args.java_labels.read_text()), ks)
++        rendered = json.dumps(report, indent=2, sort_keys=True)
++        if args.output:
++            args.output.parent.mkdir(parents=True, exist_ok=True)
++            args.output.write_text(rendered + "\n")
++        else:
++            print(rendered)
++        return 0
+
+     if args.input:
+         results = load_json_input(args.input)

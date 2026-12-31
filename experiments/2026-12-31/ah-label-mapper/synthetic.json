@@ -1,0 +1,19 @@
+{
+  "anchored": {
+    "eligible": 15,
+    "old_targets": 17
+  },
+  "direct": {
+    "eligible": 12,
+    "old_targets": 13
+  },
+  "partial": {
+    "eligible": 17,
+    "old_targets": 19
+  },
+  "reviewed": {
+    "eligible": 0,
+    "old_targets": 0
+  },
+  "synthetic_cases": 40
+}
