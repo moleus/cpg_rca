@@ -1,0 +1,1326 @@
+{
+  "decision": {
+    "conditions": {
+      "null_mean_vs_text_nonnegative": false,
+      "positive_mean_vs_text_positive": true,
+      "reference_lower_vs_graph_positive": false,
+      "reference_lower_vs_text_positive": true,
+      "shift_lower_vs_graph_positive": true,
+      "shift_lower_vs_text_positive": false,
+      "stale_mean_vs_text_nonnegative": false
+    },
+    "passes_all": false
+  },
+  "source_sha256": {
+    "PROTOCOL.md": "9f74a0ad371364c840d7f257a627e836c7cc8c790fa238bc907c57c70a1ae1ef",
+    "evaluation.py": "3d364a8953bf4859e2c5080aae7b56935260d04c04036a36a1e5099888b9670c",
+    "gate.py": "05041d4d6d918cc48ca10166ec80268f91b473470c15c238a217f3293471b2e4",
+    "protocol.json": "d4d000ea5694fcc878920bbd99f16c3f6df864c8d9306286f522d2de81ef1e63",
+    "run.py": "7db495c3ca690a7daf77e037f3051853d51649aac6469bcc6aedf2b9b776441a",
+    "simulation.py": "582481304714998465820c192b0e650b012a1c57f32c93f04db5cd87452d09a7"
+  },
+  "split": "test",
+  "synthetic_only": true,
+  "worlds": {
+    "null": {
+      "contrasts": {
+        "coverage": 0.20137104,
+        "graph_utility_vs_text": -0.03547129,
+        "harm_on_calls": 0.05957447,
+        "harm_on_incumbents": 0.10894942,
+        "hit_rate_vs_graph": 0.01392459,
+        "hit_rate_vs_text": -0.00535561,
+        "miss_risk_on_calls": 0.47978723,
+        "net_utility_per_call_vs_text": -0.04659574,
+        "utility_vs_graph": 0.02608826,
+        "utility_vs_matched_random": -0.00067195,
+        "utility_vs_text": -0.00938303
+      },
+      "diagnostics": {
+        "gate_counts": {
+          "ambiguous_anchor": 1087,
+          "expanded": 940,
+          "index_unavailable": 377,
+          "low_confidence": 1355,
+          "missing_anchor": 512,
+          "no_weak_text_signal": 397
+        },
+        "text_signal": {
+          "other": {
+            "n": 1366,
+            "text_hits": 1115
+          },
+          "weak": {
+            "n": 3302,
+            "text_hits": 1804
+          }
+        },
+        "unique_anchor_calibration": {
+          "0.35": {
+            "cause_in_set": 0.07964602,
+            "exact_fraction": 0.30752212,
+            "mean_q": 0.35,
+            "n": 452
+          },
+          "0.55": {
+            "cause_in_set": 0.06531532,
+            "exact_fraction": 0.54279279,
+            "mean_q": 0.55,
+            "n": 444
+          },
+          "0.7": {
+            "cause_in_set": 0.08496732,
+            "exact_fraction": 0.7037037,
+            "mean_q": 0.7,
+            "n": 459
+          },
+          "0.8": {
+            "cause_in_set": 0.05947137,
+            "exact_fraction": 0.81497797,
+            "mean_q": 0.8,
+            "n": 454
+          },
+          "0.9": {
+            "cause_in_set": 0.05760369,
+            "exact_fraction": 0.87788018,
+            "mean_q": 0.9,
+            "n": 434
+          },
+          "0.98": {
+            "cause_in_set": 0.07349666,
+            "exact_fraction": 0.98663697,
+            "mean_q": 0.98,
+            "n": 449
+          },
+          "selected": {
+            "cause_in_set": 0.06808511,
+            "exact_fraction": 0.88404255,
+            "mean_q": 0.89238298,
+            "n": 940
+          }
+        }
+      },
+      "eligible_flow": {
+        "eligible": 4668,
+        "missing_report": 214,
+        "missing_snapshot": 238,
+        "submitted": 5120
+      },
+      "families": 64,
+      "intervals": {
+        "coverage": {
+          "hi": 0.21235521,
+          "lo": 0.19013628,
+          "valid": 4000
+        },
+        "graph_utility_vs_text": {
+          "hi": -0.02914802,
+          "lo": -0.04198843,
+          "valid": 4000
+        },
+        "harm_on_calls": {
+          "hi": 0.07651992,
+          "lo": 0.04407135,
+          "valid": 4000
+        },
+        "harm_on_incumbents": {
+          "hi": 0.13962264,
+          "lo": 0.08032129,
+          "valid": 4000
+        },
+        "hit_rate_vs_graph": {
+          "hi": 0.01925546,
+          "lo": 0.00871784,
+          "valid": 4000
+        },
+        "hit_rate_vs_text": {
+          "hi": -0.0017043,
+          "lo": -0.00924334,
+          "valid": 4000
+        },
+        "miss_risk_on_calls": {
+          "hi": 0.51303441,
+          "lo": 0.44601963,
+          "valid": 4000
+        },
+        "net_utility_per_call_vs_text": {
+          "hi": -0.02829016,
+          "lo": -0.06585153,
+          "valid": 4000
+        },
+        "utility_vs_graph": {
+          "hi": 0.03148346,
+          "lo": 0.02078777,
+          "valid": 4000
+        },
+        "utility_vs_matched_random": {
+          "hi": 0.00258118,
+          "lo": -0.00387953,
+          "valid": 4000
+        },
+        "utility_vs_text": {
+          "hi": -0.00566895,
+          "lo": -0.01333333,
+          "valid": 4000
+        }
+      },
+      "matched_random": {
+        "expected_hits": 2897.13664198,
+        "utility": 0.61661025
+      },
+      "policies": {
+        "graph": {
+          "available_coverage": 1.0,
+          "calls": 3779,
+          "coverage": 0.80955441,
+          "expanded_hits": 2268,
+          "expanded_text_hits": 2358,
+          "fallback_misses": 328,
+          "harm_on_calls": 0.05186557,
+          "harm_on_incumbents": 0.08312129,
+          "hit_rate": 0.60604113,
+          "hits": 2829,
+          "miss_risk_on_calls": 0.39984123,
+          "net_utility_per_call_vs_text": -0.04381582,
+          "text_miss_risk_on_calls": 0.3760254,
+          "utility": 0.58985004,
+          "vs_text": {
+            "gains": 106,
+            "losses": 196
+          }
+        },
+        "selective": {
+          "available_coverage": 0.24874305,
+          "calls": 940,
+          "coverage": 0.20137104,
+          "expanded_hits": 489,
+          "expanded_text_hits": 514,
+          "fallback_misses": 1323,
+          "harm_on_calls": 0.05957447,
+          "harm_on_incumbents": 0.10894942,
+          "hit_rate": 0.61996572,
+          "hits": 2894,
+          "miss_risk_on_calls": 0.47978723,
+          "net_utility_per_call_vs_text": -0.04659574,
+          "text_miss_risk_on_calls": 0.45319149,
+          "utility": 0.6159383,
+          "vs_text": {
+            "gains": 31,
+            "losses": 56
+          }
+        },
+        "text": {
+          "available_coverage": 0.0,
+          "calls": 0,
+          "coverage": 0.0,
+          "expanded_hits": 0,
+          "expanded_text_hits": 0,
+          "fallback_misses": 1749,
+          "harm_on_calls": null,
+          "harm_on_incumbents": null,
+          "hit_rate": 0.62532134,
+          "hits": 2919,
+          "miss_risk_on_calls": null,
+          "net_utility_per_call_vs_text": null,
+          "text_miss_risk_on_calls": null,
+          "utility": 0.62532134,
+          "vs_text": {
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      },
+      "selective_vs_graph": {
+        "gains": 140,
+        "losses": 75
+      },
+      "sensitivity": {
+        "0.6": {
+          "available_coverage": 0.33448002,
+          "calls": 1264,
+          "coverage": 0.27077978,
+          "expanded_hits": 655,
+          "expanded_text_hits": 691,
+          "fallback_misses": 1176,
+          "harm_on_calls": 0.06566456,
+          "harm_on_incumbents": 0.12011577,
+          "hit_rate": 0.61760925,
+          "hits": 2883,
+          "miss_risk_on_calls": 0.4818038,
+          "net_utility_per_call_vs_text": -0.04848101,
+          "text_miss_risk_on_calls": 0.45332278,
+          "utility": 0.61219366,
+          "vs_text": {
+            "gains": 47,
+            "losses": 83
+          }
+        },
+        "0.95": {
+          "available_coverage": 0.08282614,
+          "calls": 313,
+          "coverage": 0.06705227,
+          "expanded_hits": 159,
+          "expanded_text_hits": 159,
+          "fallback_misses": 1595,
+          "harm_on_calls": 0.0543131,
+          "harm_on_incumbents": 0.10691824,
+          "hit_rate": 0.62532134,
+          "hits": 2919,
+          "miss_risk_on_calls": 0.49201278,
+          "net_utility_per_call_vs_text": -0.02,
+          "text_miss_risk_on_calls": 0.49201278,
+          "utility": 0.62398029,
+          "vs_text": {
+            "gains": 17,
+            "losses": 17
+          }
+        }
+      },
+      "sha256": {
+        "actions": "d8513ec71bee622ff30d7a062fd205137f59b505440db549ce55fd7652e7d0ee",
+        "gate_inputs_and_text": "e6362a9b4fb902b8fc0c15e8a5c7af12061d52ad8ee2cc76d21b9ae5b4e49c65",
+        "labels": "6a36f0f590a8f541ded2fe15b1500e741efbb363c49161bd34d8ba0eebe839d0"
+      }
+    },
+    "positive": {
+      "contrasts": {
+        "coverage": 0.2045844,
+        "graph_utility_vs_text": 0.11362896,
+        "harm_on_calls": 0.01780105,
+        "harm_on_incumbents": 0.03125,
+        "hit_rate_vs_graph": -0.06448158,
+        "hit_rate_vs_text": 0.06533847,
+        "miss_risk_on_calls": 0.11099476,
+        "net_utility_per_call_vs_text": 0.29937173,
+        "utility_vs_graph": -0.05238218,
+        "utility_vs_matched_random": 0.03205562,
+        "utility_vs_text": 0.06124679
+      },
+      "diagnostics": {
+        "gate_counts": {
+          "ambiguous_anchor": 1087,
+          "expanded": 955,
+          "index_unavailable": 377,
+          "low_confidence": 1355,
+          "missing_anchor": 512,
+          "no_weak_text_signal": 382
+        },
+        "text_signal": {
+          "other": {
+            "n": 1357,
+            "text_hits": 1123
+          },
+          "weak": {
+            "n": 3311,
+            "text_hits": 1819
+          }
+        },
+        "unique_anchor_calibration": {
+          "0.35": {
+            "cause_in_set": 0.27433628,
+            "exact_fraction": 0.30752212,
+            "mean_q": 0.35,
+            "n": 452
+          },
+          "0.55": {
+            "cause_in_set": 0.49099099,
+            "exact_fraction": 0.54279279,
+            "mean_q": 0.55,
+            "n": 444
+          },
+          "0.7": {
+            "cause_in_set": 0.62745098,
+            "exact_fraction": 0.7037037,
+            "mean_q": 0.7,
+            "n": 459
+          },
+          "0.8": {
+            "cause_in_set": 0.74669604,
+            "exact_fraction": 0.81497797,
+            "mean_q": 0.8,
+            "n": 454
+          },
+          "0.9": {
+            "cause_in_set": 0.78801843,
+            "exact_fraction": 0.87788018,
+            "mean_q": 0.9,
+            "n": 434
+          },
+          "0.98": {
+            "cause_in_set": 0.87973274,
+            "exact_fraction": 0.98663697,
+            "mean_q": 0.98,
+            "n": 449
+          },
+          "selected": {
+            "cause_in_set": 0.7947644,
+            "exact_fraction": 0.88062827,
+            "mean_q": 0.89281675,
+            "n": 955
+          }
+        }
+      },
+      "eligible_flow": {
+        "eligible": 4668,
+        "missing_report": 214,
+        "missing_snapshot": 238,
+        "submitted": 5120
+      },
+      "families": 64,
+      "intervals": {
+        "coverage": {
+          "hi": 0.21580874,
+          "lo": 0.19336188,
+          "valid": 4000
+        },
+        "graph_utility_vs_text": {
+          "hi": 0.12701575,
+          "lo": 0.1006045,
+          "valid": 4000
+        },
+        "harm_on_calls": {
+          "hi": 0.02824268,
+          "lo": 0.00857449,
+          "valid": 4000
+        },
+        "harm_on_incumbents": {
+          "hi": 0.05008945,
+          "lo": 0.01495327,
+          "valid": 4000
+        },
+        "hit_rate_vs_graph": {
+          "hi": -0.05496151,
+          "lo": -0.07420116,
+          "valid": 4000
+        },
+        "hit_rate_vs_text": {
+          "hi": 0.07305644,
+          "lo": 0.05801756,
+          "valid": 4000
+        },
+        "miss_risk_on_calls": {
+          "hi": 0.13218971,
+          "lo": 0.09005236,
+          "valid": 4000
+        },
+        "net_utility_per_call_vs_text": {
+          "hi": 0.33268346,
+          "lo": 0.26659794,
+          "valid": 4000
+        },
+        "utility_vs_graph": {
+          "hi": -0.04289979,
+          "lo": -0.06206882,
+          "valid": 4000
+        },
+        "utility_vs_matched_random": {
+          "hi": 0.03716083,
+          "lo": 0.02707407,
+          "valid": 4000
+        },
+        "utility_vs_text": {
+          "hi": 0.06894658,
+          "lo": 0.05403132,
+          "valid": 4000
+        }
+      },
+      "matched_random": {
+        "expected_hits": 3097.36437286,
+        "utility": 0.65943967
+      },
+      "policies": {
+        "graph": {
+          "available_coverage": 1.0,
+          "calls": 3779,
+          "coverage": 0.80955441,
+          "expanded_hits": 2992,
+          "expanded_text_hits": 2386,
+          "fallback_misses": 333,
+          "harm_on_calls": 0.02831437,
+          "harm_on_incumbents": 0.04484493,
+          "hit_rate": 0.76006855,
+          "hits": 3548,
+          "miss_risk_on_calls": 0.20825615,
+          "net_utility_per_call_vs_text": 0.14035988,
+          "text_miss_risk_on_calls": 0.36861604,
+          "utility": 0.74387746,
+          "vs_text": {
+            "gains": 713,
+            "losses": 107
+          }
+        },
+        "selective": {
+          "available_coverage": 0.25271236,
+          "calls": 955,
+          "coverage": 0.2045844,
+          "expanded_hits": 849,
+          "expanded_text_hits": 544,
+          "fallback_misses": 1315,
+          "harm_on_calls": 0.01780105,
+          "harm_on_incumbents": 0.03125,
+          "hit_rate": 0.69558698,
+          "hits": 3247,
+          "miss_risk_on_calls": 0.11099476,
+          "net_utility_per_call_vs_text": 0.29937173,
+          "text_miss_risk_on_calls": 0.43036649,
+          "utility": 0.69149529,
+          "vs_text": {
+            "gains": 322,
+            "losses": 17
+          }
+        },
+        "text": {
+          "available_coverage": 0.0,
+          "calls": 0,
+          "coverage": 0.0,
+          "expanded_hits": 0,
+          "expanded_text_hits": 0,
+          "fallback_misses": 1726,
+          "harm_on_calls": null,
+          "harm_on_incumbents": null,
+          "hit_rate": 0.6302485,
+          "hits": 2942,
+          "miss_risk_on_calls": null,
+          "net_utility_per_call_vs_text": null,
+          "text_miss_risk_on_calls": null,
+          "utility": 0.6302485,
+          "vs_text": {
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      },
+      "selective_vs_graph": {
+        "gains": 90,
+        "losses": 391
+      },
+      "sensitivity": {
+        "0.6": {
+          "available_coverage": 0.34321249,
+          "calls": 1297,
+          "coverage": 0.27784919,
+          "expanded_hits": 1129,
+          "expanded_text_hits": 742,
+          "fallback_misses": 1171,
+          "harm_on_calls": 0.02158828,
+          "harm_on_incumbents": 0.03773585,
+          "hit_rate": 0.71315338,
+          "hits": 3329,
+          "miss_risk_on_calls": 0.12952968,
+          "net_utility_per_call_vs_text": 0.27838088,
+          "text_miss_risk_on_calls": 0.42791056,
+          "utility": 0.7075964,
+          "vs_text": {
+            "gains": 415,
+            "losses": 28
+          }
+        },
+        "0.95": {
+          "available_coverage": 0.08547235,
+          "calls": 323,
+          "coverage": 0.06919452,
+          "expanded_hits": 301,
+          "expanded_text_hits": 185,
+          "fallback_misses": 1588,
+          "harm_on_calls": 0.01547988,
+          "harm_on_incumbents": 0.02702703,
+          "hit_rate": 0.65509854,
+          "hits": 3058,
+          "miss_risk_on_calls": 0.06811146,
+          "net_utility_per_call_vs_text": 0.33913313,
+          "text_miss_risk_on_calls": 0.42724458,
+          "utility": 0.65371465,
+          "vs_text": {
+            "gains": 121,
+            "losses": 5
+          }
+        }
+      },
+      "sha256": {
+        "actions": "2db05ca9a72f4e2e287de442b9134d95f81354e157741ffbbf67ea6d95a68df2",
+        "gate_inputs_and_text": "b5453fdf85ef6add1b557d50ad1b41eef01e65f97dce292e74b1a7f7b23044e0",
+        "labels": "ccc192c7a69bf8db6ea52364d8ecfffaa7e818e74220ee5bf7cf341d7284f9dd"
+      }
+    },
+    "reference": {
+      "contrasts": {
+        "coverage": 0.20222793,
+        "graph_utility_vs_text": 0.02558269,
+        "harm_on_calls": 0.0434322,
+        "harm_on_incumbents": 0.07794677,
+        "hit_rate_vs_graph": -0.01906598,
+        "hit_rate_vs_text": 0.0227078,
+        "miss_risk_on_calls": 0.33050847,
+        "net_utility_per_call_vs_text": 0.09228814,
+        "utility_vs_graph": -0.00691945,
+        "utility_vs_matched_random": 0.01195337,
+        "utility_vs_text": 0.01866324
+      },
+      "diagnostics": {
+        "gate_counts": {
+          "ambiguous_anchor": 1087,
+          "expanded": 944,
+          "index_unavailable": 377,
+          "low_confidence": 1355,
+          "missing_anchor": 512,
+          "no_weak_text_signal": 393
+        },
+        "text_signal": {
+          "other": {
+            "n": 1359,
+            "text_hits": 1115
+          },
+          "weak": {
+            "n": 3309,
+            "text_hits": 1805
+          }
+        },
+        "unique_anchor_calibration": {
+          "0.35": {
+            "cause_in_set": 0.17920354,
+            "exact_fraction": 0.30752212,
+            "mean_q": 0.35,
+            "n": 452
+          },
+          "0.55": {
+            "cause_in_set": 0.21621622,
+            "exact_fraction": 0.54279279,
+            "mean_q": 0.55,
+            "n": 444
+          },
+          "0.7": {
+            "cause_in_set": 0.30283224,
+            "exact_fraction": 0.7037037,
+            "mean_q": 0.7,
+            "n": 459
+          },
+          "0.8": {
+            "cause_in_set": 0.32378855,
+            "exact_fraction": 0.81497797,
+            "mean_q": 0.8,
+            "n": 454
+          },
+          "0.9": {
+            "cause_in_set": 0.359447,
+            "exact_fraction": 0.87788018,
+            "mean_q": 0.9,
+            "n": 434
+          },
+          "0.98": {
+            "cause_in_set": 0.40757238,
+            "exact_fraction": 0.98663697,
+            "mean_q": 0.98,
+            "n": 449
+          },
+          "selected": {
+            "cause_in_set": 0.35911017,
+            "exact_fraction": 0.8845339,
+            "mean_q": 0.89319915,
+            "n": 944
+          }
+        }
+      },
+      "eligible_flow": {
+        "eligible": 4668,
+        "missing_report": 214,
+        "missing_snapshot": 238,
+        "submitted": 5120
+      },
+      "families": 64,
+      "intervals": {
+        "coverage": {
+          "hi": 0.21312527,
+          "lo": 0.19148481,
+          "valid": 4000
+        },
+        "graph_utility_vs_text": {
+          "hi": 0.03575925,
+          "lo": 0.01548304,
+          "valid": 4000
+        },
+        "harm_on_calls": {
+          "hi": 0.05825243,
+          "lo": 0.03004292,
+          "valid": 4000
+        },
+        "harm_on_incumbents": {
+          "hi": 0.10330579,
+          "lo": 0.05405405,
+          "valid": 4000
+        },
+        "hit_rate_vs_graph": {
+          "hi": -0.01138072,
+          "lo": -0.02666382,
+          "valid": 4000
+        },
+        "hit_rate_vs_text": {
+          "hi": 0.02879079,
+          "lo": 0.01678141,
+          "valid": 4000
+        },
+        "miss_risk_on_calls": {
+          "hi": 0.3615465,
+          "lo": 0.29855372,
+          "valid": 4000
+        },
+        "net_utility_per_call_vs_text": {
+          "hi": 0.12150943,
+          "lo": 0.06286674,
+          "valid": 4000
+        },
+        "utility_vs_graph": {
+          "hi": 0.0007727,
+          "lo": -0.01454778,
+          "valid": 4000
+        },
+        "utility_vs_matched_random": {
+          "hi": 0.01659277,
+          "lo": 0.0073324,
+          "valid": 4000
+        },
+        "utility_vs_text": {
+          "hi": 0.02473741,
+          "lo": 0.01271281,
+          "valid": 4000
+        }
+      },
+      "matched_random": {
+        "expected_hits": 2970.20168932,
+        "utility": 0.63224543
+      },
+      "policies": {
+        "graph": {
+          "available_coverage": 1.0,
+          "calls": 3779,
+          "coverage": 0.80955441,
+          "expanded_hits": 2565,
+          "expanded_text_hits": 2370,
+          "fallback_misses": 339,
+          "harm_on_calls": 0.0404869,
+          "harm_on_incumbents": 0.06455696,
+          "hit_rate": 0.66730934,
+          "hits": 3115,
+          "miss_risk_on_calls": 0.32124901,
+          "net_utility_per_call_vs_text": 0.03160095,
+          "text_miss_risk_on_calls": 0.37284996,
+          "utility": 0.65111825,
+          "vs_text": {
+            "gains": 348,
+            "losses": 153
+          }
+        },
+        "selective": {
+          "available_coverage": 0.24980153,
+          "calls": 944,
+          "coverage": 0.20222793,
+          "expanded_hits": 632,
+          "expanded_text_hits": 526,
+          "fallback_misses": 1330,
+          "harm_on_calls": 0.0434322,
+          "harm_on_incumbents": 0.07794677,
+          "hit_rate": 0.64824336,
+          "hits": 3026,
+          "miss_risk_on_calls": 0.33050847,
+          "net_utility_per_call_vs_text": 0.09228814,
+          "text_miss_risk_on_calls": 0.44279661,
+          "utility": 0.6441988,
+          "vs_text": {
+            "gains": 147,
+            "losses": 41
+          }
+        },
+        "text": {
+          "available_coverage": 0.0,
+          "calls": 0,
+          "coverage": 0.0,
+          "expanded_hits": 0,
+          "expanded_text_hits": 0,
+          "fallback_misses": 1748,
+          "harm_on_calls": null,
+          "harm_on_incumbents": null,
+          "hit_rate": 0.62553556,
+          "hits": 2920,
+          "miss_risk_on_calls": null,
+          "net_utility_per_call_vs_text": null,
+          "text_miss_risk_on_calls": null,
+          "utility": 0.62553556,
+          "vs_text": {
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      },
+      "selective_vs_graph": {
+        "gains": 112,
+        "losses": 201
+      },
+      "sensitivity": {
+        "0.6": {
+          "available_coverage": 0.33765546,
+          "calls": 1276,
+          "coverage": 0.27335047,
+          "expanded_hits": 832,
+          "expanded_text_hits": 707,
+          "fallback_misses": 1179,
+          "harm_on_calls": 0.04780564,
+          "harm_on_incumbents": 0.08628006,
+          "hit_rate": 0.65231362,
+          "hits": 3045,
+          "miss_risk_on_calls": 0.34796238,
+          "net_utility_per_call_vs_text": 0.07796238,
+          "text_miss_risk_on_calls": 0.44592476,
+          "utility": 0.64684662,
+          "vs_text": {
+            "gains": 186,
+            "losses": 61
+          }
+        },
+        "0.95": {
+          "available_coverage": 0.08494311,
+          "calls": 321,
+          "coverage": 0.06876607,
+          "expanded_hits": 223,
+          "expanded_text_hits": 175,
+          "fallback_misses": 1602,
+          "harm_on_calls": 0.04049844,
+          "harm_on_incumbents": 0.07428571,
+          "hit_rate": 0.63581834,
+          "hits": 2968,
+          "miss_risk_on_calls": 0.30529595,
+          "net_utility_per_call_vs_text": 0.12953271,
+          "text_miss_risk_on_calls": 0.45482866,
+          "utility": 0.63444302,
+          "vs_text": {
+            "gains": 61,
+            "losses": 13
+          }
+        }
+      },
+      "sha256": {
+        "actions": "632371d840bc9c6c79fffe47ded47f86188c4601450ad0164f08b319daef099d",
+        "gate_inputs_and_text": "fe5e847e696a1675e8b798f6e14688be6a0951a98214a04d0d9728f785f34a38",
+        "labels": "611a73a8ce1c2c35284c10c2bc0a0d9664cde32f2f94b381fec3bda962d857a9"
+      }
+    },
+    "shift": {
+      "contrasts": {
+        "coverage": 0.12660668,
+        "graph_utility_vs_text": -0.0093359,
+        "harm_on_calls": 0.04737733,
+        "harm_on_incumbents": 0.08333333,
+        "hit_rate_vs_graph": -0.00257069,
+        "hit_rate_vs_text": 0.00428449,
+        "miss_risk_on_calls": 0.39763113,
+        "net_utility_per_call_vs_text": 0.01384095,
+        "utility_vs_graph": 0.01108826,
+        "utility_vs_matched_random": 0.0028603,
+        "utility_vs_text": 0.00175236
+      },
+      "diagnostics": {
+        "gate_counts": {
+          "ambiguous_anchor": 1988,
+          "expanded": 591,
+          "index_unavailable": 377,
+          "low_confidence": 905,
+          "missing_anchor": 512,
+          "no_weak_text_signal": 295
+        },
+        "text_signal": {
+          "other": {
+            "n": 1508,
+            "text_hits": 1188
+          },
+          "weak": {
+            "n": 3160,
+            "text_hits": 1790
+          }
+        },
+        "unique_anchor_calibration": {
+          "0.35": {
+            "cause_in_set": 0.12913907,
+            "exact_fraction": 0.28145695,
+            "mean_q": 0.35,
+            "n": 302
+          },
+          "0.55": {
+            "cause_in_set": 0.1638796,
+            "exact_fraction": 0.56187291,
+            "mean_q": 0.55,
+            "n": 299
+          },
+          "0.7": {
+            "cause_in_set": 0.16447368,
+            "exact_fraction": 0.69736842,
+            "mean_q": 0.7,
+            "n": 304
+          },
+          "0.8": {
+            "cause_in_set": 0.1955836,
+            "exact_fraction": 0.82649842,
+            "mean_q": 0.8,
+            "n": 317
+          },
+          "0.9": {
+            "cause_in_set": 0.20430108,
+            "exact_fraction": 0.90681004,
+            "mean_q": 0.9,
+            "n": 279
+          },
+          "0.98": {
+            "cause_in_set": 0.22758621,
+            "exact_fraction": 0.99310345,
+            "mean_q": 0.98,
+            "n": 290
+          },
+          "selected": {
+            "cause_in_set": 0.19796954,
+            "exact_fraction": 0.91539763,
+            "mean_q": 0.89194585,
+            "n": 591
+          }
+        }
+      },
+      "eligible_flow": {
+        "eligible": 4668,
+        "missing_report": 214,
+        "missing_snapshot": 238,
+        "submitted": 5120
+      },
+      "families": 64,
+      "intervals": {
+        "coverage": {
+          "hi": 0.13670452,
+          "lo": 0.11721612,
+          "valid": 4000
+        },
+        "graph_utility_vs_text": {
+          "hi": -0.00104794,
+          "lo": -0.01741922,
+          "valid": 4000
+        },
+        "harm_on_calls": {
+          "hi": 0.06386555,
+          "lo": 0.03210273,
+          "valid": 4000
+        },
+        "harm_on_incumbents": {
+          "hi": 0.11143695,
+          "lo": 0.05722892,
+          "valid": 4000
+        },
+        "hit_rate_vs_graph": {
+          "hi": 0.00450161,
+          "lo": -0.01026299,
+          "valid": 4000
+        },
+        "hit_rate_vs_text": {
+          "hi": 0.00753498,
+          "lo": 0.00107712,
+          "valid": 4000
+        },
+        "miss_risk_on_calls": {
+          "hi": 0.4354067,
+          "lo": 0.36097561,
+          "valid": 4000
+        },
+        "net_utility_per_call_vs_text": {
+          "hi": 0.03980066,
+          "lo": -0.01140893,
+          "valid": 4000
+        },
+        "utility_vs_graph": {
+          "hi": 0.01822117,
+          "lo": 0.00341515,
+          "valid": 4000
+        },
+        "utility_vs_matched_random": {
+          "hi": 0.00573102,
+          "lo": -1.159e-05,
+          "valid": 4000
+        },
+        "utility_vs_text": {
+          "hi": 0.00501924,
+          "lo": -0.00146237,
+          "valid": 4000
+        }
+      },
+      "matched_random": {
+        "expected_hits": 2984.64813203,
+        "utility": 0.63685264
+      },
+      "policies": {
+        "graph": {
+          "available_coverage": 1.0,
+          "calls": 3779,
+          "coverage": 0.80955441,
+          "expanded_hits": 2446,
+          "expanded_text_hits": 2414,
+          "fallback_misses": 325,
+          "harm_on_calls": 0.04577931,
+          "harm_on_incumbents": 0.07166529,
+          "hit_rate": 0.64481577,
+          "hits": 3010,
+          "miss_risk_on_calls": 0.35273882,
+          "net_utility_per_call_vs_text": -0.01153215,
+          "text_miss_risk_on_calls": 0.36120667,
+          "utility": 0.62862468,
+          "vs_text": {
+            "gains": 205,
+            "losses": 173
+          }
+        },
+        "selective": {
+          "available_coverage": 0.15639058,
+          "calls": 591,
+          "coverage": 0.12660668,
+          "expanded_hits": 356,
+          "expanded_text_hits": 336,
+          "fallback_misses": 1435,
+          "harm_on_calls": 0.04737733,
+          "harm_on_incumbents": 0.08333333,
+          "hit_rate": 0.64224507,
+          "hits": 2998,
+          "miss_risk_on_calls": 0.39763113,
+          "net_utility_per_call_vs_text": 0.01384095,
+          "text_miss_risk_on_calls": 0.43147208,
+          "utility": 0.63971294,
+          "vs_text": {
+            "gains": 48,
+            "losses": 28
+          }
+        },
+        "text": {
+          "available_coverage": 0.0,
+          "calls": 0,
+          "coverage": 0.0,
+          "expanded_hits": 0,
+          "expanded_text_hits": 0,
+          "fallback_misses": 1690,
+          "harm_on_calls": null,
+          "harm_on_incumbents": null,
+          "hit_rate": 0.63796058,
+          "hits": 2978,
+          "miss_risk_on_calls": null,
+          "net_utility_per_call_vs_text": null,
+          "text_miss_risk_on_calls": null,
+          "utility": 0.63796058,
+          "vs_text": {
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      },
+      "selective_vs_graph": {
+        "gains": 145,
+        "losses": 157
+      },
+      "sensitivity": {
+        "0.6": {
+          "available_coverage": 0.21037311,
+          "calls": 795,
+          "coverage": 0.17030848,
+          "expanded_hits": 473,
+          "expanded_text_hits": 447,
+          "fallback_misses": 1342,
+          "harm_on_calls": 0.04528302,
+          "harm_on_incumbents": 0.08053691,
+          "hit_rate": 0.64353042,
+          "hits": 3004,
+          "miss_risk_on_calls": 0.40503145,
+          "net_utility_per_call_vs_text": 0.0127044,
+          "text_miss_risk_on_calls": 0.43773585,
+          "utility": 0.64012425,
+          "vs_text": {
+            "gains": 62,
+            "losses": 36
+          }
+        },
+        "0.95": {
+          "available_coverage": 0.05239481,
+          "calls": 198,
+          "coverage": 0.04241645,
+          "expanded_hits": 119,
+          "expanded_text_hits": 111,
+          "fallback_misses": 1603,
+          "harm_on_calls": 0.04545455,
+          "harm_on_incumbents": 0.08108108,
+          "hit_rate": 0.63967438,
+          "hits": 2986,
+          "miss_risk_on_calls": 0.3989899,
+          "net_utility_per_call_vs_text": 0.02040404,
+          "text_miss_risk_on_calls": 0.43939394,
+          "utility": 0.63882605,
+          "vs_text": {
+            "gains": 17,
+            "losses": 9
+          }
+        }
+      },
+      "sha256": {
+        "actions": "5df7c11f6f4c065c49f617fc98e805727ea9166a52ecf07423929f22e9c001f6",
+        "gate_inputs_and_text": "3b38eb34df4a3a8c5a267851c37969a979cf58a8d26738d01955cf1eff757629",
+        "labels": "6a1297612d65ca6eb25464d62f27025f06aac479f524274c4d918cb90a149c02"
+      }
+    },
+    "stale": {
+      "contrasts": {
+        "coverage": 0.20222793,
+        "graph_utility_vs_text": -0.02604542,
+        "harm_on_calls": 0.05614407,
+        "harm_on_incumbents": 0.10076046,
+        "hit_rate_vs_graph": 0.00235647,
+        "hit_rate_vs_text": -0.00749786,
+        "miss_risk_on_calls": 0.47987288,
+        "net_utility_per_call_vs_text": -0.05707627,
+        "utility_vs_graph": 0.014503,
+        "utility_vs_matched_random": -0.00500028,
+        "utility_vs_text": -0.01154242
+      },
+      "diagnostics": {
+        "gate_counts": {
+          "ambiguous_anchor": 1087,
+          "expanded": 944,
+          "index_unavailable": 377,
+          "low_confidence": 1355,
+          "missing_anchor": 512,
+          "no_weak_text_signal": 393
+        },
+        "text_signal": {
+          "other": {
+            "n": 1359,
+            "text_hits": 1115
+          },
+          "weak": {
+            "n": 3309,
+            "text_hits": 1805
+          }
+        },
+        "unique_anchor_calibration": {
+          "0.35": {
+            "cause_in_set": 0.20132743,
+            "exact_fraction": 0.39159292,
+            "mean_q": 0.35,
+            "n": 452
+          },
+          "0.55": {
+            "cause_in_set": 0.11036036,
+            "exact_fraction": 0.17117117,
+            "mean_q": 0.55,
+            "n": 444
+          },
+          "0.7": {
+            "cause_in_set": 0.07407407,
+            "exact_fraction": 0.09586057,
+            "mean_q": 0.7,
+            "n": 459
+          },
+          "0.8": {
+            "cause_in_set": 0.05066079,
+            "exact_fraction": 0.03964758,
+            "mean_q": 0.8,
+            "n": 454
+          },
+          "0.9": {
+            "cause_in_set": 0.04608295,
+            "exact_fraction": 0.00460829,
+            "mean_q": 0.9,
+            "n": 434
+          },
+          "0.98": {
+            "cause_in_set": 0.04454343,
+            "exact_fraction": 0.0,
+            "mean_q": 0.98,
+            "n": 449
+          },
+          "selected": {
+            "cause_in_set": 0.04978814,
+            "exact_fraction": 0.01483051,
+            "mean_q": 0.89319915,
+            "n": 944
+          }
+        }
+      },
+      "eligible_flow": {
+        "eligible": 4668,
+        "missing_report": 214,
+        "missing_snapshot": 238,
+        "submitted": 5120
+      },
+      "families": 64,
+      "intervals": {
+        "coverage": {
+          "hi": 0.21312527,
+          "lo": 0.19148481,
+          "valid": 4000
+        },
+        "graph_utility_vs_text": {
+          "hi": -0.01846056,
+          "lo": -0.03331768,
+          "valid": 4000
+        },
+        "harm_on_calls": {
+          "hi": 0.07221665,
+          "lo": 0.0408377,
+          "valid": 4000
+        },
+        "harm_on_incumbents": {
+          "hi": 0.12774451,
+          "lo": 0.07462687,
+          "valid": 4000
+        },
+        "hit_rate_vs_graph": {
+          "hi": 0.00905172,
+          "lo": -0.00493245,
+          "valid": 4000
+        },
+        "hit_rate_vs_text": {
+          "hi": -0.00364885,
+          "lo": -0.01147228,
+          "valid": 4000
+        },
+        "miss_risk_on_calls": {
+          "hi": 0.50969828,
+          "lo": 0.44979508,
+          "valid": 4000
+        },
+        "net_utility_per_call_vs_text": {
+          "hi": -0.03853871,
+          "lo": -0.0757377,
+          "valid": 4000
+        },
+        "utility_vs_graph": {
+          "hi": 0.02133104,
+          "lo": 0.0072122,
+          "valid": 4000
+        },
+        "utility_vs_matched_random": {
+          "hi": -0.00143915,
+          "lo": -0.00873657,
+          "valid": 4000
+        },
+        "utility_vs_text": {
+          "hi": -0.0076223,
+          "lo": -0.01561679,
+          "valid": 4000
+        }
+      },
+      "matched_random": {
+        "expected_hits": 2908.34129253,
+        "utility": 0.61899342
+      },
+      "policies": {
+        "graph": {
+          "available_coverage": 1.0,
+          "calls": 3779,
+          "coverage": 0.80955441,
+          "expanded_hits": 2324,
+          "expanded_text_hits": 2370,
+          "fallback_misses": 339,
+          "harm_on_calls": 0.04445621,
+          "harm_on_incumbents": 0.07088608,
+          "hit_rate": 0.61568123,
+          "hits": 2874,
+          "miss_risk_on_calls": 0.38502249,
+          "net_utility_per_call_vs_text": -0.03217253,
+          "text_miss_risk_on_calls": 0.37284996,
+          "utility": 0.59949015,
+          "vs_text": {
+            "gains": 122,
+            "losses": 168
+          }
+        },
+        "selective": {
+          "available_coverage": 0.24980153,
+          "calls": 944,
+          "coverage": 0.20222793,
+          "expanded_hits": 491,
+          "expanded_text_hits": 526,
+          "fallback_misses": 1330,
+          "harm_on_calls": 0.05614407,
+          "harm_on_incumbents": 0.10076046,
+          "hit_rate": 0.6180377,
+          "hits": 2885,
+          "miss_risk_on_calls": 0.47987288,
+          "net_utility_per_call_vs_text": -0.05707627,
+          "text_miss_risk_on_calls": 0.44279661,
+          "utility": 0.61399314,
+          "vs_text": {
+            "gains": 18,
+            "losses": 53
+          }
+        },
+        "text": {
+          "available_coverage": 0.0,
+          "calls": 0,
+          "coverage": 0.0,
+          "expanded_hits": 0,
+          "expanded_text_hits": 0,
+          "fallback_misses": 1748,
+          "harm_on_calls": null,
+          "harm_on_incumbents": null,
+          "hit_rate": 0.62553556,
+          "hits": 2920,
+          "miss_risk_on_calls": null,
+          "net_utility_per_call_vs_text": null,
+          "text_miss_risk_on_calls": null,
+          "utility": 0.62553556,
+          "vs_text": {
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      },
+      "selective_vs_graph": {
+        "gains": 115,
+        "losses": 104
+      },
+      "sensitivity": {
+        "0.6": {
+          "available_coverage": 0.33765546,
+          "calls": 1276,
+          "coverage": 0.27335047,
+          "expanded_hits": 663,
+          "expanded_text_hits": 707,
+          "fallback_misses": 1179,
+          "harm_on_calls": 0.05642633,
+          "harm_on_incumbents": 0.10183876,
+          "hit_rate": 0.61610968,
+          "hits": 2876,
+          "miss_risk_on_calls": 0.48040752,
+          "net_utility_per_call_vs_text": -0.05448276,
+          "text_miss_risk_on_calls": 0.44592476,
+          "utility": 0.61064267,
+          "vs_text": {
+            "gains": 28,
+            "losses": 72
+          }
+        },
+        "0.95": {
+          "available_coverage": 0.08494311,
+          "calls": 321,
+          "coverage": 0.06876607,
+          "expanded_hits": 167,
+          "expanded_text_hits": 175,
+          "fallback_misses": 1602,
+          "harm_on_calls": 0.04672897,
+          "harm_on_incumbents": 0.08571429,
+          "hit_rate": 0.62382177,
+          "hits": 2912,
+          "miss_risk_on_calls": 0.47975078,
+          "net_utility_per_call_vs_text": -0.04492212,
+          "text_miss_risk_on_calls": 0.45482866,
+          "utility": 0.62244644,
+          "vs_text": {
+            "gains": 7,
+            "losses": 15
+          }
+        }
+      },
+      "sha256": {
+        "actions": "18cba4adcb1e3c74269fe0cd3960d46c0d76c1a3c0ff007f6753a843fe9984cc",
+        "gate_inputs_and_text": "fe5e847e696a1675e8b798f6e14688be6a0951a98214a04d0d9728f785f34a38",
+        "labels": "611a73a8ce1c2c35284c10c2bc0a0d9664cde32f2f94b381fec3bda962d857a9"
+      }
+    }
+  }
+}

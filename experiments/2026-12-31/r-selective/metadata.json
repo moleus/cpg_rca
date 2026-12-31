@@ -1,0 +1,54 @@
+{
+  "base_commit": "f8bb418fc3eeb514f4b1dfc1fdce8040470fe3e8",
+  "branch": "research/rca-2026-12-31-r-selective",
+  "configuration": "protocol.json",
+  "context_only": {
+    "I": "8e1e33fcd7d98f0457e6b7e5281b437f76143f49",
+    "L": "b31217665a013732d96faeb7987e9d8cbe2d4283"
+  },
+  "data_source": "independently simulated, no historical inputs",
+  "dependencies": "Python standard library",
+  "design_commit": "c3803cc8d01ab2a22c9f8b2c608d00ded1beaa31",
+  "directory": "experiments/2026-12-31/r-selective",
+  "experiment": "R1",
+  "generator_and_train_dev_commit": "cb8e993c532f0ebda884515efe8e649132f4e6c4",
+  "platform": [
+    "CPython",
+    "3.12.14",
+    "Linux",
+    "x86_64"
+  ],
+  "post_evaluation_files": [
+    "README.md",
+    "audit.py",
+    "metadata.json"
+  ],
+  "repository": "moleus/cpg_rca",
+  "results_unit": "per eligible report unless conditional, rates and utility in unscaled units",
+  "sha256_excluding_this_manifest": {
+    "PROTOCOL.md": "9f74a0ad371364c840d7f257a627e836c7cc8c790fa238bc907c57c70a1ae1ef",
+    "README.md": "ba125edca8fc8e256d3b4d4baef38b5be53492e6d0b929d47fb4acfa8b4a172b",
+    "audit.py": "2e76c4dabb84a18cc81f1a45ac2487972d4bd5e8cd9d3467506b5f945fbf9016",
+    "evaluation.py": "3d364a8953bf4859e2c5080aae7b56935260d04c04036a36a1e5099888b9670c",
+    "gate.py": "05041d4d6d918cc48ca10166ec80268f91b473470c15c238a217f3293471b2e4",
+    "protocol.json": "d4d000ea5694fcc878920bbd99f16c3f6df864c8d9306286f522d2de81ef1e63",
+    "results/dev.json": "8724dfa9f63166aeeeddf205b78a9dd2a2af47164650eef4bb4620d9444db809",
+    "results/test.json": "00f40b874127c7a5ff04a63e0562cc226f1bcf37467925ab715263efd6d7a1c9",
+    "results/train.json": "01a2b636df42d7c402be0dc1149bb518a8e7c7e71867b09600822773b7dd7550",
+    "run.py": "7db495c3ca690a7daf77e037f3051853d51649aac6469bcc6aedf2b9b776441a",
+    "simulation.py": "582481304714998465820c192b0e650b012a1c57f32c93f04db5cd87452d09a7",
+    "test_r1.py": "55ee18ec0d6eb0ccc2952b706d9399a1f1ef8bb0932d0b03050b0bdde7eb61b4"
+  },
+  "validation": [
+    "python3 -B -m unittest -v",
+    "python3 -B run.py all --check",
+    "python3 -B audit.py"
+  ],
+  "world_labels": {
+    "null": "independent topology",
+    "positive": "planted association",
+    "reference": "nominal",
+    "shift": "case mix and route shift",
+    "stale": "confidence stress"
+  }
+}
